@@ -118,7 +118,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
 
     getListGridConfig(): TipGridConfig<RiFirstArticleTransact> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer) //Load default config from Grid Component
-        gridConfig.columns = this.riFaiInspectService.getFaiTraceListColumns( this.vari[0] );
+        gridConfig.columns = this.riFaiInspectService.getFaiTraceListColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'
@@ -190,8 +190,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     setSelections(): void {
-        this.domain.currentRecord.partTypeChoice = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
-        this.domain.currentRecord.faiTypeChoice = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
+        this.domain.currentRecord.partTypeChoice = [ { "id": 'D', "name": this.lang().DETAIL }, { "id": 'A', "name": this.lang().ASSEMBLY } ];
+        this.domain.currentRecord.faiTypeChoice = [ { "id": 'P', "name": this.lang().PARTIAL }, { "id": 'F', "name": this.lang().FULL } ];
     }
 
     changeSelectedRow(): void {
@@ -320,27 +320,27 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         let res = true;
         this.warningMessage = null;
         if ( !this.domain.currentRecord.partNumber ) {
-            this.warningMessage = this.vari[0].PARTNUM_REQUIRED;
+            this.warningMessage = this.lang().PARTNUM_REQUIRED;
             this.focusId = "partNumber";
         }
         if ( !this.domain.currentRecord.faiType ) {
-            this.warningMessage = this.vari[0].FAITYPE_REQUIRED;
+            this.warningMessage = this.lang().FAITYPE_REQUIRED;
             this.focusId = "faiType";
         }
         if ( !this.domain.currentRecord.partType ) {
-            this.warningMessage = this.vari[0].PARTTYPE_REQUIRED;
+            this.warningMessage = this.lang().PARTTYPE_REQUIRED;
             this.focusId = "partType";
         }
         if ( this.opCodeRequired && !this.domain.currentRecord.operationCode ) {
-            this.warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+            this.warningMessage = this.lang().WARNING_ENTER_VALID_OPERATION_CODE;
             this.focusId = "operationCode";
         }
         if ( !this.domain.currentRecord.reason ) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
             this.focusId = "reason";
         }
         if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
-            this.warningMessage = this.vari[0].ENTER_REASON_FOR_REACTIVATION;
+            this.warningMessage = this.lang().ENTER_REASON_FOR_REACTIVATION;
             this.focusId = "reasonForReactivation";
         }
 
@@ -368,7 +368,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             } else {
                 if( data.linkedNcCount > 0 ){
                     this. linkedNCExist = true;
-                    this.warningMessage =this.vari[0].FAI_NC_ASSOCIATION;
+                    this.warningMessage =this.lang().FAI_NC_ASSOCIATION;
                     this.focusId = "faiComplete";
                     this.showOkWarningMessage(this.warningMessage).then(() => {
                         this.doFocus(this.focusId);
@@ -408,8 +408,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     ekey = errors[key][1];
-                    str = this.vari[0][ekey];
-                    errorMsg += ( str.replace( "%1%", this.vari[0][key] ) + '\n' );
+                    str = this.lang()[ekey];
+                    errorMsg += ( str.replace( "%1%", this.lang()[key] ) + '\n' );
                     if ( this.focusId == "" ) {
                         this.focusId = key;
                     }
@@ -470,18 +470,18 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         // TODO: Fix hlog usage - $log.info( "doReview" );
         let warningMessage: string;
         if ( this.domain.currentRecord.reviewedBy ) {
-            warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
+            warningMessage = this.lang().FAI_UNREVIEW_QUESTION;
         } else {
-            warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
+            warningMessage = this.lang().FAI_REVIEW_QUESTION;
         }
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
-                    if (warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ) {
+                    if (warningMessage === this.lang().FAI_UNREVIEW_QUESTION ) {
                         this.clearReview();
                     } else {
                         if (this.domain.currentRecord.completedBy == this.userData.loginId) {
-                            this.warningMessage = this.vari[0].AS9102_REVISION_C_SAME_REVIEWER_WARNING_MESSAGE;
+                            this.warningMessage = this.lang().AS9102_REVISION_C_SAME_REVIEWER_WARNING_MESSAGE;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.setReview();
@@ -544,7 +544,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.currentModified) {
                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                    this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                    this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO)
                     .then(res => {
                         if(res == MESSAGE_DIALOG_BOX.YES) {

@@ -178,8 +178,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    vari: any[];
-
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
@@ -349,20 +347,19 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     setLanguageFromUiConfiguration() : void {
         const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [lang];
+            this.lang.set(lang);
         }
     }
 
     getIntervalControlListGridConfig() : TipGridConfig<GItemMasterIntControl>{
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.intervalControlListGridContainer);
-        gridConfig.columns = this.itemMasterPartNumberService.getIntervalControlListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterPartNumberService.getIntervalControlListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.isScreenReadOnly,
-        };
+            "allowUpdating": !this.isScreenReadOnly};
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -370,11 +367,9 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
-                })
+                    changeRecordSelection: this.changeSelectedRow.bind(this)})
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
-                });
+                    changeRecordSelection: this.changeSelectedRow.bind(this)});
             }
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.setIntervalControlGridSetting.bind(this.domain));
@@ -458,8 +453,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "extraView": extraView,
             "temperatureControlView": temperatureControlView,
             "fleetManagementView": fleetManagementView,
-            "adminDrawerView": adminDrawerView,
-        };
+            "adminDrawerView": adminDrawerView};
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
@@ -472,7 +466,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.showWarningMessage(this.warningMessage);
             }
         });
@@ -719,20 +713,15 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
             || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsGeneralView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRevisionView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsDurationView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsTraceView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsExtraView = {
                 "disabled": true
             };
@@ -786,14 +775,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
                 if (element.isCustomElement) {
                     this.warningMessage = this.warningMessage.replace("%1%", element.label);
                 } else {
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
                 }
                 this.focusId = element.id;
             }
@@ -2670,7 +2659,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             };
             this.itemMasterPartNumberService.validatePartNum(params).subscribe(data => {
                 if (data.isValidPartNumber) {
-                    this.warningMessage = this.vari[0].DUPLICATE_PART_NUMBER_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_PART_NUMBER_EXIST;
                     this.showWarningMessage(this.warningMessage);
                 }
             });
@@ -2809,11 +2798,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     drilldownPartBuyer(): void {
-        this.showInfoDrilldownFrom(this.itemMasterRecord.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.itemMasterRecord.partBuyer, this.lang().BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPartPlanner(): void {
-        this.showInfoDrilldownFrom(this.itemMasterRecord.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.itemMasterRecord.partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
@@ -2838,8 +2827,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             let self = this;
             let params: GetCommodityCodesRequestDTO = {
                 "commodityCode": this.itemMasterRecord.commRefNum.toUpperCase(),
-                "businessUnit": this.userData.businessUnit,
-            };
+                "businessUnit": this.userData.businessUnit};
             this.itemMasterPartNumberService.getCommodityCode(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3092,8 +3080,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
                 "moduleSn": itemMasterRecord.gitemMasterPk,
-                "screenName": this.name,
-            };
+                "screenName": this.name};
             this.itemMasterPartNumberService.saveImCustomElementData(params).subscribe(data => {
                 let message = this.getVariMessage(data.message);
                 if (message) {
@@ -3431,7 +3418,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified || this.domain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited())) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else if (!this.isFromUIConfig) {

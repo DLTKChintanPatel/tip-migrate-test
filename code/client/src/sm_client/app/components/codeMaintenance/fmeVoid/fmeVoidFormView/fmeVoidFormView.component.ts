@@ -48,7 +48,6 @@ export class FmeVoidFormView extends BaseComponentController {
     navigationService: NavigationService;
     newFmeVoidRecord: any;
     query: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -89,7 +88,7 @@ export class FmeVoidFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -271,7 +270,7 @@ export class FmeVoidFormView extends BaseComponentController {
     }
 
     confirmVoid() {
-        let warningMessage = this.vari[0].FME_VOID_WARNING;
+        let warningMessage = this.lang().FME_VOID_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

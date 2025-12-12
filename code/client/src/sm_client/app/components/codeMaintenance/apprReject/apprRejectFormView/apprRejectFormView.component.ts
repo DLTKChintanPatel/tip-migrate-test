@@ -60,7 +60,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             if (this.record.apprRejectReason && this.record.apprRejectReason != "") {
                 this.saveData(this.record);
             } else {
-                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {       
+                this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {       
                         $('#apprRejectReason').focus();
                 });
             }
@@ -129,7 +129,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             .subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
+                    warningMessage = warningMessage.replace("%1%", this.lang().APPROVAL_REJECTION_REASON);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( this.domain.newRecord == true ) {
@@ -157,7 +157,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

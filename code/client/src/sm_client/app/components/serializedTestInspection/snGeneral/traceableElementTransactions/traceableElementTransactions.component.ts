@@ -32,7 +32,6 @@ import { CommonModule } from '@angular/common';
 export class TraceableElementTransactions extends BaseComponentController {
     traceableElementTransactionsService: TraceableElementTransactionsService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -46,8 +45,6 @@ export class TraceableElementTransactions extends BaseComponentController {
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
-        this.vari = this.angularDataService.returnLanguage();
-
         // Initialize objects to prevent undefined errors
         if (!this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord = {};
@@ -199,7 +196,7 @@ export class TraceableElementTransactions extends BaseComponentController {
         };
         this.traceableElementTransactionsService.getNcPwAdmin(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ncPwAdmin = data.ncPwAdmin;
@@ -208,8 +205,8 @@ export class TraceableElementTransactions extends BaseComponentController {
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_ELEMENT_TRANSACTIONS);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().TRACEABLE_ELEMENT_TRANSACTIONS);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -259,7 +256,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                 this.traceableElementTransactionsService.updateDelTraceElemTransactions( params ).subscribe( data =>{
                     if ( data.message ) {
                         if (data.message != "NO_CHANGES_MADE") {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {

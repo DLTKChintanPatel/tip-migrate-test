@@ -94,7 +94,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.binLocationGridContainer);
-        gridConfig.columns = self.binLocationListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.binLocationListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

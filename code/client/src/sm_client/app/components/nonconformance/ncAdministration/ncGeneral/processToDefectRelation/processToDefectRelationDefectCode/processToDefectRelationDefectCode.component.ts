@@ -45,8 +45,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     gridListContainer: string;
     gridListGenericName: string;
     gridListConfig: TipGridConfig<ProcessToDefectRelDTO>;
@@ -114,7 +112,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.processToDefectRelationDefectCodeService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.processToDefectRelationDefectCodeService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -211,7 +209,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     }
 
     deleteDefectCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -325,7 +323,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                 }
                 params.processCode = lodash.get(this.domain, 'currentSelectedRecord.processCode');
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
             }
         }
@@ -459,7 +457,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class ManufacturerSiteQuery extends BaseComponentController {
     manufacturerSiteQueryService: ManufacturerSiteQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -38,7 +37,6 @@ export class ManufacturerSiteQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = manufacturerSiteDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

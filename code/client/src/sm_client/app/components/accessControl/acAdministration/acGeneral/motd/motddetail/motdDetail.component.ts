@@ -377,7 +377,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         params.motd.expireDate = dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
                 let motd: ExtendedGMotd = data.motd;

@@ -249,7 +249,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
 
     getGridAgentOrganizationConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentOrganizationIdContainer);
-        gridConfig.columns = [ { "dataField": 'FilterField', "caption": this.vari[0].ORGANIZATION_ID } ];
+        gridConfig.columns = [ { "dataField": 'FilterField', "caption": this.lang().ORGANIZATION_ID } ];
         gridConfig.height = 200;
         gridConfig.editing = {
             "mode":          'cell',
@@ -273,7 +273,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentWarehouseIdContainer);
         gridConfig.columns = [ {
             "dataField": 'FilterField',
-            "caption":   this.vari[0].WAREHOUSE_ID
+            "caption":   this.lang().WAREHOUSE_ID
         } ];
         gridConfig.height = 200;
         gridConfig.editing = {

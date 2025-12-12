@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from "@angular/core";
+import { Component, input, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
@@ -24,7 +24,7 @@ export class NcSubscriptionComponent {
     ncSubscriptionGridContainer: string;
     ncSubscriptionGridGenericName: string;
     userData: any;
-    @Input() vari: any;
+    lang = input<any>();
     parentInfo: NcSubscriptionParentInfo;
     ncProcessSubscriptionDataSource: NcSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;

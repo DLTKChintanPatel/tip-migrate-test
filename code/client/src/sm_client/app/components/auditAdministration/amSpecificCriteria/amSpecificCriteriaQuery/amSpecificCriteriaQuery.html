@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,18 +9,18 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label>{{vari[0].SPECIFIC_CRITERIA_CODE}}</label>
+                        <label>{{lang().SPECIFIC_CRITERIA_CODE}}</label>
                         <input id='amSpecificCriteriaQuery1' type="text" class="form-control input" [(ngModel)]="domain.queryData.critCode" capitalize="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:0')" />
+                        (focus)="helpModalListener(lang().SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:0')" />
                     </div>
                 </div>
             </div>
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;">{{vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;">{{lang().PART_NUMBER}}</label>
                         <input id='amSpecificCriteriaQuery2' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:2')" />
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:2')" />
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
@@ -33,9 +33,9 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;">{{vari[0].SUPPLIER}}</label>
+                        <label class="wrap-lablel" style="width:170px;">{{lang().SUPPLIER}}</label>
                         <input id='amSpecificCriteriaQuery3' type="text" class="form-control" (blur)="updatedSupplier()" list="supplierMRUList" [(ngModel)]="domain.queryData.supplierNumber" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:3')" />
+                        (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:3')" />
                         <datalist id="supplierMRUList">
                             <option *ngFor="let mruData of domain.supplierMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
@@ -48,9 +48,9 @@
             <div class="col-sm-7">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label style="width:170px;">{{vari[0].SITE_CODE}}</label>
+                        <label style="width:170px;">{{lang().SITE_CODE}}</label>
                         <select id='amSpecificCriteriaQueryDropdown1' [(ngModel)]="domain.queryData.siteCode" class="form-control"
-                            (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:4')"                             >
+                            (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:4')"                             >
                             <option *ngFor="let siteCode of siteCodeList" [value]="siteCode">{{ siteCode }}</option>
                         </select>
                     </div>
@@ -59,9 +59,9 @@
             <div class="col-sm-7">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label style="width:170px;">{{vari[0].LOCATION_CODE}}</label>
+                        <label style="width:170px;">{{lang().LOCATION_CODE}}</label>
                         <input id='amSpecificCriteriaQuery4' type="text" class="form-control" [(ngModel)]="domain.queryData.locationCode" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:5')" />
+                            (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:5')" />
                         <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -71,9 +71,9 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;">{{vari[0].AUDIT_TYPE}}</label>
+                        <label class="wrap-lablel" style="width:170px;">{{lang().AUDIT_TYPE}}</label>
                         <input id='amSpecificCriteriaQuery5' type="text" class="form-control" [(ngModel)]="domain.queryData.auditType" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].AUDIT_TYPE, 'Audit_Type', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
+                            (focus)="helpModalListener(lang().AUDIT_TYPE, 'Audit_Type', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
                         <span (click)="openAuditTypeFindForm()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -83,9 +83,9 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;">{{vari[0].PROCESS_CODE}}</label>
+                        <label class="wrap-lablel" style="width:170px;">{{lang().PROCESS_CODE}}</label>
                         <input id='amSpecificCriteriaQuery6' type="text" class="form-control" list="processCodeMRUList" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
+                            (focus)="helpModalListener(lang().PROCESS_CODE, 'Process_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
                         <datalist id="processCodeMRUList">
                             <option *ngFor="let mruData of domain.processCodeMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>    
@@ -100,8 +100,8 @@
     
 </tip-code-maintenance-query>
 
-<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-audit-type-find-form [lang]="vari[0]" (onOkClicked)="auditTypeFindFormGridClickOK($event)"></tip-audit-type-find-form>
-<tip-process-find-form [lang]="vari[0]" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-location-find-form [lang]="lang()" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-audit-type-find-form [lang]="lang()" (onOkClicked)="auditTypeFindFormGridClickOK($event)"></tip-audit-type-find-form>
+<tip-process-find-form [lang]="lang()" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>

@@ -251,7 +251,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getTreeListGridConfig(): TipTreeListConfig<TcIndentureGridDTO> {
         let gridConfig: TipTreeListConfig<TcIndentureGridDTO> = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments, this.hasNonconformanceRows());
+        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.lang(), this.domain.showEventIntervalSegments, this.hasNonconformanceRows());
         gridConfig.height = 550;
         gridConfig.columnChooser = {
             "enabled":        true,
@@ -333,7 +333,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "location": "after" as ToolbarItemLocation,
             "widget":   "dxButton" as ToolbarItemComponent,
             "options":  {
-                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                "hint":     this.lang().CONDITIONAL_FORMATTING,
                 "disabled": false,
                 "icon":     "fa fa-dashboard",
                 "onClick":  () => {
@@ -466,13 +466,13 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     });
                 }
             });
-            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true, this.hasNonconformanceRows());
+            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.lang(), true, this.hasNonconformanceRows());
             this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...newTcIndenturedGridList);
             gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
             columns = columns.filter(column => column);
             treeList.option('columns', columns as Column[]);
         } else {
-            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false, this.hasNonconformanceRows()) as Column[]);
+            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.lang(), false, this.hasNonconformanceRows()) as Column[]);
         }
         treeList.refresh();
         treeList.endUpdate();
@@ -581,9 +581,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             field.alignment = 'center';
             field.dataField = `${gUiElement.elementId}`;
             if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'L' && gUiElement.elementType == 'number') {
-                field.caption = `${gUiElement.label} ${this.vari[0].MINIMUM}`;
+                field.caption = `${gUiElement.label} ${this.lang().MINIMUM}`;
             } else if (gUiElement.segmentStyle == 'F' && gUiElement.segmentStyleFormData == 'H' && gUiElement.elementType == 'number') {
-                field.caption = `${gUiElement.label} ${this.vari[0].MAXIMUM}`;
+                field.caption = `${gUiElement.label} ${this.lang().MAXIMUM}`;
             } else {
                 field.caption = gUiElement.label;
             }

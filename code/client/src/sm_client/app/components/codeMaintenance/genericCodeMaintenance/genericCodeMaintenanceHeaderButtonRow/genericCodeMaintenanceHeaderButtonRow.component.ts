@@ -26,7 +26,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	lang = input.required<Map<string, string>>();
     statusFieldName = input<string>("rstatus");
     tabMoveTo = input<string>("formView");
     sampleType = input<string>("");
@@ -116,7 +115,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     deleteClicked() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

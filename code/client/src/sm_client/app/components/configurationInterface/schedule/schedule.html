@@ -4,7 +4,7 @@
         <div class="col-sm-7 col-md-7">
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT}}">{{vari[0].AGENT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().AGENT}}">{{lang().AGENT}}</label>
                 </div>
                 <div class="col-md-5">
                     <input id='schedule1' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentType"/>
@@ -12,7 +12,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ADMINISTRATOR}}">{{lang().ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
                     <input id="AdminLoginId" type="text" class="form-control " [disabled]="screenIsViewOnly || domain.disableAgent"
@@ -26,7 +26,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().SCHEDULE_TYPE}}">{{lang().SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
                     <select id='scheduleDropdown1' class="form-control" [disabled]="screenIsViewOnly || domain.disableAgent"
@@ -36,7 +36,7 @@
                 </div>
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" *ngIf="!!interfaceAgentOptionsData.ScheduleType"
-                    attr.title="{{vari[0].SCHEDULE_INTERVAL}}">{{vari[0].SCHEDULE_INTERVAL}}</label>
+                    attr.title="{{lang().SCHEDULE_INTERVAL}}">{{lang().SCHEDULE_INTERVAL}}</label>
                 </div>
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
@@ -71,7 +71,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().LOGGING_LEVEL}}">{{lang().LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
                     <select id='scheduleDropdown4' [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName">
@@ -81,36 +81,36 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PURGE_LOG_ENTRIES_OLDER_THAN}}">{{lang().PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                     <input id='schedule4' type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"/>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{lang().DAYS}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{lang().PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                     <input id='schedule5' type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"/>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{lang().DAYS}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-8" style="text-align:right;">
-                    {{vari[0].PURGE_IMMEDIATELY}}
+                    {{lang().PURGE_IMMEDIATELY}}
                 </div>
             </div>
         </div>    
         <div class="col-sm-4 col-md-4">
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().AGENT_STATUS}}">{{lang().AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-5">
                     <input id='schedule6' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"/>    
@@ -121,7 +121,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().LAST_COMPLETE_TIME}}">{{lang().LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-7">
                     <input id='schedule7' class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime"/>
@@ -129,7 +129,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().NEXT_START_TIME}}">{{lang().NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
                     <input id='schedule8' class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime"/>
@@ -137,7 +137,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" [hidden]="hideLastRecordDate(queryData.interfaceType)" attr.title="{{vari[0].LAST_RECORD_DATE}}">{{vari[0].LAST_RECORD_DATE}}</label>
+                    <label class="wrap-lablel" [hidden]="hideLastRecordDate(queryData.interfaceType)" attr.title="{{lang().LAST_RECORD_DATE}}">{{lang().LAST_RECORD_DATE}}</label>
                 </div>
                 <div class="col-md-7">
                     <input id='schedule9' [disabled]="true" [hidden]="hideLastRecordDate(queryData.interfaceType)"  class="form-control" [(ngModel)]="queryData.lastImportDate">
@@ -148,7 +148,7 @@
 </div>
 
 
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <style>
     input[type=number]::-webkit-inner-spin-button, 
     input[type=number]::-webkit-outer-spin-button { 

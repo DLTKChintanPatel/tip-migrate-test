@@ -3,15 +3,15 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
-                    <div (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
+                <legend class="scheduler-border" attr.title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</legend>
+                    <div (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global')">
                         <dx-html-editor id='ncTypeSetupCommentsHTMLEditor1' #ncTypeCommentsEditor
                             [(value)]="commentsForType"
                             [readOnly]="screenIsViewOnly"
                         ></dx-html-editor>
                     </div>
                     <tip-attachment-bar #ncTypeCommentsAttachments
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="commentAttachmentSetting"
                         (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
                     </tip-attachment-bar>

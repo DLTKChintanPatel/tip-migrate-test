@@ -30,7 +30,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RiClauseQuery extends BaseComponentController {
     riClauseQueryService: RiClauseQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class RiClauseQuery extends BaseComponentController {
         this.domain = riClauseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     

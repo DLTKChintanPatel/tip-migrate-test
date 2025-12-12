@@ -28,7 +28,6 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     domain : TitleOccupationDomain;
     angularDataService : AngularDataService;
     titleOccupationService : TitleOccupationService;
-    vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
     navigationService : NavigationService;
     readOnly: boolean;
@@ -41,11 +40,10 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
         this.angularDataService = angularDataService;
         this.titleOccupationService = titleOccupationService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.titleoccupation")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/titleoccupation")) {
             this.domain.clear();
         }
     }
@@ -104,7 +102,7 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     }
 
     deleteData() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -142,8 +140,8 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     }
 
     reactivateTitleOccupation() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].REPORTED_BY_OCCUPATION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().REPORTED_BY_OCCUPATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -186,7 +184,7 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                warningMessage = warningMessage.replace("%1%", this.vari[0].TITLE_OCCUPATION);
+                warningMessage = warningMessage.replace("%1%", this.lang().TITLE_OCCUPATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

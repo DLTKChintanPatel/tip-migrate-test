@@ -41,7 +41,7 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
         this.buIndependent = true;
         this.menuAccessKey = 'CHfrmChVoid508';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.chvoidcomplaint", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/chvoidcomplaint", this.customTabSettings);
         this.clear();
     }
 

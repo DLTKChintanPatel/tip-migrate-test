@@ -65,7 +65,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
             if (this.record.correctCode && this.record.correctCode != "") {
                 this.saveData(this.record);
             } else {
-                this.messageDialogBoxService.show(this.getVariMessage(this.vari[0].ENTER_CORRECTIVE_CATION_CODE), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(this.lang().ENTER_CORRECTIVE_CATION_CODE), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
@@ -118,8 +118,8 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
         this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().CORRECTIVE_ACTION_CODE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let correctiveRecord = data.correctiveRecord;
@@ -152,7 +152,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

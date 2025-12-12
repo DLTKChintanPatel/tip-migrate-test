@@ -2,11 +2,11 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-2 text-right">
-            <label>{{vari[0].CH_TYPE_FILTER}}</label>
+            <label>{{lang().CH_TYPE_FILTER}}</label>
         </div>
         <div class="col-sm-2">
             <input id='chTypeList1' type="text" class="form-control" (keyup)="chTypeFilter()" capitalize="true" [(ngModel)]="domain.chTypeFilterValue" name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].CH_TYPE_FILTER, 'Filter', 'a3ad0a714957f5f035e5d8b35e6d1d8e16b76120882a8ce7022470e4afdd955d:0')" >
+            (focus)="helpModalListener(lang().CH_TYPE_FILTER, 'Filter', 'a3ad0a714957f5f035e5d8b35e6d1d8e16b76120882a8ce7022470e4afdd955d:0')" >
         </div>
     </div>
     <div class="row eqaul-margin">
@@ -16,7 +16,7 @@
                 [gridConfig]="listGridConfig"
                 [results]="domain.chTypeGridData"
                 [stateGenericName]="chTypeListGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="chTypeListGridHelper"
                 [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]">
             </tip-grid>
@@ -33,4 +33,4 @@
     </div>
 </ng-template>
 
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

@@ -8,7 +8,7 @@
                     [gridConfig]="amCommodityCodeListGridConfig"
                     [results]="amCommodityListGridData"
                     [stateGenericName]="amCommodityCodeListGenericName"
-                    [lang]="vari[0]" 
+                    [lang]="lang()" 
                     [gridHelper]="gridHelper"
                 ></tip-grid>
             </div>
@@ -24,7 +24,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='amCommodityCodeListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='amCommodityCodeListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
                     <div class="fixed-length" style="width: 30px;">OK</div>
                 </button>
             </div>

@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
@@ -20,7 +20,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 export class FindFormComponent implements AfterViewInit, OnDestroy {
 
 	@Input() modalTitle: string;
-	@Input() lang: Map<string, string>;
+	lang = input<Map<string, string>>();
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
 	@Input() additionalTab: boolean = false;

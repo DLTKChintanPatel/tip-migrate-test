@@ -35,8 +35,6 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("partCriticalityCodeQuery", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
         
@@ -45,9 +43,8 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject
 
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.partcriticalitycode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/partcriticalitycode')) {
             this.domain.clear();
             this.setAccess();
         }
@@ -82,7 +79,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.partCriticalityCodeQueryService.listPartCriticalities( params )
             .subscribe(data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.partCriticalityList != null) {

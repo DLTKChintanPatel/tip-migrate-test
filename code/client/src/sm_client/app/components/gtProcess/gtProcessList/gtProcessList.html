@@ -31,7 +31,7 @@
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder
-                [lang]='vari[0]'
+                [lang]='lang()'
                 [queryBuilderConfig]="queryArg"
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)"
@@ -50,7 +50,7 @@
                 [results]="gtProcessListGridCustomStore"
                 [currentGridState]="domain.gridStateInfo"
                 [stateGenericName]="gtProcessGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="gtProcessGridHelper">
             </tip-grid>
         </div>
@@ -65,9 +65,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='gtProcessListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()">
+                <button id='gtProcessListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">
-                        {{ vari[0].OK }}
+                        {{ lang().OK }}
                     </div>
                 </button>
             </div>

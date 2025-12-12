@@ -76,7 +76,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsParetoService: NcReportsParetoService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -218,7 +217,6 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsParetoService = ncReportsParetoService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         this.record = {};
         this.messageDialogBoxService = messageDialogBoxService;
@@ -244,7 +242,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
 
     activate() {
         this.allOpenStatusSelected = true;
-        this.toggleBtn = this.vari[0].CLEAR;
+        this.toggleBtn = this.lang().CLEAR;
         this.ncTypes = [];
 
         this.getNcTypes().then(() => {
@@ -263,7 +261,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     triggerReport() {
         fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.record.dateCreatedFrom && this.record.dateCreatedTo && !this.isValid(this.record)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         this.domain.downloadParams = {method: "PUT", name: 'nc/pareto', fields: this.prepParamsForReport()};
@@ -357,7 +355,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     }
 
     getNcStatus() {
-        return [{'value': 'NEW', 'text':this.vari[0].NEW_MULTI_SELECT},{'value': 'SPR', 'text':this.vari[0].SPR_STATUS_MULTI_SELECT},{'value': 'WCA', 'text':this.vari[0].WCA_MULTI_SELECT},{'value': 'WPD', 'text':this.vari[0].WPD_MULTI_SELECT},{'value': 'WD', 'text':this.vari[0].WD_MULTI_SELECT},{'value': 'WA', 'text':this.vari[0].WA_MULTI_SELECT},{'value': 'WCL', 'text':this.vari[0].WCL_MULTI_SELECT},{'value': 'CLS', 'text':this.vari[0].CLS_MULTI_SELECT},{'value': 'VD', 'text':this.vari[0].VD_MULTI_SELECT}];
+        return [{'value': 'NEW', 'text':this.lang().NEW_MULTI_SELECT},{'value': 'SPR', 'text':this.lang().SPR_STATUS_MULTI_SELECT},{'value': 'WCA', 'text':this.lang().WCA_MULTI_SELECT},{'value': 'WPD', 'text':this.lang().WPD_MULTI_SELECT},{'value': 'WD', 'text':this.lang().WD_MULTI_SELECT},{'value': 'WA', 'text':this.lang().WA_MULTI_SELECT},{'value': 'WCL', 'text':this.lang().WCL_MULTI_SELECT},{'value': 'CLS', 'text':this.lang().CLS_MULTI_SELECT},{'value': 'VD', 'text':this.lang().VD_MULTI_SELECT}];
     }
 
     resetFields() {
@@ -725,10 +723,10 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
                 'WCL'
     ];
             this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
+            this.toggleBtn = this.lang().CLEAR;
         } else {
             this.record.ncStatus = [];
-            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.toggleBtn = this.lang().ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
     }

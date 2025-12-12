@@ -33,8 +33,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
-    closureComment?: string,
-}
+    closureComment?: string}
 
 @Component({
 	selector: 'apq-closure',
@@ -50,8 +49,7 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         TipUiSortableComponent,
         TipInfoDrilldownComponent,
         TipValidationTypeInfoComponent
-    ],    
-  })
+    ]})
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqClosureApqRecord;
     generalView: TipQaUiElement[] = [];
@@ -176,7 +174,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -362,7 +360,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -374,7 +372,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     drilldownRevisedBy() {
-        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {

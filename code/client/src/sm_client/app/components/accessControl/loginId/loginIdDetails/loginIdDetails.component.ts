@@ -117,10 +117,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             this.loadLoginIdDetails();
 
         });
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
     }
 
     ngAfterViewInit(): void {
@@ -210,7 +206,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             "viewingDoc":             true,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
-            "invalidFileMessage":     this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
+            "invalidFileMessage":     this.lang().PLEASE_SELECT_VALID_IMAGE_FILE
         };
 
         this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
@@ -248,7 +244,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     getCountryCodeGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdCountryCodeListGridContainer);
-        gridConfig.columns = this.loginIdDetailsService.getCountryCodeColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdDetailsService.getCountryCodeColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -344,7 +340,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         if (selectedRow && selectedRow[0].countryCode) {
             let countryCodeItem = selectedRow[0];
             if (this.domain.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_COUNTRY_CODE_EXISTS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().DUPLICATE_COUNTRY_CODE_EXISTS, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let index = this.domain.deletedCountryCodeList.findIndex(item => item.countryCode === countryCodeItem.countryCode);
                 if (index > -1) {
@@ -378,7 +374,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     showClearFailedLoginConfirmation() {
-        let message = this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION ? this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION : 'CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION';
+        let message = this.lang().CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION ? this.lang().CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION : 'CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION';
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -403,7 +399,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     getCountryCodeAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdCountryCodeAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdDetailsService.getCountryCodeAuditTrailGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdDetailsService.getCountryCodeAuditTrailGridColumns(this.lang());
       
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -431,7 +427,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     getLoginIdAuditTrailGridConfig(this) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdDetailsService.getLoginIdAuditTrailGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdDetailsService.getLoginIdAuditTrailGridColumns(this.lang());
   
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -477,7 +473,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     getAssociationGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdAssociationListGridContainer);
-        gridConfig.columns = this.loginIdDetailsService.getAssociationGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdDetailsService.getAssociationGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -565,7 +561,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 grid.selectRows([this.selectedAssociation], false);
             });
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -623,7 +619,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     getAssociationAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdAssociationAuditTrailListGridContainer);
-        gridConfig.columns = this.loginIdDetailsService.getAssociationAuditTrailGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdDetailsService.getAssociationAuditTrailGridColumns(this.lang());
       
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

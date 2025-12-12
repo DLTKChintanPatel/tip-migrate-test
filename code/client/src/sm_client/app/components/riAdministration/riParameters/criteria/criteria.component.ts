@@ -74,29 +74,29 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
             'reqApprovalDiff'
     ];
         this.autofillRcvrCritOptions = [
-            { "option": 'A', "label": this.vari[0].AMN_ALWAYS },
-            { "option": 'M', "label": this.vari[0].AMN_MESSAGE },
-            { "option": 'N', "label": this.vari[0].AMN_NO }
+            { "option": 'A', "label": this.lang().AMN_ALWAYS },
+            { "option": 'M', "label": this.lang().AMN_MESSAGE },
+            { "option": 'N', "label": this.lang().AMN_NO }
         ];
         this.reqResultTextOptions = [
-            { "option": 'N', "label": this.vari[0].NMP_NO_VALIDATION },
-            { "option": 'M', "label": this.vari[0].NMP_MESSAGE },
-            { "option": 'P', "label": this.vari[0].NMP_PREVENT }
+            { "option": 'N', "label": this.lang().NMP_NO_VALIDATION },
+            { "option": 'M', "label": this.lang().NMP_MESSAGE },
+            { "option": 'P', "label": this.lang().NMP_PREVENT }
         ];
         this.reqPassFailOptions = [
-            { "option": 'N', "label": this.vari[0].NMP_NO_VALIDATION },
-            { "option": 'M', "label": this.vari[0].NMP_MESSAGE },
-            { "option": 'P', "label": this.vari[0].NMP_PREVENT }
+            { "option": 'N', "label": this.lang().NMP_NO_VALIDATION },
+            { "option": 'M', "label": this.lang().NMP_MESSAGE },
+            { "option": 'P', "label": this.lang().NMP_PREVENT }
         ];
         this.alwPfEdAftMeasOptions = [
-            { "option": 'N', "label": this.vari[0].NMP_NO_VALIDATION },
-            { "option": 'M', "label": this.vari[0].NMP_MESSAGE },
-            { "option": 'P', "label": this.vari[0].NMP_PREVENT }
+            { "option": 'N', "label": this.lang().NMP_NO_VALIDATION },
+            { "option": 'M', "label": this.lang().NMP_MESSAGE },
+            { "option": 'P', "label": this.lang().NMP_PREVENT }
         ];
         this.useSupOrPnCertOptions = [
-            { "option": 'S', "label": this.vari[0].SPB_SUPPLIER },
-            { "option": 'P', "label": this.vari[0].SPB_PART_NUMBER },
-            { "option": 'B', "label": this.vari[0].SPB_BOTH }
+            { "option": 'S', "label": this.lang().SPB_SUPPLIER },
+            { "option": 'P', "label": this.lang().SPB_PART_NUMBER },
+            { "option": 'B', "label": this.lang().SPB_BOTH }
         ];
         if (!this.objectIsEmpty(this.domain.operationStati)) {
             this.dfltCritStatusOptions = this.domain.operationStati.map(status => {

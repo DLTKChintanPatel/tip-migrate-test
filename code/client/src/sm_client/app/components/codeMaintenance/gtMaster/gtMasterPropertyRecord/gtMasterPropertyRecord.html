@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-md-12 text-right">
                 <button id='gtMasterPropertyRecordButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gtTypeDomain || gtTypeDomain.screenIsViewOnly" 
-                    [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
         <tip-admin-ui-drawer
@@ -12,7 +12,7 @@
             [elementsArray]="GTDrawerView"
             [isVisible]="true"
             [sortableOptions]="sortableOptionsGTDrawer"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin">
         </tip-admin-ui-drawer>
         <div>
@@ -25,13 +25,13 @@
                 <div *ngFor="let element of criticalView"
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
 
             <fieldset class="scheduler-border tipitem" *ngIf="(contractView && contractView.length > 0)">
-                <legend class="scheduler-border" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().CONTRACT}}">{{lang().CONTRACT}}</legend>
                 <tip-ui-sortable
                     connectWith="#GTMasterIdentificationParentId .tipitem"
                     [(list)]="contractView"
@@ -39,14 +39,14 @@
                     <div *ngFor="let element of contractView"
                         class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </fieldset>
 
             <fieldset class="scheduler-border tipitem" *ngIf="(inventoryView && inventoryView.length > 0)">
-                <legend class="scheduler-border" attr.title="{{vari[0].INVENTORY}}">{{vari[0].INVENTORY}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().INVENTORY}}">{{lang().INVENTORY}}</legend>
                 <tip-ui-sortable
                     connectWith="#GTMasterIdentificationParentId .tipitem"
                     [(list)]="inventoryView"
@@ -54,13 +54,13 @@
                     <div *ngFor="let element of inventoryView"
                         class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </fieldset>
         </div>
-        <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly"></tip-validation-type-info>
+        <tip-validation-type-info [lang]="lang()" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly"></tip-validation-type-info>
     </div>
 </div>
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
@@ -70,9 +70,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='gtMasterPropertyRecordButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='gtMasterPropertyRecordButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"
                     (click)="warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -88,19 +88,19 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='gtMasterPropertyRecordButton3' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
+                <button id='gtMasterPropertyRecordButton3' type="button" class="btn btn-default" attr.title="{{lang().YES}}" (click)="clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div>
                 </button>
-                <button id='gtMasterPropertyRecordButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
+                <button id='gtMasterPropertyRecordButton4' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="clickWarningNo()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().NO}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-data-segment-find-form [lang]='lang()' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>

@@ -79,14 +79,14 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
 
     getDmWhereUsedGridConfig(): TipGridConfig<DmWhereUsed> {
         let gridConfig: TipGridConfig<DmWhereUsed> = GridComponent.getGridDefaultConfig(this.dmWhereUsedGridContainer);
-        gridConfig.columns = this.dmWhereUsedService.getDmWhereUsedGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmWhereUsedService.getDmWhereUsedGridColumns(this.lang());
         gridConfig.stateStoring = this.dmWhereUsedGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.dmWhereUsedGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
     drilldownRevisedBy(value): void {
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+        this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: value,
             businessUnit: this.userData.businessUnit

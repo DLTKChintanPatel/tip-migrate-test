@@ -65,7 +65,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
             if (this.record.binLocationCode && this.record.binLocationCode != "") {
                 this.saveData(this.record);
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_BIN_LOCATION,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+                this.messageDialogBoxService.show(this.lang().ENTER_BIN_LOCATION,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
             }
         });
 
@@ -124,8 +124,8 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         this.binLocationFormViewService.saveUpdateBinLocation( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);   
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().BIN_LOCATION);   
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {
                     this.domain.currentSelectedRecord = data.binRecord;
@@ -152,7 +152,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

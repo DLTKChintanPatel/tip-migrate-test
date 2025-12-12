@@ -93,9 +93,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService, router);
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.loginIdService.returnLanguage();
-        });
+        
 
         super.activate();
     }
@@ -178,7 +176,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     getCurrentBusinessUnitAuditTrailGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.currentBusinessUnitAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.currentBusinessUnitService.getCurrentBusinessUnitAuditTrailGridColumns(this.vari[0]);
+        gridConfig.columns = this.currentBusinessUnitService.getCurrentBusinessUnitAuditTrailGridColumns(this.lang());
        
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -239,7 +237,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         showModal("#allBusinessUnitModal");
         this.currentBusinessUnitService.getAllBusinessUnits(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 hideModal("#allBusinessUnitModal");
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -251,7 +249,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     getAllBusinessUnitGridConfig() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitListGridContainer);
-        gridConfig.columns = this.currentBusinessUnitService.getAllBusinessUnitGridColumns(this.vari[0]);
+        gridConfig.columns = this.currentBusinessUnitService.getAllBusinessUnitGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -345,7 +343,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     buAccessChange(e: any) {
         if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
             if(e.value === false && !this.firstCall) {
-            let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
+            let warningMessage = this.lang().CHANGE_DEFAULT_BU_FIRST;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
             e.component.option("value", true);
