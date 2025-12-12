@@ -425,4 +425,10 @@ export class FmeTaskPlanService {
             map(res => res.body)
         );
     }
+
+    sendTaskPlanAssignEmails(request) {
+        return this.angularDataService.sendTaskPlanAssignEmails(request).pipe(
+            map(res => res.body)
+        );
+    }
 }

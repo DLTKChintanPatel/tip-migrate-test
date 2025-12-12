@@ -4,6 +4,7 @@ export interface CaTaskPlanDTO {
     isTaskReopening?: boolean;
     isExistInDb?: boolean;
     index?: number;
+    caTaskPlanPk?: number;
     tpsn?: number;
     parentTpsn?: number;
     casn?: number;
