@@ -894,11 +894,11 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     checkNotGoingToLockedState(transitionInfo: StateTransitionInfo) {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum &&
-            (!transitionInfo.goingToState.includes("app.gtmaster") ||
-            transitionInfo.goingToState.includes("app.gtmaster.gtmastergridview") ||
-            transitionInfo.goingToState.includes('app.gtmaster.gtmastertoolusage') ||
-            transitionInfo.goingToState.includes('app.gtmaster.gtmasterviewtransaction') ||
-            transitionInfo.goingToState.includes("app.gtmaster.gtmasterrevisionhistory"))) {
+            (!transitionInfo.goingToState.includes("/app/gtmaster") ||
+            transitionInfo.goingToState.includes("/app/gtmaster/gtmastergridview") ||
+            transitionInfo.goingToState.includes('/app/gtmaster/gtmastertoolusage') ||
+            transitionInfo.goingToState.includes('/app/gtmaster/gtmasterviewtransaction') ||
+            transitionInfo.goingToState.includes("/app/gtmaster/gtmasterrevisionhistory"))) {
             this.unlockGtMaster(this.domain.gtMaster.toolNum);
             this.notificationService.unsubscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
         }

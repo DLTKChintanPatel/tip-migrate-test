@@ -272,7 +272,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.router.navigate(['/app/ipglobalparams/ipglobalparamsactivation']);
+        this.navigate(['/app/ipglobalparams/ipglobalparamsactivation']);
     }
 }
 

@@ -486,7 +486,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     navigateToIdentification(): void {
-        this.navigate(['app.receivinginspection.receivinginspectionidentification']);
+        this.navigate(['/app/receivinginspection/receivinginspectionidentification']);
     }
 
     getListGridConfig(self) {

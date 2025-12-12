@@ -1646,7 +1646,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
      hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.correctiveaction.calist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/correctiveaction/calist';
     }
 
     navigationClicked(data: TipNavigationEvent): void {
