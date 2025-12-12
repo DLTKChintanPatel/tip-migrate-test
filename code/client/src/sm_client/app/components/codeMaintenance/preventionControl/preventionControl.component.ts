@@ -52,6 +52,10 @@ export class PreventionControl extends BaseComponentController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        // Clear domain state when entering from a different module (not from within prevention control tabs)
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/preventioncontrol")) {
+            this.domain.clear();
+        }
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 
