@@ -84,7 +84,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
 
     // Navigation button visibility (REQUIRED for tip-nav-bar *ngIf)
     areNavigationButtonsHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtprocess.gtprocesslist';
+        return this.tipSharedService.stateInfoService.getCurrentState() == '/app/gtprocess/gtprocesslist';
     }
 
     // Update existing method or add if missing

@@ -45,7 +45,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CMfrmChangePriority1133';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.changepriority", "CHANGE_PRIORITY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/changepriority", "CHANGE_PRIORITY");
         this.clear();
     }
 

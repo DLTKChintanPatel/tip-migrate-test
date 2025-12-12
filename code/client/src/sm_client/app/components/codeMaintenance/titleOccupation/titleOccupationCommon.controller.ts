@@ -35,15 +35,15 @@ export class TitleOccupationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/titleoccupation/titleoccupationlist']);
+        this.navigate(['/app/codemaintenance/titleoccupation/titleoccupationlist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/titleoccupation/titleoccupationquery']);
+        this.navigate(['/app/codemaintenance/titleoccupation/titleoccupationquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/titleoccupation/titleoccupationdetails']);
+        this.navigate(['/app/codemaintenance/titleoccupation/titleoccupationdetails']);
     }
 
     setAccess() {

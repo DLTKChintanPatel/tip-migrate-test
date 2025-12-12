@@ -124,7 +124,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
             this.loadSMPartStatusGrid();
@@ -143,7 +143,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
             this.loadSMPartStatusGrid();
