@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 
 export class LocationFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<LocationFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter();
@@ -73,17 +73,17 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'locateCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption":   this.lang()?.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locateCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToAm',
-                "caption":            this.lang.APPLIES_TO_AM,
+                "caption":            this.lang()?.APPLIES_TO_AM,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
@@ -97,7 +97,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCa',
-                "caption":            this.lang.APPLIES_TO_CA,
+                "caption":            this.lang()?.APPLIES_TO_CA,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
@@ -111,7 +111,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCh',
-                "caption":            this.lang.APPLIES_TO_CH,
+                "caption":            this.lang()?.APPLIES_TO_CH,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
@@ -125,7 +125,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToDm',
-                "caption":            this.lang.APPLIES_TO_DM,
+                "caption":            this.lang()?.APPLIES_TO_DM,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true) ? true : false;
                     return cellvalue;
@@ -138,7 +138,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToGt',
-                "caption":            this.lang.APPLIES_TO_GT,
+                "caption":            this.lang()?.APPLIES_TO_GT,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true) ? true : false;
                     return cellvalue;
@@ -151,7 +151,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "caption":            this.lang()?.APPLIES_TO_IP,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
@@ -164,7 +164,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC,
+                "caption":            this.lang()?.APPLIES_TO_NC,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
@@ -177,7 +177,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToRi',
-                "caption":            this.lang.APPLIES_TO_RI,
+                "caption":            this.lang()?.APPLIES_TO_RI,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
                     return cellvalue;
@@ -190,7 +190,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToSn',
-                "caption":            this.lang.APPLIES_TO_SN,
+                "caption":            this.lang()?.APPLIES_TO_SN,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
                     return cellvalue;
@@ -203,7 +203,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToTm',
-                "caption":            this.lang.APPLIES_TO_TM,
+                "caption":            this.lang()?.APPLIES_TO_TM,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToTm == 'T' || data.appliesToTm == true) ? true : false;
                     return cellvalue;
@@ -216,22 +216,22 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'primaryLocationContact',
-                "caption":   this.lang.PRIMARY_CONTACT
+                "caption":   this.lang()?.PRIMARY_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'secondaryLocationContact',
-                "caption":   this.lang.SECONDARY_CONTACT
+                "caption":   this.lang()?.SECONDARY_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternateLocationContact',
-                "caption":   this.lang.ALTERNATE_CONTACT
+                "caption":   this.lang()?.ALTERNATE_CONTACT
             },
             {
                 "alignment":          'center',
                 "dataField":          'useLocToBinLocRel',
-                "caption":            this.lang.USE_LOCATION_TO_BIN_LOCATION_RELATION,
+                "caption":            this.lang()?.USE_LOCATION_TO_BIN_LOCATION_RELATION,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useLocToBinLocRel == 'T' || data.useLocToBinLocRel == true) ? true : false;
                     return cellvalue;
@@ -244,7 +244,7 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
     ];
 
@@ -268,7 +268,7 @@ export class LocationFindFormComponent implements OnInit {
 
         this.angularDataService.getLocationList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.locationCodesList;

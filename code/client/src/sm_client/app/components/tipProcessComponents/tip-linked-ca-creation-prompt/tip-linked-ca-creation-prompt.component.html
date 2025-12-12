@@ -4,13 +4,13 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="col-sm-6">
-                    <h4 class="modal-title">{{vari[0].SEL_CA_TYPE}}</h4>
+                    <h4 class="modal-title">{{lang().SEL_CA_TYPE}}</h4>
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button id='tip-linked-ca-creation-prompt.componentButton1' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{vari[0].CANCEL}}</button>
+                        <button id='tip-linked-ca-creation-prompt.componentButton1' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang().CANCEL}}</button>
                         <button id='tip-linked-ca-creation-prompt.componentButton2' class="btn btn-md btn-primary" data-dismiss="modal" 
-                            [disabled]="!caTypeListGridData?.length" (click)="selectedCaType()">{{vari[0].OK}}</button>
+                            [disabled]="!caTypeListGridData?.length" (click)="selectedCaType()">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                         #caTypeListGrid
                         [gridContainer]="caTypeGridContainerLinkedCa"
                         [gridConfig]="caTypeListGridConfig"
-                        [lang]="vari[0]"
+                        [lang]="lang()"
                         [results]="caTypeListGridData"
                     ></tip-grid>
                 </div>
@@ -35,7 +35,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CREATE_CORRECTIVE_ACTION}}</h5>
+                <h5 class="modal-title text-center">{{lang().CREATE_CORRECTIVE_ACTION}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -46,7 +46,7 @@
                                     #letterDataGrid
                                     [gridContainer]="letterDataGridContainer"
                                     [gridConfig]="letterDataGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="lettersForCreateCAListData"
                                 ></tip-grid>
                             </div>
@@ -55,8 +55,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tip-linked-ca-creation-prompt.componentButton3' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{vari[0].CANCEL}}</button>
-                <button id='tip-linked-ca-creation-prompt.componentButton4' class="btn btn-md btn-primary" (click)="insertLetterForCA()">{{vari[0].OK}}</button>
+                <button id='tip-linked-ca-creation-prompt.componentButton3' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang().CANCEL}}</button>
+                <button id='tip-linked-ca-creation-prompt.componentButton4' class="btn btn-md btn-primary" (click)="insertLetterForCA()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -210,7 +210,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -261,8 +261,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
-        };
+            }};
         this.sortableOptionsCriticalView = {
             "stop":        () => {
                 this.updateGtType();
@@ -286,11 +285,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
         if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -365,11 +362,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID] || element.label);
                 this.focusId = element.id + "";
             }
         } else {
@@ -391,7 +388,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         }
 
         if (!this.domain.gtMaster.toolNum) {
-            this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
+            this.warningMessage = this.lang().TOOL_NUM_REQUIRED;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -961,7 +958,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -999,7 +996,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                                 (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = goingToState;
                             doLogout = false;
-                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            this.warningMessage = this.lang().SAVE_DATA_WARNING;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             doLogout = false;
                             break;
@@ -1102,6 +1099,6 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     }
 
     supplierDrillDownOpen() {
-        this.viewInfoDrilldown(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
+        this.viewInfoDrilldown(this.domain.gtMaster.vnumber, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
     }
 }// Missing CommonModule export

@@ -116,7 +116,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     getListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipCommonCriteriaListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipCommonCriteriaListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

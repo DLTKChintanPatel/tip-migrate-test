@@ -27,8 +27,7 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	lang = input.required<Map<string, string>>();
-    gridInfo = input<CodeMaintenanceGridInfo<any>>({});
+	gridInfo = input<CodeMaintenanceGridInfo<any>>({});
     templates = input<TipGridDxTemplates[]>();
 
     dataGrid = viewChild(GridComponent);

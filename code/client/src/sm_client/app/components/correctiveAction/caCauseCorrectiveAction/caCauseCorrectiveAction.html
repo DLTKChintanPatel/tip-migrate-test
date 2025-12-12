@@ -3,19 +3,19 @@
     <div id="CACauseParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button id='caCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled]="!allowFirst() || isFromCaUIConfig" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='caCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled]="!allowFirst() || isFromCaUIConfig" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled]="!allowPrevious() || isFromCaUIConfig" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='caCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled]="!allowPrevious() || isFromCaUIConfig" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled]="!allowNext() || isFromCaUIConfig" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='caCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled]="!allowNext() || isFromCaUIConfig" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled]="!allowLast() || isFromCaUIConfig" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='caCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled]="!allowLast() || isFromCaUIConfig" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{vari[0].CANCEL}}">
+                <button id='caCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -26,18 +26,18 @@
                         [ngClass]="{'required-field': caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup > 0 && caData?.caTypes?.frcCmpltCaPop == 'T' && caRecord?.caStatus == 'WCA'}" 
                         [disabled]="shouldDisablePopUpDetailsButton()"
                         *ngIf="!isFromCaUIConfig"
-                    >{{vari[0].POP_UP}}</button>
+                    >{{lang().POP_UP}}</button>
                     <button id='caCauseCorrectiveActionButton7' class="btn btn-primary btn-md" type="button" name="button" 
                         (click)="showStandardText()" 
                         *ngIf="!shouldHideRootCauseTextButton()" 
-                        [disabled]="shouldDisableRootCauseTextButton()">{{vari[0].ROOT_CAUSE_TEXT}}</button>
+                        [disabled]="shouldDisableRootCauseTextButton()">{{lang().ROOT_CAUSE_TEXT}}</button>
                     <button id='caCauseCorrectiveActionButton8' class="btn btn-primary btn-md" type="button" name="button" 
                         (click)="openTaskPlanning()" 
                         *ngIf="!shouldHideTaskPlanningButton()" 
-                        [disabled]="shouldDisableTaskPlanningButton()">{{vari[0].TASK_PLANNING}}</button>
+                        [disabled]="shouldDisableTaskPlanningButton()">{{lang().TASK_PLANNING}}</button>
                     <button id='caCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="shouldHideAddDataSegmentButton()" 
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
             connectWith="#CACauseParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromCaUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
@@ -60,7 +60,7 @@
             <div *ngFor="let element of generalView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -74,7 +74,7 @@
             <div *ngFor="let element of subTierSupplierView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -88,7 +88,7 @@
             <div *ngFor="let element of causeDescriptionView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -102,7 +102,7 @@
         <div *ngFor="let element of correctiveActionDescView"
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -116,7 +116,7 @@
         <div *ngFor="let element of preventiveActionDescView"
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -130,7 +130,7 @@
         <div *ngFor="let element of firstPassYieldView"
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -141,11 +141,11 @@
             [(list)]="containmentActionView"
             [options]="sortableOptionsContainmentActionView"
             *ngIf="caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'C' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{lang().CONTAINMENT_ACTION}}</b><br/><br/>
             <div *ngFor="let element of containmentActionView"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -156,11 +156,11 @@
             [(list)]="rootCauseView"
             [options]="sortableOptionsRootCauseView"
             *ngIf="caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (rootCauseView && rootCauseView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D4 </span>{{vari[0].ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
+            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D4 </span>{{lang().ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
             <div *ngFor="let element of rootCauseView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -171,11 +171,11 @@
             [(list)]="humanFactorView"
             [options]="sortableOptionsHumanFactorView"
             *ngIf="caData?.caTypes?.activateHumanFactor === 'T' && (isFromCaUIConfig || (humanFactorView && humanFactorView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.activateHumanFactor === 'T'">{{vari[0].HUMAN_FACTOR}}</span></b><br/><br/>
+            <b><span *ngIf="caData?.caTypes?.activateHumanFactor === 'T'">{{lang().HUMAN_FACTOR}}</span></b><br/><br/>
             <div *ngFor="let element of humanFactorView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -186,11 +186,11 @@
             [(list)]="permanentView"
             [options]="sortableOptionsPermanentView"
             *ngIf="caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (permanentView && permanentView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D5 </span>{{vari[0].CORRECTIVE_ACTION}}</b><br/><br/>
+            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D5 </span>{{lang().CORRECTIVE_ACTION}}</b><br/><br/>
             <div *ngFor="let element of permanentView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -204,11 +204,11 @@
         <div *ngFor="let element of popupView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
-        <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 
@@ -217,7 +217,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].ROOT_CAUSE_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().ROOT_CAUSE_TEXT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -237,7 +237,7 @@
                                     #standardTextListGrid
                                     [gridContainer]="standardTextGridContainer"
                                     [gridConfig]="standardTextGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="standardTextGridData"
                                 ></tip-grid>
                             </div>
@@ -247,9 +247,9 @@
 
                 <div class="row">
                     <div class="col-sm-12">
-                        <div attr.title="{{vari[0].CONTENT}}">
+                        <div attr.title="{{lang().CONTENT}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{lang().CONTENT}}</label>
                             <label (click)="openZoomMemoFormCaCo($event, disStdTextElement)"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>    
@@ -265,7 +265,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #standardTextAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="standardTextAttachSettings"
                         ></tip-attachment-bar>
                     </div>
@@ -284,8 +284,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='caCauseCorrectiveActionButton15' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='caCauseCorrectiveActionButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='caCauseCorrectiveActionButton15' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='caCauseCorrectiveActionButton16' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -296,7 +296,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -305,14 +305,14 @@
                         [gridContainer]="loginIdContainer"
                         [gridConfig]="loginIdGridConfig"
                         [results]="loginIdGridData"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='caCauseCorrectiveActionButton17' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='caCauseCorrectiveActionButton18' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caCauseCorrectiveActionButton17' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='caCauseCorrectiveActionButton18' type="button" class="btn btn-primary"  attr.title="{{lang().OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -323,24 +323,24 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].UPDATE_MEMO_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().UPDATE_MEMO_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <h4>{{vari[0].ROOT_CAUSE_DESC}}</h4>
-                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_ROOT_CAUSE_DESC}}
+                <h4>{{lang().ROOT_CAUSE_DESC}}</h4>
+                {{lang().REPLACE_DESCRIPTION_TEXT_WITH_NEW_ROOT_CAUSE_DESC}}
             </div>
             <div class="modal-footer">
-                <button id='caCauseCorrectiveActionButton19' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{vari[0].REPLACE}}</button>
-                <button id='caCauseCorrectiveActionButton20' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardText('A')">{{vari[0].APPEND }}</button>
-                <button id='caCauseCorrectiveActionButton21' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{vari[0].CANCEL}}</button>
+                <button id='caCauseCorrectiveActionButton19' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{lang().REPLACE}}</button>
+                <button id='caCauseCorrectiveActionButton20' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{lang().APPEND }}" (click)="actuallyAppendStandardText('A')">{{lang().APPEND }}</button>
+                <button id='caCauseCorrectiveActionButton21' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -349,5 +349,5 @@
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
 
-<tip-ca6m-popup [lang]="vari[0]" (onOkClicked)="popupDataOkclicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
+<tip-ca6m-popup [lang]="lang()" (onOkClicked)="popupDataOkclicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
 <ca-supplier-recovery-popUp (onOkClicked)="popupDataOkclicked()"></ca-supplier-recovery-popUp>

@@ -32,7 +32,6 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: ChCustomerType;
     focusId: string;
     warningMessOkClickAction = null;
@@ -46,8 +45,6 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-        
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewCustomerTypeRecord());
         } else {
@@ -100,7 +97,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     validationCheck() {
         let validate = true;
         if (!this.record.customerType) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING';
+            let warningMessage = this.lang().PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             validate = false;
         }
@@ -124,7 +121,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
             if (data?.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().CUSTOMER_TYPE);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data?.customerType) {
                 this.domain.currentSelectedRecord = data.customerType;
@@ -155,7 +152,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.recordEdited && !transitionInfo.goingToState.includes("customertypeformview")) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

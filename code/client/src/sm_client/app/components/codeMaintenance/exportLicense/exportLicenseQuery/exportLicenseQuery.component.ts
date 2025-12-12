@@ -38,7 +38,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class ExportLicenseQuery extends ExportLicenseCommonController {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     domain: ExportLicenseDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -51,7 +50,6 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
     }
 
@@ -89,7 +87,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'exportLicenseList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     for (let exportLicense of data.exportLicenseList) {

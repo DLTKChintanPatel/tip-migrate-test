@@ -32,7 +32,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class TraceElementStatus extends BaseComponentController {
     traceElementStatusService: TraceElementStatusService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -50,7 +49,6 @@ export class TraceElementStatus extends BaseComponentController {
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.traceElementStatusService = traceElementStatusService;
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
     }
 
@@ -61,16 +59,12 @@ export class TraceElementStatus extends BaseComponentController {
         this.userData = this.angularDataService.getUser().getUserData();
 
         var self = this;
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
 
         this.validateUnAuthorizedAccess('SNfrmSnItemStatus214');
 
         super.activate();
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function ( ) {
-            self.vari = self.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', ( ) => {
@@ -157,7 +151,7 @@ export class TraceElementStatus extends BaseComponentController {
             this.traceElementStatusService.updateDelTraceElementStatus( params ).subscribe( data =>{
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( params.isUpdating) {
@@ -205,11 +199,11 @@ export class TraceElementStatus extends BaseComponentController {
 
     validateData() {
         if (!this.domain.currentSelectedRecord.serialnum) {
-            this.warningMessage = this.vari[0].PLEASE_SERIALNUM;
+            this.warningMessage = this.lang().PLEASE_SERIALNUM;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!this.domain.currentSelectedRecord.partNumber) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_PART_NUMBER_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_PART_NUMBER_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }

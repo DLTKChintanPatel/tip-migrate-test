@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+﻿import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
@@ -67,7 +67,6 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.domain.reactivateDisable = true;
             this.domain.auditTrailDisable = true;
             this.domain.isCreatingNewSpecificInstruction = false;
-            this.vari = this.angularDataService.returnLanguage();
             this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
             this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
             this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;

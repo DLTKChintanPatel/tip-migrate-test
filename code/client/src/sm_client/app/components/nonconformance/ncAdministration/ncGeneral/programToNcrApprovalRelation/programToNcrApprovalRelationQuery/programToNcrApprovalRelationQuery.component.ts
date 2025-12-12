@@ -36,7 +36,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 export class ProgramToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToNcrApprovalRelationQueryService: ProgramToNcrApprovalRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ProgramToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -76,7 +75,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
         this.programToNcrApprovalRelationQueryService.getNCProgramList(params)
             .subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.programList;

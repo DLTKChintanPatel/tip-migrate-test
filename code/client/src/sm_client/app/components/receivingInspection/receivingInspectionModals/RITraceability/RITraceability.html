@@ -11,12 +11,12 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <div class="col-sm-3">
-                            <button id='RITraceabilityButton1' class="btn btn-md btn-sm btn-primary" [disabled]="isViewOnly" (click)="defaultTraceable()">{{vari[0].UPDATE_SELECTED}}</button>
+                            <button id='RITraceabilityButton1' class="btn btn-md btn-sm btn-primary" [disabled]="isViewOnly" (click)="defaultTraceable()">{{lang().UPDATE_SELECTED}}</button>
                         </div>
                         <div class="col-sm-9">
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label>{{vari[0].DATE_CODE}}</label>
+                                    <label>{{lang().DATE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input id="tDateCode" type="text" [disabled]="hostDate || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="dateCode"  name="tDateCode" autocomplete="off"/>
@@ -24,7 +24,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label>{{vari[0].LOT_CODE}}</label>
+                                    <label>{{lang().LOT_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input id="tLotCode" type="text" [disabled]="hostLot || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="lotCode"  name="tLotCode" autocomplete="off"/>
@@ -32,7 +32,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label>{{vari[0].HEAT_CODE}}</label>
+                                    <label>{{lang().HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input id="tHeatCode" type="text" [disabled]="hostHeat || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="heatCode"  name="tHeatCode" autocomplete="off"/>
@@ -40,7 +40,7 @@
                             </div>
                             <div class="row" *ngIf="!isSerialized()">
                                 <div class="col-sm-4">
-                                    <label>{{vari[0].TRACE_CODE}}</label>
+                                    <label>{{lang().TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input id="tTraceCode" type="text" [disabled]="hostTrace || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="traceCode"  name="tTraceCode" autocomplete="off"/>
@@ -48,7 +48,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label>{{vari[0].SHELF_LIFE_EXPIRATION}}</label>
+                                    <label>{{lang().SHELF_LIFE_EXPIRATION}}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <tip-date-field
@@ -61,7 +61,7 @@
                             </div>
                             <div class="row" *ngIf="!isSerialized()">
                                 <div class="col-sm-4">
-                                    <label>{{vari[0].MANUFACTURER}}</label>
+                                    <label>{{lang().MANUFACTURER}}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input id="tManufacturer" [disabled]="isViewOnly" type="text" class="form-control input-sm uppercase"
@@ -77,12 +77,12 @@
                     </div>
                     <div class="col-sm-5">
                         <div class="pull-right">
-                            <button id='RITraceabilityButton2' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{vari[0].SAVE}}</button>
-                            <button id='RITraceabilityButton3' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
-                            <button id='RITraceabilityButton4' class="btn" [disabled]="isViewOnly" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="true || !isSerialized()"> 
+                            <button id='RITraceabilityButton2' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{lang().SAVE}}</button>
+                            <button id='RITraceabilityButton3' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickCancel()">{{lang().CANCEL}}</button>
+                            <button id='RITraceabilityButton4' class="btn" [disabled]="isViewOnly" attr.title="{{lang().NEW}}" (click)="addTraceRow()" *ngIf="true || !isSerialized()"> 
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button id='RITraceabilityButton5' class="btn" [disabled]="isViewOnly" attr.title="{{vari[0].DELETE}}" (click)="removeTraceRow()"
+                            <button id='RITraceabilityButton5' class="btn" [disabled]="isViewOnly" attr.title="{{lang().DELETE}}" (click)="removeTraceRow()"
                                 *ngIf="!cantDeleteTrace()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
@@ -100,7 +100,7 @@
                             [results]="riTraceGridData"
                             [stateGenericName]="RIAddRemoveTraceabilityGridGenericNameSerialized"
                             [gridHelper] = "gridHelper"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [templates]="[
                             {templateName: 'manufacturerViewTemplate', template: manufacturerViewTemplate},
                             {templateName: 'manufacturerEditTemplate', template: manufacturerEditTemplate}]" 
@@ -139,4 +139,4 @@
     </div>
 </ng-template>
 
-<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-manufacturer-find-form [lang]="lang()" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>

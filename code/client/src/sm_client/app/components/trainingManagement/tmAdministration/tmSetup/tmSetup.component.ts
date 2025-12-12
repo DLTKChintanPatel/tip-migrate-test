@@ -44,9 +44,6 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         super.onInit();
         this.domain.currentSelectedRecord = {};
         this.domain.allAttachmentBarComponent = [];
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
         
     }
     ngOnDestroy(): void {
@@ -329,7 +326,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
             } else {
                 this.dataChanged();
             }
-            if (this.navigationService.getCurrentState().name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
+            if (this.navigationService.getCurrentState().name == '/app/trainingmanagement/tmsetup/tmsetuplist') {
                 this.navToValidationTab();
             }
         } else {

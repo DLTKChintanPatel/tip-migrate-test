@@ -15,12 +15,12 @@
             [adaptiveLayout]="adaptiveLayoutXbarData"
             [zoomAndPan]="zoomAndPanXbar">
             <dxo-title
-            text="{{vari[0].XBAR_CHART}}">
+            text="{{lang().XBAR_CHART}}">
             </dxo-title>
             </dx-chart>
             <div class="pull-right">
                 <div class="row">
-                    <button type="button" class="btn btn-default" id="xbarSigmaZones" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones() ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="xbarSigmaZones" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones() ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                     <button type="button" class="btn btn-default" id="xbarChartExpand" (click)="toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
@@ -39,12 +39,12 @@
                 [barGroupPadding]="0"
             >
             <dxo-title
-            text="{{vari[0].HISTOGRAM_CHART}}">
+            text="{{lang().HISTOGRAM_CHART}}">
             </dxo-title>
             </dx-chart>
             <div class="pull-right">
                 <div class="row">
-                    <label (focus)="helpModalListener(vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:0')" >{{vari[0].CP}}</label>: {{cp()}} <label (focus)="helpModalListener(vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:1')" >{{vari[0].CPK}}</label>: {{cpk()}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                    <label (focus)="helpModalListener(lang().CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:0')" >{{lang().CP}}</label>: {{cp()}} <label (focus)="helpModalListener(lang().CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:1')" >{{lang().CPK}}</label>: {{cpk()}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
             </div>
@@ -64,7 +64,7 @@
             [zoomAndPan]="zoomAndPanXbar"></dx-chart>
             <div class="pull-right">
                 <div class="row">
-                    <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones() ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones() ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                     <button type="button" class="btn btn-primary" id="xbarChartShrink" (click)="toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
@@ -82,12 +82,12 @@
                 [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded"
                 [barGroupPadding]="0"
                 [size]="{height: 650}">
-                <dxo-title text="{{vari[0].HISTOGRAM_CHART}}"></dxo-title>
+                <dxo-title text="{{lang().HISTOGRAM_CHART}}"></dxo-title>
             </dx-chart>
             
             <div class="pull-right">
                 <div class="row">
-                    <label (focus)="helpModalListener(vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:2')" >{{vari[0].CP}}</label>: {{cp()}} <label (focus)="helpModalListener(vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:3')" >{{vari[0].CPK}}</label>: {{cpk()}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                    <label (focus)="helpModalListener(lang().CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:2')" >{{lang().CP}}</label>: {{cp()}} <label (focus)="helpModalListener(lang().CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:3')" >{{lang().CPK}}</label>: {{cpk()}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
             </div>
@@ -106,12 +106,12 @@
             [size]="{height: 650}"
             [zoomAndPan]="zoomAndPanRangeChart">
             <dxo-title
-            text="{{vari[0].RANGE_CHART}}">
+            text="{{lang().RANGE_CHART}}">
             </dxo-title>
             </dx-chart>
             <div class="pull-right">
                 <div class="row">
-                    <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones() ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones() ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                     <button type="button" class="btn btn-primary" id="rangeChartShrink" (click)="toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
@@ -131,7 +131,7 @@
                 [size]="{height: 650}"
                 [zoomAndPan]="zoomAndPanRunChart">
             <dxo-title
-            text="{{vari[0].RUN_CHART}}">
+            text="{{lang().RUN_CHART}}">
             </dxo-title>
             </dx-chart>
             <div class="pull-right">
@@ -156,12 +156,12 @@
             [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeData"
             [zoomAndPan]="zoomAndPanRangeChart">
             <dxo-title
-            text="{{vari[0].RANGE_CHART}}">
+            text="{{lang().RANGE_CHART}}">
             </dxo-title>
             </dx-chart>
             <div class="pull-right">
                 <div class="row">
-                    <button type="button" class="btn btn-default" id="rangeSigmaZones" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones() ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="rangeSigmaZones" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones() ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                     <button type="button" class="btn btn-default" id="rangeChartExpand" (click)="toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
@@ -180,7 +180,7 @@
                 [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunData"
                 [zoomAndPan]="zoomAndPanRunChart">
             <dxo-title
-            text="{{vari[0].RUN_CHART}}">
+            text="{{lang().RUN_CHART}}">
             </dxo-title>
             </dx-chart>
             <div class="pull-right">
@@ -200,38 +200,38 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button id='spcPastResultsDetailsButton1' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsButton1' type="button" class="btn btn-default" data-dismiss="modal">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:4')" >{{vari[0].WORK_ORDER}}</label>: {{selectedPointData().workOrder ? selectedPointData().workOrder : ''}}
+                        <label (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:4')" >{{lang().WORK_ORDER}}</label>: {{selectedPointData().workOrder ? selectedPointData().workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:5')" >{{vari[0].OPERATION_CODE}}</label>: {{selectedPointData().operationCode ? selectedPointData().operationCode : ''}}
+                        <label (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:5')" >{{lang().OPERATION_CODE}}</label>: {{selectedPointData().operationCode ? selectedPointData().operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:6')" >{{vari[0].PART_NUMBER}}</label>: {{selectedPointData().partNumber ? selectedPointData().partNumber : ''}}
+                        <label (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:6')" >{{lang().PART_NUMBER}}</label>: {{selectedPointData().partNumber ? selectedPointData().partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:7')" >{{vari[0].MACHINE}}</label>: {{selectedPointData().machine ? selectedPointData().machine : ''}}
+                        <label (focus)="helpModalListener(lang().MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:7')" >{{lang().MACHINE}}</label>: {{selectedPointData().machine ? selectedPointData().machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedPointData().sessionSn ? selectedPointData().sessionSn : ''}}
+                        <label>{{lang().SESSION_NUMBER}}</label>: {{selectedPointData().sessionSn ? selectedPointData().sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>:
+                        <label>{{lang().INSPECTION_SN}}</label>:
                         @if (selectedPointData().modLinkSn) {
                             <span>
                                 {{selectedPointData().modLinkSn}}
@@ -242,17 +242,17 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:8')" >{{vari[0].REVISION}}</label>: {{selectedPointData().sessionDate ? selectedPointData().sessionDate : ''}}
+                        <label (focus)="helpModalListener(lang().REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:8')" >{{lang().REVISION}}</label>: {{selectedPointData().sessionDate ? selectedPointData().sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedPointData().employee ? selectedPointData().employee : ''}}
+                        <label>{{lang().EMPLOYEE}}</label>: {{selectedPointData().employee ? selectedPointData().employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MEASURE}}</label>: {{selectedPointData().measure != null && selectedPointData().measure != undefined ? selectedPointData().measure : ''}}
+                        <label>{{lang().MEASURE}}</label>: {{selectedPointData().measure != null && selectedPointData().measure != undefined ? selectedPointData().measure : ''}}
                     </div>
                 </div>
             </div>
@@ -266,38 +266,38 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button id='spcPastResultsDetailsButton2' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsButton2' type="button" class="btn btn-default" data-dismiss="modal">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:9')" >{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData().workOrder ? selectedSubgroupData().workOrder : ''}}
+                        <label (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:9')" >{{lang().WORK_ORDER}}</label>: {{selectedSubgroupData().workOrder ? selectedSubgroupData().workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:10')" >{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData().operationCode ? selectedSubgroupData().operationCode : ''}}
+                        <label (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:10')" >{{lang().OPERATION_CODE}}</label>: {{selectedSubgroupData().operationCode ? selectedSubgroupData().operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:11')" >{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData().partNumber ? selectedSubgroupData().partNumber : ''}}
+                        <label (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:11')" >{{lang().PART_NUMBER}}</label>: {{selectedSubgroupData().partNumber ? selectedSubgroupData().partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:12')" >{{vari[0].MACHINE}}</label>: {{selectedSubgroupData().machine ? selectedSubgroupData().machine : ''}}
+                        <label (focus)="helpModalListener(lang().MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:12')" >{{lang().MACHINE}}</label>: {{selectedSubgroupData().machine ? selectedSubgroupData().machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData().sessionSn ? selectedSubgroupData().sessionSn : ''}}
+                        <label>{{lang().SESSION_NUMBER}}</label>: {{selectedSubgroupData().sessionSn ? selectedSubgroupData().sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>:
+                        <label>{{lang().INSPECTION_SN}}</label>:
                         @if (selectedSubgroupData().modLinkSn) {
                             <span>
                                 {{selectedSubgroupData().modLinkSn}}
@@ -308,22 +308,22 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:13')" >{{vari[0].REVISION}}</label>: {{selectedSubgroupData().sessionDate ? selectedSubgroupData().sessionDate : ''}}
+                        <label (focus)="helpModalListener(lang().REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:13')" >{{lang().REVISION}}</label>: {{selectedSubgroupData().sessionDate ? selectedSubgroupData().sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData().employee ? selectedSubgroupData().employee : ''}}
+                        <label>{{lang().EMPLOYEE}}</label>: {{selectedSubgroupData().employee ? selectedSubgroupData().employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].XBAR, 'XBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:14')" >{{vari[0].XBAR}}</label>: {{selectedSubgroupData().xbar != null && selectedSubgroupData().xbar != undefined ? selectedSubgroupData().xbar : ''}}
+                        <label (focus)="helpModalListener(lang().XBAR, 'XBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:14')" >{{lang().XBAR}}</label>: {{selectedSubgroupData().xbar != null && selectedSubgroupData().xbar != undefined ? selectedSubgroupData().xbar : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].XBARBAR, 'XBar_Bar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:15')" >{{vari[0].XBARBAR}}</label>: {{selectedSubgroupData().xbarBar != null && selectedSubgroupData().xbarBar != undefined ? selectedSubgroupData().xbarBar : ''}}
+                        <label (focus)="helpModalListener(lang().XBARBAR, 'XBar_Bar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:15')" >{{lang().XBARBAR}}</label>: {{selectedSubgroupData().xbarBar != null && selectedSubgroupData().xbarBar != undefined ? selectedSubgroupData().xbarBar : ''}}
                     </div>
                 </div>
             </div>
@@ -338,38 +338,38 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button id='spcPastResultsDetailsButton3' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsButton3' type="button" class="btn btn-default" data-dismiss="modal">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:16')" >{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData().workOrder ? selectedSubgroupData().workOrder : ''}}
+                        <label (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:16')" >{{lang().WORK_ORDER}}</label>: {{selectedSubgroupData().workOrder ? selectedSubgroupData().workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:17')" >{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData().operationCode ? selectedSubgroupData().operationCode : ''}}
+                        <label (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:17')" >{{lang().OPERATION_CODE}}</label>: {{selectedSubgroupData().operationCode ? selectedSubgroupData().operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:18')" >{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData().partNumber ? selectedSubgroupData().partNumber : ''}}
+                        <label (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:18')" >{{lang().PART_NUMBER}}</label>: {{selectedSubgroupData().partNumber ? selectedSubgroupData().partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:19')" >{{vari[0].MACHINE}}</label>: {{selectedSubgroupData().machine ? selectedSubgroupData().machine : ''}}
+                        <label (focus)="helpModalListener(lang().MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:19')" >{{lang().MACHINE}}</label>: {{selectedSubgroupData().machine ? selectedSubgroupData().machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData().sessionSn ? selectedSubgroupData().sessionSn : ''}}
+                        <label>{{lang().SESSION_NUMBER}}</label>: {{selectedSubgroupData().sessionSn ? selectedSubgroupData().sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>:
+                        <label>{{lang().INSPECTION_SN}}</label>:
                         @if (selectedSubgroupData().modLinkSn) {
                             <span>
                                 {{selectedSubgroupData().modLinkSn}}
@@ -380,22 +380,22 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:20')" >{{vari[0].REVISION}}</label>: {{selectedSubgroupData().sessionDate ? selectedSubgroupData().sessionDate : ''}}
+                        <label (focus)="helpModalListener(lang().REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:20')" >{{lang().REVISION}}</label>: {{selectedSubgroupData().sessionDate ? selectedSubgroupData().sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData().employee ? selectedSubgroupData().employee : ''}}
+                        <label>{{lang().EMPLOYEE}}</label>: {{selectedSubgroupData().employee ? selectedSubgroupData().employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].RANGE, 'Range_local_SPC', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:21')" >{{vari[0].RANGE}}</label>: {{selectedSubgroupData().range != null && selectedSubgroupData().range != undefined ? selectedSubgroupData().range : ''}}
+                        <label (focus)="helpModalListener(lang().RANGE, 'Range_local_SPC', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:21')" >{{lang().RANGE}}</label>: {{selectedSubgroupData().range != null && selectedSubgroupData().range != undefined ? selectedSubgroupData().range : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label (focus)="helpModalListener(vari[0].label, 'RBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:22')" >{{vari[0].RBAR}}</label>: {{selectedSubgroupData().rbar != null && selectedSubgroupData().rbar != undefined ? selectedSubgroupData().rbar : ''}}
+                        <label (focus)="helpModalListener(lang().label, 'RBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:22')" >{{lang().RBAR}}</label>: {{selectedSubgroupData().rbar != null && selectedSubgroupData().rbar != undefined ? selectedSubgroupData().rbar : ''}}
                     </div>
                 </div>
             </div>

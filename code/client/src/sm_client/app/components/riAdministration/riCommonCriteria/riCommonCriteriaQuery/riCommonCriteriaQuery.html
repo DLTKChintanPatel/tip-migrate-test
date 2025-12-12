@@ -4,13 +4,13 @@
         <div class="col-sm-12 col-md-12">
             <div class="pull-right">
                 <div [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')">
-                    <label>{{vari[0].INCLUDE_CHILD_BU}}</label>
+                    <label>{{lang().INCLUDE_CHILD_BU}}</label>
                     <dx-check-box id='riCommonCriteriaQueryCheckbox1'
                         [(value)]="domain.includeChildBu">
                     </dx-check-box>
                 </div>
-                <button id='riCommonCriteriaQueryButton1' class="btn btn-default" (click)="initializeVariables()">{{ vari[0].CLEAR }}</button>
-                <button id='riCommonCriteriaQueryButton2' class="btn btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='riCommonCriteriaQueryButton1' class="btn btn-default" (click)="initializeVariables()">{{ lang().CLEAR }}</button>
+                <button id='riCommonCriteriaQueryButton2' class="btn btn-primary" (click)="performQuery()">{{ lang().OK }}</button>
             </div>
         </div>
     </div>
@@ -18,87 +18,87 @@
         <div class="col-md-7 col-sm-12" (keyup.enter)="performQuery()">
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].COMMON_CRITERIA_CODE">{{vari[0].COMMON_CRITERIA_CODE}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().COMMON_CRITERIA_CODE">{{lang().COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
                     <input id='riCommonCriteriaQuery1' type="text" class="form-control" [(ngModel)]="domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:0')">
+                    (focus)="helpModalListener(lang().COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:0')">
                     <span (click)="openCommonCriteriaFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
                     <input id='riCommonCriteriaQuery2' type="text" class="form-control" [(ngModel)]="domain.queryObject.critDesc" maxlength="30"  name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:1')" >
+                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:1')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].CLASSIFICATION_CODE">{{vari[0].CLASSIFICATION_CODE}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().CLASSIFICATION_CODE">{{lang().CLASSIFICATION_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
                     <input id='riCommonCriteriaQuery3' type="text" class="form-control" [(ngModel)]="domain.queryObject.classification" maxlength="8" capitalize="true" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:2')" >
+                    (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:2')" >
                     <span (click)="openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_FROM">{{vari[0].DATE_REVISED_FROM}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().DATE_REVISED_FROM">{{lang().DATE_REVISED_FROM}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
                     <tip-date-field
                         inputId="riCommonCriteriaQuery4"
                         className="form-control"
                         [(value)]="domain.queryObject.revisedDateFrom"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:3')">
+                        (onFocusIn)="helpModalListener(lang().DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:3')">
                     </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_TO">{{vari[0].DATE_REVISED_TO}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().DATE_REVISED_TO">{{lang().DATE_REVISED_TO}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
                     <tip-date-field
                         inputId="riCommonCriteriaQuery5"
                         className="form-control"
                         [(value)]="domain.queryObject.revisedDateTo"
-                       (onFocusIn)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:4')">
+                       (onFocusIn)="helpModalListener(lang().DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:4')">
                     </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().REVISED_BY">{{lang().REVISED_BY}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
                     <input id='riCommonCriteriaQuery6' type="text" class="form-control" [(ngModel)]="domain.queryObject.revisedBy" maxlength="8" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:5')" >
+                    (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:5')" >
                     <span (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].SKILL_LEVEL">{{vari[0].SKILL_LEVEL}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().SKILL_LEVEL">{{lang().SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
                     <input id='riCommonCriteriaQuery7' type="text" class="form-control" [(ngModel)]="domain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:6')" >
+                    (focus)="helpModalListener(lang().SKILL_LEVEL, 'Skill_Level', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:6')" >
                     <span (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].ACCOUNTABILITY_TYPE">{{vari[0].ACCOUNTABILITY_TYPE}}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().ACCOUNTABILITY_TYPE">{{lang().ACCOUNTABILITY_TYPE}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <span>
                         <select id='riCommonCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
-                        (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:7')" >
+                        (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:7')" >
                             <option *ngFor="let select of accountabilityArray" [value]="select">{{select}}</option>
                         </select> 
                     </span>
@@ -106,11 +106,11 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DEVICE_ID">{{ vari[0].DEVICE_ID }}</label>
+                    <label class="wrap-lablel" style="float: right;" [attr.title]="lang().DEVICE_ID">{{ lang().DEVICE_ID }}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
                     <input id='riCommonCriteriaQuery8' type="text" class="form-control" [(ngModel)]="domain.queryObject.machineDataDeviceId" maxlength="30"  name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DEVICE_ID, 'DEVICE_ID', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:8')" >
+                    (focus)="helpModalListener(lang().DEVICE_ID, 'DEVICE_ID', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:8')" >
                 </div>
             </div>
         </div>
@@ -118,26 +118,26 @@
 </div>
 
 <tip-common-criteria-find-form 
-    [lang]="vari[0]" 
+    [lang]="lang()" 
     *ngIf="commonCriteriaFindFormComponent.componentLoaded" 
     (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
 </tip-common-criteria-find-form>
 
 <tip-login-id-find-form 
     *ngIf="loginIdFindFormComponent.componentLoaded" 
-    [lang]="vari[0]"
+    [lang]="lang()"
     (onOkClicked)="loginIdFindFormGridClickOK($event)">
 </tip-login-id-find-form>
 
 <tip-skill-level-find-form 
     *ngIf="skillLevelFindFormComponent.componentLoaded" 
-    [lang]="vari[0]"
+    [lang]="lang()"
     [moduleType]="'RI'"
     (onOkClicked)="skillLevelFindFormGridClickOK($event)">
 </tip-skill-level-find-form>
 
 <tip-criteria-class-code-find-form 
     *ngIf="criteriaClassCodeFindFormComponent.componentLoaded"
-    [lang]="vari[0]"  
+    [lang]="lang()"  
     (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)">
 </tip-criteria-class-code-find-form>

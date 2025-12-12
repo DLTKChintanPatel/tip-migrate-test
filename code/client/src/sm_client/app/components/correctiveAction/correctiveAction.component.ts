@@ -329,7 +329,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
 	reverseCa() {
 		if (this.isEditingRecord()) {
-			this.tipSharedService.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+			this.tipSharedService.messageDialogBoxService.show(this.lang().SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return;
 		}
 		this.documentReversalCaStatus = this.targetCaStatusForPage();
@@ -349,7 +349,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.reverseComments = comments;
         if ( this.domain.getCaData().caTypes && this.domain.getCaData()?.caTypes?.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getCaData()?.caTypes?.forceReverseComment === 'T' && comments.trim() === '' ) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         // $('#documentReversalComments').focus();
                     }, 0);
@@ -394,7 +394,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     if (data.message == 'ASSIGN_LOGIN') {
                         this.domain.dispatchEvent('OPEN_FORCE_LOGIN_MODAL', data.loginIdList);
                     } else {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
@@ -418,7 +418,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         };
                         this.correctiveActionService.getCaRecord(params1).subscribe(data1 => {
                             if (data1?.message) {
-                                let warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
+                                let warningMessage = this.lang()[data1.message] ? this.lang()[data1.message] : data1.message;
                                 this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.setCaData(data1);
@@ -566,7 +566,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+            this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.domain.headerInfo?.caWhoResp,
                 businessUnit: this.userData.businessUnit
@@ -577,7 +577,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+            this.showInfoDrillDown(this.lang().REVISED_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.domain.headerInfo.caWhoResp,
                 businessUnit: this.userData.businessUnit
@@ -874,7 +874,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             };
             this.correctiveActionService.getCaSubscriptionList(params).subscribe(data => {
                 if (data?.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     showModal('#warningMessCa');
                 } else {
                     this.caSubscriptionGridData = data?.subscriptions;
@@ -888,7 +888,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     getCaSubscriptionGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caSubscriptionGridContainer);
         let self = this;
-        gridConfig.columns = this.correctiveActionService.getCaSubscriptionGridColumns( this.vari[0], this.subscriptionIdentifiers );
+        gridConfig.columns = this.correctiveActionService.getCaSubscriptionGridColumns( this.lang(), this.subscriptionIdentifiers );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
@@ -1278,7 +1278,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
             /**for (let row of this.caSubscriptionGridData) {
                 if (row.loginId === this.userData.loginId) {
-                    this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA;
+                    this.warningMessage = this.lang().DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA;
                     angular.element('#warningMessCa').modal('show');
                     return;
                 }
@@ -1313,7 +1313,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 };
                 this.correctiveActionService.deleteCaSubscriptionRelation(params).subscribe(data => {
                     if (data?.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessCa');
                         return;
                     } else {
@@ -1344,7 +1344,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 };
                 this.correctiveActionService.saveCaSubscriptionRelation(params).subscribe(data => {
                     if (data?.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.getFocusOnEditedLoginId();
                         });
@@ -1371,7 +1371,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 };
                 this.correctiveActionService.updateCaSubscriptionRelation(params).subscribe(data => {
                     if (data?.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.getFocusOnEditedLoginId();
                         });
@@ -1391,7 +1391,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 });
             }
         } else if (this.caSubscriptionModified && !this.caSubscriptionModifiedRow.loginId) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
+            this.warningMessage = this.lang().PLEASE_ENTER_LOGIN_ID;
             this.okAction = () => {
                 let rows = this.getFilteredCaSubscriptionData();
                 hideModal('#warningMessCa');
@@ -1442,7 +1442,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         };
         this.correctiveActionService.getCaSubscriptionList(params).subscribe(data => {
             if (data?.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 showModal('#warningMessCa');
             } else {
                 if (data?.subscriptions && data.subscriptions.length > 0) {
@@ -1583,7 +1583,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             if (message.indexOf("exception") >= 0) {
                 this.warningMessage = message;
             } else {
-                this.warningMessage = this.vari[0][message];
+                this.warningMessage = this.lang()[message];
             }
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -1616,17 +1616,17 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
         if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){
             if(dateAndAssgnToList.length > 0){
-                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ": "
+                validationMessage +=  this.lang().DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ": "
                                       + dateAndAssgnToList.toString() + "\n";
             }
 
             if(assignToList.length > 0){
-                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                      + assignToList.toString() + "\n";
             }
 
             if(dateList.length > 0 ){
-                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
                                      + dateList.toString() + "\n";
             }
         }
@@ -1646,7 +1646,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
      hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.correctiveaction.calist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/correctiveaction/calist';
     }
 
     navigationClicked(data: TipNavigationEvent): void {

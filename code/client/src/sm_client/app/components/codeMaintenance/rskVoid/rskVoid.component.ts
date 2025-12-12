@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class RskVoid extends BaseComponentController implements OnInit, OnDestroy{
     rskVoidService: RskVoidService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class RskVoid extends BaseComponentController implements OnInit, OnDestro
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.rskVoidService = rskVoidService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

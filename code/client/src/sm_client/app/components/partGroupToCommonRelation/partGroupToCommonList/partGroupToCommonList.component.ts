@@ -31,7 +31,6 @@ export class PartGroupToCommonList extends BaseComponentController implements On
     domain : PartGroupToCommonRelationDomain;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GPartGroup> = {};
 
     partGroupToCommonListGridConfig: TipGridConfig<any>;
@@ -54,7 +53,6 @@ export class PartGroupToCommonList extends BaseComponentController implements On
         this.domain = partGroupToCommonRelationDomain;
        // this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
        // this.queryButton = false;
        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER;
        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME;
@@ -73,7 +71,7 @@ export class PartGroupToCommonList extends BaseComponentController implements On
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GPartGroup, PartGroupToCommonRelDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.partGroupToCommonListService.getListGridColumns(this.vari[0]), 
+            this.partGroupToCommonListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

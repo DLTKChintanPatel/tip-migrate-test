@@ -536,7 +536,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
 
     getApprovalsGridConfig(): TipGridConfig<RskAppr> {
         let gridConfig: TipGridConfig<RskAppr> = GridComponent.getGridDefaultConfig(this.rskApprovalsGridContainer);
-        gridConfig.columns = this.rskApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.rskApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
             "mode": 'multiple'

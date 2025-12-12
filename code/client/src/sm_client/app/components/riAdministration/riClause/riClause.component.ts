@@ -31,7 +31,6 @@ import { FormsModule } from '@angular/forms';
 export class RiClause extends BaseComponentController implements OnInit, OnDestroy{
     riClauseService: RiClauseService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -47,7 +46,6 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riClauseService = riClauseService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -61,8 +59,8 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().CLAUSE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -85,7 +83,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CLAUSE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

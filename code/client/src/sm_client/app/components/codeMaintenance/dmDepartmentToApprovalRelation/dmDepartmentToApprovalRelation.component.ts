@@ -19,7 +19,6 @@ import { Router } from '@angular/router';
   ]
   })
 export class DmDepartmentToApprovalRelation extends BaseComponentController {
-    vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -28,7 +27,6 @@ export class DmDepartmentToApprovalRelation extends BaseComponentController {
         super("dmDepartmentToApprovalRelation", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService, router);
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

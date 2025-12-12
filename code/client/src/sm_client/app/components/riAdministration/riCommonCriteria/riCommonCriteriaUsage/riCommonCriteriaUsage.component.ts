@@ -74,11 +74,6 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         this.partGroupListExpanded = false;
         this.clauseCodeListExpanded = false;
         
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-            } );
-        }
         this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.loadListData();
         })
@@ -124,7 +119,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
 
     getGridConfig(gridHelper: GridHelper, gridContainer: string, serviceFunctoinForColumns: Function): TipGridConfig<RiCommonCritUsageResponse> {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer) //Load default config from Grid Component
-        gridConfig.columns = serviceFunctoinForColumns( this.vari[0] );
+        gridConfig.columns = serviceFunctoinForColumns( this.lang() );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );

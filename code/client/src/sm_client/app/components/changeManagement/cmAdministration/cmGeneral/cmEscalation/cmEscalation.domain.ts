@@ -36,7 +36,7 @@ export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CMfrmCmEscalation1134';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cmescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/cmescalation", "RESULT");
         this.clear();
     }
 

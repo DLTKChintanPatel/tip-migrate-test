@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{vari[0].VOID_APQ}} &nbsp;&nbsp; {{domain.currentSelectedRecord()?.apqnumber}}</h4>
+            <h4>{{lang().VOID_APQ}} &nbsp;&nbsp; {{domain.currentSelectedRecord()?.apqnumber}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -17,19 +17,18 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="apqVoidQuery" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" routerLink="/app/apqvoid/apqvoidquery" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                <a id="apqVoidQuery" attr.title={{lang().QUERY}} class="inner_tab wrap-lablel" routerLink="/app/apqvoid/apqvoidquery" aria-controls="tab_disposition" role="tab">
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="apqVoidList" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" routerLink="/app/apqvoid/apqvoidlist" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                <a id="apqVoidList" attr.title={{lang().LIST}} class="inner_tab wrap-lablel" routerLink="/app/apqvoid/apqvoidlist" aria-controls="tab_disposition" role="tab">
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="apqVoidForm" attr.title={{vari[0].FORM_VIEW}} class="inner_tab wrap-lablel" routerLink="/app/apqvoid/apqvoidform" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].FORM_VIEW}}
-                </a>
+                <a id="apqVoidForm" attr.title={{lang().FORM_VIEW}} class="inner_tab wrap-lablel" routerLink="/app/apqvoid/apqvoidform" aria-controls="tab_disposition" role="tab">
+                    {{lang().FORM_VIEW}}
             </li>
         </ul>
         <router-outlet></router-outlet>

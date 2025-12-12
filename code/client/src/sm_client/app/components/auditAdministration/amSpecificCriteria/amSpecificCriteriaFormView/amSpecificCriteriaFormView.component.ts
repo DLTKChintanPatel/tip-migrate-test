@@ -53,7 +53,6 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     angularDataService: AngularDataService;
     domain: AmSpecificCriteriaDomain;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
@@ -119,7 +118,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.amSpecificCriteriaFormViewService.getAmCriteriaDropDownInfo()
             .subscribe( data =>{
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     Promise.resolve(false);
                 } else {
@@ -229,13 +228,13 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     validationCheck() {
         if (!this.domain.record.critCode || !this.domain.record.critCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('critCode');
             });
             return true;
         }
         if (!this.domain.record.auditType && !this.domain.record.partNumber && !this.domain.record.supplier && !this.domain.record.location && !this.domain.record.processCode) {
-            this.messageDialogBoxService.show(this.vari[0].INVALID_CRITERIA_HEADER, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().INVALID_CRITERIA_HEADER, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
@@ -272,7 +271,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                     warningMessage = warningMessage.replace('%1%', 'Specific Criteria Code');
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
@@ -300,7 +299,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.amSpecificCriteriaFormViewService.getMemo( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setInstructionElement(data?.memoHtml);
@@ -329,7 +328,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.amSpecificCriteriaFormViewService.getAmSpecificCriteriaHistory( params )
                 .subscribe( data =>{
                     if ( data.message ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         showModal('#amSpecificCriteriaAuditTrailModal');
@@ -343,7 +342,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridHistoryContainer);
-        gridConfig.columns = this.amSpecificCriteriaFormViewService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.amSpecificCriteriaFormViewService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -415,7 +414,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

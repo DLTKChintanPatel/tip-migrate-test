@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild , input} from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -23,7 +23,7 @@ type NameValue = {
   ]
 })
 export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
-  @Input() vari: any;
+  lang = input<any>();
   @Input() attachments: ExtendedTipAttachment[]
   @Input() uniqueId: string;
   @Output() onOpen = new EventEmitter<any>()
@@ -64,23 +64,23 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
     this.listVisible = false;
     this.dmModalData = [
       {
-        "name": this.vari[0].DM_NUMBER,
+        "name": this.lang().DM_NUMBER,
         "value": attachment.dmsn
       },
       {
-        "name": this.vari[0].DM_REVISION,
+        "name": this.lang().DM_REVISION,
         "value": attachment.docRev
       },
       {
-        "name": this.vari[0].DOCUMENT_REVISION,
+        "name": this.lang().DOCUMENT_REVISION,
         "value": attachment.documentRevision
       },
       {
-        "name": this.vari[0].TITLE,
+        "name": this.lang().TITLE,
         "value": attachment.docTitle
       },
       {
-        "name": this.vari[0].IDENTIFIER,
+        "name": this.lang().IDENTIFIER,
         "value": attachment.documentIdentifier
       }];
 

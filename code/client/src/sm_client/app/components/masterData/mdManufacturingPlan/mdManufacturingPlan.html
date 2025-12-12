@@ -3,11 +3,11 @@
     <div class="row">
         <div class="col-md-6">
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px"
-                attr.title="{{vari[0].MANUFACTURING_PLAN}}">{{vari[0].MANUFACTURING_PLAN}}</label>
+                attr.title="{{lang().MANUFACTURING_PLAN}}">{{lang().MANUFACTURING_PLAN}}</label>
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button id='mdManufacturingPlanButton1' class="btn" attr.title="{{vari[0].PRINT_MANUFACTURING_PLAN}}" 
+                <button id='mdManufacturingPlanButton1' class="btn" attr.title="{{lang().PRINT_MANUFACTURING_PLAN}}" 
                     (click)="printMfgPlanReport()" [disabled]="!domain.currentSelectedRecord?.planNumber || !domain.currentSelectedRecord?.planRevision">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
@@ -18,87 +18,87 @@
                         <i class="fa fa-lock fa-lg"></i>
                 </button>
                 <button id='lockRecordBtn' 
-                    class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                    class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" 
                     [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && planAccessType == 'E'" 
                     [disabled] = "isNullOrEmpty(domain.currentSelectedRecord)">
                         <i class="fa fa-unlock fa-lg"></i>
                 </button> 
-                <button id='mdManufacturingPlanButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrev()"
+                <button id='mdManufacturingPlanButton2' class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="!allowPrev()"
                     (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton3' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()"
+                <button id='mdManufacturingPlanButton3' class="btn" attr.title="{{lang().BACK}}" [disabled]="!allowPrev()"
                     (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton4' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()"
+                <button id='mdManufacturingPlanButton4' class="btn" attr.title="{{lang().FORWARD}}" [disabled]="!allowNext()"
                     (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton5' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNext()"
+                <button id='mdManufacturingPlanButton5' class="btn" attr.title="{{lang().END}}" [disabled]="!allowNext()"
                     (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton6' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='mdManufacturingPlanButton6' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="isRecordChanged() || !(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E')"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (click)="addNewRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton7' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='mdManufacturingPlanButton7' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="isRecordChanged() || !(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E') || isRecordLocked()"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (click)="openDeleteConfirmModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton8' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='mdManufacturingPlanButton8' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!isRecordChanged() || domain.isScreenReadOnly"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (click)="saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton9' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='mdManufacturingPlanButton9' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!isRecordChanged() || domain.isScreenReadOnly"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (mousedown)="cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton10' class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}"
+                <button id='mdManufacturingPlanButton10' class="btn" attr.title="{{lang().AUDIT_HISTORY}}"
                     [disabled]="domain.isScreenReadOnly || !isPlanTabActive()" [hidden]="domain.currentSelectedRecord?.rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                     (click)="openAuditHistory()"> 
                     <i class="fa fa-history noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanButton11' class="btn btn-primary" title="{{vari[0].REACTIVATE}}"
+                <button id='mdManufacturingPlanButton11' class="btn btn-primary" title="{{lang().REACTIVATE}}"
                     [disabled]="!(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E') || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     [hidden]="domain.hideReactiveBtn"
-                    (click)="deleteOrReactivateManufacturingPlanButtonClicked('A')">{{ vari[0].REACTIVATE }}</button>
+                    (click)="deleteOrReactivateManufacturingPlanButtonClicked('A')">{{ lang().REACTIVATE }}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6">
-            <button id='mdManufacturingPlanButton12' class="btn btn-primary" attr.title="{{vari[0].UPDATE_PLAN}}" [disabled]="!canUpdatePlan()"
-                (click)="updatePlanClick()">{{vari[0].UPDATE_PLAN}}</button>
-            <button id='mdManufacturingPlanButton13' class="btn btn-primary" attr.title="{{vari[0].CANCEL_PLAN_REVISION}}"
+            <button id='mdManufacturingPlanButton12' class="btn btn-primary" attr.title="{{lang().UPDATE_PLAN}}" [disabled]="!canUpdatePlan()"
+                (click)="updatePlanClick()">{{lang().UPDATE_PLAN}}</button>
+            <button id='mdManufacturingPlanButton13' class="btn btn-primary" attr.title="{{lang().CANCEL_PLAN_REVISION}}"
                 (mousedown)="cancelPlanRevision()"
-                [disabled]="disabledCancelPlanRivision()">{{vari[0].CANCEL_PLAN_REVISION}}</button>
-            <button id='mdManufacturingPlanButton14' class="btn btn-primary" attr.title="{{vari[0].APPLY_PRIOR_RELEASED_PLAN}}"
+                [disabled]="disabledCancelPlanRivision()">{{lang().CANCEL_PLAN_REVISION}}</button>
+            <button id='mdManufacturingPlanButton14' class="btn btn-primary" attr.title="{{lang().APPLY_PRIOR_RELEASED_PLAN}}"
                 (click)="applyPriorReleasedPlan()"
-                [disabled]="disabledPriorReleasedPlan()">{{vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
+                [disabled]="disabledPriorReleasedPlan()">{{lang().APPLY_PRIOR_RELEASED_PLAN}}</button>
         </div>
         <div class="col-md-6" style="padding-top: 20px">
             <!-- (onValueChanged)="recordChanged()" -->
             <dx-check-box id='mdManufacturingPlanCheckbox1'  [disabled]="disabledPriorReleasedPlanCheckbox()"
                 [(ngModel)]="domain.currentSelectedRecord.priorPlanOnHoldValue" (onValueChanged)="checkBoxToggled($event)" (ngModelChange)="recordChanged()"></dx-check-box>
-            <label class="wrap-lablel" attr.title="{{vari[0].PLACE_PRIOR_RELEASE_ON_HOLD}}">{{vari[0].PLACE_PRIOR_RELEASE_ON_HOLD}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().PLACE_PRIOR_RELEASE_ON_HOLD}}">{{lang().PLACE_PRIOR_RELEASE_ON_HOLD}}</label>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().PLAN_NUMBER}}">{{lang().PLAN_NUMBER}}</label>
             <input id='mdManufacturingPlan1' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.planNumber"
-                readonly  (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:0')" >
+                readonly  (focus)="helpModalListener(lang().PLAN_NUMBER, 'PLAN_NUMBER', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:0')" >
         </div>
         <div class="col-md-3">
             <div class="row">
                 <div class="col-md-6">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ROUTING_NUMBER}}">{{lang().ROUTING_NUMBER}}</label>
                     <input id="mfgRouteNumber" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.routeNumber"
                         validate-number="true"
                         oninput="makeValidFloatingPointData(this, '10', '0')"
@@ -109,46 +109,46 @@
                         <!--  -->
                 </div>
                 <div class="col-md-6">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label><!-- TFS-2506384: Changed from MRP_REVISION --><span class="required">*</span>
+                    <label class="wrap-lablel" attr.title="{{lang().ROUTING_REVISION}}">{{lang().ROUTING_REVISION}}</label><!-- TFS-2506384: Changed from MRP_REVISION --><span class="required">*</span>
                     <input id='mdManufacturingPlan2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.routingRevision" capitalize="true"
                         [disabled]="disableRoutingRevisionField()" (change)="recordChanged()" maxlength="20"
-                        (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" ><!-- TFS-2506384: Changed from mrpRouteRev, MRP_REVISION and MRP_Revision; uses disableRoutingRevisionField() for DELTEK-specific logic -->
+                        (focus)="helpModalListener(lang().ROUTING_REVISION, 'Routing_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" ><!-- TFS-2506384: Changed from mrpRouteRev, MRP_REVISION and MRP_Revision; uses disableRoutingRevisionField() for DELTEK-specific logic -->
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().PLAN_REVISION}}">{{lang().PLAN_REVISION}}</label>
             <input id='mdManufacturingPlan3' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.planRevision" readonly
-            (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:2')" >
+            (focus)="helpModalListener(lang().PLAN_REVISION, 'PLAN_REVISION', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:2')" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel"
-                attr.title="{{vari[0].PLAN_APPROVAL_STATUS}}">{{vari[0].PLAN_APPROVAL_STATUS}}</label>
+                attr.title="{{lang().PLAN_APPROVAL_STATUS}}">{{lang().PLAN_APPROVAL_STATUS}}</label>
             <input id='mdManufacturingPlan4' type="text" class="form-control input-sm"
                 [(ngModel)]="domain.currentSelectedRecord.planApprovalStatus" readonly
-                (focus)="helpModalListener(vari[0].PLAN_APPROVAL_STATUS, 'PLAN_APPROVAL_STATUS', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:3')" >
+                (focus)="helpModalListener(lang().PLAN_APPROVAL_STATUS, 'PLAN_APPROVAL_STATUS', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:3')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
             <input id='mdManufacturingPlan5' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partNumber"
-                readonly  (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:4')" >
+                readonly  (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:4')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().ALTERNATE}}">{{lang().ALTERNATE}}</label>
             <input id='mdManufacturingPlan6' type="text" maxlength = "60" class="form-control input-sm" (change)="recordChanged()" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="disableMfgPlanHeaderSelectedFields()"
-            (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:5')" >
+            (focus)="helpModalListener(lang().ALTERNATE, 'Alternate_Routing', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:5')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().DESCRIPTION}}">{{lang().DESCRIPTION}}</label>
             <input id='mdManufacturingPlan7' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partDesc"
-                readonly (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:6')" >
+                readonly (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:6')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].PART_REVISION}}">{{vari[0].PART_REVISION}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().PART_REVISION}}">{{lang().PART_REVISION}}</label>
             <input id='mdManufacturingPlan8' type="text" class="form-control input-sm" maxlength = "20" [(ngModel)]="domain.currentSelectedRecord.partRevision"
-                readonly  (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:7')" >
+                readonly  (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:7')" >
         </div>
     </div>
 </div>
@@ -158,57 +158,57 @@
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="list" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel"
+                    <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanlist']" aria-controls=""
-                        role="tab"> {{vari[0].LIST}} </a>
+                        role="tab"> {{lang().LIST}} </a>
                 </li>
                 <li id="plan" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_0" attr.title="{{vari[0].PLAN}}" class="inner_tab wrap-lablel"
+                    <a id="tab_0" attr.title="{{lang().PLAN}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']" aria-controls=""
-                        role="tab"> {{vari[0].PLAN}} </a>
+                        role="tab"> {{lang().PLAN}} </a>
                 </li>
                 <li id="planApproval" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_2" attr.title="{{vari[0].PLAN_APPROVAL}}" class="inner_tab wrap-lablel"
+                    <a id="tab_2" attr.title="{{lang().PLAN_APPROVAL}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanapproval']" aria-controls=""
-                        role="tab"> {{vari[0].PLAN_APPROVAL}} </a>
+                        role="tab"> {{lang().PLAN_APPROVAL}} </a>
                 </li>
                 <li id="routing" role="presentation"  routerLinkActive="active" style="max-width:18em" [hidden]="hideRoutingTab">
                     <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
-                        attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
-                        aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
+                        attr.title="{{lang().ROUTING}}" class="inner_tab wrap-lablel"
+                        aria-controls="" role="tab"> {{lang().ROUTING}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null && domain.currentSelectedRecord.routeCode != null" id="tab_3"
-                        attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
+                        attr.title="{{lang().ROUTING}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep']"
-                        aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
+                        aria-controls="" role="tab"> {{lang().ROUTING}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null && domain.currentSelectedRecord.routeCode == null" id="tab_3"
-                        attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
+                        attr.title="{{lang().ROUTING}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute']"
-                        aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
+                        aria-controls="" role="tab"> {{lang().ROUTING}} </a>
 
                 </li>
                 <!-- uiSrefActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.**'}" -->
                 <li id="operationCode" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
-                        attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
-                        aria-controls="" role="tab"> {{vari[0].OPERATION_CODE}} </a>
+                        attr.title="{{lang().OPERATION_CODE}}" class="inner_tab wrap-lablel"
+                        aria-controls="" role="tab"> {{lang().OPERATION_CODE}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null" id="tab_3"
-                        attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
+                        attr.title="{{lang().OPERATION_CODE}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist']"
                         [queryParams]="{accessType: planAccessType}"
-                        aria-controls="" role="tab"> {{vari[0].OPERATION_CODE}}</a>
+                        aria-controls="" role="tab"> {{lang().OPERATION_CODE}}</a>
                 </li>
                 <!-- uiSrefActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.**'}" -->
                 <li id="specificInstructions" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
-                        attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
-                        aria-controls="" role="tab"> {{vari[0].SPECIFIC_INSTRUCTIONS}} </a>
+                        attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
+                        aria-controls="" role="tab"> {{lang().SPECIFIC_INSTRUCTIONS}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null" id="tab_3"
-                        attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
+                        attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist']"
-                        aria-controls="" role="tab"> {{vari[0].SPECIFIC_INSTRUCTIONS}} </a>
+                        aria-controls="" role="tab"> {{lang().SPECIFIC_INSTRUCTIONS}} </a>
                 </li>
             </ul>
         </div>
@@ -219,10 +219,10 @@
     <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>{{vari[0].MFG_PLAN_REPORT}}</h3>
+                <h3>{{lang().MFG_PLAN_REPORT}}</h3>
                 <div class="pull-right">
-                    <button id='mdManufacturingPlanButton15' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (mousedown)="cancelTravelerReport()">{{vari[0].CANCEL}}</button>
-                    <button id='mdManufacturingPlanButton16' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="downloadManufacturingPlanReport()">{{vari[0].OK}}</button>
+                    <button id='mdManufacturingPlanButton15' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (mousedown)="cancelTravelerReport()">{{lang().CANCEL}}</button>
+                    <button id='mdManufacturingPlanButton16' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="downloadManufacturingPlanReport()">{{lang().OK}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -230,58 +230,58 @@
                     <div class="col-md-4">
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                             <label >{{vari[0].SELECT_SELECTION_FOR_REPORT}}</label>
+                             <label >{{lang().SELECT_SELECTION_FOR_REPORT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan9' type="checkbox" [(ngModel)]="printPlanHeader"/>
-                                <label>{{vari[0].PLAN_HEADER}}</label>
+                                <label>{{lang().PLAN_HEADER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan10' type="checkbox" [(ngModel)]="printSumPlanApprovals"/>
-                                <label>{{vari[0].SUMMARY_PLAN_APPROVALS}}</label>
+                                <label>{{lang().SUMMARY_PLAN_APPROVALS}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan11' type="checkbox" [(ngModel)]="printPlanApprovals"/>
-                                <label>{{vari[0].PLAN_APPROVALS_DETAIL}}</label>
+                                <label>{{lang().PLAN_APPROVALS_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan12' type="checkbox" [(ngModel)]="printSumRoutingList"/>
-                                <label>{{vari[0].SUM_ROUTING_LIST}}</label>
+                                <label>{{lang().SUM_ROUTING_LIST}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan13' type="checkbox" [(ngModel)]="printRoutingDetail"/>
-                                <label>{{vari[0].ROUTING_DETAIL}}</label>
+                                <label>{{lang().ROUTING_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan14' type="checkbox" [(ngModel)]="printOpCodeDetail"/>
-                                <label>{{vari[0].OP_CODE_DETAIL}}</label>
+                                <label>{{lang().OP_CODE_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <input id='mdManufacturingPlan15' type="checkbox" [(ngModel)]="printSpecificInsDetail"/>
-                                <label>{{vari[0].SPECIFIC_INS_DETAIL}}</label>
+                                <label>{{lang().SPECIFIC_INS_DETAIL}}</label>
                             </div>
                         </div> 
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].CNG_MANGMNT_PRIOR_REPORT_REVIEW}}">{{vari[0].CNG_MANGMNT_PRIOR_REPORT_REVIEW}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().CNG_MANGMNT_PRIOR_REPORT_REVIEW}}">{{lang().CNG_MANGMNT_PRIOR_REPORT_REVIEW}}</legend>
                                 <div class="equal-margin has-feedback">
                                     <input id='mdManufacturingPlan16' [disabled] = "!(domain.currentSelectedRecord.planRevision > 1)" type="checkbox" [(ngModel)]="isWasReport" (change) = "isWasButtonToggled()"/>
-                                    <label>{{vari[0].IS_WAS_REPORT}}</label>
+                                    <label>{{lang().IS_WAS_REPORT}}</label>
                                 </div>
                             </fieldset>
                             </div>
@@ -289,28 +289,28 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].OPTIONS}}">{{vari[0].OPTIONS}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().OPTIONS}}">{{lang().OPTIONS}}</legend>
                                 <div class="equal-margin has-feedback">
                                     <input id='mdManufacturingPlan17' type="checkbox" [(ngModel)]="domain.includeAttachments" (change)="attachmentValueChanged()"/>
-                                    <label>{{vari[0].INCLUDE_RELATED_ATTACHMENTS}}</label>
+                                    <label>{{lang().INCLUDE_RELATED_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="equal-margin has-feedback">
                                     <input id='mdManufacturingPlan18' type="checkbox" [(ngModel)]="domain.includeGraphicImage" (change)="graphicImageValueChanged()"/>
-                                    <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                    <label>{{lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
                                 </div>
                             </fieldset>
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-8">
-                        <label>{{vari[0].SELECT_STEPS_TO_INCLUDE_IN_THE_REPORT}}</label>
+                        <label>{{lang().SELECT_STEPS_TO_INCLUDE_IN_THE_REPORT}}</label>
                         <div class="col-sm-12">
                                 <tip-grid #mfgPlanReportGrid
                                 [gridContainer]="domain.mfgPlanReportOpStepGridContainer" 
                                 [gridConfig]="domain.mfgPlanReportGridConfig" 
                                 [results]="domain.mfgPlanReportOpStepGridData" 
                                 [stateGenericName]="domain.mfgPlanReportOpStepGridGenericName"
-                                [lang]="vari[0]"
+                                [lang]="lang()"
                                 >
                             </tip-grid> 
                         </div>
@@ -322,5 +322,5 @@
 </div>
 
 <tip-work-order-find-form #workorderfindform
-    [lang]="vari[0]" (onOkClickedMultiple)="selectWorkOrderFind($event)">
+    [lang]="lang()" (onOkClickedMultiple)="selectWorkOrderFind($event)">
 </tip-work-order-find-form>

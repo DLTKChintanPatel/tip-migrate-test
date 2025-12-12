@@ -4,29 +4,29 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vari[0].PART_CRITICALITY_CODE}}</label>
+                    <label>{{lang().PART_CRITICALITY_CODE}}</label>
                     <input id='partCriticalityCodeQuery1' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'f2471078e4f72d0ccbd3e1840632af78b2e8f739f1a48ebaed95d8be1a18be3b:0')" />
+                    (focus)="helpModalListener(lang().PART_CRITICALITY_CODE, 'Part_Criticality', 'f2471078e4f72d0ccbd3e1840632af78b2e8f739f1a48ebaed95d8be1a18be3b:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <label>{{lang().DESCRIPTION}}</label>
                     <input id='partCriticalityCodeQuery2' type="text" class="form-control" maxlength="40" [(ngModel)]="domain.query.partCriticalityDesc" name="partCriticalityDesc" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f2471078e4f72d0ccbd3e1840632af78b2e8f739f1a48ebaed95d8be1a18be3b:1')" />
+                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'f2471078e4f72d0ccbd3e1840632af78b2e8f739f1a48ebaed95d8be1a18be3b:1')" />
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='partCriticalityCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.query.usingChildren"></dx-check-box>
+                    <dx-check-box id='partCriticalityCodeQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.query.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box id='partCriticalityCodeQueryCheckbox2' [(value)]="domain.query.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='partCriticalityCodeQueryCheckbox2' [(value)]="domain.query.active" text={{lang().ACTIVE}}></dx-check-box>
                 </label>
-                <button id='partCriticalityCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='partCriticalityCodeQueryButton2' class="btn btn-md btn-primary" (click)="query()">{{vari[0].OK}}</button>
+                <button id='partCriticalityCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='partCriticalityCodeQueryButton2' class="btn btn-md btn-primary" (click)="query()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

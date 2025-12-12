@@ -2,11 +2,11 @@
     <div class="row">
         <div class="col-md-8 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].DELTEK_INTERFACE}}">{{vari[0].DELTEK_INTERFACE}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().DELTEK_INTERFACE}}">{{lang().DELTEK_INTERFACE}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>
-                            {{vari[0].CONTROL_SERIAL_LOT_ASSIGNMENT_AT}}
+                            {{lang().CONTROL_SERIAL_LOT_ASSIGNMENT_AT}}
                             <select id="interfaceCtrlSerialAssignment" class="form-control"
                                 [(ngModel)]="domain.currentBuRecord.serialLotAssignmentAt" (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly">
@@ -16,22 +16,22 @@
                     </div>
                 </div>
                      <legend class="scheduler-border"
-                         attr.title="{{vari[0].COSTPOINT_ORDER_PAYMENT_DISPOSITION}}">
-                         {{vari[0].COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</legend>
+                         attr.title="{{lang().COSTPOINT_ORDER_PAYMENT_DISPOSITION}}">
+                         {{lang().COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</legend>
                      <div class="row margin-btn-rows">
                          <div class="col-sm-12">
                              <label>
                                  <input id="interfaceUsePaymentDispReceiptNC" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
                                      [(ngModel)]="domain.currentBuRecord.useCauseCodePaymentDisp" tipTrueFalseValue trueValue="T"
                                      falseValue="F">
-                                 {{vari[0].USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS}}
+                                 {{lang().USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS}}
                              </label>
                          </div>
                      </div>
                      <div class="row margin-btn-rows">
                          <div class="col-md-12">
                              <label>
-                                 {{vari[0].DEFAULT_PAYMENT_DISPOSITION}}
+                                 {{lang().DEFAULT_PAYMENT_DISPOSITION}}
                                  <select id="interfaceDefaultPaymentDisp" class="form-control"
                                      [(ngModel)]="domain.currentBuRecord.costpointDisposition"
                                      (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly" > 
@@ -43,7 +43,7 @@
                      <div class="row margin-btn-rows">
                          <div class="col-md-12">
                              <label>
-                                 {{vari[0].PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST}}
+                                 {{lang().PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST}}
                                  <select id="interfacePaymentDispDestroyed" class="form-control" 
                                      [(ngModel)]="domain.currentBuRecord.costpointDitPaymentDisp"
                                      (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly">
