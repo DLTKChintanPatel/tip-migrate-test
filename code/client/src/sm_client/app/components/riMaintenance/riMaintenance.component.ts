@@ -134,10 +134,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
-
         if (this.userData && this.userData.menuAccessMap["RIfrmRiRecord70"] && this.userData.menuAccessMap["RIfrmRiRecord70"].accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         }
@@ -154,10 +150,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
-
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         this.domain.allAttachmentBarSettings = [];
 
@@ -303,7 +295,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.warningMessage = this.lang().SAVE_DATA_WARNING;
         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -315,7 +307,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 super.cleanup();
                 if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
                     doLogout = false;
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
                 }
                 break;

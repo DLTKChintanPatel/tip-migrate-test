@@ -535,7 +535,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     reverseCh(): void {
         if (this.isEditingRecord()) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -611,7 +611,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     getChTypeListGridConfigs(): TipGridConfig<ChType> {
         let self = this;
         let gridConfig: TipGridConfig<ChType> = GridComponent.getGridDefaultConfig(this.chTypeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.complainthandlingservice.getChTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -869,7 +869,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     getChSubscriptionGridConfig(): TipGridConfig<ChSubscriptionInfoDTO> {
         let self = this;
         let gridConfig: TipGridConfig<ChSubscriptionInfoDTO> = GridComponent.getGridDefaultConfig(this.chSubscriptionGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns(this.vari[0], this.subscriptionIdentifiers);
+        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns(this.lang(), this.subscriptionIdentifiers);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
@@ -1290,7 +1290,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //         };
     //         this.complainthandlingservice.getChKeyData(params).then(data => {
     //             if (data.message) {
-    //                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
     //                 angular.element('#warningMessCh').modal('show');
     //             } else {
     //                 for (let i = 0; i < data.keyData.length; i++) {
@@ -1309,10 +1309,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //     this.saveKeyData();
     //     for (let row of this.keyDataCurrentData) {
     //         if (row.fromHost) {
-    //             this.warningMessage = this.vari[0].FROM_HOST_WARNING;
+    //             this.warningMessage = this.lang().FROM_HOST_WARNING;
     //             this.yesAction = () => {
     //                 angular.element('#warningMessYesNoCh').modal('hide');
-    //                 this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
+    //                 this.warningMessage = this.lang().PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
     //                 this.okAction = () => {
     //                     angular.element('#warningMessCh').modal('hide');
     //                     this.saveKeyDataToDb();
@@ -1323,7 +1323,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //             return;
     //         }
     //     }
-    //     this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
+    //     this.warningMessage = this.lang().PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
     //     this.okAction = () => {
     //         angular.element('#warningMessCh').modal('hide');
     //         this.saveKeyDataToDb();
@@ -1353,7 +1353,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     getKeyDataGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getKeyDataGridColumns(this.vari[0]);
+        gridConfig.columns = this.complainthandlingservice.getKeyDataGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1550,7 +1550,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //     console.log(`STUFF: ${JSON.stringify(params)}`);
     //     this.complainthandlingservice.updateChKeyData(params).then(data => {
     //         if (data.message) {
-    //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //             this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
     //             angular.element('#warningMessCh').modal('show');
     //         } else {
     //             this.scope.$broadcast('CH_MODIFY_KEY_DATA_UPDATED');
@@ -1562,7 +1562,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     drilldownAssignedTo(): void {
         $log.info("drilldownAssignedTo: ", this.domain.headerInfo.chWhoResp);
         if (this.domain.headerInfo.chWhoResp) {
-            this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+            this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
                 drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.domain.headerInfo.chWhoResp,
                 businessUnit: this.userData.businessUnit

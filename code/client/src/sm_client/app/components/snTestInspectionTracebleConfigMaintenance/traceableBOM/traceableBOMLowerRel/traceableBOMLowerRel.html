@@ -1,26 +1,26 @@
 <div id="traceableBOMLowerRel" class="white-bk" style="padding:20px">
     <div class="row ">
         <div class="col-md-4">
-            <label class="wrap-lablel text-right" attr.title={{vari[0].TRACEABLE_ITEMS_ONLY}} >
-                {{vari[0].TRACEABLE_ITEMS_ONLY}}
+            <label class="wrap-lablel text-right" attr.title={{lang().TRACEABLE_ITEMS_ONLY}} >
+                {{lang().TRACEABLE_ITEMS_ONLY}}
                 <input id='traceableBOMLowerRel1' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     [disabled]="domain.isScreenReadOnly"
                     [(ngModel)]="traceableOnly"
-                    (click)="filterTraceable()" (focus)="helpModalListener(vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:0')"
+                    (click)="filterTraceable()" (focus)="helpModalListener(lang().TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:0')"
                 />  
             </label>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='traceableBOMLowerRelButton1' class="btn btn-primary" attr.title={{vari[0].CANCEL}} 
+                <button id='traceableBOMLowerRelButton1' class="btn btn-primary" attr.title={{lang().CANCEL}} 
                     [disabled]="(!domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.isScreenReadOnly  || traceableOnly)"
                     (mousedown)="cancelModification()">
-                    {{ vari[0].CANCEL }}
+                    {{ lang().CANCEL }}
                 </button>
-                <button id='traceableBOMLowerRelButton2' class="btn btn-primary" attr.title={{vari[0].APPLY}} 
+                <button id='traceableBOMLowerRelButton2' class="btn btn-primary" attr.title={{lang().APPLY}} 
                     [disabled]="(!domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.isScreenReadOnly  || traceableOnly)"
                     (click)="completeModification()">
-                    {{ vari[0].APPLY }}
+                    {{ lang().APPLY }}
                 </button>
             </div>
         </div>
@@ -46,22 +46,22 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
 
-                <button id='traceableBOMLowerRelButton7' class="btn" attr.title={{vari[0].NEW}} 
+                <button id='traceableBOMLowerRelButton7' class="btn" attr.title={{lang().NEW}} 
                     [disabled]="(!domain.currentSelectedRecord || domain.isScreenReadOnly || !domain.lowerRelSaveDeleteEnabled || traceableOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                     (click)="newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='traceableBOMLowerRelButton8' class="btn" attr.title={{vari[0].DELETE}} 
+                <button id='traceableBOMLowerRelButton8' class="btn" attr.title={{lang().DELETE}} 
                     [disabled]="(domain.currentRecordLowerIndex === -1 || domain.isScreenReadOnly || !domain.lowerRelSaveDeleteEnabled || traceableOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
                     (click)="deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='traceableBOMLowerRelButton9' class="btn" attr.title={{vari[0].SAVE}} 
+                <button id='traceableBOMLowerRelButton9' class="btn" attr.title={{lang().SAVE}} 
                     [disabled]="domain.isScreenReadOnly || traceableOnly || domain.lowerRelSaveDeleteEnabled"
                     (click)="saveCurrentChange(true)">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='traceableBOMLowerRelButton10' class="btn" attr.title={{vari[0].CANCEL}} 
+                <button id='traceableBOMLowerRelButton10' class="btn" attr.title={{lang().CANCEL}} 
                     [disabled]="domain.isScreenReadOnly || traceableOnly || domain.lowerRelSaveDeleteEnabled"
                     (mousedown)="cancelCurrentChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -82,7 +82,7 @@
             {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
             {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
             ]"
-            [lang]="vari[0]"
+            [lang]="lang()"
             >
 
             </tip-grid>
@@ -91,7 +91,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label >{{ vari[0].COMMENTS }}</label>
+                <label >{{ lang().COMMENTS }}</label>
                     <dx-html-editor id='traceableBOMLowerRelHTMLEditor1' #llCommentsMemoContainer
                     [(value)]="domain.currentSelectedLowerRecord.memoText"
                     [readOnly]="lowerCommentsDisabled()"
@@ -103,10 +103,10 @@
             <div class="col-sm-12" style="height:24px;">
 
                 <tip-attachment-bar #lltemplateAttachment
-                [vari]="vari"
+                [lang]="lang()"
                 [(settings)]="commentsAttachSettings"
                 (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
-                (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:1')" 
+                (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:1')" 
                 ></tip-attachment-bar>
             </div>
         </div>
@@ -138,4 +138,4 @@
 </ng-template>
 
 
-<tip-part-number-find-form [lang]="vari[0]"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form [lang]="lang()"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>

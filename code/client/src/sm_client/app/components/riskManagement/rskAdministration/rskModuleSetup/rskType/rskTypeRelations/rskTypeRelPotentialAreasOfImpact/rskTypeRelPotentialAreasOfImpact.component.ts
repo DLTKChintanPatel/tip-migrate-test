@@ -72,8 +72,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -144,7 +143,7 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
 
     getGridConfig(): TipGridConfig<RskTypePotAreaOfImpactRelDTO> {
-        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.vari[0], this.rskTypeAreaOfImpactData);
+        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.lang(), this.rskTypeAreaOfImpactData);
         let gridConfig: TipGridConfig<RskTypePotAreaOfImpactRelDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<RskTypePotAreaOfImpactRelDTO,
             RskTypeDomain, RskTypeRelPotentialAreasOfImpactService>(this, gridColumns, this.domain);
 

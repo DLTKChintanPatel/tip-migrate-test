@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class PreventionControlQuery extends BaseComponentController {
     preventionControlQueryService: PreventionControlQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ export class PreventionControlQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = preventionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     

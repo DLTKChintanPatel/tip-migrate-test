@@ -32,7 +32,6 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
 
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
@@ -44,7 +43,6 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
         this.record = {};
     }
 

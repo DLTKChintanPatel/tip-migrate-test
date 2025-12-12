@@ -153,7 +153,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
         let self = this;
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.tipSharedService.angularDataService.returnLanguage();
             self.chApprovalsGridConfig = self.getApprovalsGridConfig();
         });
 
@@ -188,13 +187,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         this.loadData();
 
-        if ( this.vari ) {
-            this.chApprovalsGridConfig = this.getApprovalsGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chApprovalsGridConfig = this.getApprovalsGridConfig();
             } );
+        } else {
+            this.chApprovalsGridConfig = this.getApprovalsGridConfig();
         }
         this.setInstructionsMemoEditorConfig();
         this.setInstructionsMemoForModalEditorConfig();
@@ -215,7 +213,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         }
         // else {
         //     if (this.domain.isChUpdating || this.domain.isChCreating) {
-        //         self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+        //         self.warningMessage = self.lang().SAVE_IDENTIFICATION_FIRST;
         //         angular.element( '#warningMessChAppr' ).modal( 'show' );
         //     }
         // }
@@ -237,7 +235,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                         showModal('#warningMessChAppr');
                     } else if ( data.isLocked && this.domain.lockedByOther) {
                         if (data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                             showModal('#warningMessChAppr');
                         }
                     } else {
@@ -320,7 +318,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     getApprovalsGridConfig (): TipGridConfig<ChAppr> {
         let gridConfig: TipGridConfig<ChAppr> = GridComponent.getGridDefaultConfig(this.chApprovalsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chApprovalsService.getApprovalsGridColumns( this.vari[0] );
+        gridConfig.columns = this.chApprovalsService.getApprovalsGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -523,7 +521,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                         };
                         this.chApprovalsService.getApprovalData( params ).subscribe( result => {
                                 if ( result.message ) {
-                                    this.warningMessage = this.vari[0][result.message];
+                                    this.warningMessage = this.lang()[result.message];
                                     showModal('#warningMessChAppr');
                                 } else {
                                     this.loginIdGridData = result.loginIdList;
@@ -879,7 +877,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chApprovalsService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.chApprovalsService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1151,7 +1149,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
+                this.showInfoDrillDown(this.lang().APPROVED_BY, {
                     drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.approvedby,
                     businessUnit: data.businessUnit

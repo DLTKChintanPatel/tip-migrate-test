@@ -27,7 +27,6 @@ export class MassDocReassignmentList extends BaseComponentController implements 
     massDocReassignmentListService: MassDocReassignmentListService;
     domain: MassDocReassignmentDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     warningMessageYesNo: string;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -45,8 +44,6 @@ export class MassDocReassignmentList extends BaseComponentController implements 
 
         this.domain = massDocReassignmentDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -61,7 +58,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, MassDocReassignmentDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.massDocReassignmentListService.getListGridColumns(this.vari[0]), 
+            this.massDocReassignmentListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
 
             this.domain.dataGrid.getGridInstance().option('selection.allowSelectAll', true); 
@@ -78,15 +75,15 @@ export class MassDocReassignmentList extends BaseComponentController implements 
     promptUpdateCall() {
         let selectedRowDataList = this.domain.originalGridData;
         if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor || this.domain.newSupervisor)) {
-            this.warningMessageYesNo = this.domain.newSupervisor ? this.vari[0].REASSIGN_SUPERVISOR_WANING_MESSAGE : this.vari[0].REASSIGN_WANING_MESSAGE;
+            this.warningMessageYesNo = this.domain.newSupervisor ? this.lang().REASSIGN_SUPERVISOR_WANING_MESSAGE : this.lang().REASSIGN_WANING_MESSAGE;
             this.listWarningMessageClickYes = this.performMassRecReassignment;
             showModal("#massDocReassignmentListWarningYesNoModal");
         } else {
             if (!selectedRowDataList || selectedRowDataList.length == 0) {
-                this.warningMessage = this.vari[0].PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE;
+                this.warningMessage = this.lang().PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE;
                 showModal("#massDocReassignmentListWarningModal");
             } else if (!this.domain.newAssignedTo && !this.domain.newAuthor && !this.domain.newSupervisor) {
-                this.warningMessage = this.vari[0].CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP;
+                this.warningMessage = this.lang().CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP;
                 showModal("#massDocReassignmentListWarningModal");
             }
         }
@@ -111,7 +108,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         let self = this;
         this.massDocReassignmentListService.updateMassRecReassignment(params).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 showModal("#massDocReassignmentListWarningModal");
             } else {
                 if (data.docList) {

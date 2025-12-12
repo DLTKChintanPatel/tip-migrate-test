@@ -43,7 +43,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     gridCanEdit: boolean;
     clauseCodeAttachmentSettings: TipAttachmentSettings;
     activeClauseList: string[];
@@ -76,7 +75,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         this.domain = partGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.warningMessage = "";
         this.partGroupClauseCodeRelationListData = [];
         this.activeClauseList = [];
@@ -100,12 +98,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         this.partGroupClauseCodeRelationListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
         this.partGroupClauseCodeRelationListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
         this.loadData();
-        this.subscribeToEventQueueService(this.domain,  'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        } );
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        } );
+        
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.loadPartGroupClauseCodeRelationList();
         } );
@@ -156,7 +149,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.lang()[message];
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -169,7 +162,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
 
     partGroupClauseCodeRelationSetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGroupClauseCodeRelationListGridContainer);
-        gridConfig.columns = this.getPartGroupClauseCodeRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.getPartGroupClauseCodeRelationGridColumns( this.lang() );
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -365,7 +358,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                 };
                 this.partGroupClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
                     } else {
                         let found = false;
@@ -384,7 +377,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                                     }
                                     this.saveData(origBusinessUnit);
                                 } else if (count > 1) {
-                                    this.warningMessage = this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION;
+                                    this.warningMessage = this.lang().DUPLICATE_CLAUSE_CODE_RELATION;
                                     let clickOkAction = () => {
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "clauseCode");
@@ -396,7 +389,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                             }
                         }
                         if (!found) {
-                            this.warningMessage = this.vari[0].INVALID_CLAUSE_CODE;
+                            this.warningMessage = this.lang().INVALID_CLAUSE_CODE;
                             let clickOkAction = () => {
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "clauseCode");
@@ -422,7 +415,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             };
             this.partGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.recordEdited = false;
@@ -462,7 +455,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             };
             this.partGroupClauseCodeRelationService.saveUpdatePartGroupClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.loadPartGroupClauseCodeRelationList();
@@ -544,7 +537,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

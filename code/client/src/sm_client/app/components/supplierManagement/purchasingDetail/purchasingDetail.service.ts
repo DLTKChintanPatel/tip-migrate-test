@@ -1,5 +1,5 @@
 import { map } from 'rxjs/operators';
-import { Injectable } from "@angular/core";
+import { computed, Injectable } from "@angular/core";
 
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -53,7 +53,7 @@ export class PurchasingDetailService {
     multipleSelection: boolean;
     riPwAdmin: RiPwadmin;
     warningMessage: string;
-    vari: any[];
+    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     messageDialogBoxService: MessageDialogBoxService;
     // MIGRATION: NavigationService removed, using Angular Router instead
     // navigationService: NavigationService;
@@ -88,7 +88,6 @@ export class PurchasingDetailService {
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         // MIGRATION: Using Angular Router instead of UI-Router
         // this.navigationService = router;
@@ -181,7 +180,7 @@ export class PurchasingDetailService {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         
-                        let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let message = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         // MIGRATION: UI-Router stateService replaced with Angular Router
                     this.navigationService.navigate(['/error'], { data: message });
                     } else {
@@ -272,7 +271,7 @@ export class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {    
@@ -288,7 +287,7 @@ export class PurchasingDetailService {
        return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (message) {
-                 this.messageDialogBoxService.show(this.vari[0][message], MESSAGE_DIALOG_BOX.OK);
+                 this.messageDialogBoxService.show(this.lang()[message], MESSAGE_DIALOG_BOX.OK);
                 }
                 this.poLineList = data;
                 this.listLoaded = true;
@@ -308,7 +307,7 @@ export class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -328,7 +327,7 @@ export class PurchasingDetailService {
                 if (data[0].message.indexOf("exception") >= 0) {
                     this.warningMessage = data[0].message;
                 } else {
-                    this.warningMessage = this.vari[0][data[0].message] ? this.vari[0][data[0].message] : data[0].message;
+                    this.warningMessage = this.lang()[data[0].message] ? this.lang()[data[0].message] : data[0].message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -358,7 +357,7 @@ export class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -582,7 +581,7 @@ export class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -605,7 +604,7 @@ export class PurchasingDetailService {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 }
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -624,7 +623,7 @@ export class PurchasingDetailService {
         let deleteClauseData = this.processClauseDelete(params).pipe(map(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
@@ -644,7 +643,7 @@ export class PurchasingDetailService {
         let createClauseData = this.processClauseInsert(params).pipe(map(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
@@ -668,7 +667,7 @@ export class PurchasingDetailService {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     }
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {

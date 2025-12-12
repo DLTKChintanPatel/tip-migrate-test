@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -28,7 +28,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 export class NcTypeListModal implements AfterViewInit {
 
     @Input() currentNcType?: string;
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<NcTypeExtDTO[]>();
     @Output() onCancelClicked = new EventEmitter<any>();
 
@@ -61,7 +61,7 @@ export class NcTypeListModal implements AfterViewInit {
 
     showModal(ncTypeListParams: NcTypeListParams): void {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.modalTitle = this.lang[ncTypeListParams.modalTitle];
+        this.modalTitle = this.lang()?.[ncTypeListParams.modalTitle];
         if(!this.firstLoad) {
             this.getNcTypeList(ncTypeListParams).then(response => {
                 if(response) {
@@ -154,17 +154,17 @@ export class NcTypeListModal implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   this.lang.NC_TYPE
+                "caption":   this.lang()?.NC_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   this.lang.NC_TYPE_DESCRIPTION
+                "caption":   this.lang()?.NC_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
-                "caption":   this.lang.TYPE_CLASSIFICATION
+                "caption":   this.lang()?.TYPE_CLASSIFICATION
             }
         ];
         return columns;

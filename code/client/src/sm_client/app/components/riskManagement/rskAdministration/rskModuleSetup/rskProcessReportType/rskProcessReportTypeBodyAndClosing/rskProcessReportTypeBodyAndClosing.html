@@ -4,62 +4,62 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].DETAIL}}</legend>
+                <legend class="scheduler-border">{{lang().DETAIL}}</legend>
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="row equal-margin">
                             <div class="col-sm-4"></div>
                             <div class="col-sm-3 text-center">
-                                {{vari[0].IF_DATA_EXISTS}}
+                                {{lang().IF_DATA_EXISTS}}
                             </div>
                             <div class="col-sm-4 text-center">
-                                {{vari[0].IF_NO_DATA_EXISTS}}
+                                {{lang().IF_NO_DATA_EXISTS}}
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vari[0].SHOW_PROCESSING}}
+                                {{lang().SHOW_PROCESSING}}
                             </div>
                             <div class="col-sm-3 text-center">
                                 <input id='rskProcessReportTypeBodyAndClosing1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showProcessing"
-                                       (focus)="helpModalListener(vari[0].SHOW_PROCESSING, 'Show_Processing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')" />
+                                       (focus)="helpModalListener(lang().SHOW_PROCESSING, 'Show_Processing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')" />
                             </div>
                             <div class="col-sm-4 text-center">
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vari[0].SHOW_APPROVALS}}
+                                {{lang().SHOW_APPROVALS}}
                             </div>
                             <div class="col-sm-3 text-center">
                                 <input id='rskProcessReportTypeBodyAndClosing2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showApprovals"
-                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" />
+                                       (focus)="helpModalListener(lang().SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" />
                             </div>
                             <div class="col-sm-4 text-center">
                                 <input id='rskProcessReportTypeBodyAndClosing3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankApproval"
-                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" />
+                                       (focus)="helpModalListener(lang().SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vari[0].SHOW_CLOSURE}}
+                                {{lang().SHOW_CLOSURE}}
                             </div>
                             <div class="col-sm-3 text-center">
                                 <input id='rskProcessReportTypeBodyAndClosing4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showClosure"
-                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" />
+                                       (focus)="helpModalListener(lang().SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" />
                             </div>
                             <div class="col-sm-4 text-center">
                                 <input id='rskProcessReportTypeBodyAndClosing5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankClosure"
-                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" />
+                                       (focus)="helpModalListener(lang().SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-4 text-right">
-                                {{vari[0].SHOW_ACTION_HISTORY}}
+                                {{lang().SHOW_ACTION_HISTORY}}
                             </div>
                             <div class="col-sm-3 text-center">
                                 <input id='rskProcessReportTypeBodyAndClosing6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showActionHist"
-                                       (focus)="helpModalListener(vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" />
+                                       (focus)="helpModalListener(lang().SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" />
                             </div>
                         </div>
                     </div>
@@ -70,43 +70,43 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].AUTHOR}}</legend>
+                <legend class="scheduler-border">{{lang().AUTHOR}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].SHOW_AUTHOR_APP}}</label>
+                        <label>{{lang().SHOW_AUTHOR_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input id='rskProcessReportTypeBodyAndClosing7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthor"
-                               (focus)="helpModalListener(vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
+                               (focus)="helpModalListener(lang().SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].AUTHOR}}</label>
+                        <label>{{lang().AUTHOR}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input id='rskProcessReportTypeBodyAndClosing8' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.record.author"
                         (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" >
+                        (focus)="helpModalListener(lang().AUTHOR, 'Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].SHOW_TITLE}}</label>
+                        <label>{{lang().SHOW_TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input id='rskProcessReportTypeBodyAndClosing9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthTitle"
-                               (focus)="helpModalListener(vari[0].SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
+                               (focus)="helpModalListener(lang().SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].TITLE}}</label>
+                        <label>{{lang().TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <input id='rskProcessReportTypeBodyAndClosing10' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.record.authTitle"
                                (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].TITLE, 'Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" >
+                               (focus)="helpModalListener(lang().TITLE, 'Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" >
                     </div>
                 </div>
             </fieldset>
@@ -115,12 +115,12 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].CLOSING}}</legend>
+                <legend class="scheduler-border">{{lang().CLOSING}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].SHOW_CLOSING}}</label>
+                        <label>{{lang().SHOW_CLOSING}}</label>
                         <input id='rskProcessReportTypeBodyAndClosing11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showCloseMtsn"
-                               (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
+                               (focus)="helpModalListener(lang().SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
                     </div>
                     <div class="col-sm-9">
                         <dx-html-editor id='rskProcessReportTypeBodyAndClosingHTMLEditor1' #closeHtmlEditor
@@ -138,12 +138,12 @@
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].REPORT_FOOTER}}</legend>
+                <legend class="scheduler-border">{{lang().REPORT_FOOTER}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].SHOW_FOOTER}}</label>
+                        <label>{{lang().SHOW_FOOTER}}</label>
                         <input id='rskProcessReportTypeBodyAndClosing12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageFooter"
-                               (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:11')" />
+                               (focus)="helpModalListener(lang().SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:11')" />
                     </div>
                     <div class="col-sm-9">
                         <dx-html-editor id='rskProcessReportTypeBodyAndClosingHTMLEditor2' #footerHtmlEditor
@@ -160,4 +160,4 @@
     </div>
 </fieldset>
 </div>
-<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]='lang()' ></tip-zoom-memo-form>

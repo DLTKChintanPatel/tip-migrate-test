@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -10,7 +10,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6 has-feedback">
                             <input id='ipMasterRelationQuery1' type="text" list="partNumberMRUList" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off">
@@ -22,7 +22,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().OPERATION_CODE}}">{{lang().OPERATION_CODE}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
                             <input id='ipMasterRelationQuery2' type="text" class="form-control " [(ngModel)]="domain.queryData.operationCode" name="none" autocomplete="off" >
@@ -34,10 +34,10 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].SAMPLING}}">{{vari[0].SAMPLING}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().SAMPLING}}">{{lang().SAMPLING}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CURRENT_LEVEL}}">{{vari[0].CURRENT_LEVEL}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CURRENT_LEVEL}}">{{lang().CURRENT_LEVEL}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
                                 <input id='ipMasterRelationQuery3' type="text" class="form-control " [(ngModel)]="domain.queryData.currLevel" name="none" autocomplete="off">
@@ -45,7 +45,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PREVISOUS_LEVEL}}">{{vari[0].PREVISOUS_LEVEL}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PREVISOUS_LEVEL}}">{{lang().PREVISOUS_LEVEL}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
                                 <input id='ipMasterRelationQuery4' type="text" class="form-control " [(ngModel)]="domain.queryData.prevLevel" name="none" autocomplete="off">
@@ -53,7 +53,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CHANGE_DIRECTION}}">{{vari[0].CHANGE_DIRECTION}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CHANGE_DIRECTION}}">{{lang().CHANGE_DIRECTION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
                                 <select id='ipMasterRelationQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.changeDirection">
@@ -66,7 +66,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().REVISED_BY}}">{{lang().REVISED_BY}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
                                 <input id='ipMasterRelationQuery5' type="text" class="form-control " [(ngModel)]="domain.queryData.changeId" name="none" autocomplete="off">
@@ -75,7 +75,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CHANGE_SOURCE}}">{{vari[0].CHANGE_SOURCE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CHANGE_SOURCE}}">{{lang().CHANGE_SOURCE}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
                                 <select id='ipMasterRelationQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.changeSource">
@@ -88,7 +88,7 @@
                         </div>             
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REASON_CHANGED}}">{{vari[0].REASON_CHANGED}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().REASON_CHANGED}}">{{lang().REASON_CHANGED}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
                                 <input id='ipMasterRelationQuery6' type="text" class="form-control " [(ngModel)]="domain.queryData.changeReason" name="none" autocomplete="off">
@@ -96,17 +96,17 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CURRENT_LEVEL_REVISION}}">{{vari[0].CURRENT_LEVEL_REVISION}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CURRENT_LEVEL_REVISION}}">{{lang().CURRENT_LEVEL_REVISION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-12">
                                 <input id='ipMasterRelationQuery7' type="text" validate-number min="0" step="1" class="form-control " [(ngModel)]="domain.queryData.currentLevelRevision" name="none" autocomplete="off">
                             </div>
                         </div>
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</legend>
+                            <legend class="scheduler-border" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5 col-sm-6">
-                                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-12">
                                     <tip-date-field
@@ -116,13 +116,13 @@
                                         max="9999-12-31"
                                         [showMessageInModal]="true"
                                         [(value)]="domain.queryData.changeDateFrom"
-                                        [elementTitle]="vari[0].FROM">
+                                        [elementTitle]="lang().FROM">
                                     </tip-date-field>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5 col-sm-6">
-                                    <label class="wrap-lablel"  style="width:170px;float: right" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                    <label class="wrap-lablel"  style="width:170px;float: right" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-12">
                                     <tip-date-field
@@ -132,7 +132,7 @@
                                         max="9999-12-31"
                                         [showMessageInModal]="true"
                                         [(value)]="domain.queryData.changeDateTo"
-                                        [elementTitle]="vari[0].TO">
+                                        [elementTitle]="lang().TO">
                                     </tip-date-field>
                                 </div>
                             </div>
@@ -145,7 +145,7 @@
                                     class="dx-check-box-font-fix"
                                     (onValueChanged)="checkBoxToggled($event)">
                                 </dx-check-box>
-                                <label>{{vari[0].DISCONTINUE_SAMPLING}} </label>
+                                <label>{{lang().DISCONTINUE_SAMPLING}} </label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -156,7 +156,7 @@
                                     class="dx-check-box-font-fix"
                                     (onValueChanged)="checkBoxToggled($event)">
                                 </dx-check-box>
-                                <label>{{vari[0].RECORD_USED_IN_SAMPLING}} </label>
+                                <label>{{lang().RECORD_USED_IN_SAMPLING}} </label>
                             </div>
                         </div>
                     </fieldset>
@@ -164,7 +164,7 @@
             </div>
         </div>
         
-        <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
+        <tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
                         (onOkClicked)="loginIdFindFormGridClickOK($event)">
         </tip-login-id-find-form>
     </div>

@@ -71,7 +71,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
 
     getListGridConfig(): TipGridConfig<ExtdRiFirstArticle> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer) //Load default config from Grid Component
-        gridConfig.columns = this.riFaiListService.getFaiListColumns( this.vari[0] );
+        gridConfig.columns = this.riFaiListService.getFaiListColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'

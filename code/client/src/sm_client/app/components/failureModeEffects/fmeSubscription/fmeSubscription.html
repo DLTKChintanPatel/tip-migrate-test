@@ -4,12 +4,12 @@
     <div class="modal-dialog" role="document" style="width:80%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].FME_SUBSCRIPTIONS}}</h5>
+                <h5 class="modal-title text-center">{{lang().FME_SUBSCRIPTIONS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label [attr.title]="vari[0].FMESN">{{vari[0].FMESN}}</label>
+                        <label [attr.title]="lang().FMESN">{{lang().FMESN}}</label>
                     </div>
                     <div class="col-md-2">
                         <input id='fmeSubscription1' type="text" class="form-control input-sm" [(ngModel)]="parentInfo.fmesn" readonly autocomplete="off"/>
@@ -35,7 +35,7 @@
                         results="fmeSubscriptionGridData"
                         gridcanedit="true",
                         selectedgridlayoutconfig= "selectedGridLayoutConfig[fmeSubscriptionGridContainer]"
-                        lang= "vari[0]",
+                        [lang]= "lang()",
                         securitygroups= "securityGroups"
                         savestate= "saveGridConfigOkClick"
                         deletestate= "onGridConfigDeleteClick"
@@ -44,8 +44,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='fmeSubscriptionButton9' type="button" class="btn btn-default" (click)="fmeSubscriptionClickOk()">{{vari[0].OK}}</button>
-                <button id='fmeSubscriptionButton10' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='fmeSubscriptionButton9' type="button" class="btn btn-default" (click)="fmeSubscriptionClickOk()">{{lang().OK}}</button>
+                <button id='fmeSubscriptionButton10' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>

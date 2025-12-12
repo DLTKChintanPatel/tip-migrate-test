@@ -22,7 +22,6 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 })
 export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	lang = input.required<Map<string, string>>();
 	record = input<any>(); // TODO: Remove - no usage
 	subscribeEvents = input<boolean>(true);
 

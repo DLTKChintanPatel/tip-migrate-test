@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
 export class TipQaUiLabelComponent{
     element = input.required<TipQaUiElement>();
     parentSelector = input<string>();
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     siblingSelectorToNegate = input<string>();
     extraSpace = input<number>();
     alternateLabelId = input<string>();

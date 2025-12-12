@@ -70,7 +70,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     charManagementDomain: CharManagementDomain;
     toggledOverlay: boolean;
@@ -368,7 +367,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -461,7 +460,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.detectionParams = {};
         this.originalParams = {};
         this.combineMode = false;
-        this.mergeLabel = this.vari[0].MERGE;
+        this.mergeLabel = this.lang().MERGE;
         this.bubblesToCombine = [];
         this.autoScans = [];
         this.initDetectionParams();
@@ -817,9 +816,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
     initDetectionParams() {
         this.autoScanDetectionParams = {
             //populating autoScanDetectionParams from system properties
-            "whiteSpaceParam":       lodash.get(this.vari[0], 'autoScanDetectionParams.WHITE_SPACE_PARAM', 20),
-            "maxFontLineWidthParam": lodash.get(this.vari[0], 'autoScanDetectionParams.MAX_FONTLINE_WIDTH_PARAM', 10),
-            "minTextWidthParam":     lodash.get(this.vari[0], 'autoScanDetectionParams.MIN_TEXT_WIDTH_PARAM', 40),
+            "whiteSpaceParam":       lodash.get(this.lang(), 'autoScanDetectionParams.WHITE_SPACE_PARAM', 20),
+            "maxFontLineWidthParam": lodash.get(this.lang(), 'autoScanDetectionParams.MAX_FONTLINE_WIDTH_PARAM', 10),
+            "minTextWidthParam":     lodash.get(this.lang(), 'autoScanDetectionParams.MIN_TEXT_WIDTH_PARAM', 40),
             "greyScaleParam":        this.getGreyScaleValueForAutoScan()
         };
         this.nameplateDetectionParams = {
@@ -1318,7 +1317,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.selectionMode) {
             this.combineBubbles();
         } else if (this.combineMode) {
-            this.mergeLabel = this.vari[0].MERGE;
+            this.mergeLabel = this.lang().MERGE;
             this.combineBubbles();
         } else {
             this.bubbleElements.sort(function(a, b) {
@@ -1329,7 +1328,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.colorCircle(bubble.circle, this.combiningBubbleColor);
             this.stage.update();
             this.combineMode = true;
-            this.mergeLabel = this.vari[0].MERGE_ALL_SELECTED;
+            this.mergeLabel = this.lang().MERGE_ALL_SELECTED;
         }
         this.listElement.style.display = "none";
     }
@@ -2692,7 +2691,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getCharManagementCritListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.charMangementCritListContainer);
-        gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -3872,7 +3871,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     getPartNumPartRevGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.partNumPartRevGridContainer);
-        gridConfig.columns = self.charManagementFormViewService.getParNumPartRevGridColumns(self.vari[0]);
+        gridConfig.columns = self.charManagementFormViewService.getParNumPartRevGridColumns(self.lang());
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
@@ -3955,7 +3954,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getPartNumberHeaderGridConfig() {
         const gridConfig = GridComponent.getGridDefaultConfig(this.partNumberHeaderGridContainer);
-        gridConfig.columns = this.charManagementFormViewService.getPartNumberGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementFormViewService.getPartNumberGridColumns(this.lang());
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
@@ -4014,7 +4013,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getPartNumberHeaderToMapGridConfig() {
         const gridConfig = GridComponent.getGridDefaultConfig(this.partNumberHeaderToMapGridContainer);
-        gridConfig.columns = this.charManagementFormViewService.getPartNumberHeaderToMapGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementFormViewService.getPartNumberHeaderToMapGridColumns(this.lang());
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
@@ -4089,7 +4088,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     getGreyScaleValueForAutoScan() {
-        let greyScaleValueFromSystem = lodash.get(this.vari[0], 'autoScanDetectionParams.GREY_SCALE_PARAM', null);
+        let greyScaleValueFromSystem = lodash.get(this.lang(), 'autoScanDetectionParams.GREY_SCALE_PARAM', null);
         if (greyScaleValueFromSystem) {
             return greyScaleValueFromSystem;
         }
@@ -4334,7 +4333,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     selectionModeUiChanges(stop) {
         $("#selectionButton").css("background-color", stop ? this.selectionButtonInactiveColor : this.selectionButtonActiveColor);
-        this.mergeLabel = stop ? this.vari[0].MERGE : this.vari[0].MERGE_ALL_SELECTED;
+        this.mergeLabel = stop ? this.lang().MERGE : this.lang().MERGE_ALL_SELECTED;
     }
 
     completeValidation() {

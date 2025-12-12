@@ -22,7 +22,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -226,13 +226,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	ngAfterViewInit(): void {
 		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());
 
-		if (this.vari) {
-            this.activate();
-        } else {
+		if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.activate();
             });
+        } else {
+            this.activate();
         }
         this.setEditorConfigForTaskPlan();
         this.setEditorConfigForResultText();
@@ -356,7 +355,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 			module: "NC",
 			container: this.ncTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin,
+			columns: this.ncTaskPlanService.getTaskPlanGridColumns(this.lang(), this.ncPwAdmin,
                 this.userData.loginId, this.ncRecord),
 			taskPlanGridDataName: "ncTaskPlanGridData",
 			taskPlanGridName: "ncTaskPlanGrid",
@@ -889,10 +888,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (!continueWithoutAssignTo && !this.ncTaskPlanGridData[i].assignTo && this.ncType.reqAssignBeforeComplete != "N") {
                 if ((this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')) {
                     if (this.ncType.reqAssignBeforeComplete == "M" && !continueWithoutAssignTo) {
-                        this.warningMessage = this.vari[0].TASKS_NOT_ASSIGNED_TO_WARN;
-                        this.showWarningEmptyAssignToOrComment(this.vari[0].TASKS_NOT_ASSIGNED_TO_WARN, continueWithoutResultComment, true);
+                        this.warningMessage = this.lang().TASKS_NOT_ASSIGNED_TO_WARN;
+                        this.showWarningEmptyAssignToOrComment(this.lang().TASKS_NOT_ASSIGNED_TO_WARN, continueWithoutResultComment, true);
                     } else if (this.ncType.reqAssignBeforeComplete == "P") {
-                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ASSIGN_THE_BEFORE_COMPLETING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ASSIGN_THE_BEFORE_COMPLETING, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
@@ -904,9 +903,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if ((this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T') || (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')) {
                     if (this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment) {
                         this.validFail = true;
-                        this.showWarningEmptyAssignToOrComment(this.vari[0].RESULT_COMMENT_BLANK, true, continueWithoutAssignTo);
+                        this.showWarningEmptyAssignToOrComment(this.lang().RESULT_COMMENT_BLANK, true, continueWithoutAssignTo);
                     } else if (this.ncType.mustEnterTaskResults == "P") {
-                        this.warningMessage = this.vari[0].ENTER_TASK_CODE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
+                        this.warningMessage = this.lang().ENTER_TASK_CODE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.lang().W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
@@ -916,7 +915,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             }
             if (this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
-                dateActionDueRequiredButEmptyForTasks += "\n" + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
+                dateActionDueRequiredButEmptyForTasks += "\n" + this.ncTaskPlanGridData[i].taskCode + " " + this.lang().W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
 				this.ncTaskPlanGrid.refocusGridRow(this.ncTaskPlanGridData[i]);
                 this.validFail = true;
                 if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
@@ -928,7 +927,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 let dateExtended = frmtDateToDate(lodash.clone(this.ncTaskPlanGridData[i].dateExtended));
                 let dateActionDue = frmtDateToDate(lodash.clone(this.ncTaskPlanGridData[i].dateActionDue));
                 if (dateExtended < dateActionDue) {
-                    this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
+                    this.warningMessage = this.lang().DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.lang().W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.validFail = true;
 					this.ncTaskPlanGrid.refocusGridRow(this.ncTaskPlanGridData[i]);
@@ -1427,7 +1426,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getNcTaskCodesGridConfig(): TipGridConfig<NcTaskCode> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskCodesGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getNcTaskCodesGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncTaskPlanService.getNcTaskCodesGridColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1519,7 +1518,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanTemplateUpperGridConfig(): TipGridConfig<NcTaskPlanTemplateResponseDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.lang());
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let rows = this.taskPlanTemplateUpperGrid.getGridInstance().getSelectedRowsData();
@@ -1531,7 +1530,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanTemplateLowerGridConfig(): TipGridConfig<NcTaskPlanTemplateLower>  {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+        gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.lang());
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -1774,7 +1773,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+                this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
 					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 					drilldownValue: data.assignTo,
 					businessUnit: data.businessUnit
@@ -1784,7 +1783,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     showWarningEmptyAssignToOrComment(message: string, continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
-        message = message + '\n' + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+        message = message + '\n' + this.lang().DO_YOU_WISH_TO_CONTINUE;
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

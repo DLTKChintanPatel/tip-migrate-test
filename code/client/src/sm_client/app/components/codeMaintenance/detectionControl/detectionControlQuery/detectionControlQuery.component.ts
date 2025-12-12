@@ -27,7 +27,6 @@ import { Router } from '@angular/router';
 export class DetectionControlQuery extends BaseComponentController {
     detectionControlQueryService: DetectionControlQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,7 +39,6 @@ export class DetectionControlQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = detectionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     
@@ -66,7 +64,7 @@ export class DetectionControlQuery extends BaseComponentController {
         this.detectionControlQueryService.getDetectionControlList(params)
             .subscribe(data => {
                 if (data?.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.queryData.activeQuery = this.domain.queryData.active;

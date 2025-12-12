@@ -36,8 +36,6 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	caTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
 	suppressSave: any;
-	vari: any;
-
 	constructor(caTypeCommentsService: CaTypeCommentsService,
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 		super("catypecomments", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
@@ -106,7 +104,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
             if (caTypeCommentsRequestDto.mtsn != null && caTypeCommentsRequestDto.mtsn != 0) {
                 this.caTypeCommentsService.getMemoText( caTypeCommentsRequestDto ).subscribe( data => {
                     if (data?.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;

@@ -15,7 +15,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
-import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
+import { copyProperties, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
 import { DmNotifications } from 'src/sm_client/app/common/dataservice/domain/dmNotifications.model';
 import { DmNotificationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmNotificationsRequestDTO.model';
@@ -121,7 +121,6 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
         });
 
@@ -135,7 +134,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 	}
 	
 	ngAfterViewInit(): void {
-		if (this.vari) {
+		if (!isObjectNullOrEmpty(this.lang())) {
 			this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
 		}
 		this.loadData();
@@ -177,7 +176,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     } else if ( data.isLocked && this.domain.lockedByOther) {
                         this.setScreenViewOnly();
                         if (data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                             this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 								.then(() => {
 									this.doFocus();
@@ -324,7 +323,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     getDmReleaseGridConfig(): TipGridConfig<DmNotifications> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.dmReleaseGridContainer);  //Load default config from Grid Component
         let isEditable: boolean = ((this.domain.selectedListRow && this.domain.selectedListRow.dmStatus === 'VD') ? false : true);
-        gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.vari[0], this.readOnlyDmDocument());
+        gridConfig.columns = this.dmReleaseService.getSerialAssignGridColumns(this.lang(), this.readOnlyDmDocument());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -439,7 +438,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     drilldownAssignedTo(fieldValue: string): void {
 		if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
-			this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+			this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 				drilldownValue: fieldValue,
 				businessUnit: this.userData.businessUnit
@@ -709,7 +708,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        let warningMessage: string = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
+                        let warningMessage: string = this.getVariMessage(this.lang().WARN_ON_NAVIGATION);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then((response: string) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

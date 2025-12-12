@@ -23,7 +23,6 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 })
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
     tabInfoList = input<TabInfo[]>([]);
-	lang = input.required<Map<string, string>>();
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
     	super("genericCodeMaintenanceTabs", angularDataService, navigationService, tipSharedService, router);

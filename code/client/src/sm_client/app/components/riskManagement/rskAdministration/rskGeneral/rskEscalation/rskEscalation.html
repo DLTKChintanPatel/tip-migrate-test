@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance titleLabel="ESCALATION" [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance titleLabel="ESCALATION" [lang]="lang()" [domain]="domain">
     
     <div headerButtonRow class="pull-right">
         <button id='rskEscalationButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -11,7 +11,7 @@
         <button id='rskEscalationButton6' class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() || fromEscalation" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
     </div>
 
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>

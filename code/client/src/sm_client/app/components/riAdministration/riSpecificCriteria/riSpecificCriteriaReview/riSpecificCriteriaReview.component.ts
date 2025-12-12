@@ -32,7 +32,6 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -78,7 +77,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
 
     isLoginIdSameAsRevisedBy() {
         if (this.domain.riSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId) {
-            let warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
+            let warningMessage = this.lang().CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -87,7 +86,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
 
     isLoginIdApprGrpInRiSetupApprGrp() {
         if (this.domain.riSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.riSetup.approvalGroup) == -1)) {
-            let warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
+            let warningMessage = this.lang().YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             warningMessage = warningMessage.replace( "%1%", this.domain.riSetup.approvalGroup );
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;

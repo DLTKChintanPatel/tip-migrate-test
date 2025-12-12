@@ -95,7 +95,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.spcParametersRevisionHistoryService.getGridColumns(this.vari[0]);
+        gridConfig.columns = this.spcParametersRevisionHistoryService.getGridColumns(this.lang());
         gridConfig.paging = {
             "enabled": false,
             "pageSize": 8

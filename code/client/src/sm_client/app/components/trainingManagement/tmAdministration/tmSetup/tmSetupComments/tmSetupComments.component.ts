@@ -43,11 +43,6 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.hasSavedAttachmentBars = false;
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.angularDataService.returnLanguage();
-            });
-        }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', (event) => {
             this.loadTmSetupCommentsData();

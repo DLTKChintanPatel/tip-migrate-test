@@ -23,7 +23,6 @@ import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.m
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;
     domain: ProjectToPlanApprovalRelationDomain;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProject> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,8 +39,6 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
 
         this.domain = projectToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProject, ProjectToPlanApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.projectToPlanApprovalRelationListService.getListGridColumns(this.vari[0]),
+            this.projectToPlanApprovalRelationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

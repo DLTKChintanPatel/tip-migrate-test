@@ -36,7 +36,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

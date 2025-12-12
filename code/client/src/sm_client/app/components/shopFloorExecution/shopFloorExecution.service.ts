@@ -1161,7 +1161,7 @@ export class ShopFloorExecutionService {
 
     // merge problem?
     getLowerLevelGridColumns(self: ShopFloorExecutionComponent, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
-        let lang: Map<string, string> = self.vari[0];
+        let lang: Map<string, string> = self.lang();
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
             "dataSource":    null,

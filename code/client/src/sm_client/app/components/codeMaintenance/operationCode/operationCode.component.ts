@@ -42,7 +42,6 @@ import { OperationCodeCommonController } from './operationCodeCommon.controller'
 export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;
-    vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     // MIGRATION: NavigationService replaced with NavigationService (available as this.navigationService)
@@ -85,7 +84,6 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.operationCodeservice = operationCodeservice;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         this.tipSharedService = tipSharedService;
         this.stateParams = this.activatedRoute.snapshot.params;
@@ -99,13 +97,13 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             "name": ''
         }, {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
 
         let self = this;
@@ -123,7 +121,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         //As operation code menu item can be accessed from both sfe and md
         //that's why if both the access is restricted, then redirect to the error state
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             //what to do here ???
             this.navigate(['error'], { "data": this.warningMessage });
         }
@@ -135,10 +133,6 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
                 this.domain.accessType = mdMenuAccess;
             }
         }
-
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', (event) => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, 'SUBSCRIBE_PLAN_UPDATE', () => {
             this.subscribeToParentMfgPlanForUpdate();
@@ -358,14 +352,14 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
             return;
         }
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         showModal('#operationCodeDeleteWarningModel');
         //angular.element("#operationCodeDeleteWarningModel").modal("show");
     }
 
     reactiveOperationCode() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].OPERATION_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().OPERATION_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -413,7 +407,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             };
             this.operationCodeservice.copyOperationCode(params).subscribe(data =>{
                 if (data.message == "DUPLICATE_OPERATION_CODE") {
-                    this.warningMessage = this.vari[0].DUPLICATE_OPERATION_CODE;
+                    this.warningMessage = this.lang().DUPLICATE_OPERATION_CODE;
                     hideModal("#copyOperationCodeModal");
                     showModal("#operationCodeWarningModal");
                     // angular.element("#copyOperationCodeModal").modal("hide");
@@ -435,11 +429,11 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             });
         } else {
             if (this.domain.currentSelectedOperationRecord.operationCode == this.newOperationCode) {
-                this.warningMessage = this.vari[0].DUPLICATE_OPERATION_CODE;
+                this.warningMessage = this.lang().DUPLICATE_OPERATION_CODE;
                 hideModal("#copyOperationCodeModal");
                 showModal("#operationCodeWarningModal");
             } else if (!this.newOperationCode || this.newOperationCode == "") {
-                this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
+                this.warningMessage = this.lang().ENTER_OPERATION_CODE;
                 hideModal("#copyOperationCodeModal");
                 showModal("#operationCodeWarningModal");
             }
@@ -447,7 +441,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     warningModalClickOk() {
-        if (this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE || this.warningMessage == this.vari[0].ENTER_OPERATION_CODE) {
+        if (this.warningMessage == this.lang().DUPLICATE_OPERATION_CODE || this.warningMessage == this.lang().ENTER_OPERATION_CODE) {
             hideModal("#operationCodeWarningModal");
             showModal("copyOperationCodeModal");
         }
@@ -597,7 +591,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
 
     listAuditTrailGetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.operationCodeAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.operationCodeservice.getAuditTrailListGridColumns( this.vari[0] );
+        gridConfig.columns = this.operationCodeservice.getAuditTrailListGridColumns( this.lang() );
         // gridConfig.bindingOptions = {
         //     "dataSource": 'vm.results',
         // };
@@ -637,7 +631,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         };
         this.angularDataService.saveOrUpdateOperationCodeData(params).pipe(map(response => response.body )).subscribe( data =>{
             if ( data.message == "DUPLICATE_OPERATION_CODE" ) {
-                this.warningMessage = this.vari[0][data.message];
+                this.warningMessage = this.lang()[data.message];
                 showModal("#operationCodeWarningModal");
                // angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else if ( data.message == "HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING" ) {
@@ -710,7 +704,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     getVariMessage(messageKey: string): string {
-        return this.vari && this.vari[0] && this.vari[0][messageKey] ? this.vari[0][messageKey] : messageKey;
+        return this.lang() && this.lang() && this.lang()[messageKey] ? this.lang()[messageKey] : messageKey;
     }
 
 }

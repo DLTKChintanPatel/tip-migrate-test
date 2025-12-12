@@ -1,5 +1,5 @@
 'use strict';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit , input} from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -32,6 +32,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     ]
   })
 export class MassUpdateRouteController implements AfterViewInit {
+    lang = input<any>();
 
     angularDataService: any;
     userData: any;
@@ -43,7 +44,6 @@ export class MassUpdateRouteController implements AfterViewInit {
     currentStep: GRouteOperationStepsDetails;
     currentStepSn: number | null;
     upperToLowerMap: any;
-    vari: any;
     attachmentSettings: TipAttachmentSettings;
     instructionData: SFEInstructionDataResponseDTO;
     specificInstructionText: string | undefined;
@@ -67,7 +67,6 @@ export class MassUpdateRouteController implements AfterViewInit {
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.upperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER;
         this.upperGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME;
@@ -172,7 +171,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     getRouteCodeGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.upperGridContainer); 
         gridConfig.height = 300;
-        gridConfig.columns = this.getRouteCodeGridColumns(this.vari[0]);
+        gridConfig.columns = this.getRouteCodeGridColumns(this.lang());
         // gridConfig.bindingOptions = {
         //     "dataSource": 'vm.results'
         // };
@@ -205,7 +204,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     }
 
     getVariMessage(msg) {
-        return this.vari[0][msg] ? this.vari[0][msg] : msg;
+        return this.lang()[msg] ? this.lang()[msg] : msg;
     }
 
     loadRouteCode() {
@@ -261,7 +260,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     getRouteCodeOperationStepsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
         gridConfig.height = 300;
-        gridConfig.columns = this.getRouteCodeOperationStepsColumns(this.vari[0]);
+        gridConfig.columns = this.getRouteCodeOperationStepsColumns(this.lang());
         // gridConfig.bindingOptions = {
         //     "dataSource": 'vm.results'
         // };

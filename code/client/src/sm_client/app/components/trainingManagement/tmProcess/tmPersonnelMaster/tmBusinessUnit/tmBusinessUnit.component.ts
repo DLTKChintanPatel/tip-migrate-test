@@ -224,7 +224,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
 
     tmClassSchedulingSetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmBusinessUnitListGridContainer);
-        gridConfig.columns = this.getTmBusinessUnitGridColumns(this.vari[0]);
+        gridConfig.columns = this.getTmBusinessUnitGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

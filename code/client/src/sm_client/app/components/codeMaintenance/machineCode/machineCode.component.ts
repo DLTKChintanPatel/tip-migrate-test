@@ -26,7 +26,6 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
             super('machineCode', angularDataService, navigationService, machineCodeDomain, tipSharedService, router);
             
@@ -36,8 +35,6 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
             this.userData = this.angularDataService.getUser().getUserData();
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.setAccess();
     }
     
@@ -85,7 +82,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -95,8 +92,8 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     }
 
     openReactiveConfirmModal() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().MACHINE_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -114,8 +111,8 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
         this.machineCodeService.deleteOrReactivateSpcMachine(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                let warningMessage = this.vari[0][data.message];
-                warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
+                let warningMessage = this.lang()[data.message];
+                warningMessage = warningMessage.replace("%1%", this.lang().MACHINE_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

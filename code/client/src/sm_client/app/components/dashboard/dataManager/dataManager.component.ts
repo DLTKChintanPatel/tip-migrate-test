@@ -10,7 +10,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DataManagerService } from "./dataManager.service";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmptyString, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
@@ -105,30 +105,21 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     onConstructor(): void {
 
-        // REST.set(this, angularDataService);
-     
-        // this.vari;
-
         super.activate();
 
         this.userData = this.angularDataService.getUser().getUserData();
 
-        this.setLanguage();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.loadAggregateFunctions();
         });
 
-        if (this.vari) {
-            this.dataManagerGridConfig = this.getDataManagerGridConfig();
-            this.lang = this.vari[0];
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.dataManagerGridConfig = this.getDataManagerGridConfig();
-                this.lang = this.vari[0];
                 this.loadAggregateFunctions();
             });
+        } else {
+            this.dataManagerGridConfig = this.getDataManagerGridConfig();
         }
 
         Globalize.addCultureInfo("en", {
@@ -156,7 +147,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
         // this.loadAllFieldOperators();
-        if (this.vari) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             this.loadAggregateFunctions();
         }
         this.entityMapping = {
@@ -182,13 +173,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
        this.getAllowedBusinessunits();
 
         this.refreshedDataset = [];
-    }
-
-    setLanguage(): void {
-        this.vari = this.angularDataService.returnLanguage();
-        if (this.vari && this.vari.length > 0) {
-            this.lang = this.vari[0];
-        }
     }
 
     isAddDataSetModalSubmitBtnDisabled(): boolean {
@@ -250,7 +234,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     getDataManagerGridConfig(): TipGridConfig<DashboardResponseDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig.columns = this.dataManagerService.getDataManagerGridColumns(this.vari[0]);
+        gridConfig.columns = this.dataManagerService.getDataManagerGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing =  {
             mode: 'row',
@@ -1326,17 +1310,17 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.aggregateFunctions = [
             {
                 "id":           "1",
-                "displayLabel": this.vari[0].AGGREGATE_COUNT,
+                "displayLabel": this.lang().AGGREGATE_COUNT,
                 "value":        'count'
             },
             {
                 "id":           "2",
-                "displayLabel": this.vari[0].AGGREGATE_SUM,
+                "displayLabel": this.lang().AGGREGATE_SUM,
                 "value":        'sum'
             },
             {
                 "id":           "3",
-                "displayLabel": this.vari[0].AGGREGATE_AVG,
+                "displayLabel": this.lang().AGGREGATE_AVG,
                 "value":        'avg'
             }
         ];
@@ -1352,7 +1336,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     addFreeformQuery() {
-        let warningMessage = this.vari[0].FREEFORM_QUERY_MODAL_TYPE_QUESTION;
+        let warningMessage = this.lang().FREEFORM_QUERY_MODAL_TYPE_QUESTION;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1429,7 +1413,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
         let querySQL = this.getFreeFormQuery();
         if (!querySQL.toUpperCase().startsWith("SELECT")) {
-            let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
+            let warningMessage = this.lang().QUERY_MISSING_STARTING_SELECT;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -1442,7 +1426,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
+                let successMessage = this.lang().SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
                 this.tipSharedService.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -1452,11 +1436,11 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         let isValid = false;
         let warningMessage = "";
         if (this.isDrillDown === "T" && isNullOrEmptyString(this.addDataSet.selectClause)) {
-            warningMessage = this.getVariMessage(this.vari[0].PROVIDE_SELECT_CLAUSE);
+            warningMessage = this.getVariMessage(this.lang().PROVIDE_SELECT_CLAUSE);
         } else if (this.isDrillDown === "T" && isNullOrEmptyString(this.addDataSet.fromClause)) {
-            warningMessage = this.getVariMessage(this.vari[0].PROVIDE_FROM_CLAUSE);
+            warningMessage = this.getVariMessage(this.lang().PROVIDE_FROM_CLAUSE);
         } else if (this.isDrillDown === "F" && (isNullOrEmptyString(this.addDataSet.query) || this.addDataSet.query === "select count(*) from")) {
-            warningMessage = this.getVariMessage(this.vari[0].PROVIDE_VALID_QUERY);
+            warningMessage = this.getVariMessage(this.lang().PROVIDE_VALID_QUERY);
         } else {
             isValid = true;
         }
@@ -1508,7 +1492,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
+                    let successMessage = this.lang().SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
                     this.tipSharedService.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -1522,17 +1506,17 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         let isValid = false;
         let warningMessage = "";
         if (!this.addDataSet.dataSource) {
-            warningMessage = this.getVariMessage(this.vari[0].SELECT_DATASOURCE);
+            warningMessage = this.getVariMessage(this.lang().SELECT_DATASOURCE);
         } else if (!this.addDataSet.updateFrequency) {
-            warningMessage = this.getVariMessage(this.vari[0].SELECT_UPDATE_FREQUENCY);
+            warningMessage = this.getVariMessage(this.lang().SELECT_UPDATE_FREQUENCY);
         } else if (this.addDataSet.updateFrequency === 'custom' && !this.isCustomFrequencyTypeValid()) {
-            warningMessage = this.getVariMessage(this.vari[0].INVALID_CUSTOM_FREQUENCY);
+            warningMessage = this.getVariMessage(this.lang().INVALID_CUSTOM_FREQUENCY);
         } else if (!(this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length > 0)) {
-            warningMessage = this.getVariMessage(this.vari[0].SELECT_DRILLDOWN_COLUMNS);
+            warningMessage = this.getVariMessage(this.lang().SELECT_DRILLDOWN_COLUMNS);
         } else if (!this.addDataSet.aggregateFunction) {
-            warningMessage = this.getVariMessage(this.vari[0].SELECT_AGGREGATE_FUCTION);
+            warningMessage = this.getVariMessage(this.lang().SELECT_AGGREGATE_FUCTION);
         } else if (this.addDataSet.aggregateFunction != "count" && !this.isAggregateColumnValid()) {
-            warningMessage = this.getVariMessage(this.vari[0].SELECT_AGGREGATE_COLUMN);
+            warningMessage = this.getVariMessage(this.lang().SELECT_AGGREGATE_COLUMN);
         } else {
             isValid = true;
         }

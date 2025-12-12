@@ -375,15 +375,15 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         params.printLabels = this.misc.labelPrint;
         // Added Server side validation to be consiatant with validation on other places in RI
         // if (this.domain.riSetup.reqInspectorAttach == "T" && (!this.attachmentGrp || this.attachmentGrp == 0)) {
-        //     this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
+        //     this.warningMessage = this.lang().REQ_ONE_ATTACHMENT;
         //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         //     return;
         // } else if (this.domain.riSetup.reqInspectorRemarks == "P" && !params.lotResultText) {
-        //     this.warningMessage = this.vari[0].INSPECT_REMARKS_HARD;
+        //     this.warningMessage = this.lang().INSPECT_REMARKS_HARD;
         //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         //     return;
         // } else if (this.domain.riSetup.reqInspectorRemarks == "M" && !params.lotResultText && !this.remarkWarned) {
-        //     this.warningMessage = this.vari[0].INSPECT_REMARKS_SOFT;
+        //     this.warningMessage = this.lang().INSPECT_REMARKS_SOFT;
         //     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
         //         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
         //             this.remarkWarned = true;
@@ -394,7 +394,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         // }
         if (this.misc.labelPrint) {
             if (this.domain.riSetup.prmptBfLblPrint == "T" && !this.printWarned) {
-                this.warningMessage = this.vari[0].PRINT_A_LABEL; // Not sure if this is correct meesage but INSPECT_REMARKS_SOFT is definately a wrong one
+                this.warningMessage = this.lang().PRINT_A_LABEL; // Not sure if this is correct meesage but INSPECT_REMARKS_SOFT is definately a wrong one
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                     if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.printWarned = true;
@@ -446,7 +446,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
