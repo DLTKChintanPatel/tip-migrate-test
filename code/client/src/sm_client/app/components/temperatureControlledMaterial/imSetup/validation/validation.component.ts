@@ -127,7 +127,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
 
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.validationService.getExcludedLocationGridColumns(this.vari[0]);
+        gridConfig.columns = this.validationService.getExcludedLocationGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true
@@ -162,9 +162,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         let value = e.component.option('value').toUpperCase();
         let locateCodes = this.domain.excludedLocationGridData ? this.domain.excludedLocationGridData.map(row => row.locateCode) : [];
         if (isNullOrEmptyZeroAsNotNull(value)) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_LOCATION_CODE);
+            this.showWarningMessage(this.lang().PLEASE_ENTER_LOCATION_CODE);
         } else if (locateCodes.includes(value)) {
-            this.showWarningMessage(this.vari[0].DUPLICATE_LOCATION_CODE);
+            this.showWarningMessage(this.lang().DUPLICATE_LOCATION_CODE);
         } else {
             if (this.domain.isAddingNewLocateCode && index == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
@@ -228,7 +228,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         let hasDuplicate = selectedRows.some(row => currentLocateCodes.includes(row.locateCode));
 
         if (hasDuplicate) {
-            this.showWarningMessage(this.vari[0].DUPLICATE_LOCATION_CODE);
+            this.showWarningMessage(this.lang().DUPLICATE_LOCATION_CODE);
         } else if (this.selectMultipleLocation() == false) {
             this.domain.excludedLocationGridData[this.updatingIndex()] = selectedRows[0];
             if (this.domain.isAddingNewLocateCode && this.updatingIndex() == this.domain.excludedLocationGridData.length - 1) {

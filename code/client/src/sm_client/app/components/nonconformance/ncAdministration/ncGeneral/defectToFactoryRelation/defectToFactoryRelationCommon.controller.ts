@@ -11,7 +11,6 @@ import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain'
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
     defectToFactoryRelationService: DefectToFactoryRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -24,7 +23,6 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     navigateToListTab() {

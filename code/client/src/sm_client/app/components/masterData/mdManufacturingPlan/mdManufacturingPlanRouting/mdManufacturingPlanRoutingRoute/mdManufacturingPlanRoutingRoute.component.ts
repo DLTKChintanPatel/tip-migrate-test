@@ -125,12 +125,12 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             if ( this.gRouteCode.routeNumber ) {
                 this.saveRecord();
             } else {
-                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+                this.warningMessage = this.lang().BLANK_ROUTE_NUMBER;
                 this.focusId = "routeNumber";
                 showModal("#generalRoutingRouteWarningModal");
             }
         } else {
-            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+            this.warningMessage = this.lang().BLANK_ROUTE_CODE;
             this.focusId = "routeCode";
             showModal("#generalRoutingRouteWarningModal");
         }
@@ -166,11 +166,11 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
-                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                        this.warningMessage = this.lang().DUPLICATE_ROUTING;
                         this.focusId = "routeCode";
                         showModal("#generalRoutingRouteWarningModal");
                     } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
-                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
+                        this.warningMessage = this.lang().ROUTING_HISTORY_EXISTS;
                         this.historyRecord = data.routeCode;
                         this.focusId = "routeCode";
                         showModal("#duplicateRoutingRouteWarningModal");

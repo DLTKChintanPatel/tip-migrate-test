@@ -159,7 +159,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         if ( this.domain.gtMaster && this.domain.gtMaster.gtStatusCode && this.domain.gtMaster.gtStatusCodeUpdated ) {
             let notAllowdedTransaction = [ 'OC', 'OE', 'OS', 'TO', 'IC', 'IE', 'IS', 'TI' ];
             if (notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
-                this.warningMessage = this.vari[0].ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
+                this.warningMessage = this.lang().ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
                 this.focusId = 'gtStatusCode';
                 showModal('#warningMessGTMasterIdentification');
                 return;
@@ -182,7 +182,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                             if (!cleanup) {
                                 if (message == "DUPLICATE_GTMASTER") {
                                     this.focusId = 'toolNum';
-                                    this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
+                                    this.warningMessage = this.lang().DUPLICATE_GTMASTER;
                                     showModal('#warningMessGTMasterIdentification');
                                 } else {
                                     this.handleValidationErrors(message);
@@ -255,17 +255,17 @@ export class GtMasterCommonController extends BaseComponentController  {
                     this.validData = false;
                     // Have to handle FORCE_MATCHING_PART differently
                     if (key == 'chRcvrWoPn') {
-                        errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
+                        errorMsg = this.lang().RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
                         let item = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
                         if (item) {
                             item.drawRedBorder = true;
                             str = isFromCopyWizard
-                                ? this.vari[0].MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
-                                : this.vari[0].ENTER_VALID_VARIABLE;
+                                ? this.lang().MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
+                                : this.lang().ENTER_VALID_VARIABLE;
                             let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : item.displayLabelID;
-                            errorMsg += str.replace("%1%", this.vari[0][fieldLabelKey]) + '\n';
+                            errorMsg += str.replace("%1%", this.lang()[fieldLabelKey]) + '\n';
                             if (this.focusId == "") {
                                 this.focusId = key;
                             }
@@ -274,8 +274,8 @@ export class GtMasterCommonController extends BaseComponentController  {
                             if (itemValidateElement[key]) {
                                 key = itemValidateElement[key];
                                 str = isFromCopyWizard
-                                    ? this.vari[0].MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
-                                    : this.vari[0].ENTER_VALID_VARIABLE;
+                                    ? this.lang().MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
+                                    : this.lang().ENTER_VALID_VARIABLE;
                                 if (errorMsg != "") {
                                     errorMsg += ', ' +  str.replace("%1%", key) ;
                                 } else {
@@ -283,8 +283,8 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                             } else {
                                 str = isFromCopyWizard
-                                    ? this.vari[0].MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
-                                    : this.vari[0].ENTER_VALID_VARIABLE;
+                                    ? this.lang().MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
+                                    : this.lang().ENTER_VALID_VARIABLE;
                                 if (errorMsg != "") {
                                     errorMsg += ', ' +  str.replace("%1%", key) ;
                                 } else {
@@ -293,7 +293,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                             }
                         }
                         if (isFromCopyWizard) {
-                            errorMsg = errorMsg.replace("%2%", this.vari[0].GT_MASTER);
+                            errorMsg = errorMsg.replace("%2%", this.lang().GT_MASTER);
                         }
                     }
                 } else {
@@ -324,12 +324,12 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     validateLookupElementbyId () {
         let elementDisplayId = {
-            "fedSupplyCode":  this.vari[0].FEDERAL_SUPPLY_CODE,
-            "fedSupplyClass": this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION,
-            "commRefNum":     this.vari[0].PROCEDURE_CODE,
-            "partNumber":     this.vari[0].PART_NUMBER,
-            "toolClass":      this.vari[0].ASSET_CLASSIFICATION,
-            "poNumber":       this.vari[0].PO_NUMBER_PO_LINE_NUMBER_COMBINATION,
+            "fedSupplyCode":  this.lang().FEDERAL_SUPPLY_CODE,
+            "fedSupplyClass": this.lang().FEDERAL_SUPPLY_CLASSIFICATION,
+            "commRefNum":     this.lang().PROCEDURE_CODE,
+            "partNumber":     this.lang().PART_NUMBER,
+            "toolClass":      this.lang().ASSET_CLASSIFICATION,
+            "poNumber":       this.lang().PO_NUMBER_PO_LINE_NUMBER_COMBINATION,
         };
         return elementDisplayId;
     }
@@ -344,13 +344,13 @@ export class GtMasterCommonController extends BaseComponentController  {
                 let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
                 if (lookUpElement) {
                     let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
-                    displayId = this.vari[0][fieldLabelKey];
-                } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
-                    displayId = this.vari[0][this.domain.lookUpField[displayId]];
+                    displayId = this.lang()[fieldLabelKey];
+                } else if ( this.lang()[this.domain.lookUpField[displayId]]) {
+                    displayId = this.lang()[this.domain.lookUpField[displayId]];
                 }
                 notFoundFieldLabels.push(displayId);
             });
-            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
@@ -455,7 +455,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    let warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    let warningMessage = this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
@@ -603,7 +603,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 this.gtMasterService.saveCustomElementDataForGt(params).subscribe(data => {
                     let message = data.message;
                     if (message) {
-                        let warningMessage = this.vari[0][message] || message;
+                        let warningMessage = this.lang()[message] || message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
@@ -688,7 +688,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             return firstValueFrom(this.gtMasterService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    let warningMessage = this.vari[0][message] || message;
+                    let warningMessage = this.lang()[message] || message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -735,7 +735,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             return this.gtMasterService.getSavedCustomElementDataForGt(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    let warningMessage = this.vari[0][message] || message;
+                    let warningMessage = this.lang()[message] || message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData) {
@@ -883,7 +883,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.gtMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.isCustomElementUpdated = false;
@@ -894,11 +894,11 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     checkNotGoingToLockedState(transitionInfo: StateTransitionInfo) {
         if (this.domain.gtMaster && this.domain.gtMaster.toolNum &&
-            (!transitionInfo.goingToState.includes("app.gtmaster") ||
-            transitionInfo.goingToState.includes("app.gtmaster.gtmastergridview") ||
-            transitionInfo.goingToState.includes('app.gtmaster.gtmastertoolusage') ||
-            transitionInfo.goingToState.includes('app.gtmaster.gtmasterviewtransaction') ||
-            transitionInfo.goingToState.includes("app.gtmaster.gtmasterrevisionhistory"))) {
+            (!transitionInfo.goingToState.includes("/app/gtmaster") ||
+            transitionInfo.goingToState.includes("/app/gtmaster/gtmastergridview") ||
+            transitionInfo.goingToState.includes('/app/gtmaster/gtmastertoolusage') ||
+            transitionInfo.goingToState.includes('/app/gtmaster/gtmasterviewtransaction') ||
+            transitionInfo.goingToState.includes("/app/gtmaster/gtmasterrevisionhistory"))) {
             this.unlockGtMaster(this.domain.gtMaster.toolNum);
             this.notificationService.unsubscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
         }
@@ -1008,7 +1008,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         return firstValueFrom(this.gtMasterService.updateRecordLockWithNewSession(params)).then(data => {
             if (data) {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockValue, false);
@@ -1092,7 +1092,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.gtMasterService.listAssetClassification( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         this.domain.assetClassificationList = data.gtToolClassList;
@@ -1114,7 +1114,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.gtMasterService.getAssetStatusList( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         this.domain.assetStatusList = data.statusList;
@@ -1144,7 +1144,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.gtMasterService.listFederalSupplyCode( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
@@ -1167,7 +1167,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.gtMasterService.listFederalSupplyClassification( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
@@ -1190,7 +1190,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.gtMasterService.listIndustrialSecurityClassification( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         this.domain.securityClassificationList = data.gtIndustrialSecClassList;

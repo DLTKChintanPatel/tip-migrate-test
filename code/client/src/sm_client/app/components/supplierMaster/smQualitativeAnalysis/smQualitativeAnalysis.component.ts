@@ -117,7 +117,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -139,7 +139,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -268,7 +268,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     getListGridConfig(): TipGridConfig<SrQicRanks> {
         let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
+        gridConfig.columns = this.smQAService.getListGridColumns(this.lang(), this.isSmQualitativeViewOnly);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)
@@ -431,7 +431,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     getAuditListGridConfig(): TipGridConfig<SrQicRanksAudit> {
         let gridConfig: TipGridConfig<SrQicRanksAudit> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], true);
+        gridConfig.columns = this.smQAService.getListGridColumns(this.lang(), true);
         gridConfig.editing =  {
             "mode": 'cell'
         };
@@ -515,7 +515,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                                 this.domain.dataEdited = false;
                                 this.recordEdited = false;
                                 this.domain.isCreating = false;
-                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

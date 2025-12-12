@@ -123,9 +123,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.initAttachmentBars();
         this.activate();
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
     }
     
@@ -388,7 +386,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.critRecord.instText = this.removeHeadAndBodyTagsFromHTML(this.critRecord.instText);
         if (this.ipDefaultCriteriaDomain.recordCreationInProcess) {
             if (!this.critRecord.critCode || this.critRecord.critCode.trim() == '') {
-                let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warnClickOK();
                 })
@@ -520,7 +518,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     methodChanged() {
         if (this.critRecord.planCode == "1916") {
             if (!this.critRecord.classification) {
-                let warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                let warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warnClickOK();
@@ -787,18 +785,18 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         let isValid = true;
         if (this.critRecord.planCode == '1916' && !this.critRecord.classification) {
             isValid = false;
-            let warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
+            let warningMessage = this.lang().ENTER_CLASSIFICATION_CODE;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
              this.warnClickOK()
             })
         } else if (this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel) {
             isValid = false;
-            let warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
+            let warningMessage = this.lang().ENTER_INSPECTION_LEVEL;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.warnClickOK()
                })
         } else if (this.checkIfNoMethodSpecified()) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.warnClickOK()
                })
@@ -806,9 +804,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
             let warningMessage = "";
             if (this.critRecord.planCode == 'F') {
-                 warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                 warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
             } else {
-                 warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                 warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                this.warnClickOK()
@@ -934,7 +932,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

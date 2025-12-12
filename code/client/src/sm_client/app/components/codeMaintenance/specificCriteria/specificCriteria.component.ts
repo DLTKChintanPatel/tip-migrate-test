@@ -58,7 +58,6 @@ let inputElem = null;
 })
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SpecificCriteriaDomain;
     specificCriteriaService: SpecificCriteriaService;
     navigationService: NavigationService;
@@ -109,7 +108,6 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.specificCriteriaService = specificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.specCritWizListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
         this.specCritWizListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
@@ -168,7 +166,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         if ( !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
             this.specificCriteriaService.getIpSetup().subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -184,7 +182,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             this.specificCriteriaService.getIPPwAdmin().subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( "getIpPwAdmin: ", data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -232,12 +230,12 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         };
         this.specificCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.domain.ipSetup.reqCritApproval != 'T' || data.isValid === true) {
                 this.deleteRecord();
             } else {
-                let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                let warningMessage = this.lang().USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
                 warningMessage = warningMessage.replace("%1%", this.domain.ipSetup.approvalGroup);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -251,7 +249,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         };
         this.specificCriteriaService.deleteIpCriteria(params).subscribe(data => {
             if (data && data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -300,7 +298,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         };
         this.specificCriteriaService.getSpecificCriteriaList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -332,7 +330,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     getSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specCritWizListGridContainer);
-        gridConfig.columns = this.specificCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.specificCriteriaService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
@@ -352,7 +350,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     getNewSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.newSpecCritGridContainer);
-        gridConfig.columns = this.specificCriteriaService.getListGridColumns(this.vari[0], this.showError, true);
+        gridConfig.columns = this.specificCriteriaService.getListGridColumns(this.lang(), this.showError, true);
         gridConfig.height = 400;
         gridConfig.editing = {
             mode: 'batch',
@@ -367,7 +365,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     getPrevSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.prevSpecCritGridContainer);
-        gridConfig.columns = this.specificCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.specificCriteriaService.getListGridColumns( this.lang() );
         gridConfig.height = 400;
         gridConfig.stateStoring = this.prevSpecCritWizDataGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.prevSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
@@ -383,7 +381,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             //     angular.element("#fndContNewCopyTo").trigger('click');
             // }, 100);
         } else {
-            let warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
+            let warningMessage = this.lang().SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -400,7 +398,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     openCopyCritResult() {
         if (!this.validateNewHeaderEntry()) {
-            let warningMessage = this.vari[0].AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
+            let warningMessage = this.lang().AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -436,7 +434,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             } else {
                 if (data.message == "IP_CRIT_EXIST") {
                     this.showError = true;
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -489,7 +487,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     againFunction() {
         if (!this.domain.isCritCreated) {
-            let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
+            let warningMessage = this.lang().DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -500,7 +498,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     copyCritCancelClick() {
         if (!this.domain.isCritCreated) {
-            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
+            let warningMessage = this.lang().ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -569,7 +567,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             };
             this.specificCriteriaService.uploadIpCriteria(params).subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", file.text());
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
@@ -616,7 +614,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                 component.showFindForm({name: 'ipInspect'});
             });
         } else {
-            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
      
@@ -683,8 +681,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
 	reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().SPECIFIC_CRITERIA);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -4,31 +4,31 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='causeCodeQueryCheckbox1' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                    <dx-check-box id='causeCodeQueryCheckbox1' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{lang().INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>
                 <dx-check-box id='causeCodeQueryCheckbox2' [(value)]="domain.active" class="dx-check-box-font-fix" 
-                    (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:0')"></dx-check-box>
-                <label> {{vari[0].ACTIVE}}</label>
-                <button id='causeCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='causeCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                    (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:0')"></dx-check-box>
+                <label> {{lang().ACTIVE}}</label>
+                <button id='causeCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='causeCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" >{{vari[0].CAUSE_CODE}}</label>
+                <label class="wrap-lablel" >{{lang().CAUSE_CODE}}</label>
                 <input id='causeCodeQuery1' type="text" maxlength="3" class="form-control uppercase" [(ngModel)]="domain.queryData.causeCode" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].CAUSE_CODE, 'Cause_Code', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:1')" >
+                (focus)="helpModalListener(lang().CAUSE_CODE, 'Cause_Code', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" >{{lang().DESCRIPTION}}</label>
                 <input id='causeCodeQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.causeLongDesc"  autocomplete="off" name="none"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:2')" />
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:2')" />
             </div>
         </div>
     </div>
@@ -37,13 +37,13 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vari[0].GENERAL}}</p>
+                        <p>{{lang().GENERAL}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].CHARGE_SUPPLIER_WITH_FAILURE}}</label>
+                                    <label>{{lang().CHARGE_SUPPLIER_WITH_FAILURE}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox3' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.chargeV" name="chargeVChkBox"
-                                    (focus)="helpModalListener(vari[0].CHARGE_SUPPLIER_WITH_FAILURE, 'Charge_Supplier_with_Failure', 
+                                    (focus)="helpModalListener(lang().CHARGE_SUPPLIER_WITH_FAILURE, 'Charge_Supplier_with_Failure', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:3')"></dx-check-box>
                                 </div>
                             </div>
@@ -51,9 +51,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
+                                    <label>{{lang().PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
                                     <select id='causeCodeQueryDropdown1' style="width:auto; display:inline" [(ngModel)]="domain.queryData.preventClosureIfUsed" class="form-control"
-                                    (focus)="helpModalListener(vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED, 'Requirement_Verification', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:4')"                              >
+                                    (focus)="helpModalListener(lang().PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED, 'Requirement_Verification', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:4')"                              >
                                         <option *ngFor="let preventClosureOption of ['','N','M','P']">{{preventClosureOption}}</option>
                     </select>
                                 </div>
@@ -62,9 +62,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
+                                    <label>{{lang().ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox4' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.allowPortalView" name="allowPortalViewChkBox"
-                                    (focus)="helpModalListener(vari[0].ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL, 'Allow_CA_NC_CH_Record_Viewable', 
+                                    (focus)="helpModalListener(lang().ALLOW_CA_NC_CH_RECORD_TO_BE_VIEWABLE_FROM_PORTAL, 'Allow_CA_NC_CH_Record_Viewable', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:5')"></dx-check-box>
                                 </div>
                             </div>
@@ -75,13 +75,13 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</p>
+                        <p>{{lang().APPLIES_TO_MODULE_OR_SCREEN}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].NC_CREATE_PRE_AND_DISPOSITION}}</label>
+                                    <label>{{lang().NC_CREATE_PRE_AND_DISPOSITION}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox5' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ncTrace" name="ncTraceChkBox"
-                                    (focus)="helpModalListener(vari[0].NC_CREATE_PRE_AND_DISPOSITION, 'NC_TRACE_Create_Pre_Disp', 
+                                    (focus)="helpModalListener(lang().NC_CREATE_PRE_AND_DISPOSITION, 'NC_TRACE_Create_Pre_Disp', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:6')"></dx-check-box>
                                 </div>
                             </div>
@@ -89,9 +89,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].NC_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <label>{{lang().NC_CAUSE_CORRECTIVE_ACTION}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ncTraceCauseScr" name="ncTraceCauseScrChkBox"
-                                    (focus)="helpModalListener(vari[0].NC_CAUSE_CORRECTIVE_ACTION, 'NC_Cause_CA', 
+                                    (focus)="helpModalListener(lang().NC_CAUSE_CORRECTIVE_ACTION, 'NC_Cause_CA', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:7')"></dx-check-box>
                                 </div>
                             </div>
@@ -99,9 +99,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].CA_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <label>{{lang().CA_CAUSE_CORRECTIVE_ACTION}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox7' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.caTrace" name="caTraceChkBox"
-                                    (focus)="helpModalListener(vari[0].CA_CAUSE_CORRECTIVE_ACTION, 'CA_TRACE_Discrep_CA_Cause', 
+                                    (focus)="helpModalListener(lang().CA_CAUSE_CORRECTIVE_ACTION, 'CA_TRACE_Discrep_CA_Cause', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:8')"></dx-check-box>
                                 </div>
                             </div>
@@ -109,9 +109,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].CH_CAUSE_CORRECTIVE_ACTION}}</label>
+                                    <label>{{lang().CH_CAUSE_CORRECTIVE_ACTION}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox8' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.chTrace" name="chTraceChkBox"
-                                    (focus)="helpModalListener(vari[0].CH_CAUSE_CORRECTIVE_ACTION, 'CH_Cause_CA_Screen', 
+                                    (focus)="helpModalListener(lang().CH_CAUSE_CORRECTIVE_ACTION, 'CH_Cause_CA_Screen', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:9')"></dx-check-box>
                                 </div>
                             </div>
@@ -119,9 +119,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
+                                    <label>{{lang().APPLIES_TO_FRACAS}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox9' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToFracas" name="appliesToFracasChkBox"
-                                    (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 
+                                    (focus)="helpModalListener(lang().APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:10')"></dx-check-box>
                                 </div>
                             </div>
@@ -129,9 +129,9 @@
 <!--                        <div class="row">-->
 <!--                            <div class="col-md-12">-->
 <!--                                <div class="pull-right">-->
-<!--                                    <label>{{vari[0].SPR_ANALYSIS_SCREEN}}</label>-->
+<!--                                    <label>{{lang().SPR_ANALYSIS_SCREEN}}</label>-->
 <!--                                    <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToSpr"-->
-<!--                                    (focus)="helpModalListener(vari[0].SPR_ANALYSIS_SCREEN, 'SPR_Analysis_Screen', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:11')" ></div> -->
+<!--                                    (focus)="helpModalListener(lang().SPR_ANALYSIS_SCREEN, 'SPR_Analysis_Screen', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:11')" ></div> -->
 <!--                                </div>-->
 <!--                            </div>-->
 <!--                        </div>-->
@@ -143,13 +143,13 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tipitem margin-betn-divs">
-                        <p>{{vari[0].SAMPLING_AND_SKIP_LOT}}</p>
+                        <p>{{lang().SAMPLING_AND_SKIP_LOT}}</p>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].RESET_RI_SKIP_LOT_VALUES}}</label>
+                                    <label>{{lang().RESET_RI_SKIP_LOT_VALUES}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox10' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.resetSkipLot" name="resetSkipLotChkBox"
-                                    (focus)="helpModalListener(vari[0].RESET_RI_SKIP_LOT_VALUES, 'Reset_RI_Skip_Lot_Values', 
+                                    (focus)="helpModalListener(lang().RESET_RI_SKIP_LOT_VALUES, 'Reset_RI_Skip_Lot_Values', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:12')"></dx-check-box>
                                 </div>
                             </div>
@@ -157,9 +157,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].APPLIES_TO_AUTO_SAMPLING}}</label>
+                                    <label>{{lang().APPLIES_TO_AUTO_SAMPLING}}</label>
                                     <dx-check-box id='causeCodeQueryCheckbox11' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToSampling" name="appliesToSamplingChkBox"
-                                    (focus)="helpModalListener(vari[0].APPLIES_TO_AUTO_SAMPLING, 'Applies_to_Auto_and_Z1_4_Sampling', 
+                                    (focus)="helpModalListener(lang().APPLIES_TO_AUTO_SAMPLING, 'Applies_to_Auto_and_Z1_4_Sampling', 
                                     '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:13')"></dx-check-box>
                                 </div>
                             </div>
@@ -167,21 +167,21 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="tipitem margin-betn-divs">
-                                    <p>{{vari[0].RESET_SKIP_LOT_AT_NC_STATUS}}</p>
+                                    <p>{{lang().RESET_SKIP_LOT_AT_NC_STATUS}}</p>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div style="text-align:center">
-                                                <label>{{vari[0].WCA_APP}}</label>
+                                                <label>{{lang().WCA_APP}}</label>
                                                 <dx-check-box id='causeCodeQueryCheckbox12' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.updateSkipLotWca" name="updateSkipLotWcaChkBox"
-                                                (focus)="helpModalListener(vari[0].WCA_APP, 'Reset_Skip_Lot_at_NC_Status', 
+                                                (focus)="helpModalListener(lang().WCA_APP, 'Reset_Skip_Lot_at_NC_Status', 
                                                 '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:14')"></dx-check-box>
-                                                <label>{{vari[0].WCL_APP}}</label>
+                                                <label>{{lang().WCL_APP}}</label>
                                                 <dx-check-box id='causeCodeQueryCheckbox13' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.updateSkipLotWcl" name="appliesToSamplingChkBox"
-                                                (focus)="helpModalListener(vari[0].WCL_APP, 'Reset_Skip_Lot_at_NC_Status', 
+                                                (focus)="helpModalListener(lang().WCL_APP, 'Reset_Skip_Lot_at_NC_Status', 
                                                 '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:15')"></dx-check-box>
-                                                <label>{{vari[0].CLS_APP}}</label>
+                                                <label>{{lang().CLS_APP}}</label>
                                                 <dx-check-box id='causeCodeQueryCheckbox14' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.updateSkipLotCls" name="appliesToSamplingChkBox"
-                                                (focus)="helpModalListener(vari[0].CLS_APP, 'Reset_Skip_Lot_at_NC_Status', 
+                                                (focus)="helpModalListener(lang().CLS_APP, 'Reset_Skip_Lot_at_NC_Status', 
                                                 '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:16')"></dx-check-box>
                                             </div>
                                         </div>
@@ -196,21 +196,21 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="tipitem margin-betn-divs">
-                            <p>{{vari[0].DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</p>
+                            <p>{{lang().DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</p>
                             <div style="text-align:center">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>{{vari[0].CREDIT_DUE}}</label>
+                                        <label>{{lang().CREDIT_DUE}}</label>
                                         <dx-check-box id='causeCodeQueryCheckbox15' (onValueChanged)="costpointChange('C')" [(value)]="domain.queryData.costpointDispositionC" name="costpointDispositionCChkBox"
-                                        (focus)="helpModalListener(vari[0].CREDIT_DUE, 'Deltek_Interface_GB', 
+                                        (focus)="helpModalListener(lang().CREDIT_DUE, 'Deltek_Interface_GB', 
                                         '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:17')"></dx-check-box>
-                                        <label>{{vari[0].PAY_ANYWAY}}</label>
+                                        <label>{{lang().PAY_ANYWAY}}</label>
                                         <dx-check-box id='causeCodeQueryCheckbox16' (onValueChanged)="costpointChange('P')" [(value)]="domain.queryData.costpointDispositionP" name="costpointDispositionPChkBox"
-                                        (focus)="helpModalListener(vari[0].PAY_ANYWAY, 'Deltek_Interface_GB', 
+                                        (focus)="helpModalListener(lang().PAY_ANYWAY, 'Deltek_Interface_GB', 
                                         '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:18')"></dx-check-box>
-                                        <label>{{vari[0].REPAIR_REPLACE}}</label>
+                                        <label>{{lang().REPAIR_REPLACE}}</label>
                                         <dx-check-box id='causeCodeQueryCheckbox17' (onValueChanged)="costpointChange('R')" [(value)]="domain.queryData.costpointDispositionR" name="costpointDispositionRChkBox"
-                                        (focus)="helpModalListener(vari[0].REPAIR_REPLACE, 'Deltek_Interface_GB', 
+                                        (focus)="helpModalListener(lang().REPAIR_REPLACE, 'Deltek_Interface_GB', 
                                         '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:19')"></dx-check-box>
                                     </div>
                                 </div>

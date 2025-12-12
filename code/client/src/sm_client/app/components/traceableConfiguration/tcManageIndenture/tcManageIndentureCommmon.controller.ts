@@ -20,9 +20,9 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigateWithReload(this.convertStateToRoute(url));
+            this.navigateWithReload(url);
         } else {
-            this.navigate([this.convertStateToRoute(url)]);
+            this.navigate([url]);
         }
 
     }
@@ -85,7 +85,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
         // this.router.navigate(['/app/nonconformance/nclist'], { queryParams: { "data": { "params": params } }  });
-        this.openInNewWindow('app.nonconformance.nclist', params);
+        this.openInNewWindow('/app/nonconformance/nclist', params);
     }
 
     generateRiQueryDataAndMove(riRecList) : void {
@@ -105,7 +105,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
         // this.router.navigate(['/app/receivinginspection/receivinginspectionlist'], { queryParams: { "data": { "params": params } }  });
-        this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
+        this.openInNewWindow('/app/receivinginspection/receivinginspectionlist', params);
     }
 
     generateIpQueryDataAndMove(ipRecList) : void {
@@ -125,7 +125,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
         // this.router.navigate(['/app/ipinspect/ipinspectlist'], { queryParams: { "data": { "params": params } }  });
-        this.openInNewWindow('app.ipinspect.ipinspectlist', params);
+        this.openInNewWindow('/app/ipinspect/ipinspectlist', params);
     }
 
     openInNewWindow(state, query) : void {

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -37,7 +37,7 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 })
 
 export class AlternatePartFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -114,70 +114,70 @@ export class AlternatePartFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption":   this.lang()?.PART_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'altPartSeqNo',
-                "caption":   this.lang.SN,
+                "caption":   this.lang()?.SN,
             },
             {
                 "alignment": 'center',
                 "dataField": 'preferredPart',
-                "caption":   this.lang.PREFERRED,
+                "caption":   this.lang()?.PREFERRED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   this.lang.SUPPLIER,
+                "caption":   this.lang()?.SUPPLIER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierPartNumber',
-                "caption":   this.lang.SUPPLIER_PART_NUMBER,
+                "caption":   this.lang()?.SUPPLIER_PART_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   this.lang.MANUFACTURER,
+                "caption":   this.lang()?.MANUFACTURER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'mfgPartNumber',
-                "caption":   this.lang.MANUFACTURER_PART_NUMBER,
+                "caption":   this.lang()?.MANUFACTURER_PART_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'mfgPartRev',
-                "caption":   this.lang.MANUFACTURER_PART_REVISION,
+                "caption":   this.lang()?.MANUFACTURER_PART_REVISION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   this.lang.HOST_ORGANIZATION,
+                "caption":   this.lang()?.HOST_ORGANIZATION,
             },
             {
                 "alignment":     'center',
                 "dataField":     'hostLastImportDate',
-                "caption":       this.lang.HOST_LAST_IMPORT_DATE,
+                "caption":       this.lang()?.HOST_LAST_IMPORT_DATE,
                 "customizeText": cellInfo => dateToFrmtDate(cellInfo.value)
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
-                "caption":      this.lang.REVISED_BY,
+                "caption":      this.lang()?.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_REVISED
+                "caption":   this.lang()?.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -222,7 +222,7 @@ export class AlternatePartFindFormComponent implements OnInit {
         };
         this.angularDataService.findAlternatePartList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.altItemList;
@@ -269,7 +269,7 @@ export class AlternatePartFindFormComponent implements OnInit {
     }
 
     drilldownRevisedBy(value) {
-	    this.infoDrilldown.viewInfoDrilldown(value, this.lang.REVISED_BY, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
+	    this.infoDrilldown.viewInfoDrilldown(value, this.lang()?.REVISED_BY, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     checkBoxToggled(event : any) : void {

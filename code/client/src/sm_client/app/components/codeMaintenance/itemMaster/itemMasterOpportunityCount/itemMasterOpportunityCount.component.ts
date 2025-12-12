@@ -191,7 +191,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     listGetGridConfig() : TipGridConfig<GPnToOperation> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.opportunityCountListGridContainer);
-        gridConfig.columns = this.itemMasterOpportunityCountService.getOpportunityCountListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterOpportunityCountService.getOpportunityCountListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -368,7 +368,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         let error = false;
         for (let i = 0; i < this.opportunityCountList.length; i++) {
             if (!this.opportunityCountList[i].operationCode) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                this.warningMessage = this.lang().PLEASE_ENTER_VALID_OPERATION;
                 this.showWarningMessage(this.warningMessage);
                 error = true;
                 break;
@@ -378,7 +378,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             for (let i = 0; i < this.opportunityCountList.length && !error; i++) {
                 for (let j = 0; j < this.orignalGridData.length && this.opportunityCountList[i].isNew && !error; j++) {
                     if (this.orignalGridData[j].operationCode == this.opportunityCountList[i].operationCode && this.orignalGridData[j].processCode == this.opportunityCountList[i].processCode) {
-                        this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
+                        this.warningMessage = this.lang().DUPLICATE_RECORD_EXIST;
                         this.showWarningMessage(this.warningMessage);
                         error = true;
                         break;
@@ -395,16 +395,16 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "RELATION_EXIST") {
-                        this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
+                        this.warningMessage = this.lang().DUPLICATE_RECORD_EXIST;
                     } else if (data.message == "INVALID_PROCESS_CODE") {
                         this.focusId = 'processCode';
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
+                        this.warningMessage = this.lang().PLEASE_ENTER_VALID_PROCESS_CODE;
                     } else if (data.message == "INVALID_OPERATION") {
                         this.focusId = 'operationCode';
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                        this.warningMessage = this.lang().PLEASE_ENTER_VALID_OPERATION;
                     } else if (data.message == "INVALID_LOGINID") {
                         this.focusId = 'emailTo';
-                        this.warningMessage = this.vari[0].INVALID_LOGINID;
+                        this.warningMessage = this.lang().INVALID_LOGINID;
                     } else {
                         this.warningMessage = data.message;
                     }
@@ -508,7 +508,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

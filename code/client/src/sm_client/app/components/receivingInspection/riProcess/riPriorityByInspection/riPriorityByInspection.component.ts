@@ -25,7 +25,6 @@ import { CommonModule } from '@angular/common';
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByInspectionService: RiPriorityByInspectionService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class RiPriorityByInspection extends BaseComponentController implements O
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByInspectionService = riPriorityByInspectionService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -56,8 +54,8 @@ export class RiPriorityByInspection extends BaseComponentController implements O
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].RI_PRIORITY_BY_INSPECTION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().RI_PRIORITY_BY_INSPECTION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

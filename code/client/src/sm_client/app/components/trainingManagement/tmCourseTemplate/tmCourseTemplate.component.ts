@@ -102,15 +102,15 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         if (isNullOrEmptyString(tmCourseTemplate.courseId)) {
             this.tipSharedService
                 .messageDialogBoxService
-                .show(this.vari[0].ENTER_VALID_COURSE_ID, this.enums.MESSAGE_DIALOG_BOX.OK);
+                .show(this.lang().ENTER_VALID_COURSE_ID, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( tmCourseTemplate.followupSurveyReq === 'T' && !tmCourseTemplate.surveyFreq) {
             this.tipSharedService
                 .messageDialogBoxService
-                .show(this.vari[0].FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                .show(this.lang().FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( tmCourseTemplate.courseDuration && !tmCourseTemplate.courseDurationType) {
             this.tipSharedService
                 .messageDialogBoxService
-                .show(this.vari[0].DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                .show(this.lang().DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                 const params: TmCourseTemplateSaveUpdateRequestDTO = {
@@ -127,7 +127,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                         } else {
                             this.tipSharedService
                                 .messageDialogBoxService
-                                .show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                .show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         this.updateDmWhereUsedList();
@@ -176,7 +176,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
     }
     
     deleteData() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params: TmCourseTemplateSaveUpdateRequestDTO = {
@@ -187,7 +187,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
 
                     return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
                         if ( data.message ) {
-                            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.domain.originalGridData.splice(this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord), 1);
                             this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
@@ -208,8 +208,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
     }
 
     reactiveCourseTemplateRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COURSE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().COURSE);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.reactivateData();
@@ -226,7 +226,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
 
         return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).subscribe(data => {
             if ( data.message ) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
                 this.domain.saveCancel();

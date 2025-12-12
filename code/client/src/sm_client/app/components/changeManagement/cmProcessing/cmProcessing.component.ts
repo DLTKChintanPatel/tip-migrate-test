@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -76,8 +76,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     ncStatus?: string,
     caStatus?: string,
     chStatus?: string,
-    cmNumStatus?: string,
-}
+    cmNumStatus?: string}
 
 @Component({
     selector: 'cm-processing',
@@ -242,7 +241,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -651,8 +650,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             "conditions":                 this.getListQueryConditions(),
             "processingCommentText":      this.cmRecord.processingComment,
             "changeDescCommentText":      this.cmRecord.changeDescComment,
-            "reasonForChangeCommentText": this.cmRecord.reasonForChangeComment,
-        };
+            "reasonForChangeCommentText": this.cmRecord.reasonForChangeComment};
         this.formatDatesToString(cmRecordParams.cmRecord);
 
         this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
@@ -745,8 +743,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     getRemoveableFieldsFromAdminDrawer() {
         return {
             'dueDate':  'standardView',
-            'category': 'standardView',
-        };
+            'category': 'standardView'};
     }
 
     getCmTaskPlanList(): Promise<void> {
@@ -1442,12 +1439,11 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     getCmProcessingGridConfig(): TipGridConfig<CmEngChngReqRelDTO> {
         let upperCaseColumns: string[] = [ "oldRev", "newRev" ];
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmProcessingGridContainer);
-        gridConfig.columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
+        gridConfig.columns = this.cmProcessingService.getCmProcessingGridColumns(this, this.lang());
 
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridCanEdit,
-        };
+            "allowUpdating": this.gridCanEdit};
         gridConfig.height = 400;
 
         let uiLayoutUtilsOnContentReady = gridConfig.onContentReady;
@@ -1754,7 +1750,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     addCustomElementColumnsToCmProcessingGrid(): void {
         let dataGrid = this.cmProcessingGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
+        let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this, this.lang());
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {

@@ -31,7 +31,6 @@ import { CommonModule } from '@angular/common';
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyQueryService: AssetFamilyQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -47,7 +46,6 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
         this.domain = assetFamilyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

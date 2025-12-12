@@ -24,7 +24,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class SampleAdjust extends BaseComponentController implements OnInit, OnDestroy{
     sampleAdjustService: SampleAdjustService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,7 +39,6 @@ export class SampleAdjust extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.sampleAdjustService = sampleAdjustService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

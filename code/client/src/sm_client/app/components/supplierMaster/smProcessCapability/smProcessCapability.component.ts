@@ -249,7 +249,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     getListGridConfig(): TipGridConfig<ProcessCapabilityDTO> {
         let gridConfig: TipGridConfig<ProcessCapabilityDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.vari[0], this.capabilityCodes);
+        gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.lang(), this.capabilityCodes);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)
@@ -489,7 +489,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     getProcessCodesSelectGridConfig(): TipGridConfig<GProcessCodes> {
         let gridConfig: TipGridConfig<GProcessCodes> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.vari[0]);
+        gridConfig.columns = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };

@@ -36,7 +36,6 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     headerLoading: boolean;
 
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -80,7 +79,7 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
             if (dmHeaderPageHeaderRequestDto.mtsn != null && dmHeaderPageHeaderRequestDto.mtsn != 0) {
                 this.dmHeaderPageGeneralService.getMemoText(dmHeaderPageHeaderRequestDto).subscribe(data => {
                     if (data && data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data) {

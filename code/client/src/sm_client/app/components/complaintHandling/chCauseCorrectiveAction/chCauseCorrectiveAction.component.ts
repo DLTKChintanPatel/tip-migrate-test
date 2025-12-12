@@ -208,7 +208,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         // $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.isChUpdating) {
         //         event.preventDefault();
-        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //         self.warningMessage = self.lang().SAVE_DATA_WARNING;
         //         angular.element( '#warningMessChCause' ).modal( 'show' );
         //     }
         // });
@@ -254,7 +254,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
         }
     }
 
@@ -275,7 +274,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         }
         // else {
         //     if (this.domain.isChUpdating || this.domain.isChCreating) {
-        //         this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST;
+        //         this.warningMessage = this.lang().SAVE_IDENTIFICATION_FIRST;
         //         angular.element( '#warningMessChCause' ).modal( 'show' );
         //     }
         // }
@@ -383,11 +382,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.lang()[element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {
@@ -415,7 +414,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         if (this.domain.isFromChUIConfig) {
             return;
         }
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+        this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chLineItem.whoModified,
             businessUnit: this.chLineItem.businessUnit
@@ -976,11 +975,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, this.getLetterFromNumber( this.currentNumber ) );
             }
 
-            if ( this.isRequired( "causeCode", this.chLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
+            if ( this.isRequired( "causeCode", this.chLineItem.causeCode, this.lang().CAUSE_CODE_REQUIRED ) ) {
                 // this.checkModifyChlineC();       //TODO
                 return false;
             }
-            if ( this.isRequired( "correctCode", this.chLineItem.correctCode, this.vari[0].CORRECTIVE_ACTION_REQUIRED ) ) {
+            if ( this.isRequired( "correctCode", this.chLineItem.correctCode, this.lang().CORRECTIVE_ACTION_REQUIRED ) ) {
                 // this.checkModifyChlineC();       //TODO
                 return false;
             }
@@ -1040,7 +1039,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     clickOkWarnModal (): void {
         hideModal("#warningMessChCause");
-        if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
+        if ( this.warningMessage == this.lang().SAVE_IDENTIFICATION_FIRST ) {
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1208,7 +1207,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             } else if ( data.isLocked && self.domain.lockedByOther) {
                                 self.setScreenViewOnly();
                                 if (data.lockedBy != self.userData.loginId) {
-                                    self.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    self.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     self.messageDialogBoxService.show(self.warningMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -1350,7 +1349,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chCauseCorrectiveActionService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.chCauseCorrectiveActionService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1403,7 +1402,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         return false;
                     }
                     // this.saveData();
-                    if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
+                    if ( ( !transitionInfo.goingToState.includes( "/app/complainthandling" ) || transitionInfo.goingToState.includes( "/app/complainthandling/chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
                     } else {
                         // this.updateMemosTextForLetter();

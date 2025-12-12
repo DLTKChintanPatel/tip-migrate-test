@@ -1,38 +1,38 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="col-md-12 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SKILL_LEVEL" >{{vari[0].SKILL_LEVEL}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="lang().SKILL_LEVEL" >{{lang().SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input id='tmSkillLevelQuery1' type="text" class="form-control" maxlength="10" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:1')">
+                    <input id='tmSkillLevelQuery1' type="text" class="form-control" maxlength="10" [(ngModel)]="domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().SKILL_LEVEL, 'Skill_Level', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DESCRIPTION" >{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="lang().DESCRIPTION" >{{lang().DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input id='tmSkillLevelQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.skillDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:2')">
+                    <input id='tmSkillLevelQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.skillDesc" name="none" autocomplete="off" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:2')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].PREREQUISITE_SKILL">{{vari[0].PREREQUISITE_SKILL}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="lang().PREREQUISITE_SKILL">{{lang().PREREQUISITE_SKILL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input id='tmSkillLevelQuery3' type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.preSkillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PREREQUISITE_SKILL, 'Prerequisite_skill')">
+                    <input id='tmSkillLevelQuery3' type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.preSkillLevel" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PREREQUISITE_SKILL, 'Prerequisite_skill')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].ALLOW_SUPERVISOR_OVERRIDE" >{{vari[0].ALLOW_SUPERVISOR_OVERRIDE}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="lang().ALLOW_SUPERVISOR_OVERRIDE" >{{lang().ALLOW_SUPERVISOR_OVERRIDE}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <dx-check-box id="allowSupervisorOverride" [(value)]="domain.queryData.allowSupervisorOverride">
@@ -42,61 +42,61 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-offset-2 col-md-6 col-sm-6">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" [attr.title]="vari[0].APPLIES_TO_MODULE_OR_SCREEN">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                        <legend class="scheduler-border" [attr.title]="lang().APPLIES_TO_MODULE_OR_SCREEN">{{lang().APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row">
                             <div class="col-md-2">
                                 <dx-check-box id="amModule" [(value)]="domain.queryData.appliesToAm"
-                                (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:3')">
+                                (focus)="helpModalListener(lang().AM_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:3')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].AUDIT_MANAGEMENT">{{vari[0].AM_MODULE}} </label>
+                                <label [attr.title]="lang().AUDIT_MANAGEMENT">{{lang().AM_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
                                 <dx-check-box id="ncModule" [(value)]="domain.queryData.appliesToNc"
-                                (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:4')">
+                                (focus)="helpModalListener(lang().NC_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:4')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].NC">{{vari[0].NC_MODULE}} </label>
+                                <label [attr.title]="lang().NC">{{lang().NC_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-2">
                                 <dx-check-box id="caModule" [(value)]="domain.queryData.appliesToCa"
-                                (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:5')">
+                                (focus)="helpModalListener(lang().CA_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:5')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].CORRECTIVE_ACTION">{{vari[0].CA_MODULE}} </label>
+                                <label [attr.title]="lang().CORRECTIVE_ACTION">{{lang().CA_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
                                 <dx-check-box id="riModule" [(value)]="domain.queryData.appliesToRi"
-                                (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:6')">
+                                (focus)="helpModalListener(lang().RI_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:6')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].RECEIVING_INSPECTION">{{vari[0].RI_MODULE}} </label>
+                                <label [attr.title]="lang().RECEIVING_INSPECTION">{{lang().RI_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-2">
                                 <dx-check-box id="gtModule" [(value)]="domain.queryData.appliesToGt"
-                                (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:7')">
+                                (focus)="helpModalListener(lang().GT_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:7')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].GAGE_AND_TOOL_MANAGEMENT"> {{vari[0].GT_MODULE}} </label>
+                                <label [attr.title]="lang().GAGE_AND_TOOL_MANAGEMENT"> {{lang().GT_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
                                 <dx-check-box id="snModule" [(value)]="domain.queryData.appliesToSn"
-                                (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:8')">
+                                (focus)="helpModalListener(lang().SN_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:8')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].SERIALIZED_TEST_INSPECTION">{{vari[0].SN_MODULE}} </label>
+                                <label [attr.title]="lang().SERIALIZED_TEST_INSPECTION">{{lang().SN_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-2">
                                 <dx-check-box id="ipModule" [(value)]="domain.queryData.appliesToIp"
-                                (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:9')">
+                                (focus)="helpModalListener(lang().IP_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:9')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].INPROCESS_INSPECTION" >{{vari[0].IP_MODULE}} </label>
+                                <label [attr.title]="lang().INPROCESS_INSPECTION" >{{lang().IP_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
                                 <dx-check-box id="tmModule" [(value)]="domain.queryData.appliesToTm"
-                                (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:10')">
+                                (focus)="helpModalListener(lang().TM_MODULE, 'Applies_to', '1cddd2d60fdd70f95ff982dbfd3885fac72ea37e42c81da2448b9bde81b01b64:10')">
                                 </dx-check-box>
-                                <label [attr.title]="vari[0].TRAINING_MANAGEMENT">{{vari[0].TM_MODULE}} </label>
+                                <label [attr.title]="lang().TRAINING_MANAGEMENT">{{lang().TM_MODULE}} </label>
                             </div>
                         </div>
                     </fieldset>

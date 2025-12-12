@@ -43,7 +43,6 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
-    vari: any[];
     firstLoad: boolean;
     gridListContainer: string;
 	genericName: string;
@@ -63,7 +62,6 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         this.assetInventoryListService = assetInventoryListService;
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.domain.queryData.toolOptions === "E") {
@@ -171,7 +169,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             this.applyToolList = [];
             this.addMissingTools();
         } else {
-            let warningMessage = this.vari[0].ENTER_DATE_OF_INV_BEFORE_APPLYING;
+            let warningMessage = this.lang().ENTER_DATE_OF_INV_BEFORE_APPLYING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -185,9 +183,9 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             }
         });
         if (missingTools.length > 0) {
-            let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE;
+            let warningMessage = this.lang().DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE;
             warningMessage = warningMessage.replace("%1%", missingTools.length);
-            warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
+            warningMessage = warningMessage + "\n" + this.lang().PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.lang().PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -211,9 +209,9 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             }
         });
         if (accountedTools.length > 0) {
-            let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE;
+            let warningMessage = this.lang().DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE;
             warningMessage = warningMessage.replace("%1%", accountedTools.length);
-            warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
+            warningMessage = warningMessage + "\n" + this.lang().PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.lang().PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -331,7 +329,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 if (data) {
                     this.checkDuplicateTool(data);
                 } else {
-                    let warningMessage = this.vari[0].INVALID_ASSET_NUMBER;
+                    let warningMessage = this.lang().INVALID_ASSET_NUMBER;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -358,7 +356,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             this.domain.newRecord = false;
             this.domain.toolNum = "";
         } else if (self.domain.newRecord) {
-            let warningMessage = this.vari[0].DUPLICATE_ASSET_NUMBER;
+            let warningMessage = this.lang().DUPLICATE_ASSET_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.domain.toolNum = "";
@@ -387,7 +385,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     getListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<AssetInventoryResponseDTO>(this.gridListContainer);
-        gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.queryData.toolOptions);
+        gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.lang(), this.domain.queryData.toolOptions);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !this.domain.viewOnly
@@ -493,7 +491,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 if (event) {
                     if (this.domain.newRecord) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

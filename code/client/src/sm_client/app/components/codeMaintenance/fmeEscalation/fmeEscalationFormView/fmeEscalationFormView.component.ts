@@ -44,7 +44,6 @@ export class FmeEscalationFormView extends BaseComponentController implements On
     messageDialogBoxService: MessageDialogBoxService;
     newFmeEscalationRecord: any;
     record: FmeRecord;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -178,7 +177,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
     }
 
     drilldownEscalationId () {
-        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.lang().LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     cleanup(eventType, transitionInfo?) {
@@ -188,7 +187,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

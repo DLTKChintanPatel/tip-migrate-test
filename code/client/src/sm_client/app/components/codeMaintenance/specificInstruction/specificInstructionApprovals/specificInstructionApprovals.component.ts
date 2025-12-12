@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -35,7 +35,6 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.returnLanguage();
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {

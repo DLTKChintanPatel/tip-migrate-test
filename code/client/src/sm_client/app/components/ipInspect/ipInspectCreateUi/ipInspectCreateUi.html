@@ -7,7 +7,7 @@
                 connectWith="#ipInspectCreateParentId .tipitem"
                 [elementsArray]="adminDrawerView"
                 [isVisible]="true"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 *ngIf="userData.isWebAdmin"
                 [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
             <div>
@@ -24,19 +24,19 @@
                              class="tip-ui-sortable-item"
                              [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
                         >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf ="element.isVisible"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" *ngIf ="element.isVisible"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
                 </div>
             </div>
         </div>
-            <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin"></tip-validation-type-info>
+            <tip-validation-type-info [lang]="lang()" *ngIf="userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 </div>
 
 
-<tip-zoom-memo-form [lang] = "vari[0]">
+<tip-zoom-memo-form [lang] = "lang()">
 
 </tip-zoom-memo-form>

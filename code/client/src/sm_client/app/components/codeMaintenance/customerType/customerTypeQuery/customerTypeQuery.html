@@ -4,27 +4,27 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-3">
-                    <label>{{vari[0].CUSTOMER_TYPE}}</label>
+                    <label>{{lang().CUSTOMER_TYPE}}</label>
                     <input id='customerTypeQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.customerType" capitalize="true" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].CUSTOMER_TYPE, 'Customer_Type', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:0')" />
+                    (focus)="helpModalListener(lang().CUSTOMER_TYPE, 'Customer_Type', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <label>{{lang().DESCRIPTION}}</label>
                     <input id='customerTypeQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.customerTypeDesc" autocomplete="off"  name="none"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:1')" />
+                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'a163d5186d98de111f8cf16353a0c5cd9ce64111c37c60137730750bb8825b9c:1')" />
                 </div>
             </div>
         </div>
         <div class="col-sm-6">
             <div class="pull-right">
-                <dx-check-box id='customerTypeQueryCheckbox1' [(value)]="domain.queryData.usingChildren" [visible]="showChildBUCheckBox()" text="{{vari[0].INCLUDE_CHILD_BU}}"></dx-check-box>
+                <dx-check-box id='customerTypeQueryCheckbox1' [(value)]="domain.queryData.usingChildren" [visible]="showChildBUCheckBox()" text="{{lang().INCLUDE_CHILD_BU}}"></dx-check-box>
                 <label>
-                    <dx-check-box id='customerTypeQueryCheckbox2' [(value)]="domain.queryData.active" text="{{vari[0].ACTIVE}}"></dx-check-box>
+                    <dx-check-box id='customerTypeQueryCheckbox2' [(value)]="domain.queryData.active" text="{{lang().ACTIVE}}"></dx-check-box>
                 </label>
-                <button id='customerTypeQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='customerTypeQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='customerTypeQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='customerTypeQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

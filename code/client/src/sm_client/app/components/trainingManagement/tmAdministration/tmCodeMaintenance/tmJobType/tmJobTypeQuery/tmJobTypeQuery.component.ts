@@ -24,7 +24,6 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeQueryService: TmJobTypeQueryService;
-    vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -36,7 +35,6 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnInit(): void {

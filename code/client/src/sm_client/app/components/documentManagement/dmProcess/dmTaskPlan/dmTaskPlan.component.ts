@@ -46,7 +46,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 
 @Component({
@@ -188,13 +188,12 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 	ngAfterViewInit(): void {
 		this.dmTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.dmTaskCodesGridContainer, this.dmTaskPlanGridGenericName, this.dmTaskPlanGrid.getGridInstance());	
 
-		if (this.vari) {
-            this.activate();
-        } else {
+		if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.activate();
             });
+        } else {
+            this.activate();
         }
         this.setEditorConfigForTaskPlan();
         this.setEditorConfigForResultText();
@@ -231,7 +230,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             if (data.message) {
 								this.showWarningMessage(data.message);
                             } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                                let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
 								this.showWarningMessage(warningMessage);
                                 this.gridCanEdit = false;
                                 this.recordIsViewOnly = true;
@@ -308,7 +307,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 			module: "DM",
 			container: this.dmTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]),
+			columns: this.dmTaskPlanService.getTaskPlanGridColumns(this.lang()),
 			taskPlanGridDataName: "dmTaskPlanGridData",
 			taskPlanGridName: "dmTaskPlanGrid",
 			gridHelper: this.dmTaskPlanGridHelper,
@@ -402,7 +401,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     if (data.message) {
                         if (data.message.includes("INVALID")) {
                             e.component.cancelEditData();
-                            let warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
+                            let warningMessage = this.lang()[data.message] || this.lang().ENTER_VALID_LOGINID;
 							this.showWarningMessage(warningMessage);
 							return Promise.resolve(true);
                         }
@@ -980,7 +979,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     getDmTaskCodesGridConfig(): TipGridConfig<GTaskCode> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmTaskCodesGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmTaskPlanService.getDmTaskCodesGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmTaskPlanService.getDmTaskCodesGridColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1071,7 +1070,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     getTaskPlanTemplateUpperGridConfig(): TipGridConfig<GTaskPlanTemplateDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+        gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.lang());
         gridConfig.onRowClick = (e) => {
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             let rows = e.component.getSelectedRowsData();
@@ -1082,7 +1081,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     getTaskPlanTemplateLowerGridConfig(): TipGridConfig<GTaskPlanTemplateLowerDetailsDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+        gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.lang());
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -1142,7 +1141,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

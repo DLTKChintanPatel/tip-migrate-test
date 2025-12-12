@@ -29,7 +29,6 @@ import { Router } from '@angular/router';
 export class DetectionControl extends BaseComponentController implements OnInit, OnDestroy{
     detectionControlService: DetectionControlService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class DetectionControl extends BaseComponentController implements OnInit,
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.detectionControlService = detectionControlService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -59,8 +57,8 @@ export class DetectionControl extends BaseComponentController implements OnInit,
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].DETECTION_CONTROL);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().DETECTION_CONTROL);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -84,7 +82,7 @@ export class DetectionControl extends BaseComponentController implements OnInit,
         this.detectionControlService.saveUpdateDetectionControl(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
-                const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].DETECTION_CONTROL);
+                const warningMessage = this.getVariMessage(data.message).replace("%1%", this.lang().DETECTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

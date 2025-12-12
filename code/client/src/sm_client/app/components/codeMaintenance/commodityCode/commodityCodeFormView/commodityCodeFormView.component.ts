@@ -36,7 +36,6 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: GCommCode;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -66,14 +65,14 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             if (this.record.commRefNum && this.record.commRefNum != "") {
                 return false;
             } else {
-                let warningMessage = this.vari[0].ENTER_COMMODITY_CODE;
+                let warningMessage = this.lang().ENTER_COMMODITY_CODE;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("commRefNum")
                 })
                 return true;
             }
         } else {
-            let warningMessage = this.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
+            let warningMessage = this.lang().OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("opportunityCount")
             })
@@ -96,8 +95,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().COMMODITY_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = data.commRecord;
@@ -129,7 +128,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

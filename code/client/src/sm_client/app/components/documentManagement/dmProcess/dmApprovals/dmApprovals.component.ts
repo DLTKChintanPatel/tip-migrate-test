@@ -20,7 +20,7 @@ import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataserv
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
+import { copyProperties, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DmSortApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmSortApprovalRequestDTO.model';
 
 enum ApprovalAction {
@@ -99,9 +99,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.changeAppr = {};
         this.domain.sName = this.stateName;
         this.nextOrder = 0;
-        if (!this.vari) {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.dmApprovalsGridConfig = this.getApprovalsGridConfig();
             });
         }
@@ -125,7 +124,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 		})
 	}
 	ngAfterViewInit(): void {
-        if (this.vari) {
+        if (!isObjectNullOrEmpty(this.lang())) {
 			this.dmApprovalsGridConfig = this.getApprovalsGridConfig();
         }
 		this.activate();
@@ -144,7 +143,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.domain.setScreenViewOnly(false);
                     if (data.lockedBy != this.userData.loginId) {
                         this.domain.setScreenViewOnly(true);
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
@@ -200,7 +199,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     getApprovalsGridConfig(): TipGridConfig<DmAppr> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmApprovalsGridContainer);  //Load default config from Grid Component
-        gridConfig.columns = this.dmApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -505,7 +504,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     markNotAppli(): void {
         this.lockDmRecord(this.selectedRowData?.dmsn);
-        this.warningMessage = this.vari[0].MARK_NOT_APPLICABLE_WARN;
+        this.warningMessage = this.lang().MARK_NOT_APPLICABLE_WARN;
         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
 		this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 		.then((response: string) => {
@@ -534,7 +533,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 } else {
                     if ( data.isValid == true ) {
                         //current user is allowed to approve
-                        this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
+                        this.warningMessage = this.lang().MARK_LINE_AS_APPROVED;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.APPROVE);
                     } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
@@ -570,7 +569,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 } else {
                     if ( data.isValid == true ) {
                         //current user is allowed to approve
-                        this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
+                        this.warningMessage = this.lang().MARK_LINE_AS_REJECT;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.REJECT);
                     } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
@@ -626,12 +625,12 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     if ( data.isValid == true ) {
                         if (this.changeAppr.from == "APP") {
                             //current user is allowed to approve
-                            this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
+                            this.warningMessage = this.lang().MARK_LINE_AS_APPROVED;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                             this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.APPROVE, true);
                         } else if (this.changeAppr.from == "REJ") {
                             //current user is allowed to reject
-                            this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
+                            this.warningMessage = this.lang().MARK_LINE_AS_REJECT;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                             this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.REJECT, true);
                         }
@@ -733,7 +732,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        let warningMessage = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
+                        let warningMessage = this.getVariMessage(this.lang().WARN_ON_NAVIGATION);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then((response: string) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

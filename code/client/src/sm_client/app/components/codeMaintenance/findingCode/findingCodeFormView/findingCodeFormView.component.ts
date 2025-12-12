@@ -33,7 +33,6 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
@@ -96,7 +95,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
         let isValid = true;
         if (!this.record.findingCode) {
             isValid = false;
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING";
+            let warningMessage = this.lang().PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_FINDING_CODE_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     $("#findingCode").focus();
@@ -104,7 +103,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
             });
         } else if (!this.record.findingCodeDesc) {
             isValid = false;
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
+            let warningMessage = this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     $("#description").focus();
@@ -132,8 +131,8 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
         this.findingCodeFormViewService.saveOrUpdateFindingCode(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].FINDING_CODE);
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.lang().FINDING_CODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#findingCode").focus();
             } else if (data.findingCode) {
@@ -172,7 +171,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

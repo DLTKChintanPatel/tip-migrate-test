@@ -109,7 +109,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
 
     getSerialGridConfig(): TipGridConfig<SerialDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipMainSerialService.getIpMaintenanceSerialColumns(this.vari[0]);
+        gridConfig.columns = this.ipMainSerialService.getIpMaintenanceSerialColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -163,14 +163,14 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             let minLeft = 0;
             let minRight = 1;
             let lrparams: TipTwoPaneFormParamType = {
-                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
-                "itemOneTitle":        this.vari[0].PART_NUMBER,
+                "title":               this.lang().ALLOCATED_SN_FROM_WO,
+                "itemOneTitle":        this.lang().PART_NUMBER,
                 "itemOne":             this.domain.inspectDetails.ipRec.partNumber,
-                "itemTwoTitle":        this.vari[0].WORK_ORDER,
+                "itemTwoTitle":        this.lang().WORK_ORDER,
                 "itemTwo":             this.domain.inspectDetails.ipRec.workOrder,
-                "leftTitle":           this.vari[0].UNASSIGNED,
+                "leftTitle":           this.lang().UNASSIGNED,
                 "leftItems":           this.domain.serialNumbers,
-                "rightTitle":          this.vari[0].ASSIGNED,
+                "rightTitle":          this.lang().ASSIGNED,
                 "rightItems":          this.domain.inspectDetails.assignedSerialNumbers ? this.domain.inspectDetails.assignedSerialNumbers : [],
                 "minLeft":             minLeft,
                 "minRight":            minRight,
@@ -203,7 +203,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         };
         this.ipMainSerialService.getSerialDispositionFail(params).subscribe(data => {
             if (data.serialList && data.serialList.length > 0) {
-                let warningMessage = this.vari[0].NO_USE_SERIALS;
+                let warningMessage = this.lang().NO_USE_SERIALS;
                 warningMessage = warningMessage.replace("%1%", data.serialList);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.cancelSerialChanges();
@@ -222,7 +222,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
 
     getTraceBySerialGridConfig(): TipGridConfig<SerialDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceBySerialGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipMainSerialService.getSerialColumn(this.vari[0]);
+        gridConfig.columns = this.ipMainSerialService.getSerialColumn(this.lang());
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -309,10 +309,10 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 5:
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
@@ -482,7 +482,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToDispCd">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button id='acSecurityGroupDispCdRelButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || domain.viewOnly)" (click)="openDisCodeFindFormToInsertMultiple()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='acSecurityGroupDispCdRelButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || domain.viewOnly)" (click)="openDisCodeFindFormToInsertMultiple()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4 col-xs-12">
             <div class="pull-right">
-                <button id='acSecurityGroupDispCdRelButton2' class="btn btn-sm" attr.title="{{vari[0].NEW}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || relationDataEdited == true || domain.viewOnly)"
+                <button id='acSecurityGroupDispCdRelButton2' class="btn btn-sm" attr.title="{{lang().NEW}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || relationDataEdited == true || domain.viewOnly)"
                     (click)="addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='acSecurityGroupDispCdRelButton3' class="btn btn-sm" attr.title="{{vari[0].DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || relationDataEdited == true  || domain.viewOnly || disableDeleteButton)"
+                <button id='acSecurityGroupDispCdRelButton3' class="btn btn-sm" attr.title="{{lang().DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || relationDataEdited == true  || domain.viewOnly || disableDeleteButton)"
                     (click)="deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='acSecurityGroupDispCdRelButton4' class="btn btn-sm" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='acSecurityGroupDispCdRelButton4' class="btn btn-sm" attr.title="{{lang().SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="saveSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='acSecurityGroupDispCdRelButton5' class="btn btn-sm" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='acSecurityGroupDispCdRelButton5' class="btn btn-sm" attr.title="{{lang().CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -31,7 +31,7 @@
                 [gridContainer]="gridListContainer" 
                 [gridConfig]="gridListConfig" 
                 [results]="secGrpToDispCdRelationGridData"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {
                         templateName: 'disCodeViewTemplate',
@@ -65,5 +65,5 @@
     </div>
 </ng-template>
 
-<tip-disposition-code-find-form [lang]="vari[0]" (onOkClicked)="dispositionCodeFindFormGridClickOK($event)"></tip-disposition-code-find-form>
+<tip-disposition-code-find-form [lang]="lang()" (onOkClicked)="dispositionCodeFindFormGridClickOK($event)"></tip-disposition-code-find-form>
 

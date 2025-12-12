@@ -40,7 +40,6 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
     apqVoidGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
@@ -54,7 +53,6 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
         this.domain = apqVoidDomain;
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
 
@@ -96,7 +94,7 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqVoidListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.apqVoidListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.apqVoidListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

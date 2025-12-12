@@ -44,9 +44,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         this.getIpSetup();
         this.validateUnAuthorizedAccess("IPfrmIpCommCrit121");
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
    }
 
@@ -123,7 +121,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     checkIfUnsavedDataAvailable () {
         this.ipCommonCriteriaDomain.dispatchEvent( 'UPDATE_DOMAIN_OBJ' );
         if ( this.ipCommonCriteriaDomain.modifiedCritRecord && Object.keys( this.ipCommonCriteriaDomain.modifiedCritRecord ).length > 0 ) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((response) => {
                 this.preventWarningMessageClickOk(warningMessage);
             })
@@ -183,7 +181,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     deleteRecord () {
         if ( !this.ipCommonCriteriaDomain.deleteDisable && !this.ipCommonCriteriaDomain.recordCreationInProcess && this.ipCommonCriteriaDomain.selectedListRow ) {
-             this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+             this.warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.processingSpecificOrCommonCriteriaDelete(this, 'IP', this.ipCommonCriteriaDomain.ipSetup.reqCritApproval, this.ipCommonCriteriaDomain.ipSetup.approvalGroup,
                 this.softWarningMessageClickYes, this.softWarningMessageClickNo);
         }
@@ -197,7 +195,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             };
             self.ipCommonCriteriaService.deleteIpCommonCriteria( params ).subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = self.vari[0][data.message] || data.message;
+                    let warningMessage = self.lang()[data.message] || data.message;
                     this.focusId = "";
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 } else {
@@ -273,7 +271,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 if ( this.ipCommonCriteriaDomain.recordCreationInProcess ) {
                     this.mergeHeaderInfoToDataToBeSaved( this.ipCommonCriteriaDomain.headerData, this.ipCommonCriteriaDomain.modifiedCritRecord );
                     if ( !this.ipCommonCriteriaDomain.modifiedCritRecord.critCode || this.ipCommonCriteriaDomain.modifiedCritRecord.critCode.trim() == '' ) {
-                        let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                        let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.preventWarningMessageClickOk(warningMessage);
                         })
@@ -281,14 +279,14 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     }
                 }
                 if (this.checkIfNoApplies()) {
-                    let warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+                    let warningMessage = this.lang().SPECIFY_APPLIES_TO_INSPECTION_TYPE;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
                     return;
                 }
                 if (this.checkIfNoMethodSpecified()) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
@@ -297,9 +295,9 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 if (this.checkIfNoQuantityOrPercentageSpecified()) {
                     let warningMessage = "";
                     if (this.ipCommonCriteriaDomain.modifiedCritRecord.planCode == 'F') {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
                     } else {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
@@ -369,10 +367,10 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         } else {
             this.displayToleranceWarning = true;
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -438,12 +436,12 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             let isSuccess = false;
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
@@ -475,7 +473,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     preventWarningMessageClickOk (warningMessage: string) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 setTimeout(() => this.doFocus("#critCode"), 10 );
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
@@ -488,7 +486,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
    
     softWarningMessageClickNo (self = this) {
         switch ( self.warningMessage ) {
-            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case self.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
                 this.doFocus(this.focusId);
@@ -535,9 +533,9 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     self.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.lang()[ekey];
                     dkey = self.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", self.lang()[dkey] ) + '\n' );
                     // if ( self.ipCommonCriteriaDomain.focusId == "" ) {
                     //     self.ipCommonCriteriaDomain.focusId = key;
                     // }
@@ -572,8 +570,8 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             let dkey = this.lookupObj[key];
 
             this.ipCommonCriteriaDomain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let createWarningMessage = this.lang()[ekey];
+            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.lang()[dkey] );
             // angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
             this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if(res === this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -593,10 +591,10 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     softWarningMessageClickYes (self = this) {
         switch ( self.warningYesNoMessage ) {
-            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case self.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 self.saveDataToDb();
                 break;
-            case self.vari[0].DELETE_RECORD_CONFIRM:
+            case self.lang().DELETE_RECORD_CONFIRM:
                 self.deleteDataFromDb(self);
                 break;
             default:
@@ -642,7 +640,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 self.tipSharedService.messageDialogBoxService
                     .show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (reqCritApproval != 'T' || data.isValid === true) {
-                let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
+                let warningMessage = self.lang().DELETE_RECORD_CONFIRM;
                 self.tipSharedService.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -652,7 +650,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                         }
                     });
             } else {
-                let warningMessage = self.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                let warningMessage = self.lang().USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
                 self.tipSharedService.messageDialogBoxService
                     .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -685,7 +683,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     queryRecords(params: QueryIpCommonCriteriaRequestDTO): Promise<FindFormIpCommonCriteriaResponseDTO> {
         return firstValueFrom(this.ipCommonCriteriaService.queryIpCommonCriteria( params )).then( data => {
             if ( data.message ) {
-                let warningMessage = this.vari[0][data.message] || data.message;
+                let warningMessage = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 return null;
             } else {

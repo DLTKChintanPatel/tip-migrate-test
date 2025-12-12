@@ -147,7 +147,7 @@ export class DashboardService {
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
             self.navigate([navigateToState], { "data": { "params": params } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
-            self.warningMessage = self.vari[0].NO_ACCESS;
+            self.warningMessage = self.lang().NO_ACCESS;
             // angular.element('#warningMess').modal('show');
             showModal('#warningMess');
             return;
@@ -170,7 +170,7 @@ export class DashboardService {
     }
 
     getApprovalGroupAndApprovalDescColumns(self) {
-        let lang = self.vari[0];
+        let lang = self.lang();
         let columns = [
             {
                 "alignment": 'center',
@@ -187,7 +187,7 @@ export class DashboardService {
     }
 
     getActionCountGridColumns(self) {
-        var lang = self.vari[0];
+        var lang = self.lang();
         let thisSvc = this;
         let columns: TipGridColumn[] = [
             {
@@ -1326,7 +1326,7 @@ export class DashboardService {
     }
 
     getActionCountGridColumnsAppr(self) {
-        var lang = self.vari[0];
+        var lang = self.lang();
         let thisSvc = this;
         let columns = [
             {
@@ -3348,7 +3348,7 @@ export class DashboardService {
     }
 
     getTrendGridColumns(self) {
-        var lang = self.vari[0];
+        var lang = self.lang();
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -3497,7 +3497,7 @@ export class DashboardService {
     }
 
     getSelectConfigGridColumns(self) {
-        var lang = self.vari[0];
+        var lang = self.lang();
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -3509,7 +3509,7 @@ export class DashboardService {
     }
 
     getWorkOrderCallBoard(self) {
-        let lang = self.vari[0];
+        let lang = self.lang();
         let thisSvc = this;
         let columns: TipGridColumn[] = [
             {
