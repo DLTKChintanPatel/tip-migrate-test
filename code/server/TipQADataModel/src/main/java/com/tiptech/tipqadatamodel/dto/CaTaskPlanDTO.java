@@ -24,6 +24,7 @@ public class CaTaskPlanDTO {
     private boolean isExistInDb;
     //This index has nothing to do with row order in grid
     private int index;
+    private long caTaskPlanPk;
     private long tpsn;
     private long parentTpsn;
     private long casn;
@@ -74,7 +75,7 @@ public class CaTaskPlanDTO {
     }
 
     // Parameterized constructor for creating task plan from template
-    public CaTaskPlanDTO(int index, long tpsn, long parentTpsn, long casn, String caLetter,
+    public CaTaskPlanDTO(int index, long caTaskPlanPk, long tpsn, long parentTpsn, long casn, String caLetter,
                          String businessUnit, String correctCode, String correctLongDesc,
                          Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised,
                          String correctOrPrevent, String assignTo, Short daysRequired,
@@ -86,6 +87,7 @@ public class CaTaskPlanDTO {
                          Long escsn, Long taskSequence, String followupText, String taskPlanText,
                          String reasonDateExtended) {
         this.index = index;
+        this.caTaskPlanPk = caTaskPlanPk;
         this.tpsn = tpsn;
         this.parentTpsn = parentTpsn;
         this.casn = casn;
@@ -128,6 +130,14 @@ public class CaTaskPlanDTO {
 
     public void setIndex(int index) {
         this.index = index;
+    }
+
+    public long getCaTaskPlanPk() {
+        return caTaskPlanPk;
+    }
+
+    public void setCaTaskPlanPk(long caTaskPlanPk) {
+        this.caTaskPlanPk = caTaskPlanPk;
     }
 
     public long getTpsn() {

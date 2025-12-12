@@ -24,6 +24,7 @@ import { CaTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/do
 import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { CaTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model";
+import { CaTaskPlan } from "src/sm_client/app/common/dataservice/domain/caTaskPlan.model";
 import { CaTaskPlanService } from "./caTaskPlan.service";
 import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
@@ -136,6 +137,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	isSelectionForceChanged: boolean;
 	islastSelectedTypeOpen: boolean;
 	editableColumns: string[] = [];
+	assignToChangedTaskPlanList: any = {caTaskPlans: []};
+	caTaskPlanListBeforeSendingEmail: CaTaskPlanDTO[] = [];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -410,7 +413,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             }
 			
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
-			if (dataGrid) {
+			if (dataGrid && this.mapSource) {
 				let filter = dataGrid.getCombinedFilter();
 				// TODO: Fix hlog usage - $log.info('filter', filter);
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -621,6 +624,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.sortTaskPlansBySequence(this.caTaskPlanGridData);
 					this.resetRevisionFlag();
 					this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
+					this.caTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.caTaskPlanGridData);
 					if (message && data?.messageType === 'INFO') {
 						this.warningMessage = this.vari[0][message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -773,6 +777,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			} else if (this.caType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
 			 	return Promise.resolve();
 			}
+
+			if(isButtonClicked) {
+				this.sendCaTaskPlanAssigneeEmail();
+			}
+
 			return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
 				this.dateToString();
 				this.fillMemoText();
@@ -804,7 +813,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 							} else {
 								if (data?.caTaskPlans) {
-									this.caTaskPlanGridData = data.caTaskPlans;								
+									this.caTaskPlanGridData = data.caTaskPlans;
 								} else {
 									this.caTaskPlanGridData = [];
 								}
@@ -815,6 +824,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.resetRevisionFlag();
 								this.updateDmWhereUsedList();
 								this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
+								this.caTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.caTaskPlanGridData);
 								let self = this;
 								setTimeout(() => {
 									self.updateViews();
@@ -1369,6 +1379,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	updateDmWhereUsedList(): void {
 		let selectedTaskCode = this.getSelectedRow();
+		if (!selectedTaskCode) {
+			return;
+		}
         this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
 		this.taskInsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
 		 "Corrective Action/Preventive Action", this.domain.getCaRecord().casn);
@@ -1403,6 +1416,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
+		if (this.caRecord) {
+			this.sendCaTaskPlanAssigneeEmail();
+		}
         switch ( eventType ) {
             case "stateChange":
 				if (this.isModified) {
@@ -1456,6 +1472,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	refreshMapsource() {
+		if (!this.caTaskPlanGridData) {
+			return;
+		}
 		this.mapSource = new DataSource({
             "store":    this.caTaskPlanGridData.slice(),
             "paginate": false
@@ -1519,4 +1538,24 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             this.zoomElement.isReadOnly = this.shouldFollowUpCommentsBeViewOnly();
         }
     }
+
+	sendCaTaskPlanAssigneeEmail(): void {
+		const changedTaskPlans = this.caTaskPlanGridData.filter(item1 => {
+			const sameTaskCodes = this.caTaskPlanListBeforeSendingEmail.find(item2 => item1.caTaskPlanPk === item2.caTaskPlanPk);
+			return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+		});
+
+		this.caTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.caTaskPlanGridData);
+
+		if(!isNullOrEmpty(changedTaskPlans)) {
+			// Send complete task plan objects so the email template has all the data
+			this.assignToChangedTaskPlanList.caTaskPlans = changedTaskPlans;
+
+			this.caTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+				if (data.message) {
+					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+				}
+			});
+		}
+	}
 }
