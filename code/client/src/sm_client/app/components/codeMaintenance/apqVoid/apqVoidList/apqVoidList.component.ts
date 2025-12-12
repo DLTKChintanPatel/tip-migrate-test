@@ -37,7 +37,6 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    vari: any[];
 
     // Signal-based properties
     originalGridData = computed(() => this.domain.originalGridData());
@@ -60,7 +59,6 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
         this.subscribeToEventQueueService(this.domain, "APQ_VOID_CHANGED", () => {
             this.changeSelectedRow();
         });
