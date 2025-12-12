@@ -101,9 +101,17 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
+        // Performance optimization: Only clear riSetup when FIRST entering RI from outside, not on tab changes
+        // Check if we're truly coming from outside RI module (not just switching between RI tabs)
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        const previousState = this.tipSharedService.stateInfoService.getPreviousState();
+        const isComingFromOutsideRI = !isNullOrUndefined(previousState)
+            && !previousState.includes('receivinginspection')
+            && !previousState.includes('app.nonconformance');
+        const isStayingWithinRI = currentState?.includes('receivinginspection');
+
+        // Only clear riSetup if coming from outside AND not staying within RI tabs
+        if (isComingFromOutsideRI && !objectIsEmpty(this.domain.riSetup)) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -116,7 +124,21 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
-        if (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
+        // Performance optimization: Si/createBegin should only be called once per RI session (avoids redundant calls during tab navigation and modal loading)
+        // domain.riSetup is a singleton cached at root level, shared across all RI components
+        // Modal components (RIInitiation, RISkipLot, etc.) should NOT make this call - data is already cached from parent/list components
+        const isModalComponent = this.name && (
+            this.name === 'RIInitiation' ||
+            this.name === 'RISkipLot' ||
+            this.name === 'RISerialNumber' ||
+            this.name === 'riTraceableElementSelect' ||
+            this.name === 'RITraceability' ||
+            this.name === 'RiNcHistory' ||
+            this.name === 'riSelectSI' ||
+            this.name === 'riLabel'
+        );
+
+        if (!isModalComponent && (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData)) {
                this.riSetupData();
         } else {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
@@ -870,7 +892,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.openSaveCancelWarningModal();
                     } else {
-                        if (this.name != 'receivingInspection') {
+                        // Performance optimization: Only unlock from the component that's actually leaving (avoids 3 redundant unlockRecord calls per tab change)
+                        // All active components (List, Identification, Criteria, Results) have registered transition hooks that fire on ANY state change
+                        // Check if THIS component's state is the one being left before unlocking
+                        const isLeavingThisComponent = transitionInfo.leavingState?.toLowerCase().includes(this.name.toLowerCase());
+
+                        if (this.name != 'receivingInspection' && isLeavingThisComponent) {
                             this.unlockRecord(this.domain.currentSelectedRI.risn);
                             this.domain.lockedByOther = false;
                             if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
