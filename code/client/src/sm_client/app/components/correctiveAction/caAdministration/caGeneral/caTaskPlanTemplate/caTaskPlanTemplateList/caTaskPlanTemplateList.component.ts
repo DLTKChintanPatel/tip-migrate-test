@@ -26,7 +26,6 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
     caTaskPlanTemplateListService: CaTaskPlanTemplateListService;
     domain = signal<CaTaskPlanTemplateDomain>(null);
     angularDataService: AngularDataService;
-    vari = signal<any[]>([]);
     gridInfo = signal<CodeMaintenanceGridInfo<CaTaskPlanTemplateUpper>>({});
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -46,7 +45,6 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
         this.gridInfo.set(gridInfoObj);
         this.domain.set(caTaskPlanTemplateDomain);
         this.angularDataService = angularDataService;
-        this.vari.set(this.angularDataService.languageObject);
     }
 
     ngOnInit(): void {
@@ -56,7 +54,7 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
     ngAfterViewInit() {
         const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CaTaskPlanTemplateUpper, CaTaskPlanTemplateDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.caTaskPlanTemplateListService.getListGridColumns(this.vari()[0]),
+            this.caTaskPlanTemplateListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         this.gridInfo.set(updatedGridInfo);
         this.cdr.markForCheck();

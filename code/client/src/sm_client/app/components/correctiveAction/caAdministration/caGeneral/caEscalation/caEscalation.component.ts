@@ -27,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 
 export class CaEscalation extends BaseComponentController {
-    vari = signal<any[]>([]);
     domain = signal<CaEscalationDomain>(null);
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -38,7 +37,6 @@ export class CaEscalation extends BaseComponentController {
         this.domain.set(caEscalationDomain);
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari.set(this.angularDataService.returnLanguage());
         this.domain().onBusinessUnitUpdated(this.userData);
     }
 

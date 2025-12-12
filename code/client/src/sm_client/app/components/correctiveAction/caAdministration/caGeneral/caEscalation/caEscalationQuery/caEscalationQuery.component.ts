@@ -33,7 +33,6 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class CaEscalationQuery extends BaseComponentController {
-    vari = signal<any[]>([]);
     domain = signal<CaEscalationDomain>(null);
     caNumberMRUValues = signal<any>(null);
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -47,7 +46,6 @@ export class CaEscalationQuery extends BaseComponentController {
 
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.set(caEscalationDomain);
-        this.vari.set(this.angularDataService.languageObject);
         this.domain().queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
     }
 
@@ -74,7 +72,7 @@ export class CaEscalationQuery extends BaseComponentController {
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        let warningMessage = this.vari()[0][data.message] ? this.vari()[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain().caTypeList = data.caTypeList ? data.caTypeList : [];
@@ -86,7 +84,7 @@ export class CaEscalationQuery extends BaseComponentController {
 
     queryDataClicked(){
         if (!this.domain().queryData.selectedStatus) {
-            let warningMessage = this.vari()[0].SELECT_AT_LEAST_ONE_STATUS;
+            let warningMessage = this.lang().SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -105,7 +103,7 @@ export class CaEscalationQuery extends BaseComponentController {
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'caEscalationList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari()[0][data.message] ? this.vari()[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain().originalGridData = data.caList;
