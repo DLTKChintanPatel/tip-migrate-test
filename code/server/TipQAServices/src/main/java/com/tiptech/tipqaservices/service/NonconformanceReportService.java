@@ -1419,7 +1419,7 @@ public class NonconformanceReportService {
              }
              if(customerReportable) {
                  List<NclineD> dispList = nonconformanceDAO.getNclineDReportable(ncLineC.getNcsn(), ncLineC.getBusinessUnit(), ncLineC.getNcLetter(), "T");
-                 if(dispList.isEmpty()) {
+                 if(dispList.isEmpty() && !shouldIncludePopUpInfoInReport) {
                      continue;
                  }
              }
@@ -1981,7 +1981,7 @@ public class NonconformanceReportService {
             }
              if(customerReportable) {
                  List<NclineD> dispList = nonconformanceDAO.getNclineDReportable(nclineCls.getNcsn(), nclineCls.getBusinessUnit(), nclineCls.getNcLetter(), "T");
-                 if(dispList.isEmpty()) {
+                 if(dispList.isEmpty() && !isIncludePopUpInformation) {
                      continue;
                  }
              }
