@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,7 +23,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeFormViewService: MachineCodeFormViewService;
@@ -31,7 +32,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    record: any = {};
+    record = signal<any>({});
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -70,6 +71,19 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         super.onDestroy();
     }
 
+    // Signal update helper methods
+    onRecordChange(property: string, event: any): void {
+        this.updateRecordProperty(property, event);
+        this.dataModified();
+    }
+
+    updateRecordProperty(property: string, value: any): void {
+        this.record.update(r => {
+            r[property] = value;
+            return r;
+        });
+    }
+
     getNewMachineCodeRecord() {
         return {
             "businessUnit": this.userData.businessUnit
@@ -78,8 +92,9 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
 
     changeRecordTo(record) {
         setTimeout(() => {
-            this.record = lodash.cloneDeep(record);
-            if (this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rstatus != "I") {
+            this.record.set(lodash.cloneDeep(record));
+            const currentRecord = this.record();
+            if (this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == currentRecord.businessUnit && currentRecord.rstatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -89,7 +104,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
 
     validationCheck() {
         let isValid = true;
-        if (!this.record.machine) {
+        const currentRecord = this.record();
+        if (!currentRecord.machine) {
             let warningMessage = this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             isValid = false;
@@ -101,10 +117,11 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         if (!this.validationCheck()) {
             return;
         }
+        const currentRecord = this.record();
         let params = {
-            spcMachine: { ...this.record },
+            spcMachine: { ...currentRecord },
             isNew:        this.domain.newRecord,
-            businessUnit: this.record.businessUnit
+            businessUnit: currentRecord.businessUnit
         };
 
         this.machineCodeFormViewService.saveOrUpdateSpcMachine(params).subscribe(data => {

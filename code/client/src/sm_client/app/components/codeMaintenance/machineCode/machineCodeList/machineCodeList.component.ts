@@ -1,6 +1,6 @@
 'use strict';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,7 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         GridComponent,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     machineCodeListService: MachineCodeListService;
@@ -33,8 +34,8 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     machineCodeRowData: any;
-    machineCodeGridData: any[];
-    machineCodeGridConfig: TipGridConfig<any>;
+    machineCodeGridData = signal<any[]>([]);
+    machineCodeGridConfig = signal<TipGridConfig<any> | null>(null);
     machineCodeGridContainer: string;
     machineCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -81,11 +82,11 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
 
     loadData() {
         if (this.domain.originalGridData) {
-            this.machineCodeGridData = this.domain.originalGridData;
+            this.machineCodeGridData.set(this.domain.originalGridData);
         } else {
-            this.machineCodeGridData = [];
+            this.machineCodeGridData.set([]);
         }
-        this.machineCodeGridConfig = this.getListGridConfig();
+        this.machineCodeGridConfig.set(this.getListGridConfig());
     }
 
     changeSelectedRow() {
