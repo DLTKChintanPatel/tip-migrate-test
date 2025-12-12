@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -35,7 +35,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
 })
 
 export class OperationFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() lookupParams: any = {};
     @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
@@ -97,21 +97,18 @@ export class OperationFindFormComponent implements OnInit {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
         this.userData = this.angularDataService.getUser()?.getUserData();
         this.methodTypes = [];
-        if (!this.lang) {
-            this.lang = this.angularDataService.returnLanguage();
-        }
         this.findForm = {};
 
         if ( !this.setupDone ) {
 
             this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
             this.addOperationMethodOption("","");
-            this.addOperationMethodOption("I",  this.lang.IP_INSPECTION)
-            this.addOperationMethodOption("S", this.lang.SIMPLE_PF_INSPECT);
+            this.addOperationMethodOption("I",  this.lang()?.IP_INSPECTION)
+            this.addOperationMethodOption("S", this.lang()?.SIMPLE_PF_INSPECT);
 
             if (!(this.lookupParams?.launchExternalTypeList && this.lookupParams?.launchExternalTypeList?.length > 0)) {
-                this.addOperationMethodOption("N", this.lang.NORMAL_MANUFACTURING);
-                this.addOperationMethodOption("P", this.lang.PARENT_OPERATION);
+                this.addOperationMethodOption("N", this.lang()?.NORMAL_MANUFACTURING);
+                this.addOperationMethodOption("P", this.lang()?.PARENT_OPERATION);
             }
             this.setupDone = true;
         }
@@ -214,48 +211,48 @@ export class OperationFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "dataType":  'string',
-                "caption":   this.lang.OPERATION_CODE,
+                "caption":   this.lang()?.OPERATION_CODE,
                 "minWidth":  100
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "dataType":  'string',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
                 "minWidth":  100
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
                 "dataType":  'number',
-                "caption":   this.lang.PLAN_NUMBER,
+                "caption":   this.lang()?.PLAN_NUMBER,
                 "minWidth":  100
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
                 "dataType":  'number',
-                "caption":   this.lang.PLAN_REVISION,
+                "caption":   this.lang()?.PLAN_REVISION,
                 "minWidth":  100
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
                 "dataType":  'string',
-                "caption":   this.lang.ALTERNATE,
+                "caption":   this.lang()?.ALTERNATE,
                 "minWidth":  100
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
                 "dataType":  'string',
-                "caption":   this.lang.OPERATION_METHOD,
+                "caption":   this.lang()?.OPERATION_METHOD,
                 "minWidth":  100
             },
             {
                 "alignment":          'center',
                 "dataField":          'commonOperation',
-                "caption":            this.lang.COMMON_OPERATION,
+                "caption":            this.lang()?.COMMON_OPERATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.commonOperation == 'T' || data.commonOperation == true) ? true : false;
@@ -266,7 +263,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'reworkStep',
-                "caption":            this.lang.REWORK_STEP,
+                "caption":            this.lang()?.REWORK_STEP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
@@ -277,7 +274,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'opControlInspection',
-                "caption":            this.lang.INSPECTION,
+                "caption":            this.lang()?.INSPECTION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
@@ -288,7 +285,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'opControlManufacturing',
-                "caption":            this.lang.MANUFACTURING,
+                "caption":            this.lang()?.MANUFACTURING,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
@@ -299,7 +296,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'opControlOsp',
-                "caption":            this.lang.OSP,
+                "caption":            this.lang()?.OSP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
@@ -310,7 +307,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "caption":            this.lang()?.APPLIES_TO_IP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
@@ -321,7 +318,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToRouting',
-                "caption":            this.lang.APPLIES_TO_SERIALIZED_TEST_INSPECTION,
+                "caption":            this.lang()?.APPLIES_TO_SERIALIZED_TEST_INSPECTION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToRouting == 'T' || data.appliesToRouting == true) ? true : false;
@@ -332,7 +329,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToTc',
-                "caption":            this.lang.APPLIES_TO_TRACEABLE_CONFIGURATION,
+                "caption":            this.lang()?.APPLIES_TO_TRACEABLE_CONFIGURATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToTc == 'T' || data.appliesToTc == true) ? true : false;
@@ -343,7 +340,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC_IDENTIFICATION,
+                "caption":            this.lang()?.APPLIES_TO_NC_IDENTIFICATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
@@ -354,7 +351,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToMfg',
-                "caption":            this.lang.APPLIES_TO_MFG,
+                "caption":            this.lang()?.APPLIES_TO_MFG,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToMfg == 'T' || data.appliesToMfg == true) ? true : false;
@@ -365,7 +362,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'useAsDevhistRec',
-                "caption":            this.lang.USE_AS_HIST_FOR_IPSN,
+                "caption":            this.lang()?.USE_AS_HIST_FOR_IPSN,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsDevhistRec == 'T' || data.useAsDevhistRec == true) ? true : false;
@@ -376,7 +373,7 @@ export class OperationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -419,7 +416,7 @@ export class OperationFindFormComponent implements OnInit {
 
             this.angularDataService.findOperationList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.operationList;

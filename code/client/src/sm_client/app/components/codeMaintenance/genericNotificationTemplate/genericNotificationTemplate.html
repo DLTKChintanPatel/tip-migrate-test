@@ -2,13 +2,13 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].NOTIFICATION_TEMPLATE}}</h4>
+            <h4>{{ lang().NOTIFICATION_TEMPLATE}}</h4>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <button id='genericNotificationTemplateButton1' class="btn btn-default" [disabled]="readOnly()" (click)="createNewTemplate()">
-                {{vari[0].ADD_TEMPLATE}}
+                {{lang().ADD_TEMPLATE}}
             </button>
         </div>
     </div>
@@ -26,11 +26,11 @@
                                 {{template.description}}
                                 <button id='genericNotificationTemplateButton2_{{idx}}' style="margin-left: 5px" [disabled]="readOnly()" class="btn btn-sm btn-default pull-right"
                                     (click)="triggerDeleteTemplate(template)"
-                                    [attr.title]="vari[0].DELETE_TEMPLATE">
+                                    [attr.title]="lang().DELETE_TEMPLATE">
                                     <i class="fa fa-remove"></i>
                                 </button>
                                 <button id='genericNotificationTemplateButton3_{{idx}}' style="margin-left: 5px" class="btn btn-sm btn-default pull-right"
-                                    (click)="editTemplate(template)" [attr.title]="vari[0].EDIT_TEMPLATE">
+                                    (click)="editTemplate(template)" [attr.title]="lang().EDIT_TEMPLATE">
                                     <i class="fa fa-gears"></i>
                                 </button>
                             </div>
@@ -46,12 +46,12 @@
         <form name="notificationTemplate">
             <div class="modal-content">
                 <div class="modal-header">
-                    {{newRecord() ? vari[0].ADD_TEMPLATE : vari[0].EDIT_TEMPLATE}}
+                    {{newRecord() ? lang().ADD_TEMPLATE : lang().EDIT_TEMPLATE}}
                 </div>
                 <div class="modal-body" style="height: 560px;">
                     <div class="row">
                         <div class="col-md-3 text-right" style="line-height: 34px">
-                            <label>{{vari[0].NOTIFICATION_DESCRIPTION}}</label>
+                            <label>{{lang().NOTIFICATION_DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-5" style="padding-left: 0px">
                             <input id='genericNotificationTemplate1' type="text" maxlength="100" class="form-control"
@@ -63,7 +63,7 @@
                     </div>
                     <div class="row" style="margin-top: 30px">
                         <div class="col-md-2 text-right" style="line-height: 34px">
-                            <label>{{vari[0].FROM_EMAIL}}</label>
+                            <label>{{lang().FROM_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
                             <input id='genericNotificationTemplate2' type="text" name="email" class="form-control"
@@ -76,7 +76,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-2 text-right" style="line-height: 34px">
-                            <label>{{vari[0].SUBJECT}}</label>
+                            <label>{{lang().SUBJECT}}</label>
                         </div>
                         <div class="col-md-10" style="padding-left: 0px">
                             <input id="notificationTemplateSubject" maxlength="255" type="text" class="form-control" (focus)="subjectFocused()"
@@ -90,15 +90,15 @@
                     [value]="currentSelectedTemplate().content"
                     (valueChange)="updateContent($event)"
                     [readOnly]="readOnly()"
-                    (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
+                    (onFocusIn)="helpModalListener(lang().COMMENTS_GLOBAL, 'Comments_Global')"
                 ></dx-html-editor>
                 </div>
                 <div class="modal-footer text-center">
                     <button id='genericNotificationTemplateButton4' type="button" class="btn btn-default pull-left" [disabled]="readOnly() || newRecord()"
-                        (click)="copyTemplate()">{{vari[0].COPY}}</button>
-                    <button id='genericNotificationTemplateButton5' type="button" class="btn btn-default pull-right" [disabled]="readOnly() || !recordEdited()" (click)="saveEditTemplate()" >{{vari[0].SAVE}}</button>
+                        (click)="copyTemplate()">{{lang().COPY}}</button>
+                    <button id='genericNotificationTemplateButton5' type="button" class="btn btn-default pull-right" [disabled]="readOnly() || !recordEdited()" (click)="saveEditTemplate()" >{{lang().SAVE}}</button>
                     <button id='genericNotificationTemplateButton6' type="button" class="btn btn-default pull-right" (mousedown)="cancelEditTemplate()"
-                        >{{vari[0].CANCEL}}</button>
+                        >{{lang().CANCEL}}</button>
                 </div>
             </div>
         </form>
@@ -109,7 +109,7 @@
     <div class="modal-dialog modal-sm" role="document" style="margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].SELECT_FIELD}}
+                {{lang().SELECT_FIELD}}
             </div>
             <div class="modal-body" >
                 <div class="row">
@@ -124,8 +124,8 @@
             </div>
             <div class="modal-footer text-right">
                 <button id='genericNotificationTemplateButton7' type="button" class="btn btn-default" [disabled]="readOnly()"
-                    data-dismiss="modal" (click)="insertFieldIntoText()">{{vari[0].INSERT}}</button>
-                <button id='genericNotificationTemplateButton8' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    data-dismiss="modal" (click)="insertFieldIntoText()">{{lang().INSERT}}</button>
+                <button id='genericNotificationTemplateButton8' type="button" class="btn btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>

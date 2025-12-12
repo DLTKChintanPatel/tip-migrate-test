@@ -76,7 +76,6 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     } = {};
     caReportsActionPendingService: CaReportsActionPendingService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -193,7 +192,6 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsActionPendingService = caReportsActionPendingService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -244,7 +242,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
 
     validateDate() {
         if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     $('#firstDateFrom').trigger('focus');
                 });
@@ -257,7 +255,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         this.domain.downloadReportScope = this;
         if (!this.record.caType || this.record.caType.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
+            this.warningMessage = this.lang().PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         } else if (!this.validateDate()) {
@@ -390,7 +388,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         this.record.includeInactive = "F";
         this.record.showSqlQuery = "F";
         this.record.caStatus = [
-            { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' }
+            { "value": 'WFL', "text": '{{vm.lang().WFL_MULTI_SELECT}}' }
         ];
         this.domain.reportType = "PDF";
         if (this.userData.restrictCustomer) {

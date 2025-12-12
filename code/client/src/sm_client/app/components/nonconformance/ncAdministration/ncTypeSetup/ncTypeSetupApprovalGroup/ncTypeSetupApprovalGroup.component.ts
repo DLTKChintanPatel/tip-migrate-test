@@ -93,8 +93,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         this.moduleType = "NC";
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -167,7 +166,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     getGridConfig() {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0], this.domain);
+        let gridColumns = this.relationService.getGridColumns(this.lang(), this.domain);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<NcApprovals,
             NcTypeSetupDomain, NcTypeSetupApprovalGroupService>(this, gridColumns, this.domain);
 
@@ -425,26 +424,26 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         let warningMessage = null;
         for (let i = 0;i < this.gridData.length;i++) {
             if (!this.gridData[i].disposition) {
-                warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+                warningMessage = this.lang().PLEASE_ENTER_VALID_DISPOSITION;
                 error = true;
                 break;
             } else if (!this.gridData[i].approvalGroup) {
-                warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+                warningMessage = this.lang().PLEASE_ENTER_VALID_APPROVAL_GROUP;
                 error = true;
                 break;
             } else if (this.gridData[i].applyToWa != "T" && this.gridData[i].applyToWa != "F") {
-                warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPLY_TO_WA;
+                warningMessage = this.lang().PLEASE_ENTER_VALID_APPLY_TO_WA;
                 error = true;
                 break;
             } else if (this.gridData[i].asmntOrder == 0 || this.gridData[i].asmntOrder < 0 ) {
-                warningMessage = this.vari[0].PLEASE_ENTER_POSITIVE_ASMNT_ORDER;
+                warningMessage = this.lang().PLEASE_ENTER_POSITIVE_ASMNT_ORDER;
                 error = true;
                 break;
             } else if (!this.isValidMinMaxExtendedCost(this.gridData[i])) {
                 if (this.lastChangedMinMax == "max") {
-                    warningMessage = this.vari[0].THE_MAXIMUM_EXTENDED_COST_NEEDS_TO_BE_GREATER_THAN_THE_MINIMUM_EXTENDED_COST_OR_BLANK;
+                    warningMessage = this.lang().THE_MAXIMUM_EXTENDED_COST_NEEDS_TO_BE_GREATER_THAN_THE_MINIMUM_EXTENDED_COST_OR_BLANK;
                 } else {
-                    warningMessage = this.vari[0].THE_MINIMUM_EXTENDED_COST_NEEDS_TO_BE_LESS_THAN_THE_MAXIMUM_EXTENDED_COST_OR_BLANK;
+                    warningMessage = this.lang().THE_MINIMUM_EXTENDED_COST_NEEDS_TO_BE_LESS_THAN_THE_MAXIMUM_EXTENDED_COST_OR_BLANK;
                 }
                 
                 error = true;
@@ -465,7 +464,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

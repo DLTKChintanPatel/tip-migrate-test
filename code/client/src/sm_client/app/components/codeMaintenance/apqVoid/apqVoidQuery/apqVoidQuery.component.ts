@@ -28,7 +28,6 @@ import { ChangeDetectorRef } from '@angular/core';
 export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);
         this.setAccess();
@@ -52,8 +50,7 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
     ngOnInit(): void {
         super.onInit();
         this.initialize();
-        // Initialize language variables - this ensures vari[0] is available for UI elements
-        this.vari = this.angularDataService.returnLanguage();
+        // Initialize language variables - this ensures lang() is available for UI elements
         // Trigger change detection to update UI elements with language data
         this.cdr.detectChanges();
     }
@@ -154,7 +151,7 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
     runQuery() {
         let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.apqStatus.length <= 0) {
-            let warningMessage = this.vari[0].MUST_SELECT_STATUS;
+            let warningMessage = this.lang().MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }

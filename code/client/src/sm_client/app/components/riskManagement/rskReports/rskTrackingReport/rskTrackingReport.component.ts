@@ -184,11 +184,11 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
         });
 
         this.rskStatuses = [
-            { "value": 'NEW', "text": this.vari[0].RSK_NEW_MULTI_SELECT },
-            { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
-            { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
-            { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
-            { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
+            { "value": 'NEW', "text": this.lang().RSK_NEW_MULTI_SELECT },
+            { "value": 'WP', "text": this.lang().WP_MULTI_SELECT },
+            { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
+            { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
+            { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT }
         ];
 
         this.setRskStatus();
@@ -222,22 +222,22 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
+            result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
         }
 
         if (this.validateDates(this.record.dateDueFrom, this.record.dateDueTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
+            result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
         }
 
         if (!this.record.rskType || this.record.rskType.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
+            result.messages.push(this.lang().PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
         }
 
         if (!this.record.rskStatus || this.record.rskStatus.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
+            result.messages.push(this.lang().PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
         }
 
         return result;

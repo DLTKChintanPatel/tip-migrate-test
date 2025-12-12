@@ -30,7 +30,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class ClauseToCommonCritQuery extends BaseComponentController {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class ClauseToCommonCritQuery extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = clauseToCommonCritDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

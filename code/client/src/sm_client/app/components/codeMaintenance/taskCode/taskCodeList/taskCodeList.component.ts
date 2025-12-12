@@ -100,7 +100,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskCodeGridContainer);
-        gridConfig.columns = self.taskCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.taskCodeListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

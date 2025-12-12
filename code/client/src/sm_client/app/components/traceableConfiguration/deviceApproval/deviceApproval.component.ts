@@ -15,6 +15,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'device-approval',
     templateUrl: './deviceApproval.html',
@@ -85,13 +86,10 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         this.currentWorkOrderValidationIndex = 0;
         this.acceptedWorkOrderCombinations = [];
 
-        if ( !this.vari ) {
-            
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                     this.vari = this.angularDataService.returnLanguage();
                 this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
             });
-
         } else {
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
         }
@@ -153,9 +151,9 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     setApproveDeviceHistoryButtonLabel(deviceApproved) {
         if (deviceApproved) {
-            this.approveDeviceHistoryButtonLabel = this.vari[0].DISAPPROVE_DEVICE_HISTORY;
+            this.approveDeviceHistoryButtonLabel = this.lang().DISAPPROVE_DEVICE_HISTORY;
         } else {
-            this.approveDeviceHistoryButtonLabel = this.vari[0].APPROVE_DEVICE_HISTORY;
+            this.approveDeviceHistoryButtonLabel = this.lang().APPROVE_DEVICE_HISTORY;
         }
     }
 
@@ -254,61 +252,61 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     manageWarningOrExceptions() {
         if (this.exceptionTxt.includes("Cannot perform Device Approval on a Configuration where the Part Number is on Hold") && !this.hasItemMasterWarningVisited) {
-            this.warningMessageYesNo = this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING;
+            this.warningMessageYesNo = this.lang().DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING;
             return;
         } else if (this.exceptionTxt.includes("OPEN NONCONFORMANCE") && !this.hasOpenNcWarningVisited) {
             if (this.snSetupObj.allowDevApprOpenNc == "M") {
-                this.warningMessageYesNo = this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING;
+                this.warningMessageYesNo = this.lang().OPEN_NONCONFORMACE_DEVICE_APPR_WARNING;
                 return;
             } else if (this.snSetupObj.allowDevApprOpenNc == "P") {
-                this.preventMessageDeviceAppr = this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION;
+                this.preventMessageDeviceAppr = this.lang().OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION;
                 return;
             }
         } else if (this.exceptionTxt.includes("UNACCEPTABLE NC DISPOSITION") && !this.hasUnacceptedNcDispWarningVisited) {
             if (this.snSetupObj.allowDevApprOpenNc == "M") {
-                this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING;
+                this.warningMessageYesNo = this.lang().UNACCEPTABLE_NC_DISPOSITION_WARNING;
                 return;
             } else if (this.snSetupObj.allowDevApprOpenNc == "P") {
-                this.preventMessageDeviceAppr = this.vari[0].UNACCEPTABLE_NC_DISPOSITION_EXCEPTION;
+                this.preventMessageDeviceAppr = this.lang().UNACCEPTABLE_NC_DISPOSITION_EXCEPTION;
                 return;
             }
         } else if (this.exceptionTxt.includes("POTENTIAL EXCEPTION [UNACCEPTABLE RECEIVER DISPOSITION]") && !this.hasUnacceptedRecDispWarningVisited) {
-            this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING;
+            this.warningMessageYesNo = this.lang().UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING;
             return;
         } else if (this.exceptionTxt.includes("POTENTIAL EXCEPTION [UNACCEPTABLE IN-PROCESS DISPOSITION]") && !this.hasUnacceptedIpDispWarningVisited) {
-            this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING;
+            this.warningMessageYesNo = this.lang().UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING;
             return;
         }
     }
 
     warningClickYes() {
-        if (this.warningMessageYesNo == this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
+        if (this.warningMessageYesNo == this.lang().DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
             this.itemMasterControlForm.loadComponent().then(element=>{
                 element.showFindForm(this.ulPartNumber, null, false);
             })
             this.hasItemMasterWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().OPEN_NONCONFORMACE_DEVICE_APPR_WARNING) {
             this.removeMessageFromException("OPEN NONCONFORMANCE");
             this.removeMessageFromException("Resp");
             // this.removeMessageFromException("EMPTY")
             this.exceptionTxt = this.exceptionResponse.join("\n");
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasOpenNcWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().UNACCEPTABLE_NC_DISPOSITION_WARNING) {
             this.removeMessageFromException("UNACCEPTABLE NC DISPOSITION");
             this.removeMessageFromException("Disposition");
             // this.removeMessageFromException("EMPTY")
             this.exceptionTxt = this.exceptionResponse.join("\n");
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasUnacceptedNcDispWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING) {
             this.removeMessageFromException("POTENTIAL EXCEPTION [UNACCEPTABLE RECEIVER DISPOSITION]");
             this.removeMessageFromException("RI");
             // this.removeMessageFromException("EMPTY")
             this.exceptionTxt = this.exceptionResponse.join("\n");
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasUnacceptedNcDispWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING) {
             this.removeMessageFromException("POTENTIAL EXCEPTION [UNACCEPTABLE IN-PROCESS DISPOSITION]");
             this.removeMessageFromException("IP");
             // this.removeMessageFromException("EMPTY")
@@ -318,21 +316,21 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         }
 
         hideModal('#warningYesNoModalDeviceAppr');
-        if (this.warningMessageYesNo != this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
+        if (this.warningMessageYesNo != this.lang().DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
             this.displayWarning();
         }
     }
 
     warningClickNo() {
-        if (this.warningMessageYesNo == this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
+        if (this.warningMessageYesNo == this.lang().DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
             this.hasItemMasterWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().OPEN_NONCONFORMACE_DEVICE_APPR_WARNING) {
             this.hasOpenNcWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().UNACCEPTABLE_NC_DISPOSITION_WARNING) {
             this.hasUnacceptedNcDispWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING) {
             this.hasUnacceptedRecDispWarningVisited = true;
-        } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING) {
+        } else if (this.warningMessageYesNo == this.lang().UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING) {
             this.hasUnacceptedIpDispWarningVisited = true;
         }
         hideModal('#warningYesNoModalDeviceAppr');
@@ -340,11 +338,11 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     }
 
     preventMessageClickOk() {
-        if (this.preventMessageDeviceAppr == this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
+        if (this.preventMessageDeviceAppr == this.lang().DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
             this.hasItemMasterWarningVisited = true;
-        } else if (this.preventMessageDeviceAppr == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION) {
+        } else if (this.preventMessageDeviceAppr == this.lang().OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION) {
             this.hasOpenNcWarningVisited = true;
-        } else if (this.preventMessageDeviceAppr == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_EXCEPTION) {
+        } else if (this.preventMessageDeviceAppr == this.lang().UNACCEPTABLE_NC_DISPOSITION_EXCEPTION) {
             this.hasUnacceptedNcDispWarningVisited = true;
         }
         hideModal('#preventModalDeviceAppr');
@@ -379,7 +377,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     getDeviceApprHistGridConfig () {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.deviceApprHistGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.deviceapprovalservice.getDeviceApprHistGridColumns( this.vari[0] );
+        gridConfig.columns = this.deviceapprovalservice.getDeviceApprHistGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         // gridConfig['editing'] = {
@@ -392,7 +390,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         
         // gridConfig.stateStoring = initGridStateStoring( self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
         // gridConfig['onToolbarPreparing'] = (e) => {
-        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.lang());
         // }
         return gridConfig;
     }

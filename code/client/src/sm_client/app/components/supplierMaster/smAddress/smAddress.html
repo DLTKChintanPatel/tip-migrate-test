@@ -21,7 +21,7 @@
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smAddressButton9' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}
                     </button>
                 </div>
             </div>
@@ -31,7 +31,7 @@
             connectWith="#SMAddressParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
@@ -45,7 +45,7 @@
                 <div *ngFor="let element of criticalView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -55,6 +55,6 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

@@ -39,9 +39,7 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
      constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('tcSessionVariables', angularDataService, navigationService, null, tipSharedService, router);
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
      }
 
@@ -69,7 +67,7 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
             this.sessionVarObj.tcConfirmSessionVarUse = this.localStorage.getItem('tcConfirmSessionVarUse') || 'F';
             this.sessionVarObj.dfltOpCodeForTc = this.localStorage.getItem('dfltOpCodeForTc') || "";
         } catch (e) {
-            let warningMessage = this.vari[0].ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA;
+            let warningMessage = this.lang().ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.sessionVarObj.tcEnableSessionVar = 'F' ;
             this.sessionVarObj.tcConfirmSessionVarUse = 'F';
@@ -83,14 +81,14 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
             this.localStorage.setItem('tcEnableSessionVar', (this.sessionVarObj.tcEnableSessionVar && this.sessionVarObj.tcEnableSessionVar == 'T') ? "T" : "F" );
             this.localStorage.setItem('tcConfirmSessionVarUse', (this.sessionVarObj.tcConfirmSessionVarUse && this.sessionVarObj.tcConfirmSessionVarUse == 'T') ? "T" : "F" );
             this.localStorage.setItem('dfltOpCodeForTc', this.sessionVarObj.dfltOpCodeForTc || "");
-            let warningMessage = this.vari[0].SESSION_VARIABLES_SUCCESSFULLY_UPDATED;
+            let warningMessage = this.lang().SESSION_VARIABLES_SUCCESSFULLY_UPDATED;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } catch (e) {
             let warningMessage;
             if (e.code == 22) {
-                warningMessage = this.vari[0].UPDATING_SESSION_VARIABLES_FAILED_DUE_TO_INSUFFICIENT_BROWSER_MEMORY;
+                warningMessage = this.lang().UPDATING_SESSION_VARIABLES_FAILED_DUE_TO_INSUFFICIENT_BROWSER_MEMORY;
             } else {
-                warningMessage = this.vari[0].UPDATING_SESSION_VARIABLES_FAILED;
+                warningMessage = this.lang().UPDATING_SESSION_VARIABLES_FAILED;
             }
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }

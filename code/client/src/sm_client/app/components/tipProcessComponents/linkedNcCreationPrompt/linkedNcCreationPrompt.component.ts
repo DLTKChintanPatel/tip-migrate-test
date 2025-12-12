@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavigationService } from '../../../services/navigation.service';
@@ -129,7 +129,7 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() cancelCreationUnlock = new EventEmitter();
     @Output() createLinkedNcCallback: EventEmitter<LinkedNcEmittedEventsType> = new EventEmitter<LinkedNcEmittedEventsType>();
 
@@ -280,7 +280,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                     let newColumn : TipGridColumn = {
                         "alignment": 'center',
                         "dataField": this.letterFieldName,
-                        "caption":   this.lang.LETTER
+                        "caption":   this.lang()?.LETTER
                     };
                     let columns : TipGridColumn[] = gridInstance.option("columns") as TipGridColumn[];
                     columns.push(newColumn);
@@ -290,7 +290,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.selectedLetters = this.lettersForCreateNCListData;
                 this.initNC();
             } else {
-                this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
+                this.warningMessage = this.lang()?.LINKED_NC_ALREADY_EXIST;
                 this.showWarningMessage(this.warningMessage).then(() => {
                     this.cancelBeforeCreate();
                 });
@@ -298,7 +298,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         } else if (this.serialList && this.serialList.length > 0) {
             for (let serial of this.serialList) {
                 if (serial[this.ncDataField]) {
-                    this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
+                    this.warningMessage = this.lang()?.LINKED_NC_ALREADY_EXIST;
                     this.showWarningMessage(this.warningMessage).then(() => {
                         this.cancelBeforeCreate();
                     });
@@ -309,7 +309,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             this.initNC();
         } else {
             if (this.defaultLine[this.ncDataField]) {
-                this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
+                this.warningMessage = this.lang()?.LINKED_NC_ALREADY_EXIST;
                 this.showWarningMessage(this.warningMessage).then(() => {
                     this.cancelBeforeCreate();
                 });
@@ -324,7 +324,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     getLetterDataGridConfig() : TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.letterDataGridContainer);
-        gridConfig.columns = this.getLetterDataGridColumns(this.lang);
+        gridConfig.columns = this.getLetterDataGridColumns(this.lang());
         gridConfig.selection = {
             "mode": "multiple"
         };
@@ -358,7 +358,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         this.angularDataService.getNcTypeList(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.showWarningMessage(this.warningMessage);
             } else {
                 this.ncTypeListGridData = data.ncTypeList;
@@ -374,7 +374,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 } else if (this.ncTypeListGridData.length == 1) {
                     this.createNcWithNcType(this.ncTypeListGridData[0]);
                 } else {
-                    this.showWarningMessage(this.lang.NO_TYPES_AVAILABLE);
+                    this.showWarningMessage(this.lang()?.NO_TYPES_AVAILABLE);
                 }
             }
         });
@@ -433,7 +433,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForCh(params).pipe(map(response => response.body))).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang[message] ? this.lang[message] : message;
+                        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         if (data.customElementsData) {
@@ -451,7 +451,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForRi(params).pipe(map(response => response.body))).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang[message] ? this.lang[message] : message;
+                        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         if (data.customElementsData) {
@@ -469,7 +469,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForDM(params).pipe(map(response => response.body))).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang[message] ? this.lang[message] : message;
+                        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         if (data.customElementsData) {
@@ -547,8 +547,8 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             if (ncType.forceSerialUse == 'T' && this.parentRecord.workOrder) {
                 if (!this.parentRecord.serialnum) {
-                    this.warningMessage = this.lang.NC_REQUIRES_SERIAL_NUMBERS;
-                    this.showWarningMessage(this.lang.NC_REQUIRES_SERIAL_NUMBERS);
+                    this.warningMessage = this.lang()?.NC_REQUIRES_SERIAL_NUMBERS;
+                    this.showWarningMessage(this.lang()?.NC_REQUIRES_SERIAL_NUMBERS);
                     return;
                 }
             }
@@ -688,11 +688,11 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
                     this.handleCreatedNcRecord(data.nonconformance);
                 } else {
-                    this.warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     if (this.warningMessage) {
                         this.showWarningMessage(this.warningMessage);
                     } else {
-                        this.warningMessage = this.lang.UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
+                        this.warningMessage = this.lang()?.UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
                         this.showWarningMessage(this.warningMessage);
                     }
                 }
@@ -767,7 +767,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.lang[message] ? this.lang[message] : message;
+                            this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
                         }
                         this.showWarningMessage(this.warningMessage);
                     } else {
@@ -785,7 +785,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     getNcTypeListGridConfigs() : TipGridConfig<NcTypeExtDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeGridContainerLinkedNc);
-        gridConfig.columns = this.getNcTypeListGridColumns(this.lang);
+        gridConfig.columns = this.getNcTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -903,21 +903,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     showWarningMessage(msg) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK)
-    }
-
-    getVariMessage( keyFori18nTranslation) : string {
-        let vari = this.lang;
-        /** Trim the key first and then
-         * if it exists in property file return value  else return key
-         **/
-        let translatedi18nPropertyValue = "";
-        if (keyFori18nTranslation) {
-            translatedi18nPropertyValue = keyFori18nTranslation.trim();
-            if (vari[translatedi18nPropertyValue]) {
-                translatedi18nPropertyValue = vari[translatedi18nPropertyValue];
-            }
-        }
-        return translatedi18nPropertyValue;
+        return this.messageDialogBoxService.show(msg, new Enums().MESSAGE_DIALOG_BOX.OK)
     }
 }

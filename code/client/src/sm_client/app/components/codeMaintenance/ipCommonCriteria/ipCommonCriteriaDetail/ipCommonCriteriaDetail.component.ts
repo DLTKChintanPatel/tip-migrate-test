@@ -429,7 +429,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     assetNumberFindFormGridClickOK(selectedRows: AssetNumberFindFormResponseType) {
         if (selectedRows && selectedRows.selectedRows.length > 0) {
             if (this.checkAssetName(selectedRows.selectedRows[0].toolNum)) {
-                this.reqToolsDuplicateWarning = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                this.reqToolsDuplicateWarning = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                 this.tipSharedService.messageDialogBoxService.show(this.reqToolsDuplicateWarning, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 return;
             }
@@ -492,7 +492,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     requiredToolsListGridConfig() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipCommonCriteriaDetailService.getRequiredToolsGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipCommonCriteriaDetailService.getRequiredToolsGridColumns( this.lang() );
         gridConfig.height = 300;
        
         let superOnContentReady = gridConfig.onContentReady;
@@ -665,7 +665,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     methodChanged () {
         if ( this.critRecord.planCode == "1916" ) {
             if ( !this.critRecord.classification || !this.getFieldValue( "classification", this.critRecord.classification, "classification", this.classCodeList ) ) {
-                let warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                let warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warnClickOK();
@@ -1218,7 +1218,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     listGetGridConfig() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipCommonCriteriaDetailService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipCommonCriteriaDetailService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -1341,7 +1341,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.ipCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.vari[0], this.retrievalMethods);
+        gridConfig.columns = this.ipCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1550,7 +1550,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         let rowKeys = this.customDataCalcDataGrid.getGridInstance().getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1580,12 +1580,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 for (; index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
-                        let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                        let warningMessage = this.lang().A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.ipCommonCriteriaDomain.segmentRecord.label);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
-                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        let warningMessage = this.lang().PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
                             if (rowIndex != -1) {
@@ -1644,8 +1644,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     testConnection() {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let params = {
                 "deviceId":      this.critRecord.machineDataDeviceId ? this.critRecord.machineDataDeviceId : "",
                 "testName":      this.critRecord.machineDataTestName ? this.critRecord.machineDataTestName : "",
@@ -1654,12 +1654,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             };
             this.ipCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data && (data as any).message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }, response => {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
@@ -1732,7 +1732,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.ipCommonCriteriaDomain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } 

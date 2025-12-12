@@ -206,9 +206,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "save":   true,
             "cancel": true
         };
-		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-			this.vari = this.angularDataService.returnLanguage();
-		} );
 		this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () =>{
             this.createNewCrit();
         } );
@@ -491,7 +488,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 this.oldClassification = this.domain.selectedListRow.classification;
                 this.classCodeOrMethodToggling = false;
             } else {
-                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                this.warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
                 this.showOkWarningMessage(this.warningMessage).then( ()=> {
 					this.resetClassification();
 				})
@@ -509,7 +506,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     methodChanged(): void {
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( !this.domain.selectedListRow.classification || !this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
-                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                this.warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
 				this.showOkWarningMessage(this.warningMessage).then( ()=> {
 					this.resetMethod();
 				})
@@ -1032,7 +1029,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     listGetHistoryGridConfig(): TipGridConfig<RiCommCritHist> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riCommonCriteriaHistoryListGridContainer)//Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riCommonCriteriaService.getListGridColumns( this.lang() );
         gridConfig.height = 300;
         gridConfig.width = "100%";
         gridConfig.columnAutoWidth = true;
@@ -1159,7 +1156,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     requiredToolsListGridConfig(): TipGridConfig<RiCritRequiredTools> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
+        gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.lang() );
         gridConfig['editing'] = {
             "newRowPosition": 'last',
         };
@@ -1276,7 +1273,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     getCustomDataCalcGridConfig(): TipGridConfig<any> {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer)
-        gridConfig.columns = this.riCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
+        gridConfig.columns = this.riCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['filterRow'] = {
@@ -1367,7 +1364,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     clickDelete(): void {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         if (rowKeys.length > 0) {
-            let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
+            let warningMessage = this.getVariMessage(this.lang().DELETE_RECORD_CONFIRM);
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -1476,13 +1473,13 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 for (; index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
-                        let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                        let warningMessage = this.lang().A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
 						this.showOkWarningMessage(warningMessage);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
-                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        let warningMessage = this.lang().PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                         this.showOkWarningMessage(warningMessage).then(() => {
                             let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
                             if (rowIndex != -1) {
@@ -1617,8 +1614,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     testConnection(): void {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let params = {
                 "deviceId":      this.domain.selectedListRow.machineDataDeviceId ? this.domain.selectedListRow.machineDataDeviceId : "",
                 "testName":      this.domain.selectedListRow.machineDataTestName ? this.domain.selectedListRow.machineDataTestName : "",
@@ -1627,12 +1624,12 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             };
             this.riCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if ((data as any).message) {
-                    this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message);
+                    this.showOkWarningMessage(this.lang().CONNECTION_FAILED + "\n " + (data as any).message);
                 } else {
-                    this.showOkWarningMessage(this.vari[0].CONNECTION_SUCCESS);
+                    this.showOkWarningMessage(this.lang().CONNECTION_SUCCESS);
                 }
             }, () => {
-                this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED);
+                this.showOkWarningMessage(this.lang().CONNECTION_FAILED);
             });
         }
     }

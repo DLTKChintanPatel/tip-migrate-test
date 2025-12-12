@@ -4,7 +4,7 @@
         <div id="QueryParentId">
             <tip-query-builder
                 [queryBuilderConfig]="domain.queryArg"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)"
                 (assetTypeChanged)="onAssetTypeChanged($event)">
@@ -14,8 +14,8 @@
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12">
-            <button id='gtMasterGridviewButton1' class="btn btn-md  btn-primary pull-right" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.viewOnly" 
-                [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
+            <button id='gtMasterGridviewButton1' class="btn btn-md  btn-primary pull-right" attr.title="{{lang().MASS_UPDATE}}" [disabled]="domain.viewOnly" 
+                [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ lang().MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">
@@ -27,7 +27,7 @@
                 [stateGenericName]="gridListGenericName"
                 [gridHelper]="gtMasterListGridHelper"
                 [currentGridState]="domain.gridStateInfo"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -37,17 +37,17 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vari[0].MASS_UPDATE_SCREEN}}</h5>
+                    <h5 class="modal-title text-center">{{lang().MASS_UPDATE_SCREEN}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].OWINING_CONTRACT }}</label>
+                                <label class="pull-right">{{ lang().OWINING_CONTRACT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
                                 <input id='gtMasterGridview1' type="text" class="form-control" maxlength="130"  [disabled]="owningContractClean == true" [(ngModel)]="massUpdateOwningContract" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].OWINING_CONTRACT, 'Owning_Contract', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:0')">
+                                    autocomplete="off" (focus)="helpModalListener(lang().OWINING_CONTRACT, 'Owning_Contract', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:0')">
                                 <span (click)="openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -55,30 +55,30 @@
                         </div>
                         <div class="col-md-4">
                             <dx-check-box id='gtMasterGridviewCheckbox1' [disabled]="domain.gtType?.contractValidate == 'V'" [(ngModel)]="owningContractClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:1')"></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:1')"></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].CONTRACT_AUTH_DOCUMENT }}</label>
+                                <label class="pull-right">{{ lang().CONTRACT_AUTH_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
                                 <input id='gtMasterGridview2' type="text" class="form-control" [disabled]="contractAuthDocClean == true" maxlength="64" [(ngModel)]="massUpdateContractAuthDoc" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].CONTRACT_AUTH_DOCUMENT, 'CONTRACT_AUTH_DOCUMENT', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:2')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().CONTRACT_AUTH_DOCUMENT, 'CONTRACT_AUTH_DOCUMENT', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:2')" >
                             </div>
                         </div>
                         <div class="col-md-4">
                             <dx-check-box id='gtMasterGridviewCheckbox2' [(ngModel)]="contractAuthDocClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:3')" ></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:3')" ></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
+                                <label class="pull-right">{{ lang().DATE_OF_AUTHORIZING_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
                                 <tip-date-field
@@ -86,24 +86,24 @@
                                     className="form-control"
                                     [(value)]="massUpdateContractAuthDate"
                                     [readOnly]="dateAuthDocClean == true" 
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:4')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:4')">
                                 </tip-date-field>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <dx-check-box id='gtMasterGridviewCheckbox3' [(ngModel)]="dateAuthDocClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')" ></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')" ></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].CUSTOMER }}</label>
+                                <label class="pull-right">{{ lang().CUSTOMER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
                                 <input id='gtMasterGridview4' type="text" class="form-control" maxlength="76" [disabled]="customerClean == true" [(ngModel)]="massUpdateOwningOrganization" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:6')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().CUSTOMER, 'Customer', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:6')" >
                                 <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -112,34 +112,34 @@
                         <div class="col-md-4">
                             <!-- <div dx-check-box="{value: false}" [(ngModel)]="customerClean"></div> -->
                             <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="readEveryLogin" [(ngModel)]="customerClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:7')" ></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:7')" ></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].STOCK_ROOM_LOCATION }}</label>
+                                <label class="pull-right">{{ lang().STOCK_ROOM_LOCATION }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
                                 <input id='gtMasterGridview5' type="text" class="form-control" [disabled]="stockRoomLocationClean == true" maxlength="8" [(ngModel)]="massUpdateLocation" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:8')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:8')" >
                             </div>
                         </div>
                         <div class="col-md-4">
                             <dx-check-box id='gtMasterGridviewCheckbox4' [disabled]="domain.gtType?.locValidate == 'V'" [(ngModel)]="stockRoomLocationClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:9')" ></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:9')" ></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].PART_NUMBER }}</label>
+                                <label class="pull-right">{{ lang().PART_NUMBER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
                                 <input type="text" class="form-control" id="partNumberInput" list="partNumberMRUList" maxlength="42" [disabled]="partNumClean == true" [(ngModel)]="massUpdatePartNumber" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:10')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:10')" >
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
                                 </datalist>
@@ -150,18 +150,18 @@
                         </div>
                         <div class="col-md-4">
                             <dx-check-box id='gtMasterGridviewCheckbox5' [disabled]="domain.gtType?.pnValidate" [(ngModel)]="partNumClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:11')" ></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:11')" ></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right">{{ vari[0].ASSET_FAMILY }}</label>
+                                <label class="pull-right">{{ lang().ASSET_FAMILY }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
                                 <input id='gtMasterGridview6' type="text" class="form-control" maxlength="42" [disabled]="assetFamilyClean == true" [(ngModel)]="massUpdateAssetFamily" name="none"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:12')" >
+                                    autocomplete="off" (focus)="helpModalListener(lang().ASSET_FAMILY, 'ASSET_FAMILY', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:12')" >
                                 <span (click)="openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -169,18 +169,18 @@
                         </div>
                         <div class="col-md-4">
                             <dx-check-box id='gtMasterGridviewCheckbox6' [disabled]="domain.gtType?.toolFamilyValidate" [(ngModel)]="assetFamilyClean"
-                                (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:13')" ></dx-check-box>
-                            <label>{{vari[0].CLEAR_EXISTING}}</label>
+                                (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:13')" ></dx-check-box>
+                            <label>{{lang().CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='gtMasterGridviewButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
-                        <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                    <button id='gtMasterGridviewButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                     </button>
-                    <button id='gtMasterGridviewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                    <button id='gtMasterGridviewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"
                         (click)="massUpdateClickOk()">
-                        <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                        <div class="fixed-length" style="width: 30px;">{{lang().OK}}</div>
                     </button>
                 </div>
             </div>
@@ -196,10 +196,10 @@
     [pivotGridConfig]="pivotGridConfig"
     [results]="pivotDataSource"
     [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]">
+    [lang]="lang()">
 </tip-pivot-grid>
 
-<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"  ></tip-part-number-find-form>
-<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"  ></tip-part-number-find-form>
+<tip-asset-family-find-form [lang]="lang()" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>

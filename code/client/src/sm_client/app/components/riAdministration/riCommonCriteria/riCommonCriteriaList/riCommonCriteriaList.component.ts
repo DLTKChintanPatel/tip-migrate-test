@@ -52,9 +52,8 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
-		if(!this.vari) {
+		if(!this.lang()) {
 			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.vari = this.angularDataService.returnLanguage();
 				this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
 			} );
 		}
@@ -97,7 +96,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
 
     listGetGridConfig(): TipGridConfig<RiCommCrit> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riCommonCriteriaListGridContainer) //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.riCommonCriteriaService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

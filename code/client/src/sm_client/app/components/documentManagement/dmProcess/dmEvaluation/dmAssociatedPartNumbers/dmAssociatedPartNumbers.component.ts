@@ -93,8 +93,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.setEditingAccess();
         this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -134,7 +133,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
 
     getGridConfig(): TipGridConfig<DmItemDTO> {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmItemDTO,
             DmProcessDomain, DmAssociatedPartNumbersService>(this, gridColumns, this.domain);
 
@@ -156,7 +155,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
 
     getSupplierPartNumberGridConfig(): TipGridConfig<SupplierPartNumberRelDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.supplierPartNumberGridContainer);
-        gridConfig.columns = this.relationService.getSupplierPartNumberGridColumns(this.vari[0], this.isDeletingAssociatedPN);
+        gridConfig.columns = this.relationService.getSupplierPartNumberGridColumns(this.lang(), this.isDeletingAssociatedPN);
         gridConfig.selection = {
             "mode": "multiple"
         };
@@ -435,7 +434,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
     
     openDeleteRelationConfirmationForNoRelation(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -511,7 +510,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -139,7 +139,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
     }
 
     deleteSecondary(): void {
-        let warningMessage = this.vari[0].DELETE_SECONDARY_DOC;
+        let warningMessage = this.lang().DELETE_SECONDARY_DOC;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -162,7 +162,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
     }
 
     drilldownAssignedTo(): void {
-        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+        this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue:this.domain.dmData.dmRecord.whoModifiedSecondary,
                 businessUnit: this.domain.dmData.dmRecord.businessUnit
@@ -210,7 +210,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

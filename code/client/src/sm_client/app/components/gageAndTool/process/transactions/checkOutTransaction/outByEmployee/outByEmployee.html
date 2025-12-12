@@ -3,7 +3,7 @@
 
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{lang().ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
                     <button id='outByEmployeeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
@@ -20,7 +20,7 @@
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
-                    <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <label>{{lang().DATE_NEXT_CALIBRATION_DUE}}</label>
                     <tip-date-field
                         (onValueChanged)="valueChanged()"
                         className="form-control"
@@ -30,7 +30,7 @@
                         [readOnly]=true
                         max="2999-12-31"
                         min="1753-01-01"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')">
+                        (onFocusIn)="helpModalListener(lang().DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')">
                     </tip-date-field>
                 </div>
             </div>
@@ -44,22 +44,22 @@
                 [treeHelper]="domain.treeHelper"
                 [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-tree-list>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ISSUED_TO}} </legend>
+            <legend class="scheduler-border"> {{lang().ISSUED_TO}} </legend>
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].LOCATION_CODE}}</label>
+                        <label>{{lang().LOCATION_CODE}}</label>
                         <span class="required" *ngIf="domain.gtSetup.issuedToValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="locationCode" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.locationCode" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:1')" >
+                            (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:1')" >
                         <span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -67,11 +67,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].FACTORY_CODE}}</label>
+                        <label>{{lang().FACTORY_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="factoryCode" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.factoryCode" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:2')" >
+                        (focus)="helpModalListener(lang().FACTORY_CODE, 'Factory_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:2')" >
                         <span (click)="openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -79,11 +79,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].WORK_CENTER}}</label>
+                        <label>{{lang().WORK_CENTER}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="workCenter" class="form-control" capitalize="true" list="workCenterMRUList" [(ngModel)]="domain.outByEmployeeInfo.workCenter" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:3')" >
+                            (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:3')" >
                         <datalist id="workCenterMRUList">
                             <option *ngFor="let mruData of workCenterMRUValues" [value]="mruData">{{mruData}}</option>
                         </datalist>
@@ -94,12 +94,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].PROJECT}}</label>
+                        <label>{{lang().PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="project" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.project" 
                             [disabled]="domain.gtSetup.editProject !== 'T'" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:4')" >
+                            (focus)="helpModalListener(lang().PROJECT, 'Project_Number', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:4')" >
                         <span [hidden]="domain.gtSetup.editProject !== 'T'" (click)="openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -107,13 +107,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].CONTRACT}}</label>
+                        <label>{{lang().CONTRACT}}</label>
                         <span class="required" *ngIf="domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="contract" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.contract" 
                             [disabled]="domain.gtSetup.editContract !== 'T'" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:5')" >
+                            (focus)="helpModalListener(lang().CONTRACT, 'Contract', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:5')" >
                         <span [hidden]="domain.gtSetup.editContract !== 'T'" (click)="openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -123,13 +123,13 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].WORK_ORDER}}</label>
+                        <label>{{lang().WORK_ORDER}}</label>
                         <span class="required" *ngIf="domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="workOrder" list="workOrderMRUList" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.workOrder" 
                             (blur)="setProjectAndContractFromWorkOrder()" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:6')" >
+                            (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:6')" >
                         <datalist id="workOrderMRUList">
                             <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData">{{mruData}}</option>
                         </datalist>
@@ -140,7 +140,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].DATE_TAKEN}}</label>
+                        <label>{{lang().DATE_TAKEN}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
@@ -152,13 +152,13 @@
                             [readOnly]="domain.gtSetup.allowModDtTaken == 'F'"
                             max="2999-12-31"
                             min="1753-01-01"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
+                            (onFocusIn)="helpModalListener(lang().DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
                         </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <label>{{lang().DATE_OF_EXPECTED_RETURN}}</label>
                         <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
@@ -169,17 +169,17 @@
                             [(value)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
                             max="2999-12-31"
                             min="1753-01-01"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')">
+                            (onFocusIn)="helpModalListener(lang().DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')">
                         </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].PROGRAM_CODE}}</label>
+                        <label>{{lang().PROGRAM_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="programCode" class="form-control" capitalize="true" [(ngModel)]="domain.outByEmployeeInfo.programCode" name="none"
-                        autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:9')" >
+                        autocomplete="off" (focus)="helpModalListener(lang().PROGRAM_CODE, 'Program_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:9')" >
                         <span (click)="openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -190,7 +190,7 @@
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
+            <legend class="scheduler-border"> {{lang().COMMENTS}} </legend>
             <dx-html-editor id='outByEmployeeHTMLEditor1' #checkOutEmployeeCommentsContainer
                 [(value)]="domain.outByEmployeeInfo.commentsText"
                 [readOnly]='!domain.byEmpCommentEditable'>
@@ -200,21 +200,21 @@
 
 </div>
 
-<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-location-find-form [lang]="vari[0]" [moduleType]="'GT'" *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-program-find-form [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-factory-find-form [lang]="lang()" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-location-find-form [lang]="lang()" [moduleType]="'GT'" *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-project-find-form [lang]="lang()" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-contract-find-form [lang]="lang()" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-program-find-form [lang]="lang()" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-download-file [lang]="lang()"></tip-download-file>
 
 <!-- Audit Modal -->
 <div class="modal" id="employeeCheckedOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="text-align: center">
-                <h5 class="modal-title">{{vari[0].GT_LABEL}}</h5>
+                <h5 class="modal-title">{{lang().GT_LABEL}}</h5>
             </div>
             <div class="modal-body" > 
                 <div class="row margin-btn-rows">   
@@ -223,26 +223,26 @@
                             [gridContainer]= "employeeCheckedOutGridContainer" 
                             [gridConfig]= "employeeCheckedOutGridConfig" 
                             [results]= "domain.employeeCheckedOutTempList"
-                            [lang]= "vari[0]">
+                            [lang]= "lang()">
                         </tip-grid>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <input id='outByEmployee2' type="radio" [(ngModel)]="printSelection" (ngModelChange)="printOptionChangedToAll()" [value]="'A'"/>
-                        <label>{{vari[0].PRINT_ALL_TOOLS}}</label>
+                        <label>{{lang().PRINT_ALL_TOOLS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <input id='outByEmployee3' type="radio" [(ngModel)]="printSelection" [value]="'S'"/>
-                        <label>{{vari[0].PRINT_CURRENTLY_SELECTED_TOOLS}}</label>
+                        <label>{{lang().PRINT_CURRENTLY_SELECTED_TOOLS}}</label>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='outByEmployeeButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)="fetchLabels()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-                <button id='outByEmployeeButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length">{{vari[0].CANCEL}}</div></button>
+                <button id='outByEmployeeButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)="fetchLabels()" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
+                <button id='outByEmployeeButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL}}"><div class="fixed-length">{{lang().CANCEL}}</div></button>
             </div>
         </div>
     </div>

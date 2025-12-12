@@ -45,7 +45,6 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     navigationService: NavigationService;
     newRiClauseRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     clauseEdited: boolean;
@@ -192,7 +191,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     validationCheck() {
         if (!this.record.clauseCode && this.record.clauseCode != "") {
-            let warningMessage = this.vari[0].MISSING_CLAUSE_CODE;
+            let warningMessage = this.lang().MISSING_CLAUSE_CODE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -221,7 +220,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CLAUSE);
                     this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK)
                 } else if (data.clauseCode) {
                     this.updateDmWhereUsedList();
@@ -250,7 +249,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

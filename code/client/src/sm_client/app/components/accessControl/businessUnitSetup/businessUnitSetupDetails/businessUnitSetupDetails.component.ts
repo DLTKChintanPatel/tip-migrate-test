@@ -205,7 +205,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         let filenameSplit = file.name.split(".");
         let fileExtention = filenameSplit[filenameSplit.length - 1];
         if (this.allowedFileTypes.indexOf(fileExtention.toUpperCase()) == -1) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_FILE_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang().INVALID_FILE_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let oldReportHeaderImage = lodash.cloneDeep(this.domain.currentBuRecord.reportImageFilename);
             this.domain.currentBuRecord.reportImageFilename = file.name;
@@ -221,7 +221,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
                         this.dataModified();
                     } else {
                         this.domain.currentBuRecord.reportImageFilename = oldReportHeaderImage ? oldReportHeaderImage : "";
-                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_IMAGE_SIZE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.lang().INVALID_IMAGE_SIZE, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
                 realImage.src = "data:image/*;base64," + headerImage;
@@ -310,7 +310,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

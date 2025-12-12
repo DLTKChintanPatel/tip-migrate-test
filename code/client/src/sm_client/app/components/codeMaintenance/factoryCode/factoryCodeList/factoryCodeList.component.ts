@@ -33,7 +33,6 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     factoryCodeGridContainer: string;
     factoryCodeGridGenericName: string;
     factoryCodeGridData: any[];
@@ -51,8 +50,6 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.factoryCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_CONTAINER;
         this.factoryCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_GENERIC_NAME;
     }
@@ -104,7 +101,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.factoryCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.factoryCodeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.factoryCodeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         

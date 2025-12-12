@@ -166,8 +166,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-            this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
+            this.ipInspectListGridConfig = this.getListGridConfig( this.lang() );
             this.getGridData();
         });
 
@@ -201,7 +200,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.setCurrentRecordIndex.bind(this.domain)
         );
 
-        this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
+        this.ipInspectListGridConfig = this.getListGridConfig( this.lang() );
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
 
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
@@ -276,7 +275,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.goingToStateParam = transitionInfo.goingToStateParmas;
                 if (this.domain.locus == 'SFE' &&
                     !this.domain.alreadyWarnedForClockOn &&
-                    (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
+                    (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfeipinspect")) &&
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                     doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
@@ -372,8 +371,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         };
 
         gridConfig.toolbar = this.ipInspectListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -567,9 +566,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.ipListService.getIpInspectListColumns(this.vari[0]);
+        let columns = this.ipListService.getIpInspectListColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.currentIpInspectInspectionGridData, columns, [ 'IP_TRANSACT_SN' ]);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.currentIpInspectInspectionGridData, columns, [ 'IP_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }

@@ -299,10 +299,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         const lang = lodash.get(this, "riParametersDomain.localizationService.modifiedLang", null);
 
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
         GridHelper.updateGridColumns(this.deliveryDateDetailGrid,
-            this.receivingInspectionIdentificationService.getListGridColumns(this.vari[0]));
+            this.receivingInspectionIdentificationService.getListGridColumns(this.lang()));
     }
 
     initializeRiIdentificationFields() {
@@ -604,7 +604,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // this.initializeUILayout();
@@ -685,14 +685,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             || this.riParametersDomain.recordIsEdited
             || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRevisionView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -705,8 +702,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         let uiLayout = {
             "RIDrawerView": RIDrawerView,
             "revisionView": revisionView,
-            "criticalView": criticalView,
-        };
+            "criticalView": criticalView};
         let uiLayoutString = JSON.stringify(uiLayout);
         self.riParametersDomain.identificationUILayout = uiLayoutString;
         self.riParametersDomain.identificationUILayoutChanged = true;
@@ -716,7 +712,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     listGetDeliveryDateDetailGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.RIIdentDeliveryDateDetailGridContainer);
-        gridConfig.columns = self.receivingInspectionIdentificationService.getListGridColumns(self.vari[0]);
+        gridConfig.columns = self.receivingInspectionIdentificationService.getListGridColumns(self.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
@@ -2149,8 +2145,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-            },
+                "isValidationIconVisible": false},
         ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             [ ...this.revisionView, ...this.criticalView ].forEach(element => {
@@ -2341,7 +2336,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     whoModifiedDrillDownOpen() {
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                element.showInfoDrilldown(this.lang().REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.modifiedRiIdentRec.riRecord.whoModified,
                     businessUnit: this.userData.businessUnit
@@ -2352,7 +2347,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     partNumberDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].PART_NUMBER, {
+            element.showInfoDrilldown(this.lang().PART_NUMBER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.partNumber,
                 businessUnit: this.userData.businessUnit
@@ -2363,7 +2358,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     supplierDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].SUPPLIER, {
+            element.showInfoDrilldown(this.lang().SUPPLIER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.supplier,
                 businessUnit: this.userData.businessUnit
@@ -2374,7 +2369,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     commRefNumDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].COMMODITY_CODE, {
+            element.showInfoDrilldown(this.lang().COMMODITY_CODE, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.COMMODITY,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.commRefNum,
                 businessUnit: this.userData.businessUnit
@@ -2385,7 +2380,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     startedByDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].STARTED_BY, {
+            element.showInfoDrilldown(this.lang().STARTED_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.startedBy,
                 businessUnit: this.userData.businessUnit
@@ -2396,7 +2391,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     partBuyerDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].BUYER, {
+            element.showInfoDrilldown(this.lang().BUYER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.partBuyer,
                 businessUnit: this.userData.businessUnit
@@ -2407,7 +2402,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     manufacturerDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].MANUFACTURER, {
+            element.showInfoDrilldown(this.lang().MANUFACTURER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.manufacturer,
                 businessUnit: this.userData.businessUnit
@@ -2418,7 +2413,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     customerNumberDrillDownOpen() {
         this.infoDrillDown.loadComponent()
         .then(element => {
-            element.showInfoDrilldown(this.vari[0].CUSTOMER, {
+            element.showInfoDrilldown(this.lang().CUSTOMER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER,
                 drilldownValue: this.domain.modifiedRiIdentRec.riRecord.customerNumber,
                 businessUnit: this.userData.businessUnit
@@ -2458,7 +2453,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
             this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].CUSTOMER, params);
+                element.showInfoDrilldown(this.lang().CUSTOMER, params);
             });
         }
     }
@@ -2467,7 +2462,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     openAddOrRemoveSerialModal() {
         if (this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
-            this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
+            this.warningMessage = this.lang().TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
@@ -2542,7 +2537,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     openRITraceabilityModal() {
         if (this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
-            this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
+            this.warningMessage = this.lang().TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {

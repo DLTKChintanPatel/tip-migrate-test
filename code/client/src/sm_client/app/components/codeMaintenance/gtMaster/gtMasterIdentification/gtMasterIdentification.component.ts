@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import moment from 'moment';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -207,10 +207,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.navigateWithReload(this.stateName, {});
         } );
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
         
         this.subscribeToEventQueueService(this.domain, 'GT_MASTER_PRINT_LABELS', () => {
             this.fetchLabels();
@@ -244,7 +240,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -411,26 +407,19 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
         if (!this.userData.isWebAdmin || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsPoDetailView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsContractView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsInventoryView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCommentsView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRevisionHistoryView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -523,11 +512,11 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID] || element.label);
                 this.focusId = element.id as string;
             }
         } else {
@@ -570,7 +559,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 }
             });
             if (!isValidStockRoom) {
-                let warningMsg = this.vari[0].LOCATION_RELATION_INVALID;
+                let warningMsg = this.lang().LOCATION_RELATION_INVALID;
                 this.warningMessage = warningMsg.replace('(%1)', this.domain.gtMaster.toolNum);
             }
             this.validData = isValidStockRoom;
@@ -2286,7 +2275,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.showWarningMessGTMasterIdentification(this.warningMessage);
             }
         });
@@ -2479,19 +2468,19 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     partNumberDrillDownOpen() {
-        this.viewInfoDrilldown(this.domain.gtMaster.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.viewInfoDrilldown(this.domain.gtMaster.partNumber, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     whoRevisedDrillDownOpen() {
-        this.viewInfoDrilldown(this.domain.gtMaster.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.gtMaster.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownTechnician() {
-        this.viewInfoDrilldown(this.domain.gtMaster.technician, this.vari[0].GT_TECHNICIAN, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.gtMaster.technician, this.lang().GT_TECHNICIAN, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     customerDrillDownOpen() {
-        this.viewInfoDrilldown(this.domain.gtMaster.owningOrganization, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
+        this.viewInfoDrilldown(this.domain.gtMaster.owningOrganization, this.lang().CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -2579,8 +2568,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.addFieldsToDownloadCvsForm( form, rows );
 
         document.body.appendChild( form );
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        // this.domain.dispatchEvent("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        this.warningMessage = this.lang().CSV_CREATED;
+        // this.domain.dispatchEvent("SET_WARNING_MESS", this.lang().CSV_CREATED);
         showModal('#warningMessGTMasterIdentification');
 
         return form;
@@ -2602,8 +2591,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             "cvsList":   rows.map( entry => {
                 let params: any = {
                     "toolNum":    entry.toolNum,
-                    "calDueDate": dateToFrmtDate(entry.calDueDate),
-                };
+                    "calDueDate": dateToFrmtDate(entry.calDueDate)};
                 if (this.gtLabelVersion == "v9" && this.userData.businessUnitObj.printCsvLblFile == "P") {
                     params.partNumber = entry.partNumber;
                 } else {

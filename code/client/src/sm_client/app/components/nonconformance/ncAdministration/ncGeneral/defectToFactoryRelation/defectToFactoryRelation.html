@@ -1,22 +1,22 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance [lang]="lang()" [domain]="domain">
     
     <div class="row" headerFields>
         <div class="col-md-2">
-            <label>{{vari[0].DEFECT_CODE}}</label>
+            <label>{{lang().DEFECT_CODE}}</label>
         </div>
         <div class="col-md-4">
             <input id='defectToFactoryRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.defectCode" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', '08659c7376ebadf44abc262183f4086a111a4a3616d70cca9ab49edd51459973:0')" >
+            (focus)="helpModalListener(lang().DEFECT_CODE, 'Defect_Code', '08659c7376ebadf44abc262183f4086a111a4a3616d70cca9ab49edd51459973:0')" >
         </div>
     </div>
 
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" 
         (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()"
         [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
     </tip-code-maintenance-header-button-row>
 
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>

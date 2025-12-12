@@ -536,7 +536,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = !objectIsEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !objectIsEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.lang().RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
@@ -728,7 +728,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 let data1 = data;
                 let message = data1.message;
                 if (message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //
                     this.isCustomElementUpdated = false;
@@ -746,8 +746,8 @@ export class IpInspectCommonController extends BaseComponentController {
             isJson = false;
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
-            if ( this.vari[0][message] ) {
-                this.setIpInspectMessage( this.vari[0][message] );
+            if ( this.lang()[message] ) {
+                this.setIpInspectMessage( this.lang()[message] );
             } else {
                 this.setIpInspectMessage( message );
             }
@@ -844,7 +844,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
                 notFoundFieldLabels.push(this.getVariMessage(dkey));
             });
-            this.setIpInspectYesNoMessage(prepareSingularMessage(notFoundFieldLabels, this.vari));
+            this.setIpInspectYesNoMessage(prepareSingularMessage(notFoundFieldLabels, this.lang()));
             this.tipSharedService.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes(isFromIpIdent);
@@ -958,7 +958,7 @@ export class IpInspectCommonController extends BaseComponentController {
         return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
             if (data && data) {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn, false);
@@ -1088,7 +1088,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     if ( this.domain.getFlagChange() ) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
                         this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1155,7 +1155,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     data = data;
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         //this.displayErrorMessage(this.warningMessage);
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1259,7 +1259,7 @@ export class IpInspectCommonController extends BaseComponentController {
             }
 
             if (ipType.reqResultText == "M" && !isNullOrEmptyString(failedCriterias)) {
-                let message = this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", failedCriterias );
+                let message = this.lang().RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", failedCriterias );
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         resolve( true );
@@ -1268,7 +1268,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     }
                 });
             } else if (ipType.reqResultText == "P" && !isNullOrEmptyString(failedCriterias)) {
-                let message = this.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", failedCriterias );
+                let message = this.lang().ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", failedCriterias );
                 reject( message );
             } else {
                 resolve( true );
@@ -1404,7 +1404,7 @@ export class IpInspectCommonController extends BaseComponentController {
         for ( let key of this.lookUpCreateElementById.keys() ) {
             let item = this.lookUpCreateElementById.get(key);
             if ( item.isRequired === true && item.dataSource && !item.dataSource[item.bindValue] ) {
-                list.push(this.vari[0][item.displayLabelID]);
+                list.push(this.lang()[item.displayLabelID]);
                 item.drawRedBorder = true;
             } else {
                 item.drawRedBorder = false;
@@ -1412,7 +1412,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
 
         if ( list.length ) {
-            let message = this.vari[0].PLEASE_ENTER_VALID_FIELDS_BEFORE_CONTINUING.replace( "%1%", list.join(', ') );
+            let message = this.lang().PLEASE_ENTER_VALID_FIELDS_BEFORE_CONTINUING.replace( "%1%", list.join(', ') );
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -1456,8 +1456,8 @@ export class IpInspectCommonController extends BaseComponentController {
         } else {
             this.checkHistoryModal(this.domain.ipSelectRow);
         }
-        this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
-        this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.vari[0] ) );
+        this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.lang() ) );
+        this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.lang() ) );
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
     }
     loadNcIpHistoryData(showLimitedRecord, self) {
@@ -1707,13 +1707,13 @@ export class IpInspectCommonController extends BaseComponentController {
                                 this.navigateToTab();
                             } else if ( data.message == "DUPLICATE_WARNING" ) {
                                 if ( data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT" ) {
-                                    this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
+                                    this.ipInspectMessage = this.lang().NO_REMAINING_QTY_TO_INSPECT.replace( "%1%", this.newRec.operationCode );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else if ( data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" ) {
-                                    this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
+                                    this.ipInspectMessage = this.lang().SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else if ( data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
-                                    this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
+                                    this.ipInspectMessage = this.lang().IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                                     this.tipSharedService.messageDialogBoxService.show(this.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
@@ -1810,7 +1810,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     warnRecordChange ( yn ) {
-        this.setIpInspectYesNoMessage( this.vari[0].WARN_ON_NAVIGATION );
+        this.setIpInspectYesNoMessage( this.lang().WARN_ON_NAVIGATION );
         this.ynSelect = yn;
         this.tipSharedService.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1916,16 +1916,16 @@ export class IpInspectCommonController extends BaseComponentController {
     headerText () {
         switch ( this.newRec.iptype ) {
             case 'F':
-                this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
+                this.banner = "** " + this.lang().FAI_REQUIRED + " **";
                 break;
             case 'L':
-                this.banner = "** " + this.vari[0].STAND_LOT_INSPECT + " **";
+                this.banner = "** " + this.lang().STAND_LOT_INSPECT + " **";
                 break;
             case 'R':
-                this.banner = "** " + this.vari[0].REWORK_INSPECT + " **";
+                this.banner = "** " + this.lang().REWORK_INSPECT + " **";
                 break;
             case 'E':
-                this.banner = "** " + this.vari[0].ENGINEER_INSPECT + " **";
+                this.banner = "** " + this.lang().ENGINEER_INSPECT + " **";
                 break;
             default:
                 this.banner = "";
@@ -2786,7 +2786,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.iptypeSetFlag = true;
                 }
                 if ( ipType.forceFiIfFirst === 'T' && !fai_complete ) {
-                    this.newRec.enumTypes = [ { "id": 'F', "name": this.vari[0].INSP_FIRST_ARTICLE, "group": 1 } ];
+                    this.newRec.enumTypes = [ { "id": 'F', "name": this.lang().INSP_FIRST_ARTICLE, "group": 1 } ];
                     this.newRec.iptype = 'F';
                 } else {
                     this.newRec.enumTypes = this.domain.defaultIptype;
@@ -2799,7 +2799,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
 
                 if ( this.faiRecs.length > 0 && !fai_complete && !fai_reinspect ) {
-                    let msg = this.vari[0].FAI_ON_FILE;
+                    let msg = this.lang().FAI_ON_FILE;
                     this.setIpInspectYesNoMessage( msg );
                     this.ynSelect = "faiNotComplete";
                     await this.tipSharedService.messageDialogBoxService.show(this.getIpInspectYesNoMessage(), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -2812,7 +2812,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
                 if ((this.faiRecs.length == 0 || (this.faiRecs.length > 0 && fai_reinspect))  && this.newRec.iptype == 'F' && !fai_complete) {
                     //also update if reinspect
-                    this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
+                    this.banner = "** " + this.lang().FAI_REQUIRED + " **";
                 }
             }
         } else {
@@ -3237,7 +3237,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
         this.ipInspectService.getSerialDispositionFail( params ).subscribe( data => {
             if ( data.serialList && data.serialList.length > 0 ) {
-                let str = this.vari[0].NO_USE_SERIALS;
+                let str = this.lang().NO_USE_SERIALS;
                 this.setIpInspectMessage( str.replace( "%1%", data.serialList ) );
                 this.createFail = true;
                 this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
@@ -3534,7 +3534,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     if (data.message) {
                         this.traceBySerialGridData = [];
                         if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                            this.setIpInspectMessage( this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            this.setIpInspectMessage( this.lang()[data.message] ? this.lang()[data.message] : data.message);
                             this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                                 .then(()=> {
                                     this.warningClickOk();
@@ -4301,7 +4301,7 @@ export class IpInspectCommonController extends BaseComponentController {
     drilldownStartedBy(event?: Event, element?: TipQaUiElement): void {
         this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.vari[0].STARTED_BY, {
+            element.showInfoDrilldown(this.lang().STARTED_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
                                 this.newRec.startedBy : 
@@ -4314,7 +4314,7 @@ export class IpInspectCommonController extends BaseComponentController {
     drilldownWorkSupervisor(event?: Event, element?: TipQaUiElement): void {
         this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
+            element.showInfoDrilldown(this.lang().WORK_SUPERVISOR, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
                                 this.newRec.workSupervisor : 

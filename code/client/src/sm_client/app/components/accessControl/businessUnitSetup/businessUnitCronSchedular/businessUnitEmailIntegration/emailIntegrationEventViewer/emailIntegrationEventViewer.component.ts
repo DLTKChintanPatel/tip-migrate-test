@@ -183,7 +183,7 @@ implements OnInit, AfterViewInit, OnDestroy {
     getEventViewerEmailRecordGridConfig() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.eventViewerEmailRecordGridContainer);
-        gridConfig.columns = this.emailIntegrationEventViewerService.getEventViewerEmailRecordColumns(this.vari[0]);
+        gridConfig.columns = this.emailIntegrationEventViewerService.getEventViewerEmailRecordColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -260,7 +260,7 @@ implements OnInit, AfterViewInit, OnDestroy {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -128,7 +128,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
 
     getFmeTypeListCurrentGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTypeListGridContainer);
-        gridConfig.columns = this.fmeTypeListService.getFmeTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columns = this.fmeTypeListService.getFmeTypeListCurrentGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

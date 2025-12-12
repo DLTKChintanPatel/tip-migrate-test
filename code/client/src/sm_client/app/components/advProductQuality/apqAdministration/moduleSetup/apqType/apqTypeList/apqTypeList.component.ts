@@ -43,7 +43,6 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     apqTypeGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -129,7 +128,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
 
     getApqTypeListCurrentGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTypeListGridContainer);
-        gridConfig.columns = this.apqTypeListService.getApqTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columns = this.apqTypeListService.getApqTypeListCurrentGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

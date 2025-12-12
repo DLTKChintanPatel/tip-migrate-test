@@ -58,7 +58,6 @@ let inputElem = null;
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaService: RiSpecificCriteriaService;
     navigationService: NavigationService;
@@ -109,7 +108,6 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         this.riSpecificCriteriaService = riSpecificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
@@ -209,8 +207,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_CRITERIA);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().SPECIFIC_CRITERIA);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -232,12 +230,12 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         };
         this.riSpecificCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.domain.riSetup.reqCritApproval != 'T' || data.isValid === true) {
                 this.deleteRecord(false);
             } else {
-                let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                let warningMessage = this.lang().USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
                 warningMessage = warningMessage.replace("%1%", this.domain.riSetup.approvalGroup);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -255,7 +253,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -310,7 +308,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         };
         this.riSpecificCriteriaService.getRiSpecCriteriaList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -339,7 +337,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     getSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specCritWizListGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
@@ -359,7 +357,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     getNewSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.newSpecCritGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError, true);
+        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.lang(), this.showError, true);
         gridConfig.height = 400;
         gridConfig.editing = {
             mode: 'batch',
@@ -374,7 +372,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     getPrevSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.prevSpecCritGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns( this.lang() );
         gridConfig.height = 400;
         gridConfig.stateStoring = this.prevSpecCritWizDataGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.prevSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
@@ -387,7 +385,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             let element:HTMLElement = document.getElementById('fndContNewCopyTo') as HTMLElement;
             element.click();
         } else {
-            let warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
+            let warningMessage = this.lang().SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -404,7 +402,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     openCopyCritResult() {
         if (!this.validateNewHeaderEntry()) {
-            let warningMessage = this.vari[0].AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
+            let warningMessage = this.lang().AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -438,7 +436,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         };
         this.riSpecificCriteriaService.validateRiSpecCritList(params).subscribe(data =>{
             if (data.message && data.message != "IP_CRIT_EXIST") {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -510,7 +508,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     againFunction() {
         if (!this.domain.isCritCreated) {
-            let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
+            let warningMessage = this.lang().DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -530,7 +528,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     copyCritCancelClick() {
         if (!this.domain.isCritCreated) {
-            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
+            let warningMessage = this.lang().ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -581,7 +579,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             };
             this.riSpecificCriteriaService.uploadRiCriteria(params).subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", file.text());
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);

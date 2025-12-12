@@ -140,7 +140,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList('customerNumberMRU');
         this.allOpenStatusSelected = true;
-        this.toggleBtn = this.vari[0].CLEAR;
+        this.toggleBtn = this.lang().CLEAR;
 
         let module = this.tipSharedService.navigationService.getCurrentParams().module;
         if (module == "sfeWoPriority" || this.appDomain.currentScreenName === "Work Order Priority") {
@@ -186,19 +186,19 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.workOrderStatusList = [
             {
                 "key":     "REL",
-                "display": this.vari[0].RELEASED
+                "display": this.lang().RELEASED
             },
             {
                 "key":     "WIP",
-                "display": this.vari[0].STARTED
+                "display": this.lang().STARTED
             },
             {
                 "key":     "CLS",
-                "display": this.vari[0].CANCELLED
+                "display": this.lang().CANCELLED
             },
             {
                 "key":     "CMP",
-                "display": this.vari[0].COMPLETE
+                "display": this.lang().COMPLETE
             }
         ];
 
@@ -390,11 +390,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     }
 
     drilldownPlanner(): void {
-        this.viewInfoDrilldown(this.dataObject.mdPlanner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.viewInfoDrilldown(this.dataObject.mdPlanner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     drilldownSupervisor(): void {
-        this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+        this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.lang().WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
@@ -540,7 +540,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdActive = true;
         this.selectedWOStatusList = [ "REL", "WIP"];
         this.allOpenStatusSelected = true;
-        this.toggleBtn = this.vari[0].CLEAR;
+        this.toggleBtn = this.lang().CLEAR;
         this.dataObject.subassembly = "";
         this.dataObject.projAbbrev = "";
         this.dataObject.rawMaterial = "";
@@ -552,10 +552,10 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         if (!this.allOpenStatusSelected) {
             this.selectedWOStatusList = [ "REL", "WIP"];
             this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
+            this.toggleBtn = this.lang().CLEAR;
         } else {
             this.selectedWOStatusList = [];
-            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.toggleBtn = this.lang().ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
     }

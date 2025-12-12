@@ -4,14 +4,14 @@
         <div class="col-md-9 col-sm-9">
             <div class="row">
                 <div class="col-md-3">
-                    <h4>{{ vari[0].TCM_PARAMETERS}}</h4>
+                    <h4>{{ lang().TCM_PARAMETERS}}</h4>
                 </div>
                 <div class="col-md-3">
-                    <label>{{vari[0].REVISION}}</label>
+                    <label>{{lang().REVISION}}</label>
                     <div style="display: flex;">
                         <input id='imSetup1' class="form-control" type="text" value="{{domain?.currentSelectedRecord?.revision}}" readonly
                            name="none" autocomplete="off"
-                           (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:0')"/>
+                           (focus)="helpModalListener(lang().REVISION, 'Revision', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:0')"/>
                         @if (domain?.currentSelectedRecord?.revision == domain?.latestRevisionSn) {
                             <span class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 6%; top: 47%;">
                                 <i class="glyphicon glyphicon-download-alt noMargin"></i>
@@ -20,17 +20,17 @@
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <label>{{lang().DATE_REVISED}}</label>
                     <input id='imSetup2' class="form-control" type="text"
                            value="{{domain?.currentSelectedRecord?.revisionDate | date:'yyyy/MM/dd'}}" readonly
                            name="none" autocomplete="off"
-                           (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:1')"/>
+                           (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:1')"/>
                 </div>
                 <div class="col-md-3">
-                    <label n>{{vari[0].REVISED_BY}}</label>
+                    <label n>{{lang().REVISED_BY}}</label>
                     <input id='imSetup3' class="form-control" type="text" value="{{domain?.currentSelectedRecord?.revisedBy}}" readonly
                            name="none" autocomplete="off"
-                           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:2')"/>
+                           (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:2')"/>
                 </div>
             </div>
         </div>
@@ -56,6 +56,6 @@
         </div>
     </div>
 </div>
-<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+<tip-code-maintenance-tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
 </tip-code-maintenance-tabs>
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

@@ -532,7 +532,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     getApprovalsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqApprovalsGridContainer);
-        gridConfig.columns = this.apqApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.apqApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
             "mode": 'multiple'

@@ -6,7 +6,6 @@ import { NgControl } from "@angular/forms";
     standalone: true
 })
 export class MakeValidFloatingPointData {
-	vari: any;
 	@Input() integerLen: number;
 	@Input() floatLen: number;
 

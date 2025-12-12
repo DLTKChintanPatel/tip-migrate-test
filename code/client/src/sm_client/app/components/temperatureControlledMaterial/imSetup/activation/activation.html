@@ -2,30 +2,30 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-5">
-            <label>{{vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION}}</label>
+            <label>{{lang().AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION}}</label>
         </div>
         <div class="col-md-1">
             <input id='activation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                    [ngModel]="domain.currentSelectedRecord.autoGenLabel"
                    (ngModelChange)="onCheckboxChange('autoGenLabel', $event)"
-                   (focus)="helpModalListener(vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION, 'Auto_Generate_Label_File_When_Performing_A_Transaction')"
+                   (focus)="helpModalListener(lang().AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION, 'Auto_Generate_Label_File_When_Performing_A_Transaction')"
                    [disabled]="isFieldReadOnlySignal()">
         </div>
     </div>
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].DFLT_STOCK_ROOM_ASSET_TYPE_STORAGE_LOC_FILTER}}</legend>
+                <legend class="scheduler-border">{{lang().DFLT_STOCK_ROOM_ASSET_TYPE_STORAGE_LOC_FILTER}}</legend>
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel">{{vari[0].STOCK_ROOM}}</label>
+                            <label class="wrap-lablel">{{lang().STOCK_ROOM}}</label>
                             <input id="stockRoomTcm" [disabled]="isFieldReadOnlySignal()" type="text" class="form-control"
                                    [ngModel]="domain.currentSelectedRecord.stockRoom"
                                    (ngModelChange)="onTextInputChange('stockRoom', $event)"
                                    capitalize="true" maxlength="2"
                                    name="none" autocomplete="off" (blur)="getGtLocationsList()"
-                                   (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Default_Stock_Room')">
+                                   (focus)="helpModalListener(lang().STOCK_ROOM, 'Default_Stock_Room')">
                             <span (click)="openStockRoomFind()"
                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px"
                                   class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -35,14 +35,14 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel">{{vari[0].ASSET_TYPE}}</label>
+                            <label class="wrap-lablel">{{lang().ASSET_TYPE}}</label>
                             <input id="gtypeTcm" type="text" class="form-control"
                                    [ngModel]="domain.currentSelectedRecord.gtype"
                                    (ngModelChange)="onTextInputChange('gtype', $event)"
                                    capitalize="true" name="none"
                                    autocomplete="off" maxlength="4"
                                    [disabled]="isFieldReadOnlySignal()" (blur)="getGtLocationsList()"
-                                   (focus)="helpModalListener(vari[0].ASSET_TYPE, 'Asset_Type')">
+                                   (focus)="helpModalListener(lang().ASSET_TYPE, 'Asset_Type')">
                             <span (click)="openAssetTypeFindForm()"
                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px"
                                   class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -52,7 +52,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                            <label class="wrap-lablel">{{lang().STOCK_ROOM_LOCATION}}</label>
                             <select id="stockRoomLocation"
                                     [ngModel]="domain.currentSelectedRecord.stockRoomLocation"
                                     (ngModelChange)="onSelectChange('stockRoomLocation', $event)"
@@ -70,23 +70,23 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].MATERIAL_ALLOCATION}}</legend>
+                <legend class="scheduler-border">{{lang().MATERIAL_ALLOCATION}}</legend>
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{vari[0].DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE}}</legend>
+                    <legend class="scheduler-border">{{lang().DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE}}</legend>
                     <div class="col-xs-12">
                         <div class="col-xs-12">
                             <input id='activation2' type="radio" value="L"
                                    [ngModel]="domain.currentSelectedRecord.defaultTotalQtyToAllocate"
                                    (ngModelChange)="onRadioChange('defaultTotalQtyToAllocate', $event)"
                                    [disabled]="isFieldReadOnlySignal()" name="defaultTotalQtyToAllocate">
-                            <label class="ng-binding">{{vari[0].LOWER_LEVEL_QUANTITY}}</label>
+                            <label class="ng-binding">{{lang().LOWER_LEVEL_QUANTITY}}</label>
                         </div>
                         <div class="col-xs-12">
                             <input id='activation3' type="radio" value="Z"
                                    [ngModel]="domain.currentSelectedRecord.defaultTotalQtyToAllocate"
                                    (ngModelChange)="onRadioChange('defaultTotalQtyToAllocate', $event)"
                                    [disabled]="isFieldReadOnlySignal()" name="defaultTotalQtyToAllocate">
-                            <label class="ng-binding">{{vari[0].DEFAULT_TO_ZERO}}</label>
+                            <label class="ng-binding">{{lang().DEFAULT_TO_ZERO}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -97,12 +97,12 @@
 <!-- Find Form -->
 @if (toolTypeFindForm.componentLoaded) {
     <tip-tool-type-find-form
-        [lang]="vari[0]" (onOkClicked)="toolTypeFindFormGridClickOK($event)">
+        [lang]="lang()" (onOkClicked)="toolTypeFindFormGridClickOK($event)">
     </tip-tool-type-find-form>
 }
 @if (stockRoomFindForm.componentLoaded) {
     <tip-stock-room-find-form
-        [lang]="vari[0]" (onOkClicked)="stockRoomFindFormGridClickOK($event)">
+        [lang]="lang()" (onOkClicked)="stockRoomFindFormGridClickOK($event)">
     </tip-stock-room-find-form>
 }
 

@@ -173,12 +173,12 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 this.invalidSerialRange = false;
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
-                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
                                     showModal(this.confirmModalRiSerial.nativeElement);
                                 }
                                 if (this.domain.riSetup.checkDupPnSn == "P") {
                                     this.invalidInput = true;
-                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
                                     showModal(this.warningMessRiSerial.nativeElement);
                                 }
                                 break;
@@ -220,19 +220,19 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
             // check against forbidden characters
             let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
             if ( regExp.test( this.serialNumberParams.serialPattern ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                let warntext = this.lang().INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 showModal(this.warningMessRiSerial.nativeElement);
                 return;
             }
             if ( regExp.test( this.serialNumberParams.startSerialNum ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                let warntext = this.lang().INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 showModal(this.warningMessRiSerial.nativeElement);
                 return;
             }
             if ( regExp.test( this.serialNumberParams.endSerialNum ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                let warntext = this.lang().INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 showModal(this.warningMessRiSerial.nativeElement);
                 return;
@@ -257,26 +257,26 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                 this.invalidSerialRange = true;
                 switch (data.messageCode) {
                     case 1: {
-                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        let msg = this.lang().SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 4:
                         this.invalidSerialRange = false;
                         if (this.domain.riSetup.checkDupPnSn == "M") {
                             this.invalidInput = false;
-                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                            this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
                             showModal(this.confirmModalRiSerial.nativeElement);
                         }
                         if (this.domain.riSetup.checkDupPnSn == "P") {
                             this.invalidInput = true;
-                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                            this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
                             showModal(this.warningMessRiSerial.nativeElement);
                         }
                         break;
@@ -284,7 +284,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
@@ -322,7 +322,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
 
     getSerialGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.RISerialGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riSerialNumberService.getSerialGridColumns(this.vari[0]);
+        gridConfig.columns = this.riSerialNumberService.getSerialGridColumns(this.lang());
         gridConfig.height = 300;
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
