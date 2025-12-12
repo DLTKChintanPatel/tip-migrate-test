@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, computed, WritableSignal, Signal, InputSignal } from "@angular/core";
+import { Component, ElementRef, input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, InputSignal } from "@angular/core";
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -32,13 +32,13 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
 @Component({
 	selector: 'generic-notification-template',
 	templateUrl: './genericNotificationTemplate.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [
-        CommonModule,
-        DxHtmlEditorModule,
-        FormsModule
-    ]
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: true,
+	imports: [
+		CommonModule,
+		DxHtmlEditorModule,
+		FormsModule
+	]
 })
 export class GenericNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy  {
 
@@ -51,7 +51,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     recordEdited = signal<boolean>(false);
     newRecord = signal<boolean>(false);
     contentEdited = signal<boolean>(false);
-    editorOptions = signal<Properties>(null);
+    editorOptions = signal<Properties | null>(null);
     currentFocusElement = signal<string>('');
     selectedField = signal<string>('');
     template = signal<ModGNotificationTemplate>({});
@@ -160,7 +160,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
                     } else {
                         this.templateList.update(list =>
                             list.map(template => {
-                                if (template.description == updatedTemplate.description && template.moduleType == updatedTemplate.moduleType) {
+                                if (template.description === updatedTemplate.description && template.moduleType === updatedTemplate.moduleType) {
                                     return lodash.merge({}, template, updatedTemplate);
                                 }
                                 return template;
@@ -175,18 +175,19 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     }
 
     insertFieldIntoText() {
-        if (this.currentFocusElement() == ELEMENT_TYPE.SUBJECT) {
+        if (this.currentFocusElement() === ELEMENT_TYPE.SUBJECT) {
             let instance : any = $('#notificationTemplateSubject')[0];
 
-            if (instance.selectionStart || instance.selectionStart == '0') {
+            if (instance.selectionStart || instance.selectionStart === '0') {
                 let startPos = instance.selectionStart;
                 let endPos = instance.selectionEnd;
-                const newSubject = instance.value.substring(0, startPos) +
+                const currentValue = instance.value || '';
+                const newSubject = currentValue.substring(0, startPos) +
                     `<${this.selectedField()}>` +
-                    instance.value.substring(endPos, instance.value.length);
+                    currentValue.substring(endPos, currentValue.length);
                 this.currentSelectedTemplate.update(template => ({ ...template, subject: newSubject }));
             } else {
-                this.currentSelectedTemplate.update(template => ({ ...template, subject: template.subject + this.myValue() }));
+                this.currentSelectedTemplate.update(template => ({ ...template, subject: (template.subject || '') + `<${this.selectedField()}>` }));
             }
             this.valueChanged();
         } else {
@@ -218,8 +219,8 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         } else {
             const template = this.currentSelectedTemplate();
             this.templateList().forEach(row => {
-                if (row.description == template.description) {
-                    this.currentSelectedTemplate.set(lodash.cloneDeep(template));
+                if (row.description === template.description) {
+                    this.currentSelectedTemplate.set(lodash.cloneDeep(row));
                 }
             });
         }
@@ -249,7 +250,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
+                if (source === 'user') {
                     if (!this.memoLoading()) {
                         this.contentEdited.set(true);
                         this.valueChanged();
@@ -290,14 +291,14 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     triggerDeleteTemplate(template: ModGNotificationTemplate) {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WISH_TO_DELETE_THIS_NOTIFICATION_TEMPLATE'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(pressedButton => {
-            if (pressedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (pressedButton === this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteTemplateFromDb(template)
                     .then(() => {
                         setTimeout(()=>{
                             this.templateList.update(list =>
                                 list.filter(row =>
-                                    !(row.description == template.description
-                                        && row.moduleType == template.moduleType))
+                                    !(row.description === template.description
+                                        && row.moduleType === template.moduleType))
                             );
                         }, 0);
                     }).catch(err => {
