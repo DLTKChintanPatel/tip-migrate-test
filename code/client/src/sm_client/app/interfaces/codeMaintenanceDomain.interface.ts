@@ -6,19 +6,20 @@ import { AppEvent } from '../appEvent/event.class';
 import { WritableSignal } from '@angular/core';
 
 export interface CodeMaintenanceDomainInterface<T, R> {
-    originalGridData: T[];
-    queryData: any;
+    originalGridData: T[]; // Remove once signal migration is completed across all Code Maintenance screens.
+    originalGridDataSignal?: WritableSignal<T[]>; // Recommended: rename to originalGridData once migration is complete
+    queryData: any; // Remove once signal migration is completed across all Code Maintenance screens.
+    queryDataSignal?: WritableSignal<any>; // Recommended: rename to queryData once migration is complete
+    // TODO: Uncomment once signal migration is completed across all Code Maintenance screens.
+    // currentSelectedRecord: WritableSignal<T>;
+    // currentRecordIndex: WritableSignal<number>;
+    // currentGridResults: WritableSignal<T[]>;
+    // recordEdited: WritableSignal<boolean>;
+    // viewOnly: WritableSignal<boolean>;
+    // newRecord: WritableSignal<boolean>;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    originalGridDataSignal?: WritableSignal<T[]>;
-    queryDataSignal?: WritableSignal<any>;
-    currentSelectedRecordSignal?: WritableSignal<T>;
-    currentRecordIndexSignal?: WritableSignal<number>;
-    currentGridResultsSignal?: WritableSignal<T[]>;
-    recordEditedSignal?: WritableSignal<boolean>;
-    viewOnlySignal?: WritableSignal<boolean>;
-    newRecordSignal?: WritableSignal<boolean>;
     getOriginalGridData(): T[];
     getCurrentGridResults(): T[];
     getCurrentSelectedRecord(): T;

@@ -59,7 +59,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
             "rskPotAreaOfImpact": {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.getCurrentSelectedRecord(),
                 "RStatus" : isReactivating ? "A" : "I"
             },
             "businessUnit":         this.userData.businessUnit,
