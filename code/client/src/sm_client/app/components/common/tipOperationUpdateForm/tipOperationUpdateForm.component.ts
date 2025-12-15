@@ -460,7 +460,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   routeCodeTemplateUnselectAll () {
       this.routeCodeTemplateListGridData.forEach( function ( obj ) {
-          if ( obj.updated == "F" ) {
+          // Check for both string "F" and boolean false to handle different grid state formats
+          if ( obj.updated == "F" || (obj.updated as any) === false ) {
               obj.selected = "F";
           }
       } );
@@ -473,7 +474,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
     };
     let arrayOfSelectedRowIndexes = [];
     for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
-        if ( this.routeCodeTemplateListGridData[i].selected == "T") {
+        // Check for both string "T" and boolean true to handle different grid state formats
+        if ( this.routeCodeTemplateListGridData[i].selected == "T" || (this.routeCodeTemplateListGridData[i].selected as any) === true) {
             params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
             arrayOfSelectedRowIndexes.push( i );
         }
@@ -513,7 +515,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   openWOUnselectAll () {
     this.openWorkOrderListGridData.forEach( obj => {
-        if ( obj.updated == "F" ) {
+        // Check for both string "F" and boolean false to handle different grid state formats
+        if ( obj.updated == "F" || (obj.updated as any) === false ) {
             obj.selected = "F";
         }
     });
@@ -526,7 +529,10 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       };
       let arrayOfSelectedRowIndexes = [];
       for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
-          if ( ( this.openWorkOrderListGridData[i].selected == "T") && ( this.openWorkOrderListGridData[i].updated == "F") ) {
+          // Check for both string "T" and boolean true to handle different grid state formats
+          // Also check updated status with both string "F" and boolean false
+          if ( ( this.openWorkOrderListGridData[i].selected == "T" || (this.openWorkOrderListGridData[i].selected as any) === true) &&
+               ( this.openWorkOrderListGridData[i].updated == "F" || (this.openWorkOrderListGridData[i].updated as any) === false) ) {
               params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
               arrayOfSelectedRowIndexes.push( i );
           }
