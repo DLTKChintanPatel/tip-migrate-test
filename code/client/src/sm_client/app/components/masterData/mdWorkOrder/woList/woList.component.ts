@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,29 +36,76 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
         GridComponent,
         FormsModule,
         ValidateNumber
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
-   
+
+    // Signal properties (template-reactive properties)
+    woListGridHelperSignal = signal<GridHelper>(null);
+    woListGridConfigSignal = signal<TipGridConfig<WorkOrderQueryResultMod>>(null);
+    customStoreSignal = signal<CustomStore>(null);
+    sfeWoPrioritySignal = signal<string>(null);
+    prioritySequenceSignal = signal<number>(null);
+    clearExistingSignal = signal<boolean>(false);
+
+    // Backward-compatible getters and setters
+    get woListGridHelper(): GridHelper { return this.woListGridHelperSignal(); }
+    set woListGridHelper(value: GridHelper) { this.woListGridHelperSignal.set(value); this.cdr.markForCheck(); }
+
+    get woListGridConfig(): TipGridConfig<WorkOrderQueryResultMod> { return this.woListGridConfigSignal(); }
+    set woListGridConfig(value: TipGridConfig<WorkOrderQueryResultMod>) { this.woListGridConfigSignal.set(value); this.cdr.markForCheck(); }
+
+    get customStore(): CustomStore { return this.customStoreSignal(); }
+    set customStore(value: CustomStore) { this.customStoreSignal.set(value); this.cdr.markForCheck(); }
+
+    get sfeWoPriority(): string { return this.sfeWoPrioritySignal(); }
+    set sfeWoPriority(value: string) { this.sfeWoPrioritySignal.set(value); this.cdr.markForCheck(); }
+
+    get prioritySequence(): number { return this.prioritySequenceSignal(); }
+    set prioritySequence(value: number) { this.prioritySequenceSignal.set(value); this.cdr.markForCheck(); }
+
+    get clearExisting(): boolean { return this.clearExistingSignal(); }
+    set clearExisting(value: boolean) { this.clearExistingSignal.set(value); this.cdr.markForCheck(); }
+
+    // Non-signal properties
     woListGridContainer: string;
     woListGridGenericName: string;
     woListgridCanEdit: boolean;
-    woListGridHelper: GridHelper;
-    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
     gridCanEdit: boolean;
     woListGridData: WorkOrderQueryResultMod[];
     mapSource: DataSource;
-    sfeWoPriority: string;
-    prioritySequence: number;
-    clearExisting: boolean;
     priorityAndPrioritySeqMap: Map<string,string>;
     woRowData: WorkOrderQueryResultMod;
     firstLoad: boolean;
-    customStore: CustomStore;
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
-   
-    constructor(private woQueryService: WOQueryService, private woListService: WOListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+
+    constructor(
+        private readonly woQueryService: WOQueryService,
+        private readonly woListService: WOListService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workOrderList', domain, tipSharedService, router);
+    }
+
+    // Helper functions for signal updates
+    updateSfeWoPriority(value: string): void {
+        this.sfeWoPrioritySignal.set(value);
+        this.updatePrioritySeq();
+    }
+
+    updatePrioritySequence(value: number): void {
+        this.prioritySequenceSignal.set(value);
+        this.cdr.markForCheck();
+    }
+
+    updateClearExisting(value: boolean): void {
+        this.clearExistingSignal.set(value);
+        this.clearExistingValues();
     }
     ngOnInit(): void {
         super.onInit();

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,20 +22,41 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WOBomComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
+    // Signal properties (template-reactive properties)
+    woBOMGridConfigSignal = signal<TipGridConfig<SnBomLower>>(null);
+    woBOMGridDataSignal = signal<SnBomLower[]>([]);
+    woBOMGridHelperSignal = signal<GridHelper>(null);
+
+    // Backward-compatible getters and setters
+    get woBOMGridConfig(): TipGridConfig<SnBomLower> { return this.woBOMGridConfigSignal(); }
+    set woBOMGridConfig(value: TipGridConfig<SnBomLower>) { this.woBOMGridConfigSignal.set(value); this.cdr.markForCheck(); }
+
+    get woBOMGridData(): SnBomLower[] { return this.woBOMGridDataSignal(); }
+    set woBOMGridData(value: SnBomLower[]) { this.woBOMGridDataSignal.set(value); this.cdr.markForCheck(); }
+
+    get woBOMGridHelper(): GridHelper { return this.woBOMGridHelperSignal(); }
+    set woBOMGridHelper(value: GridHelper) { this.woBOMGridHelperSignal.set(value); this.cdr.markForCheck(); }
+
+    // Non-signal properties
     woBOMGridContainer: string;
     woBOMGridGenericName: string;
     woBOMGridCanEdit: boolean;
     gridCanEdit: boolean;
-    woBOMGridConfig: TipGridConfig<SnBomLower>;
-    woBOMGridData: SnBomLower[];
-    woBOMGridHelper: GridHelper;
 
     @ViewChild(GridComponent) woBOMGridComponent: GridComponent;
 
-    constructor(private woBOMService: WOBomService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(
+        private readonly woBOMService: WOBomService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workOrderBom', domain, tipSharedService, router);
     }
 

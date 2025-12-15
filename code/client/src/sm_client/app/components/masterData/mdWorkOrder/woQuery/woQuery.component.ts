@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -52,18 +52,47 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
         RouteCodeFindFormComponent,
         LoginIdFindFormComponent,
         TipInfoDrilldownComponent
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    customerNumberMRUValues: string[];
-    allOpenStatusSelected: boolean;
-    toggleBtn: string;
-    dataObject: QueryType = {};
-    selectedWOStatusList: string[];
-    workOrderQueryResult: WorkOrderQueryResult[];
-    woFindField: string;
-    workOrderStatusList: WoStatusType[];
+    partNumberMRUValuesSignal = signal<string[]>([]);
+    workOrderMRUValuesSignal = signal<string[]>([]);
+    customerNumberMRUValuesSignal = signal<string[]>([]);
+    allOpenStatusSelectedSignal = signal<boolean>(false);
+    toggleBtnSignal = signal<string>("");
+    dataObjectSignal = signal<QueryType>({});
+    selectedWOStatusListSignal = signal<string[]>([]);
+    workOrderQueryResultSignal = signal<WorkOrderQueryResult[]>([]);
+    woFindFieldSignal = signal<string>("");
+
+    // Backward-compatible getters and setters
+    get partNumberMRUValues(): string[] { return this.partNumberMRUValuesSignal(); }
+    set partNumberMRUValues(value: string[]) { this.partNumberMRUValuesSignal.set(value); this.cdr.markForCheck(); }
+
+    get workOrderMRUValues(): string[] { return this.workOrderMRUValuesSignal(); }
+    set workOrderMRUValues(value: string[]) { this.workOrderMRUValuesSignal.set(value); this.cdr.markForCheck(); }
+
+    get customerNumberMRUValues(): string[] { return this.customerNumberMRUValuesSignal(); }
+    set customerNumberMRUValues(value: string[]) { this.customerNumberMRUValuesSignal.set(value); this.cdr.markForCheck(); }
+
+    get allOpenStatusSelected(): boolean { return this.allOpenStatusSelectedSignal(); }
+    set allOpenStatusSelected(value: boolean) { this.allOpenStatusSelectedSignal.set(value); this.cdr.markForCheck(); }
+
+    get toggleBtn(): string { return this.toggleBtnSignal(); }
+    set toggleBtn(value: string) { this.toggleBtnSignal.set(value); this.cdr.markForCheck(); }
+
+    get dataObject(): QueryType { return this.dataObjectSignal(); }
+    set dataObject(value: QueryType) { this.dataObjectSignal.set(value); this.cdr.markForCheck(); }
+
+    get selectedWOStatusList(): string[] { return this.selectedWOStatusListSignal(); }
+    set selectedWOStatusList(value: string[]) { this.selectedWOStatusListSignal.set(value); this.cdr.markForCheck(); }
+
+    get workOrderQueryResult(): WorkOrderQueryResult[] { return this.workOrderQueryResultSignal(); }
+    set workOrderQueryResult(value: WorkOrderQueryResult[]) { this.workOrderQueryResultSignal.set(value); this.cdr.markForCheck(); }
+
+    get woFindField(): string { return this.woFindFieldSignal(); }
+    set woFindField(value: string) { this.woFindFieldSignal.set(value); this.cdr.markForCheck(); }
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
@@ -115,10 +144,47 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(
+        public readonly woQueryService: WOQueryService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workOrderQuery', domain, tipSharedService, router);
-        
     }
+
+    // Helper functions for signal-based updates
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.checkBoxToggled(event);
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
+    }
+
+    updateQueryDataProperty(property: string, value: any): void {
+        this.dataObjectSignal.update(q => {
+            q[property] = value;
+            return q;
+        });
+        this.cdr.markForCheck();
+    }
+
+    updateActiveStatus(value: boolean): void {
+        this.dataObjectSignal.update(q => {
+            q.mdActive = value;
+            return q;
+        });
+        this.cdr.markForCheck();
+    }
+
+    updateSelectedWOStatusList(value: string[]): void {
+        this.selectedWOStatusListSignal.set(value);
+        this.cdr.markForCheck();
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
