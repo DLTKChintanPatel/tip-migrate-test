@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <ng-container *ngIf="!multiple(); else mutipleSelection">
-    <select id="{{element().id}}" [ngModel]="element().dataSource[element().bindValue]" class="form-control"
+    <select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]" class="form-control"
         [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
         (ngModelChange)="onModelChange($event)"
         [disabled]="element().isReadOnly" (keyup)="onEnterKey($event)"
@@ -20,7 +20,7 @@
     </select>
 </ng-container>
 <ng-template #mutipleSelection>
-    <select multiple id="{{element().id}}" [ngModel]="element().dataSource[element().bindValue]" class="form-control"
+    <select multiple id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]" class="form-control"
         [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
         (ngModelChange)="onModelChange($event)"
         [disabled]="element().isReadOnly" (keyup)="onEnterKey($event)"

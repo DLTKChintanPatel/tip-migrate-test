@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -69,7 +70,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chDataCopy: ComplaintHandlingDTO;
     currentNumber: number;
     sortableOptionsCHDrawer: TipUiSortableOptions;
-    CHDrawerView: TipQaUiElement[] = [];
+    CHDrawerView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     updating: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
@@ -78,8 +79,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
-    customElementData: any;
+    customElementData = signal<any>({});
     customDataDivArray: TipQaUiElementId[];
+    // ✨ Use counter pattern for refreshDataSource - increment to trigger effects
+    refreshDataSource = signal<boolean>(false);
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     zoomElement: ZoomElementDataType;
@@ -859,7 +862,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
                     // newElementToAdd.isRequired = 'T';
-                    this.CHDrawerView.push(newElementToAdd);
+                    this.CHDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -925,16 +928,17 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             }
         }
         elementToView.dataSourceName = 'customElementData';
-        elementToView.dataSource = this.customElementData;
+        elementToView.dataSource = this.customElementData();
         elementToView.ngChangeEvent = this.dataSegmentElementModified.bind(this);
         elementToView.zoomMemoEvent = this.zoomMemoEvent.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        let customData = this.customElementData();
         if (elementToView.defaultSelectedOption) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            customData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         } else {
-            this.customElementData[elementToView.bindValue] = null;
+            customData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -967,7 +971,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "screenName":   this.name
         };
         // this.customDataCaptureView = [];
-        this.customElementData = {};
+        this.customElementData.set({});
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.complainthandlingservice.getAllCustomElements(params))
                 .then(data => {
@@ -982,7 +986,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 let newElement: TipQaUiElement = this.prepareElementToDisplay(data.elements[i]);
-                                this.CHDrawerView.push(newElement);
+                                this.CHDrawerView.update(arr => [...arr, newElement]);
                                 this.customDataDivArray.push(newElement.id);
                             }
                         }
@@ -1028,6 +1032,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     // /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: ChCustomData[], moduleName?: string, isFromOtherModule?: boolean): any {
         if (lodash.size(dataFromDb) > 0) {
+            let customData = this.customElementData();
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == value.elementId as number) {
@@ -1036,25 +1041,27 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                customData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
                                     if (isFromOtherModule) {
                                         this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
-                                            value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
-                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            let customData = this.customElementData();
+                                            value.memoTextOriginal = lodash.cloneDeep(customData[dataFromDb[i].elementId]);
+                                            customData[dataFromDb[i].elementId] = data.text;
                                         });
                                     } else {
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                            this.customElementData[dataFromDb[i].elementId] = data.text;
-                                            value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
+                                            let customData = this.customElementData();
+                                            customData[dataFromDb[i].elementId] = data.text;
+                                            value.memoTextOriginal = lodash.cloneDeep(customData[dataFromDb[i].elementId]);
                                         });
                                     }
                                     value.textMtsn = dataFromDb[i].textMtsn;
                                 } else {
-                                    this.customElementData[dataFromDb[i].elementId] = "";
+                                    customData[dataFromDb[i].elementId] = "";
                                     value.memoTextOriginal = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
@@ -1069,17 +1076,17 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                customData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
                             case 'datetimewithstamp':
-                                this.customElementData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
+                                customData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':
-                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
-                                this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                customData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
+                                customData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
                             default:
                                 break;
@@ -1087,7 +1094,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     }
                 }
             }
-            return this.customElementData;
+            return customData;
         }
     }
 
@@ -1115,19 +1122,20 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     // /**Creat custom element data dto for save request*/
     createCustomElemenetDataDto(): NcCustomElementDataDTO[] {
         let customElementDataDTO: NcCustomElementDataDTO[] = [];
-        if (this.customElementData) {
+        let customData = this.customElementData();
+        if (customData) {
             //TODO: Time duration element for CH
-            for (let key in this.customElementData) {
-                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+            for (let key in customData) {
+                if (key.includes('ev2') && !customData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
-                    this.customElementData[newKey] = "";
+                    customData[newKey] = "";
                 }
-                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if (key.includes('ev3') && !customData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
-                    this.customElementData[newKey] = "";
+                    customData[newKey] = "";
                 }
             }
-            for (let key in this.customElementData) {
+            for (let key in customData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = parseInt(key);
@@ -1136,14 +1144,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = customData[key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (customData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
+                            data.memoText = customData[key];
                             if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -1152,17 +1160,17 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = Number(customData[key]);
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            data.dateValue = customData[key] ? dateToFrmtDateDetailedWithoutAmPm(customData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.startTime = customData[key + 'ev2']? this.frmtDateDetailedToDate( customData[key + 'ev2'], true ) : null;
+                            // data.endTime = customData[key + 'ev3']? this.frmtDateDetailedToDate( customData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = customData[key]? this.frmtDateDetailedToDate( customData[key], true ) : null;
                             break;
                         default:
                             break;

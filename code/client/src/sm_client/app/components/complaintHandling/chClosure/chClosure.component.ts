@@ -35,7 +35,7 @@ import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/doma
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
 import { StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { map } from 'rxjs/operators';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
@@ -48,7 +48,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent
     ]
@@ -96,7 +96,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
     @ViewChild("letterList") letterList: ElementRef;
     @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
@@ -371,9 +371,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     defaultUiFields (): void {
-        this.CHDrawerView = [
+        this.CHDrawerView.set([
 
-        ];
+        ]);
         this.generalView = [
             {
                 "id":             "chLetter",
@@ -941,7 +941,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -1014,7 +1014,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1053,7 +1053,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     if ( uiLayoutObj ) {
                         // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.CHDrawerView ] );
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.CHDrawerView ] );
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.CHDrawerView() ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
                         }
@@ -1061,7 +1061,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             this.standardView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
                         }
                         if ( uiLayoutObj.CHDrawerView ) {
-                            this.CHDrawerView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
+                            this.CHDrawerView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView(), allSavedElements, allDefaultElements ));
                         }
                     }
                 } else {
@@ -1070,8 +1070,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         // TODO: Fix hlog usage - $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+                this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView() );
+                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 if ( this.isNullOrEmpty( this.chData.chClosures ) && !this.isFromChUIConfig ) {
                     this.setScreenViewOnly();
@@ -1176,7 +1176,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         let typeRev = this.chTypeObject.typeRev;
         let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
         let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView(), true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
