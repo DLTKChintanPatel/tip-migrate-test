@@ -1369,110 +1369,130 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
 
-        // Also load from the Specific Instruction itself (for non-operation-linked elements or as fallback)
-        let params = {
-            "moduleFk":   instruction.snSpecInstructionsPk,
-            "moduleRev":  instruction.specInstRev,
-            "moduleName": "SNS",
-            "screenName": "specificInstructions",
-            "goperationPk": instruction.goperationPk  // Pass the operation PK so backend can merge if needed
-        };
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            $log.info("params: ", params);
-            const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));
-            $log.info("getAllCustomElements: ", data);
-            let message = data.message;
-            if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                showModal("#operationCustomDataCaptureWarningModal");
-            } else {
-                // If we successfully loaded from operation, use that data
-                if (useOperationData && operationData) {
-                    if (operationData.customRecordDetail) {
-                        this.enableCustomDataCaptureOriginal = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.enableCustomDataCapture = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.dateModified = operationData.customRecordDetail.dateModified;
-                        this.whoModified = operationData.customRecordDetail.whoModified;
-                        this.customRecordRev = operationData.customRecordDetail.revision;
-                    }
-                    // Use operation elements
-                    if (operationData.elements && operationData.elements.length > 0) {
-                        data.elements = operationData.elements;
-                        $log.info("Using data segments from linked Operation Code");
-                    }
-                } else if (data.customRecordDetail) {
-                    // Fallback to specific instruction data
-                    this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    this.dateModified = data.customRecordDetail.dateModified;
-                    this.whoModified = data.customRecordDetail.whoModified;
-                    this.customRecordRev = data.customRecordDetail.revision;
-                }
-                if (data.elements && data.elements.length > 0) {
-                    data.elements.forEach( (element, index) => {
-                        element.embeddedHtml = true;
-                        element.isVisible = true;
-                        element.isReadOnly = true;
-                        element.updateElement = true;
-                        element.isRequired = element.isRequired == 'T' ? true : false;
-                        element.id = element.elementId; //TODO: Chinmoy
-                        element.isViewOnlyUser = this.domain.screenIsViewOnly;
-                        element.isRequiredCheckboxDisabled = this.domain.screenIsViewOnly;
-                        if (element.elementType === 'attachmentbarWithTextarea') {
-                            if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
-                                element.attachmentSettings.isViewOnly = this.domain.screenIsViewOnly || element.attachmentSettings.isViewOnly;
-                            } else {
-                                element.attachmentSettings = {
-                                    "isViewOnly": this.domain.screenIsViewOnly
-                                };
-                            }
-                        }
-                        
-                        //Convert String to JSON object
-                        if (element.attributes && element.elementType != 'timeLapseEvent') {
-                            let lData = JSON.parse(element.attributes);
-                            lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
-                            lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
-                            lData.numMaxValue = null;
-                            lData.numMinValue = null;
-                            for (let key in lData) {
-                                element[key] = lData[key];
-                            }
-                        }
-                    });
-                    for (var i = 0; i < data.elements.length; i++) {
-                        if (data.elements[i].elementType === 'timeLapseEvent') {
-                            await this.prepareTimeLapseEvent(data.elements[i], false);
-                        }
-                        if (data.elements[i].elementType == "recordAsset") {
-                            this.processRecordAssetGroupInfo(data.elements[i]);
-                            this.prepareSubElementsForRecordAsset(data.elements[i]);
-                        }
-                        if (data.elements[i].elementType === 'customDataCalculation') {
-                            if (data.elements[i].customGrid) {
-                                this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
-                            } else {
-                                this.customDataCalcGridData[data.elements[i].elementId] = [];
-                            }
-                        }
-                    }
-                    data.elements.forEach(item => {
-                        this.setAssetRecordSpecData(item);
-                        this.setAssetRecordTypeElementLabel(item);
-                    });
-                    this.customDataCaptureView = data.elements;
-                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
-                }
+        // Prepare data object that will hold the final elements to display
+        let finalData: any = { elements: [] };
 
-                this.buildCustomDataElements(false);
-                this.domain.cancelDataModified(this);
-                setTimeout(() => {
-                    this.tinymceFirstLoad = true;
-                    this.tinyMceEditor.editor.save();
-                    this.tinyMceEditor.editor.setDirty(false);
-                }, 100);
+        // If we successfully loaded from operation, use that as the primary source
+        if (useOperationData && operationData) {
+            finalData = operationData;
+            $log.info("Using data segments from linked Operation Code as primary source");
+
+            // Set custom record details from operation
+            if (operationData.customRecordDetail) {
+                this.enableCustomDataCaptureOriginal = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                this.enableCustomDataCapture = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                this.dateModified = operationData.customRecordDetail.dateModified;
+                this.whoModified = operationData.customRecordDetail.whoModified;
+                this.customRecordRev = operationData.customRecordDetail.revision;
+            }
+        } else {
+            // Fallback: load from the Specific Instruction itself
+            let params = {
+                "moduleFk":   instruction.snSpecInstructionsPk,
+                "moduleRev":  instruction.specInstRev,
+                "moduleName": "SNS",
+                "screenName": "specificInstructions",
+                "goperationPk": instruction.goperationPk  // Pass the operation PK so backend can merge if needed
+            };
+
+            if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                $log.info("Loading from Specific Instruction - params: ", params);
+                try {
+                    const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));
+                    $log.info("getAllCustomElements from Specific Instruction: ", data);
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        showModal("#operationCustomDataCaptureWarningModal");
+                        return; // Exit early on error
+                    } else {
+                        finalData = data;
+
+                        // Set custom record details from specific instruction
+                        if (data.customRecordDetail) {
+                            this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                            this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                            this.dateModified = data.customRecordDetail.dateModified;
+                            this.whoModified = data.customRecordDetail.whoModified;
+                            this.customRecordRev = data.customRecordDetail.revision;
+                        }
+                    }
+                } catch (error) {
+                    $log.error("Error loading from Specific Instruction: ", error);
+                    return; // Exit early on error
+                }
+            } else {
+                $log.info("Specific Instruction has no data yet (moduleFk or moduleRev is 0), finalData.elements will be empty");
             }
         }
+
+        // Process the elements regardless of source (operation or specific instruction)
+        if (finalData.elements && finalData.elements.length > 0) {
+            finalData.elements.forEach( (element, index) => {
+                element.embeddedHtml = true;
+                element.isVisible = true;
+                element.isReadOnly = true;
+                element.updateElement = true;
+                element.isRequired = element.isRequired == 'T' ? true : false;
+                element.id = element.elementId; //TODO: Chinmoy
+                element.isViewOnlyUser = this.domain.screenIsViewOnly;
+                element.isRequiredCheckboxDisabled = this.domain.screenIsViewOnly;
+                if (element.elementType === 'attachmentbarWithTextarea') {
+                    if (element.attachmentSettings && element.attachmentSettings.isViewOnly) {
+                        element.attachmentSettings.isViewOnly = this.domain.screenIsViewOnly || element.attachmentSettings.isViewOnly;
+                    } else {
+                        element.attachmentSettings = {
+                            "isViewOnly": this.domain.screenIsViewOnly
+                        };
+                    }
+                }
+
+                //Convert String to JSON object
+                if (element.attributes && element.elementType != 'timeLapseEvent') {
+                    let lData = JSON.parse(element.attributes);
+                    lData.tempNumMaxValue = lodash.cloneDeep(lData.numMaxValue);
+                    lData.tempNumMinValue = lodash.cloneDeep(lData.numMinValue);
+                    lData.numMaxValue = null;
+                    lData.numMinValue = null;
+                    for (let key in lData) {
+                        element[key] = lData[key];
+                    }
+                }
+            });
+
+            for (var i = 0; i < finalData.elements.length; i++) {
+                if (finalData.elements[i].elementType === 'timeLapseEvent') {
+                    await this.prepareTimeLapseEvent(finalData.elements[i], false);
+                }
+                if (finalData.elements[i].elementType == "recordAsset") {
+                    this.processRecordAssetGroupInfo(finalData.elements[i]);
+                    this.prepareSubElementsForRecordAsset(finalData.elements[i]);
+                }
+                if (finalData.elements[i].elementType === 'customDataCalculation') {
+                    if (finalData.elements[i].customGrid) {
+                        this.customDataCalcGridData[finalData.elements[i].elementId] = finalData.elements[i].customGrid;
+                    } else {
+                        this.customDataCalcGridData[finalData.elements[i].elementId] = [];
+                    }
+                }
+            }
+
+            finalData.elements.forEach(item => {
+                this.setAssetRecordSpecData(item);
+                this.setAssetRecordTypeElementLabel(item);
+            });
+
+            this.customDataCaptureView = finalData.elements;
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
+        }
+
+        this.buildCustomDataElements(false);
+        this.domain.cancelDataModified(this);
+        setTimeout(() => {
+            this.tinymceFirstLoad = true;
+            this.tinyMceEditor.editor.save();
+            this.tinyMceEditor.editor.setDirty(false);
+        }, 100);
     }
 
     buildCustomDataElements(isAuditTrail) {
