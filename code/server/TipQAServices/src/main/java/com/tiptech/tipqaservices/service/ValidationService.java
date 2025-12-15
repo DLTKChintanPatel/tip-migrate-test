@@ -866,6 +866,44 @@ public class ValidationService {
         return partNumberValidationResponseDTO;
     }
 
+    /**
+     * Validates if a part number exists in the Customer Master Part Number Relationship
+     * for the specified customer.
+     *
+     * @param partNumber The part number to validate
+     * @param customerNumber The customer number
+     * @param businessUnit The business unit
+     * @return true if the relationship exists, false otherwise
+     */
+    public boolean validateCustomerPartNumberRelation(String partNumber, String customerNumber, String businessUnit) {
+        if (partNumber == null || partNumber.trim().isEmpty() ||
+            customerNumber == null || customerNumber.trim().isEmpty() ||
+            businessUnit == null || businessUnit.trim().isEmpty()) {
+            return false;
+        }
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Check if the part number exists in customer's part number relations
+        for (String bu : businessUnits) {
+            List customerPartRels = customerDAO.getCustomerPartNumRel(customerNumber, bu);
+            if (customerPartRels != null && !customerPartRels.isEmpty()) {
+                // Check if any relation matches the part number
+                for (Object obj : customerPartRels) {
+                    if (obj instanceof com.tiptech.tipqadatamodel.domain.GCustomerParts) {
+                        com.tiptech.tipqadatamodel.domain.GCustomerParts custPart =
+                            (com.tiptech.tipqadatamodel.domain.GCustomerParts) obj;
+                        if (partNumber.equals(custPart.getPartNumber())) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
     public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType) {
         return validateWorkOrder(value, List.of(aBusinessUnit), aValidationType, null);
     }
