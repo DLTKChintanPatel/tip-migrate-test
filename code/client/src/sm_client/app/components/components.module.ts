@@ -9,7 +9,6 @@ import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskA
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
-import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
 import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
@@ -144,7 +143,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     AdvProductQualityModule,
     CaVoidModule,
     FmeVoidModule,
-    RskVoidModule,
     FmeEscalationModule,
     ApqEscalationModule,
     CaEscalationModule,
