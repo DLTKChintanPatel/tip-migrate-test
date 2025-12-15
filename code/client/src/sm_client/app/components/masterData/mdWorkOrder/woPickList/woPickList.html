@@ -3,10 +3,10 @@
 
         <tip-grid
         [gridContainer]="woPickListGridContainer"
-        [gridConfig]="woPickListGridConfig"
-        [results]="woPickListGridData"
+        [gridConfig]="woPickListGridConfigSignal()"
+        [results]="woPickListGridDataSignal()"
         [stateGenericName]="woPickListGridGenericName"
-        [gridHelper]="woPickListGridHelper"
+        [gridHelper]="woPickListGridHelperSignal()"
         [lang]="lang()"
         >
         </tip-grid>

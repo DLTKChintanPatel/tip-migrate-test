@@ -3,10 +3,10 @@
       
         <tip-grid
         [gridContainer]="woBOMGridContainer"
-        [gridConfig]="woBOMGridConfig"
-        [results]="woBOMGridData"
+        [gridConfig]="woBOMGridConfigSignal()"
+        [results]="woBOMGridDataSignal()"
         [stateGenericName]="woBOMGridGenericName"
-        [gridHelper]="woBOMGridHelper"
+        [gridHelper]="woBOMGridHelperSignal()"
         [lang]="lang()"
         >
         </tip-grid>
