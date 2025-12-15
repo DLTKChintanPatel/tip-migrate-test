@@ -1,6 +1,6 @@
 'use strict';
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BinLocationFormViewService } from './binLocationFormView.service';
@@ -15,6 +15,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import * as lodash from 'lodash';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'bin-location-form-view',
@@ -25,30 +26,36 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipAttributeDirectivesModule,
         TipTrimSpaceModule,
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
     binLocationFormViewService: BinLocationFormViewService;
     domain: BinLocationDomain;
-    record: GBinLocationCodes;
     messageDialogBoxService: MessageDialogBoxService;
+
+    // Signal property
+    record = signal<GBinLocationCodes>({} as GBinLocationCodes);
 
     constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("binLocationFormView", angularDataService, navigationService, binLocationDomain, tipSharedService, router);
-     
+
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;
         this.messageDialogBoxService =  messageDialogBoxService;
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        } else if (this.domain.newRecord && !this.record) {
-            this.record = lodash.cloneDeep(this.getNewBinLocationRecord());
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
+        } else if (this.domain.newRecord && objectIsEmpty(this.record())) {
+            this.record.set(lodash.cloneDeep(this.getNewBinLocationRecord()));
             this.isViewOnly();
         }
 
         if (this.domain.recordEdited) {
-            this.record.businessUnit = this.userData.businessUnit;
+            this.record.update(r => {
+                r.businessUnit = this.userData.businessUnit;
+                return r;
+            });
         }
 
     }
@@ -56,32 +63,32 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.record.set(lodash.clone(this.domain.currentSelectedRecord));
             this.isViewOnly();
 
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            if (this.record.binLocationCode && this.record.binLocationCode != "") {
-                this.saveData(this.record);
+            if (this.record().binLocationCode && this.record().binLocationCode != "") {
+                this.saveData(this.record());
             } else {
                 this.messageDialogBoxService.show(this.lang().ENTER_BIN_LOCATION,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
             }
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.record.set(lodash.clone(this.domain.currentSelectedRecord));
             this.isViewOnly();
 
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-              this.record = lodash.clone(this.getNewBinLocationRecord());
+              this.record.set(lodash.clone(this.getNewBinLocationRecord()));
               this.isViewOnly();
         });
 
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-            this.record = lodash.clone(this.domain.currentSelectedRecord);
+            this.record.set(lodash.clone(this.domain.currentSelectedRecord));
             this.isViewOnly();
       });
 
@@ -93,11 +100,20 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     }
 
     isViewOnly(): void {
-        if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.record() && this.userData.businessUnit == this.record().businessUnit) {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;
         }
+    }
+
+    // Helper function to update record properties
+    updateRecordProperty(property: string, value: any): void {
+        this.record.update(r => {
+            r[property] = value;
+            return r;
+        });
+        this.domain.recordIsEdited();
     }
 
     dateToFrmtDateDetailedWithoutAmPm(date) {
