@@ -1,4 +1,3 @@
-'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetCategoryListService } from './assetCategoryList.service';
