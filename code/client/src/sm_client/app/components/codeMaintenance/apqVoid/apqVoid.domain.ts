@@ -2,7 +2,6 @@ import { Injectable, signal } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { ApqVoidDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDTO.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 import { UserData } from 'src/sm_client/app/common/user/user';
 
@@ -33,7 +32,6 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
     booleanFields: string[];
     businessUnit: string;
     firstLoad: boolean;
-    dataGrid: GridComponent;
     gridSettings: any;
     mapSource?: DataSource;
     usingChildren: boolean;

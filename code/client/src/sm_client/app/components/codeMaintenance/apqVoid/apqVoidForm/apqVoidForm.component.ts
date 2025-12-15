@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -44,8 +44,9 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     navigationService: NavigationService;
     viewOnly: boolean;
 
-    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    // Signal-based view children
+    commentsAttachmentBar = viewChild.required<TipAttachmentBarComponent>("commentsAttachment");
+    commentsHtmlEditorComponent = viewChild.required<DxHtmlEditorComponent>("commentsHtmlEditor");
 
     // Signal-based properties
     apqVoidRecord = signal<ApqVoidRequestDTO>({});
@@ -326,7 +327,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar()]).then(() => {
             hideModal('#voidCommentModal');
             this.apqVoidRecord.update(q => ({
                 ...q,
@@ -336,7 +337,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar()]).then(() => {
             hideModal('#voidCommentModal');
             this.doVoid();
         });
@@ -390,12 +391,12 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         }
-        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.commentsHtmlEditorComponent(), editorConfig);
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.apqVoidRecord().voidAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        this.commentsAttachmentBar().settings.prevAttachGrp = this.commentsAttachmentBar().settings.attachmentGrp;
+        this.commentsAttachmentBar().settings.attachmentGrp = this.apqVoidRecord().voidAttachmentGrp;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar()]);
     }
 }

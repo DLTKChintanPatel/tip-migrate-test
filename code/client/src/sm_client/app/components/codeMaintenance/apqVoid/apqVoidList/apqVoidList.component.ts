@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, signal, computed, ChangeDetectionStrategy} from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, computed, ChangeDetectionStrategy} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -36,7 +36,9 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
     apqVoidGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+
+    // Signal-based view children
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     // Signal-based properties
     originalGridData = computed(() => this.domain.originalGridData());
@@ -65,8 +67,7 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     ngAfterViewInit() {
-        this.domain.dataGrid = this.dataGrid;
-        this.apqVoidGridHelper = new GridHelper(this.angularDataService, this.apqVoidListGridContainer, this.apqVoidListGenericName, this.dataGrid.getGridInstance());
+        this.apqVoidGridHelper = new GridHelper(this.angularDataService, this.apqVoidListGridContainer, this.apqVoidListGenericName, this.dataGrid().getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -111,9 +112,9 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
-		// execute other operations if needed
+		    // execute other operations if needed
             e.component.endUpdate();
-		// After all the update, store the state for persistence
+		    // After all the update, store the state for persistence
             this.originalGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
@@ -135,8 +136,8 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord() as any[], false);
+        let dataGrid = this.dataGrid().getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord()], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
