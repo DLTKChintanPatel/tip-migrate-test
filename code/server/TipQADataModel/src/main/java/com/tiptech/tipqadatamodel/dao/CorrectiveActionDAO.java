@@ -655,15 +655,33 @@ public class CorrectiveActionDAO extends BaseDAO {
             filterString = filterCriteria.getFilterString();
             filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
-            filterString = filterString.replace("#delayHours", "(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT)");
-            filterString = filterString.replace("#delayDays", "(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT)");
-            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            String delayMinSubquery = "(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT)";
+            filterString = filterString.replace("#delayHours", delayMinSubquery);
+            filterString = filterString.replace("#delayDays", delayMinSubquery);
+
+            // Process delay filter parameters
+            for (Map.Entry<String, Object> entry : new HashMap<>(filterParams).entrySet()) {
                 if (entry.getValue() instanceof String) {
                     String value = (String) entry.getValue();
                     if (value.contains("day") || value.contains("hr") || value.contains("min")) {
                         try {
-                            int totalMinutes = parseDelayStringToMinutes(value);
-                            filterParams.put(entry.getKey(), totalMinutes);
+                            boolean isDelayDaysFilter = value.contains("day") &&
+                                                       filterString.contains(delayMinSubquery + " = :" + entry.getKey());
+
+                            if (isDelayDaysFilter) {
+                                int totalHours = parseTotalHoursFromDelayString(value);
+                                // Range is always >= totalHours AND < (totalHours + 1)
+                                int hourStart = totalHours * 60; // Start of hour range in minutes
+                                int hourEnd = (totalHours + 1) * 60; // End of hour range in minutes
+                                String oldPattern = delayMinSubquery + " = :" + entry.getKey();
+                                String newPattern = "(" + delayMinSubquery + " >= " + hourStart +
+                                                   " AND " + delayMinSubquery + " < " + hourEnd + ")";
+                                filterString = filterString.replace(oldPattern, newPattern);
+                                filterParams.remove(entry.getKey());
+                            } else {
+                                int totalMinutes = parseDelayStringToMinutes(value);
+                                filterParams.put(entry.getKey(), totalMinutes);
+                            }
                         } catch (Exception e) {
                             logger.warn("Failed to parse delay string: " + value, e);
                         }
@@ -4984,5 +5002,25 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
 
         return totalMinutes;
+    }
+
+    private int parseTotalHoursFromDelayString(String delayString) {
+        int totalHours = 0;
+
+        java.util.regex.Pattern daysPattern = java.util.regex.Pattern.compile("(\\d+)\\s*day");
+        java.util.regex.Matcher daysMatcher = daysPattern.matcher(delayString);
+        if (daysMatcher.find()) {
+            int days = Integer.parseInt(daysMatcher.group(1));
+            totalHours += days * 24;  // Convert days to hours
+        }
+
+        java.util.regex.Pattern hoursPattern = java.util.regex.Pattern.compile("(\\d+)\\s*hr");
+        java.util.regex.Matcher hoursMatcher = hoursPattern.matcher(delayString);
+        if (hoursMatcher.find()) {
+            int hours = Integer.parseInt(hoursMatcher.group(1));
+            totalHours += hours;  // Add hours directly
+        }
+
+        return totalHours;
     }
 }
