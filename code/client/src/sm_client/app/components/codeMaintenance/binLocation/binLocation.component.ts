@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BinLocationCommonController } from './BinLocationCommon.controller'
@@ -20,7 +20,8 @@ import * as lodash from 'lodash';
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     domain: BinLocationDomain;
