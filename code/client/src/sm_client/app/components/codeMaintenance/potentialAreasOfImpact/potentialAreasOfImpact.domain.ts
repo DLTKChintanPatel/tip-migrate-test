@@ -15,26 +15,30 @@ export type PotentialAreasOfImpactDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAreasOfImpactDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes> {
-    readonly queryDataSignal = signal<{ active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;}>({} as any);
+    // ⚠️ TEMPORARY: *Signal suffix ONLY for backward compatibility with generic components
+    // These have getters/setters below. Will be renamed to queryData/originalGridData once all Code Maintenance screens are migrated.
+    readonly queryDataSignal = signal<PotentialAreasOfImpactQueryData>({} as any);
     readonly originalGridDataSignal = signal<RskPotAreaOfImpact[]>([]);
-    readonly currentSelectedRecordSignal = signal<RskPotAreaOfImpact>(null);
-    readonly currentRecordIndexSignal = signal<number>(0);
-    readonly currentGridResultsSignal = signal<RskPotAreaOfImpact[]>([]);
-    readonly recordEditedSignal = signal<boolean>(false);
-    readonly viewOnlySignal = signal<boolean>(false);
-    readonly newRecordSignal = signal<boolean>(false);
+
+    readonly currentSelectedRecord = signal<RskPotAreaOfImpact>(null);
+    readonly currentRecordIndex = signal<number>(0);
+    readonly currentGridResults = signal<RskPotAreaOfImpact[]>([]);
+    readonly recordEdited = signal<boolean>(false);
+    readonly viewOnly = signal<boolean>(false);
+    readonly newRecord = signal<boolean>(false);
+    readonly dataGrid = signal<GridComponent>(null);
 
     businessUnit: string;
-    dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
 
+    // TODO: Remove these getters/setters once signal migration is completed across all Code Maintenance screens.
     get queryData() {
         return this.queryDataSignal();
     }
-    set queryData(value: { active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;}) {
+    set queryData(value: PotentialAreasOfImpactQueryData) {
         this.queryDataSignal.set(value);
     }
 
@@ -43,48 +47,6 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
     set originalGridData(value: RskPotAreaOfImpact[]) {
         this.originalGridDataSignal.set(value);
-    }
-
-    get currentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
-    }
-    set currentSelectedRecord(value: RskPotAreaOfImpact) {
-        this.currentSelectedRecordSignal.set(value);
-    }
-
-    get currentRecordIndex() {
-        return this.currentRecordIndexSignal();
-    }
-    set currentRecordIndex(value: number) {
-        this.currentRecordIndexSignal.set(value);
-    }
-
-    get currentGridResults() {
-        return this.currentGridResultsSignal();
-    }
-    set currentGridResults(value: RskPotAreaOfImpact[]) {
-        this.currentGridResultsSignal.set(value);
-    }
-
-    get recordEdited() {
-        return this.recordEditedSignal();
-    }
-    set recordEdited(value: boolean) {
-        this.recordEditedSignal.set(value);
-    }
-
-    get viewOnly() {
-        return this.viewOnlySignal();
-    }
-    set viewOnly(value: boolean) {
-        this.viewOnlySignal.set(value);
-    }
-
-    get newRecord() {
-        return this.newRecordSignal();
-    }
-    set newRecord(value: boolean) {
-        this.newRecordSignal.set(value);
     }
 
     constructor () {
@@ -103,19 +65,15 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
         return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
-    clear () {
-        this.queryDataSignal.set({
-            active: true,
-            usingChildren: false,
-            potentialAreasOfImpact: ""
-        });
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
-        this.originalGridDataSignal.set([]);
-        this.currentGridResultsSignal.set([]);
-        this.currentSelectedRecordSignal.set(null);
-        this.currentRecordIndexSignal.set(0);
-        this.viewOnlySignal.set(false);
+    clear(): void {
+        this.clearQueryData();
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+        this.setOriginalGridData([]);
+        this.setCurrentGridResults([]);
+        this.setCurrentSelectedRecord(null);
+        this.setCurrentRecordIndex(0);
+        this.setViewOnly(false);
     }
 
     getOriginalGridData() {
@@ -123,15 +81,15 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     getCurrentGridResults() {
-        return this.currentGridResultsSignal();
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndexSignal();
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -143,15 +101,15 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     setCurrentGridResults(currentGridResults: RskPotAreaOfImpact[]) {
-        this.currentGridResultsSignal.set(currentGridResults);
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RskPotAreaOfImpact) {
-        this.currentSelectedRecordSignal.set(currentSelectedRecord);
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndexSignal.set(currentRecordIndex);
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -171,51 +129,51 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     clearFlags() {
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit":     queryData.businessUnit,
+            "revisedBy":        userData.loginId,
+            "businessUnit":     userData.businessUnit,
             "RStatus":          "A"
         };
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid = dataGrid;
+        this.dataGrid.set(dataGrid);
     }
 
     getDataGrid() {
-        return this.dataGrid;
+        return this.dataGrid();
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnlySignal.set(viewOnly);
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnlySignal();
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEditedSignal.set(recordEdited);
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEditedSignal();
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecordSignal.set(newRecord);
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecordSignal();
+        return this.newRecord();
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryDataSignal.set({
             active: true,
             usingChildren : false,
@@ -223,4 +181,10 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
         });
     }
 
+}
+
+type PotentialAreasOfImpactQueryData = {
+    active: boolean;
+    usingChildren: boolean;
+    potentialAreasOfImpact: string;
 }

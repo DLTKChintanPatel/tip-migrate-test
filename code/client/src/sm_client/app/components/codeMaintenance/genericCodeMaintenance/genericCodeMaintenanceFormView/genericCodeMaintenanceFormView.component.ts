@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, Input, input, output } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, Input, input, output, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -6,7 +6,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
-import * as lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
@@ -20,16 +19,13 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
     ],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
+export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	record = input<any>(); // TODO: Remove - no usage
 	subscribeEvents = input<boolean>(true);
 
     onSave = output<void>();
     recordChange = output<any>();
-    
-    newRecord: any;
-    readOnly: boolean;
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("genericCodeMaintenanceFormView", angularDataService, navigationService, tipSharedService, router);
@@ -68,7 +64,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     }
 
     changeRecordTo(record) {
-        this.record = record ? lodash.cloneDeep(record) : {};
+        this.record = record ? structuredClone(record) : {};
         this.recordChange.emit(this.record);
     }
 
