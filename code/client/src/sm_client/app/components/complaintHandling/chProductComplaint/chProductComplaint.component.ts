@@ -61,6 +61,8 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
+import { ValidateCustomerPartRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationRequestDTO.model";
+import { ValidateCustomerPartRelationResponseDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationResponseDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { ChSerialProductDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductDTO.model";
 import { ChSerialProductListDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductListDTO.model";
@@ -2105,13 +2107,24 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 reject( "chProductComplaint validation failed" );
                 return;
             }
-            if ( this.isRequired( "workSupervisor", this.chProductComplaint.product.workSupervisor, this.vari[0].ENTER_VALID_WORK_SUPERVISOR ) ) {
-                reject( "chProductComplaint validation failed" );
-                return;
-            }
-            if ( this.isRequired( "manufactureSite", this.chProductComplaint.product.manufactureSite, this.vari[0].ENTER_VALID_MANUFACTURER_SITE ) ) {
-                reject( "chProductComplaint validation failed" );
-                return;
+
+            // Validate customer-part relationship if parameter is enabled
+            let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+            if (chTypeObj.useCustomerToPartRel === 'T' && this.chProductComplaint.product.partNumber) {
+                // Perform synchronous-style validation using Promise
+                this.validateCustomerPartRelation().then(isValid => {
+                    if (!isValid) {
+                        // Validation failed - user already saw the warning, now block save
+                        reject("chProductComplaint validation failed - customer-part relationship invalid");
+                        return;
+                    } else {
+                        // Validation passed, continue with next validation
+                        this.continueValidationAfterCustomerPartCheck(index, resolve, reject);
+                    }
+                }).catch(() => {
+                    reject("chProductComplaint validation failed - customer-part relationship error");
+                });
+                return; // Exit here, validation will continue in callback
             }
             if ( this.isRequired( "programCode", this.chProductComplaint.complaint.programCode, this.vari[0].ENTER_VALID_PROGRAM_CODE ) ) {
                 reject( "chProductComplaint validation failed" );
@@ -2202,6 +2215,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             }
 
             this.validateChProductComplaintRequired( index + 1, resolve, reject );
+
+            // If customer-part validation not needed, continue with remaining validations
+            this.continueValidationAfterCustomerPartCheck(index, resolve, reject);
+
         } else {
             // let previousLetter = lodash.cloneDeep(this.chProductComplaint.product.chLetter);
             this.currentNumber = this.origIdx;
@@ -3182,6 +3199,198 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
     }
 
+    /**
+     * Called when customer number changes. Revalidates the existing part number
+     * against the new customer if the "Use Customer Number to Part Number Relation" parameter is enabled.
+     */
+    onCustomerNumberChange(): void {
+        // Only validate if there's an existing part number
+        if (this.chProductComplaint?.product?.partNumber &&
+            this.chProductComplaint.product.partNumber.trim() !== '') {
+            this.validateCustomerPartRelation();
+        }
+    }
+
+    /**
+     * Continues validation after customer-part relationship check passes.
+     * This method contains all the remaining validation logic from validateChProductComplaintRequired.
+     */
+    private continueValidationAfterCustomerPartCheck(index: number, resolve: Function, reject: Function): void {
+        if ( this.isRequired( "workSupervisor", this.chProductComplaint.product.workSupervisor, this.vari[0].ENTER_VALID_WORK_SUPERVISOR ) ) {
+            reject( "chProductComplaint validation failed" );
+            return;
+        }
+        if ( this.isRequired( "manufactureSite", this.chProductComplaint.product.manufactureSite, this.vari[0].ENTER_VALID_MANUFACTURER_SITE ) ) {
+            reject( "chProductComplaint validation failed" );
+            return;
+        }
+        if ( this.isRequired( "programCode", this.chProductComplaint.complaint.programCode, this.vari[0].ENTER_VALID_PROGRAM_CODE ) ) {
+            reject( "chProductComplaint validation failed" );
+            return;
+        }
+        if ( this.isRequiredQty( "lineQty", this.chProductComplaint.product.lineQty, this.vari[0].QUANTITY_REQUIRED ) ) {
+            reject( "chProductComplaint validation failed" );
+            return;
+        }
+        if (this.isRequired("deviceType", this.chProductComplaint.product.deviceType, this.vari[0].ENTER_VALID_DEVICE_TYPE)) {
+            reject("chProductComplaint validation failed");
+            return;
+        }
+        if (this.isRequired("productModelNum", this.chProductComplaint.product.productModelNum, this.vari[0].ENTER_VALID_MODEL_NUMBER)) {
+            reject("chProductComplaint validation failed");
+            return;
+        }
+        if (this.isRequired("lotNumber", this.chProductComplaint.product.lotNumber, this.vari[0].ENTER_VALID_LOT_CODE)) {
+            reject("chProductComplaint validation failed");
+            return;
+        }
+        if (this.isRequired("customerQarNumber", this.chProductComplaint.product.customerQarNumber, this.vari[0].ENTER_VALID_QAR_NUMBER)) {
+            reject("chProductComplaint validation failed");
+            return;
+        }
+        if (this.isRequired("value", this.chProductComplaint.product.value, this.vari[0].ENTER_VALID_VALUE)) {
+            reject("chProductComplaint validation failed");
+            return;
+        }
+
+        if (this.isRequired("complaintCode", this.chProductComplaint.complaint.complaintCode, this.vari[0].PLEASE_ENTER_VALID_COMPLAINT_CODE_BEFORE_CONTINUING)) {
+            reject("chEvaluation validation failed");
+            return;
+        }
+
+        if ( this.lookUpUIElementById.get("lineQty").isRequired && this.chRecord.chQtyCh < this.chProductComplaint.product.lineQty) {
+            this.lookUpUIElementById.get("lineQty").drawRedBorder = true;
+            this.warningMessage = this.vari[0].CH_PRODUCT_LETTER_QTY_GREATER_THAN_LOT + ": " + this.chProductComplaint.product.chLetter;
+            this.focusId = "lineQty";
+            showModal("#warningMessChDiscrep");
+            this.checkViewUpdate();
+            reject( "chProductComplaint validation failed" );
+            return;
+        }
+
+        if ( this.isRequired( "commentsText", this.chProductComplaint.product.commentsText, this.vari[0].CH_DESC_REQUIRED ) ) {
+            reject( "chProductComplaint validation failed" );
+            return;
+        } else if ( this.chTypeObject.mustEnterNonconformDesc == "M" && isNullOrEmpty( this.chProductComplaint.product.commentsText ) ) {
+            if ( !this.userClickedOkayForChDescWarning.includes( index ) ) {
+                this.lookUpUIElementById.get("commentsText").drawRedBorder = true;
+                this.warningMessage = this.vari[0].CH_DESC_NOT_ENTERED + ": " + this.chProductComplaint.product.chLetter;
+                this.currentLineIndex = index;
+                this.focusId = "commentsText";
+                showModal("#warningMessYesNoChDiscrep");
+                this.checkViewUpdate();
+                reject( "chProductComplaint validation failed" );
+                return;
+            }
+        }
+
+        if ( this.lookUpUIElementById.get("eventProblemDescription").isVisible ) {
+            if ( this.isRequired( "eventProblemDescription", this.chProductComplaint.complaint.eventProblemDescription, this.vari[0].CH_EVENT_PROBLEM_DESC_REQUIRED ) ) {
+                reject( "chProductComplaint validation failed" );
+                return;
+            } else if ( this.chTypeObject.reqEventDescription == "P" && isNullOrEmpty( this.chProductComplaint.complaint.eventProblemDescription ) ) {
+                if ( !this.userClickedOkayForEventProblemWarning.includes( index ) ) {
+                    this.lookUpUIElementById.get("eventProblemDescription").drawRedBorder = true;
+                    this.warningMessage = this.vari[0].CH_EVENT_PROBLEM_DESC_NOT_ENTERED + ": " + this.chProductComplaint.complaint.chLetter;
+                    this.currentLineIndex = index;
+                    $( '#complaintTabId' ).trigger( 'click' );
+                    this.focusId = "eventProblemDescription";
+                    showModal("#warningMessYesNoChDiscrep");
+                    this.checkViewUpdate();
+                    reject( "chProductComplaint validation failed" );
+                    return;
+                }
+            }
+        }
+
+        if(!this.validateRequiredFields()){
+            reject("chProductComplaint validation failed");
+            return ;
+        }
+
+        this.validateChProductComplaintRequired( index + 1, resolve, reject );
+    }
+
+    /**
+     * Validates if the part number exists in Customer Master Part Number Relationship
+     * when the CH Type parameter "Use Customer Number to Part Number Relation" is enabled.
+     * Returns a promise that resolves to true if valid, false if invalid.
+     */
+    validateCustomerPartRelation(): Promise<boolean> {
+        return new Promise((resolve, reject) => {
+            let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+
+            // Check if customer-part relation validation is enabled
+            if (chTypeObj.useCustomerToPartRel !== 'T') {
+                // Parameter is OFF - no validation needed
+                resolve(true);
+                return;
+            }
+
+            // Check if part number is empty
+            if (!this.chProductComplaint.product.partNumber ||
+                this.chProductComplaint.product.partNumber.trim() === '') {
+                // No part number to validate
+                resolve(true);
+                return;
+            }
+
+            // Check if customer number is empty
+            if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
+                // Customer required but not selected
+                this.messageDialogBoxService.show(
+                    "Please select a customer before entering a part number.",
+                    MESSAGE_DIALOG_BOX.OK
+                ).then(() => {
+                    // After user clicks OK, reset the part number field
+                    this.chProductComplaint.product.partNumber = "";
+                    this.chProductComplaint.product.partDescription = "";
+                    this.lookUpUIElementById.get("dispPn").drawRedBorder = false;
+                    resolve(false);
+                });
+                return;
+            }
+
+            // Perform validation
+            let params: ValidateCustomerPartRelationRequestDTO = {
+                "partNumber": this.chProductComplaint.product.partNumber,
+                "customerNumber": this.chRecord.customerNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.chProductComplaintService.validateCustomerPartRelation(params)
+                .subscribe({
+                    next: (data: ValidateCustomerPartRelationResponseDTO) => {
+                        if (!data.isValid) {
+                            // Show warning message and wait for user to click OK
+                            this.messageDialogBoxService.show(
+                                "The Part Number entered does not exist in the Customer Master Part Number Relationship. Please review.",
+                                MESSAGE_DIALOG_BOX.OK
+                            ).then(() => {
+                                // After user clicks OK, reset the part number field
+                                this.chProductComplaint.product.partNumber = "";
+                                this.chProductComplaint.product.partDescription = "";
+                                this.lookUpUIElementById.get("dispPn").drawRedBorder = false;
+                                resolve(false);
+                            });
+                        } else {
+                            // Clear any red border if validation passes
+                            this.lookUpUIElementById.get("dispPn").drawRedBorder = false;
+                            resolve(true);
+                        }
+                    },
+                    error: (error) => {
+                        $log.error("Error validating customer-part relation:", error);
+                        this.messageDialogBoxService.show(
+                            "An error occurred while validating the part number. Please try again.",
+                            MESSAGE_DIALOG_BOX.OK
+                        );
+                        resolve(false);
+                    }
+                });
+        });
+    }
+
     /** Save UI layout configuration into the database */
     saveConfiguration (): void {
         // this.saveChType().then( success => {
@@ -3676,12 +3885,16 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     insertPartNumber(): void {
         this.partNumberFindFormComponent.loadComponent().then(partNumberFindForm => {
-            // Pass the customer number from the current complaint being edited
-            // This ensures part numbers are filtered based on the complaint's customer
+            // Get CH Type configuration to determine if customer-part relation filtering should be applied
+            let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+            let useCustomerToPartRel = chTypeObj.useCustomerToPartRel === 'T';
+
+            // Pass customer number and filtering flag to the find form
             let params = {};
             if (this.chRecord?.customerNumber) {
                 params = {
-                    "customerNumber": this.chRecord.customerNumber
+                    "customerNumber": this.chRecord.customerNumber,
+                    "useCustomerToPartRel": useCustomerToPartRel
                 };
             }
             partNumberFindForm.showFindForm(false, params);
@@ -3846,18 +4059,25 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "fetchFlowableCustomElements": true
         };
         if (this.chProductComplaint.product.partNumber != null && this.chProductComplaint.product.partNumber != undefined && this.chProductComplaint.product.partNumber != "") {
-            this.chProductComplaintService.getItemMaster(params1).subscribe(data1 => {
-                if (data1.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data1.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data1.itemMaster) {
-                        let itemMaster = data1.itemMaster;
-                        this.chProductComplaint.product.partDescription = itemMaster.partDesc;
-                        if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
-                            this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
+            // First validate customer-part relationship if parameter is enabled
+            this.validateCustomerPartRelation().then(isValid => {
+                if (isValid) {
+                    // Proceed with loading part number details only if validation passes
+                    this.chProductComplaintService.getItemMaster(params1).subscribe(data1 => {
+                        if (data1.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data1.message), MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (data1.itemMaster) {
+                                let itemMaster = data1.itemMaster;
+                                this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+                                if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
+                                    this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
+                                }
+                            }
                         }
-                    }
+                    });
                 }
+                // If validation fails, the validateCustomerPartRelation method already showed the warning
             });
         } else {
             this.chProductComplaint.product.partDescription = "";
