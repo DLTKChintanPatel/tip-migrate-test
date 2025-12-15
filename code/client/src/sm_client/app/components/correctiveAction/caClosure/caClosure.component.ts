@@ -61,7 +61,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	caLineItemOrig: CaLineItem;
 	caData: CaData;
 	updateHeader : boolean = true;
-	private _hasUnsavedClosureChanges: boolean = false;
+	hasUnsavedClosureAttachmentChanges: boolean = false;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -766,7 +766,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateViews() {
 		$log.info('updateViews');
-		this._hasUnsavedClosureChanges = false;
+		this.hasUnsavedClosureAttachmentChanges = false;
 		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
 
 		// Create new settings object for effectiveness attachments
@@ -871,7 +871,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caLineItem.attachmentGrp = attachmentGrp;
 		this.caLineItem.isAttachmentRevised = 'T';
 		// Set flag to disable navigation buttons until save
-		this._hasUnsavedClosureChanges = true;
+		this.hasUnsavedClosureAttachmentChanges = true;
 		this.dataModified();
 	}
 
@@ -1037,7 +1037,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
 							// Clear unsaved changes flag after successful save
-							this._hasUnsavedClosureChanges = false;
+							this.hasUnsavedClosureAttachmentChanges = false;
 							this.domain.setIsCaCreating(false);
 							this.domain.setIsCaUpdating(false);
 							if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
@@ -1621,10 +1621,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			return true;
 		}
 		return false;
-	}
-
-	get hasUnsavedClosureAttachmentChanges(): boolean {
-		return this._hasUnsavedClosureChanges;
 	}
 
 }
