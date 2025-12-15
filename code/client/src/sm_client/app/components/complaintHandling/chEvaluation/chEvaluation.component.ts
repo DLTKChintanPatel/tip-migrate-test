@@ -24,7 +24,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
@@ -72,7 +72,7 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
         CorrectiveActionFindFormComponent,
@@ -143,7 +143,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     chStdDisElement: TipQaUiElement;
     commentAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
@@ -409,7 +409,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 self.updateChType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.CHDrawerView, this.receiving, this.updateChType.bind(this));
+                uiLayoutUtils.checkValidationType(this.CHDrawerView(), this.receiving, this.updateChType.bind(this));
             }
         };
 
@@ -504,9 +504,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     defaultUiFields (): void {
-        this.CHDrawerView = [
+        this.CHDrawerView.set([
 
-        ];
+        ]);
         this.generalView = [
             {
                 "id":             "chLetter",
@@ -839,8 +839,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.CHDrawerView.length; i++) {
-                let hiddenElement = this.CHDrawerView[i];
+            let drawerView = this.CHDrawerView();
+            for (let i = 0; i < drawerView.length; i++) {
+                let hiddenElement = drawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -861,7 +862,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.commentView = this.commentView.filter(function(el) {
                     return el.id != element;
                 });
-                this.CHDrawerView.push(elmentToMove);
+                this.CHDrawerView.update(arr => [...arr, elmentToMove]);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
@@ -907,7 +908,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     getCombinedArrayOfAllSection(): TipQaUiElement[][] {
-        return [ this.generalView, this.standardView, this.commentView, this.CHDrawerView ];
+        return [ this.generalView, this.standardView, this.commentView, this.CHDrawerView() ];
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1654,7 +1655,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
-            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.standardView, this.commentView, this.CHDrawerView );
+            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.standardView, this.commentView, this.CHDrawerView() );
             this.updateUiElementDataSource();
 
         } );
@@ -1806,7 +1807,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             this.commentView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.commentView, this.commentView, allSavedElements, allDefaultElements );
                         }
                         if ( uiLayoutObj.adminDrawerView ) {
-                            this.CHDrawerView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.adminDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
+                            this.CHDrawerView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.adminDrawerView, this.CHDrawerView(), allSavedElements, allDefaultElements ));
                         }
                     }
                 } else {
@@ -1815,7 +1816,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.standardView, this.commentView, this.CHDrawerView );
+                this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.standardView, this.commentView, this.CHDrawerView() );
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( this.getCombinedArrayOfAllSection() );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord );
@@ -1893,7 +1894,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
         let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
         let commentView = uiLayoutUtils.getViewWithoutDataSources( this.commentView, true );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView(), true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

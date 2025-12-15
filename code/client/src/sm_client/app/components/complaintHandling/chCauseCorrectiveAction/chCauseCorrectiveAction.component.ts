@@ -12,7 +12,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
@@ -59,7 +59,7 @@ export interface ChCcaExtendedDTO extends ChCca {
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent
     ]
@@ -104,7 +104,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     correctiveActionAttachSettings: TipAttachmentSettings;
     causeAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
@@ -422,7 +422,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     defaultUiFields (): void {
-        this.CHDrawerView = [];
+        this.CHDrawerView.set([]);
 
         this.generalView = [
             {
@@ -747,12 +747,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.getAllAttachments();
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.CHDrawerView );
+        this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.CHDrawerView() );
         this.updateUiElementDataSource();
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [this.generalView, this.CHDrawerView];
+        let combinedArrayOfAllSection = [this.generalView, this.CHDrawerView()];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -900,7 +900,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         this.preventiveActionAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1147,9 +1147,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     if ( uiLayoutObj ) {
                         // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ] );
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ self.generalView, self.CHDrawerView ] );
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ self.generalView, self.CHDrawerView() ] );
                         if ( uiLayoutObj.adminDrawerView ) {
-                            self.CHDrawerView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.adminDrawerView, self.CHDrawerView, allSavedElements, allDefaultElements );
+                            self.CHDrawerView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.adminDrawerView, self.CHDrawerView(), allSavedElements, allDefaultElements ));
                         }
                         if ( uiLayoutObj.generalView ) {
                             self.generalView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, self.generalView, allSavedElements, allDefaultElements );
@@ -1161,8 +1161,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         // TODO: Fix hlog usage - $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                self.setEmptyDataSourceIfNullAndDefaultValues( self.generalView, self.CHDrawerView );
-                let combinedArrayOfAllSection = [ self.generalView, self.CHDrawerView ];
+                self.setEmptyDataSourceIfNullAndDefaultValues( self.generalView, self.CHDrawerView() );
+                let combinedArrayOfAllSection = [ self.generalView, self.CHDrawerView() ];
                 self.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( self.chRecord );
                 if ( self.domain.isFromChUIConfig ) {
@@ -1269,7 +1269,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView() ];
         uiLayoutUtils.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
@@ -1290,7 +1290,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.chType = this.domain.getChType();
         this.chTypeObject = this.domain.getChTypeObject();
         this.updateRecordsToElementsRelation();
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView(), true );
         let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
 
         let uiLayout = { "adminDrawerView": CHDrawerView, "generalView": generalView };
