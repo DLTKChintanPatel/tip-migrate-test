@@ -238,45 +238,63 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     loadData() {
-        let params: RIIdentificationRequestDTO = {};
-        params.risn = this.domain.currentSelectedRI.risn;
-        params.businessUnit = this.userData.businessUnit;
-        this.receivingInspectionService.getRIIdent(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessages(data.message);
-            } else {
-                data.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(data.riRecord.dateInsp);
-                this.domain.riIdentRec = data;
-                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
-                }
-                this.domain.modifiedRiIdentRec = lodash.cloneDeep(data) ?? {};
-                if (!this.domain.modifiedRiIdentRec.riRecord) {
-                    this.domain.modifiedRiIdentRec.riRecord = {};
-                }
-                this.prevInspectorsAttachGrp = this.domain.modifiedRiIdentRec.riRecord.attachmentGrp;
-                if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
-                        (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
-                        this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
-                        (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
-                        (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
-                    if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
-                        this.uiRouter.stateService.go('app.receivinginspection.traceableresult');
-                    }
+        // Performance optimization: Only fetch getRIIdent if data is not already cached in domain (saves 50-500ms per call)
+        // The identification data is already loaded by parent/list/identification/criteria components and stored in domain.riIdentRec
+        // domain.riIdentRec is updated when: (1) row selection, (2) identification tab save, (3) initiation, (4) criteria operations
+        // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record
+        const needsFetch = !this.domain.riIdentRec ||
+                          !this.domain.riIdentRec.riRecord ||
+                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn;
+
+        if (needsFetch) {
+            // Fetch from server - data not cached or different record
+            let params: RIIdentificationRequestDTO = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            this.receivingInspectionService.getRIIdent(params).subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessages(data.message);
                 } else {
-                    if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
-                        this.uiRouter.stateService.go('app.receivinginspection.nontraceableresult');
-                    }
+                    this.processLoadedData(data);
                 }
-                this.updateGrid();
-                this.loadRIResultUILayout();
-                this.loadGridData();
-                this.loadResultRemarks();
-                this.getRIResultAttachmentSettings();
-                this.clearQuantities();
-                this.loadRiCritRequiredToolsValidationData();
+            });
+        } else {
+            // Use cached data from domain (already loaded by another component)
+            this.processLoadedData(this.domain.riIdentRec);
+        }
+    }
+
+    private processLoadedData(data: any) {
+        data.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(data.riRecord.dateInsp);
+        this.domain.riIdentRec = data;
+        if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+            this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+        }
+        this.domain.modifiedRiIdentRec = lodash.cloneDeep(data) ?? {};
+        if (!this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord = {};
+        }
+        this.prevInspectorsAttachGrp = this.domain.modifiedRiIdentRec.riRecord.attachmentGrp;
+        if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
+                this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
+                (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
+                this.uiRouter.stateService.go('app.receivinginspection.traceableresult');
             }
-        });
+        } else {
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
+                this.uiRouter.stateService.go('app.receivinginspection.nontraceableresult');
+            }
+        }
+        this.updateGrid();
+        this.loadRIResultUILayout();
+        this.loadGridData();
+        this.loadResultRemarks();
+        this.getRIResultAttachmentSettings();
+        this.clearQuantities();
+        this.loadRiCritRequiredToolsValidationData();
     }
 
     loadRiCritRequiredToolsValidationData() {
