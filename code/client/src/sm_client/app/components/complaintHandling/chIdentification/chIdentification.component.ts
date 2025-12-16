@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,7 +38,7 @@ import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SourceCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
@@ -69,7 +69,7 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         CommonModule,
         GridComponent,
         FormsModule,
-        TipQaUiSignalComponent,
+        TipQaUiComponent,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
         TipTwoPaneFormComponent,
@@ -120,12 +120,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     sortableOptionsQuantityView : TipUiSortableOptions;
     sortableOptionsCustomerIdentificationView : TipUiSortableOptions;
     sortableOptionsReportedByView : TipUiSortableOptions;
-    chRecordOrig = signal<ChIdentification>({} as ChIdentification);
-    // ✨ Writable signals: Support two-way binding with tip-ui-sortable [(list)]
-    criticalView = signal<TipQaUiElement[]>([]);
-    quantityView = signal<TipQaUiElement[]>([]);
-    customerIdentificationView = signal<TipQaUiElement[]>([]);
-    reportedByView = signal<TipQaUiElement[]>([]);
+    criticalView: TipQaUiElement[] = [];
+    quantityView: TipQaUiElement[] = [];
+    customerIdentificationView: TipQaUiElement[] = [];
+    reportedByView: TipQaUiElement[] = [];
+    chRecordOrig: ChIdentification;
     validData: boolean;
     isChUpdating: boolean;
     isStatusViewOnly: boolean;
@@ -144,7 +143,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     selectedRowIndex: number;
 
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
@@ -171,33 +170,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //     this.domain.setChType(this.stateParams.chType);
             //     this.isFrom
             // }
-
-        // ✨ Effect: Update dataSource for non-custom elements when chRecordOrig changes - SIGNAL FRIENDLY
-        effect(() => {
-            const record = this.chRecordOrig(); // Track chRecordOrig changes
-            this.customElementData(); // Track custom element changes
-            // ✨ Immutable signal updates - but preserve custom element dataSource
-            // Custom elements use customElementData signal, not chRecordOrig
-            this.criticalView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.quantityView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.customerIdentificationView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.reportedByView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.CHDrawerView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-        });
     }
 
     ngOnInit(): void {
@@ -456,13 +428,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 self.updateChType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.CHDrawerView(), this.receiving, this.updateChType.bind(this));
+                uiLayoutUtils.checkValidationType(this.CHDrawerView, this.receiving, this.updateChType.bind(this));
             }
         };
-        this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
-        this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
-        this.sortableOptionsCustomerIdentificationView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
-        this.sortableOptionsReportedByView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
+        this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
+        this.sortableOptionsCustomerIdentificationView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
+        this.sortableOptionsReportedByView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
@@ -505,8 +477,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
-        this.chRecordOrig.set(lodash.cloneDeep(this.chRecord));
-        this.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView(), this.quantityView(), this.customerIdentificationView(), this.reportedByView(), this.CHDrawerView());
+        this.chRecordOrig = lodash.cloneDeep(this.chRecord);
+        this.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView);
         uiLayoutUtils.bindDataSourceToAllUiElements(this.getCombinedArrayOfAllSections(), this);
     }
 
@@ -774,7 +746,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     getCombinedArrayOfAllSections(): TipQaUiElement[][] {
-        return [ this.criticalView(), this.quantityView(), this.customerIdentificationView(), this.reportedByView(), this.CHDrawerView() ];
+        return [ this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ];
     }
 
     /**Set screen in view only mode */
@@ -843,19 +815,19 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.focusId = "";
         let self = this;
 
-        self.criticalView().forEach( (element) => {
+        self.criticalView.forEach( (element) => {
             self.isElementValid(element);
         });
 
-        self.quantityView().forEach( (element) => {
+        self.quantityView.forEach( (element) => {
             self.isElementValid(element);
         });
 
-        self.reportedByView().forEach( (element) => {
+        self.reportedByView.forEach( (element) => {
             self.isElementValid(element);
         });
 
-        self.customerIdentificationView().forEach( (element) => {
+        self.customerIdentificationView.forEach( (element) => {
             self.isElementValid(element);
         });
 
@@ -1303,21 +1275,21 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.customerIdentificationView, uiLayoutObj.reportedByView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.quantityView(), this.customerIdentificationView(), this.reportedByView(), this.CHDrawerView() ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
+                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.quantityView) {
-                            this.quantityView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView(), allSavedElements, allDefaultElements));
+                            this.quantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.customerIdentificationView) {
-                            this.customerIdentificationView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.customerIdentificationView, this.customerIdentificationView(), allSavedElements, allDefaultElements));
+                            this.customerIdentificationView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.customerIdentificationView, this.customerIdentificationView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.reportedByView) {
-                            this.reportedByView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.reportedByView, this.reportedByView(), allSavedElements, allDefaultElements));
+                            this.reportedByView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.reportedByView, this.reportedByView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.CHDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.CHDrawerView(), allSavedElements, allDefaultElements));
+                            this.CHDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
                 } else {
@@ -1326,7 +1298,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView(), this.quantityView(), this.customerIdentificationView(), this.reportedByView(), this.CHDrawerView());
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView);
                 let combinedArrayOfAllSection: TipQaUiElement[][] = this.getCombinedArrayOfAllSections();
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
@@ -1424,19 +1396,19 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView.update(arr => arr.filter(function (el) {
+                this.criticalView = this.criticalView.filter(function (el) {
                     return el.id != element;
-                }));
-                this.quantityView.update(arr => arr.filter(function (el) {
+                });
+                this.quantityView = this.quantityView.filter(function (el) {
                     return el.id != element;
-                }));
-                this.customerIdentificationView.update(arr => arr.filter(function (el) {
+                });
+                this.customerIdentificationView = this.customerIdentificationView.filter(function (el) {
                     return el.id != element;
-                }));
-                this.reportedByView.update(arr => arr.filter(function (el) {
+                });
+                this.reportedByView = this.reportedByView.filter(function (el) {
                     return el.id != element;
-                }));
-                this.CHDrawerView.update(arr => [...arr, elmentToMove]);
+                });
+                this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1555,11 +1527,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
 
     defaultUiFields(): void {
-        this.CHDrawerView.set([
+        this.CHDrawerView = [
 
-        ]);
+        ];
 
-        this.criticalView.set([ {
+        this.criticalView = [ {
             "id":                      "chSummary",
             "elementType":             "textareaForTextSummary",
             "displayLabelID":          "CH_SUMMARY",
@@ -1688,9 +1660,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "isValidationIconVisible": false,
             "helpdoc_key":             "SYSTEMIC"
         }
-        ]);
+        ];
 
-        this.quantityView.set([
+        this.quantityView = [
             {
                 "id":                      "chQtyCh",
                 "elementType":             "number",
@@ -1713,9 +1685,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "ngBlurEvent":             this.positiveValue.bind(this),
                 "helpdoc_key":             "COMPLAINT_QTY"
             }
-        ]);
+        ];
 
-        this.reportedByView.set([
+        this.reportedByView = [
             {
                 "id":                      "reportedByName",
                 "elementType":             "mixedcaseinput",
@@ -1963,9 +1935,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "FRACAS_IDENTIFIER"
             }
-        ]);
+        ];
 
-        this.customerIdentificationView.set([
+        this.customerIdentificationView = [
             {
                 "id":                      "customerNumber",
                 "elementType":             "searchableinput",
@@ -2291,20 +2263,20 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 "maxlength":               20,
                 "helpdoc_key":             "HOST_ADDRESS_ID"
             }
-        ]);
+        ];
         if (!this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.CHDrawerView());
-            uiLayoutUtils.disableValidationIcons(this.criticalView());
-            uiLayoutUtils.disableValidationIcons(this.quantityView());
-            uiLayoutUtils.disableValidationIcons(this.reportedByView());
-            uiLayoutUtils.disableValidationIcons(this.customerIdentificationView());
+            uiLayoutUtils.disableValidationIcons(this.CHDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.criticalView);
+            uiLayoutUtils.disableValidationIcons(this.quantityView);
+            uiLayoutUtils.disableValidationIcons(this.reportedByView);
+            uiLayoutUtils.disableValidationIcons(this.customerIdentificationView);
         }
 
         if (this.domain.isFromChUIConfig && this.chTypeDomain) {
-            [ ...this.criticalView(),
-                ...this.quantityView(),
-                ...this.reportedByView(),
-                ...this.customerIdentificationView()
+            [ ...this.criticalView,
+                ...this.quantityView,
+                ...this.reportedByView,
+                ...this.customerIdentificationView
             ]
                 .forEach(element => {
                     if (element) {
@@ -2462,11 +2434,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView());
-        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView());
-        let customerIdentificationView = uiLayoutUtils.getViewWithoutDataSources(this.customerIdentificationView());
-        let reportedByView = uiLayoutUtils.getViewWithoutDataSources(this.reportedByView());
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.CHDrawerView());
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
+        let customerIdentificationView = uiLayoutUtils.getViewWithoutDataSources(this.customerIdentificationView);
+        let reportedByView = uiLayoutUtils.getViewWithoutDataSources(this.reportedByView);
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.CHDrawerView);
 
         let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
         let uiLayoutString = stringifyWithCircularReference(uiLayout);
@@ -2927,10 +2899,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     traceBySerialCancel(): void {
         this.traceBySerialGridData = [...this.serialMasterList];
         this.numberOfSn = this.traceBySerialGridData.length;
-    }
-
-    trackByElementId(index: number, element: TipQaUiElement): string | number {
-        return element.id;
     }
 
 }
