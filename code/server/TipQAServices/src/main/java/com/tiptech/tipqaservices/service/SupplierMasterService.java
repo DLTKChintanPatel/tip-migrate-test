@@ -2652,14 +2652,11 @@ public class SupplierMasterService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
         if ("listOfAllSm".equals(request.getReportOption())) {
             response = this.generateDynamicSupplierListReport(request);
-            System.out.println("RESPONSE 1 : "+response);
         } else if (("allSmInCq".equals(request.getReportOption()) || "allSelectedSm".equals(request.getReportOption()))
                 && !request.isIncludeAllInOneReport()) {
             response = this.fillJasperReportForAllSupplier(compiledReportFilePath, request);
-            System.out.println("RESPONSE 2 : "+response);
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
-            System.out.println("RESPONSE 3 : "+response);
         }
         return response;
     }
@@ -2922,7 +2919,7 @@ public class SupplierMasterService {
                     vendor.setActivity(latestRating.getActivity());
                 }
             } catch (Exception e) {
-                logger.error("Bug 2538849: Error populating Current Ratings data for vendor " + vendor.getVNumber(), e);
+                logger.error("Error populating Current Ratings data for vendor " + vendor.getVNumber(), e);
             }
 
             parameters.put("reportHeader", "Supplier Master");
