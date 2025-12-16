@@ -683,7 +683,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                                 filterParams.put(entry.getKey(), totalMinutes);
                             }
                         } catch (Exception e) {
-                            logger.warn("Failed to parse delay string: " + value, e);
+                            logger.error("Failed to parse delay string: " + value, e);
+                            throw new IllegalArgumentException("Invalid delay filter: '" + value + "'", e);
                         }
                     }
                 }
@@ -775,12 +776,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             if(exportingData != null && !exportingData) {
                 paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
             }
-
-            // Bug 2535446: Log full SQL to debug conversion error
-            // System.out.println("========== Bug 2535446 - SQL Query Length: " + sql.length() + " characters");
-            // System.out.println("========== Bug 2535446 - SQL contains TRY_CAST: " + sql.toString().contains("TRY_CAST"));
-            // logger.info("Bug 2535446 - Full CA List SQL: {}", sql.toString());
-
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(!isNull(customer) && !customer.isEmpty()) {
                 query.setParameter("customer", customer);
@@ -801,12 +796,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 query.setParameter(key, dates.get(key));
             }
 
-            // Bug 2535446: Log filter parameters to check data types
             for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
-                String paramType = entry.getValue() != null ? entry.getValue().getClass().getName() : "null";
-                System.out.println("========== Bug 2535446 - Filter param: " + entry.getKey() + " = " + entry.getValue() + " (type: " + paramType + ")");
-                logger.info("Bug 2535446 - Filter param: {} = {} (type: {})",
-                    entry.getKey(), entry.getValue(), paramType);
                 query.setParameter(entry.getKey(), entry.getValue());
             }
 
