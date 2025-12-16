@@ -201,9 +201,13 @@ class BaseComponentController {
     }
 
     registerDefaultTransitionStart() {
-        // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
-        //     return this.beforeTransitionStart(transition)
-        // });
+        // MIGRATION NOTE: UI-Router transition hooks have been replaced with Angular Router guards
+        // Navigation guards are now handled by Angular Router CanDeactivate guards
+        // See: services/unsaved-changes.guard.ts
+        // Applied in route configuration files: canDeactivate: [UnsavedChangesGuard]
+        //
+        // The UnsavedChangesGuard calls the existing cleanup('stateChange') method implemented
+        // by child components to check for unsaved changes and show warning popups as needed.
     }
 
     // beforeTransitionStart(transition: Transition) {

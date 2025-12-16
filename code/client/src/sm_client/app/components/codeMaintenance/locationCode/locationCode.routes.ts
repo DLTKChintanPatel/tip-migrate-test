@@ -1,6 +1,7 @@
-import { Routes } from "@angular/router";
+import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-export const LocationCodeRoutes: Routes = [
+const routes: Routes = [
     {
         path: '',
         loadComponent: () => import('./locationCode.component').then(m => m.LocationCode),
@@ -29,3 +30,5 @@ export const LocationCodeRoutes: Routes = [
         ]
     }
 ];
+
+export const LocationCodeRoutes = applyUnsavedChangesGuard(routes);

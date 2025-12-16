@@ -1,6 +1,7 @@
-import { Routes } from "@angular/router";
+import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-export const DataSegmentRoutes: Routes = [
+const routes: Routes = [
     {
         path: '',
         loadComponent: () => import('./dataSegment.component').then(m => m.DataSegment),
@@ -25,3 +26,4 @@ export const DataSegmentRoutes: Routes = [
         ]
     }
 ];
+export const DataSegmentRoutes = applyUnsavedChangesGuard(routes);

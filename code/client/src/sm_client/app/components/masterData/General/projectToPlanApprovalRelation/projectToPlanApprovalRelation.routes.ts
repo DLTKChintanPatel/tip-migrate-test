@@ -1,6 +1,7 @@
-import { Routes } from "@angular/router";
+import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-export const ProjectToPlanApprovalRelationRoutes: Routes = [
+const routes: Routes = [
     {
         path: '',
         loadComponent: () => import('./projectToPlanApprovalRelation.component').then(m => m.ProjectToPlanApprovalRelation),
@@ -25,3 +26,4 @@ export const ProjectToPlanApprovalRelationRoutes: Routes = [
         ]
     }
 ];
+export const ProjectToPlanApprovalRelationRoutes = applyUnsavedChangesGuard(routes);

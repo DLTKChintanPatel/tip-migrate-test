@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-export const ContractToProgramRelationRoutes: Routes = [
+const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./contractToProgramRelation.component').then(m => m.ContractToProgramRelation),
@@ -25,3 +26,5 @@ export const ContractToProgramRelationRoutes: Routes = [
     ]
   }
 ];
+
+export const ContractToProgramRelationRoutes = applyUnsavedChangesGuard(routes);
