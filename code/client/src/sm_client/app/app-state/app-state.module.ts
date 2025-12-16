@@ -12,7 +12,7 @@ import { AppStateComponent } from "./app-state.component";
 // import { appState } from [state file];
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // // The AppStateComponent functionality is now handled by AppShellComponent
-// and Angular Router in app-routing.module.ts
+// and Angular Router in app.routes.ts
 
 @NgModule({
     imports: [

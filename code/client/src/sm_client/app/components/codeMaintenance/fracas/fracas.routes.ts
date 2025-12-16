@@ -1,6 +1,7 @@
-import { Routes } from "@angular/router";
+import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-export const FracasRoutes: Routes = [
+const routes: Routes = [
     {
         path: '',
         loadComponent: () => import('./fracas.component').then(m => m.Fracas),
@@ -25,3 +26,5 @@ export const FracasRoutes: Routes = [
         ]
     }
 ];
+
+export const FracasRoutes = applyUnsavedChangesGuard(routes);

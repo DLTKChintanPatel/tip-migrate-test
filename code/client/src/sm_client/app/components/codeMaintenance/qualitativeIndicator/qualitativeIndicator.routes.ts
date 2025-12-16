@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-export const QualitativeIndicatorRoute: Routes = [
+const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./qualitativeIndicator.component').then(m => m.QualitativeIndicator),
@@ -25,3 +26,5 @@ export const QualitativeIndicatorRoute: Routes = [
     ]
   }
 ];
+
+export const QualitativeIndicatorRoute = applyUnsavedChangesGuard(routes);

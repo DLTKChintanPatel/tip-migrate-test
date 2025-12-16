@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-export const CriteriaClassificationRoutes: Routes = [
+const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./criteriaClassification.component').then(m => m.CriteriaClassification),
@@ -25,3 +26,5 @@ export const CriteriaClassificationRoutes: Routes = [
     ]
   }
 ];
+
+export const CriteriaClassificationRoutes = applyUnsavedChangesGuard(routes);

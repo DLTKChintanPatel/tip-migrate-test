@@ -1,6 +1,7 @@
-import { Routes } from "@angular/router";
+import { Routes } from '@angular/router';
+import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-export const LocationToWorkCenterRelationRoutes: Routes = [
+const routes: Routes = [
     {
         path: '',
         loadComponent: () => import('./locationToWorkCenterRelation.component').then(m => m.LocationToWorkCenterRelationComponent),
@@ -25,3 +26,5 @@ export const LocationToWorkCenterRelationRoutes: Routes = [
         ]
     }
 ];
+
+export const LocationToWorkCenterRelationRoutes = applyUnsavedChangesGuard(routes);
