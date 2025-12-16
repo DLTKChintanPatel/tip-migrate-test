@@ -1204,12 +1204,26 @@ export class GtProcessCommonController extends BaseComponentController {
         if (!this.userData.businessUnit || !this.domain.gtData.gtype || !this.domain.gtData.stockroom) {
             $log.warn('Skipping getGtPwadmin call - missing required data:', {
                 businessUnit: this.userData.businessUnit,
-                gtype: this.domain.gtData.gtype, 
+                gtype: this.domain.gtData.gtype,
                 stockroom: this.domain.gtData.stockroom
             });
             return Promise.resolve(); // Skip the call and return resolved promise
         }
-        
+
+        // Performance optimization: Check if gtPwadmin is already cached in userData for the same gtype/stockroom combination
+        // This avoids redundant server calls when navigating between GT screens or selecting asset types
+        // userData.gtData.gtPwadmin is populated by app.component.ts when GT menu item is clicked or asset type is selected
+        const cachedGtPwadmin = this.userData.gtData?.gtPwadmin;
+        const isSameAssetType = this.userData.gtData?.gtype === this.domain.gtData.gtype &&
+                                 this.userData.gtData?.stockRoom === this.domain.gtData.stockroom;
+
+        if (cachedGtPwadmin && isSameAssetType) {
+            $log.info('updatePwAdminForGt: Using cached gtPwadmin from userData (skipping server call)');
+            this.domain.gtData.gtPwadmin = cachedGtPwadmin;
+            return Promise.resolve();
+        }
+
+        $log.info('updatePwAdminForGt: Fetching gtPwadmin from server');
         let params: any = {};
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.domain.gtData.gtype;

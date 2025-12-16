@@ -956,11 +956,34 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState);
     }
 
+    /**
+     * Loads and sets the current NC record in the domain.
+     *
+     * Performance Optimization (TFS-2528864): Smart caching to prevent duplicate API calls
+     * - Checks if the requested record is already loaded in domain.ncData
+     * - If the same NCSN is already loaded, skips API call entirely
+     * - Prevents duplicate calls when user double-clicks (list loads + parent loads)
+     *
+     * @param record - The NC record to load (can be from list or navigation)
+     */
     setRecord(record): void {
         if (record) {
             this.domain.setSelectedListRow(record);
             this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
 
+            // Performance optimization: Check if record is already loaded
+            const currentNcData = this.domain.getNcData();
+            const isAlreadyLoaded = currentNcData &&
+                                   currentNcData.ncRecord &&
+                                   currentNcData.ncRecord.ncsn === record.ncsn &&
+                                   currentNcData.ncRecord.businessUnit === record.businessUnit;
+
+            if (isAlreadyLoaded) {
+                // Record already loaded - skip API call
+                return;
+            }
+
+            // Record not loaded or different record - make API call
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   this.userData.businessUnit,
@@ -972,7 +995,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 "isNcViewOnly":   record.isNcViewOnly
             };
 
-        this.nonconformanceService.getNcRecord(request)
+            this.nonconformanceService.getNcRecord(request)
                 .subscribe(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
