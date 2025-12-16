@@ -19,7 +19,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
 import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
-import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -137,7 +137,7 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
         GridComponent,
-        TipQaUiSignalComponent,
+        TipQaUiComponent,
         TipAdminUiDrawerComponent,
         CorrectiveActionFindFormComponent,
         DataSegmentFindFormComponent,
@@ -235,7 +235,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     addedNewLine: boolean;
@@ -605,7 +605,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 self.updateChType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.CHDrawerView(), this.receiving, this.updateChType.bind(this));
+                uiLayoutUtils.checkValidationType(this.CHDrawerView, this.receiving, this.updateChType.bind(this));
             }
         };
 
@@ -787,7 +787,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     defaultUiFields (): void {
-        this.CHDrawerView.set([
+        this.CHDrawerView = [
             {
                 "id":                      "projectDesc",
                 "elementType":             "input",
@@ -807,7 +807,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
             }
-        ]);
+        ];
         this.generalView = [
             {
                 "id":             "chLetter",
@@ -1776,9 +1776,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            let drawerView = this.CHDrawerView();
-            for (let i = 0; i < drawerView.length; i++) {
-                let hiddenElement = drawerView[i];
+            for (let i = 0; i < this.CHDrawerView.length; i++) {
+                let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1805,7 +1804,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 this.problemDescriptionView = this.problemDescriptionView.filter((el) => {
                     return el.id != element;
                 });
-                this.CHDrawerView.update(arr => [...arr, elmentToMove]);
+                this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1911,18 +1910,18 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     getCombinedArrayOfAllSection(): TipQaUiElement[][] {
-        return [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView() ];
+        return [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView() ];
+        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
         uiLayoutUtils.activateTypeCodeSetup( this.getCombinedArrayOfAllSection() );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView() ];
+        let combinedArrayOfAllSection = [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ];
         uiLayoutUtils.assignTypeCodeChangeEvent( this.getCombinedArrayOfAllSection(), this.updateChType.bind(this) );
     }
 
@@ -2725,7 +2724,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
         this.chData.chProductComplaint.push( this.chProductComplaint as ChProductComplaintDTO);
         this.letterHighest = this.chProductComplaint.product.chLetter;
-        this.customElementData.set({});
+        this.customElementData = {};
         this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
         // this.checkModifyChProductComplaint();       //TODO - Need to implement
         this.getAllocatedBasedOnLetterForProduct();
@@ -2850,7 +2849,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
-            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView() );
+            this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
             this.updateUiElementDataSource();
         } );
     }
@@ -3062,7 +3061,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.complaintView, uiLayoutObj.productInfoView, uiLayoutObj.productCommentView, uiLayoutObj.problemDescriptionView, uiLayoutObj.CHDrawerView ] );
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView() ] );
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
                         }
@@ -3079,7 +3078,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             this.problemDescriptionView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.problemDescriptionView, this.problemDescriptionView, allSavedElements, allDefaultElements );
                         }
                         if ( uiLayoutObj.CHDrawerView ) {
-                            this.CHDrawerView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView(), allSavedElements, allDefaultElements ));
+                            this.CHDrawerView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
                         }
                     }
                 } else {
@@ -3088,7 +3087,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView() );
+                this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );
                 let combinedArrayOfAllSection = this.getCombinedArrayOfAllSection();
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
@@ -3197,7 +3196,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         let productInfoView = uiLayoutUtils.getViewWithoutDataSources( this.productInfoView, true );
         let productCommentView = uiLayoutUtils.getViewWithoutDataSources( this.productCommentView, true );
         let problemDescriptionView = uiLayoutUtils.getViewWithoutDataSources( this.problemDescriptionView, true );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView(), true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
 
         let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

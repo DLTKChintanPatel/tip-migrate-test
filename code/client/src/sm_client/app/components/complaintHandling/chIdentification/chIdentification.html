@@ -21,9 +21,9 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer
+        <tip-admin-ui-drawer 
             connectWith="#CHIdentificationParentId .tipitem"
-            [elementsArray]="CHDrawerView()"
+            [elementsArray]="CHDrawerView"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
@@ -31,58 +31,54 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#CHIdentificationParentId .tipitem"
+                connectWith="#CHIdentificationParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
-                [list]="criticalView()"
-                (listChange)="criticalView.set($event)"
+                [(list)]="criticalView"
                 [options]="sortableOptionsCriticalView"
-                *ngIf="domain.isFromChUIConfig || (criticalView() && criticalView().length > 0)">
-                <div *ngFor="let element of criticalView(); trackBy: trackByElementId"
+                *ngIf="domain.isFromChUIConfig || (criticalView && criticalView.length > 0)">
+                <div *ngFor="let element of criticalView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#CHIdentificationParentId .tipitem"
+                connectWith="#CHIdentificationParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
-                [list]="quantityView()"
-                (listChange)="quantityView.set($event)"
+                [(list)]="quantityView"
                 [options]="sortableOptionsQuantityView"
-                *ngIf="domain.isFromChUIConfig || (quantityView() && quantityView().length > 0)">
-                <div *ngFor="let element of quantityView(); trackBy: trackByElementId"
+                *ngIf="domain.isFromChUIConfig || (quantityView && quantityView.length > 0)">
+                <div *ngFor="let element of quantityView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#CHIdentificationParentId .tipitem"
+                connectWith="#CHIdentificationParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
-                [list]="customerIdentificationView()"
-                (listChange)="customerIdentificationView.set($event)"
+                [(list)]="customerIdentificationView"
                 [options]="sortableOptionsCustomerIdentificationView"
-                *ngIf="domain.isFromChUIConfig || (customerIdentificationView() && customerIdentificationView().length > 0)">
-                <div *ngFor="let element of customerIdentificationView(); trackBy: trackByElementId"
+                *ngIf="domain.isFromChUIConfig || (customerIdentificationView && customerIdentificationView.length > 0)">
+                <div *ngFor="let element of customerIdentificationView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#CHIdentificationParentId .tipitem"
+                connectWith="#CHIdentificationParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
-                [list]="reportedByView()"
-                (listChange)="reportedByView.set($event)"
+                [(list)]="reportedByView"
                 [options]="sortableOptionsReportedByView"
-                *ngIf="domain.isFromChUIConfig || (reportedByView() && reportedByView().length > 0)">
-                <div *ngFor="let element of reportedByView(); trackBy: trackByElementId"
+                *ngIf="domain.isFromChUIConfig || (reportedByView && reportedByView.length > 0)">
+                <div *ngFor="let element of reportedByView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
