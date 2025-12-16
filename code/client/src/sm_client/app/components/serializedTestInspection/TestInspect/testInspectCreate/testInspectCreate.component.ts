@@ -1007,6 +1007,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
+            // Check for error messages in response before proceeding
+            if (response && response.message && response.messageType != "INFO") {
+                // Display error message and do not proceed with save completion
+                this.warningMessage = this.getVariMessage(response.message);
+                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                return;
+            }
+
             this.updateDmWhereUsedList();
             let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
             if (response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
@@ -1108,10 +1116,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 }
                 this.isAfterNcCreation = false;
                 this.deleteToolList();
+                this.showCompletionModal();
+                this.queryParamsChanged();
+                this.skipRetestValidation = false;
             });
-            this.showCompletionModal();
-            this.queryParamsChanged();
-            this.skipRetestValidation = false;
         });
     }
 
