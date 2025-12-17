@@ -32,7 +32,6 @@ import { CareportsactionpendingModule } from "./correctiveAction/caAdministratio
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
 import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.module";
-import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
 import { ComplaintHandlingModule } from "./complaintHandling/complaintHandling.module";
@@ -163,7 +162,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TrainingManagementModule,
     FmeProcessReportTypeModule,
     FmeTypeModule,
-    RskProcessReportTypeModule,
     SnProcessReportTypeModule,
     ChProcessReportTypeModule,
     ComplaintHandlingModule,
