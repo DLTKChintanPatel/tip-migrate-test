@@ -46,8 +46,7 @@ import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-val
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
-    siteCodeList?: TipQaDropDownSelectOptions[],
-}
+    siteCodeList?: TipQaDropDownSelectOptions[]}
 
 type ApqTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 
@@ -205,9 +204,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     ngOnInit(): void {
         super.onInit();
 
-        // Initialize language variables - this was missing and causing vari[0] to be undefined
-        this.vari = this.angularDataService.returnLanguage();
-
+        // Initialize language variables - this was missing and causing lang() to be undefined
         if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -272,7 +269,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -490,7 +487,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -557,8 +554,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (this.apqsn) {
             let params: AdvProductQualityRequestDTO = {
                 "apqsn":        this.apqsn,
-                "businessUnit": this.userData.businessUnit,
-            };
+                "businessUnit": this.userData.businessUnit};
             this.advProductQualityService.getApqData(params)
                 .subscribe(data => {
                     if (data.message) {
@@ -1130,31 +1126,31 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     drilldownBuyer() {
-        this.showInfoDrilldownFrom(this.apqRecord().apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.apqRecord().apqBuyer, this.lang().PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner() {
-        this.showInfoDrilldownFrom(this.apqRecord().planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.apqRecord().planner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord().apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord().siteCode);
+        this.showInfoDrilldownFrom(this.apqRecord().apqSupplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord().siteCode);
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord().apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.showInfoDrilldownFrom(this.apqRecord().apqPn, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     ownerDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord().owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
     drilldownApqInspector() {
-        this.showInfoDrilldownFrom(this.apqRecord().apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().apqInspector, this.lang().AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
     drilldownRevisedBy() {
-        this.showInfoDrilldownFrom(this.apqRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
@@ -2010,7 +2006,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         this.clearPartNumberAndRelatedFields();
 
                         if (this.domain.getApqType().poNumberValidate === 'L') {
-                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                            this.warningMessage = this.lang()[message] + " " + this.lang().WOULD_YOU_LIKE_TO_CONTINUE;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2020,7 +2016,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                                     }
                                 });
                         } else {
-                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                            this.warningMessage = this.lang()[message] + " " + this.lang().PLEASE_ENTER_CORRECT_INFO;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();
                         }

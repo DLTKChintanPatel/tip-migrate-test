@@ -230,31 +230,31 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 }
                 if (duplicate > 1) {
                     response = false;
-                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
+                    this.warningMessage = this.lang().DUPLICATE_ROUTING_STEP;
                     showModal("#generalRoutingOpWarningModal");
                 }
             } else {
                 response = false;
-                this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
+                this.warningMessage = this.lang().BLANK_OPERATION_CODE;
                 showModal("#generalRoutingOpWarningModal");
             }
         } else {
             response = false;
-            this.warningMessage = this.vari[0].BLANK_STEP_ORDER;
+            this.warningMessage = this.lang().BLANK_STEP_ORDER;
             showModal("#generalRoutingOpWarningModal");
         }
 
         if (data.opControlInspection == "T" && data.launchExternalType != "I") {
             if (data.opControlInspection == "T" && data.launchExternalType != "S") {
                 response = false;
-                this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+                this.warningMessage = this.lang().OPERATION_CODE_INSPECTION;
                 showModal("#generalRoutingOpWarningModal");
             }
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
-            this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
+            this.warningMessage = this.lang().OPERATION_CODE_NOT_INSPECTION;
             showModal("#generalRoutingOpWarningModal");
         }
 
@@ -275,7 +275,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     validateOperationStepDates(data): boolean {
         // // PREVENT-UM-0002: Start Date is required
         if( !data.startDate || data.startDate === null || data.startDate === '' ) {
-            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
+            this.warningMessage = this.lang().STARTING_DATE_REQUIRED;
             // TFS-2093935-JMW-0014.05: Focus to Start Date after modal closes
             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                 this.setFocusToDateField(data, 'startDate');
@@ -288,7 +288,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             let startTime = new Date(data.startDate).getTime();
             let endTime = new Date(data.endDate).getTime();
             if ( endTime <startTime ) {
-                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
+                this.warningMessage = this.lang().VERIFY_ENDING_DATE;
                 // TFS-2093935-JMW-0014.10: Focus to End Date after modal closes
                 $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                     this.setFocusToDateField(data, 'endDate');
@@ -314,7 +314,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     if ( childStep.startDate ) {
                         const childStepTime = new Date(childStep.startDate).getTime();
                         if(currentStepTime > childStepTime) {
-                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                            this.warningMessage = this.lang().VERIFY_ASSO_STEP_ORDER;
                             // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
                             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                                 this.setFocusToDateField(data, 'startDate');
@@ -329,7 +329,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 if ( parentSubStep.startDate ) {
                     const parentStepTime = new Date(parentSubStep.startDate).getTime();
                     if( parentStepTime > currentStepTime ) {
-                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                        this.warningMessage = this.lang().VERIFY_ASSO_STEP_ORDER;
                         // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
                         $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                             this.setFocusToDateField(data, 'startDate');
@@ -345,7 +345,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     /**
      * Find the parent substep (smallest/lowest substep) for the same step order
-     * Example: If Step 10 has substeps 4, 5, 6 → Parent is 10.4
+     * Example: If Step 10 has substeps 4, 5, 6 â†’ Parent is 10.4
      * TFS-2093935-JMW-0014.06
      */
     findParentSubStep(stepOrder: number): any {
@@ -394,7 +394,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             this.newRec = this.selectedStepIndex;
             this.alternateGrpPopulating = false;
             // if (this.dataWithCommaneOperation != null && this.isCommaneOperation) {
-            //     let warningMessage = this.vari[0].REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
+            //     let warningMessage = this.lang().REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
             //     warningMessage = warningMessage.replace("%1%", '(' + this.dataWithCommaneOperation.operationCode + ')');
 
             //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -497,7 +497,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     applyRequest() {
-        this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+        this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.applyStepRelation();
@@ -574,7 +574,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
   
     cancelRequest() {
-        this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
+        this.warningMessage = this.lang().CANCEL_SESSION_CHANGES;
         this.clearCommonOperationCheck(this);
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -598,8 +598,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     getListGridConfigs () {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-        gridConfig.columns = this.mdManufacturingPlanRoutingOpStepService.getListGridColumns(this.vari ? this.vari[0] : {});
+        //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.mdManufacturingPlanRoutingOpStepService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -710,7 +710,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     this.selectStepRowByIndexOfOpStepListGridData(self.newRec, e.component);
                 } else {
                     if (index >= 0 && index != self.selectedStepIndex) {
-                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.warningMessage = this.lang().SAVE_DATA_WARNING;
                         showModal("#generalRoutingOpWarningModal");
                        // angular.element('#generalRoutingOpWarningModal').modal('show');
                     }

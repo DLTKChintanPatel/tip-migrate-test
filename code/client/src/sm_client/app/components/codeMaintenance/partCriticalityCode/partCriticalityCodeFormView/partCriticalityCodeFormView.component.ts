@@ -33,7 +33,6 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
 
     constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
@@ -45,8 +44,6 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewPartCriticalityCodeRecord());
         } else {
@@ -96,7 +93,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
         let isValid = true;
         if (!this.record.partCriticalityCode) {
             isValid = false;
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING";
+            let warningMessage = this.lang().PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PART_CRITICALITY_CODE_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.OK) {
                     $("#partCriticality").focus();
@@ -104,7 +101,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
             });
         } else if (!this.record.partCriticalityDesc) {
             isValid = false;
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
+            let warningMessage = this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.OK) {
                     $("#description").focus();
@@ -130,8 +127,8 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
             .subscribe(data => {
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().PART_CRITICALITY_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     $("#partCriticality").focus();
                 } else if (data.partCriticality) {
@@ -163,7 +160,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

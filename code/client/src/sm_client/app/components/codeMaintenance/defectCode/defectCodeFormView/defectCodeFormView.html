@@ -3,29 +3,29 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DEFECT_CODE}}</label>
+                <label class="wrap-lablel">{{lang().DEFECT_CODE}}</label>
                 <input id='defectCodeFormView1' type="text" maxlength="8" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true" class="form-control uppercase"
                 [(ngModel)]="record.defectCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Defect_Code', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:0')" >
+                (focus)="helpModalListener(lang().DEFECT_CODE, 'Defect_Code', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:0')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
                 <input id='defectCodeFormView2' type="text" maxlength="80" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                 class="form-control" [(ngModel)]="record.defLongDesc" (ngModelChange)="domain.recordIsEdited()" autocomplete="off"  name="none"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:1')"/>
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:1')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                <label class="wrap-lablel">{{lang().BUSINESS_UNIT}}</label>
                 <input id='defectCodeFormView3' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:2')" >
+                (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:2')" >
             </div>
         </div>
     </div>
@@ -33,31 +33,31 @@
         <div class="row">
             <div class="col-sm-12 col-md-6 col-lg-4">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].GENERAL}}</p>
+                    <p>{{lang().GENERAL}}</p>
 <!--                    <div class="row">-->
 <!--                        <div class="col-md-12"> -->
 <!--                            <div class="pull-right">-->
-<!--                                <label>{{vari[0].APPLIES_TO_SPR}}</label>-->
+<!--                                <label>{{lang().APPLIES_TO_SPR}}</label>-->
 <!--                                <input id='defectCodeFormView4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSpr"-->
-<!--                                (focus)="helpModalListener(vari[0].APPLIES_TO_SPR, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:3')" />-->
+<!--                                (focus)="helpModalListener(lang().APPLIES_TO_SPR, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:3')" />-->
 <!--                            </div>-->
 <!--                        </div>-->
 <!--                    </div>-->
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label >{{vari[0].APPLIES_TO_IP}}</label>
+                                <label >{{lang().APPLIES_TO_IP}}</label>
                                 <input id='defectCodeFormView5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:4')"/>
+                                (focus)="helpModalListener(lang().APPLIES_TO_IP, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:4')"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label >{{vari[0].APPLIES_TO_CH}}</label>
+                                <label >{{lang().APPLIES_TO_CH}}</label>
                                 <input id='defectCodeFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCh"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_CH, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:5')"/>
+                                (focus)="helpModalListener(lang().APPLIES_TO_CH, 'Applies_to', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:5')"/>
                             </div>
                         </div>
                     </div>
@@ -65,31 +65,31 @@
             </div>
             <div class="col-sm-12 col-md-6 col-lg-5">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].NC_SPECIFIC}}</p>
+                    <p>{{lang().NC_SPECIFIC}}</p>
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vari[0].APPLIES_TO_NC}}</label>
+                                <label>{{lang().APPLIES_TO_NC}}</label>
                                 <input id='defectCodeFormView7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_NC, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:6')"/>
+                                (focus)="helpModalListener(lang().APPLIES_TO_NC, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:6')"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vari[0].APPLIES_TO_FRACAS}}</label>
+                                <label>{{lang().APPLIES_TO_FRACAS}}</label>
                                 <input id='defectCodeFormView8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToFracas"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_FRACAS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:7')" />
+                                (focus)="helpModalListener(lang().APPLIES_TO_FRACAS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:7')" />
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12"> 
                             <div class="pull-right">
-                                <label>{{vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                                <label>{{lang().EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
                                 <input id='defectCodeFormView9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.excludeFromDpm"
-                                (focus)="helpModalListener(vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:8')" />
+                                (focus)="helpModalListener(lang().EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:8')" />
                             </div>
                         </div>
                     </div>
@@ -99,67 +99,67 @@
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-9">
                 <div class="tipitem margin-betn-divs">
-                    <p>{{vari[0].SN_SPECIFIC}}</p>
+                    <p>{{lang().SN_SPECIFIC}}</p>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].APPLIES_TO_SN}}</label>
+                                        <label>{{lang().APPLIES_TO_SN}}</label>
                                         <input id='defectCodeFormView10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSn"
-                                        (focus)="helpModalListener(vari[0].APPLIES_TO_SN, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:9')" />
+                                        (focus)="helpModalListener(lang().APPLIES_TO_SN, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:9')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                                        <label>{{lang().FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
                                         <input id='defectCodeFormView11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.forceFailChain"
-                                        (focus)="helpModalListener(vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:10')" />
+                                        (focus)="helpModalListener(lang().FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:10')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].FORCE_NC_CREATION}}</label>
+                                        <label>{{lang().FORCE_NC_CREATION}}</label>
                                         <input id='defectCodeFormView12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.forceNcCreation"
-                                        (focus)="helpModalListener(vari[0].FORCE_NC_CREATION, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:11')" />
+                                        (focus)="helpModalListener(lang().FORCE_NC_CREATION, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:11')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                                        <label>{{lang().DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
                                         <input id='defectCodeFormView13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" style="float:right"
-                                        [(ngModel)]="record.useForExcessiveRework" (focus)="helpModalListener(vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:12')"/>
+                                        [(ngModel)]="record.useForExcessiveRework" (focus)="helpModalListener(lang().DEFECT_TOWARDS_EXCESSIVE_REWORK, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:12')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                                        <label>{{lang().DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
                                         <input id='defectCodeFormView14' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" style="float:right"
-                                        [(ngModel)]="record.useForExcessiveDelidding" (focus)="helpModalListener(vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:13')"/>
+                                        [(ngModel)]="record.useForExcessiveDelidding" (focus)="helpModalListener(lang().DEFECT_TOWARDS_EXCESSIVE_DELIDDING, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:13')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                                        <label>{{lang().FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
                                         <input id='defectCodeFormView15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" style="float:right"
-                                        [(ngModel)]="record.forceCompDetails" (focus)="helpModalListener(vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:14')"/>
+                                        [(ngModel)]="record.forceCompDetails" (focus)="helpModalListener(lang().FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:14')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label>{{vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
+                                        <label>{{lang().APPLIES_TO_MTBF_REPORTING}}</label>
                                         <input id='defectCodeFormView16' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToMtbfReporting"/>
                                     </div>
                                 </div>
@@ -169,31 +169,31 @@
                     <div class="row">
                         <div class="col-sm-6 col-md-4 col-lg-3">
                             <div class="tipitem margin-betn-divs">
-                                <p>{{vari[0].DEFECT_TYPE}}</p>
+                                <p>{{lang().DEFECT_TYPE}}</p>
                                 <div class="row">
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
-                                            <label>{{vari[0].COMPONENT}}</label>
+                                            <label>{{lang().COMPONENT}}</label>
                                             <input id='defectCodeFormView17' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.componentDefect"
-                                            (focus)="helpModalListener(vari[0].COMPONENT, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:15')" />
+                                            (focus)="helpModalListener(lang().COMPONENT, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:15')" />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
-                                            <label>{{vari[0].ASSEMBLY}}</label>
+                                            <label>{{lang().ASSEMBLY}}</label>
                                             <input id='defectCodeFormView18' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.assembly"
-                                            (focus)="helpModalListener(vari[0].ASSEMBLY, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:16')" />
+                                            (focus)="helpModalListener(lang().ASSEMBLY, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:16')" />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12"> 
                                         <div class="pull-right">
-                                            <label>{{vari[0].OPERATOR}}</label>
+                                            <label>{{lang().OPERATOR}}</label>
                                             <input id='defectCodeFormView19' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.operErrorDefect"
-                                            (focus)="helpModalListener(vari[0].OPERATOR, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:17')"/>
+                                            (focus)="helpModalListener(lang().OPERATOR, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:17')"/>
                                         </div>
                                     </div>
                                 </div>
@@ -206,16 +206,16 @@
         <div class="row">
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel">{{lang().REVISED_BY}}</label>
                     <input id='defectCodeFormView20' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
-                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:18')">
+                    (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:18')">
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel">{{lang().DATE_REVISED}}</label>
                     <input id='defectCodeFormView21' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:19')" >
+                    (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:19')" >
                 </div>
             </div>
         </div>

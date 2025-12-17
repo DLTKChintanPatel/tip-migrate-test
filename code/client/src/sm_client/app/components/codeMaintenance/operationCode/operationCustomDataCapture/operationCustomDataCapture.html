@@ -3,21 +3,21 @@
     <div class="row">
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
-                <input id='operationCustomDataCapture1' type="checkbox" [(ngModel)]="enableCustomDataCapture" (ngModelChange)="customDataCaptureCheckBoxToggled()" attr.title="{{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" /> <label> {{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+                <input id='operationCustomDataCapture1' type="checkbox" [(ngModel)]="enableCustomDataCapture" (ngModelChange)="customDataCaptureCheckBoxToggled()" attr.title="{{lang().ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" /> <label> {{lang().ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-7">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}}</label>
                         <input id='operationCustomDataCapture2' type="text" class="form-control" [(ngModel)]="dateModified" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:0')" >    
+                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:0')" >    
                     </div>
                     <div class="col-sm-5">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().REVISED_BY}}">{{lang().REVISED_BY}}</label>
                         <input id='operationCustomDataCapture3' type="text" class="form-control" [(ngModel)]="whoModified" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:1')">    
+                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:1')">    
                     </div>
                 </div>
             </div>
@@ -26,12 +26,12 @@
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATA_CAPTURE_REVISION}}">{{vari[0].DATA_CAPTURE_REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DATA_CAPTURE_REVISION}}">{{lang().DATA_CAPTURE_REVISION}}</label>
                         <input id='operationCustomDataCapture4' type="text" validate-number class="form-control" [(ngModel)]="customRecordRev" readonly
-                        (focus)="helpModalListener(vari[0].DATA_CAPTURE_REVISION, 'Data_Capture_Revision', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:2')" >    
+                        (focus)="helpModalListener(lang().DATA_CAPTURE_REVISION, 'Data_Capture_Revision', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:2')" >    
                     </div>
                     <!--<div class="col-md-6" style="padding-top: 20px">
-                        <button id='operationCustomDataCaptureButton1' class="btn btn-md btn-primary" [disabled]="true" (click)="saveUiConfig()">{{ vari[0].AUDIT_TRAIL}}</button>
+                        <button id='operationCustomDataCaptureButton1' class="btn btn-md btn-primary" [disabled]="true" (click)="saveUiConfig()">{{ lang().AUDIT_TRAIL}}</button>
                     </div>-->
                 </div>
             </div>
@@ -52,20 +52,20 @@
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
                 <input id='operationCustomDataCapture5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="printLabel" (ngModelChange)="printLabelChanged()" 
-                    [disabled]="screenIsViewOnly || enableCustomDataCapture != true" attr.title="{{vari[0].PRINT_LABEL}}"/>
-                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PRINT_LABEL}}">{{vari[0].PRINT_LABEL}}</label>
+                    [disabled]="screenIsViewOnly || enableCustomDataCapture != true" attr.title="{{lang().PRINT_LABEL}}"/>
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PRINT_LABEL}}">{{lang().PRINT_LABEL}}</label>
             </div>
         </div>   
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LABEL_HEADER}}">{{vari[0].LABEL_HEADER }}</label>
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().LABEL_HEADER}}">{{lang().LABEL_HEADER }}</label>
                 <input id='operationCustomDataCapture6' type="text" class="form-control" maxlength="100" [(ngModel)]="labelHeader" (ngModelChange)="dataModified()" 
-                    [disabled]="screenIsViewOnly || printLabel != 'T'" attr.title="{{vari[0].LABEL_HEADER}}"/>
+                    [disabled]="screenIsViewOnly || printLabel != 'T'" attr.title="{{lang().LABEL_HEADER}}"/>
             </div>
         </div>
     </div>
     <div>
-        <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].OPERATION_LEVEL_DATA}}">{{vari[0].OPERATION_LEVEL_DATA}}</label>
+        <label class="wrap-lablel" style="font-size: large;" attr.title="{{lang().OPERATION_LEVEL_DATA}}">{{lang().OPERATION_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
         
         <tip-ui-sortable  className="row tipitem margin-betn-divs" [options]="sortableOptionsCustomDataCaptureView" [(list)]="customDataCaptureView" *ngIf="customDataCaptureView?.length > 0">
@@ -75,20 +75,20 @@
                         <div *ngIf="element.elementType != 'recordAsset'">
                             
                             <input id='operationCustomDataCapture7' type="checkbox" [disabled]="(element.elementType == 'sectionHeader' && !element.isRequired) || screenIsViewOnly" [(ngModel)]="element.isRequired" (ngModelChange)="dataModified();"/>
-                            <label>{{vari[0].REQUIRED}}</label>
+                            <label>{{lang().REQUIRED}}</label>
                         </div>
                         <span class="form-control-feedback glyphicon glyphicon-remove" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span>
                     </div>
                 </div>
                 <div>
                     <div class="col-sm-12 tipqaui-dotted-border">
-                        <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                        <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         
                         <div class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent'">
                             <div class="scheduler-border"  [hidden]="false">
                                 <div class="row margin-btn-rows" [hidden]="false">
                                     <div class='col-xs-6 text-left'>
-                                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
+                                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{lang().TIME_LAPSE_EVENT}}</label></div>
                                         <div class="col-sm-8 col-xs-8"><input id='operationCustomDataCapture8' type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                                     </div>
                                     <div class='col-xs-6 text-right'>
@@ -109,7 +109,7 @@
                                             [gridConfig]= "element.timeLapseEventListGridConfig" 
                                             [results]= "element.attributes" 
                                             [stateGenericName]= "element.timeLapseEventListGenericName"
-                                            [lang]= "vari[0]"
+                                            [lang]= "lang()"
                                             >
                                         </tip-grid>
                                     </div>
@@ -121,7 +121,7 @@
                             <div class="scheduler-border"  [hidden]="false">
                                 <div class="row margin-btn-rows" [hidden]="false">
                                     <div class = "col-md-6">
-                                        <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                                        <label > {{lang().CUSTOM_DATA_CALCULATION}} </label>
                                     </div>
                                     <div class = "col-md-3"></div>
                                     <div class = "col-mid-3">
@@ -137,7 +137,7 @@
                                             [stateGenericName]= "customDataCalcGridGenericName"
                                             [results]="customDataCalcGridData[element.elementId]"
                                             [gridHelper] = "customDataCalcGridHelper"
-                                            [lang]= "vari[0]"
+                                            [lang]= "lang()"
                                             >
                                         </tip-grid>
                                     </div>
@@ -148,7 +148,7 @@
                         <div class="equal-margin" *ngIf="element.elementType == 'timeControlled' && element.requireInventoryItems == 'T'">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12">
-                                    <label>{{vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
+                                    <label>{{lang().SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                     <div class="row no-gutters has-feedback">
                                         <div class="col-md-8">
                                             <input type="text" id="invItemNumberMaterialAllocation" [(ngModel)]="submitData.invItemNumber"
@@ -202,7 +202,7 @@
                                         [gridConfig]="invItemNumberGridConfig"
                                         [results]="invItemNumberGridData"
                                         [stateGenericName]="invItemNumberGridGenericName"
-                                        [lang]="vari[0]"
+                                        [lang]="lang()"
                                         >
                                     </tip-grid>
                                 </div>
@@ -215,9 +215,9 @@
             <div style="clear: both;"></div>
         </tip-ui-sortable>
 
-        <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
-        <input id='operationCustomDataCapture9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (ngModelChange)="dataModified()" attr.title="{{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" />
-        <label> {{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
+        <label class="wrap-lablel" style="font-size: large;" attr.title="{{lang().PIECE_LEVEL_DATA}}">{{lang().PIECE_LEVEL_DATA}}</label>
+        <input id='operationCustomDataCapture9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (ngModelChange)="dataModified()" attr.title="{{lang().ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" />
+        <label> {{lang().ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
         <hr style="margin-top: 0px;"/>
         <div [hidden]="!viewPieceGrid">
             <tip-grid #pieceLevelDataCaptureGrid
@@ -229,7 +229,7 @@
                 [templates]="[
                                 {templateName: 'cellnHeaderTemplate', template: cellnHeaderTemplate},
                             ]"
-                [lang]= "vari[0]">
+                [lang]= "lang()">
             </tip-grid>
         </div>
     </div>
@@ -247,56 +247,56 @@
                 <div class="equal-margin">
                     <div class="row">
                         <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ELEMENT_TYPE}}">{{vari[0].ELEMENT_TYPE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().ELEMENT_TYPE}}">{{lang().ELEMENT_TYPE}}</label>
                             <select id="elementChooser" [(ngModel)]="selectedElementType" class="form-control"><option *ngFor="let option of elementTypes; trackBy: trackTabBy" [value]="option.name">{{option.name}}</option></select>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIELD_LABEL}}">{{vari[0].FIELD_LABEL}}</label><span class="required">*</span>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().FIELD_LABEL}}">{{lang().FIELD_LABEL}}</label><span class="required">*</span>
                             <input id='operationCustomDataCapture10' type="text" class="form-control" [(ngModel)]="label" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'number'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMERIC_MINIMUM_VALUE}}">{{vari[0].NUMERIC_MINIMUM_VALUE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().NUMERIC_MINIMUM_VALUE}}">{{lang().NUMERIC_MINIMUM_VALUE}}</label>
                             <input id='operationCustomDataCapture11' type="text" class="form-control" [(ngModel)]="numMinValue" name="none" autocomplete="off">    
                         </div>
                         <!-- Don't know what is the use of group name field-->
                         <!-- <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].GROUP_NAME}}">{{vari[0].GROUP_NAME}}</label>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().GROUP_NAME}}">{{lang().GROUP_NAME}}</label>
                             <input id='operationCustomDataCapture12' type="text" class="form-control" [(ngModel)]="groupName" name="none" autocomplete="off">    
                         </div> -->
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'number'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().NUMERIC_MAXIMUM_VALUE}}">{{lang().NUMERIC_MAXIMUM_VALUE}}</label>
                             <input id='operationCustomDataCapture13' type="text" class="form-control" [(ngModel)]="numMaxValue" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'input'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIELD_SIZE}}">{{vari[0].FIELD_SIZE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().FIELD_SIZE}}">{{lang().FIELD_SIZE}}</label>
                             <input id='operationCustomDataCapture14' type="text" validate-number class="form-control" [(ngModel)]="maxlength">    
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'radiogroup'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_RADIO_GROUP_OPTION}}">{{lang().DEFAULT_RADIO_GROUP_OPTION}}</label>
                             <input id='operationCustomDataCapture15' type="text" class="form-control" [(ngModel)]="defaultSelectedOption" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'radiogroup'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RADIO_GROUP_OPTIONS}}">{{vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().RADIO_GROUP_OPTIONS}}">{{lang().RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
                             <input id='operationCustomDataCapture16' type="text" class="form-control" [(ngModel)]="radioGroupOptions" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'dropdown'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DROP_DOWN_OPTIONS}}">{{vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DROP_DOWN_OPTIONS}}">{{lang().DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
                             <input id='operationCustomDataCapture17' type="text" class="form-control" [(ngModel)]="dropDownOptions" name="none" autocomplete="off">    
                         </div>
                         <div class="row col-md-6 col-sm-6" *ngIf="selectedElementType.id != 'timeControlled'">
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
-                                <input id='operationCustomDataCapture18' type="checkbox" [(ngModel)]="isRequired"  attr.title="{{vari[0].REQUIRED}}"/> <label>{{vari[0].REQUIRED}}</label>
+                                <input id='operationCustomDataCapture18' type="checkbox" [(ngModel)]="isRequired"  attr.title="{{lang().REQUIRED}}"/> <label>{{lang().REQUIRED}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;" *ngIf="selectedElementType.id == 'input' || selectedElementType.id == 'number'">
-                                <input id='operationCustomDataCapture19' type="checkbox" [(ngModel)]="mruCapable"  attr.title="{{vari[0].MRU_CAPABLE}}"/> <label>{{vari[0].MRU_CAPABLE}}</label>
+                                <input id='operationCustomDataCapture19' type="checkbox" [(ngModel)]="mruCapable"  attr.title="{{lang().MRU_CAPABLE}}"/> <label>{{lang().MRU_CAPABLE}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'timeControlled'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MIN}}">{{vari[0].MIN}}</label><span class="required">*</span>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().MIN}}">{{lang().MIN}}</label><span class="required">*</span>
                             <input id='operationCustomDataCapture20' type="text" validate-number class="form-control" [(ngModel)]="minLimitTc">    
                         </div>
                         <div class="col-md-6 col-sm-6" *ngIf="selectedElementType.id == 'timeControlled'">
-                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MAX}}">{{vari[0].MAX}}</label><span class="required">*</span>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().MAX}}">{{lang().MAX}}</label><span class="required">*</span>
                             <input id='operationCustomDataCapture21' type="text" validate-number class="form-control" [(ngModel)]="maxLimitTc">    
                         </div>
                     </div>
@@ -305,9 +305,9 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="pull-right">
-                        <button id='operationCustomDataCaptureButton11' type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vari[0].CLEAR}}</div></button>
-                        <button id='operationCustomDataCaptureButton12' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vari[0].CANCEL}}</div></button>
-                        <button id='operationCustomDataCaptureButton13' type="button" class="btn btn-primary" (click)="addCustomElement()" [disabled]="!label || (selectedElementType.id == 'radiogroup' && !radioGroupOptions ) || (selectedElementType.id == 'timeControlled' && ((!maxLimitTc && maxLimitTc != 0) || (!minLimitTc && minLimitTc != 0)) )  ||  (selectedElementType.id == 'dropdown' && !dropDownOptions)" style="margin-right: 15px;" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                        <button id='operationCustomDataCaptureButton11' type="button" class="btn btn-default" attr.title="{{lang().CLEAR}}" (click)="initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{lang().CLEAR}}</div></button>
+                        <button id='operationCustomDataCaptureButton12' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}"><div class="fixed-length" style="width: 45px;">{{lang().CANCEL}}</div></button>
+                        <button id='operationCustomDataCaptureButton13' type="button" class="btn btn-primary" (click)="addCustomElement()" [disabled]="!label || (selectedElementType.id == 'radiogroup' && !radioGroupOptions ) || (selectedElementType.id == 'timeControlled' && ((!maxLimitTc && maxLimitTc != 0) || (!minLimitTc && minLimitTc != 0)) )  ||  (selectedElementType.id == 'dropdown' && !dropDownOptions)" style="margin-right: 15px;" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
                     </div>
                 </div>
             </div>
@@ -316,7 +316,7 @@
 </div>
 <!-- <div class="fixed-footer-button">
     <div class="div-display-inline">
-        <button id='operationCustomDataCaptureButton14' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenIsViewOnly" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
+        <button id='operationCustomDataCaptureButton14' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenIsViewOnly" (click)="saveConfiguration()">{{lang().SAVE_CONFIGURATION}}</button>
     </div>
 </div> -->
     
@@ -328,7 +328,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='operationCustomDataCaptureButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCustomDataCaptureButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -338,10 +338,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                <input id='operationCustomDataCapture22' type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="clickedElement.isRequired" (ngModelChange)="dataModified()"/> {{vari[0].REQUIRED}}
+                <input id='operationCustomDataCapture22' type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="clickedElement.isRequired" (ngModelChange)="dataModified()"/> {{lang().REQUIRED}}
             </div>
             <div class="modal-footer">
-                <button id='operationCustomDataCaptureButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCustomDataCaptureButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -351,11 +351,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+                {{lang().CONFIRM_CUSTOM_ELEMENT_DELETE}}
             </div>
             <div class="modal-footer">
-                <button id='operationCustomDataCaptureButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='operationCustomDataCaptureButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteElement(elemetToDelete, true)">{{vari[0].YES}}</button>
+                <button id='operationCustomDataCaptureButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='operationCustomDataCaptureButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteElement(elemetToDelete, true)">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -375,7 +375,7 @@
                         [gridContainer]="recordAssetGroupsGridContainer"
                         [gridConfig]="recordAssetGroupsGridConfig"
                         [results]="domain.recordAssetGroupsGridData"
-                        [lang]= "vari[0]"
+                        [lang]= "lang()"
                         [templates]="[
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
                                 {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate},
@@ -388,8 +388,8 @@
             </div>
             <div class="modal-footer">
                 <div class="text-center">
-                    <button id='operationCustomDataCaptureButton19' type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
-                    <button id='operationCustomDataCaptureButton20' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='operationCustomDataCaptureButton19' type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{lang().OK}}</button>
+                    <button id='operationCustomDataCaptureButton20' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
                 </div>
             </div>
         </div>
@@ -442,14 +442,14 @@
 
 
 <!-- Operation update form -->
-<tip-operation-update-form [lang]='vari[0]'></tip-operation-update-form>
+<tip-operation-update-form [lang]='lang()'></tip-operation-update-form>
 
 <!-- Data segment find form -->
-<tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]='lang()' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
 <!-- Part Number/Family find form -->
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="lang()" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
 
 
 

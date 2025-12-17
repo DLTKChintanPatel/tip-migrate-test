@@ -3,8 +3,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button id='assetTransactionQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='assetTransactionQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='assetTransactionQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='assetTransactionQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -14,14 +14,14 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().ASSET_NUMBER}}">{{lang().ASSET_NUMBER}}</label>
                         <input id='assetTransactionQuery1' type="text" maxlength="" class="form-control" [(ngModel)]="domain.queryData.toolNum"
                             capitalize="true" id="toolNum" name="toolNum" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].TOOL_TYPE}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().TOOL_TYPE}}">{{lang().TOOL_TYPE}}</label>
                         <input id='assetTransactionQuery2' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.toolType"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openToolTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -33,7 +33,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].TRANSACTION_STATUS}}">{{vari[0].TRANSACTION_STATUS}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().TRANSACTION_STATUS}}">{{lang().TRANSACTION_STATUS}}</label>
                         <!-- <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.priority" id="priority"> -->
                         <!-- <select class="form-control" [(ngModel)]="domain.queryData.transStatus" id="priority" (ngModelChange)="domain.recordIsEdited()">
                             <option *ngFor="let item of validationTypes" [value]="item">{{item}}</option>
@@ -42,7 +42,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].IN_EMP}}">{{vari[0].IN_EMP}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().IN_EMP}}">{{lang().IN_EMP}}</label>
                         <input id='assetTransactionQuery3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.InEmp"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_InEmp()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -54,7 +54,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].OUT_EMP}}">{{vari[0].OUT_EMP}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().OUT_EMP}}">{{lang().OUT_EMP}}</label>
                         <input id='assetTransactionQuery4' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.outEmp"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_OutEmp()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].OUT_EMP_SUPERVISOR}}">{{vari[0].OUT_EMP_SUPERVISOR}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().OUT_EMP_SUPERVISOR}}">{{lang().OUT_EMP_SUPERVISOR}}</label>
                         <input id='assetTransactionQuery5' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.outEmpSupr"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_EmpSupr()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -76,7 +76,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].CHECK_OUT_STOCK_ROOM}}">{{vari[0].CHECK_OUT_STOCK_ROOM}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().CHECK_OUT_STOCK_ROOM}}">{{lang().CHECK_OUT_STOCK_ROOM}}</label>
                         <input id='assetTransactionQuery6' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.chkOutStkRoom"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openStockRoomFindForm_chkOutStkRoom()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -86,7 +86,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].CHECK_IN_STOCK_ROOM}}">{{vari[0].CHECK_IN_STOCK_ROOM}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().CHECK_IN_STOCK_ROOM}}">{{lang().CHECK_IN_STOCK_ROOM}}</label>
                         <input type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.chkInStkRoom" id="chkInStkRoom"
                             [disabled]="domain.screenIsViewOnly" name="chkInStkRoom" autocomplete="off"><span (click)="openStockRoomFindForm_chkInStkRoom()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -98,7 +98,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].CUSTODIAN}}">{{vari[0].CUSTODIAN}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().CUSTODIAN}}">{{lang().CUSTODIAN}}</label>
                         <input id='assetTransactionQuery7' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.custodian"
                             id="custodian" name="custodian" autocomplete="off">
                     </div>
@@ -107,18 +107,18 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border form-group">
-                        <legend class="scheduler-border" attr.title="{{vari[0].EMP_CHECK_OUT_IN}}">{{vari[0].EMP_CHECK_OUT_IN}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().EMP_CHECK_OUT_IN}}">{{lang().EMP_CHECK_OUT_IN}}</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_EXPECTED_RETURN}}">{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().DATE_OF_EXPECTED_RETURN}}">{{lang().DATE_OF_EXPECTED_RETURN}}</label>
                                     <input id='assetTransactionQuery8' type="Date" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.dateExpectedRtn"
                                         id="dateExpectedRtn">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().WORK_ORDER}}">{{lang().WORK_ORDER}}</label>
                                     <input id='assetTransactionQuery9' type="text" list="workOrderMRUList" class="form-control  has-feedback" [(ngModel)]="domain.queryData.workOrder"
                                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off">
                                         <datalist id="workOrderMRUList">
@@ -134,7 +134,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().PROJECT}}">{{lang().PROJECT}}</label>
                                     <input id='assetTransactionQuery10' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.project"
                                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openProjectFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -144,7 +144,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().CONTRACT}}">{{lang().CONTRACT}}</label>
                                     <input id='assetTransactionQuery11' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.contract"
                                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openContractFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -156,7 +156,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().FACTORY_CODE}}">{{lang().FACTORY_CODE}}</label>
                                     <input id='assetTransactionQuery12' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.factoryCode"
                                         id="factoryCode" [disabled]="domain.screenIsViewOnly" name="factoryCode" autocomplete="off"><span (click)="openFactoryFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -166,7 +166,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().WORK_CENTER}}">{{lang().WORK_CENTER}}</label>
                                     <input id='assetTransactionQuery13' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.workdCenter"
                                         id="toolCriticalityCode" [disabled]="domain.screenIsViewOnly" name="toolCriticalityCode" autocomplete="off"><span (click)="openWorkCenterFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -178,7 +178,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().LOCATION_CODE}}">{{lang().LOCATION_CODE}}</label>
                                     <input id='assetTransactionQuery14' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.locationCode"
                                          name="none" autocomplete="off"><span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         class="form-control-feedback" length="25">
@@ -188,7 +188,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].PRIMARY_LOCATION_CONTACT}}">{{vari[0].PRIMARY_LOCATION_CONTACT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().PRIMARY_LOCATION_CONTACT}}">{{lang().PRIMARY_LOCATION_CONTACT}}</label>
                                     <input id='assetTransactionQuery15' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.primaryLocContact"
                                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_PrimaryLocCnt()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -200,7 +200,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].SECONDARY_LOCATION_CONTACT}}">{{vari[0].SECONDARY_LOCATION_CONTACT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().SECONDARY_LOCATION_CONTACT}}">{{lang().SECONDARY_LOCATION_CONTACT}}</label>
                                     <input id='assetTransactionQuery16' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.secondaryLocContact"
                                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_SecondaryLocCnt()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -210,7 +210,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].ALTER_LOCATION_CONTACT}}">{{vari[0].ALTER_LOCATION_CONTACT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().ALTER_LOCATION_CONTACT}}">{{lang().ALTER_LOCATION_CONTACT}}</label>
                                     <input id='assetTransactionQuery17' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.alternateLocContact"
                                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_AlternateLocCnt()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -222,7 +222,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().PROGRAM_CODE}}">{{lang().PROGRAM_CODE}}</label>
                                     <input id='assetTransactionQuery18' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.programCode"
                                         id="programCode" [disabled]="domain.screenIsViewOnly" name="programCode" autocomplete="off"><span (click)="openProgramFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -232,7 +232,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].PARENT_TOOL_NUMBER}}">{{vari[0].PARENT_TOOL_NUMBER}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().PARENT_TOOL_NUMBER}}">{{lang().PARENT_TOOL_NUMBER}}</label>
                                     <input id='assetTransactionQuery19' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.parentToolNum"
                                         id="useAsTstStation" name="useAsTstStation" autocomplete="off">
                                 </div>
@@ -246,19 +246,19 @@
         <div class="col-md-6">
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].DATE_CHECKED_OUT}}">{{vari[0].DATE_CHECKED_OUT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().DATE_CHECKED_OUT}}">{{lang().DATE_CHECKED_OUT}}</label>
                     <input type="date" class="form-control" [(ngModel)]="domain.queryData.toolNum" capitalize="true" id="dtChkOut">
                 </div>
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].DATE_CHECKED_IN}}">{{vari[0].DATE_CHECKED_IN}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().DATE_CHECKED_IN}}">{{lang().DATE_CHECKED_IN}}</label>
                     <input type="date" class="form-control" [(ngModel)]="domain.queryData.toolNum" capitalize="true" id="dtChkIn">
                 </div>
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}">{{vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().CHECK_OUT_STOCK_ROOM_LOCATION}}">{{lang().CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
                     <input id='assetTransactionQuery20' type="date" class="form-control  has-feedback" [(ngModel)]="domain.queryData.chkOutStkRoomLocation"
                         [disabled]="domain.screenIsViewOnly"><span (click)="openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
@@ -268,7 +268,7 @@
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().CHECK_IN_STOCK_ROOM_LOCATION}}">{{lang().CHECK_IN_STOCK_ROOM_LOCATION}}</label>
                     <input id='assetTransactionQuery21' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.chkInStkRoomLocation"
                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
@@ -278,7 +278,7 @@
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}">{{vari[0].PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}">{{lang().PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
                     <input id='assetTransactionQuery22' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.primaryStkRmLocCnt"
                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_primaryStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
@@ -288,7 +288,7 @@
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}">{{vari[0].SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}">{{lang().SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
                     <input id='assetTransactionQuery23' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.secondaryStkRmLocCnt"
                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_secondaryStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
@@ -298,7 +298,7 @@
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}">{{vari[0].ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}">{{lang().ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}</label>
                     <input id='assetTransactionQuery24' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.alternateStkRmLocCnt"
                         [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openLoginIdFindForm_alternateStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
@@ -308,7 +308,7 @@
             </div>
             <div class="row">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" attr.title="{{vari[0].WORK_SHIFT}}">{{vari[0].WORK_SHIFT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().WORK_SHIFT}}">{{lang().WORK_SHIFT}}</label>
                     <!-- <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.priority" id="priority"> -->
                     <!-- <select class="form-control" [(ngModel)]="domain.queryData.workShift" id="workShift" (ngModelChange)="domain.recordIsEdited()">
                        <option *ngFor="let item of validationTypes" [value]="item">{{item}}</option> 
@@ -316,41 +316,41 @@
                 </div>
             </div>
             <fieldset class="scheduler-border form-group">
-                <legend class="scheduler-border" attr.title="{{vari[0].INCLUDE_TRANSACTION}}">{{vari[0].INCLUDE_TRANSACTION}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().INCLUDE_TRANSACTION}}">{{lang().INCLUDE_TRANSACTION}}</legend>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label><input type="checkbox" [(ngModel)]="record.empChkTrans" id="empChkTrans"
                             tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()">
-                            {{vari[0].EMP_CHECK_OUT_IN_TRANSACTIONS}}</label>
+                            {{lang().EMP_CHECK_OUT_IN_TRANSACTIONS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label><input type="checkbox" [(ngModel)]="record.supplierChkTrans" id="supplierChkTrans"
                             tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()">
-                            {{vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</label>
+                            {{lang().SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label><input type="checkbox" [(ngModel)]="record.transfers" id="transfers"
                             tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()">
-                            {{vari[0].TRANSFERS}}</label>
+                            {{lang().TRANSFERS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label><input type="checkbox" [(ngModel)]="record.custChkTrans" id="custChkTrans"
                             tipTrueFalseValue trueValue="T" falseValue="F" (change)="domain.recordIsEdited()">
-                            {{vari[0].CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</label>
+                            {{lang().CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</label>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border form-group">
-                <legend class="scheduler-border" attr.title="{{vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}">{{vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}">{{lang().SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().SUPPLIER}}">{{lang().SUPPLIER}}</label>
                         <input id='assetTransactionQuery25' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.supplier"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -360,10 +360,10 @@
                 </div>
             </fieldset>
             <fieldset class="scheduler-border form-group">
-                <legend class="scheduler-border" attr.title="{{vari[0].TRANSFERS}}">{{vari[0].TRANSFERS}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().TRANSFERS}}">{{lang().TRANSFERS}}</legend>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].IN_TOOL_TYPE}}">{{vari[0].IN_TOOL_TYPE}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().IN_TOOL_TYPE}}">{{lang().IN_TOOL_TYPE}}</label>
                         <input id='assetTransactionQuery26' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.inToolType"
                             id="inToolType" name="inToolType" autocomplete="off">
 
@@ -371,7 +371,7 @@
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].OUT_TOOL_TYPE}}">{{vari[0].OUT_TOOL_TYPE}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().OUT_TOOL_TYPE}}">{{lang().OUT_TOOL_TYPE}}</label>
                         <input id='assetTransactionQuery27' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.outToolType"
                             id="outToolType" name="outToolType" autocomplete="off">
 
@@ -383,10 +383,10 @@
     <div class="row">
         <div class="col-md-12">
             <fieldset class="scheduler-border form-group">
-                <legend class="scheduler-border" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().CUSTOMER}}">{{lang().CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().CUSTOMER}}">{{lang().CUSTOMER}}</label>
                         <input id='assetTransactionQuery28' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.customer"
                             [disabled]="userData.restrictCustomer || domain.screenIsViewOnly" name="none" autocomplete="off"><span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
@@ -396,37 +396,37 @@
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].OWNING_CONTRACT}}">{{vari[0].OWNING_CONTRACT}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().OWNING_CONTRACT}}">{{lang().OWNING_CONTRACT}}</label>
                         <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.owningContract" id="owningContract" name="owningContract" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].RECEIVING_DOCUMENT}}">{{vari[0].RECEIVING_DOCUMENT}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().RECEIVING_DOCUMENT}}">{{lang().RECEIVING_DOCUMENT}}</label>
                         <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.receivingDoc" id="receivingDoc" name="receivingDoc" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().AUTHORIZING_DOCUMENT_NUMBER}}">{{lang().AUTHORIZING_DOCUMENT_NUMBER}}</label>
                         <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.authDoc" id="authDoc" name="authDoc" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].UID_HEADER_SERIAL_NO}}">{{vari[0].UID_HEADER_SERIAL_NO}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().UID_HEADER_SERIAL_NO}}">{{lang().UID_HEADER_SERIAL_NO}}</label>
                         <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.headerSNo" id="headerSNo" name="headerSNo" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}">{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().DATE_OF_AUTHORIZING_DOCUMENT}}">{{lang().DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                         <input type="date" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.dtAuthDoc" id="dtAuthDoc">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_CONTRACT_POSTED}}">{{vari[0].DATE_CONTRACT_POSTED}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().DATE_CONTRACT_POSTED}}">{{lang().DATE_CONTRACT_POSTED}}</label>
                         <input type="date" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.dtContractPosted" id="dtContractPosted">
                     </div>
                 </div>
@@ -435,19 +435,19 @@
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]="vari[0]" ></tip-asset-number-find-form>
-<tip-tool-type-find-form [lang]="vari[0]"></tip-tool-type-find-form>
-<tip-login-id-find-form [lang]="vari[0]" ></tip-login-id-find-form>
-<tip-stock-room-loc-find-form [lang]="vari[0]" ></tip-stock-room-loc-find-form>
-<tip-project-find-form [lang]="vari[0]" ></tip-project-find-form>
-<tip-contract-find-form [lang]="vari[0]" ></tip-contract-find-form>
-<tip-factory-find-form [lang]="vari[0]" ></tip-factory-find-form>
-<tip-work-center-find-form [lang]="vari[0]" ></tip-work-center-find-form>
-<tip-location-find-form [lang]="vari[0]" ></tip-location-find-form>
-<tip-supplier-find-form [lang]="vari[0]" ></tip-supplier-find-form>
-<tip-program-find-form [lang]="vari[0]" ></tip-program-find-form>
-<tip-customer-find-form [lang]="vari[0]" ></tip-customer-find-form>
-<tip-stock-room-find-form [lang]="vari[0]" ></tip-stock-room-find-form>
+<tip-asset-number-find-form [lang]="lang()" ></tip-asset-number-find-form>
+<tip-tool-type-find-form [lang]="lang()"></tip-tool-type-find-form>
+<tip-login-id-find-form [lang]="lang()" ></tip-login-id-find-form>
+<tip-stock-room-loc-find-form [lang]="lang()" ></tip-stock-room-loc-find-form>
+<tip-project-find-form [lang]="lang()" ></tip-project-find-form>
+<tip-contract-find-form [lang]="lang()" ></tip-contract-find-form>
+<tip-factory-find-form [lang]="lang()" ></tip-factory-find-form>
+<tip-work-center-find-form [lang]="lang()" ></tip-work-center-find-form>
+<tip-location-find-form [lang]="lang()" ></tip-location-find-form>
+<tip-supplier-find-form [lang]="lang()" ></tip-supplier-find-form>
+<tip-program-find-form [lang]="lang()" ></tip-program-find-form>
+<tip-customer-find-form [lang]="lang()" ></tip-customer-find-form>
+<tip-stock-room-find-form [lang]="lang()" ></tip-stock-room-find-form>
 <div class="modal" id="warningMessAssetTransactionQuery" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -455,7 +455,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='assetTransactionQueryButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='assetTransactionQueryButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

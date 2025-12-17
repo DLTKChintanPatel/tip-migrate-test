@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, QueryList, ViewChildren } from "@angular/core";
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, QueryList, ViewChildren} from "@angular/core";
 import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
@@ -118,7 +118,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-
     @ViewChild('keyWordDmGrid') keyWordDmGrid: GridComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -255,9 +254,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.domain.updateDmType = this.updateDMType.bind(this);
         this.domain.openZoomMemoForm = this.openZoomMemoForm.bind(this);
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
         this.subscribeToEventQueueService(this.domain, "DM_PROCESS_SAVE", () => {
             this.process();
         });
@@ -345,9 +341,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 	setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "dmTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
-        GridHelper.updateGridColumns(this.keyWordDmGrid, this.getSerialAssignGridColumns(this.vari[0]));
+        GridHelper.updateGridColumns(this.keyWordDmGrid, this.getSerialAssignGridColumns(this.lang()));
     }
 
     activate(): void {
@@ -553,8 +549,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     locateCode:     self.domain.dmData.dmRecord.location,
                     appliesToDm:    'T',
                     businessUnit:   self.userData.businessUnit,
-                    queryLbu:       false,
-                }
+                    queryLbu:       false}
                 self.dmParentDocumentService.getLocationFactoryRelList(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = self.getVariMessage(data.message);
@@ -703,7 +698,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.domain.dmData.dmRecord.keywordsUpdated = true;
             this.recordEdited();
         } else {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -742,7 +737,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     getKeywordDmGridConfig(): TipGridConfig<DmDocumentToKeyword> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.keywordDmGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig.columns = this.getSerialAssignGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -760,8 +755,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
-        };
+            "allowUpdating": true};
         gridConfig.height = 300;
         gridConfig.paging = {
             "pageSize": 10
@@ -878,8 +872,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                             ...this.domain.dmData.dmRecord,
                                             'dmrsn': params.uploadedAttachment.dmrsn
                                         },
-                                        'businessUnit': this.userData.businessUnit,
-                                    };
+                                        'businessUnit': this.userData.businessUnit};
                                     this.tipSharedService.angularDataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
                                 }
                                 if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
@@ -1042,7 +1035,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     useSecuredFileSystemAccess(): boolean {
-        return (this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
+        return (this.lang().ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
     }
 
     checkInLegacy(fileSelected: boolean): void {
@@ -1216,8 +1209,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
             "useDmDocument": true,
             "_csrf":         this.domain.dmData.dmRecord._csrf,
-            "checkForCustomerRelation": true,
-        };
+            "checkForCustomerRelation": true};
         return this.tipDownloadFileComponent.downloadFileAsDataFromServer(
             {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams}).then(data => {
             if (data) {
@@ -1311,8 +1303,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.domain.dmData.dmRecord.businessUnit,
             "loginId":      this.userData.loginId,
-            "unCheckOut":   true,
-        };
+            "unCheckOut":   true};
         return firstValueFrom(this.dmParentDocumentService.checkInCheckOutDmDocument(params)).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -1366,8 +1357,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "businessUnit": this.domain.dmData.dmRecord.businessUnit,
             "loginId":      this.userData.loginId,
-            "unCheckOut":   true,
-        };
+            "unCheckOut":   true};
         return firstValueFrom(this.dmParentDocumentService.checkInCheckOutDmDocument(params)).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -1421,7 +1411,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     checkOutPrepareLegacy(confirm: boolean = false): void {
         if (!confirm && !this.domain.doNotWarnOnCheckout) {
-            this.warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
+            this.warningMessage = this.lang().DM_DOCUMENT_CHECK_OUT_WARNING;
             showModal("#warningMessYesNoCheckout");
         } else {
             hideModal("#warningMessYesNoCheckout");
@@ -1440,7 +1430,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.fileParams = {
             "multi":     false,
             "nameMatch": this.domain.dmData.dmRecord.filename,
-            "nameError": this.vari[0].CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC
+            "nameError": this.lang().CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC
         };
         this.fileForm.loadComponent().then(element => element.openFileForm());
     }
@@ -1525,7 +1515,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     agingCommentClickOk(): void {
         if (!this.agingCommentModel) {
             hideModal("#agingMess");
-            let warningMessage = this.vari[0].ENTER_FILE_STATUS_COMMENT;
+            let warningMessage = this.lang().ENTER_FILE_STATUS_COMMENT;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.OK) {
@@ -1635,11 +1625,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     getTreeListGridConfig(): TipTreeListConfig<DocumentFamilyTreeView> {
         let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig['columns'] = this.getIndentureGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getIndentureGridColumns(this.lang());
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] = {
-            "dataSource": 'vm.results',
-        };
+            "dataSource": 'vm.results'};
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
@@ -1745,8 +1734,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "caption":      lang["BUSINESS_UNIT"],
                 "dataType":     'string',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-            }
+                "cssClass":     'readonly'}
 
         ];
         return columns;
@@ -1757,8 +1745,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             {
                 "dataField": "dmsn",
                 "caption":   lang["DOC_NUM"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "docRev",
                 "caption":   lang["DM_REVISION"],
@@ -1771,23 +1758,19 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             {
                 "dataField": "dmStatus",
                 "caption":   lang["DOC_STATUS"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "docTitle",
                 "caption":   lang["DOC_TITLE"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "filename",
                 "caption":   lang["DOCUMENT"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "ownedByParent",
                 "caption":   lang["OWNED_BY_PARENT"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField":          "docSuperseded",
                 "caption":            lang["DOC_SUPERESED"],
@@ -1796,33 +1779,27 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
                     return cellvalue;
-                },
-            },
+                }},
             {
                 "dataField": "documentRevision",
                 "caption":   lang["DOCUMENT_REVISION"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "dmCategory",
                 "caption":   lang["DM_CATEGORY_CODE"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "dmTypeCode",
                 "caption":   lang["DM_TYPE_CODE"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "dmReferenceDoc",
                 "caption":   lang["REFERENCE_DOCUMENT"],
-                "alignment": "center",
-            },
+                "alignment": "center"},
             {
                 "dataField": "documentIdentifier",
                 "caption":   lang["IDENTIFIER"],
-                "alignment": "center",
-            }
+                "alignment": "center"}
         ];
         return columns;
     }
@@ -1958,7 +1935,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                 } else if (data.isLocked && this.domain.lockedByOther) {
                                     this.setScreenViewOnly();
                                     if (data.lockedBy != this.userData.loginId) {
-                                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                         this.showWarningMessage(warningMessage);
                                     }
                                 } else {
@@ -2305,8 +2282,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
         if (loginId) {
             let params: NcBaseDTO = {
-                "loginId": loginId,
-            };
+                "loginId": loginId};
             return firstValueFrom(this.dmParentDocumentService.validateLoginId(params, true)).then(result => {
                 return result.message == null;
             });
@@ -2321,8 +2297,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         }
         if (loginId) {
             let params: NcBaseDTO = {
-                "loginId": loginId,
-            };
+                "loginId": loginId};
             return firstValueFrom(this.dmParentDocumentService.validateAssignToData(params, true)).then(result => {
                 return result.message == null;
             });
@@ -2337,32 +2312,32 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             let errorMsg = "";
             let str = "" ;
             if (this.lookUpUIElementById.get("docTitle").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
-                str = this.vari[0].ENTER_VALID_VARIABLE;
-                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("docTitle").displayLabelID]) + '\n';
+                str = this.lang().ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("docTitle").displayLabelID]) + '\n';
                 this.lookUpUIElementById.get("docTitle").drawRedBorder = true;
                 isValid = false;
             } else {
                 this.lookUpUIElementById.get("docTitle").drawRedBorder = false;
             }
             if (this.lookUpUIElementById.get("documentIdentifier").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)) {
-                str = this.vari[0].ENTER_VALID_VARIABLE;
-                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("documentIdentifier").displayLabelID]) + '\n';
+                str = this.lang().ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("documentIdentifier").displayLabelID]) + '\n';
                 this.lookUpUIElementById.get("documentIdentifier").drawRedBorder = true;
                 isValid = false;
             } else {
                 this.lookUpUIElementById.get("documentIdentifier").drawRedBorder = false;
             }
             if (this.lookUpUIElementById.get("dmReferenceDoc").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)) {
-                str = this.vari[0].ENTER_VALID_VARIABLE;
-                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("dmReferenceDoc").displayLabelID]) + '\n';
+                str = this.lang().ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("dmReferenceDoc").displayLabelID]) + '\n';
                 this.lookUpUIElementById.get("dmReferenceDoc").drawRedBorder = true;
                 isValid = false;
             } else {
                 this.lookUpUIElementById.get("dmReferenceDoc").drawRedBorder = false;
             }
             if (this.lookUpUIElementById.get("documentRevision").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)) {
-                str = this.vari[0].ENTER_VALID_VARIABLE;
-                errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("documentRevision").displayLabelID]) + '\n';
+                str = this.lang().ENTER_VALID_VARIABLE;
+                errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("documentRevision").displayLabelID]) + '\n';
                 this.lookUpUIElementById.get("documentRevision").drawRedBorder = true;
                 isValid = false;
             } else {
@@ -2370,8 +2345,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             this.validateLoginId(this.domain.dmData.dmRecord.docAuthor, "docAuthor").then(success => {
                 if (!success) {
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("docAuthor").displayLabelID]) + '\n';
+                    str = this.lang().ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("docAuthor").displayLabelID]) + '\n';
                     this.lookUpUIElementById.get("docAuthor").drawRedBorder = true;
                     isValid = false;
                 } else {
@@ -2379,48 +2354,48 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 }
                 this.validateAssignTo(this.domain.dmData.dmRecord.owner, "owner").then(success => {
                     if (!success) {
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("owner").displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("owner").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("owner").drawRedBorder = true;
                         isValid = false;
                     } else {
                         this.lookUpUIElementById.get("owner").drawRedBorder = false;
                     }
                     if (this.lookUpUIElementById.get("dmCategory").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)) {
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("dmCategory").displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("dmCategory").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("dmCategory").drawRedBorder = true;
                         isValid = false;
                     } else {
                         this.lookUpUIElementById.get("dmCategory").drawRedBorder = false;
                     }
                     if (this.lookUpUIElementById.get("factoryCode").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)) {
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("factoryCode").displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("factoryCode").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("factoryCode").drawRedBorder = true;
                         isValid = false;
                     } else {
                         this.lookUpUIElementById.get("factoryCode").drawRedBorder = false;
                     }
                     if (this.lookUpUIElementById.get("contract").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.contract)) {
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("contract").displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("contract").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("contract").drawRedBorder = true;
                         isValid = false;
                     } else {
                         this.lookUpUIElementById.get("contract").drawRedBorder = false;
                     }
                     if (this.lookUpUIElementById.get("project").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.project)) {
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("project").displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("project").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("project").drawRedBorder = true;
                         isValid = false;
                     } else {
                         this.lookUpUIElementById.get("project").drawRedBorder = false;
                     }
                     if (this.lookUpUIElementById.get("programCode").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.programCode)) {
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get("programCode").displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get("programCode").displayLabelID]) + '\n';
                         this.lookUpUIElementById.get("programCode").drawRedBorder = true;
                         isValid = false;
                         this.focusId = "programCode";
@@ -3192,7 +3167,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     relinkClick(): void {
-        let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
+        let warningMessage = this.lang().DOCUMENT_RE_LINK_WARN;
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES || response == MESSAGE_DIALOG_BOX.NO) {
@@ -3263,7 +3238,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         if (this.stateName != this.goingToStateWithoutSaving) {
-                            let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                            let warningMessage = this.lang().WARN_ON_NAVIGATION;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == MESSAGE_DIALOG_BOX.YES) {

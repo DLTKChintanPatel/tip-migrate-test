@@ -537,7 +537,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     getApprovalsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeApprovalsGridContainer);
-        gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
             "mode": this.fmePwadmin.alwApprGroupAdd == 'T' ? 'multiple' : 'none'

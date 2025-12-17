@@ -52,7 +52,6 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService;
     userData: any;
-    vari: any;
     partNumberMRUValues: any;
     manufacturingPlanListGridData: any[];
     mdManufacturingPlanAuditTrailListGridContainer: string;
@@ -102,7 +101,6 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.mdManufacturingPlanFormViewService = mdManufacturingPlanFormViewService;
        
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.currentSelectedRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified, true);
        
@@ -323,7 +321,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             if (ManufacturingPlanCommentsRequestDto.mtsn != null && ManufacturingPlanCommentsRequestDto.mtsn != 0) {
                 this.mdManufacturingPlanFormViewService.getMemoText(ManufacturingPlanCommentsRequestDto).subscribe(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;
@@ -378,8 +376,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     getListGridConfigs(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.summaryChangeGridContainer); //Load default config from Grid Component
-        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-        gridConfig.columns = this.getListGridColumns(this.vari ? this.vari[0] : {});
+        //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 200;
         gridConfig.wordWrapEnabled = true;
@@ -545,7 +543,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             case "stateChange":
                 super.cleanup()
                 if (this.domain.recordEdited &&  transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -630,7 +628,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     listAuditTrailGetGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.mdManufacturingPlanAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanFormViewService.getAuditTrailListGridColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanFormViewService.getAuditTrailListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'virtual'
         };

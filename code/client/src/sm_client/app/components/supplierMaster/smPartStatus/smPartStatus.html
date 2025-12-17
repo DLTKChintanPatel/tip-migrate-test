@@ -10,10 +10,10 @@
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <span [hidden]="isSmPartStatusViewOnly">
-                    <button id='smPartStatusButton3' class="btn btn-default" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" [hidden]="isSmPartStatusViewOnly" [disabled]="!multipleSelection || domain.dataEdited" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vari[0].MASS_UPDATE }}</div></button>
+                    <button id='smPartStatusButton3' class="btn btn-default" title="{{lang().MASS_UPDATE }}" attr.title="{{lang().MASS_UPDATE }}" [hidden]="isSmPartStatusViewOnly" [disabled]="!multipleSelection || domain.dataEdited" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{lang().MASS_UPDATE }}</div></button>
                     <label>
-                        <input type="checkbox" id="multipleSelection" [hidden]="isSmPartStatusViewOnly" (change)="toggleSelection()" [(ngModel)]="multipleSelection" (focus)="helpModalListener(vari[0].MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
-                        {{vari[0].MULTIPLE_SELECTIONS}}
+                        <input type="checkbox" id="multipleSelection" [hidden]="isSmPartStatusViewOnly" (change)="toggleSelection()" [(ngModel)]="multipleSelection" (focus)="helpModalListener(lang().MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
+                        {{lang().MULTIPLE_SELECTIONS}}
                     </label>
 				</span>
             </div>
@@ -24,7 +24,7 @@
             [stateGenericName]="smPartStatusGenericName"
             [gridHelper]="smPartStatusGridHelper"
             [results]="smPartStatusGridData"
-            [lang]="vari[0]"
+            [lang]="lang()"
             [templates]="[
                 {templateName: 'whoModifiedViewTemplate', template: whoModifiedViewTemplate},
             ]">
@@ -46,18 +46,18 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="multiStatus" >{{vari[0].STATUS}}</label><span class="required">*</span>
+                        <label for="multiStatus" >{{lang().STATUS}}</label><span class="required">*</span>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="multiStatus" [(ngModel)]="multiStatus" (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:1')">
+                        <select class="input-sm" id="multiStatus" [(ngModel)]="multiStatus" (focus)="helpModalListener(lang().STATUS, 'Status_Code', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:1')">
                             <option *ngFor="let rec of supplierStatusList" [ngValue]="rec.supplierStatus">{{rec.supplierStatus}}</option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" (click)="massUpdate()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-                <button id='smPartStatusButton5' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
+                <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" (click)="massUpdate()" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
+                <button id='smPartStatusButton5' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{lang().CANCEL }}"><div class="fixed-length" style="width: 60px;">{{lang().CANCEL }} </div></button>
             </div>
         </div>
     </div>
@@ -68,38 +68,38 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;width: 1150px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" attr.title="{{vari[0].FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}">
+                <h5 class="modal-title" attr.title="{{lang().FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}">
                     <div class="fixed-length">
-                        {{ isPartStatusDeleting ? vari[0].PART_NUMBER_DELETION_SUPPLIER_ASSOCIATION_REMOVED : vari[0].FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER }}
+                        {{ isPartStatusDeleting ? lang().PART_NUMBER_DELETION_SUPPLIER_ASSOCIATION_REMOVED : lang().FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER }}
                         <div *ngIf="isPartStatusDeleting">
-                            {{ vari[0].SELECT_OK_CANCEL_PART_NUMBER_DELETION }}
+                            {{ lang().SELECT_OK_CANCEL_PART_NUMBER_DELETION }}
                         </div>
                     </div>
                 </h5>
             </div>
             <div class="modal-body">
                 <div>
-                    {{isPartStatusDeleting ? vari[0].DOCUMENT_LIST_PART_NUMBER_ASSOCIATION_DELETED : vari[0].DOCUMENT_LIST}}
+                    {{isPartStatusDeleting ? lang().DOCUMENT_LIST_PART_NUMBER_ASSOCIATION_DELETED : lang().DOCUMENT_LIST}}
                 </div>
                 <tip-grid #dmDocumentGrid
                     [gridContainer]="dmDocumentGridContainer"
                     [gridConfig]="dmDocumentGridConfig"
                     [stateGenericName]="dmDocumentGridGenericName"
                     [results]="dmDocumentGridData"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                 ></tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="dmDocumentModalOkClicked()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                <button id='smPartStatusButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}" (click)="dmDocumentModalOkClicked()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK}}</div>
                 </button>
-                <button id='smPartStatusButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
-                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                <button id='smPartStatusButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
+                    <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

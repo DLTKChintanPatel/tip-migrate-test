@@ -78,7 +78,6 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingQueryService = mdRoutingQueryService;
-        this.vari = this.angularDataService.returnLanguage();
         this.queryData = {};
         this.queryRouteType = {};
         this.active = true;
@@ -86,10 +85,6 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
         this.mdRoutingComponent = mdRoutingComponent;
        // this.findFormLoaded = {};
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
-
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.isBUOracleERPIntegrated = data;

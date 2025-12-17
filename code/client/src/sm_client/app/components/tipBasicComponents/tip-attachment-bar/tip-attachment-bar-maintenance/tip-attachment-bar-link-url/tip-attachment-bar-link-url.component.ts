@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild , input} from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
@@ -28,7 +28,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   modalRef: BsModalRef<unknown>;
   restoreTabIndex: Function;
 
-  @Input() vari: any[];
+  lang = input<any>();
   @Input() forFileUrl?: boolean;
   @Input() settings?: TipAttachmentSettings;
   @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
@@ -81,7 +81,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
 
   linkUrlChecks(): void {
     if (this.url.indexOf(FILE_URL_PREFIX) === 0) {
-      this.messageDialogService.show(this.vari[0].ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].WARNING);
+      this.messageDialogService.show(this.lang().ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS, this.enums.MESSAGE_DIALOG_BOX.OK, this.lang().WARNING);
       return;
     }
     this.linkCommonChecks(this.url);
@@ -106,7 +106,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       "attachment": "",
       "proprietary": "F"
     };
-    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari)
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.lang())
       .then((proprietary: string) => {
         params.proprietary = proprietary;
         this.linkUrl(params);
@@ -124,7 +124,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       })
       .catch(err => {
         let message = err.message ? err.message : err;
-        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
+        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.lang().ERROR + ":")
         console.log(err);
       })
     this.allPromisesUsedForSave.push(promise);

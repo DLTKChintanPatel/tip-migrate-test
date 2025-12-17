@@ -1,16 +1,18 @@
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
+import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
-import CustomStore from "devextreme/data/custom_store";
+import CustomStore from "devextreme/data/custom_store"
 import dxSelectBox from "devextreme/ui/select_box";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import * as lodash from 'lodash';
+import lodash from 'lodash'
 import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { Subscription } from 'rxjs';
+import { computed } from '@angular/core';
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];
@@ -27,7 +29,7 @@ export type CommonToolbarConfig = {
 export class TipDxListHelper {
     container: string;
     genericConfigName: string;
-    lang: any;
+    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     configList: any[];
     configListMap: Map<number, any>;
     userData: any;
@@ -37,7 +39,7 @@ export class TipDxListHelper {
     instance: dxDataGrid | dxTreeList | dxPivotGrid;
     warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
-    
+
     // MEMORY LEAK FIX: Track all subscriptions for proper cleanup
     private subscriptions: Subscription[] = [];
     // Track custom stores to dispose them properly
@@ -47,10 +49,6 @@ export class TipDxListHelper {
         this.container = container;
         this.genericConfigName = genericConfigName;
         this.instance = instance;
-        const vari = angularDataService.returnLanguage();
-        if(vari) {
-            this.lang = vari[0];
-        }
         this.configList = [];
         this.configListMap = new Map();
         this.userData = angularDataService.getUser() ? angularDataService.getUser().getUserData() : null;
@@ -141,7 +139,7 @@ export class TipDxListHelper {
                 "location": "after",
                 "widget": "dxButton",
                 "options": {
-                    "hint": this.lang.DELETE_GRID_CONFIG,
+                    "hint": this.lang()?.DELETE_GRID_CONFIG,
                     "icon": "trash",
                     "onClick": (e) => {
                         this.onGridConfigDeleteClick(false, gridColumns);
@@ -151,7 +149,7 @@ export class TipDxListHelper {
                 "location": "after",
                 "widget": "dxButton",
                 "options": {
-                    "hint": this.lang.SAVE_GRID_CONFIG,
+                    "hint": this.lang()?.SAVE_GRID_CONFIG,
                     "icon": "save",
                     "onClick": (e) => {
                         this.handleGridConfigSaveClick();
@@ -179,7 +177,7 @@ export class TipDxListHelper {
                 "location": "after",
                 "widget": "dxButton",
                 "options": {
-                    "hint": this.lang.CLEAR_FILTERS,
+                    "hint": this.lang()?.CLEAR_FILTERS,
                     "icon": "clearformat",
                     "onClick": () => {
                         if(!(this.instance instanceof dxPivotGrid)) {
@@ -192,7 +190,8 @@ export class TipDxListHelper {
             },
             "addRowButton",
             "exportButton",
-            "columnChooserButton"];
+            "columnChooserButton",
+        ];
         return {
             items: toolbar
         }
@@ -227,14 +226,14 @@ export class TipDxListHelper {
             && this.configList.length > 0
             && this.selectedLayoutConfig
             && this.selectedLayoutConfig.configPk) {
-            this.warningMessage = this.lang.DELETE_CONFIG_WARN;
+            this.warningMessage = this.lang()?.DELETE_CONFIG_WARN;
             showModal('#' + this.container + 'DeletePrompt');
             this.selectedGridColumnsWithOriginalOrder = gridColumns;
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk && !this.selectedLayoutConfig.canEdit && this.configList.length > 0) {
-            // TODO: Fix hlog usage - $log.warn('You can not delete this public config.');
-            this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
+            $log.warn('You can not delete this public config.');
+            this.warningMessage = this.lang()?.CAN_NOT_DELETE_WARN;
             showModal('#' + this.container + 'Warn');
             return;
         }
@@ -400,12 +399,12 @@ export class TipDxListHelper {
         for (let [config] of this.configListMap) {
             if (this.configListMap.get(config).configName === this.selectedLayoutConfig.configName) {
                 if (!confirm) {
-                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
+                    this.warningMessage = this.lang()?.CONFIG_OVERWRITE_WARN;
                     showModal('#' + this.container + 'SavePrompt');
                     return;
                 } else {
                     if (!this.configListMap.get(config).canEdit) {
-                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
+                        this.warningMessage = this.lang()?.CAN_NOT_CHANGE_WARN;
                         showModal('#' + this.container + 'Warn');
                         return;
                     } else {
@@ -428,7 +427,7 @@ export class TipDxListHelper {
             }
         }
         if (this.selectedLayoutConfig.isPublic && securityGroups.length == 0) {
-            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
+            this.warningMessage = this.lang()?.SELECT_SECURITY_GROUP;
             showModal('#' + this.container + 'Warn');
             return;
         }
@@ -474,6 +473,7 @@ export class TipDxListHelper {
             }
         });
     }
+    
 
     static getColumnIndex ( columns, dataIndex ) {
         for ( let i = 0; i < columns.length; i++ ) {

@@ -46,7 +46,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     navigationService: NavigationService;
     newRiClauseRecord: any;
     recordSignal = signal<any>({});
-    [];
+
     readOnlySignal = signal<boolean>(false);
 
     clauseEdited: boolean;

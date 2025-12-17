@@ -34,7 +34,7 @@ export class CaTypeRelReportTypeService implements RelationTabServiceInterface {
     }
 
     getGridColumns(self) {
-        let lang = self.vari[0];
+        let lang = self.lang();
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'caTypeRelReportTypeGrid1',

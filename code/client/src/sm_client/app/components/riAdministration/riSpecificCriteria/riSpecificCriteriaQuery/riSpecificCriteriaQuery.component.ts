@@ -49,7 +49,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 })
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -91,7 +90,6 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = riSpecificCriteriaDomain;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -143,7 +141,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riSpecificCriteriaList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.riSpecCritList;

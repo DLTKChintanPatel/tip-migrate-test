@@ -37,7 +37,6 @@ export class StandardClosureFormView extends BaseComponentController implements 
     domain: StandardClosureDomain;
     navigationService: NavigationService;
     record: GStandardClosure;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
@@ -189,7 +188,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
     validationCheck() {
         if (!this.record.shortDesc || !this.record.shortDesc.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_STANDARD_CLOSURE_DESCRIPTION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_STANDARD_CLOSURE_DESCRIPTION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('shortDesc');
             });
             return true;
@@ -210,8 +209,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateStandardClosure: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().STANDARD_CLOSURE);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
@@ -234,7 +233,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
             this.standardClosureFormViewService.getMemo( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(data?.memoHtml);
@@ -265,7 +264,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

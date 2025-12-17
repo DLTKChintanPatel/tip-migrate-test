@@ -135,7 +135,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdSupplierAccessGridContainer);
-        gridConfig.columns = this.loginIdSupplierAccessService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdSupplierAccessService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -161,7 +161,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                     dataGrid.addColumn({
                         "alignment":    'center',
                         "dataField":    'siteCode',
-                        "caption":      this.vari[0].SITE_CODE,
+                        "caption":      this.lang().SITE_CODE,
                         "visibleIndex": 3,
                         "allowEditing": false
                     });
@@ -310,7 +310,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
         if (deletedSupplierAccess.isDefault === "T") {
             if (this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length > 1) {
-                let warningMessage = this.vari[0].DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST;
+                let warningMessage = this.lang().DEFAULT_SUPPLIER_DELETE_WARNING_WHEN_MULTIPLE_SUPPLIER_EXIST;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -350,7 +350,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             const isFirst = this.loginIdSupplierAccessGridData && this.loginIdSupplierAccessGridData.length;
 
             if (isDuplicate) {
-                let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_LOGIN;
+                let warningMessage = this.lang().DUPLICATE_SUPPLIER_FOR_LOGIN;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data && data.supplierNumber) {
@@ -388,7 +388,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.supplierHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdSupplierAccessService.getHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdSupplierAccessService.getHistoryGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.supplierHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.supplierHistoryGridHelper.getToolBarConfig(gridConfig.columns);
@@ -402,7 +402,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 dataGrid.addColumn({
                     "alignment":    'center',
                     "dataField":    'siteCode',
-                    "caption":      this.vari[0].SITE_CODE,
+                    "caption":      this.lang().SITE_CODE,
                     "visibleIndex": 4
                 });
             }
@@ -433,7 +433,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     getAllBusinessUnitsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdSupplierAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdSupplierAccessService.getAllBusinessUnitsGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.allBusinessUnitsGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.allBusinessUnitsGridHelper.getToolBarConfig(gridConfig.columns);
@@ -447,7 +447,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 dataGrid.addColumn({
                     "alignment":    'center',
                     "dataField":    'siteCode',
-                    "caption":      this.vari[0].SITE_CODE,
+                    "caption":      this.lang().SITE_CODE,
                     "visibleIndex": 4
                 });
             }
@@ -465,7 +465,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                message = this.vari[0][message] ? this.vari[0][message] : message;
+                message = this.lang()[message] ? this.lang()[message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.loginIdSupplierAccessBusinessUnitList) {

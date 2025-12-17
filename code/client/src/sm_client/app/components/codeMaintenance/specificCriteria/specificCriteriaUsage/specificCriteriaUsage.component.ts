@@ -70,7 +70,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
             };
             this.specificCriteriaUsageService.getIpCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.specificCriteriaUsage = data.criteriaUsageList;
@@ -81,7 +81,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
 
     getSpecificCriteriaUsageGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificCriteriaUsageGridContainer);
-        gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.vari[0] );
+        gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.lang() );
         gridConfig.editing = {
             mode:           'cell',
             allowUpdating:  false

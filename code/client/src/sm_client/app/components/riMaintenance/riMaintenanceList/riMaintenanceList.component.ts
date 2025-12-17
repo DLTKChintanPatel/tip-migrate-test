@@ -187,7 +187,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMaintenanceGridContainer);
-        gridConfig.columns = this.riMaintenanceListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.riMaintenanceListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -221,7 +221,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         };
         gridConfig.stateStoring = this.riMaintenanceListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.riMaintenanceListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshList.bind(this)));
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
@@ -300,11 +300,11 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.riMaintenanceListService.getListGridColumns(this.vari[0]);
+        let columns = this.riMaintenanceListService.getListGridColumns(this.lang());
 
         this.updateCustomColumnNames();
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.riMaintenanceListData, columns, [ 'RI_TRANSACT_SN' ]);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.riMaintenanceListData, columns, [ 'RI_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }

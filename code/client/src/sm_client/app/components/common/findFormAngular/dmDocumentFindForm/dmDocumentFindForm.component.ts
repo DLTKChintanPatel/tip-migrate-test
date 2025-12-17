@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,7 +45,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class DmDocumentFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() findFillInTemplates: boolean = false;
     @Input() moduleType: string = "";
     @Output() onOkClicked= new EventEmitter<any[]>();
@@ -154,132 +154,132 @@ export class DmDocumentFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'dmsn',
-                caption:   this.lang.DM_NUMBER
+                caption:   this.lang()?.DM_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'docTitle',
-                caption:   this.lang.TITLE
+                caption:   this.lang()?.TITLE
             },
             {
                 alignment: 'center',
                 dataField: 'documentIdentifier',
-                caption:   this.lang.IDENTIFIER
+                caption:   this.lang()?.IDENTIFIER
             },
             {
                 alignment: 'center',
                 dataField: 'releasedFileName',
-                caption:   this.lang.DOCUMENT
+                caption:   this.lang()?.DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'parentDocument',
-                caption:   this.lang.PARENT_DOCUMENT
+                caption:   this.lang()?.PARENT_DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'documentRevision',
-                caption:   this.lang.DOCUMENT_REVISION
+                caption:   this.lang()?.DOCUMENT_REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'dmTypeCode',
-                caption:   this.lang.DM_TYPE
+                caption:   this.lang()?.DM_TYPE
             },
             {
                 alignment: 'center',
                 dataField: 'dmCategory',
-                caption:   this.lang.DM_CATEGORY_CODE
+                caption:   this.lang()?.DM_CATEGORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'dmReferenceDoc',
-                caption:   this.lang.REFERENCE_DOCUMENT
+                caption:   this.lang()?.REFERENCE_DOCUMENT
             },
             {
                 alignment: 'center',
                 dataField: 'whoResp',
-                caption:   this.lang.ASSIGNED_TO
+                caption:   this.lang()?.ASSIGNED_TO
             },
             {
                 alignment: 'center',
                 dataField: 'docAuthor',
-                caption:   this.lang.AUTHOR
+                caption:   this.lang()?.AUTHOR
             },
             {
                 alignment: 'center',
                 dataField: 'owner',
-                caption:   this.lang.OWNER
+                caption:   this.lang()?.OWNER
             },
             {
                 alignment: 'center',
                 dataField: 'deptNumber',
-                caption:   this.lang.DEPARTMENT_NUMBER
+                caption:   this.lang()?.DEPARTMENT_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'dmStatus',
-                caption:   this.lang.STATUS
+                caption:   this.lang()?.STATUS
             },
             {
                 alignment: 'center',
                 dataField: 'docSuperseded',
-                caption:   this.lang.DOC_SUPERESED
+                caption:   this.lang()?.DOC_SUPERESED
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption:   this.lang()?.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'docReviewDate',
-                caption:   this.lang.DOC_REVIEW_DATE
+                caption:   this.lang()?.DOC_REVIEW_DATE
             },
             {
                 alignment: 'center',
                 dataField: 'dateCreate',
-                caption:   this.lang.DATE_CREATED
+                caption:   this.lang()?.DATE_CREATED
             },
             {
                 alignment: 'center',
                 dataField: 'contract',
-                caption:   this.lang.CONTRACT
+                caption:   this.lang()?.CONTRACT
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption:   this.lang.PROJECT
+                caption:   this.lang()?.PROJECT
             },
             {
                 alignment: 'center',
                 dataField: 'priorityRating',
-                caption:   this.lang.PRIORITY_RATING
+                caption:   this.lang()?.PRIORITY_RATING
             },
             {
                 alignment: 'center',
                 dataField: 'dateReleased',
-                caption:   this.lang.DATE_RELEASED
+                caption:   this.lang()?.DATE_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'documentStoredAs',
-                caption:   this.lang.DOCUMENT_RELEASED
+                caption:   this.lang()?.DOCUMENT_RELEASED
             },
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption:   this.lang()?.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   this.lang.LOCATION
+                caption:   this.lang()?.LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption:   this.lang.PROGRAM_CODE
+                caption:   this.lang()?.PROGRAM_CODE
             }
         ];
 
@@ -344,7 +344,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
         this.angularDataService.findDmDocumentList( params ).subscribe( data => {
             if ( data?.message ) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 this.showDmDocumentFindForm = false;
                 this.findDmDocumentQuery = true;
@@ -553,7 +553,7 @@ export class DmDocumentFindFormComponent implements OnInit {
         };
         this.angularDataService.getKeywordList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 let keywordListData = data.gKeywordList;
@@ -574,7 +574,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
         this.angularDataService.getDmCategoryList(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 let dmCategoryListData = data.dmCategoryList;
@@ -590,8 +590,8 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.additionalInfo = additionalInfo;
         this.findFillInTemplates = findFillInTemplates;
         this.loadAuxiliaryData();
-        if(findFillInTemplates) this.modalTitle = this.lang.FIND_DM_TEMPLATE;
-        else this.modalTitle = this.lang.FIND_DM_DOCUMENT;
+        if(findFillInTemplates) this.modalTitle = this.lang()?.FIND_DM_TEMPLATE;
+        else this.modalTitle = this.lang()?.FIND_DM_DOCUMENT;
         this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }

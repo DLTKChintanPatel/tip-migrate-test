@@ -91,7 +91,7 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
 
     getListGridConfig() : TipGridConfig<GSetupDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.globalProductParametersHistoryService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.globalProductParametersHistoryService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dt
 })
 
 export class AssetFamilyFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<AssetFamilyFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: AssetFamilyFindFormType;
@@ -65,12 +65,12 @@ export class AssetFamilyFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   this.lang.ASSET_FAMILY,
+                "caption":   this.lang()?.ASSET_FAMILY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamilyDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             }
     ];
 
@@ -89,7 +89,7 @@ export class AssetFamilyFindFormComponent implements OnInit {
 
         this.angularDataService.getAssetFamilyList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.gtToolFamilyResponseList;

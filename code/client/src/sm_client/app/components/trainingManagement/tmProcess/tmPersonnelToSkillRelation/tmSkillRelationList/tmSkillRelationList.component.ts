@@ -173,15 +173,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             this.tmEmpToSkillHistListGenericName, this.tmEmpToSkillHistListGridComponent.getGridInstance())
         this.getEditorConfigForComments();
         this.getEditorConfigForCommentsAudit();
-        if ( this.vari ) {
-            this.tmSkillRelationListGridConfig = this.listGetGridConfig();
-            this.tmTestResultListGridConfig = this.testResultGetGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.tmSkillRelationListGridConfig = this.listGetGridConfig();
                 this.tmTestResultListGridConfig = this.testResultGetGridConfig();
             });
+        } else {
+            this.tmSkillRelationListGridConfig = this.listGetGridConfig();
+            this.tmTestResultListGridConfig = this.testResultGetGridConfig();
         }
         this.initAttachmentBars();
     }
@@ -249,7 +248,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     listGetGridConfig(): TipGridConfig<SkillRelationRecord> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.vari[0], this.isTmSkillRelationByPersonnelViewOnly() );
+        gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.lang(), this.isTmSkillRelationByPersonnelViewOnly() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -554,7 +553,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     this.gridDataKey.origBusinessUnit = selectedRowData[0].businessUnit;
                     this.dataChanged();
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
+                    let warningMessage = this.lang().DUPLICATE_SKILL_LEVEL_EXIST;
                     warningMessage = warningMessage.replace("%1%", selectedRowData[0].skillLevel);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                         let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
@@ -591,10 +590,10 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                         if (data.message) {
                             let warningMessage = null;
                             if (data.message.includes("Skill Level:")) {
-                                warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
+                                warningMessage = this.lang().PREREQ_SKILL_REQUIRED_OR_EXPIRED;
                                 warningMessage = warningMessage + "\n" + data.message;
                             } else {
-                                warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             }
                             this.showWarningMessage(warningMessage);
                         } else {
@@ -817,7 +816,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                             this.dataChanged();
                         } else {
                             isDuplicateFound = true;
-                            let warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
+                            let warningMessage = this.lang().DUPLICATE_SKILL_LEVEL_EXIST;
                             warningMessage = warningMessage.replace("%1%", selectedRowData[j].skillLevel);
                             this.showWarningMessage(warningMessage);
                         }
@@ -830,7 +829,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     // test grid data
     testResultGetGridConfig(): TipGridConfig<SkillToEmpTestRecord> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tmSkillRelationListService.getTestResultListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tmSkillRelationListService.getTestResultListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
@@ -897,7 +896,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     getEmpToSkillLevelHistoryListGridConfig(): TipGridConfig<GSkillsToEmpHist> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.vari[0], true );
+        gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.lang(), true );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

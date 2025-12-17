@@ -560,7 +560,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.updateDmWhereUsedList();
                     this.prepareCmTaskPlanGridData(isSaveButtonClick);
                     if (data.message){
-                        let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let infoMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
                     }
                     super.unlockCm(this.cmRecord.cmsn);
@@ -745,7 +745,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getCmTaskCodeGridConfig(): TipGridConfig<GTaskCode> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmTaskCodeGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.lang());
         gridConfig.selection = {
             "mode":     "multiple"
         };
@@ -931,7 +931,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getTaskPlanTemplateUpperGridConfig(): TipGridConfig<GTaskPlanTemplateDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.lang());
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.cmTaskTemplateText = '';
@@ -947,7 +947,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getTaskPlanTemplateLowerGridConfig(): TipGridConfig<GTaskPlanTemplateLowerDetailsDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1262,7 +1262,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             "businessUnit":   this.userData.businessUnit
         }
         this.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, params);
+            element.showInfoDrilldown(this.lang().ASSIGNED_TO, params);
         });
     }
 

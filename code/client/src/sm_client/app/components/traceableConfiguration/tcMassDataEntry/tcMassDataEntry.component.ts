@@ -479,7 +479,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
     applyMenuItemAccess () {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_TC_CONFIGURATION;
             this.navigate(['/app/error'], { "data": this.warningMessage });
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
@@ -592,7 +592,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 self.tcMassDataEntryService.getPartData( params ).subscribe( data => {
                     let message = data.message;
                     if ( message ) {
-                        self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                        self.warningMessage = self.lang()[message] ? self.lang()[message] : message;
                        
                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -616,7 +616,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         };
         // gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
         // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
+        //     getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.lang() );
         // };
         return gridConfig;
     }
@@ -647,7 +647,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.tcMassDataEntryService.filterTraceableConfiguration(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 //.element('#warningMessageTcMassDataEntry').modal('show');
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -681,7 +681,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 //    this.domain.massEntryLowerLevelListCanEdit = this.userCanEditLower;
                 //    this.domain.snUpperLevel = this.snUpperLevel;
                 //}
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(this.vari[0]);
+                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(this.lang());
                 // wait to apply filter so all is prepped before we do
                 setTimeout(this.filterChange, 1000, true, this);
                 return Promise.resolve([]);

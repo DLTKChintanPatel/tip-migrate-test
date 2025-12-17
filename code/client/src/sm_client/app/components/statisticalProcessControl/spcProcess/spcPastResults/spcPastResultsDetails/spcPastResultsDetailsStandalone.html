@@ -4,20 +4,20 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px; width: auto; height: auto;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SPC_PAST_RESULTS}}</h5>
+                <h5 class="modal-title text-center">{{lang().SPC_PAST_RESULTS}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row pull-right">
                             <div class="col-sm-1 text-right" *ngIf="showWorkCenter">
-                                <label >{{vari[0].WORK_CENTER}}</label>
+                                <label >{{lang().WORK_CENTER}}</label>
                             </div>
                             <div class="col-sm-3" *ngIf="showWorkCenter" >
                                 <input id='spcPastResultsDetailsStandalone1' type="text" class="form-control"  [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'text-right col-sm-1 ': showWorkCenter, 'text-right col-sm-3': !showWorkCenter}">
-                                <label>{{vari[0].CRITERIA_CODE}}</label>
+                                <label>{{lang().CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
                                 <input id='spcPastResultsDetailsStandalone2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
@@ -27,7 +27,7 @@
                                 <button id='spcPastResultsDetailsStandaloneButton2' class="btn" title="Back" [disabled]="!allowPrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                 <button id='spcPastResultsDetailsStandaloneButton3' class="btn" title="Forward" [disabled]="!allowNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                 <button id='spcPastResultsDetailsStandaloneButton4' class="btn" title="End" [disabled]="!allowLastRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{vari[0].OK}}</button>
+                                <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{lang().OK}}</button>
                             </div>
                         </div>
                     </div>
@@ -46,13 +46,13 @@
                         [adaptiveLayout]="adaptiveLayoutXbarData"
                         [zoomAndPan]="zoomAndPanXbar">
                         <dxo-title
-                        text="{{vari[0].XBAR_CHART}}">
+                        text="{{lang().XBAR_CHART}}">
                         </dxo-title>
                         </dx-chart>
                         <div class="pull-right">
                             <div class="row">
                                 <button type="button" class="btn btn-default" id="xbarSigmaZones" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones
-                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                    ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                                 <button type="button" class="btn btn-default" id="xbarChartExpand" (click)="toggleXbarChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
@@ -70,12 +70,12 @@
                             [barGroupPadding]="0"
                         >
                         <dxo-title
-                        text="{{vari[0].HISTOGRAM_CHART}}">
+                        text="{{lang().HISTOGRAM_CHART}}">
                         </dxo-title>
                         </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <label>{{vari[0].CP}}</label>: {{cpk}} <label>{{vari[0].CPK}}</label>: {{cp}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i
+                                <label>{{lang().CP}}</label>: {{cpk}} <label>{{lang().CPK}}</label>: {{cp}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
@@ -95,7 +95,7 @@
                         <div class="pull-right">
                             <div class="row">
                                 <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones
-                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                    ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                                 <button type="button" class="btn btn-primary" id="xbarChartShrink" (click)="toggleXbarChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
@@ -113,12 +113,12 @@
                             [barGroupPadding]="0"
                             [size]="{height: 650}">
                             <dxo-title
-                            text="{{vari[0].HISTOGRAM_CHART}}">
+                            text="{{lang().HISTOGRAM_CHART}}">
                             </dxo-title>
                         </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <label>{{vari[0].CP}}</label>: {{cpk}} <label>{{vari[0].CPK}}</label>: {{cp}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i
+                                <label>{{lang().CP}}</label>: {{cpk}} <label>{{lang().CPK}}</label>: {{cp}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
@@ -136,13 +136,13 @@
                         [size]="{height: 650}"
                         [zoomAndPan]="zoomAndPanRangeChart">
                         <dxo-title
-                        text="{{vari[0].RANGE_CHART}}">
+                        text="{{lang().RANGE_CHART}}">
                         </dxo-title>
                         </dx-chart>
                         <div class="pull-right">
                             <div class="row">
                                 <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones
-                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                    ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                                 <button type="button" class="btn btn-primary" id="rangeChartShrink" (click)="toggleRangeChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
@@ -161,7 +161,7 @@
                         [size]="{height: 650}"
                         [zoomAndPan]="zoomAndPanRunChart">
                             <dxo-title
-                            text="{{vari[0].RUN_CHART}}">
+                            text="{{lang().RUN_CHART}}">
                             </dxo-title>
                          </dx-chart>
                         <div class="pull-right">
@@ -185,13 +185,13 @@
                         [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeData"
                         [zoomAndPan]="zoomAndPanRangeChart">
                         <dxo-title
-                        text="{{vari[0].RANGE_CHART}}">
+                        text="{{lang().RANGE_CHART}}">
                         </dxo-title>
                         </dx-chart>
                         <div class="pull-right">
                             <div class="row">
                                 <button type="button" class="btn btn-default" id="rangeSigmaZones" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones
-                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                    ? lang().HIDE_SIGMA_ZONES : lang().SHOW_SIGMA_ZONES}}</button>
                                 <button type="button" class="btn btn-default" id="rangeChartExpand" (click)="toggleRangeChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
@@ -209,7 +209,7 @@
                             [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunData"
                             [zoomAndPan]="zoomAndPanRunChart">
                         <dxo-title
-                        text="{{vari[0].RUN_CHART}}">
+                        text="{{lang().RUN_CHART}}">
                         </dxo-title>
                         </dx-chart>
                         <div class="pull-right">
@@ -232,48 +232,48 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button id='spcPastResultsDetailsStandaloneButton5' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsStandaloneButton5' type="button" class="btn btn-default" data-dismiss="modal">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedPointData?.workOrder ? selectedPointData?.workOrder : ''}}
+                        <label>{{lang().WORK_ORDER}}</label>: {{selectedPointData?.workOrder ? selectedPointData?.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedPointData?.operationCode ? selectedPointData?.operationCode : ''}}
+                        <label>{{lang().OPERATION_CODE}}</label>: {{selectedPointData?.operationCode ? selectedPointData?.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedPointData?.partNumber ? selectedPointData?.partNumber : ''}}
+                        <label>{{lang().PART_NUMBER}}</label>: {{selectedPointData?.partNumber ? selectedPointData?.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MACHINE}}</label>: {{selectedPointData?.machine ? selectedPointData?.machine : ''}}
+                        <label>{{lang().MACHINE}}</label>: {{selectedPointData?.machine ? selectedPointData?.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedPointData?.sessionSn ? selectedPointData?.sessionSn : ''}}
+                        <label>{{lang().SESSION_NUMBER}}</label>: {{selectedPointData?.sessionSn ? selectedPointData?.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].REVISION}}</label>: {{selectedPointData?.sessionDate ? selectedPointData?.sessionDate : ''}}
+                        <label>{{lang().REVISION}}</label>: {{selectedPointData?.sessionDate ? selectedPointData?.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedPointData?.employee ? selectedPointData?.employee : ''}}
+                        <label>{{lang().EMPLOYEE}}</label>: {{selectedPointData?.employee ? selectedPointData?.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MEASURE}}</label>: {{selectedPointData?.measure ? selectedPointData?.measure : ''}}
+                        <label>{{lang().MEASURE}}</label>: {{selectedPointData?.measure ? selectedPointData?.measure : ''}}
                     </div>
                 </div>
             </div>
@@ -288,53 +288,53 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button id='spcPastResultsDetailsStandaloneButton6' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsStandaloneButton6' type="button" class="btn btn-default" data-dismiss="modal">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData?.workOrder ? selectedSubgroupData?.workOrder : ''}}
+                        <label>{{lang().WORK_ORDER}}</label>: {{selectedSubgroupData?.workOrder ? selectedSubgroupData?.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData?.operationCode ? selectedSubgroupData?.operationCode : ''}}
+                        <label>{{lang().OPERATION_CODE}}</label>: {{selectedSubgroupData?.operationCode ? selectedSubgroupData?.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData?.partNumber ? selectedSubgroupData?.partNumber : ''}}
+                        <label>{{lang().PART_NUMBER}}</label>: {{selectedSubgroupData?.partNumber ? selectedSubgroupData?.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData?.machine ? selectedSubgroupData?.machine : ''}}
+                        <label>{{lang().MACHINE}}</label>: {{selectedSubgroupData?.machine ? selectedSubgroupData?.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData?.sessionSn ? selectedSubgroupData?.sessionSn : ''}}
+                        <label>{{lang().SESSION_NUMBER}}</label>: {{selectedSubgroupData?.sessionSn ? selectedSubgroupData?.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData?.sessionDate ? selectedSubgroupData?.sessionDate : ''}}
+                        <label>{{lang().REVISION}}</label>: {{selectedSubgroupData?.sessionDate ? selectedSubgroupData?.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData?.employee ? selectedSubgroupData?.employee : ''}}
+                        <label>{{lang().EMPLOYEE}}</label>: {{selectedSubgroupData?.employee ? selectedSubgroupData?.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].XBAR}}</label>: {{selectedSubgroupData?.xbar ? selectedSubgroupData?.xbar : ''}}
+                        <label>{{lang().XBAR}}</label>: {{selectedSubgroupData?.xbar ? selectedSubgroupData?.xbar : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].XBARBAR}}</label>: {{selectedSubgroupData?.xbarBar ? selectedSubgroupData?.xbarBar : ''}}
+                        <label>{{lang().XBARBAR}}</label>: {{selectedSubgroupData?.xbarBar ? selectedSubgroupData?.xbarBar : ''}}
                     </div>
                 </div>
             </div>
@@ -349,53 +349,53 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button id='spcPastResultsDetailsStandaloneButton7' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                            <button id='spcPastResultsDetailsStandaloneButton7' type="button" class="btn btn-default" data-dismiss="modal">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData?.workOrder ? selectedSubgroupData?.workOrder : ''}}
+                        <label>{{lang().WORK_ORDER}}</label>: {{selectedSubgroupData?.workOrder ? selectedSubgroupData?.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData?.operationCode ? selectedSubgroupData?.operationCode : ''}}
+                        <label>{{lang().OPERATION_CODE}}</label>: {{selectedSubgroupData?.operationCode ? selectedSubgroupData?.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData?.partNumber ? selectedSubgroupData?.partNumber : ''}}
+                        <label>{{lang().PART_NUMBER}}</label>: {{selectedSubgroupData?.partNumber ? selectedSubgroupData?.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData?.machine ? selectedSubgroupData?.machine : ''}}
+                        <label>{{lang().MACHINE}}</label>: {{selectedSubgroupData?.machine ? selectedSubgroupData?.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData?.sessionSn ? selectedSubgroupData?.sessionSn : ''}}
+                        <label>{{lang().SESSION_NUMBER}}</label>: {{selectedSubgroupData?.sessionSn ? selectedSubgroupData?.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData?.sessionDate ? selectedSubgroupData?.sessionDate : ''}}
+                        <label>{{lang().REVISION}}</label>: {{selectedSubgroupData?.sessionDate ? selectedSubgroupData?.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData?.employee ? selectedSubgroupData?.employee : ''}}
+                        <label>{{lang().EMPLOYEE}}</label>: {{selectedSubgroupData?.employee ? selectedSubgroupData?.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].RANGE}}</label>: {{selectedSubgroupData?.range ? selectedSubgroupData?.range : ''}}
+                        <label>{{lang().RANGE}}</label>: {{selectedSubgroupData?.range ? selectedSubgroupData?.range : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].RBAR}}</label>: {{selectedSubgroupData?.rbar ? selectedSubgroupData?.rbar : ''}}
+                        <label>{{lang().RBAR}}</label>: {{selectedSubgroupData?.rbar ? selectedSubgroupData?.rbar : ''}}
                     </div>
                 </div>
             </div>

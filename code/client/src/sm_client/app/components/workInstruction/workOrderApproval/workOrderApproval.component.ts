@@ -27,9 +27,6 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
     
     constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
         super('workOrderApproval', domain, tipSharedService, router);
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
         this.gridIsViewOnly = true;
 

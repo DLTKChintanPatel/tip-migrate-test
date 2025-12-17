@@ -70,7 +70,7 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
 
     getIpListGridConfig () : TipGridConfig<TestInspectDTO>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureTiService.getTcTiListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcManageIndentureTiService.getTcTiListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

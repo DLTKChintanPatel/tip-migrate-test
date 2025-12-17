@@ -24,7 +24,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 })
 export class ChangeDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ChangeDispositionDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -35,7 +34,6 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
         this.angularDataService = angularDataService;
         this.domain = changeDispositionDomain;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
     ngOnInit(): void {
         super.onInit();
@@ -56,7 +54,7 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'changeDispositionList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.changeDispositionRecordList;

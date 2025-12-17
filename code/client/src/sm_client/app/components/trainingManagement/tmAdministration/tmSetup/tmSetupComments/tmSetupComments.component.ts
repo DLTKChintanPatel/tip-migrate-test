@@ -43,11 +43,6 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.hasSavedAttachmentBars = false;
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.angularDataService.returnLanguage();
-            });
-        }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', (event) => {
             this.loadTmSetupCommentsData();
@@ -160,7 +155,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                             let goingToStateParams = transitionInfo.goingToStateParams;
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                                this.navigate([goingToState],  goingToStateParams);
                             });
                             return false;
                         }

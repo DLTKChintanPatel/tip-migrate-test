@@ -4,16 +4,16 @@
         <div class="col-sm-9 col-xs-12">
             <div class="row">
                 <div class="col-sm-1 col-xs-2">
-                    <label for="month" >{{vari[0].MONTH}}</label>
+                    <label for="month" >{{lang().MONTH}}</label>
                 </div>
                 <div class="col-sm-2 col-xs-2">
-                    <input type="text" validate-number readonly min='1' max="12" class="form-control input-sm" id="month" [(ngModel)]="displayMonth" (focus)="helpModalListener(vari[0].MONTH, 'Month', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:0')">
+                    <input type="text" validate-number readonly min='1' max="12" class="form-control input-sm" id="month" [(ngModel)]="displayMonth" (focus)="helpModalListener(lang().MONTH, 'Month', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:0')">
                 </div>
                 <div class="col-sm-1 col-xs-2">
-                    <label for="year" >{{vari[0].YEAR}}</label>
+                    <label for="year" >{{lang().YEAR}}</label>
                 </div>
                 <div class="col-sm-2 col-xs-2">
-                    <input type="text" validate-number readonly min='1' max="3000" class="form-control input-sm" id="year" [(ngModel)]="displayYear" (focus)="helpModalListener(vari[0].YEAR, 'Year', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:1')">
+                    <input type="text" validate-number readonly min='1' max="3000" class="form-control input-sm" id="year" [(ngModel)]="displayYear" (focus)="helpModalListener(lang().YEAR, 'Year', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:1')">
                 </div>
             </div>
         </div>
@@ -25,7 +25,7 @@
                 [stateGenericName]= "viewMonthBySupGenericName"
                 [gridConfig]="gridConfig"
                 [results]="viewMonthlyResultsService.monthlyResultBySupplier"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="gridHelper">
              </tip-grid>
         </div>

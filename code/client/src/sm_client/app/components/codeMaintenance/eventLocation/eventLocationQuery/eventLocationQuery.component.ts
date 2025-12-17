@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class EventLocationQuery extends BaseComponentController {
     eventLocationQueryService: EventLocationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -39,7 +38,6 @@ export class EventLocationQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = eventLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

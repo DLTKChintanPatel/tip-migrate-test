@@ -95,7 +95,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
             this.domain.recordEdited = true;
         } else {
             if (this.domain.originalGridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
-                let warningMessage = this.vari[0].SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
+                let warningMessage = this.lang().SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedOriginalRecord);

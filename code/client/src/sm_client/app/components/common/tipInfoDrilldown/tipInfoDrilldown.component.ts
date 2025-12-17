@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -22,7 +22,7 @@ import { KeyValueDTO } from 'src/sm_client/app/common/dataservice/dto/keyValueDT
 export class TipInfoDrilldownComponent implements AfterViewInit {
 	
 	@Input() modalTitle: string;
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
 	@ViewChild('infoDrilldownModal', { static: false }) infoDrilldownModal: ElementRef;
@@ -72,8 +72,8 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 
     getLangTrans(key): string {
         // do not display untranslatable values, this may be a number like the row, used to simulate a blank "name"
-        if (this.lang.hasOwnProperty(key)) {
-            return this.lang[key];
+        if (this.lang()?.hasOwnProperty(key)) {
+            return this.lang()?.[key];
         } else {
             return '';
         }
@@ -86,7 +86,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 
         this.angularDataService.getInfoDrilldownData(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.infoDrilldownData = data.items;

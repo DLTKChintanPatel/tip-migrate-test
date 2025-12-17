@@ -4,89 +4,89 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='processCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='processCodeQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box id='processCodeQueryCheckbox2' [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                    <dx-check-box id='processCodeQueryCheckbox2' [(value)]="domain.active" text={{lang().ACTIVE}}></dx-check-box>
                 </label>
-                <button id='processCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='processCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='processCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='processCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].PROCESS_CODE}}</label>
+                <label class="wrap-lablel">{{lang().PROCESS_CODE}}</label>
                 <input id='processCodeQuery1' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:1')" >
+                (focus)="helpModalListener(lang().PROCESS_CODE, 'Process_Code', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
                 <input id='processCodeQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.processDesc" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:2')" >
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].SPECIFICATION}}</label>
+                <label class="wrap-lablel">{{lang().SPECIFICATION}}</label>
                 <input id='processCodeQuery3' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.processSpec" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SPECIFICATION, 'Specification', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:3')" >
+                (focus)="helpModalListener(lang().SPECIFICATION, 'Specification', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:3')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].SPECIFICATION_REVISION}}</label>
+                <label class="wrap-lablel">{{lang().SPECIFICATION_REVISION}}</label>
                 <input id='processCodeQuery4' type="text" maxlength="4" class="form-control" [(ngModel)]="domain.queryData.processSRev" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SPECIFICATION_REVISION, 'Specification_Revision', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:4')" >
+                (focus)="helpModalListener(lang().SPECIFICATION_REVISION, 'Specification_Revision', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:4')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].PROCESS_CATEGORY_CODE}}</label>
+                <label class="wrap-lablel">{{lang().PROCESS_CATEGORY_CODE}}</label>
                 <input id='processCodeQuery5' type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="domain.queryData.processCategory" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:5')" >
+                (focus)="helpModalListener(lang().PROCESS_CATEGORY_CODE, 'Category_Code', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:5')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].INTERNAL_SPECIFICATION}}</label>
+                <label class="wrap-lablel">{{lang().INTERNAL_SPECIFICATION}}</label>
                 <input id='processCodeQuery6' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.processIntS" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].INTERNAL_SPECIFICATION, 'Internal_Specification', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:6')" >
+                (focus)="helpModalListener(lang().INTERNAL_SPECIFICATION, 'Internal_Specification', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:6')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
+                <label class="wrap-lablel">{{lang().INTERNAL_SPECIFICATION_REVISION}}</label>
                 <input id='processCodeQuery7' type="text" maxlength="4" class="form-control uppercase" [(ngModel)]="domain.queryData.processIntSRev" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].INTERNAL_SPECIFICATION_REVISION, 'Internal_Specification_Revision', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:7')" >
+                (focus)="helpModalListener(lang().INTERNAL_SPECIFICATION_REVISION, 'Internal_Specification_Revision', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:7')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
+                <label class="wrap-lablel">{{lang().CUSTOMER_APPROVAL_REQUIRED}}</label>
                 <select id='processCodeQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.customerApproval"
-                (focus)="helpModalListener(vari[0].CUSTOMER_APPROVAL_REQUIRED, 'CUSTOMER_APPROVAL_REQUIRED', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:8')">
+                (focus)="helpModalListener(lang().CUSTOMER_APPROVAL_REQUIRED, 'CUSTOMER_APPROVAL_REQUIRED', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:8')">
                     <option value=""></option>
-                    <option value="Yes">{{vari[0].YES}}</option>
-                    <option value="No">{{vari[0].NO}}</option>
-                    <option value="N/A">{{vari[0].NA}}</option>
+                    <option value="Yes">{{lang().YES}}</option>
+                    <option value="No">{{lang().NO}}</option>
+                    <option value="N/A">{{lang().NA}}</option>
                 </select>
             </div>
         </div>
@@ -94,9 +94,9 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].SPECIAL_PROCESSES}}</label>
+                <label class="wrap-lablel">{{lang().SPECIAL_PROCESSES}}</label>
                 <!-- <input id='processCodeQuery8' type="text" maxlength="30" class="form-control uppercase" [(ngModel)]="domain.queryData.specialProcess" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SPECIAL_PROCESSES, 'SPECIAL_PROCESSES', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:9')"> -->
+                (focus)="helpModalListener(lang().SPECIAL_PROCESSES, 'SPECIAL_PROCESSES', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:9')"> -->
                 <dx-check-box id="dxCheckBoxSpecialProcess" [(value)]="domain.queryData.specialProcess" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
             </div>
         </div>
@@ -108,9 +108,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vari[0].APPLIES_TO_AM}}</label>
+                                <label>{{lang().APPLIES_TO_AM}}</label>
                                 <!-- <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToAm"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_AM, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:10')" ></div> -->
+                                (focus)="helpModalListener(lang().APPLIES_TO_AM, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:10')" ></div> -->
                                 <dx-check-box id="dxCheckBoxAppliesToAm" [(value)]="domain.queryData.appliesToAm" (onValueChanged)="checkBoxToggled($event)"></dx-check-box> 
                             </div>
                         </div>
@@ -120,9 +120,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vari[0].APPLIES_TO_CA}}</label>
+                                <label>{{lang().APPLIES_TO_CA}}</label>
                                 <!-- <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToCa"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:11')" ></div>  -->
+                                (focus)="helpModalListener(lang().APPLIES_TO_CA, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:11')" ></div>  -->
                                 <dx-check-box id="dxCheckBoxAppliesToCa" [(value)]="domain.queryData.appliesToCa" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
@@ -132,9 +132,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vari[0].APPLIES_TO_IP}}</label>
+                                <label>{{lang().APPLIES_TO_IP}}</label>
                                 <!-- <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToIp"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:12')" ></div> -->
+                                (focus)="helpModalListener(lang().APPLIES_TO_IP, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:12')" ></div> -->
                                 <dx-check-box id="dxCheckBoxAppliesToIp" [(value)]="domain.queryData.appliesToIp" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                             </div>
                         </div>
@@ -144,9 +144,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
+                                    <label>{{lang().APPLIES_TO_NC_CREATE_PRESDISP}}</label>
                                     <!-- <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToNcCreate"
-                                    (focus)="helpModalListener(vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:13')"></div> -->
+                                    (focus)="helpModalListener(lang().APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:13')"></div> -->
                                     <dx-check-box id="dxCheckBoxAppliesToNcCreate" [(value)]="domain.queryData.appliesToNcCreate" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                                 </div>
                             </div>
@@ -156,9 +156,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
+                                    <label>{{lang().APPLIES_TO_NC_IDENTIFICATION}}</label>
                                     <!-- <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToNcIdent"
-                                    (focus)="helpModalListener(vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:14')" ></div>  -->
+                                    (focus)="helpModalListener(lang().APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:14')" ></div>  -->
                                     <dx-check-box id="dxCheckBoxAppliesToNcIdent" [(value)]="domain.queryData.appliesToNcIdent" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                                 </div>
                             </div>
@@ -168,9 +168,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vari[0].APPLIES_TO_SR}}</label>
+                                    <label>{{lang().APPLIES_TO_SR}}</label>
                                     <!-- <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' [(ngModel)]="domain.queryData.appliesToSr"
-                                    (focus)="helpModalListener(vari[0].APPLIES_TO_SR, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:15')" ></div> -->
+                                    (focus)="helpModalListener(lang().APPLIES_TO_SR, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:15')" ></div> -->
                                     <dx-check-box id="dxCheckBoxAppliesToSr" [(value)]="domain.queryData.appliesToSr" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                                 </div>
                             </div>

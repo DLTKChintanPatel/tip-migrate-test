@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-12">
-            <h4>{{ vari[0].SERIAL_NUMBER_ASSIGNMENTS }}</h4>
+            <h4>{{ lang().SERIAL_NUMBER_ASSIGNMENTS }}</h4>
         </div>
         <div class="col-md-4 col-sm-12">
             <div id="navBar">
@@ -14,7 +14,7 @@
                 <button id='serialNumAssignmentsButton6' class="btn" title="Delete" (click)="deleteWarning()"  [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='serialNumAssignmentsButton7' class="btn" title="Save" (click)="saveDataToDb(false)" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='serialNumAssignmentsButton8' class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                <button id='serialNumAssignmentsButton9' class="btn" title="Cancel" (click)="modifyKeyDataPrompt()" [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" >{{ vari[0].MODIFY_KEY_DATA }}</button>                      
+                <button id='serialNumAssignmentsButton9' class="btn" title="Cancel" (click)="modifyKeyDataPrompt()" [disabled]="!checkSaveDataFlag()  || domain.accessType !='E' || !domain.selectedListRow || domain.selectedListRow.gserialAssignPk == 0" >{{ lang().MODIFY_KEY_DATA }}</button>                      
             </div>
         </div>
     </div>
@@ -23,27 +23,27 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="serialNumAssignmentsList" role="presentation" routerLinkActive="active" style="max-width:10em">
-            <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentsquery']" aria-controls="tab_disposition"
+            <a id="tab_1" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentsquery']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].QUERY}}
+                {{lang().QUERY}}
             </a>
         </li>
          <li id="serialNumAssignmentsList" role="presentation" routerLinkActive="active" style="max-width:10em">
-            <a id="tab_2" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentslist']" aria-controls="tab_disposition"
+            <a id="tab_2" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentslist']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].LIST}}
+                {{lang().LIST}}
             </a>
         </li>
        <li id="serialNumAssignmentsFormView" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_3" attr.title="{{vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentsformview']" aria-controls="tab_disposition"
+            <a id="tab_3" attr.title="{{lang().FORM_VIEW}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentsformview']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].FORM_VIEW}}
+                {{lang().FORM_VIEW}}
             </a>
         </li>
         <li id="serialNumAssignmentsTransList" role="presentation" routerLinkActive="active" style="max-width:18em">
-            <a id="tab_3" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentstransactions']" aria-controls="tab_disposition"
+            <a id="tab_3" attr.title="{{lang().TRANSACTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/serialnumassignments/serialnumassignmentstransactions']" aria-controls="tab_disposition"
                 role="tab">
-                {{vari[0].TRANSACTIONS}}
+                {{lang().TRANSACTIONS}}
             </a>
         </li>
     </ul>
@@ -55,25 +55,25 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].MODIFY_KEY_DATA}}</h5>
+                <h5 class="modal-title text-center">{{lang().MODIFY_KEY_DATA}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label>{{vari[0].SERIAL_NUMBER}}</label>
+                        <label>{{lang().SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
                         <input id='serialNumAssignments1' type="text" class="form-control" [(ngModel)]="newSn" (ngModelChange)="recordChanged('S',newSn)" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:0')" >
+                        (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Serial_Number_Global', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:0')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label>{{vari[0].PART_NUMBER}}</label>
+                        <label>{{lang().PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
                         <input id='serialNumAssignments2' type="text" list="partNumberMRUList" class="form-control" [(ngModel)]="newPn" (ngModelChange)="recordChanged('P',newPn)" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:1')" >
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:1')" >
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
@@ -82,11 +82,11 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label>{{vari[0].WORK_ORDER}}</label>
+                        <label>{{lang().WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
                         <input id='serialNumAssignments3' type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="newWo" (ngModelChange)="recordChanged('W',newWo)" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:2')" >
+                        (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '44c5107706c17424e7f8f8c25cd38deb3f5bc899b2b3c489053f3f9fd333e627:2')" >
                         <datalist id="workOrderMRUList">
                             <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                         </datalist>
@@ -96,7 +96,7 @@
                 <div class="row margin-btn-rows"> 
                     <div class="col-md-12"> 
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" attr.title="{{vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
+                            <legend class="scheduler-border" attr.title="{{lang().OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{lang().OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
                             <dx-html-editor id='serialNumAssignmentsHTMLEditor1' #modifyCommentContainer
                                 [(value)]="modifyComment"
                                 [readOnly]="!valueChanged"
@@ -109,19 +109,19 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='serialNumAssignmentsButton10' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button id='serialNumAssignmentsButton11' type="button" class="btn btn-primary" [disabled]="!newSn || !newPn || !newWo || !valueChanged" (click)="performModifyKeyData()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='serialNumAssignmentsButton10' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{lang().CANCEL}}"><div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div></button>
+                <button id='serialNumAssignmentsButton11' type="button" class="btn btn-primary" [disabled]="!newSn || !newPn || !newWo || !valueChanged" (click)="performModifyKeyData()" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <tip-work-order-find-form
-    [lang]="vari[0]" (onOkClicked)="domain.selectWorkOrderFind($event)" *ngIf="domain.workOrderFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="domain.selectWorkOrderFind($event)" *ngIf="domain.workOrderFindForm.componentLoaded">
 </tip-work-order-find-form>
 
 <tip-part-number-find-form
-    [lang]="vari[0]" (onOkClicked)="domain.partNumberFindFormGridClickOK($event)" *ngIf="domain.partNumberFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="domain.partNumberFindFormGridClickOK($event)" *ngIf="domain.partNumberFindForm.componentLoaded">
 </tip-part-number-find-form>
 
 

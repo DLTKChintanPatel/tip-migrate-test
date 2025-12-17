@@ -132,14 +132,14 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         if (!this.domain.chNumber) {
             result.success = false;
             this.showChNumberRed = true;
-            let warn = this.vari[0].CH_NUMBER_NOT_VALID;
+            let warn = this.lang().CH_NUMBER_NOT_VALID;
             warn = warn.replace("%1%", this.domain.chNumber);
             result.messages.push(warn);
         }
         if (this.showName && !this.requestedBy) {
             result.success = false;
-            let warn = this.vari[0].VARIABLE_IS_NOT_VALID;
-            let rep = this.vari[0].REQUESTED_BY_NAME;
+            let warn = this.lang().VARIABLE_IS_NOT_VALID;
+            let rep = this.lang().REQUESTED_BY_NAME;
             warn = warn.replace("%1%", rep);
             result.messages.push(warn);
         }
