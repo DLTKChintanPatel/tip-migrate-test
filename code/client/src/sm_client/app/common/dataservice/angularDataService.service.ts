@@ -3473,7 +3473,8 @@ export class AngularDataService {
                 "loginId":      loginId,
                 "businessUnit": businessUnit,
                 "api":          api,
-                "showAllBu":    true
+                "showAllBu":    true,
+                "lastActivity": true
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});

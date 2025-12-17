@@ -49,6 +49,13 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
     public void onApplicationEvent(SessionDestroyedEvent event) {
         for (SecurityContext securityContext : event.getSecurityContexts()) {
             Authentication auth = securityContext.getAuthentication();
+
+            // Prevent null check so we don't throw NullPointerException
+            if (auth == null) {
+                logger.debug("Authentication is null for session destroy event - skipping cleanup");
+                continue;
+            }
+
             Object principalObj = auth.getPrincipal();
             logger.debug("Auth Principal is :"+principalObj);
             if(principalObj != null && principalObj instanceof TipUser) {
