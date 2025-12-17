@@ -29,7 +29,6 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     domain: TraceableElementTransactionsDomain;
     sfeDomain: ShopFloorExecutionDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -44,8 +43,6 @@ export class TraceableElementTransactionsList extends BaseComponentController im
 
         this.domain = traceableElementTransactionsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
         this.sfeDomain = sfeDomain;
 
         // Initialize objects to prevent undefined errors
@@ -115,7 +112,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.traceableElementTransactionsListService.getListGridColumns(this.vari[0]), 
+            this.traceableElementTransactionsListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

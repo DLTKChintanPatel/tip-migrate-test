@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
+import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumnSrcType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatParamType } from '../tip-condition-format.types';
@@ -35,7 +35,7 @@ import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
     ],})
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
     @Input() moduleType: string = "";
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
 	conditionFormatParams: ConditionFormatParamType;
     @Output() cancel = new EventEmitter();
     @Output() save = new EventEmitter<ConditionalFormatItem>();
@@ -136,8 +136,8 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 
     buildRelations() {
         this.relSrc.relations = [];
-        this.relSrc.relations.push({ "id": "OR", "name": this.lang["ANY_MET"] });
-        this.relSrc.relations.push({ "id": "AND", "name": this.lang["ALL_MET"] });
+        this.relSrc.relations.push({ "id": "OR", "name": this.lang()?.["ANY_MET"] });
+        this.relSrc.relations.push({ "id": "AND", "name": this.lang()?.["ALL_MET"] });
     }
 
     getConditionFormatEmailGridConfig(): TipGridConfig<ConditionalFormatEmailRecipientDTO> {
@@ -181,33 +181,33 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   this.lang["LOGIN_ID"]
+                "caption":   this.lang()?.["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   this.lang["FIRST_NAME"]
+                "caption":   this.lang()?.["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   this.lang["LAST_NAME"]
+                "caption":   this.lang()?.["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang["DEPARTMENT_NUMBER"]
+                "caption":   this.lang()?.["DEPARTMENT_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang["REVISED_BY"]
+                "caption":   this.lang()?.["REVISED_BY"]
             },
             {
                 "dataType":  'date',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   this.lang["DATE_REVISED"]
+                "caption":   this.lang()?.["DATE_REVISED"]
             }
 
         ];
@@ -841,7 +841,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         for (let item of setupParams.operations) {
             let newOperation: QueryOperationType = {
                 "id":         item.id,
-                "name":       this.lang[item.displayKey],
+                "name":       this.lang()?.[item.displayKey],
                 "qOpGroupName": item.opGroupName,
                 "valueAllowed": item.valueAllowed,
                 "valueType":    item.valueType
@@ -882,7 +882,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                         "id": choice.id
                     };
                     if (choice.name && choice.name.length > 0) {
-                        newSelect.name = this.lang[choice.name] ? this.lang[choice.name] : choice.name;
+                        newSelect.name = this.lang()?.[choice.name] ? this.lang()?.[choice.name] : choice.name;
                     } else {
                         newSelect.name = choice.id;
                     }

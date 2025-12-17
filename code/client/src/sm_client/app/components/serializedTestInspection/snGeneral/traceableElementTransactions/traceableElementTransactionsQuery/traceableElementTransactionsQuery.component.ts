@@ -72,7 +72,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -168,8 +167,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceableElementTransactionsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
-
         // Initialize objects to prevent undefined errors
         if (!this.domain.queryData) {
             this.domain.queryData = {};
@@ -203,10 +200,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             } else {
                 self.springlogout();
             }
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.angularDataService.returnLanguage();
         });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('traceableelementtransactions')) {

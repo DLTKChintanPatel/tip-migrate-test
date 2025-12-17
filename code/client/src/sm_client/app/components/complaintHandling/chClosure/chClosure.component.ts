@@ -201,10 +201,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "bindValue":  "standardClosureModalValue"
         };
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
             //Called from UI config tab of CH Type Setup
             this.createCa(this.currentNumber);
@@ -247,7 +243,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
         }
     }
 
@@ -368,7 +363,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if (this.isFromChUIConfig) {
             return;
         }
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+        this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chLineItem.whoModified,
             businessUnit: this.chLineItem.businessUnit
@@ -542,11 +537,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.lang()[element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {
@@ -635,11 +630,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         //     if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.chData.chClosures[i].closeMtsn ) ) {
         //         if ( this.chTypeObject.mustEnterClosureComment == "P" ) {
         //             this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
-        //             this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.chData.chClosures[i].letterAndLine;
+        //             this.warningMessage = this.lang().CLS_COMMENTS_REQ + ": " + this.chData.chClosures[i].letterAndLine;
         //             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         //             return false;
         //         } else if ( this.chTypeObject.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
-        //             this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chClosures[i].letterAndLine + ". ";
+        //             this.warningMessage = this.lang().CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chClosures[i].letterAndLine + ". ";
         //             angular.element( '#warnOnEmptyComment' ).modal( 'show' );
         //             return false;
         //         }
@@ -725,8 +720,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.chClosureService.getApprovalData( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        if (self.vari[0][data.message]) {
-                            self.warningMessage = self.vari[0][data.message];
+                        if (self.lang()[data.message]) {
+                            self.warningMessage = self.lang()[data.message];
                         } else {
                             self.warningMessage = data.message;
                         }
@@ -758,7 +753,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     /* Letter List */
     getLetterListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getLetterListGridColumns( this.vari[0] );
+        gridConfig.columns = this.chClosureService.getLetterListGridColumns( this.lang() );
         gridConfig.height = 200;
         gridConfig.scrolling = {
             "mode": "infinite"
@@ -812,12 +807,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             .subscribe( data => {
                 if ( data.message && data.message == "LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
                     this.userAcceptedAllWarnings = false;
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.lang()[data.message];
                     this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.message && data.message == "LINKED_NC_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
                     this.userAcceptedAllWarnings = false;
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.lang()[data.message];
                     this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -836,8 +831,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.chClosureService.getChRecord( reqParams )
                             .subscribe( chData => {
                                 if ( chData.message ) {
-                                    if (this.vari[0][chData.message]) {
-                                        this.warningMessage = this.vari[0][chData.message];
+                                    if (this.lang()[chData.message]) {
+                                        this.warningMessage = this.lang()[chData.message];
                                     } else {
                                         this.warningMessage = chData.message;
                                     }
@@ -1121,7 +1116,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                                 this.setScreenViewOnly();
     
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -1155,7 +1150,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             };
             this.angularDataService.getSupplierDefaultContacts( params ).pipe(map(response => response.body)).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.defaultContacts = [];
@@ -1197,7 +1192,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // TODO: Fix hlog usage - $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
@@ -1234,7 +1229,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     getLoginIdGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.chClosureService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1286,7 +1281,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }
-                    if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
+                    if ( ( !transitionInfo.goingToState.includes( "/app/complainthandling" ) || transitionInfo.goingToState.includes( "/app/complainthandling/chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
                     } else {
                         this.updateMemosTextForLetter();

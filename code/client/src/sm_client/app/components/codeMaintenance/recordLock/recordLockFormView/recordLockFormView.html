@@ -3,56 +3,56 @@
         <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vari[0].SEQUENCE_NUMBER}}</label>
+                <label>{{lang().SEQUENCE_NUMBER}}</label>
                 <input id="rlSeqNum" type="text" class="form-control input-sm" [(ngModel)]="record.lockSn" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:0')"/>
+                (focus)="helpModalListener(lang().SEQUENCE_NUMBER, 'Sequence_Number', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:0')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vari[0].LOCK_VALUE}}</label>
+                <label>{{lang().LOCK_VALUE}}</label>
                 <input id="rlLockVal" type="text" class="form-control input-sm" [(ngModel)]="record.lockValue" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].LOCK_VALUE, 'Locked_By', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:1')">
+                (focus)="helpModalListener(lang().LOCK_VALUE, 'Locked_By', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:1')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vari[0].LOCKED_BY}}</label>
+                <label>{{lang().LOCKED_BY}}</label>
                 <input id="rlLockedBy" type="text" class="form-control input-sm" [(ngModel)]="record.lockBy" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].LOCKED_BY, 'Locked_By', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:2')" />
+                (focus)="helpModalListener(lang().LOCKED_BY, 'Locked_By', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:2')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vari[0].DATE_LOCKED}}</label>
+                <label>{{lang().DATE_LOCKED}}</label>
                 <input id="rlDateLocked" type="text" class="form-control input-sm" [(ngModel)]="record.lockDateValue" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DATE_LOCKED, 'Date_Locked', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:3')" />
+                (focus)="helpModalListener(lang().DATE_LOCKED, 'Date_Locked', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:3')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vari[0].MODULE}}</label>
+                <label>{{lang().MODULE}}</label>
                 <input id="rlModule" type="text" class="form-control input-sm" [(ngModel)]="record.moduleCode" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].MODULE, 'Module', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:4')" />
+                (focus)="helpModalListener(lang().MODULE, 'Module', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:4')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <!-- <label>{{vari[0].LOCK_STATUS}}</label>
+                <!-- <label>{{lang().LOCK_STATUS}}</label>
                 <div id="recordLockedCheckBox" dx-check-box="{value: null, bindingOptions: {disabled: 'record.businessUnit != userData.businessUnit || readOnly'}}"
                 [(ngModel)]="record.recordLockedValue" (change)="valueChanged()"
-                (focus)="helpModalListener(vari[0].LOCK_STATUS, 'Lock_Status', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:5')" ></div> -->
-                <label>{{vari[0].LOCK_STATUS}}</label>
+                (focus)="helpModalListener(lang().LOCK_STATUS, 'Lock_Status', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:5')" ></div> -->
+                <label>{{lang().LOCK_STATUS}}</label>
                 <input id="rlLockStatus" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.recordLocked" [disabled]="record.businessUnit != userData.businessUnit || domain.readOnly" (ngModelChange)="valueChanged()">
             </div>
         </div>
@@ -60,9 +60,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <label>{{lang().BUSINESS_UNIT}}</label>
                 <input id="rlBU" type="text" class="form-control input-sm" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:6')" />
+                (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '2309a0602abba0f04c608a7450977f315c417c530b19f2cf4c826a5dc3c982de:6')" />
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@
     <!-- <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label >{{vari[0].LOCKED_FOR_OFFLINE}}</label>
+                <label >{{lang().LOCKED_FOR_OFFLINE}}</label>
                 <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, bindingOptions: {disabled: 'record.businessUnit != userData.businessUnit || readOnly'}}" [(ngModel)]="record.lockedForOfflineValue" (change)="valueChanged()"></div>
             </div>
         </div>

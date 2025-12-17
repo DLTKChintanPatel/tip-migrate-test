@@ -44,7 +44,6 @@ export class RskEscalationFormView extends BaseComponentController implements On
     navigationService: NavigationService;
     newRskEscalationRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -110,7 +109,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
             this.rskEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                 if ( data.message ) {
                     if ( data.message.includes( "INVALID" ) ) {
-                        let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                        let warningMessage = this.lang().ENTER_VALID_LOGINID;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deffered.reject();
                     }
@@ -140,7 +139,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -159,7 +158,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     drilldownEscalationId () {
-        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     openLoginIdFindForm() {

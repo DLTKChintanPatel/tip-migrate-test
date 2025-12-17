@@ -75,7 +75,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
 
     listGetGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.exportLicenseListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.exportLicenseListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

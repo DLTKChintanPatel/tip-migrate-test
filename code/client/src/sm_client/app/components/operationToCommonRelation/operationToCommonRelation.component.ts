@@ -40,9 +40,6 @@ export class OperationToCommonRelation extends BaseComponentController implement
     ngOnInit(): void {
         super.onInit();
         this.userData = this. tipSharedService.tipHelpModalService.angularDataService.getUser().getUserData();
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
         this.validateUnAuthorizedAccess("IPfrmIpOperationToCrit121");
         this.domain.dispatchEvent( 'OPERATION_RECORD_CHANGED');
         this.domain.currentSelectedOperationRecord.operationCode = "";

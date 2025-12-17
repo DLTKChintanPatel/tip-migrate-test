@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, Input } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, Input} from "@angular/core";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -183,8 +183,7 @@ type physAccountabilityDataType = {
         ManufacturerFindFormComponent,
         WorkCenterFindFormComponent,
         TipTwoPaneFormComponent
-    ],
-})
+    ]})
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() ncNumber?: string;
@@ -550,10 +549,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.navigateWithReload(this.router.url, {});
         });
@@ -603,7 +598,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "ncTypeSetupDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -655,8 +650,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "businessUnit":   this.userData.businessUnit,
                 "ncsn":           this.ncsn,
                 "isNcViewOnly":   false,
-                "securityGroups": this.userData.securityGroups,
-            };
+                "securityGroups": this.userData.securityGroups};
             this.ncIdentificationService.getNcRecord(request).subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
@@ -886,20 +880,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsQuantityView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsStandardView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsPartView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsPopupView = {
                 "disabled": true
             };
@@ -936,7 +925,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             } else if (success) {
                 if (this.ncType.poNumberValidate != 'L') {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PART_NOT_FOUND + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().PART_NOT_FOUND + " " + this.lang().PLEASE_ENTER_CORRECT_INFO, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
@@ -976,15 +965,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let key = this.savedDataWarningMsgs[0];
             // Have to handle FORCE_MATCHING_PART differently
             if (key == 'ncRcvrWoPn') {
-                this.warningMessage = this.vari[0].RCVR_WO_PN_WARN;
+                this.warningMessage = this.lang().RCVR_WO_PN_WARN;
                 this.focusId = 'ncRcvrWoPn';
             } else {
                 this.focusId = key;
                 let notFoundFieldLabels: string[] = [];
                 this.savedDataWarningMsgs.forEach(key => {
-                    notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                    notFoundFieldLabels.push(this.lang()[this.lookUpUIElementById.get(key).displayLabelID]);
                 });
-                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
             }
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1029,12 +1018,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.validData = false;
                     // Have to handle FORCE_MATCHING_PART differently
                     if (key == 'ncRcvrWoPn') {
-                        errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
+                        errorMsg = this.lang().RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
                         this.lookUpUIElementById.get(key).drawRedBorder = true;
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get(key).displayLabelID]) + '\n';
                         if (this.focusId == "") {
                             this.focusId = key;
                         }
@@ -1443,14 +1432,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
                 if (element.isCustomElement) {
                     this.warningMessage = this.warningMessage.replace("%1%", element.label);
                 } else {
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
                 }
                 this.focusId = element.id as string;
             }
@@ -1492,7 +1481,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
-                this.warningMessage = (this.domain.isShopFloorNc && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
+                this.warningMessage = (this.domain.isShopFloorNc && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.lang().NC_QTY_GREATER_THAN_LOT_QTY;
                 this.focusId = 'ncQtyNc';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
@@ -1503,7 +1492,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (Number(this.ncRecord.ncQtyInsp) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyInsp").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
-                this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
+                this.warningMessage = this.lang().INSP_QTY_GREATER_THAN_LOT_QTY;
                 this.focusId = 'ncQtyInsp';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
@@ -1514,7 +1503,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
             if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && this.ncType && ('N' == this.ncType.snValidate)) {
                 if (this.ncRecord.ncSupplier != "" && this.ncRecord.ncSupplier != undefined && (this.ncRecord.siteCode == null || this.ncRecord.siteCode == "")) {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                    this.warningMessage = this.lang().PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
                 }
@@ -1579,9 +1568,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         return firstValueFrom(this.ncIdentificationService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
             if (data.message) {
                 if (data.message == "INVALID_ROUTING_MESSAGE") {
-                    this.warningMessage = this.vari[0].INVALID_ROUTING_MESSAGE;
+                    this.warningMessage = this.lang().INVALID_ROUTING_MESSAGE;
                     if ('M' == this.ncType.validateRouting) {
-                        this.warningMessage = this.warningMessage + this.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
+                        this.warningMessage = this.warningMessage + this.lang().DO_YOU_STILL_WANT_TO_CONTINUE;
                     }
                 } else {
                     this.warningMessage = data.message;
@@ -1762,14 +1751,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.assignedTemp = lodash.cloneDeep(this.assigned);
             this.unassignedTemp = lodash.cloneDeep(this.unassigned);
             let lrparams: TipTwoPaneFormParamType = {
-                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
-                "itemOneTitle":        this.vari[0].PART_NUMBER,
+                "title":               this.lang().ALLOCATED_SN_FROM_WO,
+                "itemOneTitle":        this.lang().PART_NUMBER,
                 "itemOne":             this.ncRecord.ncPn,
-                "itemTwoTitle":        this.vari[0].WORK_ORDER,
+                "itemTwoTitle":        this.lang().WORK_ORDER,
                 "itemTwo":             this.ncRecord.workOrder,
-                "leftTitle":           this.vari[0].UNASSIGNED,
+                "leftTitle":           this.lang().UNASSIGNED,
                 "leftItems":           this.unassignedTemp,
-                "rightTitle":          this.vari[0].ASSIGNED,
+                "rightTitle":          this.lang().ASSIGNED,
                 "rightItems":          this.assignedTemp,
                 "minLeft":             minLeft,
                 "minRight":            minRight,
@@ -1827,8 +1816,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     getSerialCreate(): void {
         let params: NonconformanceGetRequestDTO = {
             "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit,
-        };
+            "businessUnit": this.ncRecord.businessUnit};
 
         this.ncIdentificationService.getNcSerialCreate(params).subscribe(data => {
             if (data.message) {
@@ -1838,7 +1826,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncSerialMasterList =  data.ncSerialMasterList;
                 if (this.isTraceabilityUpdating) {
                     if (!this.disTraceability && !listNullOrEmpty(this.ncSerialCreateList)) {
-                        // this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                        // this.warningMessage = this.lang().TRACEABILITY_ALLOCATED_LETTER;
                         // angular.element('#warningMessNcIdent').modal('show');
                         // this.traceByLotGridCanEdit = false;
                     } else {
@@ -1915,7 +1903,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.traceByLotGridCanEdit = true;
                 this.getSerialCreate();
             } else if (!listNullOrEmpty(this.traceBySerialGridData)) {
-                let warningMessage = this.vari[0].PLEASE_REMOVE_SERIAL_OR_TRACEABILITY_ASSIGNED;
+                let warningMessage = this.lang().PLEASE_REMOVE_SERIAL_OR_TRACEABILITY_ASSIGNED;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         this.popUpTracebilityModal();
@@ -1929,7 +1917,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (this.isTraceByLotDateHeat == false && this.isTraceBySerial == true) {
                 this.updateSerial();
             } else if (!listNullOrEmpty(this.traceBySerialGridData)) {
-                let warningMessage = this.vari[0].SERIAL_NUMS_ARE_ASSIGNED;
+                let warningMessage = this.lang().SERIAL_NUMS_ARE_ASSIGNED;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         this.popUpTracebilityModal();
@@ -1947,12 +1935,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else if (!listNullOrEmpty(this.traceByLotGridData)) {
                 let warningMessage;
                 if (this.isTraceByNone == true) {
-                    warningMessage = this.vari[0].PLEASE_REMOVE_SERIAL_OR_TRACEABILITY_ASSIGNED;
+                    warningMessage = this.lang().PLEASE_REMOVE_SERIAL_OR_TRACEABILITY_ASSIGNED;
                 } else {
-                    warningMessage = this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_A + '\n' +
-                                    this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_B + '\n' +
-                                    this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_C + '\n' +
-                                    this.vari[0].CANNOT_SERIALIZE_LOT_CONTROLLED_D;
+                    warningMessage = this.lang().CANNOT_SERIALIZE_LOT_CONTROLLED_A + '\n' +
+                                    this.lang().CANNOT_SERIALIZE_LOT_CONTROLLED_B + '\n' +
+                                    this.lang().CANNOT_SERIALIZE_LOT_CONTROLLED_C + '\n' +
+                                    this.lang().CANNOT_SERIALIZE_LOT_CONTROLLED_D;
                 }
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
@@ -2100,7 +2088,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.serialChange = true;
         this.disableValidateSerial = disableValidateSerial;
         if (this.traceBySerialGridData.length == 0 && !confirm) {
-            this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
+            this.warningMessage = this.lang().NO_SERIAL_NUMBER_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.traceBySerialOk(false, true)
@@ -2121,7 +2109,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
             } else {
                 if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             this.warningMessForSerialClickOk();
                         } else {
@@ -2195,7 +2183,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!listNullOrEmpty(this.ncSerialCreateList)) {
             for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
                 if ( this.unassignedTemp.includes(serialByTransactSn[this.ncSerialCreateList[k].ncTransactSn])) {
-                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                    this.warningMessage = this.lang().TRACEABILITY_ALLOCATED_TO_SERIAL;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
@@ -2215,7 +2203,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         if (this.traceBySerialGridData.length == 0 && !confirm) {
-            this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
+            this.warningMessage = this.lang().NO_SERIAL_NUMBER_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.twoPaneDone(false, true)
@@ -2327,21 +2315,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.invalidSerialRange = true;
                 switch (data.messageCode) {
                     case 1: {
-                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        let msg = this.lang().SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 5:
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
@@ -2369,7 +2357,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (!this.disSerial && !listNullOrEmpty(this.ncSerialCreateList) && !listNullOrEmpty(this.traceBySerialGridSelectedDataByTransSn)) {
                 for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
                     if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.ncSerialCreateList[k].ncTransactSn)) {
-                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                        this.warningMessage = this.lang().TRACEABILITY_ALLOCATED_TO_SERIAL;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     }
@@ -2380,7 +2368,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.traceBySerialGrid.getGridInstance().refresh();
         } else {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
+            this.warningMessage = this.lang().PLEASE_SELECT_THE_SERIAL_NUMBER;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -2417,7 +2405,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return Promise.resolve(true);
         } else {
             hideModal('#traceBySerial');
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.warningMessForSerialClickOk();
                 } else {
@@ -2434,7 +2422,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             for (let i = 0; i < this.traceByLotGridData.length; i++) {
                 let warningMessage = null;
                 if (this.traceByLotGridData[i].quantity == null) {
-                    warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
+                    warningMessage = this.lang().QUANTITY_NOT_EMPTY;
                 }
                 if (warningMessage != null) {
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -2448,7 +2436,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
             if (quantity > this.ncRecord.ncQtyNc) {
                 hideModal('#traceByLot');
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         this.warningMessForLotClickOk();
                     }
@@ -2466,7 +2454,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         for (let i = 0; i < this.traceByLotGridData.length; i++) {
             let warningMessage = null;
             if (this.traceByLotGridData[i].quantity == null) {
-                warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
+                warningMessage = this.lang().QUANTITY_NOT_EMPTY;
             }
             if (warningMessage != null) {
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -2480,7 +2468,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         if (!listNullOrEmpty(this.traceByLotGridData) && quantity > this.ncRecord.ncQtyNc) {
             hideModal('#traceByLot');
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.warningMessForLotClickOk();
                 }
@@ -2565,7 +2553,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             showModal('#traceBySerial');
         } else if (this.traceBySerialGridData.length < this.ncRecord.ncQtyNc) {
             if (this.traceBySerialGridData.length == 0) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SERIAL_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().SERIAL_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         this.warningMessForSerialRequiredClickOk();
                     }
@@ -2658,7 +2646,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly(false);
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -3118,7 +3106,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncIdentificationService.getWorkOrder(params).subscribe(data => {
                     if (data.message) {
                         //Do not display message otherwise it will bother the user while typing the workorder manually
-                        // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        // this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         // angular.element('#warningMessNcIdent').modal('show');
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
@@ -4928,7 +4916,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                 this.clearPartNumberAndRelatedFields();
 
                                 if (this.ncType.poNumberValidate === 'L') {
-                                    this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                    this.warningMessage = this.lang()[message] + " " + this.lang().WOULD_YOU_LIKE_TO_CONTINUE;
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                         .then(response => {
                                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -4939,7 +4927,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                             }
                                         });
                                 } else {
-                                    this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                    this.warningMessage = this.lang()[message] + " " + this.lang().PLEASE_ENTER_CORRECT_INFO;
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                     this.poValidationFailure();
                                 }
@@ -5038,7 +5026,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -5082,7 +5070,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let self = this;
             lodash.forEach(rowKeys, (row) => {
                 if (!listNullOrEmpty(this.ncSerialCreateList) && this.isTraceabilityUsed(row)) {
-                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                    this.warningMessage = this.lang().TRACEABILITY_ALLOCATED_LETTER;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let rIndex = dataGrid.getRowIndexByKey(row);
@@ -5228,7 +5216,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     getTraceByLotGridConfig(): TipGridConfig<TraceableElementDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceByLotGridContainer);
-        gridConfig.columns = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0], this.isTraceBySerial);
+        gridConfig.columns = this.ncIdentificationService.getTraceByLotGridColumns(this.lang(), this.isTraceBySerial);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true
@@ -5249,7 +5237,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 e.component.selectRowsByIndexes([this.selectedRowIndex]);
             } else {
                 if (!listNullOrEmpty(this.ncSerialCreateList) && this.isTraceabilityUsed(e.data)) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].TRACEABILITY_ALLOCATED_LETTER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().TRACEABILITY_ALLOCATED_LETTER, this.enums.MESSAGE_DIALOG_BOX.OK);
                     e.cancel = true;
                 } else {
                     let currentRow = e.component.getRowIndexByKey(e.key);
@@ -5344,7 +5332,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceableElementDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceBySerialGridContainer);
-        gridConfig.columns = this.ncIdentificationService.getTraceBySerialGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncIdentificationService.getTraceBySerialGridColumns(this.lang());
         gridConfig.selection = {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
@@ -5391,7 +5379,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     getAssociatedWoGridConfig(): TipGridConfig<NcAssocWorkOrder> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.associatedWoListGridContainer);
-        gridConfig.columns = this.ncIdentificationService.getAssociatedWoGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncIdentificationService.getAssociatedWoGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": "virtual"
         };
@@ -5587,7 +5575,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             if (transitionInfo.goingToState != transitionInfo.leavingState) {
-                                this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.changeState();
                                     }
@@ -6008,8 +5996,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "useContractToProgram": this.ncType.useContractToProgram,
                 "contract":             this.ncRecord.ncContract,
                 "useProjectToProgram":  this.ncType.useProjectToProgram,
-                "project":              this.ncRecord.ncProject,
-            };
+                "project":              this.ncRecord.ncProject};
             element.showFindForm(findFormParams);
         });
     }
@@ -6210,7 +6197,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     drilldownAuthor(): void {
-        this.showInfoDrillDown(this.vari[0].AUTHOR, {
+        this.showInfoDrillDown(this.lang().AUTHOR, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.ncRecord.ncInspector,
                 businessUnit: this.ncRecord.businessUnit
@@ -6218,7 +6205,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     drilldownSupervisor(): void {
-        this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
+        this.showInfoDrillDown(this.lang().WORK_SUPERVISOR, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.ncRecord.workSupervisor,
                 businessUnit: this.ncRecord.businessUnit
@@ -6226,7 +6213,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     drilldownBuyer(): void {
-        this.showInfoDrillDown(this.vari[0].PART_BUYER, {
+        this.showInfoDrillDown(this.lang().PART_BUYER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
                 drilldownValue: this.ncRecord.ncBuyer,
                 businessUnit: this.ncRecord.businessUnit
@@ -6234,7 +6221,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     drilldownPlanner(): void {
-        this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
+        this.showInfoDrillDown(this.lang().PART_PLANNER, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
                 drilldownValue: this.ncRecord.planner,
                 businessUnit: this.ncRecord.businessUnit
@@ -6242,7 +6229,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     phyAccDrilldownCheckedInBy(): void {
-        this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
+        this.showInfoDrillDown(this.lang().CHECKED_OUT_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.currentPhysAccountability.checkedOutBy,
                 businessUnit: this.ncRecord.businessUnit
@@ -6250,7 +6237,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     phyAccDrilldownCheckOutBy(): void {
-        this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
+        this.showInfoDrillDown(this.lang().CHECKED_IN_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.currentPhysAccountability.checkedInBy,
                 businessUnit: this.ncRecord.businessUnit
@@ -6258,7 +6245,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     phyAccDrilldownReleaseBy(): void {
-        this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
+        this.showInfoDrillDown(this.lang().RELEASED_BY, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                 drilldownValue: this.currentPhysAccountability.releasedBy,
                 businessUnit: this.ncRecord.businessUnit
@@ -6299,11 +6286,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     getAssociatedReceiversGridConfig(): TipGridConfig<SaveMultipleReceiverForNcRequestDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.associatedReceiversGridContainer);
-        gridConfig.columns = this.ncIdentificationService.getAssociatedReceiversGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncIdentificationService.getAssociatedReceiversGridColumns(this.lang());
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
+            "mode": 'virtual'};
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -6372,7 +6358,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                 if (this.ncRecord.ncSerials == "F" && this.ncRecord.ncLotControlled == "F") {
                     if (this.ncType.adjustNcQtyToRiQty == "F") {
-                        this.addRecQtyToNcMessage = this.vari[0].ADD_QTY_TO_NC;
+                        this.addRecQtyToNcMessage = this.lang().ADD_QTY_TO_NC;
                         this.recQty = 0;
                         showModal("#addRecQtyModal");
                     } else {
@@ -6574,9 +6560,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     getTraceableGridConfig(tracebilityMode: string, gridcontainer: string): TipGridConfig<GSerialAssign> {
         let gridConfig = GridComponent.getGridDefaultConfig(gridcontainer);
         if (tracebilityMode == 'RI') {
-            gridConfig.columns = this.ncIdentificationService.getTraceGridColumnsRI(this.vari[0]);
+            gridConfig.columns = this.ncIdentificationService.getTraceGridColumnsRI(this.lang());
         } else {
-            gridConfig.columns = this.ncIdentificationService.getTraceGridColumnsWO(this.vari[0]);
+            gridConfig.columns = this.ncIdentificationService.getTraceGridColumnsWO(this.lang());
         }
 
         gridConfig.height = 200;
@@ -6608,7 +6594,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     getSelectNcLetterGridConfig(): TipGridConfig<Ncline> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.selectNcLetterContainer);
-        gridConfig.columns = this.ncIdentificationService.getSelectNcLetterGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncIdentificationService.getSelectNcLetterGridColumns(this.lang());
         gridConfig.height = 200;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -6633,7 +6619,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.saveAssociatedTracebility();
             }
         } else {
-            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN;
+            this.warningMessage = this.lang().SELECT_AT_LEAST_ONE_SN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -6863,7 +6849,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     assocWoQtyAccept(): void {
         if ((this.ncRecord.ncSerials == "F") && (this.ncQtyToAddOrRemove == undefined || this.ncQtyToAddOrRemove == null)) {
-            this.warningMessage = this.vari[0].NCQT_GREATER_THAN_ZERO;
+            this.warningMessage = this.lang().NCQT_GREATER_THAN_ZERO;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -6901,8 +6887,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "woPriority":     workOrder.woPriority,
             "workSupervisor": workOrder.workSupervisor,
             "businessUnit":   workOrder.businessUnit,
-            "addedWoQty":     this.woQtyToAdd,
-        };
+            "addedWoQty":     this.woQtyToAdd};
 
         if (workOrder.adddate) {
             element.adddate = dateToFrmtDateDetailed(workOrder.adddate);
@@ -7229,7 +7214,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.dataModified();
                 this.loadUILayoutIdentification();
         } else {
-            this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
+            this.warningMessage = this.lang().NC_TYPE_CHANGE_WARNING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -7272,7 +7257,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     holdNc(): void {
-        this.warningMessage = this.vari[0].YES_NO_SELECTED_NC_HOLD;
+        this.warningMessage = this.lang().YES_NO_SELECTED_NC_HOLD;
         this.showHoldWarning();
     }
 
@@ -7303,7 +7288,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     releaseHoldNc(): void {
-        this.warningMessage = this.vari[0].YES_NO_SELECTED_RELEASE_NC_HOLD;
+        this.warningMessage = this.lang().YES_NO_SELECTED_RELEASE_NC_HOLD;
         this.showHoldWarning(true);
     }
 
@@ -7508,7 +7493,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         }
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -7556,7 +7541,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         }
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -7591,7 +7576,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         }
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -7892,15 +7877,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     supplierDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.ncRecord.ncSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.ncRecord.siteCode);
+        this.showInfoDrilldownFrom(this.ncRecord.ncSupplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.ncRecord.siteCode);
     }
 
     partNumberDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.ncRecord.ncPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.showInfoDrilldownFrom(this.ncRecord.ncPn, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     drillDownOwner(): void {
-        this.showInfoDrilldownFrom(this.ncRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.ncRecord.owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType, fieldData2?: string): void {
@@ -7986,7 +7971,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     getNcSerialListGridConfigs(): TipGridConfig<NcSerialList> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncSerialListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ncIdentificationService.getNcSerialListGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncIdentificationService.getNcSerialListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         return gridConfig;
@@ -8187,8 +8172,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!isNullOrEmpty(this.ncRecord.workOrder)) {
             let params = {
                 "workOrder":    this.ncRecord.workOrder,
-                "businessUnit": this.userData.businessUnit,
-            };
+                "businessUnit": this.userData.businessUnit};
 
             return firstValueFrom(this.tipSharedService.angularDataService.findSerialAssignList(params)).then(data => {
                 if (data.message) {

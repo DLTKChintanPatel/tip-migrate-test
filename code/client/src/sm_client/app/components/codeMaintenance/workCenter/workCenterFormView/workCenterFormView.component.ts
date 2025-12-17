@@ -62,7 +62,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
             if (this.record.workCenter && this.record.workCenter != "") {
                 this.saveData(this.record);
             } else {
-                let warningMessage = this.getVariMessage(this.vari[0].ENTER_WORK_CENTER);
+                let warningMessage = this.getVariMessage(this.lang().ENTER_WORK_CENTER);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -118,8 +118,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
             .then( data => {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().WORK_CENTER);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let workRecord = data.workRecord;
@@ -148,7 +148,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

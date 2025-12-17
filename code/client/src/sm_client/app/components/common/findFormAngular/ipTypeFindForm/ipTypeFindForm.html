@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang" modalTitle={{lang.FIND_IP_TYPE}}>
+<find-form [lang]="lang()" modalTitle={{lang()?.FIND_IP_TYPE}}>
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label >{{ lang.IP_TYPE }}</label>
+                <label >{{ lang()?.IP_TYPE }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='ipTypeFindForm1' type="text" capitalize="true" class="form-control" 
@@ -17,7 +17,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label >{{ lang.DESCRIPTION }}</label>
+                <label >{{ lang()?.DESCRIPTION }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='ipTypeFindForm2' type="text" class="form-control" 
@@ -27,10 +27,10 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" 
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" 
             (onCancelClicked)="clickCancel()" (onOkClicked)="clickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
     </div>
 
 </find-form>

@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
-    vari: any[];
 	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(readonly allocationStatusService: AllocationStatusService, readonly angularDataService: AngularDataService,
@@ -37,7 +36,6 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
         super("allocationStatus", angularDataService, navigationService, domain, tipSharedService, router);
 
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -50,8 +48,8 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ALLOCATION_STATUS);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().ALLOCATION_STATUS);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

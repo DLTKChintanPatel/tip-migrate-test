@@ -128,7 +128,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
 
     getActionHistoryGridConfig(): TipGridConfig<FmeAging> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeActionHistoryGridContainer);
-        gridConfig.columns = this.fmeActionHistoryService.getActionHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.fmeActionHistoryService.getActionHistoryGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": "standard"
         };

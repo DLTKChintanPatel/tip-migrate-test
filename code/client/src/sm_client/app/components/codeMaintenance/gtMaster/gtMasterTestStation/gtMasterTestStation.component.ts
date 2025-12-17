@@ -181,7 +181,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.gtMasterTestStationService.getgtMasterTestStation(params)
                 .subscribe(data=>{
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.testStationData = data.gtTstStationList;
@@ -251,7 +251,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
 
     deleteTestStationData() {
         if (this.currentTestStationSelectedRecord && this.currentTestStationSelectedRecord.businessUnit) {
-            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -357,7 +357,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     params.gtTstStationRequestList.push(gtTstStationRequest);
                     // params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_SUB_TOOL_NUM_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_SUB_TOOL_NUM_EXIST;
                     let duplicateRecord = data[i];
                     let isMultiSelected = this.multiSelectProgramFindForm;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
@@ -372,14 +372,14 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 }
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
+                this.warningMessage = this.lang().ENTER_VALID_SUB_TOOL_NUMBER;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
         if (!exists) {
             this.gtMasterTestStationService.saveAndUpdateGtTstStation(params).subscribe(result => {
                 if (result.message) {
-                    this.warningMessage = this.vari[0][result.message] ? this.vari[0][result.message] : result.message;
+                    this.warningMessage = this.lang()[result.message] ? this.lang()[result.message] : result.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (result.gtTstStationList && result.gtTstStationList.length > 0) {
@@ -657,7 +657,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
 
     getGridConfigForAuditTrail() {
         let testStationAuditTrailGridConfig = GridComponent.getGridDefaultConfig(this.testStationAuditTrailGridContainer);
-        testStationAuditTrailGridConfig.columns = this.gtMasterTestStationService.getAuditTrailGridColumns(this.vari[0]);
+        testStationAuditTrailGridConfig.columns = this.gtMasterTestStationService.getAuditTrailGridColumns(this.lang());
         testStationAuditTrailGridConfig.height = 350;
         testStationAuditTrailGridConfig.stateStoring = this.testStationAuditTrailGridHelper.initGridStateStoring();
         testStationAuditTrailGridConfig.toolbar = this.testStationAuditTrailGridHelper.getToolBarConfig(testStationAuditTrailGridConfig.columns);
@@ -678,7 +678,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                         if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
-                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            this.warningMessage = this.lang().SAVE_DATA_WARNING;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             doLogout = false;
                             break;

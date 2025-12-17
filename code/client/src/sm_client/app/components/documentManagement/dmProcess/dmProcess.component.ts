@@ -1,4 +1,4 @@
-import { Router, RouterModule } from '@angular/router';
+﻿import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -153,7 +153,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.allAttachmentBarComponents = [];
@@ -235,7 +234,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     getDmTypeListGridConfig(): TipGridConfig<DmType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmTypeListGridContainer);
-        gridConfig['columns'] = this.getDmTypeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getDmTypeListGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 320;
@@ -440,7 +439,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             hideModal('#DmRevisionSelect');
             this.selectFiles();
         } else {
-            this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+            this.warningMessage = this.lang().DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.showWarningMessage("DM_REVISION_NOT_FORMATTED_CORRECTLY");
         }
     }
@@ -477,7 +476,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.useSession = false;
         let sessionVar = this.domain.getSessionVariables();
         if (sessionVar != null && sessionVar.enable === "T") {
-            this.warningMessage = this.vari[0].USE_SESSION_VARIABLES;
+            this.warningMessage = this.lang().USE_SESSION_VARIABLES;
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("USE_SESSION_VARIABLES"), MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (sessionVar.dmType != null && sessionVar.dmType != "") {
@@ -750,12 +749,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let errorMessage = "";
         let isValid = true;
         if (!this.createDm.owner) {
-            let str = this.vari[0].ENTER_VALID_VARIABLE;
+            let str = this.lang().ENTER_VALID_VARIABLE;
             errorMessage += str.replace("%1%", 'OWNER') + '\n';
             isValid = false;
         }
         if (!this.createDm.docAuthor) {
-            let str = this.vari[0].ENTER_VALID_VARIABLE;
+            let str = this.lang().ENTER_VALID_VARIABLE;
             errorMessage += str.replace("%1%", 'AUTHOR') + '\n';
             isValid = false;
         }
@@ -900,7 +899,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     getDmAttachGridConfig(): TipGridConfig<AttachmentUploadDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmAttachGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.gettDmAttachGridGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.gettDmAttachGridGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -1095,7 +1094,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 } else if (data.message == "ALL_RECORDS_MUST_BE_APPROVED") {
                     this.showWarningMessage("ALL_RECORDS_MUST_BE_APPROVED");
                 } else if (data.message == "CHILD_DOCS_NOT_READY_FOR_RELEASE") {
-                    let warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
+                    let warningMessage = this.lang().CHILD_DOCS_NOT_READY_FOR_RELEASE;
                     //fill in child docs
                     let childDocsFailureList = [];
                     for (var i = 0;i < data.childDocsFailures.length;i++) {
@@ -1158,7 +1157,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         for (var i = 0;i < data.childDocsFailures.length; i++) {
                             childDocsFailureList.push("\n" + data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.childDocsFailures[i].childErrMsg));
                         }
-                        let warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                        let warningMessage = this.lang().FAILED_TO_PROCESS_CHILD_DOCS;
                         warningMessage = warningMessage.replace("%1%", childDocsFailureList.toString());
                         this.showWarningMessage(warningMessage);
                     }
@@ -1372,9 +1371,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.warningMessage = "";
                 if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
                     if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
-                        this.warningMessage = this.vari[0].DM_REVERSE_OBSOLETE;
+                        this.warningMessage = this.lang().DM_REVERSE_OBSOLETE;
                     } else {
-                        this.warningMessage = this.vari[0].REVERSE_DM_TO_STATUS;
+                        this.warningMessage = this.lang().REVERSE_DM_TO_STATUS;
                         if (this.stateCurrentNameIncludes("dmevaluation")) {
                             this.warningMessage = this.warningMessage + ' "WE"';
                         } else if (this.stateCurrentNameIncludes("dmapprovals")) {
@@ -1387,7 +1386,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.errorMessageShow = false;
                     showModal("#reverseCommentsModal");
                 } else {
-                    let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
+                    let warningMessage = this.lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1613,7 +1612,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.unlockDm();
             } else if (!data?.valid) {
-                let warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                let warningMessage = this.lang().INVALID_REASSIGNMENT;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.unlockDm();
             } else {
@@ -1666,7 +1665,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
     
     drilldownAssignedTo(): void {
-        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+        this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.domain.dmData.dmRecord.whoResp,
             businessUnit: this.userData.businessUnit

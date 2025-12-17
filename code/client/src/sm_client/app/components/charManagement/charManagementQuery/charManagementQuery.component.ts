@@ -30,7 +30,6 @@ import { CommonModule } from '@angular/common';
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementQueryService: CharManagementQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -47,7 +46,6 @@ export class CharManagementQuery extends CharManagementCommonController implemen
         this.domain = charManagementDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

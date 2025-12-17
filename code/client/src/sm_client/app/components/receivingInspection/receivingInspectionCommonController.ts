@@ -97,10 +97,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.getRiPwadmin();
         }
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-
         if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/nonconformance')) {
@@ -159,7 +155,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.domain.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                   this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
@@ -312,7 +308,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             return firstValueFrom(this.receivingInspectionService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
@@ -367,7 +363,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             return this.receivingInspectionService.getSavedCustomElementDataForRi( params ).subscribe( data => {
                 let message = data.message;
                 if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
@@ -519,7 +515,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 this.receivingInspectionService.saveCustomElementDataForRi(params).subscribe(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
@@ -621,7 +617,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.receivingInspectionService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //
                     this.isCustomElementUpdated = false;
@@ -844,7 +840,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     }
 
     openSaveCancelWarningModal() {
-        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.warningMessage = this.lang().SAVE_DATA_WARNING;
        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -863,7 +859,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 if(!this.domain.isInitiationStarted || this.checkStateToSaveModifiedData(transitionInfo.goingToState, true)) {
                     if (this.checkStateToSaveModifiedData(transitionInfo.leavingState, false)) {
                         doLogout = false;
-                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.warningMessage = this.lang().SAVE_DATA_WARNING;
                         this.openSaveCancelWarningModal();
                     } else {
                         if (this.name != 'receivingInspection') {
@@ -997,8 +993,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 isJson = false;
             }
             if (message.indexOf("exception") >= 0 || !isJson) {
-                if (this.vari[0][message]) {
-                    this.warningMessage = this.vari[0][message];
+                if (this.lang()[message]) {
+                    this.warningMessage = this.lang()[message];
                 } else {
                     this.warningMessage = message;
                 }
@@ -1022,12 +1018,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     if (valType == 'V' || valType == 'N') {
                         this.validData = false;
                         ekey = errors[key][1];
-                        str = this.vari[0][ekey];
+                        str = this.lang()[ekey];
                         dkey = key;
-                        if (this.vari[0][dkey]) {
-                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                        if (this.lang()[dkey]) {
+                            errorMsg += (str.replace("%1%", this.lang()[dkey]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.lang()[part]).join(', ')) + '\n');
                         }
                     } else {
                         ekey = errors[key][1];
@@ -1064,12 +1060,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             let str_array = commaSeperatedKeys.split(',');
             for (let i = 0; i < str_array.length; i++) {
                 str_array[i] = str_array[i].replace(" ", "");
-                str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
+                str_array[i] = this.lang()[str_array[i]] ? this.lang()[str_array[i]] : str_array[i];
             }
             let strValue = str_array.join();
             return strValue;
         } else {
-            let value = this.vari[0][commaSeperatedKeys] ? this.vari[0][commaSeperatedKeys] : commaSeperatedKeys;
+            let value = this.lang()[commaSeperatedKeys] ? this.lang()[commaSeperatedKeys] : commaSeperatedKeys;
             return value;
         }
     }
@@ -1082,7 +1078,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 let dkey = key;
                 let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
                 this.domain.focusId = key;
-                let createWarningMessage = this.vari[0][ekey];
+                let createWarningMessage = this.lang()[ekey];
                 createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
                 this.confirmMessage = createWarningMessage;
                 this.messageKey = ekey;
@@ -1200,7 +1196,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         this.srPartStatusData.usesSubTierSuppliers == 'F' ||
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
                         this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
-                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        let msg = this.lang().PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
@@ -1309,7 +1305,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         return firstValueFrom(this.receivingInspectionService.updateRecordLockWithNewSession(params)).then(data => {
             if (data && data) {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn);
@@ -1534,7 +1530,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             });
             Promises.push(promise);
         }
-        console.log('🔧 [DEBUG] About to call Promise.all', {
+        console.log('ðŸ”§ [DEBUG] About to call Promise.all', {
             promisesCount: Promises.length,
             preventCancelChanges: preventCancelChanges,
             isInitiationCompleting: this.domain.isInitiationCompleting
@@ -1548,7 +1544,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
             // SURGICAL FIX: During initiation completion, always save criteria to enable auto-completion retry
             if (this.domain.isInitiationCompleting || !preventCancelChanges) {
-                console.log('🔧 [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
+                console.log('ðŸ”§ [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
                 this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
             }
         });
@@ -1593,13 +1589,13 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     str = this.getVariMessage(ekey);
                     displayLabelID = this.domain.displayLabelID[key] ?? key;
                     if (str) {
-                        if (this.vari[0][displayLabelID]) {
-                            errorMsg += (str.replace("%1%", this.vari[0][displayLabelID]) + '\n');
+                        if (this.lang()[displayLabelID]) {
+                            errorMsg += (str.replace("%1%", this.lang()[displayLabelID]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", displayLabelID.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", displayLabelID.split(', ').map(part => this.lang()[part]).join(', ')) + '\n');
                         }
                     } else {
-                        errorMsg += `${ekey}\n`.replace("%1%", this.vari[0][displayLabelID]);
+                        errorMsg += `${ekey}\n`.replace("%1%", this.lang()[displayLabelID]);
                     }
                     if (this.domain.focusId == "") {
                         this.domain.focusId = key;
@@ -1664,7 +1660,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 if(!isNullOrEmptyString(this.confirmMessage)) {
                     this.confirmMessage += "\n";
                 }
-                this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.vari);
+                this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.lang());
             }
             if(!this.confirmMessage.includes(this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"))) {
                 this.confirmMessage += ("\n" + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"));
@@ -1706,8 +1702,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
             this.domain.focusId = key;
             let createWarningMessage;
-            if (this.vari[0][ekey]) {
-                createWarningMessage = this.vari[0][ekey];
+            if (this.lang()[ekey]) {
+                createWarningMessage = this.lang()[ekey];
             } else {
                 createWarningMessage = ekey ? ekey : 'undefined';
             }

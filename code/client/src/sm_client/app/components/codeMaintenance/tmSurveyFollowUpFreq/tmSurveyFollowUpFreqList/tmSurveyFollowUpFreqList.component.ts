@@ -26,7 +26,6 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
     tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService;
     domain: TmSurveyFollowUpFreqDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,8 +42,6 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
 
         this.domain = tmSurveyFollowUpFreqDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmSurveyFreq, TmSurveyFollowUpFreqDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmSurveyFollowUpFreqListService.getListGridColumns(this.vari[0]), 
+            this.tmSurveyFollowUpFreqListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

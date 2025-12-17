@@ -313,7 +313,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     getIpSkipLotAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.ipSkipLotAuditTrailListGridContainer);
-        gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

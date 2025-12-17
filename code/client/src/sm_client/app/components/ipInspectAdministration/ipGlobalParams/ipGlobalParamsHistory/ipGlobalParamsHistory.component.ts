@@ -140,7 +140,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         let self = this;
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipGlobalParamsHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.ipGlobalParamsHistoryService.getIpSetupHistoryListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipGlobalParamsHistoryService.getIpSetupHistoryListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -218,7 +218,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
                         this.setSelectedRow();
                     }
                 } else {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -272,7 +272,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.router.navigate(['/app/ipglobalparams/ipglobalparamsactivation']);
+        this.navigate(['/app/ipglobalparams/ipglobalparamsactivation']);
     }
 }
 

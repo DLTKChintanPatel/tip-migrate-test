@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, computed, input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -25,7 +25,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
         DxHtmlEditorModule
     ],  })
 export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit {
-
+        lang = input<any>();
         userData: any;
         auditTrailGridContainers: any;
         auditTrailGridConfigs: TipGridConfig<any>;
@@ -35,7 +35,6 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
         popup5WhyData: any;
         screenIsViewOnly: boolean;
         currentSelectedRecord: any = {};
-        vari: any;
         @ViewChild(GridComponent) auditGrid: GridComponent;
         @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
         @ViewChild('5WhyHTMLEditor2') fiveWhyHTMLEditor2: DxHtmlEditorComponent;
@@ -52,7 +51,6 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
             this.auditTrailGridData = [];
             this.auditTrailGridContainer = "AUDIT_TRAIL_GRID_CONTAINER";
             this.auditTrailGenericName = "AUDIT_TRAIL_GRID_GENERIC_NAME";
-            this.vari = this.angularDataService.returnLanguage();
             this.popup5WhyData = {};
             this.screenIsViewOnly = true;
         }
@@ -68,7 +66,7 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
         }
         getGridConfig() {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.auditTrailGridContainer);
-        gridConfig.columns = this.whyPopUpAuditService.getAuditTrailGridColumns(this.vari[0]);
+        gridConfig.columns = this.whyPopUpAuditService.getAuditTrailGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -91,7 +89,7 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.lang()[msg] ? this.lang()[msg] : msg, MESSAGE_DIALOG_BOX.OK);
     }
 
     showAuditTrail(moduleParams?: any) {

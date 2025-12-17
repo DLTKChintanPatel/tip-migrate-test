@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output } from '@angular/core';
+import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,7 +19,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
     ]
 })
 export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() gridId: string;
     @Input() gridData: any[];
 
@@ -97,7 +97,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                             "columns": [ {
                                 "alignment": 'center',
                                 "dataField": "serialNumber",
-                                "caption":   self.lang.SERIAL_NUMBER
+                                "caption":   self.lang().SERIAL_NUMBER
                             }
                             ],
                             "dataSource": {
@@ -120,27 +120,27 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": "stepOrder",
-            "caption":   this.lang.STEP_ORDER
+            "caption":   this.lang()?.STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": "stepOrderSub",
-            "caption":   this.lang.SUB_STEP_ORDER
+            "caption":   this.lang()?.SUB_STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": "stepOrderDesc",
-            "caption":   this.lang.STEP_ORDER_DESC
+            "caption":   this.lang()?.STEP_ORDER_DESC
         },
         {
             "alignment": 'center',
             "dataField": "operationCode",
-            "caption":   this.lang.OPERATION_CODE
+            "caption":   this.lang()?.OPERATION_CODE
         },
         {
             "alignment": 'center',
             "dataField": "operationCodeDesc",
-            "caption":   this.lang.OPERATION_CODE_DESC
+            "caption":   this.lang()?.OPERATION_CODE_DESC
         }
         ];
         return columns;

@@ -35,7 +35,6 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService, router);
 
@@ -44,8 +43,6 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         this.domain = machineCodeQueryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/machinecode')) {
             this.domain.clear();
         }
@@ -83,7 +80,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         this.machineCodeQueryService.listSpcMachines( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.spcMachineList;

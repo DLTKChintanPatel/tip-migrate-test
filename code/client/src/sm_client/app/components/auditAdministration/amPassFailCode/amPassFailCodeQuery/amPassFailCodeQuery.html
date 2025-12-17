@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showChildQueryCheckBox] = "true">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()" [showChildQueryCheckBox] = "true">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,27 +9,27 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel">{{vari[0].PASS_OR_FAIL_CODE}}</label>
+                        <label class="wrap-lablel">{{lang().PASS_OR_FAIL_CODE}}</label>
                         <input id='amPassFailCodeQuery1' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.pfCodeQuery"
                             capitalize="true" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:1')" >
+                            (focus)="helpModalListener(lang().PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:1')" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" >{{lang().DESCRIPTION}}</label>
                         <input id='amPassFailCodeQuery2' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.pfCodeDescQuery"  autocomplete="off" name="none"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:2')" />
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:2')" />
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label>{{vari[0].STATUS}}</label>
+                    <label>{{lang().STATUS}}</label>
                     <select id='amPassFailCodeQueryDropdown1' class="form-control input-sm" [(ngModel)]="domain.queryData.pfCodeStatQuery" style="width:80px; display:inline-block"
-                    (focus)="helpModalListener(vari[0].STATUS, 'Pass_Fail_Status', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:3')" >
+                    (focus)="helpModalListener(lang().STATUS, 'Pass_Fail_Status', '01909b4fdad248cca44c610c0a6dbd5b292563f46fea6e4fb169d62e7d79411f:3')" >
                     <option *ngFor="let option of domain.statusOptions" [value]="option.id"> {{option.name}} </option>
                 </select>
                 </div>

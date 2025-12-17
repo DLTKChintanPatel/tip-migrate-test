@@ -144,7 +144,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     tmClassSchedulingSetGridConfig(): TipGridConfig<TmSchedulingDTO> {
         let gridConfig: TipGridConfig<TmSchedulingDTO> = GridComponent.getGridDefaultConfig(this.tmClassSchedulingListGridContainer);
-        gridConfig.columns = this.tmSchedulingService.getLocationCodeBinLocationGridColumns(this.vari[0], this.isReadOnlyScheduledConfirmedAttandenceColumn(), this);
+        gridConfig.columns = this.tmSchedulingService.getLocationCodeBinLocationGridColumns(this.lang(), this.isReadOnlyScheduledConfirmedAttandenceColumn(), this);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.gridcanedit

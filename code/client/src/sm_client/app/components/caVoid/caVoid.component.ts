@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class CaVoid extends BaseComponentController implements OnInit, OnDestroy{
     caVoidService: CaVoidService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.caVoidService = caVoidService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

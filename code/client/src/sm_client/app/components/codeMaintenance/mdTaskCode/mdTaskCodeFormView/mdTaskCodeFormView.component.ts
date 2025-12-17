@@ -46,7 +46,6 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     navigationService: NavigationService;
     newMdTaskCodeRecord: any;
     record: GTaskCode;
-    vari: any[];
     readOnly: boolean;
     tasksAttachSettings?: TipAttachmentSettings;
 
@@ -125,7 +124,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
 
     validationCheck() {
         if (!this.record.taskCode) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING';
+            let warningMessage = this.lang().PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -165,7 +164,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().TASK_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data?.gtaskCode) {
                     this.updateDmWhereUsedList();
@@ -211,7 +210,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
             this.mdTaskCodeFormViewService.getMemoText(params)
                 .subscribe(data => {
                     if (data?.message) {
-                        let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(data?.memoHtml);
@@ -285,7 +284,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

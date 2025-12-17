@@ -16,7 +16,7 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { CaTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateResponseDTO.model";
@@ -234,13 +234,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	ngAfterViewInit(): void {
 		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());	
-		if (this.vari) {
-            this.activate();
-        } else {
+		if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.activate();
             });
+        } else {
+            this.activate();
         }
 
 	}
@@ -350,7 +349,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			module: "CA",
 			container: this.caTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, 
+			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.lang(), this.caData, 
 				this.caPwadmin, this.caRecord),
 			taskPlanGridDataName: "caTaskPlanGridData",
 			taskPlanGridName: "caTaskPlanGrid",
@@ -580,7 +579,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					if (data.message) {
 						if (data.message.includes("INVALID")) {
 							e.component.cancelEditData();
-							this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
+							this.warningMessage = this.lang()[data.message] || this.lang().ENTER_VALID_LOGINID;
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 							return Promise.resolve(true);
 						}
@@ -612,7 +611,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					if (message.indexOf("exception") >= 0) {
 						this.warningMessage = message;
 					} else {
-						this.warningMessage = this.vari[0][message];
+						this.warningMessage = this.lang()[message];
 					}
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
@@ -622,7 +621,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.resetRevisionFlag();
 					this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
 					if (message && data?.messageType === 'INFO') {
-						this.warningMessage = this.vari[0][message];
+						this.warningMessage = this.lang()[message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					}
 				}
@@ -795,9 +794,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								/*if ( message.indexOf( "exception" ) >= 0 ) {
 									this.warningMessage = message;
 								} else {
-									this.warningMessage = this.vari[0][message];
+									this.warningMessage = this.lang()[message];
 								}*/
-								this.warningMessage = this.vari[0][message];
+								this.warningMessage = this.lang()[message];
 								if (!this.warningMessage) {
 									this.warningMessage = message;
 								}
@@ -927,8 +926,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (!this.isDataValid) {
 			if (!this.followElement.isReadOnly && this.caRecord.caStatus === 'WFL' && this.isNullOrEmpty(this.followupText) && this.caData.caTypes.reqFollowupCommentTask != 'N') {
 				if (this.caData?.caTypes?.reqFollowupCommentTask === 'M') {
-					this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-					this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FOLLOW_UP_COMMENTS);
+					this.warningMessage = this.lang().YES_NO_VARIABLE;
+					this.warningMessage = this.warningMessage.replace("%1%", this.lang().FOLLOW_UP_COMMENTS);
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -937,7 +936,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						});
 				}
 				if (this.caData?.caTypes?.reqFollowupCommentTask === 'P') {
-					this.warningMessage = this.vari[0].FOLLOW_UP_COMMENTS_REQUIRED;
+					this.warningMessage = this.lang().FOLLOW_UP_COMMENTS_REQUIRED;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				}
 			} else {
@@ -951,7 +950,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	clickComplete() {
 		let row = this.getSelectedRow();
 		if (this.caData?.caTypes?.restrictTaskCompletion == 'T' && row && !row.dateVerified && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA)) {
-			this.warningMessage = this.vari[0].RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID;
+			this.warningMessage = this.lang().RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID;
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else if (row) {
 			this.lockCaRecord(this.caRecord.casn);
@@ -1118,7 +1117,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	getCaCodesGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caCodesGridContainer);
-		gridConfig.columns = this.caTaskPlanService.getCaCodesGridColumns( this.vari[0]);
+		gridConfig.columns = this.caTaskPlanService.getCaCodesGridColumns( this.lang());
         gridConfig.selection = {
             "mode": "multiple"
         };
@@ -1159,7 +1158,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	getTaskPlanTemplateUpperGridConfig () {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
-        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0]);
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.lang());
         gridConfig.onRowClick = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1175,7 +1174,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
     getTaskPlanTemplateLowerGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.vari[0]);
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1285,7 +1284,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent()
                     .then(element => {
-                        element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
+                        element.showInfoDrilldown(this.lang().ASSIGNED_TO, {
 							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 							drilldownValue: data.assignTo,
 							businessUnit: data.businessUnit
@@ -1302,7 +1301,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent()
                     .then(element => {
-                        element.showInfoDrilldown(this.vari[0].COMPLETED_BY, {
+                        element.showInfoDrilldown(this.lang().COMPLETED_BY, {
 							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 							drilldownValue: data.verifiedBy,
 							businessUnit: data.businessUnit
