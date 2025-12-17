@@ -46,12 +46,13 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
         this.domain.queryDataSignal.update(q => ({ ...q, [property]: value }));
     }
 
-    queryData(): void {
+    runQuery(): void {
+        const queryData = this.domain.queryDataSignal();
         const params: PotentialAreasOfImpactRequestDTO = {
-            "potAreaOfImpactName": this.domain.queryData.potentialAreasOfImpact,
+            "potAreaOfImpactName": queryData.potentialAreasOfImpact,
             "businessUnit":        this.userData.businessUnit,
-            "rStatus":             this.domain.queryData.active ? "A" : "I",
-            "queryLbu":            this.domain.queryData.usingChildren
+            "rStatus":             queryData.active ? "A" : "I",
+            "queryLbu":            queryData.usingChildren
         };
 
         this.potentialAreasOfImpactQueryService.getPotentialAreasOfImpactList(params)
@@ -59,9 +60,9 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
                 if (data?.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.potentialAreasOfImpactList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.setOriginalGridData(data.potentialAreasOfImpactList || []);
+                    this.domain.setCurrentRecordIndex(0);
+                    this.domain.setCurrentSelectedRecord({});
                     const queryComp = this.queryComponent();
                     if (queryComp) {
                         queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);

@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -69,7 +70,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chDataCopy: ComplaintHandlingDTO;
     currentNumber: number;
     sortableOptionsCHDrawer: TipUiSortableOptions;
-    CHDrawerView: TipQaUiElement[] = [];
+    CHDrawerView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     updating: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
@@ -859,7 +860,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
                     // newElementToAdd.isRequired = 'T';
-                    this.CHDrawerView.push(newElementToAdd);
+                    this.CHDrawerView.update(view => [...view, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -982,7 +983,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 let newElement: TipQaUiElement = this.prepareElementToDisplay(data.elements[i]);
-                                this.CHDrawerView.push(newElement);
+                                this.CHDrawerView.update(view => [...view, newElement]);
                                 this.customDataDivArray.push(newElement.id);
                             }
                         }
