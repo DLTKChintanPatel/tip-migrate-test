@@ -197,11 +197,6 @@ export class InventoryMasterListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'project',
-                "caption":   lang.ORIGINAL_PROJECT
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'customerId',
                 "caption":   lang.CUSTOMER
             },
