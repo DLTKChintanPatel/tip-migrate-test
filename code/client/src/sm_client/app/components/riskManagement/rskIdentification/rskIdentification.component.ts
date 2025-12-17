@@ -350,10 +350,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     updateRskType(): void {
-        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
+        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.getIsScreenReadOnly())) {
             this.updateCustomElementsValidations();
-            this.rskTypeDomain.recordEdited = true;
-            this.rskTypeDomain.saveDataDisable = false;
+            this.rskTypeDomain.setRecordEdited(true);
+            this.rskTypeDomain.setSaveDataDisable(false);
             this.setValidationTypeBasedOnPoNumber();
             let uiElementsToRskTypeValidationFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToRskTypeValidationFields);

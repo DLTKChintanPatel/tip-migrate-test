@@ -1,5 +1,4 @@
-'use strict';
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, computed } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +13,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'rsk-type-integration',
 	templateUrl: './rskTypeIntegration.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -21,15 +21,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],
 })
 export class RskTypeIntegrationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    nmpOptions: { id: string; name: string; }[];
-    
-    constructor(public rskTypeIntegrationService: RskTypeIntegrationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTypeIntegration", domain, rskTypeService, tipSharedService, router);
-    }
-
-    ngOnInit(): void {
-        super.onInit();
-        this.nmpOptions = [ {
+    readonly nmpOptions = computed(() => [
+        {
             "id":   'N',
             "name": this.lang().NMP_NO_MESSAGE
         }, {
@@ -38,7 +31,15 @@ export class RskTypeIntegrationComponent extends RskTypeCommonController impleme
         }, {
             "id":   'P',
             "name": this.lang().NMP_PREVENT
-        } ];
+        }
+    ]);
+
+    constructor(readonly rskTypeIntegrationService: RskTypeIntegrationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeIntegration", domain, rskTypeService, tipSharedService, router);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
     }
 
     ngOnDestroy(): void {
