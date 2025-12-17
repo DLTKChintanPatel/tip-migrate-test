@@ -12,7 +12,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
@@ -59,7 +59,7 @@ export interface ChCcaExtendedDTO extends ChCca {
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent
     ]
@@ -104,7 +104,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     correctiveActionAttachSettings: TipAttachmentSettings;
     causeAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 

@@ -35,7 +35,7 @@ import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/doma
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
 import { StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { map } from 'rxjs/operators';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
@@ -48,7 +48,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent
     ]
@@ -96,7 +96,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
     @ViewChild("letterList") letterList: ElementRef;
     @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
