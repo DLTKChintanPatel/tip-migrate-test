@@ -65,6 +65,7 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
         effect(() => {
             const el = this.element();
             this.refreshDataSource?.(); // Track optional refreshDataSource signal
+
             this.cdr.markForCheck(); // Ensure change detection runs
         });
     }
@@ -76,6 +77,7 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
 
         if (grid) el.dataGrid = grid;
         if (attachBar) el.attachmentBarComponent = attachBar;
+        this.cdr.markForCheck();
         // ✨ No markForCheck needed with signals!
     }
 
@@ -215,5 +217,13 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
         if (el && el.dataSource && el.bindValue2) {
             el.dataSource[el.bindValue2] = newValue;
         }
+    }
+
+    // ✨ Handle attachments changed event from tip-attachment-bar
+    // Called when attachments are loaded, saved, or deleted
+    onAttachmentsChanged(attachments: any[]): void {
+        // Mark component for check to ensure OnPush change detection runs
+        // This ensures the attachment icons/badges are rendered properly
+        this.cdr.markForCheck();
     }
 }
