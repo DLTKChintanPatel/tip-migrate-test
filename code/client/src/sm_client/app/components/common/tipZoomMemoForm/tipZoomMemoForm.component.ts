@@ -103,7 +103,9 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         showModal(this.zoomMemoComponent.nativeElement);
 
         // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
-        this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+        setTimeout(() => {
+            this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+        }, 100);
 
         this.setElement( zoomElement, header );
     }
