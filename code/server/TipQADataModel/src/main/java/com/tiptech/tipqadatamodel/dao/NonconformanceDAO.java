@@ -3452,12 +3452,28 @@ public class NonconformanceDAO extends BaseDAO {
 
         try {
             BigDecimal transQty = BigDecimal.ZERO;
+
+            // TWJ-1739: Get all next IDs at once to speed up the create process when the serial quantity is very large
+            // This avoids opening 6045+ database connections (one per serial)
+            ZNextId transactNext = getNext("NC_SERIAL_MASTER", businessUnit, "NC_TRANSACT_SN", serialMasterList.size());
+            long zId = transactNext.getNextId();
+
+            int counter = 0;
             for(NcSerialMaster serialMaster : serialMasterList) {
-                ZNextId transactNext = getNext("NC_SERIAL_MASTER", businessUnit, "NC_TRANSACT_SN");
-                serialMaster.setNcTransactSn(transactNext.getNextId());
+                serialMaster.setNcTransactSn(zId);
+                zId--;
                 transQty = transQty.add(serialMaster.getQuantity());
                 session.save(serialMaster);
+
+                // Batch processing: flush and clear session every 50 records to prevent memory issues
+                if(++counter % 50 == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
+            // Final flush for remaining records
+            session.flush();
+            session.clear();
 
             Nonconform nonconform = getNonconformance(ncsn, businessUnit);
             BigDecimal newCount = nonconform.getNcLotQty().add(totalOrderQtyToAdd);
@@ -3483,6 +3499,7 @@ public class NonconformanceDAO extends BaseDAO {
                 Ncline ncLine = getNcline(ncsn, ncLetter, businessUnit);
                 if(!isNull(ncLine)) {
                     BigDecimal lineQtyToAdd = BigDecimal.ZERO;
+                    int createCounter = 0;
                     for(NcSerialMaster element : serialMasterList) {
                         NcSerialCreate ncSerialCreate = new NcSerialCreate();
                         ncSerialCreate.setBusinessUnit(ncLine.getBusinessUnit());
@@ -3492,7 +3509,17 @@ public class NonconformanceDAO extends BaseDAO {
                         ncSerialCreate.setQuantity(element.getQuantity());
                         session.save(ncSerialCreate);
                         lineQtyToAdd = lineQtyToAdd.add(ncSerialCreate.getQuantity());
+
+                        // Batch processing: flush and clear session every 50 records
+                        if(++createCounter % 50 == 0) {
+                            session.flush();
+                            session.clear();
+                            // Re-attach ncLine after clear to avoid detached entity exception
+                            ncLine = getNcline(ncsn, ncLetter, businessUnit);
+                        }
                     }
+                    // Flush remaining records before updating ncLine
+                    session.flush();
                     ncLine.setLineQty(ncLine.getLineQty().add(lineQtyToAdd));
                     ncLine.setDefectQty(ncLine.getDefectQty().add(lineQtyToAdd));
                     ncLine.setRevision(ncLine.getRevision() + 1);
@@ -3508,6 +3535,7 @@ public class NonconformanceDAO extends BaseDAO {
                                 continue;
                             }
                             lineQtyToAdd = BigDecimal.ZERO;
+                            int dispCounter = 0;
                             for(NcSerialMaster element : serialMasterList) {
                                 NcSerialDisp ncSerialDisp = new NcSerialDisp();
                                 ncSerialDisp.setBusinessUnit(ncLineD.getBusinessUnit());
@@ -3518,7 +3546,17 @@ public class NonconformanceDAO extends BaseDAO {
                                 ncSerialDisp.setQuantity(element.getQuantity());
                                 session.save(ncSerialDisp);
                                 lineQtyToAdd = lineQtyToAdd.add(ncSerialDisp.getQuantity());
+
+                                // Batch processing: flush and clear session every 50 records
+                                if(++dispCounter % 50 == 0) {
+                                    session.flush();
+                                    session.clear();
+                                    // Re-attach ncLineD after clear to avoid detached entity exception
+                                    ncLineD = (NclineD) session.get(NclineD.class, ncLineD.getNclineDPk());
+                                }
                             }
+                            // Flush remaining records before updating ncLineD
+                            session.flush();
                             ncLineD.setLineQty(ncLineD.getLineQty().add(lineQtyToAdd));
                             ncLineD.setRevision(ncLineD.getRevision() + 1);
                             ncLineD.setLoginid(loginId);
@@ -6561,6 +6599,11 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcSerialList> getNcSerialList(String busUnit, String partNumber, List<String> serialNumberList){
         StringBuilder sql = new StringBuilder(512);
 
+        // To handle more than 2100 serials in List
+        List<String> serialNumbersWithQuote = new ArrayList<>();
+        for (String serialNumber : serialNumberList) {
+            serialNumbersWithQuote.add(StringHelper.stringToSQLString(serialNumber));
+        }
 
         sql.append("SELECT \n");
         sql.append("NONCONFORM.NCNUMBER, \n");
@@ -6576,14 +6619,12 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("WHERE NONCONFORM.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
         sql.append("AND (NONCONFORM.NC_STATUS <> 'VD') \n");
-        sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
-
+        sql.append("AND " + getInClause("NC_SERIAL_MASTER.SN", serialNumbersWithQuote) + " \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("busUnit", busUnit);
         query.setParameter("partNumber", partNumber);
-        query.setParameter("serialNumberList", serialNumberList);
         List<Object[]> queryResponse = query.list();
         List<NcSerialList> response = new ArrayList<>();
         for (Object[] item : queryResponse) {
@@ -6654,6 +6695,12 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NcSerialList> getNcSerialList(List<String> busUnitList, String partNumber, List<String> serialNumberList){
         StringBuilder sql = new StringBuilder(512);
 
+        // To handle more than 2100 serials in List
+        List<String> serialNumbersWithQuote = new ArrayList<>();
+        for (String serialNumber : serialNumberList) {
+            serialNumbersWithQuote.add(StringHelper.stringToSQLString(serialNumber));
+        }
+
         sql.append("SELECT \n");
         sql.append("NONCONFORM.NCSN, \n");
         sql.append("NONCONFORM.NC_PN, \n");
@@ -6668,8 +6715,7 @@ public class NonconformanceDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(partNumber)) {
             sql.append("AND (NONCONFORM.NC_PN = :partNumber) \n");
         }
-        sql.append("AND (NC_SERIAL_MASTER.SN IN (:serialNumberList)) \n");
-
+        sql.append("AND " + getInClause("NC_SERIAL_MASTER.SN", serialNumbersWithQuote) + " \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -6677,7 +6723,6 @@ public class NonconformanceDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
         }
-        query.setParameter("serialNumberList", serialNumberList);
         List<Object[]> queryResponse = query.list();
         List<NcSerialList> response = new ArrayList<>();
         for (Object[] item : queryResponse) {
