@@ -1,23 +1,23 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="recordSignal()" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" [attr.title]="lang().STOCK_ROOM">{{lang().STOCK_ROOM}}</label>
                     <!-- <span class="required" [hidden]="!domain.newRecord">*</span> -->
-                    <input type="text" maxlength="2" id="stockRoom" [disabled]="readOnly || domain.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true" class="form-control" [(ngModel)]="record.stockRoom" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="stockRoom" autocomplete="off"
+                    <input type="text" maxlength="2" id="stockRoom" [disabled]="readOnlySignal() || domain.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true" class="form-control" [ngModel]="recordSignal().stockRoom" (ngModelChange)="onRecordPropertyChange('stockRoom', $event)" capitalize="true" name="stockRoom" autocomplete="off"
                     (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room_Global', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:0')" >
                 </div>
             </div>
         </div>
-        <fieldset [disabled]="domain.currentSelectedRecord?.rstatus == 'I' || userData.businessUnit != record.businessUnit">
+        <fieldset [disabled]="domain.currentSelectedRecord?.rstatus == 'I' || userData.businessUnit != recordSignal().businessUnit">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION}}</label>
-                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.stockRoomDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" id="stockRoomDesc"
-                        [disabled]="readOnly" name="stockRoomDesc" autocomplete="off"
+                        <input type="text" maxlength="40" class="form-control" [ngModel]="recordSignal().stockRoomDesc" (ngModelChange)="onRecordPropertyChange('stockRoomDesc', $event)" id="stockRoomDesc"
+                        [disabled]="readOnlySignal()" name="stockRoomDesc" autocomplete="off"
                         (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:1')" >
                     </div>
                 </div>
@@ -26,27 +26,27 @@
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" [attr.title]="lang().BUSINESS_UNIT">{{lang().BUSINESS_UNIT}}</label>
-                        <input id='stockRoomFormView1' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        <input id='stockRoomFormView1' type="text" class="form-control" [ngModel]="recordSignal().businessUnit" (ngModelChange)="onRecordPropertyChange('businessUnit', $event)" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:2')" >
                     </div>
                 </div>
-            </div>   
+            </div>
             <div class="row">
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" [attr.title]="lang().REVISED_BY">{{lang().REVISED_BY}}</label>
-                        <input id='stockRoomFormView2' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                        <input id='stockRoomFormView2' type="text" class="form-control" [ngModel]="recordSignal().revisedBy" (ngModelChange)="onRecordPropertyChange('revisedBy', $event)" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:3')" >
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" [attr.title]="lang().DATE_REVISED">{{lang().DATE_REVISED}}</label>
-                        <input id='stockRoomFormView3' type="text" class="form-control" [value]="getDate(record.dateRevised)" readonly name="none" autocomplete="off"
+                        <input id='stockRoomFormView3' type="text" class="form-control" [value]="getDate(recordSignal().dateRevised)" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:4')" >
                     </div>
                 </div>
-            </div>    
+            </div>
         </fieldset>
     </div>
 </tip-code-maintenance-form-view>
