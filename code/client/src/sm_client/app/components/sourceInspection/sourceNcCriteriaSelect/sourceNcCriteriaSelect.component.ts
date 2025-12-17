@@ -466,7 +466,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     }
 
     onclickCancel(): void  {
-        this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')], { queryParams: { "data": this.entryStateParams.ipDetailEntryStateParameters } });
+        this.navigate(['/app/sourceinspection/sourceresults'], { "data": this.entryStateParams.ipDetailEntryStateParameters });
     }
 
     sortSelectedByCriteria(): void  {
@@ -503,7 +503,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     showModal('#NcTypeSelect');
@@ -657,7 +657,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                             } else {
                                 this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncdiscrepancy')]);
+                                this.navigate(['/app/nonconformance/ncdiscrepancy']);
                             }
                         });
                 }

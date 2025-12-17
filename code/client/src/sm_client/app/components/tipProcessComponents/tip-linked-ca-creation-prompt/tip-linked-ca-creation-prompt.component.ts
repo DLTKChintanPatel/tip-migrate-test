@@ -143,25 +143,6 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 	
-	protected convertStateToRoute(state: string): string {
-		if (!state) {
-			return '/app/corrective-action/identification'; // Default fallback
-		}
-		
-		// Convert corrective action states
-		const stateMap: { [key: string]: string } = {
-			'app.correctiveaction.caidentification': '/app/correctiveaction/caidentification',
-			'app.correctiveaction.cacausecorrectiveaction': '/app/correctiveaction/cacausecorrectiveaction',
-			'app.correctiveaction.cadiscrepancy': '/app/correctiveaction/cadiscrepancy',
-			'app.correctiveaction.caapprovals': '/app/correctiveaction/caapprovals',
-			'app.correctiveaction.caclosure': '/app/correctiveaction/caclosure',
-			'app.correctiveaction.cataskplan': '/app/correctiveaction/cataskplan',
-			'app.correctiveaction.calist': '/app/correctiveaction/calist'
-		};
-		
-		// Return mapped route or convert dots to slashes as fallback
-		return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
-	}
 
 	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private stateInfoService: StateInfoService, router: Router) {
   		this.router = router;
@@ -543,7 +524,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { state: {
+		this.tipSharedService.navigationService.navigate(['/app/correctiveaction/caidentification'],  { 
 				"caType": caType, 
 				"caReturnState": this.params.stateToReturnFromParent || this.stateInfoService.getCurrentState(),
 				"fromModule": this.parentModule, 
@@ -551,7 +532,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				"isCreateFromOtherMod": true, 
 				"flowOverItemMasterDataSegments": true,
 				"stateToReturnFromParent": this.params.stateToReturnFromParent
-			}});
+			});
 
 	}
 

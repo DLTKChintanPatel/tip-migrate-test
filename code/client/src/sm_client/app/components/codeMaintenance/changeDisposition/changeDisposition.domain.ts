@@ -34,7 +34,7 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CMfrmChangeDisposition1133';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.changedisposition", "CHANGE_DISPOSITION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/changedisposition", "CHANGE_DISPOSITION");
         this.clear();
     }
 

@@ -34,7 +34,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmChSourceCode509';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.sourcecode", "SOURCE_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/sourcecode", "SOURCE_CODE");
         this.clear();
     }
 

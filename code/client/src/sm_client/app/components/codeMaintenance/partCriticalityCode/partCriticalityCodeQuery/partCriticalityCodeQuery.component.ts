@@ -47,7 +47,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject
 
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.partcriticalitycode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/partcriticalitycode')) {
             this.domain.clear();
             this.setAccess();
         }
