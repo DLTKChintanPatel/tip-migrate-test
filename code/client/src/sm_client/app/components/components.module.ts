@@ -5,7 +5,6 @@ import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
-import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
@@ -138,7 +137,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChLetterTypeModule,
     GtConsumablesModule,
     ReceivingInspectionModule,
-    RskAdministrationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
     CaVoidModule,
