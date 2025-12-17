@@ -37,9 +37,9 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        <tip-admin-ui-drawer
             connectWith="#CHClosureId .tipitem"
-            [elementsArray]="CHDrawerView"
+            [elementsArray]="CHDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
@@ -47,12 +47,13 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#CHClosureId .tipitem" 
+                connectWith="#CHClosureId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
+                [list]="generalView()"
+                (listChange)="generalView.set($event)"
                 [options]="sortableOptionsGeneralView"
-                *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
-                <div *ngFor="let element of generalView"
+                *ngIf="domain.isFromChUIConfig || (generalView() && generalView().length > 0)">
+                <div *ngFor="let element of generalView()"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -60,12 +61,13 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#CHClosureId .tipitem" 
+                connectWith="#CHClosureId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
+                [list]="standardView()"
+                (listChange)="standardView.set($event)"
                 [options]="sortableOptionsStandardView"
-                *ngIf="domain.isFromChUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
+                *ngIf="domain.isFromChUIConfig || (standardView() && standardView().length > 0)">
+                <div *ngFor="let element of standardView()"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>

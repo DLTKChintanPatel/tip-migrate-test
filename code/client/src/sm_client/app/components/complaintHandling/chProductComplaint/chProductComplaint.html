@@ -49,9 +49,9 @@
                 </div>
             </div>
         </div>
-        <tip-admin-ui-drawer 
+        <tip-admin-ui-drawer
             connectWith="#CHProductComplaintParentId .tipitem"
-            [elementsArray]="CHDrawerView"
+            [elementsArray]="CHDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
@@ -59,12 +59,13 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#CHProductComplaintParentId .tipitem" 
+                connectWith="#CHProductComplaintParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
+                [list]="generalView()"
+                (listChange)="generalView.set($event)"
                 [options]="sortableOptionsGeneralView"
-                *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
-                <div *ngFor="let element of generalView"
+                *ngIf="domain.isFromChUIConfig || (generalView() && generalView().length > 0)">
+                <div *ngFor="let element of generalView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -99,12 +100,13 @@
                     </ul>
                     <div id="product" class="productComplaintTab" [ngStyle]="{'display': !complaintVisible ? 'block' : 'none'}">
                         <tip-ui-sortable
-                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            connectWith="#CHProductComplaintParentId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="productInfoView"
+                            [list]="productInfoView()"
+                            (listChange)="productInfoView.set($event)"
                             [options]="sortableOptionsProductInfoView"
-                            *ngIf="domain.isFromChUIConfig || (productInfoView && productInfoView.length > 0)">
-                            <div *ngFor="let element of productInfoView"
+                            *ngIf="domain.isFromChUIConfig || (productInfoView() && productInfoView().length > 0)">
+                            <div *ngFor="let element of productInfoView()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -112,12 +114,13 @@
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
                         <tip-ui-sortable
-                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            connectWith="#CHProductComplaintParentId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="productCommentView"
+                            [list]="productCommentView()"
+                            (listChange)="productCommentView.set($event)"
                             [options]="sortableOptionsProductCommentView"
-                            *ngIf="domain.isFromChUIConfig || (productCommentView && productCommentView.length > 0)">
-                            <div *ngFor="let element of productCommentView"
+                            *ngIf="domain.isFromChUIConfig || (productCommentView() && productCommentView().length > 0)">
+                            <div *ngFor="let element of productCommentView()"
                                 class="tip-ui-sortable-item {{element.width}} form-group"
                                 [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'{{element.width}}': element.width != null && element.isVisible}" >
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui> 
@@ -127,12 +130,13 @@
                     </div>
                     <div id="complaint" class="productComplaintTab" [ngStyle]="{'display': complaintVisible ? 'block' : 'none'}">
                         <tip-ui-sortable
-                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            connectWith="#CHProductComplaintParentId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="complaintView"
+                            [list]="complaintView()"
+                            (listChange)="complaintView.set($event)"
                             [options]="sortableOptionsComplaintView"
-                            *ngIf="domain.isFromChUIConfig || (complaintView && complaintView.length > 0)">
-                            <div *ngFor="let element of complaintView"
+                            *ngIf="domain.isFromChUIConfig || (complaintView() && complaintView().length > 0)">
+                            <div *ngFor="let element of complaintView()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -140,12 +144,13 @@
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
                         <tip-ui-sortable
-                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            connectWith="#CHProductComplaintParentId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="problemDescriptionView"
+                            [list]="problemDescriptionView()"
+                            (listChange)="problemDescriptionView.set($event)"
                             [options]="sortableOptionsProblemDescriptionView"
-                            *ngIf="domain.isFromChUIConfig || (problemDescriptionView && problemDescriptionView.length > 0)">
-                            <div *ngFor="let element of problemDescriptionView"
+                            *ngIf="domain.isFromChUIConfig || (problemDescriptionView() && problemDescriptionView().length > 0)">
+                            <div *ngFor="let element of problemDescriptionView()"
                                 class="tip-ui-sortable-item {{element.width}}"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
