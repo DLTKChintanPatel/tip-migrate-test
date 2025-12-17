@@ -1,53 +1,46 @@
-<!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class="white-bk">
         <div class="row">
             <div class="col-md-8 col-sm-12">
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel" [attr.title]="lang().RSK_NUMBER">{{lang().RSK_NUMBER}}</label>
-                        <input id='rskEscalationFormView1' type="text" class="form-control" [(ngModel)]="record.rsknumber" [disabled]="readOnly"
+                        <input id='rskEscalationFormView1' type="text" class="form-control" [ngModel]="record().rsknumber" [disabled]="readOnly()"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().RSK_NUMBER, 'RSK_Number', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:0')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
                         <label class="wrap-lablel" [attr.title]="lang().STATUS">{{lang().STATUS}}</label>
-                        <input id='rskEscalationFormView2' type="text" class="form-control" [(ngModel)]="record.rskStatus" [disabled]="readOnly"
+                        <input id='rskEscalationFormView2' type="text" class="form-control" [ngModel]="record().rskStatus" [disabled]="readOnly()"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().STATUS, 'Status_Code', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:1')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                        <label class="wrap-lablel" [attr.title]="lang().DATE_NEXT_ESC_DUE">{{lang().DATE_NEXT_ESC_DUE}}</label> 
+                        <label class="wrap-lablel" [attr.title]="lang().DATE_NEXT_ESC_DUE">{{lang().DATE_NEXT_ESC_DUE}}</label>
                         <tip-date-field
                             inputId="rskEscalationFormView3"
                             className="form-control"
-                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
-                            [(value)]="record.nextEscDateObject" 
-                            [readOnly]="readOnly" 
+                            [value]="record().nextEscDateObject"
+                            (valueChange)="updateField('nextEscDateObject', $event)"
+                            (onValueChanged)="codeMaintenanceFormViewComponent()?.valueChanged()"
+                            [readOnly]="readOnly()"
                             (onFocusIn)="helpModalListener(lang().DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:6')">
                         </tip-date-field>
-                        <!-- <tip-date-field type="date" class-name="form-control" 
-                            [(ngModel)]="nextEscDate"
-                            min="1900-01-01"
-                            max="9999-12-31"
-                            show-message-in-modal="true"
-                            ng-readonly="readOnly"
-                            (change)="codeMaintenanceFormViewComponent.valueChanged()"
-                            (focus)="helpModalListener(lang().DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:6')"
-                        ></tip-date-field> -->
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
                         <label class="wrap-lablel" [attr.title]="lang().LAST_ESC_ID">{{lang().LAST_ESC_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
-                            <input id='rskEscalationFormView4' type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (change)="codeMaintenanceFormViewComponent.valueChanged()"
-                                [disabled]="readOnly" name="none" autocomplete="off"
+                            <input id='rskEscalationFormView4' type="text" class="form-control" [ngModel]="record().lastEscLoginid" (ngModelChange)="updateField('lastEscLoginid', $event)" maxlength="8"
+                                [disabled]="readOnly()" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().LAST_ESC_ID, 'Last_Escalation_ID', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:8')" >
-                            <span (click)="openLoginIdFindForm()" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
-                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            @if (!readOnly()) {
+                                <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            }
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationId()"><i
                                     class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
@@ -56,7 +49,7 @@
                 <div class="row">
                         <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                             <label class="wrap-lablel" [attr.title]="lang().BUSINESS_UNIT">{{lang().BUSINESS_UNIT}}</label>
-                            <input id='rskEscalationFormView5' type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]="readOnly" readonly name="none" autocomplete="off"
+                            <input id='rskEscalationFormView5' type="text" class="form-control" [ngModel]="record().businessUnit" [disabled]="readOnly()" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:7')" >
                         </div>
                 </div>
@@ -66,6 +59,6 @@
 </tip-code-maintenance-form-view>
 
 <tip-login-id-find-form
-    [lang]="lang()" (onOkClicked)="loginIdFindFormClickOk($event)">
+    (onOkClicked)="loginIdFindFormClickOk($event)">
 </tip-login-id-find-form>
 <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
