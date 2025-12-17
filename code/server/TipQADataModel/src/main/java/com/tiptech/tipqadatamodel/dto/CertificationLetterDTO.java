@@ -68,7 +68,7 @@ public class CertificationLetterDTO {
         this.commRefNum = (String) item[16];
         this.manufacturer = (String) item[17];
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            this.inspectorRemarks = TipUtils.clobToString(item[18]);
+            this.inspectorRemarks = TipUtils.clobToStringWithNewLine(item[18]);
         }
         else {
             this.inspectorRemarks = (String) item[18];
