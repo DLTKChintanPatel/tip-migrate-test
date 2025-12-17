@@ -1,10 +1,17 @@
 // LINT_TAG AA528607AA665057F961408FE962D264731038AF688AA7B4B1237C87374B73F3
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
-
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class RskTaskPlan extends DomainBase {
     private long rskTaskPlanPk;
     private long tpsn;
@@ -25,13 +32,21 @@ public class RskTaskPlan extends DomainBase {
     private String reEvalRiskImpact;
     private Long reEvalRiskRatio;
     private String taskComplete;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCompleted;
     private String completedBy;
     private long revision;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String assignTo;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateActionDue;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateExtended;
     private String extendedBy;
     private Date nextEscDate;

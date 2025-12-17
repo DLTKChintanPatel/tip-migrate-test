@@ -1488,17 +1488,18 @@ public class FailureModeEffectsService extends BaseDAO {
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
 
-            // Send email when previous task is completed
-            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-//            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
-                copyProperties(taskPlanToSave, dto);
-                if(!isNullorEmpty(taskPlanToSave.getCanumber())) {
-                    Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCanumber());
-                    dto.setCaStatus(caRecord.getCaStatus());
-                }
-                notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, dto, false); //TODO: Add notification template support
-            }
+            // Send email when previous task is completed - DISABLED to prevent duplicate emails
+            // Email sending is now handled by the bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForFme)
+            // Called from client after save completes via /sendTaskPlanAssignEmails endpoint
+//            if (priorTaskCompleted && "T".equals(fmeType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+//                FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
+//                copyProperties(taskPlanToSave, dto);
+//                if(!isNullorEmpty(taskPlanToSave.getCanumber())) {
+//                    Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCanumber());
+//                    dto.setCaStatus(caRecord.getCaStatus());
+//                }
+//                notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, dto, false);
+//            }
 
             if (canSave) {
                 taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
@@ -1511,10 +1512,12 @@ public class FailureModeEffectsService extends BaseDAO {
                     Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCanumber());
                     dto.setCaStatus(caRecord.getCaStatus());
                 }
-                // Send email on assignedTo
-                if ("T".equals(fmeType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                     notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
-                }
+                // Send email on assignedTo - DISABLED to prevent duplicate emails
+                // Email sending is now handled by the bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForFme)
+                // Called from client after save completes via /sendTaskPlanAssignEmails endpoint
+//                if ("T".equals(fmeType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+//                     notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false);
+//                }
             }
 
             priorTaskCompleted = taskComplete;
