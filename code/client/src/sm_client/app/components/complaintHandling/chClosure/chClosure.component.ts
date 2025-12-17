@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -74,9 +74,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     chLineItemOrig: ChClosure;
     sortableOptionsCHDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView : TipUiSortableOptions;
-    generalView: TipQaUiElement[] = [];
+    generalView = signal<TipQaUiElement[]>([]);
     sortableOptionsStandardView : TipUiSortableOptions;
-    standardView: TipQaUiElement[] = [];
+    standardView = signal<TipQaUiElement[]>([]);
     clsAttachSettings: TipAttachmentSettings;
     standardClosureAttachSettings: TipAttachmentSettings;
     creatingCH: boolean;
@@ -282,8 +282,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 this.chTypeDomain.recordEdited = true;
             },
         };
-        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateChType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateChType.bind(this));
+        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateChType.bind(this));
 
         if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
@@ -355,7 +355,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.CHDrawerView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateChType.bind(this) );
     }
 
@@ -371,10 +371,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     defaultUiFields (): void {
-        this.CHDrawerView = [
+        this.CHDrawerView.set([
 
-        ];
-        this.generalView = [
+        ]);
+        this.generalView.set([
             {
                 "id":             "chLetter",
                 "elementType":    "input",
@@ -493,9 +493,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "CUSTOMER_NOTIFIED"
             }
-        ];
+        ]);
 
-        this.standardView = [
+        this.standardView.set([
             {
                 "id":                      "clsCommentsText",
                 "elementType":             "attachmentbarWithTextarea",
@@ -513,11 +513,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "zoomMemoEvent":       this.zoomMemoEvent.bind(this),
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
-    ];
+        ]);
 
         if (this.isFromChUIConfig && this.chTypeDomain) {
-            [ ...this.generalView,
-                ...this.standardView
+            [ ...this.generalView(),
+                ...this.standardView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -553,11 +553,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.validData = true;
         this.focusId = "";
 
-        this.generalView.forEach( (element) => {
+        this.generalView().forEach( (element) => {
             this.isElementValid(element);
         });
 
-        this.standardView.forEach( (element) => {
+        this.standardView().forEach( (element) => {
             this.isElementValid(element);
         });
 
@@ -934,14 +934,14 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.clsAttachSettings.attachmentGrp = this.chLineItem.attachmentGrp;
         return this.loadMemoTextForLetter().then( () => {
             // TODO: Fix hlog usage - $log.info("assignViewDataSources chLineItem: ", this.chLineItem);
-            this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
+            this.assignViewDataSources( this.generalView(), this.standardView(), this.CHDrawerView() );
             this.updateUiElementDataSource();
             return Promise.resolve([]);
         });
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -1014,7 +1014,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1053,15 +1053,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     if ( uiLayoutObj ) {
                         // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.CHDrawerView ] );
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.CHDrawerView ] );
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView(), this.standardView(), this.CHDrawerView() ] );
                         if ( uiLayoutObj.generalView ) {
-                            this.generalView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                            this.generalView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements ));
                         }
                         if ( uiLayoutObj.standardView ) {
-                            this.standardView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
+                            this.standardView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements ));
                         }
                         if ( uiLayoutObj.CHDrawerView ) {
-                            this.CHDrawerView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
+                            this.CHDrawerView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView(), allSavedElements, allDefaultElements ));
                         }
                     }
                 } else {
@@ -1070,8 +1070,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         // TODO: Fix hlog usage - $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+                this.assignViewDataSources( this.generalView(), this.standardView(), this.CHDrawerView() );
+                let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 if ( this.isNullOrEmpty( this.chData.chClosures ) && !this.isFromChUIConfig ) {
                     this.setScreenViewOnly();
@@ -1174,9 +1174,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
-        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView(), true );
+        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView(), true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView(), true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
