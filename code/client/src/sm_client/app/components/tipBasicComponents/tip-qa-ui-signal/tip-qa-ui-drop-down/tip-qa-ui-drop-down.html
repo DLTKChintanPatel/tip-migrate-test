@@ -1,42 +1,50 @@
 <!-- --ignore-html-conversion -->
-<ng-container *ngIf="!multiple(); else mutipleSelection">
+@if (!multiple()) {
     <select id="{{element().id}}" [ngModel]="element().dataSource[element().bindValue]" class="form-control"
         [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
         (ngModelChange)="onModelChange($event)"
         [disabled]="element().isReadOnly" (keyup)="onEnterKey($event)"
         (focus)="onFocusEvent()">
-        <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
-            <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions()">
-                <option *ngFor="let temp of group.values" [value]="temp.id">
+        @if (dropDownHasGroups()) {
+            @for (group of groupedSelectionOptions(); track group.name) {
+                <optgroup [attr.label]="group.name">
+                    @for (temp of group.values; track temp.id) {
+                        <option [value]="temp.id">
+                            {{temp.name}}
+                        </option>
+                    }
+                </optgroup>
+            }
+        } @else {
+            @for (temp of dropDownSelectionOptions(); track temp.id) {
+                <option [value]="temp.id" [hidden]="temp.isItemDeleted">
                     {{temp.name}}
                 </option>
-            </optgroup>
-        </ng-container>
-        <ng-template #optionTemplate>
-            <option *ngFor="let temp of dropDownSelectionOptions()" [value]="temp.id" [hidden]="temp.isItemDeleted">
-                {{temp.name}}
-            </option>
-        </ng-template>
+            }
+        }
     </select>
-</ng-container>
-<ng-template #mutipleSelection>
+} @else {
     <select multiple id="{{element().id}}" [ngModel]="element().dataSource[element().bindValue]" class="form-control"
         [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
         (ngModelChange)="onModelChange($event)"
         [disabled]="element().isReadOnly" (keyup)="onEnterKey($event)"
         (focus)="onFocusEvent()" >
-        <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
-            <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions()">
-                <option *ngFor="let temp of group.values" [value]="temp.id">
+        @if (dropDownHasGroups()) {
+            @for (group of groupedSelectionOptions(); track group.name) {
+                <optgroup [attr.label]="group.name">
+                    @for (temp of group.values; track temp.id) {
+                        <option [value]="temp.id">
+                            {{temp.name}}
+                        </option>
+                    }
+                </optgroup>
+            }
+        } @else {
+            @for (temp of dropDownSelectionOptions(); track temp.id) {
+                <option [value]="temp.id">
                     {{temp.name}}
                 </option>
-            </optgroup>
-        </ng-container>
-        <ng-template #optionTemplate>
-            <option *ngFor="let temp of dropDownSelectionOptions()" [value]="temp.id">
-                {{temp.name}}
-            </option>
-        </ng-template>
+            }
+        }
     </select>
-
-</ng-template>
+}

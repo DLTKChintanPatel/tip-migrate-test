@@ -181,23 +181,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         effect(() => {
             const record = this.apqRecord(); // Track apqRecord changes
             this.customElementData();
-            // ✨ Immutable signal updates - but preserve custom element dataSource
-            // Custom elements use customElementData signal, not apqRecord
-            this.criticalView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.partView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.standardView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
-
-            this.adminDrawerView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
-            );
+            
+            this.refreshDataSource.update(val => !val);
         });
     }
 
