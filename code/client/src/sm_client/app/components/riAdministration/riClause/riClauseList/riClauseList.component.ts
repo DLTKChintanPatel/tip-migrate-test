@@ -28,7 +28,7 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
     riClauseListService: RiClauseListService;
     domain: RiClauseDomain;
     angularDataService: AngularDataService;
-    vari: any[];
+
     gridInfoSignal = signal<CodeMaintenanceGridInfo<GClauseCode>>({});
     codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
@@ -43,7 +43,6 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
         this.domain = riClauseDomain;
         this.angularDataService = angularDataService;
 
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +53,6 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
             gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.RI_CLAUSE_GRID_GENERIC_NAME
         }));
         this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridInfo();
         });
     }
@@ -69,7 +67,7 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
             this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GClauseCode, RiClauseDomainEventTypes>(
                 this.gridInfoSignal(), this.angularDataService, this.domain,
                 listComp.changeSelectedRow.bind(listComp),
-                this.riClauseListService.getListGridColumns(this.vari[0]),
+                this.riClauseListService.getListGridColumns(this.lang()),
                 listComp.navToTab.bind(listComp)));
             this.cdr.markForCheck();
         }

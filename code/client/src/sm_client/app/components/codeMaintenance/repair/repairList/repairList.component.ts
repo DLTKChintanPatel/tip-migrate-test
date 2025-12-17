@@ -40,7 +40,6 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
             gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.REPAIR_GRID_GENERIC_NAME
         }));
         this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridInfo();
         });
     }
@@ -58,7 +57,7 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
         if (listComp) {
             this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtRepairCdResponseDTO, RepairDomainEventTypes>(this.gridInfoSignal(), this.angularDataService, this.domain,
                 listComp.changeSelectedRow.bind(listComp),
-                this.repairListService.getListGridColumns(this.vari[0]),
+                this.repairListService.getListGridColumns(this.lang()),
                 listComp.navToTab.bind(listComp)));
         }
     }
