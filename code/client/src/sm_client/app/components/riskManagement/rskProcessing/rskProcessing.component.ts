@@ -247,11 +247,11 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     updateRskType(): void {
-        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
+        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.getIsScreenReadOnly())) {
             this.removeFieldsFromAdminDrawerView();
             this.updateCustomElementsValidations();
-            this.rskTypeDomain.recordEdited = true;
-            this.rskTypeDomain.saveDataDisable = false;
+            this.rskTypeDomain.setRecordEdited(true);
+            this.rskTypeDomain.setSaveDataDisable(false);
             this.domain.getRskType().ownerValidate = this.lookUpUIElementById.get("owner").validationType;
         }
     }

@@ -97,7 +97,6 @@ import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/t
 import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
-import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
@@ -223,7 +222,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CheckInTransactionModule,
     ConsumableTransactionModule,
     AssetTransactionModule,
-    RskTypeModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,

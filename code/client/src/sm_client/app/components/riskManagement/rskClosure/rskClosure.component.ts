@@ -293,8 +293,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     updateRskType(): void {
         this.updateCustomElementsValidations();
         this.removeFieldsFromAdminDrawerView();
-        this.rskTypeDomain.recordEdited = true;
-        this.rskTypeDomain.saveDataDisable = false;
+        this.rskTypeDomain.setRecordEdited(true);
+        this.rskTypeDomain.setSaveDataDisable(false);
     }
 
     saveConfiguration(): void {
