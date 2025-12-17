@@ -4,36 +4,36 @@
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{lang().CLAUSE_ID}}</label>
-                <input id="clauseCode" type="text" class="form-control" maxlength="20" [(ngModel)]="record.clauseCode" [disabled]='isClauseFieldDisabled()'
-                       (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="clauseCode" autocomplete="off"
+                <input id="clauseCode" type="text" class="form-control" maxlength="20" [ngModel]="recordSignal().clauseCode" (ngModelChange)="onRecordPropertyChange('clauseCode', $event)" [disabled]='isClauseFieldDisabled()'
+                       capitalize="true" name="clauseCode" autocomplete="off"
                        (focus)="helpModalListener(lang().CLAUSE_ID, 'Clause_ID', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:0')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{lang().DESCRIPTION}}</label>
-                <input id='riClauseFormView1' type="text" class="form-control" [(ngModel)]="record.clauseDesc" [disabled]='isDescFieldDisabled()' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
+                <input id='riClauseFormView1' type="text" class="form-control" [ngModel]="recordSignal().clauseDesc" (ngModelChange)="onRecordPropertyChange('clauseDesc', $event)" [disabled]='isDescFieldDisabled()' name="none"
                        autocomplete="off" maxlength="100" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:1')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{lang().BUSINESS_UNIT}}</label>
-                <input id='riClauseFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                <input id='riClauseFormView2' type="text" class="form-control" [ngModel]="recordSignal().businessUnit" readonly name="none" autocomplete="off"
                        (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:2')"/>
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label class="wrap-lablel">{{lang().REVISED_BY}}</label>
-                <input id='riClauseFormView3' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                <input id='riClauseFormView3' type="text" class="form-control" [ngModel]="recordSignal().revisedBy" readonly name="none"
                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:3')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label class="wrap-lablel">{{lang().DATE_REVISED}}</label>
-                <input id='riClauseFormView4' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                <input id='riClauseFormView4' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(recordSignal().dateRevised)" readonly name="none"
                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ec9ef5d6f589ad80938efde1d71f1950016168791c7ced31d791b5f22196957f:4')" />
             </div>
         </div>
@@ -46,9 +46,10 @@
                 ></dx-html-editor>
                 <tip-attachment-bar
                     #clauseAttachment
-                    [lang]="lang()"
-                    [(settings)]="clauseAttachSettings"
-                (saveAttachmentGrp)="clauseAttachmentSaveEvent($event)"
+                    [lang]="lang"
+                    [settings]="clauseAttachSettings"
+                    (settingsChange)="clauseAttachSettings = $event"
+                    (saveAttachmentGrp)="clauseAttachmentSaveEvent($event)"
                 ></tip-attachment-bar>
 
             </div>
