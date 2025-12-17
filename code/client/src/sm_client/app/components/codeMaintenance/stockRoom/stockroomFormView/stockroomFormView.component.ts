@@ -92,8 +92,8 @@ export class StockroomFormView extends BaseComponentController implements OnInit
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateStockRoom: ', data );
                     if ( data?.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         const formViewComp = this.codeMaintenanceFormViewComponent();
@@ -124,7 +124,7 @@ export class StockroomFormView extends BaseComponentController implements OnInit
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

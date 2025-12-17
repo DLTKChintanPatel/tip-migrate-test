@@ -38,7 +38,6 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
         super("stockroom", angularDataService, navigationService, domain, tipSharedService, router);
 
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -51,8 +50,8 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].STOCKROOM);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().STOCKROOM);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -83,8 +82,8 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
                 // TODO: Fix hlog usage - $log.info('deleteStockRoom: ', data);
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     const headerComp = this.headerButtonRowComponent();

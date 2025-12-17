@@ -40,7 +40,6 @@ export class StockroomList extends BaseComponentController implements OnInit, On
             gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.STOCKROOM_GRID_GENERIC_NAME
         }));
         this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridInfo();
         });
     }
@@ -58,7 +57,7 @@ export class StockroomList extends BaseComponentController implements OnInit, On
         if (listComp) {
             this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtStockRoomResponseDTO, StockroomDomainEventTypes>(this.gridInfoSignal(), this.angularDataService, this.domain,
                 listComp.changeSelectedRow.bind(listComp),
-                this.stockroomListService.getListGridColumns(this.vari[0]),
+                this.stockroomListService.getListGridColumns(this.lang()),
                 listComp.navToTab.bind(listComp)));
         }
     }

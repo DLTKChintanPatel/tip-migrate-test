@@ -35,7 +35,7 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
         super("repair", angularDataService, navigationService, domain, tipSharedService, router);
 
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
+
         this.statusFieldName = "status";
     }
 
@@ -49,8 +49,8 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].REPAIR);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().REPAIR);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
