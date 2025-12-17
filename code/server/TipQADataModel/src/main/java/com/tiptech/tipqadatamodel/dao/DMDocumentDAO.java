@@ -169,7 +169,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "  DM_DOCUMENT.RELEASE_NUM, \n" );
             sql.append( "  DM_DOCUMENT.DMRSN_SECONDARY, \n" );
             sql.append( "  DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-            sql.append( "  DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+            sql.append( "  DM_TYPE.ALW_RELEASE_SECD_ONLY, \n" );
             sql.append( "  DM_DOCUMENT.BUSINESS_UNIT \n" );
         }
 
@@ -181,6 +181,11 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( "LEFT JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
             sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         }
+        sql.append( "INNER JOIN DM_TYPE ON DM_TYPE.DM_TYPE_CODE = DM_DOCUMENT.DM_TYPE_CODE \n" );
+        sql.append( "  AND DM_TYPE.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "  AND DM_TYPE.REVISION = (SELECT MAX(REVISION) FROM DM_TYPE T2 \n" );
+        sql.append( "      WHERE T2.DM_TYPE_CODE = DM_DOCUMENT.DM_TYPE_CODE \n" );
+        sql.append( "      AND T2.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT) \n" );
         sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
@@ -216,11 +221,16 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.RELEASE_NUM, \n" );
         sql.append( "       DM_DOCUMENT.DMRSN_SECONDARY, \n" );
         sql.append( "       DM_DOCUMENT.FILENAME_SECONDARY, \n" );
-        sql.append( "       DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n" );
+        sql.append( "       DM_TYPE.ALW_RELEASE_SECD_ONLY, \n" );
         sql.append( "       DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "INNER JOIN DM_TYPE ON DM_TYPE.DM_TYPE_CODE = DM_DOCUMENT.DM_TYPE_CODE \n" );
+        sql.append( "    AND DM_TYPE.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "    AND DM_TYPE.REVISION = (SELECT MAX(REVISION) FROM DM_TYPE T2 \n" );
+        sql.append( "        WHERE T2.DM_TYPE_CODE = DM_DOCUMENT.DM_TYPE_CODE \n" );
+        sql.append( "        AND T2.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT) \n" );
         sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
         sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
         if(allowedDmTypes != null) {
