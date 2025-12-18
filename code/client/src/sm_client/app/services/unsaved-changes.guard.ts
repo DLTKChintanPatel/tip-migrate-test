@@ -1,4 +1,5 @@
-import { CanDeactivateFn } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanDeactivateFn, Router } from '@angular/router';
 import { CleanUpEvents, StateTransitionInfo } from '../components/baseComponent.controller';
 
 /**
@@ -21,6 +22,9 @@ export interface ComponentCanDeactivate {
  *
  * Checks component's cleanup() method to determine if navigation should be blocked.
  * Replaces UI-Router's transitionService.onBefore hook from legacy implementation.
+ *
+ * Can be skipped by passing state in navigation:
+ * this.navigate([...], { skipUnsavedChangesGuard: true })
  */
 export const UnsavedChangesGuard: CanDeactivateFn<ComponentCanDeactivate> = (
   component: ComponentCanDeactivate,
@@ -28,11 +32,16 @@ export const UnsavedChangesGuard: CanDeactivateFn<ComponentCanDeactivate> = (
   currentState,
   nextState
 ) => {
-  if (!component || typeof component.cleanup !== 'function') {
+  const router = inject(Router);
+
+  if (router.currentNavigation()?.extras.state?.['skipUnsavedChangesGuard']) {
     return true;
   }
 
-  // Maintain backward compatibility with UI-Router implementation
+  if (typeof component?.cleanup !== 'function') {
+    return true;
+  }
+
   const transitionInfo: StateTransitionInfo = {
     leavingState: currentState.url,
     goingToState: nextState?.url || '',
