@@ -84,46 +84,46 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     // Backward-compatible getters and setters
     get isScreenReadOnly(): boolean { return this.isScreenReadOnlySignal(); }
-    set isScreenReadOnly(value: boolean) { this.isScreenReadOnlySignal.set(value); this.cdr.markForCheck(); }
+    set isScreenReadOnly(value: boolean) { this.isScreenReadOnlySignal.set(value); }
 
     get viewOnly(): boolean { return this.viewOnlySignal(); }
-    set viewOnly(value: boolean) { this.viewOnlySignal.set(value); this.cdr.markForCheck(); }
+    set viewOnly(value: boolean) { this.viewOnlySignal.set(value); }
 
     get stepOrderAttachSettings(): TipAttachmentSettings { return this.stepOrderAttachSettingsSignal(); }
-    set stepOrderAttachSettings(value: TipAttachmentSettings) { this.stepOrderAttachSettingsSignal.set(value); this.cdr.markForCheck(); }
+    set stepOrderAttachSettings(value: TipAttachmentSettings) { this.stepOrderAttachSettingsSignal.set(value); }
 
     get auditTrailRouteRev(): number { return this.auditTrailRouteRevSignal(); }
-    set auditTrailRouteRev(value: number) { this.auditTrailRouteRevSignal.set(value); this.cdr.markForCheck(); }
+    set auditTrailRouteRev(value: number) { this.auditTrailRouteRevSignal.set(value); }
 
     get maxRouteRev(): number { return this.maxRouteRevSignal(); }
-    set maxRouteRev(value: number) { this.maxRouteRevSignal.set(value); this.cdr.markForCheck(); }
+    set maxRouteRev(value: number) { this.maxRouteRevSignal.set(value); }
 
     get gridListConfig(): TipGridConfig<WoOpStepResultTextDTO> { return this.gridListConfigSignal(); }
-    set gridListConfig(value: TipGridConfig<WoOpStepResultTextDTO>) { this.gridListConfigSignal.set(value); this.cdr.markForCheck(); }
+    set gridListConfig(value: TipGridConfig<WoOpStepResultTextDTO>) { this.gridListConfigSignal.set(value); }
 
     get opStepListGridData(): WoOpStepResultTextDTO[] { return this.opStepListGridDataSignal(); }
-    set opStepListGridData(value: WoOpStepResultTextDTO[]) { this.opStepListGridDataSignal.set(value); this.cdr.markForCheck(); }
+    set opStepListGridData(value: WoOpStepResultTextDTO[]) { this.opStepListGridDataSignal.set(value); }
 
     get opRecordedEdited(): boolean { return this.opRecordedEditedSignal(); }
-    set opRecordedEdited(value: boolean) { this.opRecordedEditedSignal.set(value); this.cdr.markForCheck(); }
+    set opRecordedEdited(value: boolean) { this.opRecordedEditedSignal.set(value); }
 
     get opNewRecord(): boolean { return this.opNewRecordSignal(); }
-    set opNewRecord(value: boolean) { this.opNewRecordSignal.set(value); this.cdr.markForCheck(); }
+    set opNewRecord(value: boolean) { this.opNewRecordSignal.set(value); }
 
     get selectedStepIndex(): number { return this.selectedStepIndexSignal(); }
-    set selectedStepIndex(value: number) { this.selectedStepIndexSignal.set(value); this.cdr.markForCheck(); }
+    set selectedStepIndex(value: number) { this.selectedStepIndexSignal.set(value); }
 
     get operationNotes(): string { return this.operationNotesSignal(); }
-    set operationNotes(value: string) { this.operationNotesSignal.set(value); this.cdr.markForCheck(); }
+    set operationNotes(value: string) { this.operationNotesSignal.set(value); }
 
     get selectedStep(): WoOpStepResultTextDTO { return this.selectedStepSignal(); }
-    set selectedStep(value: WoOpStepResultTextDTO) { this.selectedStepSignal.set(value); this.cdr.markForCheck(); }
+    set selectedStep(value: WoOpStepResultTextDTO) { this.selectedStepSignal.set(value); }
 
     get workOrderStepGridHelper(): GridHelper { return this.workOrderStepGridHelperSignal(); }
-    set workOrderStepGridHelper(value: GridHelper) { this.workOrderStepGridHelperSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderStepGridHelper(value: GridHelper) { this.workOrderStepGridHelperSignal.set(value); }
 
     get isApplied(): boolean { return this.isAppliedSignal(); }
-    set isApplied(value: boolean) { this.isAppliedSignal.set(value); this.cdr.markForCheck(); }
+    set isApplied(value: boolean) { this.isAppliedSignal.set(value); }
 
     // Non-signal properties (not used in template or not reactive)
     woOpStepRelGridCanEdit: boolean;
@@ -205,7 +205,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     // Helper functions for signal updates
     updateAuditTrailRouteRev(value: number): void {
         this.auditTrailRouteRevSignal.set(value);
-        this.cdr.markForCheck();
     }
 
     updateOperationNotes(value: string): void {
@@ -215,7 +214,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     updateStepOrderAttachSettings(settings: TipAttachmentSettings): void {
         this.stepOrderAttachSettingsSignal.set(settings);
-        this.cdr.markForCheck();
     }
  
     ngOnInit(): void {

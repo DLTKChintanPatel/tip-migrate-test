@@ -68,31 +68,31 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     // Backward-compatible getters and setters
     get partNumberMRUValues(): string[] { return this.partNumberMRUValuesSignal(); }
-    set partNumberMRUValues(value: string[]) { this.partNumberMRUValuesSignal.set(value); this.cdr.markForCheck(); }
+    set partNumberMRUValues(value: string[]) { this.partNumberMRUValuesSignal.set(value); }
 
     get workOrderMRUValues(): string[] { return this.workOrderMRUValuesSignal(); }
-    set workOrderMRUValues(value: string[]) { this.workOrderMRUValuesSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderMRUValues(value: string[]) { this.workOrderMRUValuesSignal.set(value); }
 
     get customerNumberMRUValues(): string[] { return this.customerNumberMRUValuesSignal(); }
-    set customerNumberMRUValues(value: string[]) { this.customerNumberMRUValuesSignal.set(value); this.cdr.markForCheck(); }
+    set customerNumberMRUValues(value: string[]) { this.customerNumberMRUValuesSignal.set(value); }
 
     get allOpenStatusSelected(): boolean { return this.allOpenStatusSelectedSignal(); }
-    set allOpenStatusSelected(value: boolean) { this.allOpenStatusSelectedSignal.set(value); this.cdr.markForCheck(); }
+    set allOpenStatusSelected(value: boolean) { this.allOpenStatusSelectedSignal.set(value); }
 
     get toggleBtn(): string { return this.toggleBtnSignal(); }
-    set toggleBtn(value: string) { this.toggleBtnSignal.set(value); this.cdr.markForCheck(); }
+    set toggleBtn(value: string) { this.toggleBtnSignal.set(value); }
 
     get dataObject(): QueryType { return this.dataObjectSignal(); }
-    set dataObject(value: QueryType) { this.dataObjectSignal.set(value); this.cdr.markForCheck(); }
+    set dataObject(value: QueryType) { this.dataObjectSignal.set(value); }
 
     get selectedWOStatusList(): string[] { return this.selectedWOStatusListSignal(); }
-    set selectedWOStatusList(value: string[]) { this.selectedWOStatusListSignal.set(value); this.cdr.markForCheck(); }
+    set selectedWOStatusList(value: string[]) { this.selectedWOStatusListSignal.set(value); }
 
     get workOrderQueryResult(): WorkOrderQueryResult[] { return this.workOrderQueryResultSignal(); }
-    set workOrderQueryResult(value: WorkOrderQueryResult[]) { this.workOrderQueryResultSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderQueryResult(value: WorkOrderQueryResult[]) { this.workOrderQueryResultSignal.set(value); }
 
     get woFindField(): string { return this.woFindFieldSignal(); }
-    set woFindField(value: string) { this.woFindFieldSignal.set(value); this.cdr.markForCheck(); }
+    set woFindField(value: string) { this.woFindFieldSignal.set(value); }
 
     // Signal-based ViewChild
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -192,7 +192,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             q[property] = value;
             return q;
         });
-        this.cdr.markForCheck();
     }
 
     updateActiveStatus(value: boolean): void {
@@ -200,12 +199,10 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             q.mdActive = value;
             return q;
         });
-        this.cdr.markForCheck();
     }
 
     updateSelectedWOStatusList(value: string[]): void {
         this.selectedWOStatusListSignal.set(value);
-        this.cdr.markForCheck();
     }
 
     ngOnInit(): void {

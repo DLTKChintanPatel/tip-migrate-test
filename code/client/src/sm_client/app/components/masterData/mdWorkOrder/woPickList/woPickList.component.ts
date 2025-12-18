@@ -34,13 +34,13 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
 
     // Backward-compatible getters and setters
     get woPickListGridConfig(): TipGridConfig<GWorkOrdersPickList> { return this.woPickListGridConfigSignal(); }
-    set woPickListGridConfig(value: TipGridConfig<GWorkOrdersPickList>) { this.woPickListGridConfigSignal.set(value); this.cdr.markForCheck(); }
+    set woPickListGridConfig(value: TipGridConfig<GWorkOrdersPickList>) { this.woPickListGridConfigSignal.set(value); }
 
     get woPickListGridData(): GWorkOrdersPickList[] { return this.woPickListGridDataSignal(); }
-    set woPickListGridData(value: GWorkOrdersPickList[]) { this.woPickListGridDataSignal.set(value); this.cdr.markForCheck(); }
+    set woPickListGridData(value: GWorkOrdersPickList[]) { this.woPickListGridDataSignal.set(value); }
 
     get woPickListGridHelper(): GridHelper { return this.woPickListGridHelperSignal(); }
-    set woPickListGridHelper(value: GridHelper) { this.woPickListGridHelperSignal.set(value); this.cdr.markForCheck(); }
+    set woPickListGridHelper(value: GridHelper) { this.woPickListGridHelperSignal.set(value); }
 
     // Non-signal properties
     woPickListGridContainer: string;

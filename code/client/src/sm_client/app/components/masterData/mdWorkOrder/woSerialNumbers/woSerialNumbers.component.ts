@@ -42,10 +42,10 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
     set woSerialNumbersGridCanEdit(value: boolean) { this.woSerialNumbersGridCanEditSignal.set(value); }
 
     get woSerialNumbersGridConfig(): TipGridConfig<SnTransCurr> { return this.woSerialNumbersGridConfigSignal(); }
-    set woSerialNumbersGridConfig(value: TipGridConfig<SnTransCurr>) { this.woSerialNumbersGridConfigSignal.set(value); this.cdr.markForCheck(); }
+    set woSerialNumbersGridConfig(value: TipGridConfig<SnTransCurr>) { this.woSerialNumbersGridConfigSignal.set(value); }
 
     get woSerialNumbersGridData(): SnTransCurr[] { return this.woSerialNumbersGridDataSignal(); }
-    set woSerialNumbersGridData(value: SnTransCurr[]) { this.woSerialNumbersGridDataSignal.set(value); this.cdr.markForCheck(); }
+    set woSerialNumbersGridData(value: SnTransCurr[]) { this.woSerialNumbersGridDataSignal.set(value); }
 
     get gridCanEdit(): boolean { return this.gridCanEditSignal(); }
     set gridCanEdit(value: boolean) { this.gridCanEditSignal.set(value); }
@@ -93,11 +93,9 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
         if (isObjectNullOrEmpty(this.lang())) {
            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.woSerialNumbersGridConfigSignal.set(this.listGetGridConfig());
-                this.cdr.markForCheck();
             });
         } else {
             this.woSerialNumbersGridConfigSignal.set(this.listGetGridConfig());
-            this.cdr.markForCheck();
         }
     }
 
@@ -171,7 +169,6 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
                         this.navigate(['error'], { "data": data.message });
                     } else {
                         this.woSerialNumbersGridDataSignal.set(data.snTransCurrList);
-                        this.cdr.markForCheck();
                     }
                 });
         }

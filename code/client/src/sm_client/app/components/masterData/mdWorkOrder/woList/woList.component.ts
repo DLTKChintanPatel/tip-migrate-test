@@ -51,22 +51,22 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     // Backward-compatible getters and setters
     get woListGridHelper(): GridHelper { return this.woListGridHelperSignal(); }
-    set woListGridHelper(value: GridHelper) { this.woListGridHelperSignal.set(value); this.cdr.markForCheck(); }
+    set woListGridHelper(value: GridHelper) { this.woListGridHelperSignal.set(value); }
 
     get woListGridConfig(): TipGridConfig<WorkOrderQueryResultMod> { return this.woListGridConfigSignal(); }
-    set woListGridConfig(value: TipGridConfig<WorkOrderQueryResultMod>) { this.woListGridConfigSignal.set(value); this.cdr.markForCheck(); }
+    set woListGridConfig(value: TipGridConfig<WorkOrderQueryResultMod>) { this.woListGridConfigSignal.set(value); }
 
     get customStore(): CustomStore { return this.customStoreSignal(); }
-    set customStore(value: CustomStore) { this.customStoreSignal.set(value); this.cdr.markForCheck(); }
+    set customStore(value: CustomStore) { this.customStoreSignal.set(value); }
 
     get sfeWoPriority(): string { return this.sfeWoPrioritySignal(); }
-    set sfeWoPriority(value: string) { this.sfeWoPrioritySignal.set(value); this.cdr.markForCheck(); }
+    set sfeWoPriority(value: string) { this.sfeWoPrioritySignal.set(value); }
 
     get prioritySequence(): number { return this.prioritySequenceSignal(); }
-    set prioritySequence(value: number) { this.prioritySequenceSignal.set(value); this.cdr.markForCheck(); }
+    set prioritySequence(value: number) { this.prioritySequenceSignal.set(value); }
 
     get clearExisting(): boolean { return this.clearExistingSignal(); }
-    set clearExisting(value: boolean) { this.clearExistingSignal.set(value); this.cdr.markForCheck(); }
+    set clearExisting(value: boolean) { this.clearExistingSignal.set(value); }
 
     // Non-signal properties
     woListGridContainer: string;
@@ -101,7 +101,6 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     updatePrioritySequence(value: number): void {
         this.prioritySequenceSignal.set(value);
-        this.cdr.markForCheck();
     }
 
     updateClearExisting(value: boolean): void {
