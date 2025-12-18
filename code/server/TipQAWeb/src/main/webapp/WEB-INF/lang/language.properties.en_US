@@ -1865,6 +1865,7 @@ CH_TYPE_TO_PRODUCT_SUBGROUP_RELATION=CH Type to Product SubGroup Relation
 CH_TYPE_TO_PROGRAM_RELATION=CH Type to Program Relation
 CH_TYPE_TO_SOURCE_RELATION=CH Type to Source Relation
 CIRCLE_GAUGE=Circle Gauge
+CIRCULAR_REFERENCE_NOT_ALLOWED=A sub-tier supplier cannot be same as a parent supplier
 CIRTIFICATE_NUMBER=Certificate Number
 CITY=City
 CLASS=Class
