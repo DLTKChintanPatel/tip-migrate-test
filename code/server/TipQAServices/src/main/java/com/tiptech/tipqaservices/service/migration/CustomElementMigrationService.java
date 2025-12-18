@@ -163,6 +163,9 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                     createCustomElement(element, currentDate, importTracker, operationType);
                                     importTracker.logSaveSuccessful(recordType, element.getLabel(), operationType);
                                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+
+                                    // Register with Query Builder for all applicable modules
+                                    registerImportedElementWithQueryBuilder(element, importTracker, operationType);
                                 } else {
                                     importTracker.logException(recordType, element.getLabel() + " Cannot overwrite data segments of different type", operationType, null);
                                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
@@ -171,6 +174,9 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                 createCustomElement(element, currentDate, importTracker, operationType);
                                 importTracker.logSaveSuccessful(recordType, element.getLabel(), operationType);
                                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+
+                                // Register with Query Builder for all applicable modules
+                                registerImportedElementWithQueryBuilder(element, importTracker, operationType);
                             }
                         } catch (Exception ex) {
                             importTracker.logException(recordType, element.getLabel(), operationType, ex);
@@ -251,7 +257,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                             newID,  // elementID
                                             gUiCustomRecords.getModuleName(),  // module name (NC, CA, AM, etc.)
                                             recToElem.getScreenName(),  // screen name (shopData, identification, etc.)
-                                            recToElem.getgUiElementsRevision()  // max revision
+                                            recToElem.getgUiElementsRevision(),  // max revision
+                                            businessUnit  // business unit
                                         );
                                         LOGGER.debug("Successfully registered element {} with Query Builder for module {}",
                                             newID, gUiCustomRecords.getModuleName());
@@ -323,6 +330,201 @@ public class CustomElementMigrationService extends BaseMigrationService {
         }
         if ("T".equals(exportTracker.getRequestParams().getIncludeUiConfig())) {
             typeMigrationDTO.setgUiLayoutList(relation.getgUiLayoutList());
+        }
+    }
+
+    /**
+     * Register imported Data Segment with Query Builder for all applicable modules.
+     * This ensures imported Data Segments appear immediately in Query Builder dropdowns.
+     */
+    private void registerImportedElementWithQueryBuilder(CustomElementDTO element,
+                                                         ImportTracker importTracker,
+                                                         ImportTracker.OPERATION_TYPE operationType) {
+        Session session = null;
+        org.hibernate.Transaction tx = null;
+        try {
+            Long newElementId = importTracker.getElementExportIdToImportId().get(element.getElementId());
+            if (newElementId == null || newElementId == 0) {
+                LOGGER.warn("Cannot register element {} with Query Builder - new element ID not found",
+                           element.getLabel());
+                return;
+            }
+
+            // Create our own session and transaction for Query Builder registration
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            String targetBusinessUnit = userInfo.getBusinessUnit();
+
+            // Register for NC module
+            if ("T".equals(element.getAppliesToNC())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "NC", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with NC Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with NC Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                    importTracker.logException("Query Builder registration (NC)",
+                                             element.getLabel(), operationType, ex);
+                }
+            }
+
+            // Register for CA module
+            if ("T".equals(element.getAppliesToCA())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "CA", "identification", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with CA Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with CA Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for AM module
+            if ("T".equals(element.getAppliesToAM())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "AM", "identification", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with AM Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with AM Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for CH module
+            if ("T".equals(element.getAppliesToCH())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "CH", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with CH Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with CH Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for IP module
+            if ("T".equals(element.getAppliesToIP())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "IP", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with IP Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with IP Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for RI module
+            if ("T".equals(element.getAppliesToRI())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "RI", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with RI Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with RI Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for APQ module
+            if ("T".equals(element.getAppliesToAPQ())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "APQ", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with APQ Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with APQ Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for FME module
+            if ("T".equals(element.getAppliesToFME())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "FME", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with FME Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with FME Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for CM module
+            if ("T".equals(element.getAppliesToCM())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "CM", "identification", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with CM Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with CM Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Register for RSK module
+            if ("T".equals(element.getAppliesToRSK())) {
+                try {
+                    customDataCaptureService.registerElementWithQueryBuilder(
+                        session, newElementId, "RSK", "shopData", null, targetBusinessUnit
+                    );
+                    LOGGER.debug("Registered imported element {} ({}) with RSK Query Builder",
+                               element.getLabel(), newElementId);
+                } catch (Throwable ex) {
+                    LOGGER.error("Failed to register element {} with RSK Query Builder: {}",
+                               element.getLabel(), ex.getMessage());
+                }
+            }
+
+            // Commit the transaction
+            if (tx != null) {
+                tx.commit();
+                LOGGER.info("Successfully registered imported element {} with Query Builder", element.getLabel());
+            }
+
+        } catch (Exception ex) {
+            LOGGER.error("Failed to register imported element {} with Query Builder: {}",
+                       element.getLabel(), ex.getMessage(), ex);
+            if (tx != null) {
+                try {
+                    tx.rollback();
+                    LOGGER.debug("Transaction rolled back for element {}", element.getLabel());
+                } catch (Exception rbEx) {
+                    LOGGER.error("Failed to rollback transaction: {}", rbEx.getMessage());
+                }
+            }
+            importTracker.logException("Query Builder registration",
+                                     element.getLabel(), operationType, ex);
+        } finally {
+            // Always close the session
+            if (session != null && session.isOpen()) {
+                try {
+                    session.close();
+                } catch (Exception closeEx) {
+                    LOGGER.error("Failed to close session: {}", closeEx.getMessage());
+                }
+            }
         }
     }
 }
