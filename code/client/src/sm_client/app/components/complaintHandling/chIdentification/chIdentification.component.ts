@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -64,6 +64,7 @@ interface TraceSerialGridRecod extends ChSerialMaster {
 @Component({
     selector: 'ch-identification',
     templateUrl: './chIdentification.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -116,13 +117,18 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     isTraceByLotDateHeat: boolean | string;
     serialMasterList: ChSerialMaster[];
     chTypeObject: ChType;
-    sortableOptionsCriticalView : TipUiSortableOptions;
-    sortableOptionsQuantityView : TipUiSortableOptions;
-    sortableOptionsCustomerIdentificationView : TipUiSortableOptions;
-    sortableOptionsReportedByView : TipUiSortableOptions;
+    // ✨ Signal-based sortable options for optimal OnPush performance
+    sortableOptionsCHDrawer = signal<TipUiSortableOptions>({});
+    sortableOptionsCriticalView = signal<TipUiSortableOptions>({});
+    sortableOptionsQuantityView = signal<TipUiSortableOptions>({});
+    sortableOptionsCustomerIdentificationView = signal<TipUiSortableOptions>({});
+    sortableOptionsReportedByView = signal<TipUiSortableOptions>({});
     criticalView = signal<TipQaUiElement[]>([]);
     quantityView = signal<TipQaUiElement[]>([]);
     customerIdentificationView = signal<TipQaUiElement[]>([]);
+
+    // ✨ Signal to trigger UI refresh when elements are mutated (for backward compatibility)
+    refreshDataSource = signal<number>(0);
     reportedByView = signal<TipQaUiElement[]>([]);
     chRecordOrig: ChIdentification;
     validData: boolean;
@@ -142,29 +148,42 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     workOrderSerials: TraceSerialGridRecod[];
     selectedRowIndex: number;
 
-    @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
-        this.zoomMemoFormComponent.componentSetter(element);
-    }
+    // ✨ Signal-based ViewChildren and ViewChild
+    traceBySerialDataGrid = viewChild<GridComponent>('traceBySerialGrid');
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
+    dataSegmentFindFormComponentRef = viewChild(DataSegmentFindFormComponent);
+    zoomMemoFormComponentRef = viewChild(TipZoomMemoFormComponent);
+    customerFindFormComponentRef = viewChild(CustomerFindFormComponent);
+    infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
 
     customerFindFormComponent = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDownComponent.componentSetter(element);
-    }
 
     constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
         super("chIdentification", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
+
+        // ✨ Effect to handle viewChild initialization (replaces setter-based @ViewChild pattern)
+        effect(() => {
+            const dataSegmentForm = this.dataSegmentFindFormComponentRef();
+            if (dataSegmentForm) {
+                this.dataSegmentFindFormComponent.componentSetter(dataSegmentForm);
+            }
+
+            const zoomMemo = this.zoomMemoFormComponentRef();
+            if (zoomMemo) {
+                this.zoomMemoFormComponent.componentSetter(zoomMemo);
+            }
+
+            const customerFind = this.customerFindFormComponentRef();
+            if (customerFind) {
+                this.customerFindFormComponent.componentSetter(customerFind);
+            }
+
+            const infoDrill = this.infoDrillDownComponentRef();
+            if (infoDrill) {
+                this.domain.infoDrillDownComponent.componentSetter(infoDrill);
+            }
+        });
 
             // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
             //     this.domain.setChType(this.stateParams.chType);
@@ -299,10 +318,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     ngAfterViewInit(): void {
-        this.traceBySerialGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceBySerialGridContainer, this.traceBySerialGridGenericName,
-            this.traceBySerialDataGrid.getGridInstance());
-        if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
+        const serialGrid = this.traceBySerialDataGrid();
+        if (serialGrid) {
+            this.traceBySerialGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceBySerialGridContainer, this.traceBySerialGridGenericName,
+                serialGrid.getGridInstance());
+        }
+        const adminDrawer = this.adminUiDrawer();
+        if (this.domain.isFromChUIConfig && this.userData.isWebAdmin && adminDrawer) {
+            adminDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
         }
     }
 
@@ -420,7 +443,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
         let self = this;
-        this.sortableOptionsCHDrawer = {
+        this.sortableOptionsCHDrawer.set({
             "receive":     () => {
                 this.receiving = true;
             },
@@ -430,28 +453,28 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "update": () => {
                 uiLayoutUtils.checkValidationType(this.CHDrawerView(), this.receiving, this.updateChType.bind(this));
             }
-        };
-        this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
-        this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
-        this.sortableOptionsCustomerIdentificationView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
-        this.sortableOptionsReportedByView = this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this));
+        });
+        this.sortableOptionsCriticalView.set(this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this)));
+        this.sortableOptionsQuantityView.set(this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this)));
+        this.sortableOptionsCustomerIdentificationView.set(this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this)));
+        this.sortableOptionsReportedByView.set(this.getSortableOptionsProperties(this.criticalView(), this.updateChType.bind(this)));
 
         if (!this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
-            this.sortableOptionsCHDrawer = {
+            this.sortableOptionsCHDrawer.set({
                 "disabled": true,
-            };
-            this.sortableOptionsCriticalView = {
+            });
+            this.sortableOptionsCriticalView.set({
                 "disabled": true,
-            };
-            this.sortableOptionsQuantityView = {
+            });
+            this.sortableOptionsQuantityView.set({
                 "disabled": true,
-            };
-            this.sortableOptionsCustomerIdentificationView = {
+            });
+            this.sortableOptionsCustomerIdentificationView.set({
                 "disabled": true,
-            };
-            this.sortableOptionsReportedByView = {
+            });
+            this.sortableOptionsReportedByView.set({
                 "disabled": true,
-            };
+            });
         }
     }
 
@@ -808,6 +831,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         } else {
             this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
+        // ✨ Trigger refresh to update UI after mutation
+        this.refreshDataSource.update(v => v + 1);
     }
 
     validateRequiredFields(): boolean {
@@ -1200,7 +1225,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.numberOfSn = this.traceBySerialGridData.length;
             this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.isSerialRemoved = true;
-            this.traceBySerialDataGrid.getGridInstance().refresh();
+            const serialGrid = this.traceBySerialDataGrid();
+            if (serialGrid) {
+                serialGrid.getGridInstance().refresh();
+            }
         } else {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_THE_SERIAL_NUMBER"), MESSAGE_DIALOG_BOX.OK);
         }
@@ -1331,7 +1359,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }
@@ -1412,6 +1440,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
+        // ✨ Trigger refresh to notify tip-qa-ui components of property changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     enableDisableFields(): void {
@@ -2502,7 +2532,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         // };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let currentRowIndex: number = GridHelper.gridGetRowIndexByKey(this.traceBySerialDataGrid.getGridInstance(), e.key);
+            const serialGrid = this.traceBySerialDataGrid();
+            if (!serialGrid) return;
+            let currentRowIndex: number = GridHelper.gridGetRowIndexByKey(serialGrid.getGridInstance(), e.key);
             if (this.selectedRowIndex !== currentRowIndex) {
                 e.component.selectRows([e.key], false);
             }
@@ -2511,14 +2543,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowsData.length > 0) {
-                let currentRowIndex: number = GridHelper.gridGetRowIndexByKey(this.traceBySerialDataGrid.getGridInstance(), e.selectedRowsData[0]);
+                const serialGrid = this.traceBySerialDataGrid();
+                if (!serialGrid) return;
+                let currentRowIndex: number = GridHelper.gridGetRowIndexByKey(serialGrid.getGridInstance(), e.selectedRowsData[0]);
                 if (this.selectedRowIndex !== currentRowIndex) {
-                    this.traceBySerialDataGrid.getGridInstance().saveEditData();
+                    serialGrid.getGridInstance().saveEditData();
                     // this.saveTaskPlans(true);
                     // this.updateMemoText(e.selectedRowsData[0]);
                     // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
                     // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
-                    this.selectedRowIndex = GridHelper.gridGetRowIndexByKey(this.traceBySerialDataGrid.getGridInstance(), e.selectedRowsData[0]);
+                    this.selectedRowIndex = GridHelper.gridGetRowIndexByKey(serialGrid.getGridInstance(), e.selectedRowsData[0]);
                 }
                 // this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
                 this.traceBySerialGridSelectedData = e.selectedRowsData ? e.selectedRowsData.map((snElement) => {
@@ -2659,6 +2693,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.chRecord.customerNumber = selectedRows[0].customer;
             this.updateCustomerInfo(selectedRows[0] as GCustomer, selectedRows[0] as unknown as GCustomerSites);
             this.dataModified();
+            // ✨ Trigger refresh to update UI immediately
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 

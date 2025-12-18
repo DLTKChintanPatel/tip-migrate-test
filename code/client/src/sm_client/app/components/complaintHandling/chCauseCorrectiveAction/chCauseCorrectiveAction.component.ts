@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -52,6 +52,7 @@ export interface ChCcaExtendedDTO extends ChCca {
 @Component({
     selector: 'ch-cause-corrective-action',
     templateUrl: './chCauseCorrectiveAction.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -96,32 +97,46 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    sortableOptionsAdminDrawerView: TipUiSortableOptions;
+    // ✨ Signal-based sortable options for optimal OnPush performance
+    sortableOptionsGeneralView = signal<TipUiSortableOptions>({});
+    sortableOptionsAdminDrawerView = signal<TipUiSortableOptions>({});
     generalView = signal<TipQaUiElement[]>([]);
+
+    // ✨ Signal to trigger UI refresh when elements are mutated (for backward compatibility)
+    refreshDataSource = signal<number>(0);
 
     preventiveActionAttachSettings: TipAttachmentSettings;
     correctiveActionAttachSettings: TipAttachmentSettings;
     causeAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
+    // ✨ Signal-based ViewChildren and ViewChild
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
+    loginIdDataGrid = viewChild<GridComponent>('loginIdGrid');
+    infoDrillDownComponent = viewChild(TipInfoDrilldownComponent);
+    dataSegmentFindFormComponentRef = viewChild(DataSegmentFindFormComponent);
+    zoomMemoFormComponentRef = viewChild(TipZoomMemoFormComponent);
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDownComponent.componentSetter(element);
-    }
-
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
-        this.zoomMemoFormComponent.componentSetter(element);
-    }
-
-    constructor(public chCauseCorrectiveActionService: ChCauseCorrectiveActionService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public tipSharedService: TipSharedService, chTypeDomain: ChTypeDomain, notificationService: NotificationService, router: Router) {
+    constructor(public chCauseCorrectiveActionService: ChCauseCorrectiveActionService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public tipSharedService: TipSharedService, chTypeDomain: ChTypeDomain, notificationService: NotificationService, router: Router, private cdr: ChangeDetectorRef) {
         super("chCauseCorrectiveAction", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
+
+        // ✨ Effect to handle viewChild initialization (replaces setter-based @ViewChild pattern)
+        effect(() => {
+            const infoDrill = this.infoDrillDownComponent();
+            if (infoDrill) {
+                this.domain.infoDrillDownComponent.componentSetter(infoDrill);
+            }
+
+            const dataSegmentForm = this.dataSegmentFindFormComponentRef();
+            if (dataSegmentForm) {
+                this.dataSegmentFindFormComponent.componentSetter(dataSegmentForm);
+            }
+
+            const zoomMemo = this.zoomMemoFormComponentRef();
+            if (zoomMemo) {
+                this.zoomMemoFormComponent.componentSetter(zoomMemo);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -244,9 +259,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     ngAfterViewInit(): void {
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
+        const loginGrid = this.loginIdDataGrid();
+        if (loginGrid) {
+            this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, loginGrid.getGridInstance());
+        }
+        const adminDrawer = this.adminUiDrawer();
+        if (this.domain.isFromChUIConfig && this.userData.isWebAdmin && adminDrawer) {
+            adminDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
         }
         this.loadData();
     }
@@ -294,23 +313,23 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions (): void {
         let self = this;
-        this.sortableOptionsAdminDrawerView = {
+        this.sortableOptionsAdminDrawerView.set({
             "receive":     () => {
                 this.receiving = true;
             },
             "stop": () => {
                 self.chTypeDomain.recordEdited = true;
             },
-        };
-        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this));
+        });
+        this.sortableOptionsGeneralView.set(this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this)));
 
         if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
-            this.sortableOptionsAdminDrawerView = {
+            this.sortableOptionsAdminDrawerView.set({
                 "disabled": true
-            };
-            this.sortableOptionsGeneralView = {
+            });
+            this.sortableOptionsGeneralView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -377,7 +396,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -392,6 +411,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         } else {
             this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
+        // ✨ Trigger refresh to update UI after mutation
+        this.refreshDataSource.update(v => v + 1);
     }
 
     validateRequiredFields(): boolean {
@@ -754,6 +775,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     updateUiElementDataSource(): void {
         let combinedArrayOfAllSection = [this.generalView(), this.CHDrawerView()];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+        // ✨ Trigger refresh to notify all tip-qa-ui components that data has changed
+        // This replaces the ngDoCheck behavior we removed from TipQaUiSignalComponent
+        this.refreshDataSource.update(v => v + 1);
     }
 
     updateMemosTextForLetter (): void {
@@ -784,15 +808,21 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
             if ( caMemoText != null ) {
                 this.chLineItem.causeDescription = caMemoText;
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
             } else {
                 this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
                     .subscribe( data => {
                         self.chLineItem.causeDescription = data.text;
                         self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        // ✨ Trigger change detection for HTML editor
+                        self.cdr.markForCheck();
                     } );
             }
         } else {
             this.chLineItem.causeDescription = '';
+            // ✨ Trigger change detection for HTML editor
+            this.cdr.markForCheck();
         }
 
         let correctMemoReqDto: MemoRequestDTO = {
@@ -807,15 +837,21 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
             if ( coMemoText != null ) {
                 this.chLineItem.correctiveActionDescription = coMemoText;
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
             } else {
                 this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto )
                     .subscribe( data => {
                         self.chLineItem.correctiveActionDescription = data.text;
                         self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        // ✨ Trigger change detection for HTML editor
+                        self.cdr.markForCheck();
                     } );
             }
         } else {
             this.chLineItem.correctiveActionDescription = '';
+            // ✨ Trigger change detection for HTML editor
+            this.cdr.markForCheck();
         }
 
         let preventMemoReqDto: MemoRequestDTO = {
@@ -830,15 +866,21 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
             if ( coMemoText != null ) {
                 this.chLineItem.preventiveActionDescription = coMemoText;
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
             } else {
                 this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto )
                     .subscribe( data => {
                         self.chLineItem.preventiveActionDescription = data.text;
                         self.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
+                        // ✨ Trigger change detection for HTML editor
+                        self.cdr.markForCheck();
                     } );
             }
         } else {
             this.chLineItem.preventiveActionDescription = '';
+            // ✨ Trigger change detection for HTML editor
+            this.cdr.markForCheck();
         }
     }
 
@@ -902,6 +944,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.preventiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView(), this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
+        // ✨ Trigger refresh to notify tip-qa-ui components of read-only state changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setIsStatusViewOnly ( disabled: boolean ): void {
@@ -952,9 +996,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             this.focusId = element as string;
             showModal("#warningMessChCause");
             this.checkViewUpdate();
+            // ✨ Trigger refresh to update UI after mutation
+            this.refreshDataSource.update(v => v + 1);
             return true;
         } else {
             this.lookUpUIElementById.get(element).drawRedBorder = false;
+            // ✨ Trigger refresh to update UI after mutation
+            this.refreshDataSource.update(v => v + 1);
             return false;
         }
     }
@@ -1222,7 +1270,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 } else {
                     self.loadCustomElementsData( self.chLineItem.chLetter );
                 }
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                 // self.updateViews();
             } );
         });
@@ -1240,6 +1288,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById.get(element).isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
         this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessForChType;
+        // ✨ Trigger refresh to update UI after mutations
+        this.refreshDataSource.update(v => v + 1);
     }
 
     enableDisableFields (): void {
@@ -1356,13 +1406,16 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            let dataGrid = this.loginIdDataGrid.getGridInstance();
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( [0] );
-                this.setData( e.component.getSelectedRowsData(  )[0] );
-            } else {
-                this.setData( e.component.getSelectedRowsData(  )[0] );
+            const loginGrid = this.loginIdDataGrid();
+            if (loginGrid) {
+                let dataGrid = loginGrid.getGridInstance();
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( [0] );
+                    this.setData( e.component.getSelectedRowsData(  )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData(  )[0] );
+                }
             }
         };
         gridConfig.paging = {
@@ -1576,6 +1629,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             }
             this.updatePreventiveActionDescription();
         }
+        // ✨ Trigger refresh to update UI immediately
+        this.refreshDataSource.update(v => v + 1);
     }
 
     userCanEditCauseCorrective(): boolean {
@@ -1596,17 +1651,18 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-        let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "causeDescription");
+        const elementList = this.elementComponentList();
+        let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(elementList, "causeDescription");
         if (causeAttachment) {
             dmAttachmentBarComponents.push(causeAttachment);
 			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
         }
-        let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
+        let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(elementList, "correctiveActionDescription");
         if (correctiveAttachment) {
             dmAttachmentBarComponents.push(correctiveAttachment);
 			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
         }
-        let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
+        let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(elementList, "preventiveActionDescription");
         if (preventiveAttachment) {
             dmAttachmentBarComponents.push(preventiveAttachment);
 			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
