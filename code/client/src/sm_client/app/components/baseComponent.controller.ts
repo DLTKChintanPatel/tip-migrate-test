@@ -72,7 +72,6 @@ class BaseComponentController {
     tempLayoutArray: any;
     warningMessage: any;
     lang: any;
-    deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
@@ -190,7 +189,6 @@ class BaseComponentController {
     }
 
     onInit(): void {
-        this.registerDefaultTransitionStart();
         this.initModal();
         this.addLogoutEventListener();
         this.updateLanguageListener();
@@ -200,38 +198,7 @@ class BaseComponentController {
         this.deregisterAllEvents();
     }
 
-    registerDefaultTransitionStart() {
-        // MIGRATION NOTE: UI-Router transition hooks have been replaced with Angular Router guards
-        // Navigation guards are now handled by Angular Router CanDeactivate guards
-        // See: services/unsaved-changes.guard.ts
-        // Applied in route configuration files: canDeactivate: [UnsavedChangesGuard]
-        //
-        // The UnsavedChangesGuard calls the existing cleanup('stateChange') method implemented
-        // by child components to check for unsaved changes and show warning popups as needed.
-    }
-
-    // beforeTransitionStart(transition: Transition) {
-    //     // Update StateInfoService before cleanup to ensure component constructors see correct state
-    //     let stateInfo = {
-    //         currentState: transition.to().name,
-    //         previousState: transition.from().name,
-    //         currentStateParams: transition.targetState().params()
-    //     };
-    //     this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
-
-    //     let stateTransitionInfo: StateTransitionInfo = {
-    //         goingToState: transition.to().name,
-    //         leavingState: transition.from().name,
-    //         goingToStateParams: transition.targetState().params(),
-    //     }
-    //     return this.cleanup("stateChange", stateTransitionInfo);
-    // }
-
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart]
-        deregisterFunctions
-            .filter(func => Boolean(func))
-            .forEach(func => func());
         this.eventQueueServiceSubscriptions
             .filter(subscription => !subscription.closed)
             .forEach(subscription => subscription.unsubscribe());
