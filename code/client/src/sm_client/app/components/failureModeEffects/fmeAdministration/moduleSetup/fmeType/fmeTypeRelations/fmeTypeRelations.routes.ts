@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../../services/route-guard-helper';
 
-/**
- * FME Type Relations Screen Routes (Tier 3)
- *
- * Defines routes for the FME Type Relations screen and its child views.
- * Colocated with the fmeTypeRelations component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

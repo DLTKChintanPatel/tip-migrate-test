@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Country Code Screen Routes (Tier 3)
- *
- * Defines routes for the Country Code screen and its child views.
- * Colocated with the countryCode component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

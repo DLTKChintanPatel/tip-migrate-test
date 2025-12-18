@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Business Unit Setup Screen Routes (Tier 3)
- *
- * Defines routes for the Business Unit Setup screen and its child views.
- * Colocated with the businessUnitSetup component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

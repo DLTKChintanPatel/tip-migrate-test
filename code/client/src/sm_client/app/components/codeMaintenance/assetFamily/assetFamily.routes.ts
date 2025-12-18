@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Asset Family Screen Routes (Tier 3)
- *
- * Defines routes for the Asset Family screen and its child views.
- * Colocated with the assetFamily component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

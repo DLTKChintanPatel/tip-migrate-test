@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * Global Product Parameters Screen Routes (Tier 3)
- *
- * Defines routes for the Global Product Parameters screen and its child views.
- * Colocated with the globalProductParameters component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

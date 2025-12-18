@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Asset Category Screen Routes (Tier 3)
- *
- * Defines routes for the Asset Category screen and its child views.
- * Colocated with the assetCategory component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

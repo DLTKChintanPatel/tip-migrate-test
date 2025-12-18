@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * FME Escalation Screen Routes (Tier 3)
- *
- * Defines routes for the FME Escalation screen and its child views.
- * Colocated with the fmeEscalation component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

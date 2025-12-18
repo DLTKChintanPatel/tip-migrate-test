@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Asset Limitation Screen Routes (Tier 3)
- *
- * Defines routes for the Asset Limitation screen and its child views.
- * Colocated with the assetLimitation component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

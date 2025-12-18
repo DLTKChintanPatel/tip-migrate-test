@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Stockroom Screen Routes (Tier 3)
- *
- * Defines routes for the Stockroom screen and its child views.
- * Colocated with the stockroom component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

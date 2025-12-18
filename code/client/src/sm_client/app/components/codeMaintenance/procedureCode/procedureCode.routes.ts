@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Procedure Code Screen Routes (Tier 3)
- *
- * Defines routes for the Procedure Code screen and its child views.
- * Colocated with the procedureCode component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

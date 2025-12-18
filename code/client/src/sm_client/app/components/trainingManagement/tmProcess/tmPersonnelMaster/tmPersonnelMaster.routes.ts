@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-/**
- * TM Personnel Master Screen Routes (Tier 3)
- *
- * Defines routes for the TM Personnel Master screen and its child views.
- * Colocated with the tmPersonnelMaster component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

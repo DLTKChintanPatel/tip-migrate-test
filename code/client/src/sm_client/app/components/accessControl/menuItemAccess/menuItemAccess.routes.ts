@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Menu Item Access Screen Routes (Tier 3)
- *
- * Defines routes for the Menu Item Access screen and its child views.
- * Colocated with the menuItemAccess component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

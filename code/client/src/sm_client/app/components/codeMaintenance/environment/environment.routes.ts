@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Environment Screen Routes (Tier 3)
- *
- * Defines routes for the Environment screen and its child views.
- * Colocated with the environment component for better maintainability.
- * Used by Complaint Handling (CH) module.
- */
 const routes: Routes = [
   {
     path: '',

@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * RSK Reports Screen Routes (Tier 3)
- *
- * Defines routes for the RSK Reports screen and its child views.
- * Colocated with the rskReports component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

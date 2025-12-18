@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Interval Type Screen Routes (Tier 3)
- *
- * Defines routes for the Interval Type screen and its child views.
- * Colocated with the intervalType component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

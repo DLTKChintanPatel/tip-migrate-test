@@ -1,14 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Item Master Screen Routes (Tier 3)
- *
- * Defines routes for the Item Master screen and its child views.
- * Colocated with the itemMaster component for better maintainability.
- *
- * Complex route with 9 children including control, integration, and related segments.
- */
 const routes: Routes = [
   {
     path: '',
