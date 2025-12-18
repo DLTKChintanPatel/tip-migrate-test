@@ -512,7 +512,10 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " d.PO_LINE, \n" );
         sql.append( " d.PO_NUMBER, \n" );
         sql.append( " d.RELEASE_NUM, \n" );
-        sql.append( " d.revision \n" );
+        sql.append( " d.revision, \n" );
+        sql.append( " d.DMRSN_SECONDARY, \n" );
+        sql.append( " d.FILENAME_SECONDARY, \n" );
+        sql.append( " d.ALW_RELEASE_SECD_ONLY \n" );
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
         sql.append( "left join DM_CHILD_DOCS dcd on dcd.business_unit = d.business_unit and dcd.child_dmsn = d.dmsn and dcd.owned_by_parent = 'T'\n");
@@ -940,10 +943,8 @@ public class DMDocumentDAO extends BaseDAO {
             record.setDocRev( (String) element[22] );
             record.setDocRevIndex( (String) element[23] );
 //            record.setDmrsn( ( (BigDecimal) element[24] ).longValueExact() );
-            record.setFilename( (String) element[25] );
             record.setDmCategory( (String) element[26] );
             record.setDmTypeCode( (String) element[27] );
-            record.setDmrsn( ( (BigDecimal) element[28] ).longValueExact() );
             record.setDocAuthor( (String) element[29] );
             record.setOwner( (String) element[30] );
             record.setBusinessUnit( (String) element[31] );
@@ -970,6 +971,18 @@ public class DMDocumentDAO extends BaseDAO {
                 record.setReleaseNum(((BigDecimal) element[47]).longValueExact());
             }
             record.setRevision(((BigDecimal) element[48]).longValue());
+
+            long dmrsnSecondary = ( (BigDecimal) element[49] ).longValueExact();
+            String fileNameSecondary = StringHelper.getStringValueFromQueryResult(element[50]);
+            String alwReleaseSecdOnly = StringHelper.getStringValueFromQueryResult(element[51]);
+            if (("T").equals(alwReleaseSecdOnly) && fileNameSecondary != null && dmrsnSecondary != 0) {
+                record.setFilename( fileNameSecondary );
+                record.setDmrsn( dmrsnSecondary );
+            } else {
+                record.setFilename( (String) element[25] );
+                record.setDmrsn( ( (BigDecimal) element[28] ).longValueExact() );
+            }
+
             response.add( record );
         }
         return response;
