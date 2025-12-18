@@ -567,10 +567,47 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.forcedProcessCode();
 		this.formatDate();
 		this.populateCodes();
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+
+		let newDiscrepancyAttachmentGrp = this.caLineItem.attachmentGrp;
+		this.discrepancyAttachSettings = {
+			...this.discrepancyAttachSettings,
+			attachmentGrp: newDiscrepancyAttachmentGrp
+		};
+		let discrepancyElement = this.lookUpUIElementById.get("descriptionText");
+		if (discrepancyElement) {
+			discrepancyElement.attachmentSettings = this.discrepancyAttachSettings;
+		}
+
+		let newEraAttachmentGrp = this.caLineItem.eraAttachmentGrp;
+		this.eraAttachSettings = {
+			...this.eraAttachSettings,
+			attachmentGrp: newEraAttachmentGrp
+		};
+		let eraElement = this.lookUpUIElementById.get("eraText");
+		if (eraElement) {
+			eraElement.attachmentSettings = this.eraAttachSettings;
+		}
+
+		let newContainmentAttachmentGrp = this.caLineItem.containAttachmentGrp;
+		this.containmentAttachSettings = {
+			...this.containmentAttachSettings,
+			attachmentGrp: newContainmentAttachmentGrp
+		};
+		let containmentElement = this.lookUpUIElementById.get("containmentText");
+		if (containmentElement) {
+			containmentElement.attachmentSettings = this.containmentAttachSettings;
+		}
+
+		let newRiskAttachmentGrp = this.caLineItem.riskAttachmentGrp;
+		this.riskAssessmentAttachSettings = {
+			...this.riskAssessmentAttachSettings,
+			attachmentGrp: newRiskAttachmentGrp
+		};
+		let riskElement = this.lookUpUIElementById.get("riskAssessmentText");
+		if (riskElement) {
+			riskElement.attachmentSettings = this.riskAssessmentAttachSettings;
+		}
+
 		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 		// this.updateUiElementDataSource();
 		this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
@@ -1975,6 +2012,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowPrevious() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber > 0) {
 			return true;
 		}
@@ -1996,6 +2037,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowNext() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
 			return true;
 		}
@@ -2019,6 +2064,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowFirst() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber > 0) {
 			return true;
 		}
@@ -2040,6 +2089,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowLast() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
 			return true;
 		}
@@ -2271,6 +2324,16 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	saveDiscrepancyAttachments(attachmentGrp): void {
 		this.caLineItem.attachmentGrp = attachmentGrp;
 		this.caLineItem.isAttachmentRevised = 'T';
+		let lineIndex = this.getCALineIndex(this.caLineItem.caLetter);
+		if (lineIndex >= 0) {
+			this.caDiscrepancyData.calineD[lineIndex].attachmentGrp = attachmentGrp;
+			this.caDiscrepancyData.calineD[lineIndex].isAttachmentRevised = 'T';
+		}
+		this.discrepancyAttachSettings = {
+			...this.discrepancyAttachSettings,
+			attachmentGrp: attachmentGrp
+		};
+
 		this.dataModified();
 	}
 
@@ -2740,10 +2803,41 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 	
 	getAllAttachments() {
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+		this.discrepancyAttachSettings = {
+			...this.discrepancyAttachSettings,
+			attachmentGrp: this.caLineItem.attachmentGrp
+		};
+		let discrepancyElement = this.lookUpUIElementById.get("descriptionText");
+		if (discrepancyElement) {
+			discrepancyElement.attachmentSettings = this.discrepancyAttachSettings;
+		}
+
+		this.eraAttachSettings = {
+			...this.eraAttachSettings,
+			attachmentGrp: this.caLineItem.eraAttachmentGrp
+		};
+		let eraElement = this.lookUpUIElementById.get("eraText");
+		if (eraElement) {
+			eraElement.attachmentSettings = this.eraAttachSettings;
+		}
+
+		this.containmentAttachSettings = {
+			...this.containmentAttachSettings,
+			attachmentGrp: this.caLineItem.containAttachmentGrp
+		};
+		let containmentElement = this.lookUpUIElementById.get("containmentText");
+		if (containmentElement) {
+			containmentElement.attachmentSettings = this.containmentAttachSettings;
+		}
+
+		this.riskAssessmentAttachSettings = {
+			...this.riskAssessmentAttachSettings,
+			attachmentGrp: this.caLineItem.riskAttachmentGrp
+		};
+		let riskElement = this.lookUpUIElementById.get("riskAssessmentText");
+		if (riskElement) {
+			riskElement.attachmentSettings = this.riskAssessmentAttachSettings;
+		}
 	}
 
     updateDmWhereUsedList(): void {
