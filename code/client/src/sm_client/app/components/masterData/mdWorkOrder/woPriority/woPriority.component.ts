@@ -45,22 +45,22 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     // Backward-compatible getters and setters
     get recordEdited(): boolean { return this.recordEditedSignal(); }
-    set recordEdited(value: boolean) { this.recordEditedSignal.set(value); this.cdr.markForCheck(); }
+    set recordEdited(value: boolean) { this.recordEditedSignal.set(value); }
 
     get sfePriority(): SfePriority { return this.sfePrioritySignal(); }
-    set sfePriority(value: SfePriority) { this.sfePrioritySignal.set(value); this.cdr.markForCheck(); }
+    set sfePriority(value: SfePriority) { this.sfePrioritySignal.set(value); }
 
     get curresntSfePriority(): SfePriority { return this.curresntSfePrioritySignal(); }
-    set curresntSfePriority(value: SfePriority) { this.curresntSfePrioritySignal.set(value); this.cdr.markForCheck(); }
+    set curresntSfePriority(value: SfePriority) { this.curresntSfePrioritySignal.set(value); }
 
     get workOrderData(): WorkOrderQueryResultMod { return this.workOrderDataSignal(); }
-    set workOrderData(value: WorkOrderQueryResultMod) { this.workOrderDataSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderData(value: WorkOrderQueryResultMod) { this.workOrderDataSignal.set(value); }
 
     get prioritySequence(): number { return this.prioritySequenceSignal(); }
-    set prioritySequence(value: number) { this.prioritySequenceSignal.set(value); this.cdr.markForCheck(); }
+    set prioritySequence(value: number) { this.prioritySequenceSignal.set(value); }
 
     get isLoading(): boolean { return this.isLoadingSignal(); }
-    set isLoading(value: boolean) { this.isLoadingSignal.set(value); this.cdr.markForCheck(); }
+    set isLoading(value: boolean) { this.isLoadingSignal.set(value); }
 
     // Signal-based ViewChild
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
@@ -110,7 +110,6 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             sp[property] = value;
             return sp;
         });
-        this.cdr.markForCheck();
     }
 
     updateWorkOrderDataProperty(property: string, value: any): void {
@@ -118,12 +117,10 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             wo[property] = value;
             return wo;
         });
-        this.cdr.markForCheck();
     }
 
     updatePrioritySequence(value: number): void {
         this.prioritySequenceSignal.set(value);
-        this.cdr.markForCheck();
     }
     ngOnInit(): void {
         super.onInit();

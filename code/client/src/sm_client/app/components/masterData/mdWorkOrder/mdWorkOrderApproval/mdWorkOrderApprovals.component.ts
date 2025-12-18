@@ -22,7 +22,7 @@ export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController i
 
     // Backward-compatible getter and setter
     get approvalViewOnly(): boolean { return this.approvalViewOnlySignal(); }
-    set approvalViewOnly(value: boolean) { this.approvalViewOnlySignal.set(value); this.cdr.markForCheck(); }
+    set approvalViewOnly(value: boolean) { this.approvalViewOnlySignal.set(value); }
 
     // Non-signal properties
     thisContext: any;

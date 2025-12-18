@@ -35,16 +35,16 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
     // Backward-compatible getters and setters
     get workOrderNotes(): string { return this.workOrderNotesSignal(); }
-    set workOrderNotes(value: string) { this.workOrderNotesSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderNotes(value: string) { this.workOrderNotesSignal.set(value); }
 
     get workOrderAttachSettings(): TipAttachmentSettings { return this.workOrderAttachSettingsSignal(); }
-    set workOrderAttachSettings(value: TipAttachmentSettings) { this.workOrderAttachSettingsSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderAttachSettings(value: TipAttachmentSettings) { this.workOrderAttachSettingsSignal.set(value); }
 
     get changed(): boolean { return this.changedSignal(); }
-    set changed(value: boolean) { this.changedSignal.set(value); this.cdr.markForCheck(); }
+    set changed(value: boolean) { this.changedSignal.set(value); }
 
     get isDataLoading(): boolean { return this.isDataLoadingSignal(); }
-    set isDataLoading(value: boolean) { this.isDataLoadingSignal.set(value); this.cdr.markForCheck(); }
+    set isDataLoading(value: boolean) { this.isDataLoadingSignal.set(value); }
 
     // Non-signal properties
     tabSaved: boolean;
@@ -73,7 +73,6 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
     updateWorkOrderAttachSettings(settings: TipAttachmentSettings): void {
         this.workOrderAttachSettingsSignal.set(settings);
-        this.cdr.markForCheck();
     }
 
     ngOnInit(): void {
@@ -191,7 +190,6 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                     }
                     setTimeout(() => {
                         this.isDataLoading = false;
-                        this.cdr.markForCheck();
                     }, 600);
                 });
         } else {
@@ -230,7 +228,6 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                         this.cdr.markForCheck();
                         setTimeout(() => {
                             this.isDataLoading = false;
-                            this.cdr.markForCheck();
                         }, 600);
                     }
                 });

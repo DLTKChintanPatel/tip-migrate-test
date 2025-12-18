@@ -93,7 +93,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
     // Getters for backward compatibility
     get workOrderData(): WorkOrderQueryResultMod { return this.workOrderDataSignal(); }
-    set workOrderData(value: WorkOrderQueryResultMod) { this.workOrderDataSignal.set(value); this.cdr.markForCheck(); }
+    set workOrderData(value: WorkOrderQueryResultMod) { this.workOrderDataSignal.set(value); }
 
     get partNumberMRUValues(): string[] { return this.partNumberMRUValuesSignal(); }
     set partNumberMRUValues(value: string[]) { this.partNumberMRUValuesSignal.set(value); }
@@ -253,7 +253,6 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             return d;
         });
         this.dataChanged();
-        this.cdr.markForCheck();
     }
     ngOnInit(): void {
         super.onInit();

@@ -34,13 +34,13 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     // Backward-compatible getters and setters
     get woBOMGridConfig(): TipGridConfig<SnBomLower> { return this.woBOMGridConfigSignal(); }
-    set woBOMGridConfig(value: TipGridConfig<SnBomLower>) { this.woBOMGridConfigSignal.set(value); this.cdr.markForCheck(); }
+    set woBOMGridConfig(value: TipGridConfig<SnBomLower>) { this.woBOMGridConfigSignal.set(value); }
 
     get woBOMGridData(): SnBomLower[] { return this.woBOMGridDataSignal(); }
-    set woBOMGridData(value: SnBomLower[]) { this.woBOMGridDataSignal.set(value); this.cdr.markForCheck(); }
+    set woBOMGridData(value: SnBomLower[]) { this.woBOMGridDataSignal.set(value); }
 
     get woBOMGridHelper(): GridHelper { return this.woBOMGridHelperSignal(); }
-    set woBOMGridHelper(value: GridHelper) { this.woBOMGridHelperSignal.set(value); this.cdr.markForCheck(); }
+    set woBOMGridHelper(value: GridHelper) { this.woBOMGridHelperSignal.set(value); }
 
     // Non-signal properties
     woBOMGridContainer: string;
