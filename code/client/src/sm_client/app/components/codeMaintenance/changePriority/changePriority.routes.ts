@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Change Priority Routes
- *
- * Routing for change priority code table management including:
- * - Priority query and search
- * - Priority listing
- * - Priority form view for create/edit
- *
- * Route structure:
- * - Query: Priority search and query interface (default)
- * - List: Priority listing view
- * - Form View: Priority creation and editing
- */
-const routes: Routes = [
+export const ChangePriorityRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./changePriority.component').then(m => m.ChangePriority),
@@ -39,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ChangePriorityRoute = applyUnsavedChangesGuard(routes);

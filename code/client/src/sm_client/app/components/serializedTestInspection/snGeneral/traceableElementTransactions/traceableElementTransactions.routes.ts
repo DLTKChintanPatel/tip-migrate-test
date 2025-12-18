@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const traceableElementTransactionsRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./traceableElementTransactions.component').then(m => m.TraceableElementTransactions),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const traceableElementTransactionsRoute = applyUnsavedChangesGuard(routes);

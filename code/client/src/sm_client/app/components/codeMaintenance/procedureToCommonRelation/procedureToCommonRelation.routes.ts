@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Procedure to Common Relation Routes
- *
- * Routing for procedure to common criteria relation management including:
- * - Relation query and search
- * - Relation listing
- * - Relation form view for configuration
- *
- * Route structure:
- * - Query: Relation search and query interface (default)
- * - List: Relation listing view
- * - Form View: Relation configuration
- */
-const routes: Routes = [
+export const ProcedureToCommonRelationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./procedureToCommonRelation.component').then(m => m.ProcedureToCommonRelation),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ProcedureToCommonRelationRoute = applyUnsavedChangesGuard(routes);

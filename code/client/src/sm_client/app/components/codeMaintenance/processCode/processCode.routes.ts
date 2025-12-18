@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const ProcessCodeRoutes: Routes = [
     {
         path: '',
         loadComponent: () => import('./processCode.component').then(m => m.ProcessCode),
@@ -26,5 +25,3 @@ const routes: Routes = [
         ]
     }
 ];
-
-export const ProcessCodeRoutes = applyUnsavedChangesGuard(routes);

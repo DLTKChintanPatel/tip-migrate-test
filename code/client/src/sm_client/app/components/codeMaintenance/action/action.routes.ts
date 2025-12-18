@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Action Code Maintenance Routes
- * Route constant for Action module with child routes
- * Used with loadChildren in app.routes.ts
- */
-const routes: Routes = [
+export const ActionRoute: Routes = [
     {
         path: '',
         loadComponent: () => import('./action.component').then(m => m.Action),
@@ -31,5 +25,3 @@ const routes: Routes = [
         ]
     }
 ];
-
-export const ActionRoute = applyUnsavedChangesGuard(routes);

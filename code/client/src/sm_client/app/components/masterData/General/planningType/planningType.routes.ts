@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const PlanningTypeRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./planningType.component').then(m => m.PlanningType),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const PlanningTypeRoute = applyUnsavedChangesGuard(routes);

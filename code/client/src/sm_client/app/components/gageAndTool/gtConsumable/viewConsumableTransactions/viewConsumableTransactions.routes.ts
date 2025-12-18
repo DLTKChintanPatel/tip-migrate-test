@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-/**
- * View Consumable Transactions Routes
- *
- * Routing for viewing consumable transaction history including:
- * - Transaction query and search
- * - Transaction listing and browsing
- * - Transaction form view for details
- *
- * Route structure:
- * - Query: Transaction search and query interface (default)
- * - List: Transaction listing view
- * - Form View: Transaction details view
- */
-const routes: Routes = [
+export const ViewConsumableTransactionsRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./viewConsumableTransactions.component').then(m => m.ViewConsumableTransactions),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ViewConsumableTransactionsRoute = applyUnsavedChangesGuard(routes);

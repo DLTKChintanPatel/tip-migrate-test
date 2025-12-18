@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const ncVoidRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./ncVoid.component').then(m => m.NcVoid),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ncVoidRoute = applyUnsavedChangesGuard(routes);

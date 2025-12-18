@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Common Calibration Routes
- *
- * Routing for common calibration management including:
- * - Calibration query and search
- * - Calibration listing
- * - Calibration detail view/edit
- *
- * Route structure:
- * - Query: Calibration search and query interface (default)
- * - List: Calibration listing view
- * - Detail: Calibration detail view and editing
- */
-const routes: Routes = [
+export const CommonCalibrationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./commonCalibration.component').then(m => m.CommonCalibrationComponent),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CommonCalibrationRoute = applyUnsavedChangesGuard(routes);

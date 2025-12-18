@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-/**
- * Consumable Item Routes
- *
- * Routing for consumable item management including:
- * - Item query and search
- * - Item listing and browsing
- * - Item form view for create/edit
- *
- * Route structure:
- * - Query: Item search and query interface (default)
- * - List: Item listing view
- * - Form View: Item creation and editing
- */
-const routes: Routes = [
+export const ConsumableItemRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./consumableItem.component').then(m => m.ConsumableItem),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ConsumableItemRoute = applyUnsavedChangesGuard(routes);

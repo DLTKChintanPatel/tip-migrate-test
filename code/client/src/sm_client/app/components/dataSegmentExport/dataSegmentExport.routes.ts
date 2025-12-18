@@ -1,16 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Data Segment Export Routes
- *
- * Routing for data segment export functionality including:
- * - Data Segment Export List view
- *
- * Route structure:
- * - Data Segment Export List: Export list view (default)
- */
-const routes: Routes = [
+export const DataSegmentExportRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./dataSegmentExport.component').then(m => m.DataSegmentExportComponent),
@@ -27,5 +17,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const DataSegmentExportRoute = applyUnsavedChangesGuard(routes);

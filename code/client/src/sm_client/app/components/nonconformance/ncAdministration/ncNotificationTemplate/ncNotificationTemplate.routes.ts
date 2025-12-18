@@ -1,11 +1,8 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const ncNotificationTemplateRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./ncNotificationTemplate.component').then(m => m.NcNotificationTemplate)
   }
 ];
-
-export const ncNotificationTemplateRoute = applyUnsavedChangesGuard(routes);

@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const ApqTypeRoute: Routes = [{
     path: "",
     loadComponent: () => import('./apqType.component').then(m => m.ApqType),
     children: [
@@ -93,5 +92,3 @@ const routes: Routes = [{
         }
     ]
 }];
-
-export const ApqTypeRoute = applyUnsavedChangesGuard(routes);

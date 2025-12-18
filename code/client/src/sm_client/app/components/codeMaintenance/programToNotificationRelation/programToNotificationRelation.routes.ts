@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Program to Notification Relation Routes
- *
- * Routing for program to notification relation management including:
- * - Relation query and search
- * - Relation listing
- * - Relation form view for configuration
- *
- * Route structure:
- * - Query: Relation search and query interface (default)
- * - List: Relation listing view
- * - Form View: Relation configuration
- */
-const routes: Routes = [
+export const ProgramToNotificationRelationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./programToNotificationRelation.component').then(m => m.ProgramToNotificationRelationComponent),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ProgramToNotificationRelationRoute = applyUnsavedChangesGuard(routes);

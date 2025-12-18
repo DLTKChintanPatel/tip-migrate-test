@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Training Management Routes (Tier 1)
- *
- * Defines routes for the Training Management module and its child sections.
- * Colocated with the trainingManagement component for better maintainability.
- */
-const routes: Routes = [
+export const TrainingManagementRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./trainingManagement.component').then(m => m.TrainingManagementComponent),
@@ -55,5 +48,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TrainingManagementRoutes = applyUnsavedChangesGuard(routes);

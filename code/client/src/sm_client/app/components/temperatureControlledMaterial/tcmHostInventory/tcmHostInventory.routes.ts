@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const TcmHostInventoryRoute: Routes = [{
     path: "",
     loadComponent: () => import('./tcmHostInventory.component').then(m => m.TcmHostInventory),
     children: [
@@ -16,5 +15,3 @@ const routes: Routes = [{
         }
     ]
 }];
-
-export const TcmHostInventoryRoute = applyUnsavedChangesGuard(routes);

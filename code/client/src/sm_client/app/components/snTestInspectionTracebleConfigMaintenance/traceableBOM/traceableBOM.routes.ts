@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const TraceableBomRoute: Routes = [{
     path: "",
     loadComponent: () => import("./traceableBOM.component").then(m => m.TraceableBOMComponent),
     children: [
@@ -24,5 +23,3 @@ const routes: Routes = [{
         }
     ]
 }];
-
-export const TraceableBomRoute = applyUnsavedChangesGuard(routes);

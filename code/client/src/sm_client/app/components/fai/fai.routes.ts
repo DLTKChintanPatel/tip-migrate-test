@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * First Article Inspection (FAI) Routes
- *
- * Routing for first article inspection including:
- * - FAI query and search
- * - FAI listing and browsing
- * - FAI inspection execution
- *
- * Route structure:
- * - Query: FAI search and query interface (default)
- * - List: FAI listing view
- * - Inspect: FAI inspection execution and data entry
- */
-const routes: Routes = [
+export const FaiRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./fai.component').then(m => m.FaiComponent),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const FaiRoute = applyUnsavedChangesGuard(routes);

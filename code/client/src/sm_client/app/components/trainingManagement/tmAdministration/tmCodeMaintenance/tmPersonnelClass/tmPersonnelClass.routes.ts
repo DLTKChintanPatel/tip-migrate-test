@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * TM Personnel Class Routes (Tier 4)
- *
- * Defines routes for the TM Personnel Class screen and its child views.
- * Colocated with the tmPersonnelClass component for better maintainability.
- */
-const routes: Routes = [
+export const TmPersonnelClassRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmPersonnelClass.component').then(m => m.TmPersonnelClassComponent),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmPersonnelClassRoutes = applyUnsavedChangesGuard(routes);

@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const ExportLicenseRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./exportLicense.component').then(m => m.ExportLicense),
@@ -38,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ExportLicenseRoute = applyUnsavedChangesGuard(routes);

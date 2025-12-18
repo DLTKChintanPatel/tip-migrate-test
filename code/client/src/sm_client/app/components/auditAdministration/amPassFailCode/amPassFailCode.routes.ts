@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const AmPassFailCodeRoute: Routes = [
   {
     path: '',
     loadComponent: () => import("./amPassFailCode.component").then(m => m.AmPassFailCode),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AmPassFailCodeRoute = applyUnsavedChangesGuard(routes);

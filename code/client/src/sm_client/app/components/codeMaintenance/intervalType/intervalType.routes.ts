@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const IntervalTypeRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./intervalType.component').then(m => m.IntervalType),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const IntervalTypeRoute = applyUnsavedChangesGuard(routes);

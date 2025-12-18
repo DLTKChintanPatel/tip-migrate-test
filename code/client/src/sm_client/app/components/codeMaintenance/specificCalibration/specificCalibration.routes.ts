@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Specific Calibration Routes
- *
- * Routing for specific calibration management including:
- * - Calibration query and search
- * - Calibration listing
- * - Calibration detail view/edit
- *
- * Route structure:
- * - Query: Calibration search and query interface (default)
- * - List: Calibration listing view
- * - Detail: Calibration detail view and editing
- */
-const routes: Routes = [
+export const SpecificCalibrationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./specificCalibration.component').then(m => m.SpecificCalibrationComponent),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const SpecificCalibrationRoute = applyUnsavedChangesGuard(routes);

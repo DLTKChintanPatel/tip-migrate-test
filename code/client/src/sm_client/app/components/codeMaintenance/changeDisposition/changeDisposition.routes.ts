@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Change Disposition Routes
- *
- * Routing for change disposition code table management including:
- * - Disposition query and search
- * - Disposition listing
- * - Disposition form view for create/edit
- *
- * Route structure:
- * - Query: Disposition search and query interface (default)
- * - List: Disposition listing view
- * - Form View: Disposition creation and editing
- */
-const routes: Routes = [
+export const ChangeDispositionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./changeDisposition.component').then(m => m.ChangeDisposition),
@@ -39,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ChangeDispositionRoute = applyUnsavedChangesGuard(routes);

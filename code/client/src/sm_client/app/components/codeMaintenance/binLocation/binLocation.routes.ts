@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const BinLocationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import("./binLocation.component").then(m => m.BinLocation),
@@ -26,4 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-export const BinLocationRoute = applyUnsavedChangesGuard(routes);

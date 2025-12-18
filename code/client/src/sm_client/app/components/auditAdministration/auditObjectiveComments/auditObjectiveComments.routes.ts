@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const AuditObjectiveCommentsRoute: Routes = [
   {
     path: '',
     loadComponent: () => import("./auditObjectiveComments.component").then(m => m.AuditObjectiveComments),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AuditObjectiveCommentsRoute = applyUnsavedChangesGuard(routes);

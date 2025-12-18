@@ -1,7 +1,6 @@
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 import { Routes } from '@angular/router';
 
-const routes: Routes = [
+export const StatisticalProcessControlRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent),
@@ -49,5 +48,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const StatisticalProcessControlRoute = applyUnsavedChangesGuard(routes);

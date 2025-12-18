@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const AmEscalationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import("./amEscalation.component").then(m => m.AmEscalation),
@@ -22,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AmEscalationRoute = applyUnsavedChangesGuard(routes);

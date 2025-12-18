@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * CM Void Routes
- *
- * Routing for Change Management void/reversal operations including:
- * - Void query and search
- * - Void listing
- * - Void form view for execution
- *
- * Route structure:
- * - Query: Void search and query interface (default)
- * - List: Void listing view
- * - Form View: Void execution form
- */
-const routes: Routes = [
+export const CmVoidRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./cmVoid.component').then(m => m.CmVoid),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CmVoidRoute = applyUnsavedChangesGuard(routes);

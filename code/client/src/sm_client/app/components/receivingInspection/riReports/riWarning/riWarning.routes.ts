@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const riWarningRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./riWarning.component').then(m => m.RiWarning),
@@ -22,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const riWarningRoute = applyUnsavedChangesGuard(routes);

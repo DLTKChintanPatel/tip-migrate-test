@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const AssetLimitationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./assetLimitation.component').then(m => m.AssetLimitation),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AssetLimitationRoute = applyUnsavedChangesGuard(routes);

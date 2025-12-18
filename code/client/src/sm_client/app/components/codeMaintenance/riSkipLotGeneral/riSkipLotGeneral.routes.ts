@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const riSkipLotGeneralRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./riSkipLotGeneral.component').then(m => m.RiSkipLotGeneral),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const riSkipLotGeneralRoute = applyUnsavedChangesGuard(routes);

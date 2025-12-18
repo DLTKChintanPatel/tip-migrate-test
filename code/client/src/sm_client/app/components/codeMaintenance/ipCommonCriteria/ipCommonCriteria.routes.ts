@@ -1,22 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * IP Common Criteria Routes
- *
- * Routing for in-process inspection common criteria management including:
- * - Criteria query and search
- * - Criteria listing
- * - Criteria detail view/edit
- * - Criteria review
- *
- * Route structure:
- * - Query: Criteria search and query interface (default)
- * - List: Criteria listing view
- * - Detail: Criteria detail view and editing
- * - Review: Criteria review and approval
- */
-const routes: Routes = [
+export const IpCommonCriteriaRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./ipCommonCriteria.component').then(m => m.IpCommonCriteria),
@@ -53,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const IpCommonCriteriaRoute = applyUnsavedChangesGuard(routes);

@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const TmSkillLevelRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmSkillLevel.component').then(m => m.TmSkillLevel),
@@ -30,5 +29,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmSkillLevelRoute = applyUnsavedChangesGuard(routes);

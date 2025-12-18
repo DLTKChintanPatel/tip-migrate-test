@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const MassDocReassignmentRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./massDocReassignment.component').then(m => m.MassDocReassignment),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const MassDocReassignmentRoute = applyUnsavedChangesGuard(routes);

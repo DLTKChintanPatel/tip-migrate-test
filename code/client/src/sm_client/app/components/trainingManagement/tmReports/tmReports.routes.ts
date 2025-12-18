@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Reports Routes (Tier 2)
- *
- * Defines routes for the TM Reports section and its child views.
- * Colocated with the tmReports component for better maintainability.
- */
-const routes: Routes = [
+export const TmReportsRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmReports.component').then(m => m.TmReports),
@@ -28,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmReportsRoutes = applyUnsavedChangesGuard(routes);

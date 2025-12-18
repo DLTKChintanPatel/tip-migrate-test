@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const GlobalProductParametersRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./globalProductParameters.component').then(m => m.GlobalProductParametersComponent),
@@ -38,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const GlobalProductParametersRoute = applyUnsavedChangesGuard(routes);

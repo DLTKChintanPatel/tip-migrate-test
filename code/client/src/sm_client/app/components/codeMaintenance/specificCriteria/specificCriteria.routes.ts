@@ -1,24 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Specific Criteria Routes
- *
- * Routing for specific criteria management including:
- * - Criteria query and search
- * - Criteria listing and browsing
- * - Criteria form view for create/edit
- * - Criteria review and approval
- * - Criteria usage tracking
- *
- * Route structure:
- * - Query: Criteria search and query interface (default)
- * - List: Criteria listing view
- * - Form View: Criteria creation and editing
- * - Review: Criteria review and approval
- * - Usage: Criteria usage tracking
- */
-const routes: Routes = [
+export const SpecificCriteriaRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./specificCriteria.component').then(m => m.SpecificCriteria),
@@ -61,5 +43,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const SpecificCriteriaRoute = applyUnsavedChangesGuard(routes);

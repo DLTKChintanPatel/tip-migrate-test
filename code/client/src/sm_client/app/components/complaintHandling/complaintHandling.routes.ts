@@ -1,27 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Complaint Handling Routes
- *
- * Comprehensive routing for complaint handling module including:
- * - Complaint identification and evaluation
- * - Cause and corrective action tracking
- * - Approval workflows
- * - Product complaint management
- * - Closure and action history
- *
- * Route structure:
- * - List: Complaint listing view (default)
- * - Identification: Complaint identification screen
- * - Evaluation: Complaint evaluation and assessment
- * - Cause/Corrective Action: Root cause and corrective action tracking
- * - Approvals: Approval workflow management
- * - Closure: Complaint closure processing
- * - Action History: Historical actions and changes
- * - Product Complaint: Product-specific complaint handling
- */
-const routes: Routes = [
+export const ComplaintHandlingRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./complaintHandling.component').then(m => m.ComplaintHandlingComponent),
@@ -82,5 +61,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ComplaintHandlingRoute = applyUnsavedChangesGuard(routes);

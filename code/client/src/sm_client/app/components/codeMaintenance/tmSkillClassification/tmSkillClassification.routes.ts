@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Skill Classification Routes
- *
- * Defines routes for the TM Skill Classification screen and its child views.
- * Colocated with the tmSkillClassification component for better maintainability.
- */
-const routes: Routes = [
+export const TmSkillClassificationRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmSkillClassification.component').then(m => m.TmSkillClassification),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmSkillClassificationRoutes = applyUnsavedChangesGuard(routes);

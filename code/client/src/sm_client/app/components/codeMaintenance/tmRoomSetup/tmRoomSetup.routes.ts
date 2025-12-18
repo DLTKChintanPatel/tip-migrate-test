@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Room Setup Routes
- *
- * Defines routes for the TM Room Setup screen and its child views.
- * Colocated with the tmRoomSetup component for better maintainability.
- */
-const routes: Routes = [
+export const TmRoomSetupRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmRoomSetup.component').then(m => m.TmRoomSetup),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmRoomSetupRoutes = applyUnsavedChangesGuard(routes);

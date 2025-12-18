@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const riMasterRelationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./riMasterRelation.component').then(m => m.RiMasterRelation),
@@ -34,5 +33,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const riMasterRelationRoute = applyUnsavedChangesGuard(routes);

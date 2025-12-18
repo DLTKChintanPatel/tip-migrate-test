@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Survey Follow-up Frequency Routes
- *
- * Defines routes for the TM Survey Follow-up Frequency screen and its child views.
- * Colocated with the tmSurveyFollowUpFreq component for better maintainability.
- */
-const routes: Routes = [
+export const TmSurveyFollowUpFreqRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmSurveyFollowUpFreq.component').then(m => m.TmSurveyFollowUpFreq),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmSurveyFollowUpFreqRoutes = applyUnsavedChangesGuard(routes);

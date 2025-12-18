@@ -1,7 +1,6 @@
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 import { Routes } from '@angular/router';
 
-const routes: Routes = [
+export const BusinessUnitCronSchedularRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./businessUnitCronSchedular.component').then(m => m.BusinessUnitCronSchedularComponent),
@@ -205,5 +204,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const BusinessUnitCronSchedularRoute = applyUnsavedChangesGuard(routes);
