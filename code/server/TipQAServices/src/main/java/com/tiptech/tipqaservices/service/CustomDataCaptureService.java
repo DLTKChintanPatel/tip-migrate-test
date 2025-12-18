@@ -259,6 +259,9 @@ public class CustomDataCaptureService {
     private QueryService queryService;
 
     @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
+
+    @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
@@ -266,9 +269,6 @@ public class CustomDataCaptureService {
 
     @Autowired
     private SpcService spcService;
-
-    @Autowired
-    private ZGlobalIdDAO zGlobalIdDAO;
 
     @Autowired
     private UserInfo userInfo;
@@ -538,12 +538,12 @@ public class CustomDataCaptureService {
         return typeField;
     }
 
-    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev) throws Throwable {
+    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev, String businessUnit) throws Throwable {
         GUiElements elem;
         if(maxRev != null) {
             elem = customElementDao.getGUiElementOfSpecificRevision(elementID, maxRev);
         } else {
-            elem = customElementDao.getUiElementByElementId(elementID);
+            elem = customElementDao.getUiElementByElementIdAndBusinessUnit(elementID, businessUnit);
         }
 
         LOGGER.debug("The element retrieved for the session is : "+ elem);
@@ -689,22 +689,20 @@ public class CustomDataCaptureService {
     }
 
     /**
-     * Public wrapper for updateQueryBuilder to be called during data segment imports.
-     * This ensures imported data segments are properly registered with Query Builder.
-     *
-     * Bug Fix: Imported Data Segments were not appearing in Query Builder because
-     * the import process was not calling updateQueryBuilder(), which creates the
-     * Q_TYPE_FIELDS entries required for Query Builder to recognize the segments.
+     * Public wrapper method for updateQueryBuilder to allow external services to register
+     * elements with Query Builder (e.g., during Data Segment import).
      *
      * @param session Hibernate session
-     * @param elementID The data segment element ID
-     * @param moduleName The module name (NC, CA, AM, etc.)
-     * @param screenName The screen name (shopData, identification, etc.)
-     * @param maxRev The maximum revision (can be null)
-     * @throws Throwable if query builder update fails
+     * @param elementID Element ID to register
+     * @param moduleName Module name (NC, CA, AM, etc.)
+     * @param screenName Screen name (shopData, identification, etc.)
+     * @param maxRev Maximum revision (can be null)
+     * @param businessUnit Business unit of the element
+     * @throws Throwable if registration fails
      */
-    public void registerElementWithQueryBuilder(Session session, long elementID, String moduleName, String screenName, Long maxRev) throws Throwable {
-        this.updateQueryBuilder(session, elementID, moduleName, screenName, maxRev);
+    public void registerElementWithQueryBuilder(Session session, long elementID, String moduleName,
+                                                 String screenName, Long maxRev, String businessUnit) throws Throwable {
+        this.updateQueryBuilder(session, elementID, moduleName, screenName, maxRev, businessUnit);
     }
 
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
@@ -800,7 +798,7 @@ public class CustomDataCaptureService {
 
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
-                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev);
+                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev, request.getBusinessUnit());
                     }
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
