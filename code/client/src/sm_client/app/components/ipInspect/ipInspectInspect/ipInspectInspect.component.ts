@@ -744,7 +744,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             }
                             for (let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++) {
                                 if (this.domain.ipInspectInspectionGridData[c].ipNumResultPk == e.row.data.ipNumResultPk) {
-                                    this.domain.selectedCriteria = lodash.cloneDeep(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
+                                    this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
                                     e.component.selectRowsByIndexes([c]);
                                     this.domain.selectedRowIndex = c;
                                     break;
