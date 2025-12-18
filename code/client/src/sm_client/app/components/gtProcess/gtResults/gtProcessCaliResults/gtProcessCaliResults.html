@@ -5,7 +5,7 @@
             <div class="row">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
                     <div class="tipitem margin-betn-divs" style="border:0px">
-                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields()">
                             <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                     </div>
@@ -70,7 +70,7 @@
             <tip-attachment-bar #inspectorRemarks
                 class="dropdown"
                 [lang]="lang()"
-                [(settings)]="inspectorsRemarksSettings"
+                [settings]="inspectorsRemarksSettingsSignal()"
                 (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)">
             </tip-attachment-bar>
         </div>
@@ -80,7 +80,7 @@
             <button id='gtProcessCaliResultsButton7' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{lang().STANDARD_REMARK}} </button>
             <button id='gtProcessCaliResultsButton8' type="button" class="btn btn-primary" (click)="handlePrintLabelOption()" *ngIf="domain.gtSelectRow.inspStatus == 'C'"> {{lang().PRINT_LABELS}} </button>
             <button id='gtProcessCaliResultsButton9' type="button" class="btn btn-primary" (click)="printCert()" [disabled]="domain.gtSelectRow.inspStatus != 'C' || domain.gtData.gtPwadmin?.allowPrintCert == 'F'"> {{lang().PRINT_CERTIFICATE}} </button>
-            <button id='gtProcessCaliResultsButton10' type="button" class="btn btn-primary" (click)="validateBeforeCompletion()" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'"> {{completeLabel}} </button>
+            <button id='gtProcessCaliResultsButton10' type="button" class="btn btn-primary" (click)="validateBeforeCompletion()" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'"> {{completeLabel()}} </button>
             <button id='gtProcessCaliResultsButton11' type="button" class="btn btn-primary" (click)="generateNc()" [disabled]="!allowGenerateNc() || screenIsReadOnly()"> {{lang().GENERATE_NC}} </button>
         </div>
     </div>
@@ -173,7 +173,7 @@
                         <tip-grid #stdToolNumHistory
                             [gridContainer]= "historyListGridContainer"
                             [gridConfig]= "stdToolNumHistoryListGridConfig"
-                            [results]= "historyList"
+                            [results]= "historyList()"
                             [stateGenericName]= "historyListGenericName"
                             [lang]= "lang()"
                             [gridHelper]="auditListGridHelper">
@@ -240,8 +240,8 @@
             </div>
             <div class="modal-body">
                 <div class="col-sm-6">
-                    <select [(ngModel)]="reportType" class="form-control" name="downloadOption">
-                        <option *ngFor="let obj of downloadOptions" [ngValue]="obj">{{obj.text}}</option>
+                    <select [ngModel]="reportType()" (ngModelChange)="reportType.set($event)" class="form-control" name="downloadOption">
+                        <option *ngFor="let obj of downloadOptions()" [ngValue]="obj">{{obj.text}}</option>
                     </select>
                 </div>
             </div>

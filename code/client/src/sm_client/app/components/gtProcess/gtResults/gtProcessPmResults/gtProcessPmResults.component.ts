@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
@@ -24,7 +24,6 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { GtUpdateCaliResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -53,11 +52,13 @@ import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domai
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipQaUiSignalComponent } from '../../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 @Component({
     selector: 'gt-process-pm-results',
     templateUrl: './gtProcessPmResults.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -65,7 +66,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         StandardTextFindFormComponent,
         AssetNumberFindFormComponent,
         LocationFindFormComponent,
@@ -80,10 +81,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
     maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGridData: GtPreventMaintenance[];
-    historyList: StandardToolUsedHistoryObj[];
+    maintSchedulingGridData = signal<GtPreventMaintenance[]>([]);
+    historyList = signal<StandardToolUsedHistoryObj[]>([]);
     loadDataFlag: boolean;
-    maintSchedulingGridConfig: TipGridConfig<any>;
+    maintSchedulingGridConfig = signal<TipGridConfig<any> | undefined>(undefined);
     savedDataWarningMsgs: string[];
     userAcceptedAllWarnings: boolean;
     skipPassFailValidation: boolean;
@@ -94,7 +95,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     gtMaster: GtMaster;
     inspectorsRemarksSettings: TipAttachmentSettings;
     lookUpUIElementById: any;
-    generalFields: TipQaUiElement[];
+    generalFields = signal<TipQaUiElement[]>([]);
     @ViewChild("inspectorsRemarks") inspectorsRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('inspRemarkContainer') inspRemarkContainerEditorComponent: DxHtmlEditorComponent;
     @ViewChild('historyDataGrid') historyDataGrid: GridComponent;
@@ -157,11 +158,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
         this.maintSchedulingContainer = GRID_CONTAINERS_GENERIC_NAMES.MAINT_SCHEDULING_CONTAINER;
         this.maintSchedulingGenericName = GRID_CONTAINERS_GENERIC_NAMES.MAINT_SCHEDULING_GENERIC_NAME;
-        this.maintSchedulingGridData = [];
+        this.maintSchedulingGridData.set([]);
 
         this.historyListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
-        this.historyList = [];
+        this.historyList.set([]);
         this.loadDataFlag = true;
         this.parentScope = this;
         this.isContentLoaded = false;
@@ -192,11 +193,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
                 this.stdToolNumGridConfig = this.getListGridConfig(this);
-                this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
+                this.maintSchedulingGridConfig.set(this.getMaintScheGridConfig());
             });
         } else {
             this.stdToolNumGridConfig = this.getListGridConfig(this);
-            this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
+            this.maintSchedulingGridConfig.set(this.getMaintScheGridConfig());
         }
         this.setAttachmentSettings();
         this.setEditorConfig();
@@ -295,7 +296,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#gtPrevMaintResultsWarningModal");
                 } else {
-                    this.maintSchedulingGridData = data.gtPreventMaintenanceList || [];
+                    this.maintSchedulingGridData.set(data.gtPreventMaintenanceList || []);
                 }
             });
         } else {
@@ -317,7 +318,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if (!this.currentPrevMaintRec.gtMasterRec) {
             this.currentPrevMaintRec.gtMasterRec = {};
         }
-        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData);
+        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData());
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
             if (!this.screenIsReadOnly()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -429,11 +430,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     getUILayoutView(): TipQaUiElement[][] {
-        return [ this.generalFields ];
+        return [ this.generalFields() ];
     }
 
     defaultUiFields(): void {
-        this.generalFields = [ {
+        this.generalFields.set([ {
             "id":                "startDate",
             "elementType":       "date",
             "displayLabelID":    "DATE_STARTED",
@@ -589,7 +590,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "ngClickEvent":          this.openLocationFind.bind(this),
             "isRequiredIconVisible": false,
         }
-    ];
+    ]);
     }
 
     checkSupplier(): void {
@@ -670,7 +671,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     validateBeforeSave(): boolean {
-        if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier && this.isSupplierSiteCodeEditable(this.maintSchedulingGridData)) {
+        if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier && this.isSupplierSiteCodeEditable(this.maintSchedulingGridData())) {
             this.warningMessage = this.getVariMessage('ENTER_VALID_SUPPLIER');
             showModal("#gtPrevMaintResultsWarningModal");
             return false;
@@ -736,7 +737,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     saveOrCompleteCalibration(isComplete: boolean): void {
         if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
             let currentPrevMaintRec: GtUpdateCaliResultsRequestObj = lodash.cloneDeep(this.currentPrevMaintRec);
-            let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData);
+            let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData());
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params: GtUpdateCaliResultsRequestDTO = {
                 "isCompleting":   isComplete ? true : false,
@@ -1259,6 +1260,25 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         //Lock the record
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
             super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
+    }
+
+    openStdToolNumAuditTrail(self): void {
+        if (self.domain.gtSelectRow && self.domain.gtSelectRow.toolNum) {
+            let params: GtProcCalibPmResultsRequestDTO = {
+                "gtsn":         self.domain.gtSelectRow.gtsn,
+                "businessUnit": self.domain.gtSelectRow.businessUnit
+            };
+            this.gtResultsService.getGtStdToolsUsedHistoryList(params).subscribe(data =>{
+                if (data.message) {
+                    self.warningMessage = this.getVariMessage(data.message);
+                    showModal('#gtPrevMaintResultsWarningModal');
+                } else {
+                    self.historyList.set(data.standardToolUsedHistoryList || []);
+                    showModal('#stdToolUsageAuditModal');
+                    self.stdToolNumHistoryListGridConfig = self.getAuditListGridConfig(self);
+                }
+            });
         }
     }
 

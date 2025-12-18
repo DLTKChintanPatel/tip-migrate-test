@@ -2,6 +2,7 @@
 import lodash from 'lodash';
 import { NavigationService } from '../../services/navigation.service';
 import $log from 'hlog';
+import { signal, WritableSignal } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
@@ -43,28 +44,28 @@ type PmType = {
 export class GtProcessCommonController extends BaseComponentController {
     domain: GtProcessDomain;
     procedureCodeGridContainer: string;
-    calibrationTypeList: { id: string; name: string; }[];
+    calibrationTypeList = signal<{ id: string; name: string; }[]>([]);
     defaultPmType: PmType;
-    temperature: number;
-    humidity: number;
+    temperature = signal<number>(null);
+    humidity = signal<number>(null);
     allPreventMaintenanceData: GtPreventMaintenance[];
-    procedureCodeList: GtPreventMaintenance[];
-    pmTypeList: PmType[];
+    procedureCodeList = signal<GtPreventMaintenance[]>([]);
+    pmTypeList = signal<PmType[]>([]);
     messageDialogBoxService: MessageDialogBoxService;
     isInit: boolean;
-    assetNumber: string;
-    dynamicPrefixType: { id: string; name: string; };
-    initModalLabel: string;
-    typeLabel: string;
+    assetNumber = signal<string>('');
+    dynamicPrefixType = signal<{ id: string; name: string; }>({ id: '', name: '' });
+    initModalLabel = signal<string>('');
+    typeLabel = signal<string>('');
     procedureListGridConfig: TipGridConfig<GtPreventMaintenance>;
-    enableInitOk: boolean;
-    processReport: any = {};
+    enableInitOk = signal<boolean>(false);
+    processReport = signal<any>({});
     gtPreviewCritGridContainer: string;
     gtPreviewCritGridConfig:  TipGridConfig<any>;
     gtInspectMessage: string;
     gtProcessYesNoMessage: string;
     ynSelect: string;
-    detailedMeasurementDisable: boolean;
+    detailedMeasurementDisable = signal<boolean>(false);
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
     recordLockIsProcessing: boolean = false;
@@ -79,6 +80,36 @@ export class GtProcessCommonController extends BaseComponentController {
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, public gtProcessService: GtProcessService, gtProcessDomain : GtProcessDomain, public notificationService: NotificationService, protected router: Router) {
         super(name, angularDataService, navigationService, null, tipSharedService, router);
         this.domain = gtProcessDomain;
+    }
+
+    // Helper functions for signal updates
+    updateAssetNumber(value: string): void {
+        this.assetNumber.set(value);
+    }
+
+    updateTemperature(value: number): void {
+        this.temperature.set(value);
+    }
+
+    updateHumidity(value: number): void {
+        this.humidity.set(value);
+    }
+
+    updateDynamicPrefixTypeName(value: string): void {
+        this.dynamicPrefixType.update(d => ({ ...d, name: value }));
+    }
+
+    updateProcessReportProperty(property: string, value: any): void {
+        this.processReport.update(r => ({ ...r, [property]: value }));
+    }
+
+    updatePmTypeSelection(index: number, value: boolean): void {
+        const pmList = this.pmTypeList();
+        if (pmList[index]) {
+            pmList[index].selected = value;
+            this.pmTypeList.set(pmList);
+            this.changeSelectionForInitGird();
+        }
     }
 
     onInit() : void {
@@ -109,20 +140,20 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     init() : void {
-        this.calibrationTypeList = [
+        this.calibrationTypeList.set([
             { "id": 'I', "name": this.lang().INSPECTION_CALIBRATION },
-            { "id": 'N', "name": this.lang().NEW_ARTICLE }];
+            { "id": 'N', "name": this.lang().NEW_ARTICLE }]);
         this.resetPmTypeList();
         this.defaultPmType = null;
-        this.temperature = null;
-        this.humidity = null;
+        this.temperature.set(null);
+        this.humidity.set(null);
         this.allPreventMaintenanceData = [];
-        this.procedureCodeList = [];
-        this.dynamicPrefixType = {"name": "","id": ""};
+        this.procedureCodeList.set([]);
+        this.dynamicPrefixType.set({"name": "","id": ""});
     }
 
     resetPmTypeList() : void {
-        this.pmTypeList = [
+        this.pmTypeList.set([
             { "id": 'newArticle', "name": 'New Article' },
             { "id": 'semiAnnual', "name": 'Semi-Annual' },
             { "id": 'weekly', "name": 'Weekly' },
@@ -131,7 +162,7 @@ export class GtProcessCommonController extends BaseComponentController {
             { "id": 'uses', "name": 'Uses' },
             { "id": 'quarterly', "name": 'Quarterly' },
             { "id": 'interval', "name": 'Interval' }
-        ];
+        ]);
     }
 
     activate() : void {
@@ -189,20 +220,20 @@ export class GtProcessCommonController extends BaseComponentController {
     initiate() : void {
         this.init();
         this.isInit = true;
-        this.assetNumber = this.domain.gtSelectRow.toolNum;
+        this.assetNumber.set(this.domain.gtSelectRow.toolNum);
         if (this.domain.processChoice == 'C') { //Calibration
             if (this.checkIfCalibrationAllowed()) {
-                this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
-                this.initModalLabel = this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
-                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE;
+                this.dynamicPrefixType.set(this.calibrationTypeList().find(x => x.id === 'I'));
+                this.initModalLabel.set(this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" ));
+                this.typeLabel.set((this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE);
                 showModal('#initCalModal');
             }
         } else { //PM
-            this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
+            this.defaultPmType = this.pmTypeList().find(x => x.name === this.domain.gtSelectRow.pmType);
             this.procedureListGridConfig = this.getProcedureListGridConfigs();
             this.getMasterPreventiveMaintenance().then(data => {
                 //Prepare the procedure code list
-                this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
+                this.procedureCodeList.set(this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N'));
                 this.enableDisablePmType();
             });
             showModal('#initPmModal');
@@ -230,16 +261,16 @@ export class GtProcessCommonController extends BaseComponentController {
         let params : SaveUpdateGtProcessRequestDTO = {
             "isInit":       this.isInit,
             "businessUnit": this.userData.businessUnit,
-            "assetNumber":  this.assetNumber,
+            "assetNumber":  this.assetNumber(),
             "processInit":  {
                 "calType":     this.domain.processChoice,
-                "temperature": this.temperature,
-                "humidity":    this.humidity,
+                "temperature": this.temperature(),
+                "humidity":    this.humidity(),
             }
         };
         if (this.domain.processChoice == 'C') { //Calibration
             hideModal('#initCalModal');
-            params.processInit.toolsType = this.dynamicPrefixType.id;
+            params.processInit.toolsType = this.dynamicPrefixType().id;
             if (!this.isInit) {
                 this.runPreviewCrit(params);
                 return;
@@ -248,8 +279,8 @@ export class GtProcessCommonController extends BaseComponentController {
             hideModal('#initPmModal');
             let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
             params.processInit.prevMaintenanceList = dataGrid ? dataGrid.getSelectedRowsData() : [];
-            for (let i = 0; i < this.pmTypeList.length; i++) {
-                params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
+            for (let i = 0; i < this.pmTypeList().length; i++) {
+                params.processInit[this.pmTypeList()[i].id] = this.pmTypeList()[i].selected;
             }
         }
         let self = this;
@@ -365,29 +396,33 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     enableDisablePmType() : void {
+        const pmList = this.pmTypeList();
         for (let i = 0; i < this.allPreventMaintenanceData.length; i++) {
-            for (let j = 0; j < this.pmTypeList.length; j++) {
-                if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
-                    this.pmTypeList[j].available = true;
-                } else if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
-                    this.pmTypeList[j].alreadyStarted = true;
+            for (let j = 0; j < pmList.length; j++) {
+                if (pmList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
+                    pmList[j].available = true;
+                } else if (pmList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
+                    pmList[j].alreadyStarted = true;
                 }
             }
         }
-        for (let i = 0; i < this.pmTypeList.length; i++) {
-            if (this.pmTypeList[i].name == this.defaultPmType.name) {
-                this.pmTypeList[i].selected = true;
+        for (let i = 0; i < pmList.length; i++) {
+            if (pmList[i].name == this.defaultPmType.name) {
+                pmList[i].selected = true;
             }
         }
+        this.pmTypeList.set(pmList);
         this.changeSelectionForInitGird();
     }
 
     performAllPmDue() : void {
-        for (let i = 0; i < this.pmTypeList.length; i++) {
-            if (this.pmTypeList[i].available) {
-                this.pmTypeList[i].selected = true;
+        const pmList = this.pmTypeList();
+        for (let i = 0; i < pmList.length; i++) {
+            if (pmList[i].available) {
+                pmList[i].selected = true;
             }
         }
+        this.pmTypeList.set(pmList);
         this.changeSelectionForInitGird();
     }
 
@@ -399,14 +434,15 @@ export class GtProcessCommonController extends BaseComponentController {
     changeSelectionForInitGird() : void {
         let selectedRowsInInitModal = [];
         let hasCheckedPmType = false;
-        this.pmTypeList.forEach(pmType => {
+        const pmList = this.pmTypeList();
+        pmList.forEach((pmType: PmType) => {
             if (pmType.selected) {
                 let matchedPMs = this.allPreventMaintenanceData.filter(item => item.pmType == pmType.name);
                 selectedRowsInInitModal.push(...matchedPMs);
             }
             hasCheckedPmType = hasCheckedPmType || pmType.selected;
         });
-        this.enableInitOk = hasCheckedPmType;
+        this.enableInitOk.set(hasCheckedPmType);
         let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
         if (dataGrid) {
             dataGrid.selectRows(selectedRowsInInitModal, false);
@@ -414,10 +450,12 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     checkPmTypes(pmTypesToBeChecked) {
-        this.pmTypeList.forEach(pmType => {
+        const pmList = this.pmTypeList();
+        pmList.forEach((pmType: PmType) => {
             let found = pmTypesToBeChecked.find(item => item == pmType.name);
             pmType.selected = found ? true : false;
         });
+        this.pmTypeList.set(pmList);
         this.changeSelectionForInitGird();
     }
 
@@ -536,10 +574,10 @@ export class GtProcessCommonController extends BaseComponentController {
         if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
             if (this.domain.processChoice == 'C') { //Calibration
                 this.isInit = false;
-                this.assetNumber = this.domain.gtSelectRow.toolNum;
-                this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
-                this.initModalLabel = this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
-                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE;
+                this.assetNumber.set(this.domain.gtSelectRow.toolNum);
+                this.dynamicPrefixType.set(this.calibrationTypeList().find(x => x.id === 'I'));
+                this.initModalLabel.set(this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" ));
+                this.typeLabel.set((this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE);
                 showModal('#initCalModal');
             } else {
                 this.runPreviewCrit();
@@ -548,7 +586,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     runPreviewCrit(iobj?) {
-        this.processReport = {
+        this.processReport.set({
             'reportOption':                           'currentToolNumber',
             'measurements':                           'printWithCriteria',
             'includeDetailedMeasurement':             false,
@@ -560,7 +598,7 @@ export class GtProcessCommonController extends BaseComponentController {
             'calType':                                this.domain.processChoice,
             'previewCriteria':                        true,
             'toolsType':                              iobj ? iobj.processInit.toolsType : null
-        };
+        });
         this.downloadReport();
     }
 
@@ -999,7 +1037,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     openReportModal() {
-        this.processReport = {
+        this.processReport.set({
             'reportOption':                           'currentToolNumber',
             'measurements':                           'printWithCriteria',
             'includeDetailedMeasurement':             true,
@@ -1009,25 +1047,27 @@ export class GtProcessCommonController extends BaseComponentController {
             'showSqlQueryOnReport':                   false,
             'printResGrpBoxBeforeInspectionCriteria': false,
             'calType':                                this.domain.currentProcessChoice
-        };
+        });
         this.includeInspectionCriteriaChanged();
         showModal('#GtProcessReportModal');
     }
 
     includeInspectionCriteriaChanged() {
-        if (this.processReport.includeInspectionCriteria == false) {
-            this.processReport.includeDetailedMeasurement = false;
-            this.detailedMeasurementDisable = true;
+        const report = this.processReport();
+        if (report.includeInspectionCriteria == false) {
+            this.processReport.update(r => ({ ...r, includeDetailedMeasurement: false }));
+            this.detailedMeasurementDisable.set(true);
         } else {
-            this.detailedMeasurementDisable = false;
+            this.detailedMeasurementDisable.set(false);
         }
     }
 
     async downloadReport() {
         if (this.validateRequestData() && await this.isReportRequestValid()) {
             // Handle async loading for allToolNumbers and listOfAllToolNumbers
-            if (this.processReport.reportOption == "allToolNumbers" ||
-                this.processReport.reportOption == "listOfAllToolNumbers") {
+            const report = this.processReport();
+            if (report.reportOption == "allToolNumbers" ||
+                report.reportOption == "listOfAllToolNumbers") {
                 this.loadDataForReportAndDownload();
             } else {
                 // For other report options, use synchronous prepParamsForReport
@@ -1053,8 +1093,9 @@ export class GtProcessCommonController extends BaseComponentController {
     async emailReport() {
         if (await this.isReportRequestValid()) {
             // Handle async loading for allToolNumbers and listOfAllToolNumbers
-            if (this.processReport.reportOption == "allToolNumbers" ||
-                this.processReport.reportOption == "listOfAllToolNumbers") {
+            const report = this.processReport();
+            if (report.reportOption == "allToolNumbers" ||
+                report.reportOption == "listOfAllToolNumbers") {
                 this.loadDataForReportAndEmail();
             } else {
                 // For other report options, use synchronous prepParamsForReport
@@ -1119,11 +1160,12 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     prepParamsForReport() {
+        const report = this.processReport();
         let params : GtProcessReportRequestDTO = {
-            ...this.processReport,
+            ...report,
             'businessUnit': this.userData.businessUnit
         };
-        if (this.processReport.reportOption == "currentToolNumber") {
+        if (report.reportOption == "currentToolNumber") {
             // For current tool printing, use the header row directly
             const headerRowData = !isNullOrUndefined(this.domain.gridStateInfo?.selectedHeaderRow?.rowData) ? this.domain.gridStateInfo?.selectedHeaderRow?.rowData :  this.domain?.gtSelectRow;
             params.toolNumList = [];
@@ -1135,15 +1177,15 @@ export class GtProcessCommonController extends BaseComponentController {
                 params.gtsnList.push(headerRowData.gtsn);
             }
             return params;
-        } else if (this.processReport.reportOption == "selectedToolNumbers") {
+        } else if (report.reportOption == "selectedToolNumbers") {
             let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
             params.toolNumList = selectedRows.map(item => item.rowData.toolNum);
             if (this.domain.gridStateInfo?.selectedHeaderRow?.rowData.inspStatus != 'W') {
                 params.gtsnList = selectedRows.map(item => item.rowData.gtsn);
             }
             return params;
-         } else if (this.processReport.reportOption == "allToolNumbers" ||
-                   this.processReport.reportOption == "listOfAllToolNumbers") {
+         } else if (report.reportOption == "allToolNumbers" ||
+                   report.reportOption == "listOfAllToolNumbers") {
             // For these options, data should be pre-loaded by calling methods
             // Use the pre-loaded data from domain
             if (this.domain.gtListForReportDownload && this.domain.gtListForReportDownload.length > 0) {
@@ -1164,7 +1206,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     isReportRequestValid = async (): Promise<boolean> => {
-        const reportOption = this.processReport.reportOption;
+        const reportOption = this.processReport().reportOption;
 
         // Define validation flags
         const isPrintCurrentTool = reportOption === "currentToolNumber";

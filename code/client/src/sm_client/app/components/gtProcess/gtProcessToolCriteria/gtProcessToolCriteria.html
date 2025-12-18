@@ -3,25 +3,25 @@
     <div id="GtInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
-                <button id='gtProcessToolCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || domain.recordEdited" (click)="manageRows()"> {{ lang().MANAGE_ROWS }}</button>
-                <button id='gtProcessToolCriteriaButton2' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || domain.gtData.gtPwadmin?.insertCriteria != 'T' || domain.recordEdited" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
-                <button id='gtProcessToolCriteriaButton3' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!selectedCriteria || !selectedCriteria.gtCalResultPk || !selectedCriteria.businessUnit" (click)="showAuditTrail()">
+                <button id='gtProcessToolCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || domain.recordEdited" (click)="manageRows()"> {{ lang().MANAGE_ROWS }}</button>
+                <button id='gtProcessToolCriteriaButton2' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || domain.gtData.gtPwadmin?.insertCriteria != 'T' || domain.recordEdited" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
+                <button id='gtProcessToolCriteriaButton3' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!selectedCriteria() || !selectedCriteria().gtCalResultPk || !selectedCriteria().businessUnit" (click)="showAuditTrail()">
                     <i class="fa fa-history"></i>
                 </button>
                 <!-- <button id='gtProcessToolCriteriaButton4' class="btn btn-md btn-sm btn-primary" [disabled]="" (click)="manageRows()"> {{ lang().MANAGE_ROWS }}</button> -->
                 <!-- <button id='gtProcessToolCriteriaButton5' class="btn btn-md btn-sm btn-primary" [disabled]="" (click)="openInsertCriteria()"> {{ lang().INSERT_CRITERIA }}</button> -->
-                <button id='gtProcessToolCriteriaButton6' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || !hasCurrentSkillValidationPassed()" (click)="openStandardRemarks()"> {{ lang().STANDARD_REMARK }}</button>
-                <button id='gtProcessToolCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || !hasCurrentSkillValidationPassed()" (click)="createTimeStamp()"> {{ lang().TIMESTAMP }}</button>
-                <button id='gtProcessToolCriteriaButton8' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser" (click)="openAssetUsageEntryModal()"> {{ lang().RECORD_TOOLS }}</button>
-                <button id='gtProcessToolCriteriaButton9' class="btn btn-md btn-sm btn-primary" attr.title="{{lang().VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!selectedCriteria || screenViewOnly">{{lang().VIEW_OVERRIDE}}</button>
+                <button id='gtProcessToolCriteriaButton6' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || !hasCurrentSkillValidationPassed()" (click)="openStandardRemarks()"> {{ lang().STANDARD_REMARK }}</button>
+                <button id='gtProcessToolCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || !hasCurrentSkillValidationPassed()" (click)="createTimeStamp()"> {{ lang().TIMESTAMP }}</button>
+                <button id='gtProcessToolCriteriaButton8' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser" (click)="openAssetUsageEntryModal()"> {{ lang().RECORD_TOOLS }}</button>
+                <button id='gtProcessToolCriteriaButton9' class="btn btn-md btn-sm btn-primary" attr.title="{{lang().VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!selectedCriteria() || screenViewOnly()">{{lang().VIEW_OVERRIDE}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12">
                 <tip-grid #gtToolCriteriaGrid
                     [gridContainer]="gtToolCriteriaGridContainer"
-                    [gridConfig]="gtToolCriteriaGridConfig"
-                    [results]="gtToolCriteriaGridData"
+                    [gridConfig]="gtToolCriteriaGridConfig()"
+                    [results]="gtToolCriteriaGridData()"
                     [stateGenericName]="gtToolCriteriaGenericName"
                     [gridHelper]="gtToolCriteriaGridDataGridHelper"
                     [lang]="lang()">
@@ -35,20 +35,20 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="selectedCriteria?.attachmentGrpViewable">
+            <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="selectedCriteria()?.attachmentGrpViewable">
                 <div class="row">
                     <div class="col-md-12">
-                        <button id='gtProcessToolCriteriaButton12' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
-                        <button id='gtProcessToolCriteriaButton13' class="btn btn-md btn-sm btn-default" (click)="zoomIn()"  [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
+                        <button id='gtProcessToolCriteriaButton12' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom() <= 1 || inspectionImage() == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
+                        <button id='gtProcessToolCriteriaButton13' class="btn btn-md btn-sm btn-default" (click)="zoomIn()"  [disabled]="inspectionImage() == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <div style="height:465px;"> 
+                        <div style="height:465px;">
                 <!-- Instructions -->
                             <div #gtImageDiv id="gtImageDiv" style='height:455px; overflow: hidden; width:100%; border: 1px solid #ccc; margin-top: 8px;'>
-                                <div #gtInspectionImageDiv id='gtInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
-                                    <img [src]="imageSrc" id="gtInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                                <div #gtInspectionImageDiv id='gtInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' >
+                                    <img [src]="imageSrc()" id="gtInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                                 </div>
                             </div>
                         </div>
@@ -68,7 +68,7 @@
                          (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:0')" >
                         
                          <dx-html-editor id='gtProcessToolCriteriaHTMLEditor1' #instructionHtmlEditor
-                            [(value)]="selectedCriteria.instructionText"
+                            [(value)]="selectedCriteria().instructionText"
                             [readOnly]="true"
                         ></dx-html-editor></div>
                     </div>
@@ -79,7 +79,7 @@
                         (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:1')" ></attachmentbar> -->
                         <tip-attachment-bar #instructionAttachment
                             [lang]="lang()"
-                            [(settings)]="instructionAttachSettings"
+                            [settings]="instructionAttachSettingsSignal()"
                         ></tip-attachment-bar>
                     </div>
                 </div>
@@ -95,7 +95,7 @@
                         (focus)="helpModalListener(lang().RESULT, 'Results', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:2')" >
                     
                         <dx-html-editor id='gtProcessToolCriteriaHTMLEditor2' #resultHtmlEditor
-                            [(value)]="selectedCriteria.resultText"
+                            [(value)]="selectedCriteria().resultText"
                             [readOnly]="!hasCurrentSkillValidationPassed()"
                         ></dx-html-editor></div>
                     </div>
@@ -107,7 +107,7 @@
 
                         <tip-attachment-bar #resultRemarksAttachment
                             [lang]="lang()"
-                            [(settings)]="resultRemarksAttachSettings"
+                            [settings]="resultRemarksAttachSettingsSignal()"
                             (saveAttachmentGrp)="saveResultRemarksAttachments($event)"
                         ></tip-attachment-bar>
                     </div>
@@ -167,42 +167,42 @@
                 <div class="row margin-btn-rows" style="text-align: center">
                     <button id='gtProcessToolCriteriaButton18' type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" attr.title="{{lang().INSERT_BLANK }}"><div class="fixed-length" >{{lang().INSERT_BLANK }}</div></button>
                     <button id='gtProcessToolCriteriaButton19' type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" attr.title="{{lang().INSERT_COMMON }}"><div class="fixed-length" >{{lang().INSERT_COMMON }}</div></button>
-                    <button id='gtProcessToolCriteriaButton20' type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selectedCriteria.critType != 'X'  && selectedCriteria.critType != 'I'" attr.title="{{lang().DELETE_INSERTED }}"><div class="fixed-length" >{{lang().DELETE_INSERTED }}</div></button>
+                    <button id='gtProcessToolCriteriaButton20' type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selectedCriteria().critType != 'X'  && selectedCriteria().critType != 'I'" attr.title="{{lang().DELETE_INSERTED }}"><div class="fixed-length" >{{lang().DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button id='gtProcessToolCriteriaButton21' type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selectedCriteria.critType != 'X'" attr.title="{{lang().EDIT_INSERTED }}"><div class="fixed-length" >{{lang().EDIT_INSERTED }}</div></button>
-                        <button id='gtProcessToolCriteriaButton22' type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selectedCriteria.critType != 'X'" attr.title="{{lang().INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{lang().INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button id='gtProcessToolCriteriaButton21' type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selectedCriteria().critType != 'X'" attr.title="{{lang().EDIT_INSERTED }}"><div class="fixed-length" >{{lang().EDIT_INSERTED }}</div></button>
+                        <button id='gtProcessToolCriteriaButton22' type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selectedCriteria().critType != 'X'" attr.title="{{lang().INSERTED_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{lang().INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
-                <div [hidden]="insertCriteriaObj.insertCommon != true">  
+                <div [hidden]="insertCriteriaObj().insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{lang().COMMON_CRITERIA }}</label>
-                            <input id='gtProcessToolCriteria1' type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria1' type="text" [(ngModel)]="insertCriteriaObj().commonCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().COMMON_CRITERIA, 'Common_Criteria_Code', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:4')"/>
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"> </i> </span>
                         </div>
                     </div>
                 </div>
-                <div [hidden]="insertCriteriaObj.insertBlank != true">
+                <div [hidden]="insertCriteriaObj().insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{lang().DESCRIPTION}}</label>
-                            <input id='gtProcessToolCriteria2' type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria2' type="text" [(ngModel)]="insertCriteriaObj().blankCriteria" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:5')" />
-                        </div> 
+                        </div>
                     </div>
                 </div>
                 <!-- Blank Criteria -->
-                <div [hidden]="insertCriteriaObj.editBlank != true">
+                <div [hidden]="insertCriteriaObj().editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{lang().DESCRIPTION}}</label>
-                            <input id='gtProcessToolCriteria3' type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria3' type="text" [(ngModel)]="insertCriteriaObj().blankDescription" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:6')"/>
-                        </div> 
+                        </div>
                     </div>
                 </div>
-                <div [hidden]="insertCriteriaObj.editInstructions != true">
+                <div [hidden]="insertCriteriaObj().editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{lang().INSTRUCTIONS}}</label>
@@ -210,7 +210,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemoEdit" (ngModelChange)="changedInstText()" ng-readonly='false' [(ngModel)]="instructionsEditMemo"
+                            <textarea id="instructionsMemoEdit" [ngModel]="instructionsEditMemo()" (ngModelChange)="instructionsEditMemo.set($event); changedInstText()" ng-readonly='false'
                             class="form-control textarea-smaller" rows="5"
                             (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:7')" ></textarea>
                         </div>
@@ -221,7 +221,7 @@
                             (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:8')"></attachmentbar> -->
                             <tip-attachment-bar #instructionEditAttachment
                                 [lang]="lang()"
-                                [(settings)]="instructionEditAttachSettings"
+                                [settings]="instructionEditAttachSettingsSignal()"
                                 (saveAttachmentGrp)="saveInstructionEditAttachSettings($event)"
                             ></tip-attachment-bar>
                         </div>
@@ -230,17 +230,17 @@
             </div>
             <div class="modal-footer">
                 <button id='gtProcessToolCriteriaButton23' type="button" class="btn btn-primary" data-dismiss="modal" (click)="insertCriteriaCancel()" attr.title="{{lang().CANCEL }}"><div class="fixed-length" >{{lang().CANCEL }}</div></button>
-                <button id='gtProcessToolCriteriaButton24' type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria && !insertCriteriaObj.blankDescription && !updateBlankCriteria" data-dismiss="modal" attr.title="{{lang().DONE }}"><div class="fixed-length" >{{lang().DONE }}</div></button>
+                <button id='gtProcessToolCriteriaButton24' type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj().commonCriteria && !insertCriteriaObj().blankCriteria && !insertCriteriaObj().blankDescription && !updateBlankCriteria()" data-dismiss="modal" attr.title="{{lang().DONE }}"><div class="fixed-length" >{{lang().DONE }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 
-<crit-asset-usage-entry 
+<crit-asset-usage-entry
     *ngIf="critAssetUsageEntry.componentLoaded"
     [domain]="domain"
-    [selectedCriteria]="selectedCriteria"
+    [selectedCriteria]="selectedCriteria()"
 ></crit-asset-usage-entry>
 <tip-standard-text-find-form *ngIf="standardTextFindForm.componentLoaded"
     [lang]='lang()'

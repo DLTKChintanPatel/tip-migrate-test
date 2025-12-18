@@ -4,8 +4,8 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="generalFields">
-                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
+                    <div class="tipitem margin-betn-divs" style="border:0px">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields()">
                             <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                     </div>
@@ -27,8 +27,8 @@
                 <legend class="scheduler-border" attr.title="{{lang().MAINTENANCE_SCHEDULING}}">{{lang().MAINTENANCE_SCHEDULING}}</legend>
                 <tip-grid #maintScheduling
                     [gridContainer]="maintSchedulingContainer"
-                    [gridConfig]="maintSchedulingGridConfig"
-                    [results]="maintSchedulingGridData"
+                    [gridConfig]="maintSchedulingGridConfig()"
+                    [results]="maintSchedulingGridData()"
                     [stateGenericName]="maintSchedulingGenericName"
                     [lang]="lang()">
                 </tip-grid>       
@@ -199,7 +199,7 @@
                         <tip-grid #historyDataGrid
                             [gridContainer]= "historyListGridContainer"
                             [gridConfig]= "stdToolNumHistoryListGridConfig"
-                            [results]= "historyList"
+                            [results]= "historyList()"
                             [stateGenericName]= "historyListGenericName"
                             [lang]= "lang()">
                         </tip-grid>
