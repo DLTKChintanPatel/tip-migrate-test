@@ -1,10 +1,9 @@
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild, ChangeDetectionStrategy} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { AssetCategoryQueryService } from './assetCategoryQuery.service';
 import {AssetCategoryDomain} from '../assetCategory.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -21,21 +20,15 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CapitalizeDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AssetCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: AssetCategoryDomain;
-    navigationService: NavigationService;
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
 
-    constructor(private assetCategoryQueryService: AssetCategoryQueryService, angularDataService: AngularDataService, 
-        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("assetCategoryQuery", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
-        
-        this.angularDataService = angularDataService;
-        this.domain = assetCategoryDomain;
-        this.navigationService = navigationService;
+    constructor(readonly assetCategoryQueryService: AssetCategoryQueryService, readonly angularDataService: AngularDataService,
+        readonly domain: AssetCategoryDomain, readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, router: Router) {
+        super("assetCategoryQuery", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -46,26 +39,28 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
         super.onDestroy();
     }
 
-    queryData(){
-        // TODO: Fix hlog usage - $log.info( 'query' );
+    runQuery(){
+        const queryData = this.domain.queryData;
         let params = {
-            "category":     this.domain.queryData.category,
-            "categoryDesc": this.domain.queryData.categoryDesc,
-            "status":       this.domain.queryData.active == true ? "A" : "I",
+            "category":     queryData.category,
+            "categoryDesc": queryData.categoryDesc,
+            "status":       queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren,
+            "queryLbu":     queryData.usingChildren,
         };
         this.assetCategoryQueryService.listAssetCategory(params)
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'assetCategoryList: ', data );
                 if (data.message) {
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.gtCategoryList;
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.domain.setOriginalGridData(data.gtCategoryList);
+                    this.domain.setCurrentRecordIndex(0);
+                    this.domain.setCurrentSelectedRecord({});
+                    const queryComp = this.queryComponent();
+                    if (queryComp) {
+                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             } );
     }

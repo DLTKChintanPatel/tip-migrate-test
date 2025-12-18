@@ -1,8 +1,8 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetCategoryFormViewService } from './assetCategoryFormView.service';
 import { AssetCategoryDomain } from '../assetCategory.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -11,33 +11,35 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
     selector: 'asset-category-form-view',
     templateUrl: './assetCategoryFormView.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericCodeMaintenanceFormViewComponent,
         FormsModule,
-        CommonModule,
         CapitalizeDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: AssetCategoryDomain;
-    navigationService: NavigationService;
-    record: GtCategoryResponseDTO;
-    readOnly: boolean;
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,
-        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("assetCategoryFormView", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
-        this.domain = assetCategoryDomain;
-        this.angularDataService = angularDataService;
-        this.record = {};
+    record = signal<GtCategoryResponseDTO>({});
+
+    readOnly = computed<boolean>(() => {
+        const record = this.record();
+        return this.domain.viewOnlySignal()
+            || (objectIsEmpty(record) && !this.domain.newRecordSignal());
+    });
+
+    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+
+    constructor(readonly assetCategoryFormViewService: AssetCategoryFormViewService, readonly angularDataService: AngularDataService,
+        readonly domain: AssetCategoryDomain,
+        readonly navigationService: NavigationService, readonly tipSharedService: TipSharedService, router: Router) {
+        super("assetCategoryFormView", angularDataService, navigationService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -46,51 +48,56 @@ export class AssetCategoryFormView extends BaseComponentController implements On
         super.onDestroy();
     }
     validationCheck() {
-        if (!this.record.category || !this.record.category.trim()) {
-            this.messageDialogBoxService.show(this.lang().ENTER_CATEGORY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        const record = this.record();
+        if (!record.category || !record.category.trim()) {
+            this.showMessageBox(this.lang().ENTER_CATEGORY_CODE, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('category');
             });
             return true;
         }
         return false;
     }
+
     saveData() {
         if (this.validationCheck()) {
             return;
         }
+        const record = this.record();
         let params = {
-            "isNew":        this.domain.newRecord,
+            "isNew":        this.domain.isNewRecord(),
             "businessUnit": this.userData.businessUnit,
-            "category":     this.record.category,
-            "categoryDesc": this.record.categoryDesc || "",
+            "category":     record.category,
+            "categoryDesc": record.categoryDesc || "",
             "status":       "A"
         };
         this.assetCategoryFormViewService.saveUpdateAssetCategory(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.lang().ASSET_CATEGORY);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
-                    this.codeMaintenanceFormViewComponent.changeRecordTo(data);
+                    const formViewComp = this.codeMaintenanceFormViewComponent();
+                    if (formViewComp) {
+                        formViewComp.updateRecordInGrid(data, this.filterBy.bind(this));
+                        formViewComp.changeRecordTo(data);
+                    }
                     this.domain.clearFlags();
                 }
             });
     }
+
     filterBy(record: GtCategoryResponseDTO, item: GtCategoryResponseDTO) {
         return item.category == record.category;
     }
+
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -101,8 +108,19 @@ export class AssetCategoryFormView extends BaseComponentController implements On
         }
         return true;
     }
+
+    onRecordPropertyChange(property: string, value: any) {
+        this.record.update(r => {
+            r[property] = value;
+            return r;
+        });
+        const formViewComp = this.codeMaintenanceFormViewComponent();
+        if (formViewComp) {
+            formViewComp.recordIsEdited();
+        }
+    }
+
     recordChanged(record: GtCategoryResponseDTO) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.record.set(record);
     }
 }
