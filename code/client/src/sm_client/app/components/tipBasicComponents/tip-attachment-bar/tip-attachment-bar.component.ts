@@ -160,6 +160,10 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
    * additional data for DM where used like part number, asset number, attachbar name
    */
   additionalDmWhereUsedData?: AdditionalDmWhereUsedData,
+  /**
+   * Revision counter used to force Angular change detection when navigating between items with same attachment groups
+   */
+  revision?: number,
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings
