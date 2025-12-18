@@ -958,6 +958,32 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
+    public GUiElements getUiElementByElementIdAndBusinessUnit(long elementId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getUiElementByElementIdAndBusinessUnit(session, elementId, businessUnit);
+    }
+
+    public GUiElements getUiElementByElementIdAndBusinessUnit(Session session, long elementId, String businessUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GUiElements> criteria = builder.createQuery(GUiElements.class);
+
+        Subquery<Long> subquery = criteria.subquery(Long.class);
+        Root<GUiElements> subRoot = subquery.from(GUiElements.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+        subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+
+        Root<GUiElements> root = criteria.from(GUiElements.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("revision"), subquery));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GUiElements result = session.createQuery(criteria).uniqueResult();
+        return result;
+    }
+
     public List<GUiElements> getAllElementsByPk(List<Long> gUiElementsPk) {
         Session session = sessionFactory.getCurrentSession();
         return getAllElementsByPk(session, gUiElementsPk);
