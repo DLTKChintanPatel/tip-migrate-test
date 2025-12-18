@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Federal Supply Code Screen Routes (Tier 3)
- *
- * Defines routes for the Federal Supply Code screen and its child views.
- * Colocated with the federalSupplyCode component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

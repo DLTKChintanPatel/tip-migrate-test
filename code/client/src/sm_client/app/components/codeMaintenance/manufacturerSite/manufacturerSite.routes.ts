@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Manufacturer Site Screen Routes (Tier 3)
- *
- * Defines routes for the Manufacturer Site screen and its child views.
- * Colocated with the manufacturerSite component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

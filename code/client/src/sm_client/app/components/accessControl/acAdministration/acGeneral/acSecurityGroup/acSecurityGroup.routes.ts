@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * AC Security Group Screen Routes (Tier 3)
- *
- * Defines routes for the AC Security Group screen and its child views.
- * Colocated with the acSecurityGroup component for better maintainability.
- * Complex route with 17 children including type relations and UI config.
- */
 const routes: Routes = [
   {
     path: '',

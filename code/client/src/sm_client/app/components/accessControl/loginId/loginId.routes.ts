@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Login ID Screen Routes (Tier 3)
- *
- * Defines routes for the Login ID screen and its child views.
- * Colocated with the loginId component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

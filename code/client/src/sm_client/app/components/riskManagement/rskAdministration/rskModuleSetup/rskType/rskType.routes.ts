@@ -1,16 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * RSK Type Screen Routes (Tier 3)
- *
- * Defines routes for the RSK Type screen and its child views.
- * Colocated with the rskType component for better maintainability.
- *
- * Complex nested route structure:
- * - 5 direct component children (list, activation, comments, integration, voidrevisionreassignment)
- * - 3 nested sections using loadChildren (notifications, relations, uiconfig)
- */
 const routes: Routes = [
   {
     path: '',

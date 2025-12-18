@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * RSK Process Report Type Screen Routes (Tier 3)
- *
- * Defines routes for the RSK Process Report Type screen and its child views.
- * Colocated with the rskProcessReportType component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

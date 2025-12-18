@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * RSK Escalation Screen Routes (Tier 3)
- *
- * Defines routes for the RSK Escalation screen and its child views.
- * Colocated with the rskEscalation component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

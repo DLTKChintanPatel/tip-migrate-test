@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Federal Supply Classification Screen Routes (Tier 3)
- *
- * Defines routes for the Federal Supply Classification screen and its child views.
- * Colocated with the federalSupplyClassification component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

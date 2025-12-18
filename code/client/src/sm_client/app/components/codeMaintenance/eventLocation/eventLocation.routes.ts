@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Event Location Screen Routes (Tier 3)
- *
- * Defines routes for the Event Location screen and its child views.
- * Colocated with the eventLocation component for better maintainability.
- * Used by Complaint Handling (CH) module.
- */
 const routes: Routes = [
   {
     path: '',

@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Asset Criticality Code Screen Routes (Tier 3)
- *
- * Defines routes for the Asset Criticality Code screen and its child views.
- * Colocated with the assetCriticalityCode component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

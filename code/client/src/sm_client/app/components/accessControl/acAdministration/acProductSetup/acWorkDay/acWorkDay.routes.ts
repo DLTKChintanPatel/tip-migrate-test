@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * AC Work Day Screen Routes (Tier 3)
- *
- * Defines routes for the AC Work Day screen and its child views.
- * Colocated with the acWorkDay component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',

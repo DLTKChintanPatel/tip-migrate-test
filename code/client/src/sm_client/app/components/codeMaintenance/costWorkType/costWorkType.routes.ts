@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Cost Work Type Screen Routes (Tier 3)
- *
- * Defines routes for the Cost Work Type screen and its child views.
- * Colocated with the costWorkType component for better maintainability.
- */
 const routes: Routes = [
   {
     path: '',
