@@ -5,7 +5,7 @@
             <div class="col-sm-12 col-md-6 col-lg-6">
             </div>
             <div class="col-sm-12 col-md-2 col-lg-2">
-                <dx-check-box id='woQueryCheckbox1' [(value)]="dataObject.mdActive" class="dx-check-box-font-fix"
+                <dx-check-box id='woQueryCheckbox1' [value]="dataObjectSignal().mdActive" (onValueChanged)="updateActiveStatus($event.value)" class="dx-check-box-font-fix"
                 (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:0')"
                 ></dx-check-box>
                 <label style="margin-left:5px;">{{lang().ACTIVE}}</label>
@@ -19,10 +19,10 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdWorkOrder">{{lang().WORK_ORDER}}</label>
-                <input id='woQuery1' class="form-control   input-sm" list="workOrderMRUList" [(ngModel)]="dataObject.mdWorkOrder" capitalize="true"
+                <input id='woQuery1' class="form-control   input-sm" list="workOrderMRUList" [ngModel]="dataObjectSignal().mdWorkOrder" (ngModelChange)="onQueryDataChange('mdWorkOrder', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:1')" >
                 <datalist id="workOrderMRUList">
-                    <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    <option *ngFor="let mruData of workOrderMRUValuesSignal()" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
                 <span (click)="queryWorkOrder('mdWorkOrder')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                     class="form-control-feedback">
@@ -31,11 +31,11 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="multipleSelect">{{lang().WO_STATUS}}</label>
-                <button id='woQueryButton3' type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
+                <button id='woQueryButton3' type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtnSignal()}}</button>
                 <div class="row">
                     <div class="col-md-12">
-                        <select [(ngModel)]="selectedWOStatusList" name="multipleSelect" id="multipleSelect" multiple >
-                        
+                        <select [ngModel]="selectedWOStatusListSignal()" (ngModelChange)="updateSelectedWOStatusList($event)" name="multipleSelect" id="multipleSelect" multiple >
+
                          <option *ngFor="let obj of workOrderStatusList" [value]="obj.key">{{obj.display}}</option>
                         </select>
                     </div>
@@ -43,7 +43,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOType">{{lang().WORK_ORDER_TYPE}}</label>
-                <input id='woQuery2' class="form-control   input-sm" [(ngModel)]="dataObject.mdWOType" capitalize="true"
+                <input id='woQuery2' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdWOType" (ngModelChange)="onQueryDataChange('mdWOType', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().WORK_ORDER_TYPE, 'Work_Order_Type', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:3')" >
             </div>
         </div>
@@ -52,10 +52,10 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{lang().PART_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id='woQuery3' type="text" maxlength="50" class="form-control input" list="partNumberMRUList" [(ngModel)]="dataObject.mdPartNumber" capitalize="true" name="none"
+                    <input id='woQuery3' type="text" maxlength="50" class="form-control input" list="partNumberMRUList" [ngModel]="dataObjectSignal().mdPartNumber" (ngModelChange)="onQueryDataChange('mdPartNumber', $event)" capitalize="true" name="none"
                     autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:4')" />
                     <datalist id="partNumberMRUList">
-                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                        <option *ngFor="let partNumberMRUData of partNumberMRUValuesSignal()" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                     </datalist>
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="insertPartNumber()">
                         <i class="fa fa-ellipsis-v"></i>
@@ -64,12 +64,12 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdPartRevision">{{lang().PART_REVISION}}</label>
-                <input id='woQuery4' class="form-control   input-sm" [(ngModel)]="dataObject.mdPartRevision" capitalize="true"
+                <input id='woQuery4' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdPartRevision" (ngModelChange)="onQueryDataChange('mdPartRevision', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:5')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdSNPatternFormat">{{lang().SN_PATTERN_FORMAT}}</label>
-                <input id='woQuery5' class="form-control input-sm" [(ngModel)]="dataObject.mdSNPatternFormat"
+                <input id='woQuery5' class="form-control input-sm" [ngModel]="dataObjectSignal().mdSNPatternFormat" (ngModelChange)="onQueryDataChange('mdSNPatternFormat', $event)"
                 (focus)="helpModalListener(lang().SN_PATTERN_FORMAT, 'SN_Pattern_Format', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:6')">
             </div>
         </div>
@@ -77,20 +77,20 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdOrderQty">{{lang().ORDER_QUANTITY}}</label>
-                <input id='woQuery6' class="form-control   input-sm" [(ngModel)]="dataObject.mdOrderQty" type="text" validate-number
+                <input id='woQuery6' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdOrderQty" (ngModelChange)="onQueryDataChange('mdOrderQty', $event)" type="text" validate-number
                 (focus)="helpModalListener(lang().ORDER_QUANTITY, 'Order_Quantity', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:7')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdSubJobNumber">{{lang().SUB_JOB_NUMBER}}</label>
-                <input id='woQuery7' class="form-control   input-sm" [(ngModel)]="dataObject.mdSubJobNumber" capitalize="true"
+                <input id='woQuery7' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdSubJobNumber" (ngModelChange)="onQueryDataChange('mdSubJobNumber', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().SUB_JOB_NUMBER, 'Subjob_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:8')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdCustomerNumber">{{lang().CUSTOMER_NUM}}</label>
-                <input id='woQuery8' class="form-control   input-sm" list="customerNumberMRUList" [(ngModel)]="dataObject.mdCustomerNumber" capitalize="true"
+                <input id='woQuery8' class="form-control   input-sm" list="customerNumberMRUList" [ngModel]="dataObjectSignal().mdCustomerNumber" (ngModelChange)="onQueryDataChange('mdCustomerNumber', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().CUSTOMER_NUM, 'Customer_Serial_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:9')" >
                 <datalist id="customerNumberMRUList">
-                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}">{{customerNumberMRUData}}</option>
+                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValuesSignal()" value="{{customerNumberMRUData}}">{{customerNumberMRUData}}</option>
                 </datalist>
                 <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <span (click)="queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -109,7 +109,8 @@
                             <tip-date-field
                                 inputId="woQuery9"
                                 className="form-control"
-                                [(value)]="dataObject.mdDateAddedToSystemFrom"
+                                [value]="dataObjectSignal().mdDateAddedToSystemFrom"
+                                (onValueChanged)="onQueryDataChange('mdDateAddedToSystemFrom', $event.value)"
                                 (onFocusIn)="helpModalListener(lang().FROM, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:10')">
                             </tip-date-field>
                         </div>
@@ -118,7 +119,8 @@
                             <tip-date-field
                                 inputId="woQuery10"
                                 className="form-control"
-                                [(value)]="dataObject.mdDateAddedToSystemTo"
+                                [value]="dataObjectSignal().mdDateAddedToSystemTo"
+                                (onValueChanged)="onQueryDataChange('mdDateAddedToSystemTo', $event.value)"
                                 (onFocusIn)="helpModalListener(lang().TO, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:11')">
                             </tip-date-field>
                         </div>
@@ -134,7 +136,8 @@
                             <tip-date-field
                                 inputId="woQuery11"
                                 className="form-control"
-                                [(value)]="dataObject.mdDateReleasedFrom"
+                                [value]="dataObjectSignal().mdDateReleasedFrom"
+                                (onValueChanged)="onQueryDataChange('mdDateReleasedFrom', $event.value)"
                                 (onFocusIn)="helpModalListener(lang().FROM, 'Date_Released', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:12')">
                             </tip-date-field>
                         </div>
@@ -143,7 +146,8 @@
                             <tip-date-field
                                 inputId="woQuery12"
                                 className="form-control"
-                                [(value)]="dataObject.mdDateReleasedTo"
+                                [value]="dataObjectSignal().mdDateReleasedTo"
+                                (onValueChanged)="onQueryDataChange('mdDateReleasedTo', $event.value)"
                                 (onFocusIn)="helpModalListener(lang().TO, 'Date_Released', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:13')">
                             </tip-date-field>
                         </div>
@@ -159,7 +163,8 @@
                             <tip-date-field
                                 inputId="woQuery13"
                                 className="form-control"
-                                [(value)]="dataObject.mdDateCompletionScheduledFrom"
+                                [value]="dataObjectSignal().mdDateCompletionScheduledFrom"
+                                (onValueChanged)="onQueryDataChange('mdDateCompletionScheduledFrom', $event.value)"
                                 (onFocusIn)="helpModalListener(lang().FROM, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:14')">
                             </tip-date-field>
                         </div>
@@ -168,7 +173,8 @@
                             <tip-date-field
                                 inputId="woQuery14"
                                 className="form-control"
-                                [(value)]="dataObject.mdDateCompletionScheduledTo"
+                                [value]="dataObjectSignal().mdDateCompletionScheduledTo"
+                                (onValueChanged)="onQueryDataChange('mdDateCompletionScheduledTo', $event.value)"
                                 (onFocusIn)="helpModalListener(lang().TO, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:15')">
                             </tip-date-field>
                         </div>
@@ -180,7 +186,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdContract">{{lang().CONTRACT}}</label>
-                <input id='woQuery15' class="form-control   input-sm" [(ngModel)]="dataObject.mdContract" capitalize="true"
+                <input id='woQuery15' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdContract" (ngModelChange)="onQueryDataChange('mdContract', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().CONTRACT, 'Contract', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:16')">
                 <span (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -188,12 +194,12 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOPriority">{{lang().WORK_ORDER_PRIORITY}}</label>
-                <input id='woQuery16' type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdWOPriority"
+                <input id='woQuery16' type="text" validate-number class="form-control input-sm" [ngModel]="dataObjectSignal().mdWOPriority" (ngModelChange)="onQueryDataChange('mdWOPriority', $event)"
                 (focus)="helpModalListener(lang().WORK_ORDER_PRIORITY, 'Work_Order_Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:17')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOOffset">{{lang().WORKORDER_OFFSET}}</label>
-                <input id='woQuery17' class="form-control   input-sm" [(ngModel)]="dataObject.mdWOOffset" capitalize="true"
+                <input id='woQuery17' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdWOOffset" (ngModelChange)="onQueryDataChange('mdWOOffset', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().WORKORDER_OFFSET, 'Work_Order_Offset', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:18')" >
             </div>
         </div>
@@ -201,13 +207,13 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdPlanner">{{lang().PLANNER}}</label>
-                <input id='woQuery18' class="form-control input-sm" [(ngModel)]="dataObject.mdPlanner"
+                <input id='woQuery18' class="form-control input-sm" [ngModel]="dataObjectSignal().mdPlanner" (ngModelChange)="onQueryDataChange('mdPlanner', $event)"
                 (focus)="helpModalListener(lang().PLANNER, 'Planner', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:19')" >
                 <span (click)="drilldownPlanner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdProject">{{lang().PROJECT}}</label>
-                <input id='woQuery19' class="form-control   input-sm" [(ngModel)]="dataObject.mdProject" capitalize="true"
+                <input id='woQuery19' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdProject" (ngModelChange)="onQueryDataChange('mdProject', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().PROJECT, 'Project_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:20')">
                 <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -215,24 +221,24 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="taskName">{{lang().TASK}}</label>
-                <input id='woQuery20' type="text" maxlength="60" class="form-control input-sm"  [(ngModel)]="dataObject.taskName"
-                (focus)="helpModalListener(lang().TASK, 'Task_Code', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:21')">   
+                <input id='woQuery20' type="text" maxlength="60" class="form-control input-sm"  [ngModel]="dataObjectSignal().taskName" (ngModelChange)="onQueryDataChange('taskName', $event)"
+                (focus)="helpModalListener(lang().TASK, 'Task_Code', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:21')">
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdBOMConfigID">{{lang().BOM_CONF_ID}}</label>
-                <input id='woQuery21' class="form-control   input-sm" [(ngModel)]="dataObject.mdBOMConfigID" capitalize="true"
+                <input id='woQuery21' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdBOMConfigID" (ngModelChange)="onQueryDataChange('mdBOMConfigID', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().BOM_CONF_ID, 'BOM_Configuration_ID', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:22')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="planningGroup">{{lang().PLANNING_GROUP}}</label>
-                <input id='woQuery22' type="text" maxlength="30" class="form-control input-sm"  [(ngModel)]="dataObject.planningGroup"
+                <input id='woQuery22' type="text" maxlength="30" class="form-control input-sm"  [ngModel]="dataObjectSignal().planningGroup" (ngModelChange)="onQueryDataChange('planningGroup', $event)"
                 (focus)="helpModalListener(lang().PLANNING_GROUP, 'GROUP_By', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:23')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="priority">{{lang().SFE_PRIORITY}}</label>
-                <select id='woQueryDropdown1' [(ngModel)]="dataObject.priority" class="form-control input-sm"
+                <select id='woQueryDropdown1' [ngModel]="dataObjectSignal().priority" (ngModelChange)="onQueryDataChange('priority', $event)" class="form-control input-sm"
                     (focus)="helpModalListener(lang().SFE_PRIORITY, 'Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:24')" >
                 <option *ngFor="let sfeWOPriority of domain.sfeWorkOrderPriorityList" value="{{sfeWOPriority}}">{{sfeWOPriority}}</option>
                 </select>
@@ -241,7 +247,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdProductGroup">{{lang().PRODUCT_GROUP}}</label>
-                <input id='woQuery23' class="form-control   input-sm" maxlength="16" [(ngModel)]="dataObject.mdProductGroup" capitalize="true"
+                <input id='woQuery23' class="form-control   input-sm" maxlength="16" [ngModel]="dataObjectSignal().mdProductGroup" (ngModelChange)="onQueryDataChange('mdProductGroup', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().PRODUCT_GROUP, 'Product_Group', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:25')" >
                 <span (click)="queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -249,7 +255,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdProdSubGroup">{{lang().PROD_SUB_GROUP}}</label>
-                <input id='woQuery24' class="form-control   input-sm" [(ngModel)]="dataObject.mdProdSubGroup" capitalize="true"
+                <input id='woQuery24' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdProdSubGroup" (ngModelChange)="onQueryDataChange('mdProdSubGroup', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().PROD_SUB_GROUP, 'Product_Sub_Group', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:26')" >
                 <span (click)="openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
@@ -257,7 +263,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdAcctClassCode">{{lang().ACCT_CLASS_CODE}}</label>
-                <input id='woQuery25' class="form-control   input-sm" [(ngModel)]="dataObject.mdAcctClassCode" capitalize="true"
+                <input id='woQuery25' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdAcctClassCode" (ngModelChange)="onQueryDataChange('mdAcctClassCode', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().ACCT_CLASS_CODE, 'Acct_Class_Code', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:27')" >
             </div>
         </div>
@@ -265,12 +271,12 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdRepairNum">{{lang().REPAIR_NUMBER}}</label>
-                <input id='woQuery26' class="form-control   input-sm" [(ngModel)]="dataObject.mdRepairNum" capitalize="true"
+                <input id='woQuery26' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdRepairNum" (ngModelChange)="onQueryDataChange('mdRepairNum', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().REPAIR_NUMBER, 'Repair_Number_Order', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:28')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdWorkSupervisor">{{lang().WORK_SUPERVISOR}}</label>
-                <input id='woQuery27' class="form-control input-sm" [(ngModel)]="dataObject.mdWorkSupervisor"
+                <input id='woQuery27' class="form-control input-sm" [ngModel]="dataObjectSignal().mdWorkSupervisor" (ngModelChange)="onQueryDataChange('mdWorkSupervisor', $event)"
                 (focus)="helpModalListener(lang().WORK_SUPERVISOR, 'Work_Supervisor', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:29')" >
                 <span (click)="drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                 <span (click)="openLoginFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -279,7 +285,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdFracasIdentifier">{{lang().FRACAS_IDENTIFIER}}</label>
-                <select id='woQueryDropdown2' [(ngModel)]="dataObject.mdFracasIdentifier" class="form-control input-sm"
+                <select id='woQueryDropdown2' [ngModel]="dataObjectSignal().mdFracasIdentifier" (ngModelChange)="onQueryDataChange('mdFracasIdentifier', $event)" class="form-control input-sm"
                 (focus)="helpModalListener(lang().FRACAS_IDENTIFIER, 'FRACAS_Identifier', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:30')" >
                 <option *ngFor="let fracasId of domain.fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
 
@@ -290,7 +296,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWareHouse">{{lang().WAREHOUSE}}</label>
-                <select id='woQueryDropdown3' [(ngModel)]="dataObject.mdWareHouse" class="form-control input-sm" 
+                <select id='woQueryDropdown3' [ngModel]="dataObjectSignal().mdWareHouse" (ngModelChange)="onQueryDataChange('mdWareHouse', $event)" class="form-control input-sm"
                 (focus)="helpModalListener(lang().WAREHOUSE, 'Warehouse', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:31')" >
                 <option *ngFor="let warehouseList of domain.gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
 
@@ -298,12 +304,12 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdSerialNumber">{{lang().SERIAL_NUMBER}}</label>
-                <input id='woQuery28' class="form-control   input-sm" [(ngModel)]="dataObject.mdSerialNumber" capitalize="true"
+                <input id='woQuery28' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdSerialNumber" (ngModelChange)="onQueryDataChange('mdSerialNumber', $event)" capitalize="true"
                 (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Serial_Number_Global', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:32')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="mdCurrentSNAssignment" name="mdCurrentSNAssignment" [(value)]="dataObject.mdCurrentSNAssignment" 
-                class="dx-check-box-font-fix" 
+                <dx-check-box [value]="dataObjectSignal().mdCurrentSNAssignment" (onValueChanged)="onQueryDataChange('mdCurrentSNAssignment', $event, true)" id="mdCurrentSNAssignment" name="mdCurrentSNAssignment"
+                class="dx-check-box-font-fix"
                 (focus)="helpModalListener(lang().CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:33')">
                 </dx-check-box>
                 <label style="margin-left:5px;">{{lang().CURRENT_SN_ASSIG_ONLY}}</label>
@@ -313,17 +319,17 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdPartStandardCost">{{lang().PART_STANDARD_COST}}</label>
-                <input id='woQuery29' type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdPartStandardCost"
+                <input id='woQuery29' type="text" validate-number class="form-control input-sm" [ngModel]="dataObjectSignal().mdPartStandardCost" (ngModelChange)="onQueryDataChange('mdPartStandardCost', $event)"
                 (focus)="helpModalListener(lang().PART_STANDARD_COST, 'Part_Standard_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:34')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdActualCost">{{lang().ACTUAL_COST}}</label>
-                <input id='woQuery30' type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdActualCost"
+                <input id='woQuery30' type="text" validate-number class="form-control input-sm" [ngModel]="dataObjectSignal().mdActualCost" (ngModelChange)="onQueryDataChange('mdActualCost', $event)"
                 (focus)="helpModalListener(lang().ACTUAL_COST, 'Actual_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:35')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdTotalIncurCost">{{lang().TOTAL_INCUR_COST}}</label>
-                <input id='woQuery31' type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdTotalIncurCost"
+                <input id='woQuery31' type="text" validate-number class="form-control input-sm" [ngModel]="dataObjectSignal().mdTotalIncurCost" (ngModelChange)="onQueryDataChange('mdTotalIncurCost', $event)"
                 (focus)="helpModalListener(lang().TOTAL_INCUR_COST, 'Total_Incurred_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:36')" >
             </div>
         </div>
@@ -332,52 +338,60 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="projectPriorityRating" >{{lang().PROJECT_PRIORITY_RATING}}</label>
-                <input id='woQuery32' type="text"  class="form-control input-sm"  [(ngModel)]="dataObject.projectPriorityRating"
+                <input id='woQuery32' type="text"  class="form-control input-sm"  [ngModel]="dataObjectSignal().projectPriorityRating" (ngModelChange)="onQueryDataChange('projectPriorityRating', $event)"
                 (focus)="helpModalListener(lang().PROJECT_PRIORITY_RATING, 'PROJECT_PRIORITY_RATING', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:37')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="prioritySeq" >{{lang().PRIORITY_SEQ}}</label>
-                <input id='woQuery33' type="text" validate-number  class="form-control input-sm"  [(ngModel)]="dataObject.prioritySequence"
+                <input id='woQuery33' type="text" validate-number  class="form-control input-sm"  [ngModel]="dataObjectSignal().prioritySequence" (ngModelChange)="onQueryDataChange('prioritySequence', $event)"
                 (focus)="helpModalListener(lang().PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:38')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="hostWorkOrderPriority">{{lang().HOST_WORK_ORDER_PRIORITY}}</label>
-                <input id='woQuery34' type="text" validate-number  class="form-control input-sm" [(ngModel)]="dataObject.hostWorkOrderPriority"
+                <input id='woQuery34' type="text" validate-number  class="form-control input-sm" [ngModel]="dataObjectSignal().hostWorkOrderPriority"
+                (ngModelChange)="onQueryDataChange('hostWorkOrderPriority', $event)"
                 (focus)="helpModalListener(lang().HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:39')" >
             </div>
         </div>
         <div class = "row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="lotCode">{{lang().LOT_CODE}}</label>
-                <input id='woQuery35' type="text" class="form-control input-sm" [(ngModel)]="dataObject.lotCode"
+                <input id='woQuery35' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().lotCode"
+                (ngModelChange)="onQueryDataChange('lotCode', $event)"
                 (focus)="helpModalListener(lang().LOT_CODE, 'LOT_CODE', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:40')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="groupNumber">{{lang().GROUP_NUMBER}}</label>
-                <input id='woQuery36' type="text" class="form-control input-sm" [(ngModel)]="dataObject.groupNumber"
+                <input id='woQuery36' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().groupNumber"
+                (ngModelChange)="onQueryDataChange('groupNumber', $event)"
                 (focus)="helpModalListener(lang().GROUP_NUMBER, 'GROUP_CODE', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:41')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="DefaultBuildTo">{{lang().DEFAULT_BUILD}}</label>
-                <input id='woQuery37' type="text" class="form-control input-sm" [(ngModel)]="dataObject.defaultBuildTo" capitalize="true"/>
+                <input id='woQuery37' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().defaultBuildTo"
+                (ngModelChange)="onQueryDataChange('defaultBuildTo', $event)" capitalize="true"/>
             </div>
         </div>
         <div class = "row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="subassembly">{{lang().SUBASSEMBLY}}</label>
-                <input id='woQuery38' type="text" class="form-control input-sm" [(ngModel)]="dataObject.subassembly" capitalize="true"/>
+                <input id='woQuery38' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().subassembly"
+                (ngModelChange)="onQueryDataChange('subassembly', $event)" capitalize="true"/>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="rawMaterial">{{lang().RAW_MATERIAL}}</label>
-                <input id='woQuery39' type="text" class="form-control input-sm" [(ngModel)]="dataObject.rawMaterial" capitalize="true"/>
+                <input id='woQuery39' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().rawMaterial"
+                (ngModelChange)="onQueryDataChange('rawMaterial', $event)" capitalize="true"/>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="commonStock">{{lang().COMMON_STOCK}}</label>
-                <input id='woQuery40' type="text" class="form-control input-sm" [(ngModel)]="dataObject.commonStock" capitalize="true"/>
+                <input id='woQuery40' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().commonStock"
+                (ngModelChange)="onQueryDataChange('commonStock', $event)" capitalize="true"/>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="projAbbrev">{{lang().PROJECT_ABBREV}}</label>
-                <input id='woQuery41' type="text" class="form-control input-sm" [(ngModel)]="dataObject.projAbbrev" capitalize="true"/>
+                <input id='woQuery41' type="text" class="form-control input-sm" [ngModel]="dataObjectSignal().projAbbrev"
+                (ngModelChange)="onQueryDataChange('projAbbrev', $event)" capitalize="true"/>
             </div>
         </div>
 
@@ -385,7 +399,8 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="mdTemplateRouteCodeUsed">{{lang().TEMPLATE_ROUTE_CODE_USED}}</label>
-                    <input id='woQuery42' class="form-control   input-sm" [(ngModel)]="dataObject.mdTemplateRouteCodeUsed" capitalize="true"
+                    <input id='woQuery42' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdTemplateRouteCodeUsed"
+                    (ngModelChange)="onQueryDataChange('mdTemplateRouteCodeUsed', $event)" capitalize="true"
                     (focus)="helpModalListener(lang().TEMPLATE_ROUTE_CODE_USED, 'Route_Code', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:42')" >
                     <span (click)="openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -400,7 +415,8 @@
                 <!-- TFS-2506375: Moved 'Work Order Template Used' from below Routing Released to beside Template Route Code Used -->
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="mdWOTemplateUsed">{{lang().WORK_ORDER_TEMPLATE_USED}}</label>
-                    <input id='woQuery43' class="form-control input-sm" [(ngModel)]="dataObject.mdWOTemplateUsed" capitalize="true"
+                    <input id='woQuery43' class="form-control input-sm" [ngModel]="dataObjectSignal().mdWOTemplateUsed"
+                    (ngModelChange)="onQueryDataChange('mdWOTemplateUsed', $event)" capitalize="true"
                     (focus)="helpModalListener(lang().WORK_ORDER_TEMPLATE_USED, 'Template_Name', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:48')">
                     <span class="form-control-feedback" (click)="queryWorkOrder('mdWOTemplateUsed')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
@@ -411,12 +427,14 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mdRoutingNum">{{lang().ROUTING_NUMBER}}</label>
-                    <input id='woQuery44' class="form-control   input-sm" [(ngModel)]="dataObject.mdRoutingNum" capitalize="true"
+                    <input id='woQuery44' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdRoutingNum"
+                    (ngModelChange)="onQueryDataChange('mdRoutingNum', $event)" capitalize="true"
                     (focus)="helpModalListener(lang().ROUTING_NUMBER, 'Routing_Number', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:44')" >
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mdRoutingRev">{{lang().ROUTING_REVISION}}</label>
-                    <input id='woQuery45' class="form-control   input-sm" [(ngModel)]="dataObject.mdRoutingRev" capitalize="true"
+                    <input id='woQuery45' class="form-control   input-sm" [ngModel]="dataObjectSignal().mdRoutingRev"
+                    (ngModelChange)="onQueryDataChange('mdRoutingRev', $event)" capitalize="true"
                     (focus)="helpModalListener(lang().ROUTING_REVISION, 'MRP_Revision', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:45')" >
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
@@ -433,7 +451,8 @@
                     <label style="margin-left:5px;">{{lang().ROUTING_RELEASED}}</label>
                 </div> -->
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fromHost" name="fromHost" [(value)]="dataObject.fromHost"
+                    <dx-check-box [value]="dataObjectSignal().fromHost"
+                    (onValueChanged)="onQueryDataChange('fromHost', $event, true)" id="fromHost" name="fromHost"
                     class="dx-check-box-font-fix"
                     (focus)="helpModalListener(lang().FROM_HOST, 'From_Host', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:47')">
                     </dx-check-box>
@@ -472,7 +491,8 @@
                     <label for="planNumber">{{lang().PLAN_NUMBER}}</label>
                     <input id="planNumber"
                            class="form-control input-sm"
-                           [(ngModel)]="dataObject.planNumber"
+                           [ngModel]="dataObjectSignal().planNumber"
+                           (ngModelChange)="onQueryDataChange('planNumber', $event)"
                            capitalize="true"
                            (focus)="helpModalListener(lang().PLAN_NUMBER, 'PLAN_NUMBER', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:50')" >
                 </div>
@@ -481,7 +501,8 @@
                     <label for="planRevision">{{lang().PLAN_REVISION}}</label>
                     <input id="planRevision"
                            class="form-control input-sm"
-                           [(ngModel)]="dataObject.planRevision"
+                           [ngModel]="dataObjectSignal().planRevision"
+                           (ngModelChange)="onQueryDataChange('planRevision', $event)"
                            capitalize="true"
                            (focus)="helpModalListener(lang().PLAN_REVISION, 'PLAN_REVISION', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:51')" >
                 </div>
@@ -492,7 +513,8 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="alternate">{{lang().ALTERNATE}}</label>
-                    <input id="alternate" maxlength = "60" class="form-control input-sm" [(ngModel)]="dataObject.alternate"
+                    <input id="alternate" maxlength = "60" class="form-control input-sm" [ngModel]="dataObjectSignal().alternate"
+                           (ngModelChange)="onQueryDataChange('alternate', $event)"
                            capitalize="true" (focus)="helpModalListener(lang().ALTERNATE, 'Alternate_Routing', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:52')" >
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
@@ -511,12 +533,14 @@
             <div name="myForm" class="grooveBorder">
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="P" [(ngModel)]="dataObject.mdRoutingType" id="P"
+                        <input type="radio" value="P" [ngModel]="dataObjectSignal().mdRoutingType"
+                        (ngModelChange)="onQueryDataChange('mdRoutingType', $event)" id="P"
                         (focus)="helpModalListener(lang().PRIMARY, 'Routing_Type', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:54')" >
                         <label class="smallText padLeft" for="P">{{lang().PRIMARY}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="S" [(ngModel)]="dataObject.mdRoutingType" id="S"
+                        <input type="radio" value="S" [ngModel]="dataObjectSignal().mdRoutingType"
+                        (ngModelChange)="onQueryDataChange('mdRoutingType', $event)" id="S"
                         (focus)="helpModalListener(lang().STANDARD, 'Routing_Type', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:55')" >
                         <label class="smallText padLeft" for="S">{{lang().STANDARD}}</label>
                     </div>
@@ -526,12 +550,14 @@
 
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="R" [(ngModel)]="dataObject.mdRoutingType" id="R"
+                        <input type="radio" value="R" [ngModel]="dataObjectSignal().mdRoutingType"
+                        (ngModelChange)="onQueryDataChange('mdRoutingType', $event)" id="R"
                         (focus)="helpModalListener(lang().REWORK, 'Routing_Type', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:56')" >
                         <label class="smallText padLeft" for="R">{{lang().REWORK}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="O" [(ngModel)]="dataObject.mdRoutingType" id="O"
+                        <input type="radio" value="O" [ngModel]="dataObjectSignal().mdRoutingType"
+                        (ngModelChange)="onQueryDataChange('mdRoutingType', $event)" id="O"
                         (focus)="helpModalListener(lang().OTHER, 'Routing_Type', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:57')" >
                         <label class="smallText padLeft" for="O">{{lang().OTHER}}</label>
                     </div>
