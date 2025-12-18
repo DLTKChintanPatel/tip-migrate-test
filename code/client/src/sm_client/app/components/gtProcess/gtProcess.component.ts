@@ -1,6 +1,6 @@
 import { RouterModule, Router } from '@angular/router';
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,7 +15,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { NotificationService } from '../../common/notification/notification.service';
 import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -24,6 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	selector: 'gt-process',
     templateUrl: './gtProcess.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -31,7 +32,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipDownloadFileComponent,
         TipEmailReportComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipNavigationBarComponent
     ]
 })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{

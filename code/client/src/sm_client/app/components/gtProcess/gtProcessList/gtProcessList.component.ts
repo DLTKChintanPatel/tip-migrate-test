@@ -2,7 +2,7 @@
 'use strict';
 
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -46,7 +46,8 @@ import { CommonModule } from '@angular/common';
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
     standalone: true,
-    imports: [CommonModule, FormsModule, QueryBuilderComponent, GridComponent]
+    imports: [CommonModule, FormsModule, QueryBuilderComponent, GridComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -69,17 +70,74 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     lastRowCLickedId: number;
     gtProcessListGridCustomStore: CustomStore;
     needRefreshForFormatting: boolean;
-    warningMessage: string;
     isGridContentReadyExecuted: boolean;
     isExporting?: boolean;
+
+    // Signal properties
+    warningMessage = signal<string>('');
+    processChoice = signal<string>('');
+    calStatus = signal<string>('');
+    pmStatus = signal<string>('');
+    pmTypes = signal<string[]>([]);
+    processChoices = signal<any[]>([]);
+    calStatusChoices = signal<any[]>([]);
+    pmStatusChoices = signal<any[]>([]);
+    pmTypeChoices = signal<any[]>([]);
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router) {
         super("gtProcessList", angularDataService, navigationService, tipSharedService, gtProcessService, domain, notificationService, router);
     }
 
+    // Signal synchronization methods
+    syncSignalsFromDomain(): void {
+        this.processChoice.set(this.domain.processChoice || '');
+        this.calStatus.set(this.domain.calStatus || '');
+        this.pmStatus.set(this.domain.pmStatus || '');
+        this.pmTypes.set(this.domain.pmTypes || []);
+        this.processChoices.set(this.domain.processChoices || []);
+        this.calStatusChoices.set(this.domain.calStatusChoices || []);
+        this.pmStatusChoices.set(this.domain.pmStatusChoices || []);
+        this.pmTypeChoices.set(this.domain.pmTypeChoices || []);
+    }
+
+    syncSignalsToDomain(): void {
+        this.domain.processChoice = this.processChoice();
+        this.domain.calStatus = this.calStatus();
+        this.domain.pmStatus = this.pmStatus();
+        this.domain.pmTypes = this.pmTypes();
+        this.domain.processChoices = this.processChoices();
+        this.domain.calStatusChoices = this.calStatusChoices();
+        this.domain.pmStatusChoices = this.pmStatusChoices();
+        this.domain.pmTypeChoices = this.pmTypeChoices();
+    }
+
+    // Helper functions for signal updates
+    updateProcessChoice(value: string): void {
+        this.processChoice.set(value);
+        this.domain.processChoice = value;
+    }
+
+    updateCalStatus(value: string): void {
+        this.calStatus.set(value);
+        this.domain.calStatus = value;
+    }
+
+    updatePmStatus(value: string): void {
+        this.pmStatus.set(value);
+        this.domain.pmStatus = value;
+    }
+
+    updatePmTypes(value: string[]): void {
+        this.pmTypes.set(value);
+        this.domain.pmTypes = value;
+    }
+
     ngOnInit(): void {
         super.onInit();
+
+        // Initialize signals from domain
+        this.syncSignalsFromDomain();
 
         // Initialize pagination
         this.domain.gridStateInfo.listQueryInitiated = false;
@@ -193,6 +251,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.buildCalStatusChoices();
         } else {
             this.domain.calStatusChoices = [];
+            this.calStatusChoices.set([]);
         }
         if (this.domain.gtData.gtPwadmin?.allowPreventMaint == 'T') {
             this.buildPmStatusChoices();
@@ -200,6 +259,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         } else {
             this.domain.pmStatusChoices = [];
             this.domain.pmTypeChoices = [];
+            this.pmStatusChoices.set([]);
+            this.pmTypeChoices.set([]);
         }
         // setTimeout(() => {
             this.changeProcessChoice();
@@ -281,6 +342,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 }
             }
         }
+        // Sync signals after building choices
+        this.processChoices.set(this.domain.processChoices);
+        this.processChoice.set(this.domain.processChoice || '');
     }
 
     buildCalStatusChoices(): void {
@@ -295,6 +359,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (!this.domain.calStatus) {
             this.domain.calStatus = 'W';
         }
+        // Sync signals after building choices
+        this.calStatusChoices.set(this.domain.calStatusChoices);
+        this.calStatus.set(this.domain.calStatus);
     }
 
     buildPmStatusChoices(): void {
@@ -309,6 +376,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (!this.domain.pmStatus) {
             this.domain.pmStatus = 'W';
         }
+        // Sync signals after building choices
+        this.pmStatusChoices.set(this.domain.pmStatusChoices);
+        this.pmStatus.set(this.domain.pmStatus);
     }
 
     buildPmTypeChoices(): void {
@@ -332,6 +402,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 'Interval'
             ];
         }
+        // Sync signals after building choices
+        this.pmTypeChoices.set(this.domain.pmTypeChoices);
+        this.pmTypes.set(this.domain.pmTypes);
     }
 
     changeProcessChoice(): void {
@@ -357,6 +430,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 ];
             }
         }
+        // Sync signals after changes
+        this.syncSignalsFromDomain();
     }
 
     getGridConfig(): TipGridConfig<GtProcessItemDTO> {
@@ -425,7 +500,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
             // Step 3: Fix error message handling following GT pattern
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage.set(this.getVariMessage(data.message));
                 showModal('#warningMessGtList');
                 return Promise.resolve({ data: [], totalCount: 0 });
             } else {
@@ -788,6 +863,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.pmTypeChoices = [];
         this.domain.pmStatusChoices = [];
         this.domain.calStatusChoices = [];
+        // Sync signals after clearing
+        this.syncSignalsFromDomain();
     }
 
     refreshData() {

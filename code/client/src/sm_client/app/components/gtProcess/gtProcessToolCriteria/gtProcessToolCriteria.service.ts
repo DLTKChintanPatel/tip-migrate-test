@@ -247,31 +247,31 @@ export class GtProcessToolCriteriaService {
                 "alignment": "center",
                 "dataField": 'actionCode',
                 "caption":   lang["ACTION"],
-                "lookup" : {
-                    "dataSource": function (options) {
-                        let dataSourceConfiguration = {
-                            "store": self.actionList ? self.actionList : []
-                        };
-                        return dataSourceConfiguration;
-                    },
-                    "valueExpr":   'actionCode',
-                    "displayExpr": 'actionCode'
-                }
+                // "lookup" : {
+                //     "dataSource": function (options) {
+                //         let dataSourceConfiguration = {
+                //             "store": self.actionList ? self.actionList : []
+                //         };
+                //         return dataSourceConfiguration;
+                //     },
+                //     "valueExpr":   'actionCode',
+                //     "displayExpr": 'actionCode'
+                // }
             },
             {
                 "alignment": "center",
                 "dataField": 'findingCode',
                 "caption":   lang["FINDING"],
-                "lookup" : {
-                    "dataSource": function (options) {
-                        let dataSourceConfiguration = {
-                            "store": self.findingList ? self.findingList : []
-                        };
-                        return dataSourceConfiguration;
-                    },
-                    "valueExpr":   'findingCode',
-                    "displayExpr": 'findingCode'
-                },
+                // "lookup" : {
+                //     "dataSource": function (options) {
+                //         let dataSourceConfiguration = {
+                //             "store": self.findingList ? self.findingList : []
+                //         };
+                //         return dataSourceConfiguration;
+                //     },
+                //     "valueExpr":   'findingCode',
+                //     "displayExpr": 'findingCode'
+                // },
             },
             {
                 "alignment":    "center",
