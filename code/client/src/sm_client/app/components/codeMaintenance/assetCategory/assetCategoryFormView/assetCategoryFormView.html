@@ -1,24 +1,41 @@
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{lang().CATEGORY_CODE}}</label>
-                    <span class="required" *ngIf="domain.newRecord">*</span>
-                    <input type="text" maxlength="5" id="category" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.status == 'I' || domain.newRecord != true"
-                    class="form-control" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.category" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="category" autocomplete="off"
-                    (focus)="helpModalListener(lang().CATEGORY_CODE, 'Category_Code', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:0')" >
+                    @if (domain.newRecordSignal()) {
+                        <span class="required">*</span>
+                    }
+                    <input type="text" maxlength="5" id="category"
+                           [disabled]="domain.viewOnlySignal() || domain.currentSelectedRecordSignal()?.status == 'I' || !domain.newRecordSignal()"
+                           class="form-control"
+                           [ngClass]="{'required-field': domain.newRecordSignal()}"
+                           [ngModel]="record().category"
+                           (ngModelChange)="onRecordPropertyChange('category', $event)"
+                           capitalize="true"
+                           name="category"
+                           autocomplete="off"
+                           (focus)="helpModalListener(lang().CATEGORY_CODE, 'Category_Code', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:0')" >
                 </div>
             </div>
         </div>
-        <fieldset [disabled]="domain.currentSelectedRecord?.status == 'I' || record.businessUnit != userData.businessUnit">
+        <fieldset [disabled]="domain.currentSelectedRecordSignal()?.status == 'I' || record().businessUnit != userData.businessUnit">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
-                        <input id='assetCategoryFormView1' type="text" maxlength="40" class="form-control" [(ngModel)]="record.categoryDesc" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.status == 'I'"
-                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" id="categoryDesc" autocomplete="off"  name="categoryDesc"
-                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:1')" />
+                        <input id='assetCategoryFormView1'
+                               type="text"
+                               maxlength="40"
+                               class="form-control"
+                               [ngModel]="record().categoryDesc"
+                               (ngModelChange)="onRecordPropertyChange('categoryDesc', $event)"
+                               [disabled]="domain.viewOnlySignal() || domain.currentSelectedRecordSignal()?.status == 'I'"
+                               id="categoryDesc"
+                               autocomplete="off"
+                               name="categoryDesc"
+                               (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:1')" />
                     </div>
                 </div>
             </div>
@@ -26,27 +43,45 @@
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel">{{lang().BUSINESS_UNIT}}</label>
-                        <input id='assetCategoryFormView2' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:2')" >
+                        <input id='assetCategoryFormView2'
+                               type="text"
+                               class="form-control"
+                               [ngModel]="record().businessUnit"
+                               readonly
+                               name="none"
+                               autocomplete="off"
+                               (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:2')" >
                     </div>
                 </div>
-            </div>    
+            </div>
             <div class="row">
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel">{{lang().REVISED_BY}}</label>
-                        <input id='assetCategoryFormView3' type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:3')" >
+                        <input id='assetCategoryFormView3'
+                               type="text"
+                               class="form-control"
+                               [ngModel]="record().revisedBy"
+                               readonly
+                               name="none"
+                               autocomplete="off"
+                               (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:3')" >
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel">{{lang().DATE_REVISED}}</label>
-                        <input id='assetCategoryFormView4' type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:4')" >
+                        <input id='assetCategoryFormView4'
+                               type="text"
+                               class="form-control"
+                               [ngModel]="record().dateRevised"
+                               readonly
+                               name="none"
+                               autocomplete="off"
+                               (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:4')" >
                     </div>
                 </div>
-            </div>   
+            </div>
         </fieldset>
     </div>
 </tip-code-maintenance-form-view>
