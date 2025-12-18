@@ -627,6 +627,10 @@ export const routes: Routes = [
             loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chDefaults/chDefaults.component').then(m => m.ChDefaultsComponent)
           },
           {
+            path: 'chvalidation',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chValidation/chValidation.component').then(m => m.ChValidation)
+          },
+          {
             path: 'chescalation',
             loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chEscalation/chEscalation.component').then(m => m.ChEscalationComponent)
           },

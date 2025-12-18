@@ -20,6 +20,7 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
 import { ValidateApprovedGrpResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpResponseDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { ApprRejectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apprRejectListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -79,6 +80,11 @@ export class ChApprovalsService {
             .pipe(map(response => response.body));
     }
 
+    getApprRejectList(request: ApprRejectListRequestDTO) {
+        return this.angularDataService.getApprRejectList(request)
+            .pipe(map(response => response.body));
+    }
+
     getApprovalsGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
@@ -116,6 +122,12 @@ export class ChApprovalsService {
                 "dataField": 'approvalStatus',
                 "dataType":  'string',
                 "caption":   lang['APPROVAL_STATUS'],
+            },
+            {
+				"id":	'chApprovalsGrid5a',
+                "alignment": 'center',
+                "dataField": 'apprRejectReason',
+                "caption":   lang['APPROVAL_REJECTION_REASON']
             },
             {
 				"id":	'chApprovalsGrid6',
