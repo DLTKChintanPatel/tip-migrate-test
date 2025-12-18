@@ -19,6 +19,8 @@ public class DmTypeExt extends DomainBase {
     private String notiTempltEscalation;
     private String requireCompleteCm;
     private String programValidate;
+    private String reqApprRejectReason;
+    private String reqApprRejectComment;
 
     @JsonIgnore
     private DmType dmType;
@@ -107,5 +109,21 @@ public class DmTypeExt extends DomainBase {
 
     public void setProgramValidate(String programValidate) {
         this.programValidate = programValidate;
+    }
+
+    public String getReqApprRejectReason() {
+        return reqApprRejectReason;
+    }
+
+    public void setReqApprRejectReason(String reqApprRejectReason) {
+        this.reqApprRejectReason = reqApprRejectReason;
+    }
+
+    public String getReqApprRejectComment() {
+        return reqApprRejectComment;
+    }
+
+    public void setReqApprRejectComment(String reqApprRejectComment) {
+        this.reqApprRejectComment = reqApprRejectComment;
     }
 }

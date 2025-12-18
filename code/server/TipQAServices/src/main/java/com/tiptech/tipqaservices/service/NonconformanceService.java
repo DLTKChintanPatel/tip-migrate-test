@@ -7815,6 +7815,15 @@ public class NonconformanceService {
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         ncAppr.setMarkNoNaAppr(req.getMarkNoNaAppr());
 
+        if(!isNullorEmpty(req.getApprRejectReason())){
+            ncAppr.setApprRejectReason(req.getApprRejectReason());
+        }
+        if(!isNullorEmpty(req.getApprRejectComment())){
+            Long commentMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprRejectComment(), 0L);
+            ncAppr.setApprRejectCommentMtsn(commentMtsn);
+        }
+        System.out.println("Tst");
+
         Boolean markNoNaAppr = false;
         if(req.isIsCreateApprovalGroup()){
             markNoNaAppr = nonconformanceDAO.getMarkNoNaAppr(null, req.getNcsn(), req.getBusinessUnit(), businessUnitList);

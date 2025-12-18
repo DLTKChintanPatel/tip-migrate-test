@@ -15,11 +15,16 @@ public class ChTypeExt{
     private String notiTempltReassigned;
     private long typeRev;
     private String allowAssociationExistingCa;
-    
+    private String reqApprRejectReason;
+    private String reqApprRejectComment;
+
     @JsonIgnore
     private ChType chType;
 
-
+    public ChTypeExt() {
+        this.reqApprRejectReason = "N";
+        this.reqApprRejectComment = "N";
+    }
 
     public long getTypeRev() {
         return typeRev;
@@ -99,5 +104,21 @@ public class ChTypeExt{
 
     public void setAllowAssociationExistingCa(String allowAssociationExistingCa) {
         this.allowAssociationExistingCa = allowAssociationExistingCa;
+    }
+
+    public String getReqApprRejectReason() {
+        return reqApprRejectReason;
+    }
+
+    public void setReqApprRejectReason(String reqApprRejectReason) {
+        this.reqApprRejectReason = reqApprRejectReason;
+    }
+
+    public String getReqApprRejectComment() {
+        return reqApprRejectComment;
+    }
+
+    public void setReqApprRejectComment(String reqApprRejectComment) {
+        this.reqApprRejectComment = reqApprRejectComment;
     }
 }
