@@ -255,7 +255,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
+        this.navigate(["/app/accesscontrol/loginid/loginiddetails"], { skipUnsavedChangesGuard: true });
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
