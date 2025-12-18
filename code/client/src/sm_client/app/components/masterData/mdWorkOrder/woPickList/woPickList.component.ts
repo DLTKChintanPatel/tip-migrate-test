@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -48,7 +48,8 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
     gridCanEdit: boolean;
     woPickListGridGenericName: string;
 
-    @ViewChild(GridComponent) woPickListGridComponent: GridComponent;
+    // Signal-based ViewChild
+    woPickListGridComponent = viewChild<GridComponent>(GridComponent);
 
     constructor(
         private readonly woPickListService: WOPickListService,
@@ -76,7 +77,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
     ngAfterViewInit(): void {
 
         this.woPickListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woPickListGridContainer, this.woPickListGridGenericName,
-            this.woPickListGridComponent.getGridInstance());
+            this.woPickListGridComponent().getGridInstance());
          this.woPickListGridConfig = this.listGetGridConfig();
     }
 

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -48,7 +48,8 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
     woBOMGridCanEdit: boolean;
     gridCanEdit: boolean;
 
-    @ViewChild(GridComponent) woBOMGridComponent: GridComponent;
+    // Signal-based ViewChild
+    woBOMGridComponent = viewChild<GridComponent>(GridComponent);
 
     constructor(
         private readonly woBOMService: WOBomService,
@@ -75,7 +76,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     ngAfterViewInit(): void {
 
-        this.woBOMGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woBOMGridContainer, this.woBOMGridGenericName, this.woBOMGridComponent.getGridInstance());
+        this.woBOMGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woBOMGridContainer, this.woBOMGridGenericName, this.woBOMGridComponent().getGridInstance());
         this.woBOMGridConfig = this.listGetGridConfig();
 
     }

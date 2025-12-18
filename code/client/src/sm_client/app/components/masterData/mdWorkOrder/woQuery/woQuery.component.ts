@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -94,55 +94,36 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     get woFindField(): string { return this.woFindFieldSignal(); }
     set woFindField(value: string) { this.woFindFieldSignal.set(value); this.cdr.markForCheck(); }
 
+    // Signal-based ViewChild
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
+    workOrderFindFormComponent = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
-    }
+    contractFindFormComponent = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(element);
-    }
+    productGroupFindFormComponent = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(element);
-    }
+    productSubGroupFindFormComponent = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormComponent = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(element);
-    }
+    routeCodeFindFormComponent = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownComponent = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
     constructor(
         public readonly woQueryService: WOQueryService,
@@ -152,6 +133,48 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         private readonly cdr: ChangeDetectorRef
     ) {
         super('workOrderQuery', domain, tipSharedService, router);
+
+        // Effects needed for LazyLoadedChildHelper pattern
+        effect(() => {
+            const element = this.workOrderFindFormComponent();
+            if (element) this.workOrderFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.partNumberFindFormComponent();
+            if (element) this.partNumberFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.contractFindFormComponent();
+            if (element) this.contractFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.projectFindFormComponent();
+            if (element) this.projectFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.productGroupFindFormComponent();
+            if (element) this.productGroupFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.productSubGroupFindFormComponent();
+            if (element) this.productSubGroupFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.customerFindFormComponent();
+            if (element) this.customerFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.routeCodeFindFormComponent();
+            if (element) this.routeCodeFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.loginIdFindFormComponent();
+            if (element) this.loginIdFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.infoDrillDownComponent();
+            if (element) this.infoDrillDown.componentSetter(element);
+        });
     }
 
     // Helper functions for signal-based updates

@@ -52,7 +52,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     dataLoading: boolean;
     prevAttachmentGrp: number;
 
-    @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
+    // Signal-based ViewChild
+    workOrderAttachmentComponent = viewChild<TipAttachmentBarComponent>("workOrderAttachment");
 
     constructor(
         private readonly woNotesService: WONotesService,
@@ -94,7 +95,10 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.domain.allAttachmentBarComponents = [ this.workOrderAttachmentComponent ];
+        const attachComp = this.workOrderAttachmentComponent();
+        if (attachComp) {
+            this.domain.allAttachmentBarComponents = [attachComp];
+        }
     }
 
     ngOnDestroy(): void { 
@@ -234,12 +238,15 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     updateDmWhereUsedList(): void {
-        this.workOrderAttachmentComponent.settings.prevAttachGrp = this.prevAttachmentGrp;
-        this.workOrderAttachmentComponent.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
-        this.workOrderAttachmentComponent.settings.whereUsedModule = "WO";
-        this.workOrderAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
-            null, "WO Notes", this.domain.selectedListRow.workOrder);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.workOrderAttachmentComponent]);
+        const attachComp = this.workOrderAttachmentComponent();
+        if (attachComp) {
+            attachComp.settings.prevAttachGrp = this.prevAttachmentGrp;
+            attachComp.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
+            attachComp.settings.whereUsedModule = "WO";
+            attachComp.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
+                null, "WO Notes", this.domain.selectedListRow.workOrder);
+            TipAttachmentBarComponent.updateDmWhereUsedList([attachComp]);
+        }
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

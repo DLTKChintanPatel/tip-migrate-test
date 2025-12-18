@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -143,40 +143,28 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.
     placeholderGroupId: number = -1;
 
-    @ViewChild(GridComponent) woOpStepGridComponent: GridComponent;
-
-    @ViewChild("stepOrderAttachment") stepOrderAttachComponent: TipAttachmentBarComponent;
+    // Signal-based ViewChild
+    woOpStepGridComponent = viewChild<GridComponent>(GridComponent);
+    stepOrderAttachComponent = viewChild<TipAttachmentBarComponent>("stepOrderAttachment");
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        this.departmentFindForm.componentSetter(element);
-    }
+    departmentFindFormComponent = viewChild<DepartmentFindFormComponent>(DepartmentFindFormComponent);
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.workCenterFindForm.componentSetter(element);
-    }
+    workCenterFindFormComponent = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
 
     processCodeFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-    @ViewChild(ProcessFindFormComponent) set processCodeFindFormInit(element: ProcessFindFormComponent) {
-        this.processCodeFindForm.componentSetter(element);
-    }
+    processCodeFindFormComponent = viewChild<ProcessFindFormComponent>(ProcessFindFormComponent);
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(element);
-    }
+    assetNumberFindFormComponent = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
 
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
-    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
-        this.skillLevelFindForm.componentSetter(element);
-    }
+    skillLevelFindFormComponent = viewChild<SkillLevelFindFormComponent>(SkillLevelFindFormComponent);
 
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
-    
+    operationFindFormComponent = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
+
     constructor(
         public readonly woOpStepRelService: WOOpStepRelService,
         public readonly domain: MdWorkOrderDomain,
@@ -186,6 +174,32 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         private readonly cdr: ChangeDetectorRef
     ) {
         super("woOpStepRel", domain, tipSharedService, router);
+
+        // Effects needed for LazyLoadedChildHelper pattern
+        effect(() => {
+            const element = this.departmentFindFormComponent();
+            if (element) this.departmentFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.workCenterFindFormComponent();
+            if (element) this.workCenterFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.processCodeFindFormComponent();
+            if (element) this.processCodeFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.assetNumberFindFormComponent();
+            if (element) this.assetNumberFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.skillLevelFindFormComponent();
+            if (element) this.skillLevelFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.operationFindFormComponent();
+            if (element) this.operationFindForm.componentSetter(element);
+        });
     }
 
     // Helper functions for signal updates
@@ -214,9 +228,12 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         
     }
     ngAfterViewInit(): void {
-        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.woOpStepGridComponent.getGridInstance());
+        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.woOpStepGridComponent().getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
-        this.domain.allAttachmentBarComponents = [ this.stepOrderAttachComponent];
+        const attachComp = this.stepOrderAttachComponent();
+        if (attachComp) {
+            this.domain.allAttachmentBarComponents = [attachComp];
+        }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -269,7 +286,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             if (!this.gridListConfig) {
                 this.gridListConfig = this.getListGridConfigs();
             } else {
-                let datagrid = this.woOpStepGridComponent.getGridInstance();
+                let datagrid = this.woOpStepGridComponent().getGridInstance();
                 let columns: string[] = [
                     'stepOrder',
                     'stepOrderDesc',
@@ -344,7 +361,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.newRec = this.selectedStepIndex;
         this.operationNotes = "";
         this.stepOrderAttachSettings.attachmentGrp = 0;
-        let dataGrid = this.woOpStepGridComponent.getGridInstance();
+        let dataGrid = this.woOpStepGridComponent().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedStepIndex]);
     }
 
@@ -463,7 +480,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.newRec = this.selectedStepIndex;
                             this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         }
-                        let dataGrid = this.woOpStepGridComponent.getGridInstance();
+                        let dataGrid = this.woOpStepGridComponent().getGridInstance();
                         dataGrid.selectRows([this.selectedStep], false);
                         this.getOperationNotesData(this.selectedStep);
                     } else {
@@ -515,7 +532,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.newRec = this.selectedStepIndex;
                             this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         }
-                        let dataGrid = this.woOpStepGridComponent.getGridInstance();
+                        let dataGrid = this.woOpStepGridComponent().getGridInstance();
                         dataGrid.selectRows([this.selectedStep], false);
                     }
                 }
@@ -909,7 +926,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     openOperationFindForm(index: number): void {
         if (this.domain.active && !this.isScreenReadOnly) {
-            let datagrid = this.woOpStepGridComponent.getGridInstance();
+            let datagrid = this.woOpStepGridComponent().getGridInstance();
             this.gridKey = datagrid.getKeyByRowIndex(index);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
@@ -972,7 +989,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             this.operationNotes = '';
                         }
                         if(isFromNavigation) {
-                            let dataGrid: dxDataGrid = this.woOpStepGridComponent.getGridInstance();
+                            let dataGrid: dxDataGrid = this.woOpStepGridComponent().getGridInstance();
                             dataGrid.refresh();
                         }
                     }
@@ -1133,21 +1150,21 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
      }
 
     updateDmWhereUsedList(): void {
-        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
-        this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
+        this.stepOrderAttachComponent().settings.prevAttachGrp = this.stepOrderAttachComponent().settings.attachmentGrp;
+        this.stepOrderAttachComponent().settings.dmWhereUsedDTOList = [];
         for (let savedOpStep of this.updatedOpSteps) {
             let prevOpStep = this.opStepListGridDataCopy?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
-                this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
+                this.stepOrderAttachComponent().settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
+                    moduleType:    this.stepOrderAttachComponent().settings.moduleType,
+                    businessUnit:  this.stepOrderAttachComponent().settings.businessUnit,
                     operationCode: savedOpStep.operationCode,
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent()]);
     }
      
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
