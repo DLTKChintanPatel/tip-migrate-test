@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Part Group to Common Relation Routes
- *
- * Routing for part group to common criteria relation management including:
- * - Relation query and search
- * - Relation listing
- * - Relation criteria configuration
- *
- * Route structure:
- * - Query: Relation search and query interface (default)
- * - List: Relation listing view
- * - Criteria: Relation criteria configuration
- */
-const routes: Routes = [
+export const PartGroupToCommonRelationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const PartGroupToCommonRelationRoute = applyUnsavedChangesGuard(routes);

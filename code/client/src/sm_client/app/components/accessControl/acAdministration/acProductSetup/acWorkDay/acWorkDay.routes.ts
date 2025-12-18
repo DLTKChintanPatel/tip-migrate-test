@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const AcWorkDayRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./acWorkDay.component').then(m => m.AcWorkDay),
@@ -22,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AcWorkDayRoute = applyUnsavedChangesGuard(routes);

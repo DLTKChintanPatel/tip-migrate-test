@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * CA Human Factory Category Routes
- *
- * Routing for Corrective Action human factor category management including:
- * - Category query and search
- * - Category listing
- * - Category form view for create/edit
- *
- * Route structure:
- * - Query: Category search and query interface (default)
- * - List: Category listing view
- * - Form View: Category creation and editing
- */
-const routes: Routes = [
+export const CaHumanFactoryCategoryRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./caHumanFactoryCategory.component').then(m => m.CaHumanFactoryCategory),
@@ -39,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CaHumanFactoryCategoryRoute = applyUnsavedChangesGuard(routes);

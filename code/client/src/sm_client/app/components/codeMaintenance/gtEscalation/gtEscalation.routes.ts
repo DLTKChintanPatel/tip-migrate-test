@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * GT Escalation Routes
- *
- * Routing for Gage & Tool escalation configuration including:
- * - Escalation query and search
- * - Escalation listing
- * - Escalation form view for create/edit
- *
- * Route structure:
- * - Query: Escalation search and query interface (default)
- * - List: Escalation listing view
- * - Form View: Escalation creation and editing
- */
-const routes: Routes = [
+export const GtEscalationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./gtEscalation.component').then(m => m.GtEscalation),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const GtEscalationRoute = applyUnsavedChangesGuard(routes);

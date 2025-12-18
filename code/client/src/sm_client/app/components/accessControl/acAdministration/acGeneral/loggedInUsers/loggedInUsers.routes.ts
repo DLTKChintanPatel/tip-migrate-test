@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const LoggedInUsersRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./loggedInUsers.component').then(m => m.LoggedInUsersComponent),
@@ -22,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const LoggedInUsersRoute = applyUnsavedChangesGuard(routes);

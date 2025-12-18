@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const PartCriticalityCodeRoutes: Routes = [
     {
         path: '',
         loadComponent: () => import('./partCriticalityCode.component').then(m => m.PartCriticalityCode),
@@ -26,5 +25,3 @@ const routes: Routes = [
         ]
     }
 ];
-
-export const PartCriticalityCodeRoutes = applyUnsavedChangesGuard(routes);

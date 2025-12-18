@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const FmeVoidRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./fmeVoid.component').then(m => m.FmeVoid),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const FmeVoidRoutes = applyUnsavedChangesGuard(routes);

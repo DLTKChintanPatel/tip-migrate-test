@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const DmTaskPlanTemplateRoute: Routes = [{
     path: "",
     loadComponent: () => import('./dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
     children: [
@@ -24,4 +23,3 @@ const routes: Routes = [{
         }
     ]
 }];
-export const DmTaskPlanTemplateRoute = applyUnsavedChangesGuard(routes);

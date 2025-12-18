@@ -1,22 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * CM Process Report Type Routes
- *
- * Routing for Change Management process report type configuration including:
- * - Report type general settings
- * - Report type listing
- * - Report introduction configuration
- * - Report body and closing configuration
- *
- * Route structure:
- * - List: Report type listing view (default)
- * - General: General settings
- * - Introduction: Report introduction configuration
- * - Body and Closing: Report body and closing configuration
- */
-const routes: Routes = [
+export const CmProcessReportTypeRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./cmProcessReportType.component').then(m => m.CmProcessReportType),
@@ -53,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CmProcessReportTypeRoute = applyUnsavedChangesGuard(routes);

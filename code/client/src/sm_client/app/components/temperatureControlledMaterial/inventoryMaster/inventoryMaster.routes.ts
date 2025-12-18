@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const InventoryMasterRoute: Routes = [{
     path: "",
     loadComponent: () => import('./inventoryMaster.component').then(m => m.InventoryMasterComponent),
     children: [
@@ -20,5 +19,3 @@ const routes: Routes = [{
         }
     ]
 }];
-
-export const InventoryMasterRoute = applyUnsavedChangesGuard(routes);

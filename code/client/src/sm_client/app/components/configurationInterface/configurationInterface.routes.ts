@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const configurationInterfaceRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./configurationInterface.component').then(m => m.ConfigurationInterfaceComponent),
@@ -38,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const configurationInterfaceRoute = applyUnsavedChangesGuard(routes);

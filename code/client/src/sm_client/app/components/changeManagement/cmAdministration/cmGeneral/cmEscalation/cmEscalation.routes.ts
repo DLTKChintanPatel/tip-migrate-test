@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * CM Escalation Routes
- *
- * Routing for Change Management escalation configuration including:
- * - Escalation query and search
- * - Escalation listing
- * - Escalation form view for create/edit
- *
- * Route structure:
- * - Query: Escalation search and query interface (default)
- * - List: Escalation listing view
- * - Form View: Escalation creation and editing
- */
-const routes: Routes = [
+export const CmEscalationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./cmEscalation.component').then(m => m.CmEscalation),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CmEscalationRoute = applyUnsavedChangesGuard(routes);

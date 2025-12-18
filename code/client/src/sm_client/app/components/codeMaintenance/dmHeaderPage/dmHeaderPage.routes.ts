@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const DmHeaderPageRoute: Routes = [{
   path: '',
   loadComponent: () => import('./dmHeaderPage.component').then(m => m.DmHeaderPage),
   children: [
@@ -24,8 +23,6 @@ const routes: Routes = [{
     }
   ]
 }];
-
-export const DmHeaderPageRoute = applyUnsavedChangesGuard(routes);
 
 // Original UI-Router state (converted):
 /*

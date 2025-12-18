@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const RskReportsRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./rskReports.component').then(m => m.RskReports),
@@ -18,5 +17,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const RskReportsRoute = applyUnsavedChangesGuard(routes);

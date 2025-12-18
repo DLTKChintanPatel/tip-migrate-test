@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [{
+export const RiskAssessmentLevelRoute: Routes = [{
     path: '',
     loadComponent: () => import("./riskAssessmentLevel.component").then(m => m.RiskAssessmentLevel),
     children: [
@@ -23,5 +22,4 @@ const routes: Routes = [{
             loadComponent: () => import('./riskAssessmentLevelFormView/riskAssessmentLevelFormView.component').then(m => m.RiskAssessmentLevelFormView)
         }
     ]
-}]
-export const RiskAssessmentLevelRoute = applyUnsavedChangesGuard(routes);
+}];

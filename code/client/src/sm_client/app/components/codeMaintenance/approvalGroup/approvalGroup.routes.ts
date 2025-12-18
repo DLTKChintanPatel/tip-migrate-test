@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const ApprovalGroupRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./approvalGroup.component').then(m => m.ApprovalGroupComponent),
@@ -85,5 +84,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ApprovalGroupRoute = applyUnsavedChangesGuard(routes);

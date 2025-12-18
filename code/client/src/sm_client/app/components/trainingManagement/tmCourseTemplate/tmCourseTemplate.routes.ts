@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Course Template Routes (Tier 2)
- *
- * Defines routes for the TM Course Template section and its child views.
- * Colocated with the tmCourseTemplate component for better maintainability.
- */
-const routes: Routes = [
+export const TmCourseTemplateRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmCourseTemplate.component').then(m => m.TmCourseTemplate),
@@ -28,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmCourseTemplateRoutes = applyUnsavedChangesGuard(routes);

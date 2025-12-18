@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * TM Job To Skill Routes (Tier 4)
- *
- * Defines routes for the TM Job To Skill screen and its child views.
- * Colocated with the tmJobToSkill component for better maintainability.
- */
-const routes: Routes = [
+export const TmJobToSkillRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmJobToSkill.component').then(m => m.TmJobToSkill),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmJobToSkillRoutes = applyUnsavedChangesGuard(routes);

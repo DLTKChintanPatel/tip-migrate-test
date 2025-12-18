@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const nonconformanceRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./nonconformance.component').then(m => m.NonconformanceComponent),
@@ -45,6 +44,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-// Read-only routes (list, history, approvals) are automatically excluded
-export const nonconformanceRoute = applyUnsavedChangesGuard(routes);

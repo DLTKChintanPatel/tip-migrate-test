@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const DefectLocationToDefectRelationRoutes: Routes = [
     {
         path: '',
         loadComponent: () => import('./defectLocationToDefectRelation.component').then(m => m.DefectLocationToDefectRelation),
@@ -26,5 +25,3 @@ const routes: Routes = [
         ]
     }
 ];
-
-export const DefectLocationToDefectRelationRoutes = applyUnsavedChangesGuard(routes);

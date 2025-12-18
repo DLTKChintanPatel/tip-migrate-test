@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * IP Commodity to Common Relation Routes
- *
- * Routing for IP commodity to common criteria relation management including:
- * - Relation query and search
- * - Relation listing
- * - Relation criteria configuration
- *
- * Route structure:
- * - Query: Relation search and query interface (default)
- * - List: Relation listing view
- * - Criteria: Relation criteria configuration
- */
-const routes: Routes = [
+export const IpCommodityToCommonRelationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./commodityToCommonRelation.component').then(m => m.CommodityToCommonRelation),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const IpCommodityToCommonRelationRoute = applyUnsavedChangesGuard(routes);

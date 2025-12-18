@@ -1,24 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Source Inspection Routes
- *
- * Routing for source inspection management including:
- * - Inspection identification
- * - Inspection listing
- * - Inspection creation
- * - Results entry and viewing
- * - Nonconformance criteria selection
- *
- * Route structure:
- * - Identification: Source inspection identification
- * - List: Source inspection listing
- * - Create: Create new source inspection
- * - Results: Source inspection results
- * - NC Criteria Select: Nonconformance criteria selection
- */
-const routes: Routes = [
+export const SourceInspectionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./sourceInspection.component').then(m => m.SourceInspectionComponent),
@@ -55,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const SourceInspectionRoute = applyUnsavedChangesGuard(routes);

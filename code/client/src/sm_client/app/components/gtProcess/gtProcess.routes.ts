@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const gtProcessRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./gtProcess.component').then(m => m.GtProcess),
@@ -38,5 +37,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const gtProcessRoute = applyUnsavedChangesGuard(routes);

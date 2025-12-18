@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const CostWorkTypeRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./costWorkType.component').then(m => m.CostWorkType),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CostWorkTypeRoute = applyUnsavedChangesGuard(routes);

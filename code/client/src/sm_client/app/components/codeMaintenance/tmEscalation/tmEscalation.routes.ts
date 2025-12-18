@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Escalation Routes
- *
- * Defines routes for the TM Escalation screen and its child views.
- * Colocated with the tmEscalation component for better maintainability.
- */
-const routes: Routes = [
+export const TmEscalationRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmEscalation.component').then(m => m.TmEscalation),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmEscalationRoutes = applyUnsavedChangesGuard(routes);

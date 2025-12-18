@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const riPriorityByInspectionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./riPriorityByInspection.component').then(m => m.RiPriorityByInspection),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const riPriorityByInspectionRoute = applyUnsavedChangesGuard(routes);

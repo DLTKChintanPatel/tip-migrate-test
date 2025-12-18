@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const ncTypeSetupRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./ncTypeSetup.component').then(m => m.NcTypeSetup),
@@ -173,5 +172,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ncTypeSetupRoute = applyUnsavedChangesGuard(routes);

@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Asset Repair Routes
- *
- * Routing for asset repair management including:
- * - Repair query and search
- * - Repair listing
- * - Repair form view for create/edit
- *
- * Route structure:
- * - Query: Repair search and query interface (default)
- * - List: Repair listing view
- * - Form View: Repair creation and editing
- */
-const routes: Routes = [
+export const AssetRepairRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./assetRepair.component').then(m => m.AssetRepair),
@@ -39,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AssetRepairRoute = applyUnsavedChangesGuard(routes);

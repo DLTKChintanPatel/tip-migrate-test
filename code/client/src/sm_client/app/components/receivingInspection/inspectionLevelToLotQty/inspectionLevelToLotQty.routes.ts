@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const InspectionLevelToLotQtyRoute: Routes = [
   {
     path: '',
     loadComponent: () => import("./inspectionLevelToLotQty.component").then(m => m.InspectionLevelToLotQty),
@@ -22,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const InspectionLevelToLotQtyRoute = applyUnsavedChangesGuard(routes);

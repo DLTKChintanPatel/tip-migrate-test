@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Work Instruction Routes
- *
- * Comprehensive routing for work instruction module including:
- * - Work instruction query and list views
- * - Specific instructions management (data and list)
- * - Specific criteria configuration (formview, list, review, usage)
- * - Work instruction step relations with nested instructions and criteria
- * - Work order step relations with nested instructions, criteria, and approval
- * - Work order approval
- *
- * Complex nested structure with up to 3 levels of children in some routes.
- */
-const routes: Routes = [
+export const WorkInstructionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./workInstruction.component').then(m => m.WorkInstructionController),
@@ -177,5 +163,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const WorkInstructionRoute = applyUnsavedChangesGuard(routes);

@@ -1,39 +1,44 @@
-import { Routes, Route } from '@angular/router';
+import { Routes } from '@angular/router';
 import { UnsavedChangesGuard } from './unsaved-changes.guard';
 
 /**
- * Apply UnsavedChangesGuard to all routes that don't already have it
+ * Recursively applies UnsavedChangesGuard to all route components
  *
- * The guard automatically allows navigation for:
- * - Components without cleanup() method
- * - Components with cleanup() but no unsaved changes
+ * Handles static routes, children, and lazy-loaded routes (loadChildren).
+ * Skips redirects and preserves existing guards.
  *
- * Usage:
- * export const myRoutes: Routes = applyUnsavedChangesGuard(routes);
- */
-
-/**
- * Apply UnsavedChangesGuard to all routes
- * @param routes - Array of route configurations
- * @returns Routes with guard applied
+ * Usage: export const routes = applyUnsavedChangesGuard(baseRoutes);
  */
 export function applyUnsavedChangesGuard(routes: Routes): Routes {
   return routes.map(route => {
     const clonedRoute = { ...route };
 
-    if (!clonedRoute.redirectTo &&
-        clonedRoute.path !== '' &&
-        (clonedRoute.component || clonedRoute.loadComponent)) {
+    const hasComponent = clonedRoute.component || clonedRoute.loadComponent;
 
-      if (!clonedRoute.canDeactivate) {
-        clonedRoute.canDeactivate = [UnsavedChangesGuard];
-      } else if (!clonedRoute.canDeactivate.includes(UnsavedChangesGuard)) {
-        clonedRoute.canDeactivate = [...clonedRoute.canDeactivate, UnsavedChangesGuard];
+    if (!clonedRoute.redirectTo && hasComponent) {
+      const guards = clonedRoute.canDeactivate ?? [];
+      if (!guards.includes(UnsavedChangesGuard)) {
+        clonedRoute.canDeactivate = [...guards, UnsavedChangesGuard];
       }
     }
 
     if (clonedRoute.children) {
       clonedRoute.children = applyUnsavedChangesGuard(clonedRoute.children);
+    }
+
+    if (clonedRoute.loadChildren) {
+      const originalLoadChildren = clonedRoute.loadChildren;
+      clonedRoute.loadChildren = () => {
+        const result = originalLoadChildren();
+
+        if (result instanceof Promise) {
+          return result.then(loadedRoutes =>
+            Array.isArray(loadedRoutes) ? applyUnsavedChangesGuard(loadedRoutes) : loadedRoutes
+          );
+        }
+
+        return Array.isArray(result) ? applyUnsavedChangesGuard(result) : result;
+      };
     }
 
     return clonedRoute;

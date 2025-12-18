@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const departmentRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./department.component').then(m => m.Department),
@@ -26,17 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-// Original UI-Router state (converted):
-/*
-UI-Router: name: "app.codemaintenance.department"
-UI-Router: url: "/department"
-UI-Router: abstract: true
-Angular Router: Converted to lazy-loaded route with children
-Child routes:
-- departmentquery (default)
-- departmentlist
-- departmentformview
-*/
-
-export const departmentRoute = applyUnsavedChangesGuard(routes);

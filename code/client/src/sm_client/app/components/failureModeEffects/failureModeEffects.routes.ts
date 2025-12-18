@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const FailureModeEffectsRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./failureModeEffects.component').then(m => m.FailureModeEffectsComponent),
@@ -62,5 +61,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const FailureModeEffectsRoutes = applyUnsavedChangesGuard(routes);

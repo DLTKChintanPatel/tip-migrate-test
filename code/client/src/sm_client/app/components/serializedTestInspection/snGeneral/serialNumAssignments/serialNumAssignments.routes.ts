@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const serialNumAssignmentsRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./serialNumAssignments.component').then(m => m.SerialNumAssignments),
@@ -30,5 +29,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const serialNumAssignmentsRoute = applyUnsavedChangesGuard(routes);

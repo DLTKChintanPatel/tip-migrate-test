@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * Asset Transaction Routes
- *
- * Routing for asset transaction management including:
- * - Transaction query and search
- * - Transaction grid view
- * - Transaction form view for create/edit
- *
- * Route structure:
- * - Query: Transaction search and query interface (default)
- * - Grid View: Transaction grid view
- * - Form View: Transaction creation and editing
- */
-const routes: Routes = [
+export const AssetTransactionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./assetTransaction.component').then(m => m.AssetTransactionComponent),
@@ -39,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const AssetTransactionRoute = applyUnsavedChangesGuard(routes);

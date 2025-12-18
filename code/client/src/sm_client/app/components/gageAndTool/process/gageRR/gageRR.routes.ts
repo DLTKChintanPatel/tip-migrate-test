@@ -1,22 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-/**
- * Gage R&R Routes
- *
- * Routing for gage repeatability and reproducibility analysis including:
- * - R&R query and search
- * - R&R listing
- * - R&R analysis with nested appraiser and summary views
- *
- * Route structure:
- * - Query: R&R search and query interface (default)
- * - List: R&R listing view
- * - Analysis: R&R analysis interface
- *   - Appraiser: Appraiser data entry (default)
- *   - Summary: Analysis summary and results
- */
-const routes: Routes = [
+export const GageRRRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./gageRR.component').then(m => m.GageRR),
@@ -56,5 +40,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const GageRRRoute = applyUnsavedChangesGuard(routes);

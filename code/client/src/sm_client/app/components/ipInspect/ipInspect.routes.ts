@@ -1,24 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * In-Process Inspection (IP) Routes
- *
- * Comprehensive routing for in-process inspection module including:
- * - Inspection identification and listing
- * - Inspection execution and results
- * - IP type configuration
- * - UI customization
- *
- * Route structure:
- * - Ident: Inspection identification screen
- * - List: Inspection listing view
- * - Result: Inspection results and data entry
- * - Inspect: Inspection execution screen
- * - Create UI: Dynamic inspection UI creation
- * - Type List: IP type configuration listing
- */
-const routes: Routes = [
+export const IpInspectRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./ipInspect.component').then(m => m.IpInspectComponent),
@@ -61,5 +43,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const IpInspectRoute = applyUnsavedChangesGuard(routes);

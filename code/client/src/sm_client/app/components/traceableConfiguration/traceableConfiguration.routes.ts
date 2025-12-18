@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Traceable Configuration Routes
- *
- * Device and traceable element configuration for serialized test/inspection.
- *
- * Route structure:
- * - List: Configuration listing (default view)
- * - Detail: Configuration details
- * - Device Approval: Device approval management
- * - Mass Data Entry: Bulk configuration entry
- * - Manage Indenture: Complex nested indenture management (8 children)
- *   - Config, DM, IP, NC, RI, Routing, TI, Event History
- */
-const routes: Routes = [
+export const TraceableConfigurationRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./traceableConfiguration.component').then(m => m.TraceableConfiguration),
@@ -96,5 +82,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TraceableConfigurationRoute = applyUnsavedChangesGuard(routes);

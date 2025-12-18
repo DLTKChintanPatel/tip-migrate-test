@@ -1,25 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Change Management Routes
- *
- * Comprehensive routing for change management module including:
- * - Change request identification and processing
- * - Approval workflows
- * - Task plan management
- * - Closure and action history
- *
- * Route structure:
- * - List: Change request listing view (default)
- * - Identification: Change request identification screen
- * - Processing: Change request processing and evaluation
- * - Approvals: Approval workflow management
- * - Closure: Change request closure processing
- * - Task Plan: Task plan creation and management
- * - Action History: Historical actions and changes
- */
-const routes: Routes = [
+export const ChangeManagementRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./changeManagement.component').then(m => m.ChangeManagementComponent),
@@ -74,5 +55,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ChangeManagementRoute = applyUnsavedChangesGuard(routes);

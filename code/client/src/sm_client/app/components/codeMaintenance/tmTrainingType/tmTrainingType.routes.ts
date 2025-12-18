@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-/**
- * TM Training Type Routes
- *
- * Defines routes for the TM Training Type screen and its child views.
- * Colocated with the tmTrainingType component for better maintainability.
- */
-const routes: Routes = [
+export const TmTrainingTypeRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./tmTrainingType.component').then(m => m.TmTrainingType),
@@ -32,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const TmTrainingTypeRoutes = applyUnsavedChangesGuard(routes);

@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../../services/route-guard-helper';
 
-/**
- * Item Master UI Configuration Routes
- *
- * Used within Security Group settings to configure Item Master UI behavior.
- * Reuses components from the main Item Master module in Code Maintenance.
- */
-const routes: Routes = [
+export const ItemMasterUiConfigRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./itemMasterUiConfig.component').then(m => m.ItemMasterUiConfigComponent),
@@ -28,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ItemMasterUiConfigRoute = applyUnsavedChangesGuard(routes);

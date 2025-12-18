@@ -1,7 +1,6 @@
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 import { Routes } from '@angular/router';
 
-const routes: Routes = [
+export const RiCommonCriteriaRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./riCommonCriteria.component').then(m => m.RiCommonCriteria),
@@ -34,5 +33,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const RiCommonCriteriaRoute = applyUnsavedChangesGuard(routes);

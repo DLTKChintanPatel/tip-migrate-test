@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const documentViewerRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./documentViewer.component').then(m => m.DocumentViewer),
@@ -22,5 +21,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const documentViewerRoute = applyUnsavedChangesGuard(routes);

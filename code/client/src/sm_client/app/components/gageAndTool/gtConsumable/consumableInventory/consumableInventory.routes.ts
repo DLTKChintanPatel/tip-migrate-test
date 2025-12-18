@@ -1,20 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../services/route-guard-helper';
 
-/**
- * Consumable Inventory Routes
- *
- * Routing for consumable inventory management including:
- * - Inventory query and search
- * - Inventory listing and browsing
- * - Inventory form view for create/edit
- *
- * Route structure:
- * - Query: Inventory search and query interface (default)
- * - List: Inventory listing view
- * - Form View: Inventory creation and editing
- */
-const routes: Routes = [
+export const ConsumableInventoryRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./consumableInventory.component').then(m => m.ConsumableInventory),
@@ -45,5 +31,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const ConsumableInventoryRoute = applyUnsavedChangesGuard(routes);

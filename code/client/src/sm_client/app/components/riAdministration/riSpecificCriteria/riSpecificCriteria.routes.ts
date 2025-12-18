@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const riSpecificCriteriaRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./riSpecificCriteria.component').then(m => m.RiSpecificCriteria),
@@ -34,5 +33,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const riSpecificCriteriaRoute = applyUnsavedChangesGuard(routes);

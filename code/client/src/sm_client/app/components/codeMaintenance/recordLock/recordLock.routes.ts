@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../services/route-guard-helper';
 
-const routes: Routes = [
+export const RecordLockRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./recordLock.component').then(m => m.RecordLock),
@@ -26,5 +25,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const RecordLockRoute = applyUnsavedChangesGuard(routes);

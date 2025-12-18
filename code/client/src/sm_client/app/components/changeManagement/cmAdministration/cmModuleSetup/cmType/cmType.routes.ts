@@ -1,24 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../../../../services/route-guard-helper';
 
-/**
- * CM Type Configuration Routes (Tier 2)
- *
- * Comprehensive type configuration for Change Management module.
- * Similar to caType/chType patterns with multiple configuration sections.
- *
- * Route structure:
- * - List: Type listing view
- * - Activation: Type activation settings
- * - Comments: Comment configuration
- * - Integration: Integration settings (with 2 nested children)
- * - Notifications: Notification and escalation settings (with 2 nested children)
- * - Relations: Type relations and associations (with 4 nested children)
- * - UI Config: UI configuration for CM screens (with 3 nested children)
- * - Validation: Validation rules
- * - Void/Revision/Reassign: Type management operations
- */
-const routes: Routes = [
+export const CmTypeRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./cmType.component').then(m => m.CmTypeComponent),
@@ -158,5 +140,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-export const CmTypeRoute = applyUnsavedChangesGuard(routes);

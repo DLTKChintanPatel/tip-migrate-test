@@ -1,21 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-/**
- * Shop Floor Execution (SFE) Routes
- *
- * Comprehensive routing for shop floor execution module including:
- * - SFE operations and work order management
- * - Test inspection and quality checks
- * - In-process inspection integration
- * - Nonconformance handling in SFE context
- * - Traceable configuration and device management
- * - Traceable element transactions
- *
- * This is one of the largest consolidated route files in the application,
- * handling 11 direct children with multiple levels of nesting.
- */
-const routes: Routes = [
+export const ShopFloorExecutionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
@@ -213,6 +198,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-// Note: Most SFE routes are operational/transactional screens that may need guard protection
-export const ShopFloorExecutionRoute = applyUnsavedChangesGuard(routes);

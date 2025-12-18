@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
-import { applyUnsavedChangesGuard } from '../../services/route-guard-helper';
 
-const routes: Routes = [
+export const correctiveActionRoute: Routes = [
   {
     path: '',
     loadComponent: () => import('./correctiveAction.component').then(m => m.CorrectiveActionComponent),
@@ -54,6 +53,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-// Read-only routes (list, history, approvals) are automatically excluded
-export const correctiveActionRoute = applyUnsavedChangesGuard(routes);
