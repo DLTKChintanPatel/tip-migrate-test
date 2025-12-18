@@ -12447,3 +12447,5 @@ HOST_MANAGED=Host Managed
 HOST_ORG_REQUIRED=Please enter a Host Organization
 ROUTING_REVISION_REQUIRED=Please enter a Routing Revision
 DELETE_HOST_STEP_CONFIRM=Do you wish to continue to delete the Host Step?
+REQ_APPR_REJECT_REASON=Require Approval Rejection Reason
+REQ_APPR_REJECT_COMMENT=Require Approval Rejection Comment
