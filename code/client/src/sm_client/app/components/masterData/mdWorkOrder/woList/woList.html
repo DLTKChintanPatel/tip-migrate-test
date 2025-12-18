@@ -51,7 +51,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
                         <label>{{lang().PRIORITY_SEQUENCE}}</label>
-                        <input id='woList1' type="text" validate-number [ngModel]="prioritySequenceSignal()" class="form-control" readonly
+                        <input id='woList1' type="text" validate-number [ngModel]="prioritySequenceSignal()" (ngModelChange)="updatePrioritySequence($event)" class="form-control" readonly
                         (focus)="helpModalListener(lang().PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:2')" />
                     </div>
                 </div>

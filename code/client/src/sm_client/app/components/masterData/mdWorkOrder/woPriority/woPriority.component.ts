@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -62,15 +62,12 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     get isLoading(): boolean { return this.isLoadingSignal(); }
     set isLoading(value: boolean) { this.isLoadingSignal.set(value); this.cdr.markForCheck(); }
 
+    // Signal-based ViewChild
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
-    }
+    contractFindFormComponent = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
 
     constructor(
         private readonly woPriorityService: WOPriorityService,
@@ -79,7 +76,22 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         protected readonly router: Router,
         private readonly cdr: ChangeDetectorRef
     ) {
-        super("woPriority", domain, tipSharedService, router)
+        super("woPriority", domain, tipSharedService, router);
+
+        // Effects needed for LazyLoadedChildHelper pattern
+        effect(() => {
+            const element = this.projectFindFormComponent();
+            if (element) {
+                this.projectFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.contractFindFormComponent();
+            if (element) {
+                this.contractFindForm.componentSetter(element);
+            }
+        });
     }
 
     // Helper functions for signal updates
