@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy, input, model, effect, ChangeDetectorRef, computed, DoCheck } from '@angular/core';
+import { AfterViewInit, Component, Input, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy, input, model, effect, ChangeDetectorRef, computed } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,7 +39,7 @@ import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-
     ]
 })
 
-export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy, DoCheck {
+export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy {
     // ✨ Signal input for element (read-only from component perspective, but can mutate properties)
     element = input.required<TipQaUiElement>();
     refreshDataSource = input<boolean>();
@@ -58,13 +58,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy,
     tipSharedService: TipSharedService;
     private changeTimeout: any;
 
-    // Track previous values to detect mutations (matching TipQaUiComponent)
-    private previousIsReadOnly: string | boolean | undefined;
-    private previousIsVisible: string | boolean | undefined;
-    private previousIsRequired: string | boolean | undefined;
-    private previousElementValue: any;
-    private previousAttachmentLen: number | undefined;
-
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.tipSharedService = tipSharedService;
         // ✨ Effect for backward compatibility with components using old mutation pattern
@@ -77,61 +70,10 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy,
     }
 
     ngOnInit(): void {
-        // Initialize previous state on component init (matching TipQaUiComponent)
+        // Signal-based initialization - effect() handles all change detection
         const el = this.element();
         if (el) {
-            this.updatePreviousState();
             this.cdr.markForCheck();
-        }
-    }
-
-    ngDoCheck(): void {
-        // Detect mutations to element properties (for backward compatibility with mutation-based code)
-        // Matches the comprehensive state tracking from TipQaUiComponent
-        const el = this.element();
-        if (el) {
-            const currentValue = this.getElementCurrentValue();
-            const currentAttachmentLen = el.attachmentBarComponent?.coreComponent?.attachments?.length;
-
-            const isReadOnlyChanged = this.previousIsReadOnly !== el.isReadOnly;
-            const isVisibleChanged = this.previousIsVisible !== el.isVisible;
-            const isRequiredChanged = this.previousIsRequired !== el.isRequired;
-            const elementValueChanged = this.previousElementValue !== currentValue;
-            const attachmentLenChanged = this.previousAttachmentLen !== currentAttachmentLen;
-
-            if (isReadOnlyChanged || isVisibleChanged || isRequiredChanged || elementValueChanged || attachmentLenChanged) {
-                this.previousIsReadOnly = el.isReadOnly;
-                this.previousIsVisible = el.isVisible;
-                this.previousIsRequired = el.isRequired;
-                this.previousElementValue = currentValue;
-                this.previousAttachmentLen = currentAttachmentLen;
-                this.cdr.markForCheck();
-            }
-        }
-    }
-
-    private getElementCurrentValue(): any {
-        const el = this.element();
-        if (!el) return null;
-
-        // Check the actual bound value in dataSource
-        if (el.dataSource && el.bindValue) {
-            return el.dataSource[el.bindValue];
-        }
-
-        // Fallback to other possible value properties
-        return el.defaultValue || el.inputBindValue || null;
-    }
-
-    private updatePreviousState(): void {
-        // Initialize all tracked state values
-        const el = this.element();
-        if (el) {
-            this.previousIsReadOnly = el.isReadOnly;
-            this.previousIsVisible = el.isVisible;
-            this.previousIsRequired = el.isRequired;
-            this.previousElementValue = this.getElementCurrentValue();
-            this.previousAttachmentLen = el.attachmentBarComponent?.coreComponent?.attachments?.length;
         }
     }
 
@@ -142,9 +84,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy,
 
         if (grid) el.dataGrid = grid;
         if (attachBar) el.attachmentBarComponent = attachBar;
-
-        // Update state after view children are initialized (matching TipQaUiComponent)
-        this.updatePreviousState();
     }
 
     ngOnDestroy(): void {

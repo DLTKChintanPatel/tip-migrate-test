@@ -69,7 +69,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     chData: ComplaintHandlingDTO;
     chDataCopy: ComplaintHandlingDTO;
     currentNumber: number;
-    sortableOptionsCHDrawer: TipUiSortableOptions;
+    sortableOptionsCHDrawer = signal<TipUiSortableOptions>({});
     CHDrawerView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     updating: boolean;

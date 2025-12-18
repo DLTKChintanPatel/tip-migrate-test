@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, viewChild, viewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -66,6 +66,7 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
     selector: 'ch-evaluation',
     templateUrl: './chEvaluation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -104,12 +105,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     loginIdGridHelper: GridHelper;
     letterListGridHelper: GridHelper;
 
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    sortableOptionsStandardView : TipUiSortableOptions;
-    sortableOptionsCommentView : TipUiSortableOptions;
+    sortableOptionsGeneralView = signal<TipUiSortableOptions>({});
+    sortableOptionsStandardView = signal<TipUiSortableOptions>({});
+    sortableOptionsCommentView = signal<TipUiSortableOptions>({});
     generalView = signal<TipQaUiElement[]>([]);
     standardView = signal<TipQaUiElement[]>([]);
     commentView = signal<TipQaUiElement[]>([]);
+    refreshDataSource = signal<number>(0);
 
     currentNumber: number;
     letterHighest: string;
@@ -143,38 +145,54 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     chStdDisElement: TipQaUiElement;
     commentAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
 
-    @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
-    @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
-    @ViewChild('letterListGrid') letterListDataGrid: GridComponent;
+    serialAssignDataGrid = viewChild<GridComponent>('serialAssignGrid');
+    loginIdDataGrid = viewChild<GridComponent>('loginIdGrid');
+    letterListDataGrid = viewChild<GridComponent>('letterListGrid');
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
+    correctiveActionFindFormComponentRef = viewChild(CorrectiveActionFindFormComponent);
 
-    @ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
-        this.correctiveActionFindFormComponent.componentSetter(element);
-    }
+    zoomMemoFormComponentRef = viewChild(TipZoomMemoFormComponent);
 
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
-        this.zoomMemoFormComponent.componentSetter(element);
-    }
+    infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDownComponent.componentSetter(element);
-    }
-
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindFormComponent.componentSetter(element);
-    }
+    dataSegmentFindFormComponentRef = viewChild(DataSegmentFindFormComponent);
 
     defectCodeFindFormComponent = new LazyLoadedChildHelper<DefectCodeFindFormComponent>();
-    @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
-        this.defectCodeFindFormComponent.componentSetter(element);
-    }
+    defectCodeFindFormComponentRef = viewChild(DefectCodeFindFormComponent);
 
-    constructor(public chEvaluationService: ChEvaluationService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router, public route: ActivatedRoute) {
+    constructor(public chEvaluationService: ChEvaluationService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router, public route: ActivatedRoute, private cdr: ChangeDetectorRef) {
         super("chEvaluation", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
+
+        effect(() => {
+            const correctiveAction = this.correctiveActionFindFormComponentRef();
+            if (correctiveAction) {
+                this.correctiveActionFindFormComponent.componentSetter(correctiveAction);
+            }
+
+            const zoomMemo = this.zoomMemoFormComponentRef();
+            if (zoomMemo) {
+                this.zoomMemoFormComponent.componentSetter(zoomMemo);
+            }
+
+            const infoDrill = this.infoDrillDownComponentRef();
+            if (infoDrill) {
+                this.domain.infoDrillDownComponent.componentSetter(infoDrill);
+            }
+
+            const dataSegment = this.dataSegmentFindFormComponentRef();
+            if (dataSegment) {
+                this.dataSegmentFindFormComponent.componentSetter(dataSegment);
+            }
+
+            const defectCode = this.defectCodeFindFormComponentRef();
+            if (defectCode) {
+                this.defectCodeFindFormComponent.componentSetter(defectCode);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -307,7 +325,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.loadData( );
 
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
+            const adminDrawer = this.adminUiDrawer();
+            if (adminDrawer) {
+                adminDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
+            }
         }
         if (!isObjectNullOrEmpty(this.lang())) {
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
@@ -319,9 +340,19 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     initGridHelpers(): void {
-        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
+        const serialAssignGrid = this.serialAssignDataGrid();
+        const loginIdGrid = this.loginIdDataGrid();
+        const letterListGrid = this.letterListDataGrid();
+
+        if (serialAssignGrid) {
+            this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, serialAssignGrid.getGridInstance());
+        }
+        if (loginIdGrid) {
+            this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, loginIdGrid.getGridInstance());
+        }
+        if (letterListGrid) {
+            this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, letterListGrid.getGridInstance());
+        }
     }
 
     initiateGridContainerAndGenericNames(): void {
@@ -338,7 +369,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if (lang) {
         }
 
-        GridHelper.updateGridColumns(this.serialAssignDataGrid, this.chEvaluationService.getSerialAssignGridColumns(this.lang()));
+        const serialAssignGrid = this.serialAssignDataGrid();
+        if (serialAssignGrid) {
+            GridHelper.updateGridColumns(serialAssignGrid, this.chEvaluationService.getSerialAssignGridColumns(this.lang()));
+        }
     }
 
     loadData (  ): void {
@@ -401,7 +435,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions (): void {
         let self = this;
-        this.sortableOptionsCHDrawer = {
+        this.sortableOptionsCHDrawer.set({
             "receive":     () => {
                 this.receiving = true;
             },
@@ -411,25 +445,25 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             "update": () => {
                 uiLayoutUtils.checkValidationType(this.CHDrawerView(), this.receiving, this.updateChType.bind(this));
             }
-        };
+        });
 
-        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateChType.bind(this));
-        this.sortableOptionsCommentView = this.getSortableOptionsProperties(this.commentView(), this.updateChType.bind(this));
+        this.sortableOptionsGeneralView.set(this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this)));
+        this.sortableOptionsStandardView.set(this.getSortableOptionsProperties(this.standardView(), this.updateChType.bind(this)));
+        this.sortableOptionsCommentView.set(this.getSortableOptionsProperties(this.commentView(), this.updateChType.bind(this)));
 
         if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
-            this.sortableOptionsCHDrawer = {
+            this.sortableOptionsCHDrawer.set({
                 "disabled": true
-            };
-            this.sortableOptionsGeneralView = {
+            });
+            this.sortableOptionsGeneralView.set({
                 "disabled": true
-            };
-            this.sortableOptionsStandardView = {
+            });
+            this.sortableOptionsStandardView.set({
                 "disabled": true
-            };
-            this.sortableOptionsCommentView = {
+            });
+            this.sortableOptionsCommentView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -500,6 +534,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( lodash.size(rows) > 0 && rows[0].casn && this.chEvaluation.casn != rows[0].casn) {
             this.chEvaluation.casn = rows[0].casn;
             this.dataModified();
+            // ✨ Trigger refresh to update UI immediately
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -865,6 +901,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
+        // ✨ Trigger refresh to notify tip-qa-ui components of property changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     enableDisableFields(): void {
@@ -1663,6 +1701,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     updateUiElementDataSource(): void {
         let combinedArrayOfAllSection = this.getCombinedArrayOfAllSection();
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+        // ✨ Trigger refresh to notify all tip-qa-ui components that data has changed
+        // This replaces the ngDoCheck behavior we removed from TipQaUiSignalComponent
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -1706,6 +1747,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
                 if ( this.chData.chEvaluation[lineIndex].evaluationMtsn !== 0 && memoText != null ) {
                     this.chData.chEvaluation[lineIndex].commentsText = memoText;
+                    // ✨ Trigger change detection for HTML editor
+                    this.cdr.markForCheck();
                     return Promise.resolve([]);
                 } else {
                     return firstValueFrom(this.chEvaluationService.getMemoText( memoTextReqDto ))
@@ -1714,6 +1757,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                                 this.chData.chEvaluation[lineIndex].commentsText = data.text;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
                             }
+                            // ✨ Trigger change detection for HTML editor
+                            this.cdr.markForCheck();
                             return [];
                         } );
                 }
@@ -1726,11 +1771,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 } else {
                     this.chData.chEvaluation[lineIndex].commentsText = '';
                 }
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
                 return Promise.resolve([]);
             }
         } else {
             if ( this.chData.chEvaluation[lineIndex].evaluationMtsn == 0 ) {
                 this.chData.chEvaluation[lineIndex].commentsText = this.chEvaluation.commentsText ? this.chEvaluation.commentsText : '';
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
             }
             return Promise.resolve([]);
         }
@@ -1761,6 +1810,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.setIsStatusViewOnly( true );
         this.commentAttachSettings.isViewOnly = true;
         uiLayoutUtils.setScreenViewOnly( this.getCombinedArrayOfAllSection() );
+        // ✨ Trigger refresh to notify tip-qa-ui components of read-only state changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setIsStatusViewOnly ( disabled: boolean ): void {
@@ -2028,13 +2079,16 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            let dataGrid = this.loginIdDataGrid.getGridInstance();
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( [0] );
-                this.setData( e.component.getSelectedRowsData(  )[0] );
-            } else {
-                this.setData( e.component.getSelectedRowsData(  )[0] );
+            const loginIdGrid = this.loginIdDataGrid();
+            if (loginIdGrid) {
+                let dataGrid = loginIdGrid.getGridInstance();
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( [0] );
+                    this.setData( e.component.getSelectedRowsData(  )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData(  )[0] );
+                }
             }
         };
         gridConfig.paging = {
@@ -2220,6 +2274,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.saveCommentAttachments(attachmentGrp);
         }
         this.updateCommentsText();
+        // ✨ Trigger refresh to update UI immediately
+        this.refreshDataSource.update(v => v + 1);
     }
 
     openDefectFindFindForm(): void {
@@ -2235,6 +2291,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if(lodash.size(selectedRows) > 0) {
             this.chEvaluation.defectCode = selectedRows[0].defectCode;
             this.dataModified();
+            // ✨ Trigger refresh to update UI immediately
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -2251,10 +2309,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     navigateToGridNonconformance (rowIndex: number): void {
-        let dataGrid = this.serialAssignDataGrid.getGridInstance();
-        let row = dataGrid.getKeyByRowIndex(rowIndex);
-        if (row && row.ncsn) {
-            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": row.ncsn, "stateToReturn": this.stateName });
+        const serialAssignGrid = this.serialAssignDataGrid();
+        if (serialAssignGrid) {
+            let dataGrid = serialAssignGrid.getGridInstance();
+            let row = dataGrid.getKeyByRowIndex(rowIndex);
+            if (row && row.ncsn) {
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": row.ncsn, "stateToReturn": this.stateName });
+            }
         }
     }
 
@@ -2315,7 +2376,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "commentsText");
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentsText");
         if (commentAttachment) {
 			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
             commentAttachment.settings.dmWhereUsedDTOList = [];

@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, ViewChild, effect, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -52,6 +52,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     selector: 'ch-approvals',
     templateUrl: './chApprovals.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
@@ -59,7 +60,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,
         FormsModule,
         TipInfoDrilldownComponent
-    ],    
+    ],
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateParams: any;
@@ -77,8 +78,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     messageDialogBoxService: MessageDialogBoxService;
     chApprovalsGridHelper: GridHelper;
     loginIdGridHelper: GridHelper;
-    @ViewChild('approvalsGrid') chApprovalsDataGrid: GridComponent;
-    @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
+    chApprovalsDataGrid = viewChild<GridComponent>('approvalsGrid');
+    loginIdDataGrid = viewChild<GridComponent>('loginIdGrid');
     chPwAdmin: ChPwadmin;
     chApprovalsDataSource: TipGridDataSource<ChAppr>;
     apprUserName: string;
@@ -102,18 +103,23 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     assignToTemp: string;
     apprPassword: string;
     previousAttachmentGrp: number;
-    @ViewChild("instructionsMemo") instructionsMemoComponent: DxHtmlEditorComponent;
-    @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
-    @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("commentsAttachmentFormModal") commentsAttachmentFormModalComponent: TipAttachmentBarComponent;
-    
+    instructionsMemoComponent = viewChild<DxHtmlEditorComponent>("instructionsMemo");
+    instructionsMemoForModalComponent = viewChild<DxHtmlEditorComponent>("instructionsMemoForModal");
+    commentsAttachmentComponent = viewChild<TipAttachmentBarComponent>("commentsAttachment");
+    commentsAttachmentFormModalComponent = viewChild<TipAttachmentBarComponent>("commentsAttachmentFormModal");
+
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDownComponent.componentSetter(element);
-    }
+    infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
     
     constructor(public chApprovalsService: ChApprovalsService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService, router: Router) {
         super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain, router);
+
+        effect(() => {
+            const infoDrill = this.infoDrillDownComponentRef();
+            if (infoDrill) {
+                this.infoDrillDownComponent.componentSetter(infoDrill);
+            }
+        });
 
         // Removed UI-Router reference - replaced with NavigationService
 
@@ -183,8 +189,15 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
     
     ngAfterViewInit(): void {
-        this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        const approvalsGrid = this.chApprovalsDataGrid();
+        const loginIdGrid = this.loginIdDataGrid();
+
+        if (approvalsGrid) {
+            this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, approvalsGrid.getGridInstance());
+        }
+        if (loginIdGrid) {
+            this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdGridContainer, this.loginIdGridGenericName, loginIdGrid.getGridInstance());
+        }
         this.loadData();
 
         if (isObjectNullOrEmpty(this.lang())) {
@@ -336,13 +349,16 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            let dataGrid: dxDataGrid = this.chApprovalsDataGrid.getGridInstance();
-            if ( !isObjectNullOrEmpty(dataGrid) ) {
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( lodash.size(keys) == 0 ) {
-                    dataGrid.selectRowsByIndexes([0]);
-                    this.chRowData = dataGrid.getSelectedRowsData()[0];
-                    this.selectedRowData = this.chRowData;
+            const approvalsGrid = this.chApprovalsDataGrid();
+            if (approvalsGrid) {
+                let dataGrid: dxDataGrid = approvalsGrid.getGridInstance();
+                if ( !isObjectNullOrEmpty(dataGrid) ) {
+                    let keys = dataGrid.getSelectedRowKeys();
+                    if ( lodash.size(keys) == 0 ) {
+                        dataGrid.selectRowsByIndexes([0]);
+                        this.chRowData = dataGrid.getSelectedRowsData()[0];
+                        this.selectedRowData = this.chRowData;
+                    }
                 }
             }
 
@@ -390,8 +406,11 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             this.chApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
             this.chApprovalsGridData.splice(draggingIndex, 1);
             this.chApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
-            this.chApprovalsDataGrid.getGridInstance().refresh();
-            this.chApprovalsDataGrid.getGridInstance().repaint();
+            const approvalsGrid = this.chApprovalsDataGrid();
+            if (approvalsGrid) {
+                approvalsGrid.getGridInstance().refresh();
+                approvalsGrid.getGridInstance().repaint();
+            }
             this.sortApprovals();
         }
     }
@@ -884,14 +903,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            let dataGrid: dxDataGrid = this.loginIdDataGrid.getGridInstance();
-            if ( !isObjectNullOrEmpty(dataGrid) ) {
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( lodash.size(keys) == 0 ) {
-                    dataGrid.selectRowsByIndexes( [0] );
-                    this.setData( dataGrid.getSelectedRowsData()[0] );
-                } else {
-                    this.setData( dataGrid.getSelectedRowsData() );
+            const loginIdGrid = this.loginIdDataGrid();
+            if (loginIdGrid) {
+                let dataGrid: dxDataGrid = loginIdGrid.getGridInstance();
+                if ( !isObjectNullOrEmpty(dataGrid) ) {
+                    let keys = dataGrid.getSelectedRowKeys();
+                    if ( lodash.size(keys) == 0 ) {
+                        dataGrid.selectRowsByIndexes( [0] );
+                        this.setData( dataGrid.getSelectedRowsData()[0] );
+                    } else {
+                        this.setData( dataGrid.getSelectedRowsData() );
+                    }
                 }
             }
         };
@@ -1173,7 +1195,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.instructionsMemoComponent, editorConfig);
+        const memoComponent = this.instructionsMemoComponent();
+        if (memoComponent) {
+            setHtmlConfigToComponent(memoComponent, editorConfig);
+        }
     }
 
     setInstructionsMemoForModalEditorConfig(): void {
@@ -1190,7 +1215,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.instructionsMemoForModalComponent, editorConfig);
+        const memoForModalComponent = this.instructionsMemoForModalComponent();
+        if (memoForModalComponent) {
+            setHtmlConfigToComponent(memoForModalComponent, editorConfig);
+        }
     }
 
     checkAllApproved(): boolean {
@@ -1199,11 +1227,14 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentFormModalComponent.settings.prevAttachGrp = this.previousAttachmentGrp;
-        this.commentsAttachmentFormModalComponent.settings.attachmentGrp = this.chRecord.attachGrpAppr;
-        this.commentsAttachmentFormModalComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            null, "Approval Comments", this.chRecord.chsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentFormModalComponent]);
+        const commentsAttachment = this.commentsAttachmentFormModalComponent();
+        if (commentsAttachment) {
+            commentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
+            commentsAttachment.settings.attachmentGrp = this.chRecord.attachGrpAppr;
+            commentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                null, "Approval Comments", this.chRecord.chsn);
+            TipAttachmentBarComponent.updateDmWhereUsedList([commentsAttachment]);
+        }
     }
 
     
