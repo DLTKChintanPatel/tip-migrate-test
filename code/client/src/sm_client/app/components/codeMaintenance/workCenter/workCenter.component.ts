@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -19,7 +19,8 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterService: WorkCenterService;
@@ -27,8 +28,17 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
-    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+
+    constructor(
+        workCenterService: WorkCenterService,
+        angularDataService: AngularDataService,
+        workCenterDomain: WorkCenterDomain,
+        messageDialogBoxService: MessageDialogBoxService,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workCenter', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterService = workCenterService;
         this.angularDataService = angularDataService;
@@ -102,6 +112,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
                 } else {
                     this.removeFromGrid();
                 }
+                this.cdr.markForCheck();
             } );
     }
 
@@ -136,6 +147,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
                 } else {
                     this.removeFromGrid();
                 }
+                this.cdr.markForCheck();
             } );
     }
 
