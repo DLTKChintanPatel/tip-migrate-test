@@ -3,16 +3,16 @@
     <div id="GtInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
-                <button id='gtProcessToolCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || domain.recordEdited" (click)="manageRows()"> {{ lang().MANAGE_ROWS }}</button>
-                <button id='gtProcessToolCriteriaButton2' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || domain.gtData.gtPwadmin?.insertCriteria != 'T' || domain.recordEdited" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
+                <button id='gtProcessToolCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser() || domain.recordEdited()" (click)="manageRows()"> {{ lang().MANAGE_ROWS }}</button>
+                <button id='gtProcessToolCriteriaButton2' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser() || domain.gtData().gtPwadmin?.insertCriteria != 'T' || domain.recordEdited()" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
                 <button id='gtProcessToolCriteriaButton3' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!selectedCriteria() || !selectedCriteria().gtCalResultPk || !selectedCriteria().businessUnit" (click)="showAuditTrail()">
                     <i class="fa fa-history"></i>
                 </button>
                 <!-- <button id='gtProcessToolCriteriaButton4' class="btn btn-md btn-sm btn-primary" [disabled]="" (click)="manageRows()"> {{ lang().MANAGE_ROWS }}</button> -->
                 <!-- <button id='gtProcessToolCriteriaButton5' class="btn btn-md btn-sm btn-primary" [disabled]="" (click)="openInsertCriteria()"> {{ lang().INSERT_CRITERIA }}</button> -->
-                <button id='gtProcessToolCriteriaButton6' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || !hasCurrentSkillValidationPassed()" (click)="openStandardRemarks()"> {{ lang().STANDARD_REMARK }}</button>
-                <button id='gtProcessToolCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser || !hasCurrentSkillValidationPassed()" (click)="createTimeStamp()"> {{ lang().TIMESTAMP }}</button>
-                <button id='gtProcessToolCriteriaButton8' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser" (click)="openAssetUsageEntryModal()"> {{ lang().RECORD_TOOLS }}</button>
+                <button id='gtProcessToolCriteriaButton6' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser() || !hasCurrentSkillValidationPassed()" (click)="openStandardRemarks()"> {{ lang().STANDARD_REMARK }}</button>
+                <button id='gtProcessToolCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser() || !hasCurrentSkillValidationPassed()" (click)="createTimeStamp()"> {{ lang().TIMESTAMP }}</button>
+                <button id='gtProcessToolCriteriaButton8' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly() || domain.viewOnlyUser()" (click)="openAssetUsageEntryModal()"> {{ lang().RECORD_TOOLS }}</button>
                 <button id='gtProcessToolCriteriaButton9' class="btn btn-md btn-sm btn-primary" attr.title="{{lang().VIEW_OVERRIDE}}" (click)="openSkillLevelOverride()" [disabled]="!selectedCriteria() || screenViewOnly()">{{lang().VIEW_OVERRIDE}}</button>
             </div>
         </div>

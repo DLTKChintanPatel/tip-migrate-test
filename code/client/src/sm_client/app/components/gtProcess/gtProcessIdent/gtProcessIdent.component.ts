@@ -101,7 +101,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         // Data loading is now handled by the main container component
         // Just update the views if we have data
-        if (this.domain.gtSelectRow) {
+        if (this.domain.gtSelectRow()) {
             if (this.criticalView() && this.criticalView().length > 0) {
                 this.updateViews(this);
             }
@@ -361,7 +361,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "elementType":             "number",
                 "displayLabelID":          "TEMPERATURE",
                 "isVisible":               true,
-                "isReadOnly":              this.sro() || this.domain.viewOnlyUser,
+                "isReadOnly":              this.sro() || this.domain.viewOnlyUser(),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.gtProcessIdent,
@@ -379,7 +379,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "elementType":             "number",
                 "displayLabelID":          "HUMIDITY",
                 "isVisible":               true,
-                "isReadOnly":              this.sro() || this.domain.viewOnlyUser,
+                "isReadOnly":              this.sro() || this.domain.viewOnlyUser(),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.gtProcessIdent,
@@ -477,11 +477,11 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     loadCommentData() {
-        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
+        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow() && this.domain.gtSelectRow().gtMasterMtsn > 0 && this.domain.gtSelectRow().gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
-                "mtsn":         this.domain.gtSelectRow.gtMasterMtsn,
+                "mtsn":         this.domain.gtSelectRow().gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -509,7 +509,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     updateIdenti() {
-        this.domain.recordEdited = true;
+        this.domain.recordEdited.set(true);
         //Lock the record
         if (this.domain.gtProcessIdent.gtsn && this.domain.lockedSn != this.domain.gtProcessIdent.gtsn) {
             super.lockRecord(this.domain.gtProcessIdent.gtsn);
@@ -523,7 +523,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     updateViews(self) {
         $log.info('updateViews');
         self.dataLoading = true;
-        this.domain.recordEdited = false;
+        this.domain.recordEdited.set(false);
         self.formatDate(self);
         self.loadCommentData();
         self.domain.gtProcessOrig = lodash.cloneDeep(self.domain.gtProcessIdent);

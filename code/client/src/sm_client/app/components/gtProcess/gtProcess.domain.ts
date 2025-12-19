@@ -1,7 +1,7 @@
 // LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
-import { Injectable } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
@@ -46,11 +46,11 @@ export type GtCalResultExt = GtCalResult & {
 export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
     memoMap: Map<any, any>;
     isStateFromGtUIConfig: boolean;
-    gtSelectRow: any;
+    gtSelectRow: WritableSignal<any>;
     gtProcessListGridData: GtProcessItemDTO[];
     flagChange: boolean;
     gtMapSource: any;
-    recordEdited: boolean;
+    recordEdited: WritableSignal<boolean>;
     newRecord: boolean;
     selectedGtProcessData: GtProcessResponseDTO;
     toolCriteria: gtToolCriteriaDTO[];
@@ -68,11 +68,11 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     toolCriteriaOrg: gtToolCriteriaDTO[];
     operationStatusList: GOperationStatus[];
     stateToReturn: any;
-    viewOnlyUser: boolean;
+    viewOnlyUser: WritableSignal<boolean>;
     gtType: GtType;
     criteriaTabName: string;
     resultTabName: string;
-    processChoice: string;
+    processChoice: WritableSignal<string>;
     gtCalRecord: GtCalRecordExtended;
     gtProcessIdent: GtCalRecordExtended;
     currentGtRecordIndex: number;
@@ -99,7 +99,8 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     lastQuery: QueryBuilderQueryType;
     gtListForReportDownload: any[];
     allAttachmentBar: TipAttachmentBarComponent[];
-    gtData: any;
+
+    gtData: WritableSignal<any>;
     topicSubscribers: any[] = [];
     accessType: string;
     isRecordRefreshing?: boolean = false;
@@ -110,19 +111,24 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
 
     constructor () {
         super();
+        this.processChoice = signal<string>('');
+        this.viewOnlyUser = signal<boolean>(false);
+        this.recordEdited = signal<boolean>(false);
+        this.gtData = signal<any>({});
+        this.gtSelectRow = signal<any>({});
         this.clear();
     }
 
     clear () {
-        this.gtData = {};
+        this.gtData.set({});
         this.memoMap = new Map();
         this.isStateFromGtUIConfig = false;
-        this.gtSelectRow = { };
+        this.gtSelectRow.set({});
         this.gtProcessListGridData = [];
         this.flagChange = false;
         this.gtMapSource = null;
         // this.gtSelectRow = [];
-        this.recordEdited = false;
+        this.recordEdited.set(false);
         this.newRecord = false;
         this.selectedGtProcessData = {};
         this.toolCriteria = [];
@@ -145,12 +151,12 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     }
 
     createRecord() {
-        this.recordEdited = true;
+        this.recordEdited.set(true);
         this.newRecord = true;
     }
 
     saveCancel() {
-        this.recordEdited = false;
+        this.recordEdited.set(false);
         this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
@@ -190,11 +196,11 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     }
 
     getGtSelectRow(): any {
-        return this.gtSelectRow;
+        return this.gtSelectRow();
     }
 
     setGtSelectRow(selectRow: any): void {
-        this.gtSelectRow = selectRow;
+        this.gtSelectRow.set(selectRow);
         this.setSelectedHeaderRowIndex(this.currentGtRecordIndex);
     }
 

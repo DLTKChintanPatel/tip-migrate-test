@@ -19,7 +19,7 @@
                 <legend class="scheduler-border" attr.title="lang().STANDARD_TOOL_NUMBERS">{{lang().STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button id='gtProcessCaliResultsButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "!domain.gtSelectRow || !domain.gtSelectRow.businessUnit">{{lang().AUDIT_TRAIL}}</button>
+                        <button id='gtProcessCaliResultsButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "!domain.gtSelectRow() || !domain.gtSelectRow().businessUnit">{{lang().AUDIT_TRAIL}}</button>
                         <button id='gtProcessCaliResultsButton2' class="btn btn-md btn-primary" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{lang().INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
                             <button id='gtProcessCaliResultsButton3' class="btn" attr.title="{{lang().NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
@@ -78,9 +78,9 @@
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-12">
             <button id='gtProcessCaliResultsButton7' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{lang().STANDARD_REMARK}} </button>
-            <button id='gtProcessCaliResultsButton8' type="button" class="btn btn-primary" (click)="handlePrintLabelOption()" *ngIf="domain.gtSelectRow.inspStatus == 'C'"> {{lang().PRINT_LABELS}} </button>
-            <button id='gtProcessCaliResultsButton9' type="button" class="btn btn-primary" (click)="printCert()" [disabled]="domain.gtSelectRow.inspStatus != 'C' || domain.gtData.gtPwadmin?.allowPrintCert == 'F'"> {{lang().PRINT_CERTIFICATE}} </button>
-            <button id='gtProcessCaliResultsButton10' type="button" class="btn btn-primary" (click)="validateBeforeCompletion()" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'"> {{completeLabel()}} </button>
+            <button id='gtProcessCaliResultsButton8' type="button" class="btn btn-primary" (click)="handlePrintLabelOption()" *ngIf="domain.gtSelectRow().inspStatus == 'C'"> {{lang().PRINT_LABELS}} </button>
+            <button id='gtProcessCaliResultsButton9' type="button" class="btn btn-primary" (click)="printCert()" [disabled]="domain.gtSelectRow().inspStatus != 'C' || domain.gtData().gtPwadmin?.allowPrintCert == 'F'"> {{lang().PRINT_CERTIFICATE}} </button>
+            <button id='gtProcessCaliResultsButton10' type="button" class="btn btn-primary" (click)="validateBeforeCompletion()" [disabled]="screenIsReadOnly() || domain.gtSelectRow().inspStatus == 'C'"> {{completeLabel()}} </button>
             <button id='gtProcessCaliResultsButton11' type="button" class="btn btn-primary" (click)="generateNc()" [disabled]="!allowGenerateNc() || screenIsReadOnly()"> {{lang().GENERATE_NC}} </button>
         </div>
     </div>
@@ -157,14 +157,14 @@
                             <label>{{lang().ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input id='gtProcessCaliResults1' type="text" name="toolNm" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly autocomplete="off"
+                            <input id='gtProcessCaliResults1' type="text" name="toolNm" class="form-control" [ngModel]="domain.gtSelectRow()?.toolNum" readonly autocomplete="off"
                             (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:2')" >
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
                             <label>{{lang().DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input id='gtProcessCaliResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly autocomplete="off"
+                            <input id='gtProcessCaliResults2' type="text" name="toolNumDesc" class="form-control" [ngModel]="domain.gtSelectRow()?.toolNumDesc" readonly autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:3')" >
                         </div>
                     </div>  
