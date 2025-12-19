@@ -435,14 +435,11 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(result).contains("SELECT " + aliasName + ".*");
             assertThat(result).contains("COUNT(*) OVER () AS TotalCount");
             assertThat(result).contains("FROM " + finalResultCte + " " + aliasName);
-            
-            // Database-specific assertions - either WITH (NOLOCK) for MSSQL or just newline for Oracle
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                assertThat(result).contains("FROM " + finalResultCte + " " + aliasName + " WITH (NOLOCK)");
-            } else {
-                // Oracle database - should not contain WITH (NOLOCK)
-                assertThat(result).doesNotContain("WITH (NOLOCK)");
-            }
+
+            // CTEs (Common Table Expressions) should NOT have WITH (NOLOCK) hint
+            // because they are derived tables, not physical tables.
+            // Table hints like WITH (NOLOCK) only apply to base tables.
+            assertThat(result).doesNotContain("WITH (NOLOCK)");
         }
 
         @Test
@@ -458,14 +455,11 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(result).contains("SELECT null.*");
             assertThat(result).contains("COUNT(*) OVER () AS TotalCount");
             assertThat(result).contains("FROM " + finalResultCte + " null");
-            
-            // Database-specific assertions - either WITH (NOLOCK) for MSSQL or just newline for Oracle
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                assertThat(result).contains("FROM " + finalResultCte + " null WITH (NOLOCK)");
-            } else {
-                // Oracle database - should not contain WITH (NOLOCK)
-                assertThat(result).doesNotContain("WITH (NOLOCK)");
-            }
+
+            // CTEs (Common Table Expressions) should NOT have WITH (NOLOCK) hint
+            // because they are derived tables, not physical tables.
+            // Table hints like WITH (NOLOCK) only apply to base tables.
+            assertThat(result).doesNotContain("WITH (NOLOCK)");
         }
     }
 
