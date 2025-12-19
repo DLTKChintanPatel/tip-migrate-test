@@ -63,11 +63,11 @@
                     <div class="col-md-12">
                         <tip-grid #stdToolNum
                             [gridContainer]="stdToolNumGridContainer"
-                            [gridConfig]="stdToolNumGridConfig"
+                            [gridConfig]="stdToolNumGridConfig()"
                             [results]="stdToolNumGridData"
                             [stateGenericName]="stdToolNumGenericName"
                             [lang]="lang()"
-                            [gridHelper]="stdToolNumGridHelper"
+                            [gridHelper]="stdToolNumGridHelper()"
                             [templates]="[
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
                                 {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
@@ -198,7 +198,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid #historyDataGrid
                             [gridContainer]= "historyListGridContainer"
-                            [gridConfig]= "stdToolNumHistoryListGridConfig"
+                            [gridConfig]= "stdToolNumHistoryListGridConfig()"
                             [results]= "historyList()"
                             [stateGenericName]= "historyListGenericName"
                             [lang]= "lang()">

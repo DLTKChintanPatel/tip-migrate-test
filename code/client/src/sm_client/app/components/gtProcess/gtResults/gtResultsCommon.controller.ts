@@ -2,6 +2,7 @@
 
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
@@ -29,7 +30,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 // For handling the common functionality
 
 export class GtResultsCommonController extends GtProcessCommonController {
-    auditListGridConfig: TipGridConfig<any>;
+    auditListGridConfig = signal<TipGridConfig<any>>(null);
     currentPrevMaintRec: any;
     currentCalibRec: any;
     stdToolNumGridData: StandardToolUsedObj[];
@@ -40,10 +41,10 @@ export class GtResultsCommonController extends GtProcessCommonController {
     stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES;
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGridHelper: GridHelper;
-    auditListGridHelper: GridHelper;
-    stdToolNumGridConfig: TipGridConfig<any>;
-    stdToolNumHistoryListGridConfig: TipGridConfig<any>;
+    stdToolNumGridHelper = signal<GridHelper>(null);
+    auditListGridHelper = signal<GridHelper>(null);
+    stdToolNumGridConfig = signal<TipGridConfig<any>>(null);
+    stdToolNumHistoryListGridConfig = signal<TipGridConfig<any>>(null);
     parentScope: any;
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, protected router: Router) {
@@ -168,8 +169,8 @@ export class GtResultsCommonController extends GtProcessCommonController {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
-        gridConfig.stateStoring = self.auditListGridHelper.initGridStateStoring();
-        gridConfig.toolbar = self.auditListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = self.auditListGridHelper().initGridStateStoring();
+        gridConfig.toolbar = self.auditListGridHelper().getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -186,7 +187,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
                 } else {
                     self.historyList.set(data.standardToolUsedHistoryList || []);
                     showModal('#stdToolUsageAuditModal');
-                    self.stdToolNumHistoryListGridConfig = self.getAuditListGridConfig(self);
+                    self.stdToolNumHistoryListGridConfig.set(self.getAuditListGridConfig(self));
                 }
             });
         }

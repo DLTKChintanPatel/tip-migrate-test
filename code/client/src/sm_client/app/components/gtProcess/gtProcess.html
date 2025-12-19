@@ -206,7 +206,7 @@
                             <div class='col-xs-12'>
                             <tip-grid #procedureListGrid
                                 [gridContainer]="procedureCodeGridContainer"
-                                [gridConfig]="procedureListGridConfig"
+                                [gridConfig]="procedureListGridConfig()"
                                 [results]="procedureCodeList()"
                                 [stateGenericName]="procedureCodeGridGenericName"
                                 [lang]="lang()">
@@ -243,7 +243,7 @@
                     <div class="col-md-12">
                         <tip-grid #gtPreviewCritGrid
                             [gridContainer]="gtPreviewCritGridContainer"
-                            [gridConfig]="gtPreviewCritGridConfig"
+                            [gridConfig]="gtPreviewCritGridConfig()"
                             [results]="domain.gtPreviewCriteria"
                             [stateGenericName]="gtPreviewCritGridGenericName"
                             [lang]="lang()">

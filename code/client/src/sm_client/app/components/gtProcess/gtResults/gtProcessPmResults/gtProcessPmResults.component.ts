@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, viewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
@@ -113,8 +113,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     focusId: string;
     warningYesNoMessage2: string;
     validData: boolean;
-    @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
-    @ViewChild('maintScheduling') maintSchedulingDataGrid: GridComponent; 
+    stdToolNumDataGrid = viewChild<GridComponent>('stdToolNum');
+    maintSchedulingDataGrid = viewChild<GridComponent>('maintScheduling'); 
     gridKey: any;
     selectedRelationIndex: number;
     isContentLoaded: boolean;
@@ -188,15 +188,15 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance());
+        this.stdToolNumGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid().getGridInstance()));
+        this.auditListGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance()));
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.stdToolNumGridConfig = this.getListGridConfig(this);
+                this.stdToolNumGridConfig.set(this.getListGridConfig(this));
                 this.maintSchedulingGridConfig.set(this.getMaintScheGridConfig());
             });
         } else {
-            this.stdToolNumGridConfig = this.getListGridConfig(this);
+            this.stdToolNumGridConfig.set(this.getListGridConfig(this));
             this.maintSchedulingGridConfig.set(this.getMaintScheGridConfig());
         }
         this.setAttachmentSettings();
@@ -423,8 +423,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         gridConfig.onEditorPreparing = (e) => {
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
-        gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.stdToolNumGridHelper().initGridStateStoring();
+        gridConfig.toolbar = this.stdToolNumGridHelper().getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
@@ -1093,7 +1093,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     openAssetNumberFindFormModal(index: number): void {
-        let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let datagrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData = {
             "gtype":       this.domain.gtData().gtype,
@@ -1180,12 +1180,12 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     addSingleToolRecord(): void {
         this.addToolToGridDataSource();
         this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     deleteTool(): void {
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         let rowKeys: any[] = dataGrid.getSelectedRowKeys();
         if (!rowKeys || !rowKeys[0]) {
             this.warningMessage = this.getVariMessage('PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE');
@@ -1275,7 +1275,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 } else {
                     self.historyList.set(data.standardToolUsedHistoryList || []);
                     showModal('#stdToolUsageAuditModal');
-                    self.stdToolNumHistoryListGridConfig = self.getAuditListGridConfig(self);
+                    self.stdToolNumHistoryListGridConfig.set(self.getAuditListGridConfig(self));
                 }
             });
         }
@@ -1285,7 +1285,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if(!this.isContentLoaded) {
             return false;
         }
-        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid().getGridInstance();
         if (dataGrid) {
             let selectedRows = dataGrid.getSelectedRowsData();
             return selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval";
@@ -1296,7 +1296,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     //Maintenance Detail Screen
     openMaintenanceDetails(): void {
-        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
             if (selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
                 this.maintenanceDetails.loadComponent().then(component => {

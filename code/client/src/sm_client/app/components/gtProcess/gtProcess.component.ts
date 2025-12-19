@@ -1,6 +1,6 @@
 import { RouterModule, Router } from '@angular/router';
 'use strict';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, ChangeDetectorRef } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, ChangeDetectorRef, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -42,8 +42,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
-    @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
+    gtPreviewCritGridComponent = viewChild<GridComponent>('gtPreviewCritGrid');
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService, router: Router) {
         super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
