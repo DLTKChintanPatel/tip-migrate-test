@@ -46,12 +46,12 @@
         <div class='col-xs-12'>
             <tip-grid 
                 [gridContainer]="gtProcessGridContainer"
-                [gridConfig]="gtProcessGridConfig"
+                [gridConfig]="gtProcessGridConfig()"
                 [results]="gtProcessListGridCustomStore"
                 [currentGridState]="domain.gridStateInfo"
                 [stateGenericName]="gtProcessGenericName"
                 [lang]="lang()"
-                [gridHelper]="gtProcessGridHelper">
+                [gridHelper]="gtProcessGridHelper()">
             </tip-grid>
         </div>
     </div>

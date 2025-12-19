@@ -1,6 +1,6 @@
 'use strict';
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
@@ -92,7 +92,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     messageDialogBoxService: MessageDialogBoxService;
     historyList = signal<StandardToolUsedHistoryObj[]>([]);
     loadDataFlag = signal<boolean>(true);
-    @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
+    stdToolNumDataGrid = viewChild<GridComponent>('stdToolNum');
     savedDataWarningMsgs = signal<string[]>([]);
     userAcceptedAllWarnings = signal<boolean>(false);
     skipPassFailValidation = signal<boolean>(false);
@@ -127,7 +127,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     remarkText: string;
-    @ViewChild('stdToolNumHistory') stdToolNumHistoryDataGrid: GridComponent;
+    stdToolNumHistoryDataGrid = viewChild<GridComponent>('stdToolNumHistory');
     warningYesNoMessage: string;
     critCodeString: string;
     focusId: string;
@@ -198,14 +198,14 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid.getGridInstance());
+        this.stdToolNumGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid().getGridInstance()));
+        this.auditListGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid().getGridInstance()));
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.stdToolNumGridConfig = this.getListGridConfig();
+                this.stdToolNumGridConfig.set(this.getListGridConfig());
             });
         } else {
-            this.stdToolNumGridConfig = this.getListGridConfig();
+            this.stdToolNumGridConfig.set(this.getListGridConfig());
         }
         this.setAttachmentSettings();
         this.setEditorConfig();
@@ -434,8 +434,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         gridConfig.onEditorPreparing = (e) => {
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
-        gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.stdToolNumGridHelper().initGridStateStoring();
+        gridConfig.toolbar = this.stdToolNumGridHelper().getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
@@ -1295,7 +1295,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     openAssetNumberFindFormModal(index: number): void {
-        let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let datagrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData: any = {
             "gtype":       this.domain.gtData().gtype,
@@ -1388,12 +1388,12 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     addSingleToolRecord(): void {
         this.addToolToGridDataSource();
         this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     deleteTool(): void {
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         let rowKeys: any[] = dataGrid.getSelectedRowKeys();
         if (!rowKeys || !rowKeys[0]) {
             this.warningMessage = this.getVariMessage('PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE');

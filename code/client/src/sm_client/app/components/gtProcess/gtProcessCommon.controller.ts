@@ -2,7 +2,7 @@
 import lodash from 'lodash';
 import { NavigationService } from '../../services/navigation.service';
 import $log from 'hlog';
-import { signal, WritableSignal } from '@angular/core';
+import { signal, viewChild, WritableSignal } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
@@ -57,11 +57,11 @@ export class GtProcessCommonController extends BaseComponentController {
     dynamicPrefixType = signal<{ id: string; name: string; }>({ id: '', name: '' });
     initModalLabel = signal<string>('');
     typeLabel = signal<string>('');
-    procedureListGridConfig: TipGridConfig<GtPreventMaintenance>;
+    procedureListGridConfig = signal<TipGridConfig<GtPreventMaintenance>>(null);
     enableInitOk = signal<boolean>(false);
     processReport = signal<any>({});
     gtPreviewCritGridContainer: string;
-    gtPreviewCritGridConfig:  TipGridConfig<any>;
+    gtPreviewCritGridConfig = signal<TipGridConfig<any>>(null);
     gtInspectMessage: string;
     gtProcessYesNoMessage: string;
     ynSelect: string;
@@ -73,9 +73,9 @@ export class GtProcessCommonController extends BaseComponentController {
     self: GtProcessCommonController;
     downloadParams: DownloadAttachmentHttpParams;
     procedureCodeGridGenericName: string;
-    procedureCodeGridGridHelper: GridHelper;
+    procedureCodeGridGridHelper = signal<GridHelper>(null);
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    procedureListGridComponent: GridComponent;
+    procedureListGridComponent = viewChild<GridComponent>('procedureListGrid');
 
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, public gtProcessService: GtProcessService, gtProcessDomain : GtProcessDomain, public notificationService: NotificationService, protected router: Router) {
         super(name, angularDataService, navigationService, null, tipSharedService, router);
@@ -230,7 +230,7 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         } else { //PM
             this.defaultPmType = this.pmTypeList().find(x => x.name === this.domain.gtSelectRow().pmType);
-            this.procedureListGridConfig = this.getProcedureListGridConfigs();
+            this.procedureListGridConfig.set(this.getProcedureListGridConfigs());
             this.getMasterPreventiveMaintenance().then(data => {
                 //Prepare the procedure code list
                 this.procedureCodeList.set(this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N'));
@@ -277,7 +277,7 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         } else {
             hideModal('#initPmModal');
-            let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
+            let dataGrid: dxDataGrid = this.procedureListGridComponent().getGridInstance();
             params.processInit.prevMaintenanceList = dataGrid ? dataGrid.getSelectedRowsData() : [];
             for (let i = 0; i < this.pmTypeList().length; i++) {
                 params.processInit[this.pmTypeList()[i].id] = this.pmTypeList()[i].selected;
@@ -443,7 +443,7 @@ export class GtProcessCommonController extends BaseComponentController {
             hasCheckedPmType = hasCheckedPmType || pmType.selected;
         });
         this.enableInitOk.set(hasCheckedPmType);
-        let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
+        let dataGrid: dxDataGrid = this.procedureListGridComponent().getGridInstance();
         if (dataGrid) {
             dataGrid.selectRows(selectedRowsInInitModal, false);
         }
@@ -649,7 +649,7 @@ export class GtProcessCommonController extends BaseComponentController {
         if (this.domain.gtSelectRow().inspStatus == 'W') {
             this.gtPreviewCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVIEW_CRIT_GRID_CONTAINER;
             this.gtPreviewCritGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVIEW_CRIT_GRID_GENERIC_NAME;
-            this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
+            this.gtPreviewCritGridConfig.set(this.getGtPreviewCritGridConfig(this));
             this.getPreviewCrit();
         } else {
             this.gtInspectMessage = this.lang().ONLY_WAITING_INSP_PREVIEW_WARRING;
