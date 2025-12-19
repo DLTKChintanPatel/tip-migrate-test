@@ -108,6 +108,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     fmeTaskPlanGridConfig: TipAgGridConfig<FmeTaskPlanDTO>;
     fmeTaskPlanGridData:  FmeTaskPlanDTO[];
     fmeTaskPlanGridHelper: TipAgGridHelper;
+    currentFmeStyle: string = null;
 
     private lastEditedRowIndex: number = -1;
     private selectedRowIndicesBeforeEdit: Set<number> = new Set();
@@ -166,6 +167,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_GRID_GENERIC_NAME;
         this.fmeTaskPlanRecordsForCaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
         this.fmeTaskPlanRecordsForCaGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
+        this.currentFmeStyle = this.domain.getFmeType()?.fmeStyle;
         this.initializeGrid();
         // Initialize empty data array
         if (!this.fmeTaskPlanGridData) {
@@ -733,6 +735,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         headerClass: "vertical-header",
                         cellRenderer: 'agCheckboxCellRenderer',
                         cellEditor: 'agCheckboxCellEditor',
+                        editable: (params: any) => {
+                            return this.isEditCaRequiredAllowed();
+                        },
                         suppressKeyboardEvent: (params: any) => {
                             return params.editing;
                         },
@@ -1389,6 +1394,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             });
         }
         this.fmeRecord = this.domain.getFmeRecord();
+
+        // Check if FME style has changed - if so, reinitialize the grid to update column structure
+        const newFmeStyle = this.domain.getFmeType()?.fmeStyle;
+        if (this.currentFmeStyle !== newFmeStyle) {
+            this.currentFmeStyle = newFmeStyle;
+            this.initializeGrid();
+        }
         if (this.fmeRecord.fmeTaskPlanList && this.fmeRecord.fmeTaskPlanList.length > 0) {
             const recordsWithCA = this.fmeRecord.fmeTaskPlanList.filter(tp => tp.canumber);
         }
