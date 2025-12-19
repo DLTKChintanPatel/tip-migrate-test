@@ -176,9 +176,15 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.SAVE_FME, () => {
             if (this.isModified) {
-                this.saveTaskPlans().then(() => {
-                    this.isModified = false;
-                });
+                const gridApi = this.fmeTaskPlanGrid?.agGrid?.api;
+                if (gridApi) {
+                    gridApi.stopEditing();
+                }
+                setTimeout(() => {
+                    this.saveTaskPlans().then(() => {
+                        this.isModified = false;
+                    });
+                }, 100);
             }
         });
 
@@ -2571,8 +2577,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "taskPlanReopening":  options?.taskPlanReopening || 'F'
         };
 
-        console.log('=== saveTaskPlans() - Sending Request ===');
-        console.log('Request PKs before formatting:', request.fmeTaskPlans.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
 
         request.fmeTaskPlans.forEach(taskPlan => {
       this.formatTaskPlanDatesToString(taskPlan);
@@ -2582,7 +2586,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
       taskPlan.reEvalRpn = this.calculateGroupReEvalRPN(taskPlan);
      });
 
-        console.log('Request PKs after formatting:', request.fmeTaskPlans.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
 
         return firstValueFrom(this.fmeTaskPlanService.saveFmeTaskPlans(request)).then(data => {
             this.isSaving = false;
@@ -2594,8 +2597,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                 let savedData = data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
 
-                console.log('=== saveTaskPlans() - Backend Response ===');
-                console.log('Saved data PKs:', savedData.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
 
                 // Save current selection before updating data
                 const selectedRowKeys: number[] = [];
@@ -2629,8 +2630,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.assignSpanGroupIds();
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
 
-                console.log('After resequence, grid data PKs:', this.fmeTaskPlanGridData.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
-                console.log('=== saveTaskPlans() - Complete ===');
 
                 // Restore selection after data update
                 if (selectedRowKeys.length > 0 && this.fmeTaskPlanGrid && this.fmeTaskPlanGrid.agGrid && this.fmeTaskPlanGrid.agGrid.api) {
@@ -3404,7 +3403,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         // Get the grid API to access selected nodes
         const gridApi = event.api || this.fmeTaskPlanGridComponent?.getGridInstance()?._gridApi;
         if (!gridApi) {
-            console.error('Grid API not available in onCellEditingStarted');
             return;
         }
         const selectedNodes = gridApi.getSelectedNodes();
@@ -3794,7 +3792,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
         if (!gridApi) {
-            console.error('Grid API not available');
             return;
         }
 
