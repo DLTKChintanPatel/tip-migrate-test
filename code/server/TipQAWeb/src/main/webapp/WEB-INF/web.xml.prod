@@ -30,10 +30,6 @@
             /WEB-INF/customContext.xml
         </param-value>
     </context-param>
-    <context-param>
-        <param-name>isLog4jAutoShutdownDisabled</param-name>
-        <param-value>true</param-value>
-    </context-param>
     <filter>
         <filter-name>springSecurityFilterChain</filter-name>
         <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
@@ -71,11 +67,9 @@
         </listener-class>
     </listener>
     <listener>
-        <listener-class>org.apache.logging.log4j.web.Log4jServletContextListener</listener-class>
-    </listener>
-    <listener>
         <listener-class>com.tiptech.tipqaweb.listener.TipServletContextListener</listener-class>
     </listener>
+
     <!-- Cache Control Filter to prevent browser caching -->
     <filter>
         <filter-name>cacheControlFilter</filter-name>
@@ -85,18 +79,7 @@
         <filter-name>cacheControlFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-    <filter>
-        <filter-name>log4jServletFilter</filter-name>
-        <filter-class>org.apache.logging.log4j.web.Log4jServletFilter</filter-class>
-    </filter>
-    <filter-mapping>
-        <filter-name>log4jServletFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-        <dispatcher>REQUEST</dispatcher>
-        <dispatcher>FORWARD</dispatcher>
-        <dispatcher>INCLUDE</dispatcher>
-        <dispatcher>ERROR</dispatcher>
-    </filter-mapping>
+
 	<error-page>
 		<location>/WEB-INF/generalError.html</location>
 	</error-page>
