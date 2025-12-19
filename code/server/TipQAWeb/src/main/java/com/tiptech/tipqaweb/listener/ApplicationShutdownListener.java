@@ -1,11 +1,12 @@
 // LINT_TAG AUTO_GENERATED
 package com.tiptech.tipqaweb.listener;
 
-import jakarta.servlet.ServletContextEvent;
-import jakarta.servlet.ServletContextListener;
-import jakarta.servlet.annotation.WebListener;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import javax.servlet.ServletContextEvent;
+import javax.servlet.ServletContextListener;
+import javax.servlet.annotation.WebListener;
 
 /**
  * ApplicationShutdownListener handles proper cleanup of resources during application shutdown.
