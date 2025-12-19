@@ -33,7 +33,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     auditListGridConfig = signal<TipGridConfig<any>>(null);
     currentPrevMaintRec: any;
     currentCalibRec: any;
-    stdToolNumGridData: StandardToolUsedObj[];
+    stdToolNumGridData = signal<StandardToolUsedObj[]>([]);
     origStdToolNumGridData: StandardToolUsedObj[];
     gridDataModified: boolean;
     gtCalResultList: GtCalResultExt[];
@@ -244,8 +244,8 @@ export class GtResultsCommonController extends GtProcessCommonController {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal('#gtCalibResultsWarningModal');
                 } else {
-                    this.stdToolNumGridData = data.standardToolUsedList || [];
-                    this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData);
+                    this.stdToolNumGridData.set(data.standardToolUsedList || []);
+                    this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData());
                     this.gridDataModified = false;
                 }
             });

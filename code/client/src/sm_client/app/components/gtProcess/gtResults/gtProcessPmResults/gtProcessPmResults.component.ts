@@ -154,7 +154,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         super.onInit();
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
-        this.stdToolNumGridData = [];
+        this.stdToolNumGridData.set([]);
 
         this.maintSchedulingContainer = GRID_CONTAINERS_GENERIC_NAMES.MAINT_SCHEDULING_CONTAINER;
         this.maintSchedulingGenericName = GRID_CONTAINERS_GENERIC_NAMES.MAINT_SCHEDULING_GENERIC_NAME;
@@ -1121,7 +1121,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
             for (let i = 0; i < response.selectedRows.length; i++) {
-                let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+                let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                     this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
@@ -1131,7 +1131,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 this.addToolToGridDataSource(response.selectedRows[i]);
             }
         } else if (!response.multiSelect && response.selectedRows) {
-            let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+            let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
             if (existingTools.includes(response.selectedRows[0].toolNum)) {
                 this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                 this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[0].toolNum);
@@ -1158,7 +1158,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "dateModified":        null,
             "toolDesc":            !lodash.isEmpty(record) ? record.toolNumDesc : ""
         };
-        this.stdToolNumGridData.push(row);
+        this.stdToolNumGridData.update(data => [...data, row]);
         this.toolGridDataModified();
     }
 
@@ -1170,7 +1170,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     cancelToolGridEdit(): void {
-        this.stdToolNumGridData = lodash.cloneDeep(this.origStdToolNumGridData);
+        this.stdToolNumGridData.set(lodash.cloneDeep(this.origStdToolNumGridData));
         this.gridDataModified = false;
         if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
             super.unlockRecord(this.domain.gtSelectRow().gtsn);
@@ -1179,7 +1179,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     addSingleToolRecord(): void {
         this.addToolToGridDataSource();
-        this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
+        this.selectedRelationIndex = this.stdToolNumGridData().length - 1;
         let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
@@ -1199,7 +1199,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     saveToolGridData(): void {
         if (this.validateSavingToolData()) {
             let params: GtCalibStdToolSaveUpdateRequestDTO = {
-                "stdToolUsedList": this.stdToolNumGridData,
+                "stdToolUsedList": this.stdToolNumGridData(),
                 "gtsn":            this.domain.gtSelectRow().gtsn,
                 "businessUnit":    this.domain.gtSelectRow().businessUnit,
                 "inspType":        "PREVENTIVE_MAINTENANCE"
@@ -1220,9 +1220,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     validateSavingToolData(): boolean {
-        if (this.stdToolNumGridData) {
-            for (let i = 0; i < this.stdToolNumGridData.length; i++) {
-                if (!this.stdToolNumGridData[i].toolNum) {
+        if (this.stdToolNumGridData()) {
+            for (let i = 0; i < this.stdToolNumGridData().length; i++) {
+                if (!this.stdToolNumGridData()[i].toolNum) {
                     this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
                     showModal("#gtPrevMaintResultsWarningModal");
                     return false;

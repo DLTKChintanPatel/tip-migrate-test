@@ -638,7 +638,7 @@ export class GtProcessCommonController extends BaseComponentController {
             let dataGrid: dxDataGrid = e.component;
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
-                dataGrid.selectRows(self.domain.gtPreviewCriteria[0], false);
+                dataGrid.selectRows(self.domain.gtPreviewCriteria()[0], false);
             }
         };
 

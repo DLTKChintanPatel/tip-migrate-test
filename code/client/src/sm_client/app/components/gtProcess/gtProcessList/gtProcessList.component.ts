@@ -68,7 +68,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     pivotDataSource: PivotGridDataSource;
     clickTimer: any;
     lastRowCLickedId: number;
-    gtProcessListGridCustomStore: CustomStore;
+    gtProcessListGridCustomStore = signal<CustomStore>(null);
     needRefreshForFormatting: boolean;
     isGridContentReadyExecuted: boolean;
     isExporting?: boolean;
@@ -519,7 +519,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
-            "dataSource": this.gtProcessListGridCustomStore,
+            "dataSource": this.gtProcessListGridCustomStore(),
             "gridContainer": this.gtProcessGridContainer,
             "gridHelper": this.gtProcessGridHelper(),
             "performTaskAfterQueryFunc": () => {
@@ -555,11 +555,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.gtProcessListGridCustomStore = this.gtProcessDataGrid().setupCustomStoreForQuery(
+        this.gtProcessListGridCustomStore.set(this.gtProcessDataGrid().setupCustomStoreForQuery(
            this.domain.getKeyName(),
             params,
             (params) => this.performGtProcessListQuery(params)
-        );
+        ));
     }
 
     clearGtQuery(): void {
