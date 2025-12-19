@@ -184,7 +184,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
-        this.stdToolNumGridData = [];
+        this.stdToolNumGridData.set([]);
 
         this.historyListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
@@ -1323,7 +1323,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
             for (let i = 0;i < response.selectedRows.length;i++) {
-                let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+                let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
                 let gtRecord : any = response.selectedRows[i];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
@@ -1338,7 +1338,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.addToolToGridDataSource(response.selectedRows[i]);
             }
         } else if (!response.multiSelect && response.selectedRows) {
-            let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+            let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
             if (existingTools.includes(response.selectedRows[0].toolNum)) {
                 this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                 this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[0].toolNum);
@@ -1365,7 +1365,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "dateModified":        null,
             "toolDesc":            !lodash.isEmpty(record) ? record.toolNumDesc : ""
         };
-        this.stdToolNumGridData.push(row);
+        this.stdToolNumGridData.update(data => [...data, row]);
         this.toolGridDataModified();
     }
 
@@ -1378,7 +1378,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     cancelToolGridEdit(): void {
-        this.stdToolNumGridData = lodash.cloneDeep( this.origStdToolNumGridData );
+        this.stdToolNumGridData.set(lodash.cloneDeep( this.origStdToolNumGridData ));
         this.gridDataModified = false;
         if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
             super.unlockRecord(this.domain.gtSelectRow().gtsn);
@@ -1387,7 +1387,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     addSingleToolRecord(): void {
         this.addToolToGridDataSource();
-        this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
+        this.selectedRelationIndex = this.stdToolNumGridData().length - 1;
         let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
@@ -1407,7 +1407,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     saveToolGridData(): void {
         if (this.validateSavingToolData()) {
             let params: GtCalibStdToolSaveUpdateRequestDTO = {
-                "stdToolUsedList": this.stdToolNumGridData,
+                "stdToolUsedList": this.stdToolNumGridData(),
                 "gtsn":            this.domain.gtSelectRow().gtsn,
                 "businessUnit":    this.domain.gtSelectRow().businessUnit,
                 "inspType":        "CALIBRATION"
@@ -1428,9 +1428,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     validateSavingToolData(): boolean {
-        if (this.stdToolNumGridData) {
-            for (let i = 0; i < this.stdToolNumGridData.length;i++) {
-                if (!this.stdToolNumGridData[i].toolNum) {
+        if (this.stdToolNumGridData()) {
+            for (let i = 0; i < this.stdToolNumGridData().length;i++) {
+                if (!this.stdToolNumGridData()[i].toolNum) {
                     this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
                     showModal("#gtCalibResultsWarningModal");
                     return false;

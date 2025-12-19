@@ -82,7 +82,7 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     ncPwadmin: NcPwadmin;
     tipDownloadFileComponent: TipDownloadFileComponent;
     locus: string;
-    gtPreviewCriteria: any;
+    gtPreviewCriteria = signal<any>([]);
     gtProcessOrig: any;
     tipEmailReportComponent: TipEmailReportComponent;
     ipInspectMessage: string;
