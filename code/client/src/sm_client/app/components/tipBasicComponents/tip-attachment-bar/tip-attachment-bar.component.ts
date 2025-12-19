@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild , input} from '@angular/core';
+import { Component, input, output, viewChild, effect, signal, model, ChangeDetectionStrategy } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 import * as lodash from 'lodash';
@@ -78,7 +78,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   invalidFileMessage?: string,
   /**
    *  need to be used in combination of maxHeightSizeOfAttachment, maxWidthSizeOfAttachment, validateAttachmentDimension.
-   * 
+   *
    * the warning message if dimension of the image does not met the requirement
    */
   invalidWidthAndHeightMessage?: string,
@@ -92,7 +92,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   maxAttachmentSize?: number,
   /**
    *  need to be used in combination of maxHeightSizeOfAttachment, maxWidthSizeOfAttachment, validateAttachmentDimension.
-   * 
+   *
    * the height limit of image in pixel
    */
   maxHeightSizeOfAttachment?: number,
@@ -102,7 +102,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   maxNumberOfAttachments?: number,
   /**
    *  need to be used in combination of maxHeightSizeOfAttachment, maxWidthSizeOfAttachment, validateAttachmentDimension.
-   * 
+   *
    * the width limit of image in pixel
    */
   maxWidthSizeOfAttachment?: number,
@@ -116,7 +116,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   useDmTemplate?: boolean,
   /**
    *  need to be used in combination of maxHeightSizeOfAttachment, maxWidthSizeOfAttachment, validateAttachmentDimension.
-   * 
+   *
    * whether to validate image dimension, if false then all dependent properties will be ignored
    */
   validateAttachmentDimension?: boolean,
@@ -167,59 +167,87 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
 @Component({
   selector: 'tip-attachment-bar',
   templateUrl: './tip-attachment-bar.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
         CommonModule, TipAttachmentBarCoreComponent
     ]
 })
-export class TipAttachmentBarComponent implements OnChanges {
-    @Input() settings: TipAttachmentSettings;
-    // So far only viewing doc property will be updated by this output.
-    @Output() settingsChange = new EventEmitter<TipAttachmentSettings>();
-    lang = input<any>()
+export class TipAttachmentBarComponent {
+    // ✨ Signal inputs (backward compatible with non-signal parents)
+    settings = model<TipAttachmentSettings>();
+    lang = input<any>();
 
-    @Output() saveAttachmentGrp = new EventEmitter<TipAttachmentBarSaveAttachmentGrpEvent>()
+    // ✨ Signal outputs (backward compatible)
+    settingsChange = output<TipAttachmentSettings>();
+    saveAttachmentGrp = output<TipAttachmentBarSaveAttachmentGrpEvent>();
 
-    @ViewChild(TipAttachmentBarCoreComponent) coreComponent: TipAttachmentBarCoreComponent;
+    // ✨ Signal ViewChild
+    coreComponent = viewChild<TipAttachmentBarCoreComponent>(TipAttachmentBarCoreComponent);
 
-    refreshCount = 0;
+    // ✨ Internal state as signal
+    refreshCount = signal(0);
+    private isFirstChange = true;
+
     angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
       this.angularDataService = angularDataService;
+
+      // ✨ Replace ngOnChanges with effect
+      effect(() => {
+          const currentSettings = this.settings();
+          // Track settings changes and increment refresh count (skip first change)
+          if (currentSettings) {
+              if (this.isFirstChange) {
+                  this.isFirstChange = false;
+              } else {
+                  this.refreshCount.update(count => count + 1);
+              }
+          }
+      });
     }
 
-    ngOnChanges(changes: SimpleChanges): void {
-        if (changes["settings"] && !changes["settings"].isFirstChange()) {
-          this.refreshCount++;
-        }
-    }
-
-    triggerSaveAttachmentGrp($event) {
+    triggerSaveAttachmentGrp($event: TipAttachmentBarSaveAttachmentGrpEvent) {
       this.saveAttachmentGrp.emit($event);
     }
 
-    updateViewingDoc(viewingDoc) {
-      this.settings.viewingDoc = viewingDoc;
-      this.settingsChange.emit(this.settings);
+    updateViewingDoc(viewingDoc: boolean) {
+      const currentSettings = this.settings();
+      if (currentSettings) {
+          // ✨ Update the model signal (immutable update)
+          const updatedSettings = {
+              ...currentSettings,
+              viewingDoc
+          };
+          this.settings.set(updatedSettings);
+          // ✨ Emit the updated settings for backward compatibility
+          this.settingsChange.emit(updatedSettings);
+      }
     }
 
     static async saveAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {
-      const promises = attachmentBars.map(r => r.coreComponent.saveFilesInSecuredFileSystem());
+      const promises = attachmentBars.map(r => {
+          const core = r.coreComponent();  // ✨ Call signal
+          return core?.saveFilesInSecuredFileSystem();
+      });
       await Promise.all(promises);
       if(attachmentBars.length > 0) {
         await attachmentBars[0].angularDataService.deleteEditedFilesFromDirectory();
       }
     }
-  
+
     static async cancelAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {
-      const promises = attachmentBars.map(r => r.coreComponent.cancelAttachmentBar());
+      const promises = attachmentBars.map(r => {
+          const core = r.coreComponent();  // ✨ Call signal
+          return core?.cancelAttachmentBar();
+      });
       await Promise.all(promises);
       if(attachmentBars.length > 0) {
         await attachmentBars[0].angularDataService.deleteEditedFilesFromDirectory();
       }
     }
-    
+
     /**
      * This method is used to update the DM_WHERE_USED data for the given attachment bars.
      * @param attachmentBars - The list of attachment bars for which the DM_WHERE_USED data needs to be updated.
@@ -231,23 +259,26 @@ export class TipAttachmentBarComponent implements OnChanges {
 
       let dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
       for (let att of attachmentBars) {
-        if (lodash.size(att.settings.dmWhereUsedDTOList)) {
-          dmWhereUsedDTOList = dmWhereUsedDTOList.concat(att.settings.dmWhereUsedDTOList);
+        const attSettings = att.settings();  // ✨ Call signal
+        if (!attSettings) continue;
+
+        if (lodash.size(attSettings.dmWhereUsedDTOList)) {
+          dmWhereUsedDTOList = dmWhereUsedDTOList.concat(attSettings.dmWhereUsedDTOList);
         } else {
           dmWhereUsedDTOList.push({
-            attachmentGrp:   att.settings.attachmentGrp ?? 0,
-            prevAttachGrp:   att.settings.prevAttachGrp ?? 0,
-            whereUsedModule: att.settings.whereUsedModule,
-            moduleType:      att.settings.moduleType,
-            businessUnit:    att.settings.businessUnit,
-            planNumber:      att.settings.planNumber,
-            planRevision:    att.settings.planRevision,
-            operationCode:   att.settings.operationCode,
-            partAssetNum:    att.settings.additionalDmWhereUsedData?.partAssetNum,
-            critTaskSerial:  att.settings.additionalDmWhereUsedData?.critTaskSerial,
-            paramTypeCode:   att.settings.additionalDmWhereUsedData?.paramTypeCode,
-            attachBarName:   att.settings.additionalDmWhereUsedData?.attachBarName,
-            seqSuppNum:      att.settings.additionalDmWhereUsedData?.seqSuppNum,
+            attachmentGrp:   attSettings.attachmentGrp ?? 0,
+            prevAttachGrp:   attSettings.prevAttachGrp ?? 0,
+            whereUsedModule: attSettings.whereUsedModule,
+            moduleType:      attSettings.moduleType,
+            businessUnit:    attSettings.businessUnit,
+            planNumber:      attSettings.planNumber,
+            planRevision:    attSettings.planRevision,
+            operationCode:   attSettings.operationCode,
+            partAssetNum:    attSettings.additionalDmWhereUsedData?.partAssetNum,
+            critTaskSerial:  attSettings.additionalDmWhereUsedData?.critTaskSerial,
+            paramTypeCode:   attSettings.additionalDmWhereUsedData?.paramTypeCode,
+            attachBarName:   attSettings.additionalDmWhereUsedData?.attachBarName,
+            seqSuppNum:      attSettings.additionalDmWhereUsedData?.seqSuppNum,
           });
         }
       }
@@ -259,8 +290,9 @@ export class TipAttachmentBarComponent implements OnChanges {
         }
         attachmentBars[0].attachmentService.updateDmWhereUsedList(req).subscribe(data => {
           if (data.message) {
-            let message: string = attachmentBars[0].lang()[data.message];
-            attachmentBars[0].attachmentService.showGenericErrorInModal(message ?? data.message, attachmentBars[0].lang());
+            const langMap = attachmentBars[0].lang();  // ✨ Call signal
+            let message: string = langMap?.[data.message];
+            attachmentBars[0].attachmentService.showGenericErrorInModal(message ?? data.message, langMap);
           }
         });
       }
