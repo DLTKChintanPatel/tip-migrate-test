@@ -1,4 +1,3 @@
-// MIGRATION: Converted from UI-Router to Angular Router
 import { Routes } from '@angular/router';
 
 export const potentialAreasOfImpactRoute: Routes = [
