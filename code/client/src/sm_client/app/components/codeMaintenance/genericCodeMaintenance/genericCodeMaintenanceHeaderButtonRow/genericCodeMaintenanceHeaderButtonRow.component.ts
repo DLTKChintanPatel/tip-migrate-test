@@ -134,10 +134,13 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     createNewRecord() {
-        this.domain.setRecordEdited(true);
-        this.domain.setNewRecord(true);
-        this.navToTab(this.tabMoveTo);
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+        this.navToTab(this.tabMoveTo).then(success => {
+            if (success) {
+                this.domain.setRecordEdited(true);
+                this.domain.setNewRecord(true);
+                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+            }
+        });
     }
 
     cancelChanges() {
