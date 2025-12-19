@@ -3,26 +3,26 @@
     <div class="row">
         <fieldset class="scheduler-border">
             <div class="col-md-4 col-sm-6">
-                <select id='gtProcessListDropdown1' [ngModel]="processChoice()" (ngModelChange)="updateProcessChoice($event); changeProcessChoice()" class="form-control">
-                    <option *ngFor="let temp of processChoices()" [value]="temp.id">{{temp.name}}</option>
+                <select id='gtProcessListDropdown1' [ngModel]="domain.processChoice()" (ngModelChange)="updateProcessChoice($event); changeProcessChoice()" class="form-control">
+                    <option *ngFor="let temp of domain.processChoices" [value]="temp.id">{{temp.name}}</option>
                 </select>
             </div>
             <div class="col-md-4 col-sm-6">
-                <span  *ngIf="processChoice() == 'C'">
-                    <select id='gtProcessListDropdown2' [ngModel]="calStatus()" (ngModelChange)="updateCalStatus($event)" class="form-control">
-                        <option *ngFor="let temp of calStatusChoices()" [value]="temp.id">{{temp.name}}</option>
+                <span  *ngIf="domain.processChoice() == 'C'">
+                    <select id='gtProcessListDropdown2' [ngModel]="domain.calStatus" (ngModelChange)="updateCalStatus($event)" class="form-control">
+                        <option *ngFor="let temp of domain.calStatusChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
-                <span *ngIf="processChoice() == 'P'">
-                    <select id='gtProcessListDropdown3' [ngModel]="pmStatus()" (ngModelChange)="updatePmStatus($event)" class="form-control">
-                        <option *ngFor="let temp of pmStatusChoices()" [value]="temp.id">{{temp.name}}</option>
+                <span *ngIf="domain.processChoice() == 'P'">
+                    <select id='gtProcessListDropdown3' [ngModel]="domain.pmStatus" (ngModelChange)="updatePmStatus($event)" class="form-control">
+                        <option *ngFor="let temp of domain.pmStatusChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
             </div>
             <div class="col-md-4 col-sm-6">
-                <span *ngIf="processChoice() == 'P'">
-                    <select id='gtProcessListDropdown4' [ngModel]="pmTypes()" (ngModelChange)="updatePmTypes($event)" class="form-control" multiple>
-                        <option *ngFor="let temp of pmTypeChoices()" [value]="temp.id">{{temp.name}}</option>
+                <span *ngIf="domain.processChoice() == 'P'">
+                    <select id='gtProcessListDropdown4' [ngModel]="domain.pmTypes" (ngModelChange)="updatePmTypes($event)" class="form-control" multiple>
+                        <option *ngFor="let temp of domain.pmTypeChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
             </div>
