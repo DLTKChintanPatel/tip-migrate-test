@@ -184,7 +184,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
                     self.warningMessage = this.getVariMessage(data.message);
                     showModal('#gtCalibResultsWarningModal');
                 } else {
-                    self.historyList = data.standardToolUsedHistoryList || [];
+                    self.historyList.set(data.standardToolUsedHistoryList || []);
                     showModal('#stdToolUsageAuditModal');
                     self.stdToolNumHistoryListGridConfig = self.getAuditListGridConfig(self);
                 }
