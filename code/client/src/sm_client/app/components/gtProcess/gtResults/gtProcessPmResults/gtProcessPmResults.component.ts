@@ -210,7 +210,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.skipPassFailValidation = false;
         this.toolValidWarningAccepted = false;
         this.pmResultDataModified = false;
-        this.domain.recordEdited = false;
+        this.domain.recordEdited.set(false);
         this.getStandardToolNumbers();
         this.loadPmSchedulingGridData().then( () => {
             this.loadData();
@@ -239,11 +239,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     loadData(): void {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "toolNum":      this.domain.gtSelectRow.toolNum
+                "gtsn":         this.domain.gtSelectRow().gtsn,
+                "businessUnit": this.domain.gtSelectRow().businessUnit,
+                "toolNum":      this.domain.gtSelectRow().toolNum
             };
             this.gtProcessPmResultsService.getGtCalibrationRecord(params).subscribe(data => {
                 if (data.message) {
@@ -285,11 +285,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     loadPmSchedulingGridData(): Promise<unknown> {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "toolNum":      this.domain.gtSelectRow.toolNum
+                "gtsn":         this.domain.gtSelectRow().gtsn,
+                "businessUnit": this.domain.gtSelectRow().businessUnit,
+                "toolNum":      this.domain.gtSelectRow().toolNum
             };
             return firstValueFrom(this.gtProcessPmResultsService.getGtPmSchedulingList(params)).then(data => {
                 if (data.message) {
@@ -309,7 +309,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     loadUILayouts(): void {
         this.defaultUiFields();
         let uiView: TipQaUiElement[][] = this.getUILayoutView();
-        if (!this.objectIsEmpty(this.currentPrevMaintRec) && !this.objectIsEmpty(this.domain.gtSelectRow)) {
+        if (!this.objectIsEmpty(this.currentPrevMaintRec) && !this.objectIsEmpty(this.domain.gtSelectRow())) {
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
             });
@@ -319,10 +319,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             this.currentPrevMaintRec.gtMasterRec = {};
         }
         this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData());
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
             if (!this.screenIsReadOnly()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
+                this.checkRecordLockStatus(this.domain.gtSelectRow().gtsn).then( data => {
                     if (!this.objectIsEmpty(data)) {
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
@@ -334,7 +334,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                                 showModal('#gtPrevMaintResultsWarningModal');
                             }
                         } else {
-                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow());
                         }
                     }
                 });
@@ -735,7 +735,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     saveOrCompleteCalibration(isComplete: boolean): void {
-        if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
+        if (this.domain.gtSelectRow().gtsn && this.currentPrevMaintRec.gtsn) {
             let currentPrevMaintRec: GtUpdateCaliResultsRequestObj = lodash.cloneDeep(this.currentPrevMaintRec);
             let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData());
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
@@ -744,9 +744,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 "isUpdating":     !isComplete,
                 "gtCalRecordDTO": this.covertDateFieldsForDB(currentPrevMaintRec),
                 "userAcceptedAllWarnings":   this.userAcceptedAllWarnings,
-                "gtType":                    this.domain.gtData.gtype,
-                "businessUnit":              this.domain.gtSelectRow.businessUnit,
-                "gtsn":                      this.domain.gtSelectRow.gtsn,
+                "gtType":                    this.domain.gtData().gtype,
+                "businessUnit":              this.domain.gtSelectRow().businessUnit,
+                "gtsn":                      this.domain.gtSelectRow().gtsn,
                 "toolValidWarningAccepted":  this.toolValidWarningAccepted ? true : false,
                 "recordType":                "PREVENTIVE_MAINTENANCE",
                 "requireSupplierValidation": requireSupplierValidation
@@ -764,26 +764,25 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     this.skipPassFailValidation = false;
                     this.toolValidWarningAccepted = false;
                     this.pmResultDataModified = false;
-                    this.domain.recordEdited = false;
+                    this.domain.recordEdited.set(false);
                     if (isComplete) {
-                        this.domain.gtSelectRow.inspStatus = 'C';
-                        this.domain.gtSelectRow.pmStatus = 'C';
-                        
+                        this.domain.gtSelectRow.update(row => ({ ...row, inspStatus: 'C', pmStatus: 'C' }));
+
                         // Update gridStateInfo.pageData to keep it synchronized with the updated record
                         if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
                             const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
                             if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
-                                currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                                currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow();
                             }
                         }
-                        
+
                         // Update allSelectedRows to keep cross-page selection data synchronized
                         // Use server-provided compositeKey which reflects the query context (before status change)
-                        const identifierKey = this.domain.gtSelectRow.compositeKey;
-                        this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
+                        const identifierKey = this.domain.gtSelectRow().compositeKey;
+                        this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow());
                     }
-                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                        this.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+                        this.unlockRecord(this.domain.gtSelectRow().gtsn);
                     }
                     this.loadPmSchedulingGridData().then( () => {
                         this.loadData();
@@ -959,8 +958,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             }
         }
 
-        if (!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail != 'F' || !this.currentPrevMaintRec.passOrFail || !this.domain.gtSelectRow ||
-            !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
+        if (!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail != 'F' || !this.currentPrevMaintRec.passOrFail || !this.domain.gtSelectRow() ||
+            !this.domain.gtSelectRow().businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
             allowNcCreate = false;
         }
 
@@ -1097,8 +1096,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData = {
-            "gtype":       this.domain.gtData.gtype,
-            "stockRoom":   this.domain.gtData.stockroom,
+            "gtype":       this.domain.gtData().gtype,
+            "stockRoom":   this.domain.gtData().stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1109,8 +1108,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     openAssetNumberFindFormModalMutiple(): void {
         let gtData = {
-            "gtype":       this.domain.gtData.gtype,
-            "stockRoom":   this.domain.gtData.stockroom,
+            "gtype":       this.domain.gtData().gtype,
+            "stockRoom":   this.domain.gtData().stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1149,7 +1148,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     addToolToGridDataSource(record?: any): void {
         let row: StandardToolUsedObj = {
             "gtCalStdUsedPk":      0,
-            "gtsn":                this.domain.gtSelectRow.gtsn,
+            "gtsn":                this.domain.gtSelectRow().gtsn,
             "toolNum":             !lodash.isEmpty(record) ? record.toolNum : "",
             "businessUnit":        !lodash.isEmpty(record) ? record.businessUnit : this.userData.businessUnit,
             "dateUsed":            null,
@@ -1165,16 +1164,16 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     toolGridDataModified(): void {
         this.gridDataModified = true;
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
-            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
+            super.lockRecord(this.domain.gtSelectRow().gtsn);
         }
     }
 
     cancelToolGridEdit(): void {
         this.stdToolNumGridData = lodash.cloneDeep(this.origStdToolNumGridData);
         this.gridDataModified = false;
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-            super.unlockRecord(this.domain.gtSelectRow.gtsn);
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+            super.unlockRecord(this.domain.gtSelectRow().gtsn);
         }
     }
 
@@ -1201,8 +1200,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if (this.validateSavingToolData()) {
             let params: GtCalibStdToolSaveUpdateRequestDTO = {
                 "stdToolUsedList": this.stdToolNumGridData,
-                "gtsn":            this.domain.gtSelectRow.gtsn,
-                "businessUnit":    this.domain.gtSelectRow.businessUnit,
+                "gtsn":            this.domain.gtSelectRow().gtsn,
+                "businessUnit":    this.domain.gtSelectRow().businessUnit,
                 "inspType":        "PREVENTIVE_MAINTENANCE"
             };
             this.gtProcessPmResultsService.saveUpdateDeleteCalibStdTools(params).subscribe(data => {
@@ -1256,18 +1255,18 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     screenDataModified(): void {
         this.pmResultDataModified = true;
-        this.domain.recordEdited = true;
+        this.domain.recordEdited.set(true);
         //Lock the record
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
-            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
+            super.lockRecord(this.domain.gtSelectRow().gtsn);
         }
     }
 
     openStdToolNumAuditTrail(self): void {
-        if (self.domain.gtSelectRow && self.domain.gtSelectRow.toolNum) {
+        if (self.domain.gtSelectRow() && self.domain.gtSelectRow().toolNum) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         self.domain.gtSelectRow.gtsn,
-                "businessUnit": self.domain.gtSelectRow.businessUnit
+                "gtsn":         self.domain.gtSelectRow().gtsn,
+                "businessUnit": self.domain.gtSelectRow().businessUnit
             };
             this.gtResultsService.getGtStdToolsUsedHistoryList(params).subscribe(data =>{
                 if (data.message) {
@@ -1326,14 +1325,14 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited) {
+                if (this.domain.recordEdited()) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal('#gtPrevMaintResultsWarningModal');
                     doLogout = false;
                 } else {
-                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
                         this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
-                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        super.unlockRecord(this.domain.gtSelectRow().gtsn);
                     }
                     if (transitionInfo.goingToState.includes("/app/gtprocess")) {
                         this.clearStatusList();
@@ -1348,9 +1347,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 break;
             }
             case "tip:logout":
-                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
-                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow().gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow().gtsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1412,7 +1411,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     hasEditClsAccess(): boolean {
-        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T');
+        return this.domain.gtSelectRow().inspStatus != 'C' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm == 'T');
     }
 
     warningClickOk(): void {
@@ -1421,8 +1420,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     updateDmWhereUsedList(): void {
         this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
-        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
+        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+            null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
     }
 }

@@ -78,7 +78,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
 
     setRecord(record: any): void {
         if (record) {
-            this.domain.gtSelectRow = record;
+            this.domain.gtSelectRow.set(record);
             this.updateGtProcessData();
         }
     }
@@ -92,7 +92,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     updateGtProcessData(): void {
         // Implement logic to update GT process data when record changes
         // This should include any tab-specific data loading, validation, etc.
-        if (this.domain.gtSelectRow) {
+        if (this.domain.gtSelectRow()) {
             // Load detailed data using the common controller method
             this.loadGtProcessData();
             // Note: The GT_PROCESS_CHANGED event is dispatched from loadGtProcessData()
@@ -109,11 +109,11 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     }
 
     isReverseEnabled() {
-        return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow.inspStatus != 'W' && !this.domain.viewOnlyUser;
+        return !objectIsEmpty(this.domain.gtSelectRow()) && !this.domain.recordEdited() && this.domain.gtSelectRow().inspStatus != 'W' && !this.domain.viewOnlyUser();
     }
 
 
     isEditingRecord(): boolean {
-        return this.domain.recordEdited || false;
+        return this.domain.recordEdited() || false;
     }
 }

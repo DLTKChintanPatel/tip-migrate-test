@@ -7,23 +7,23 @@
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().SEQUENCE_NUMBER}}">{{lang().SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow?.gtsn}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().SEQUENCE_NUMBER}}">{{lang().SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow()?.gtsn}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_NUMBER}}">{{lang().TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow?.toolNum}} : &nbsp; {{domain.gtSelectRow?.toolNumDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_NUMBER}}">{{lang().TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow()?.toolNum}} : &nbsp; {{domain.gtSelectRow()?.toolNumDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{lang().TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow?.gtype}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{lang().TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow()?.gtype}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow?.stockRoom}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow()?.stockRoom}}</div>
         <div class="pull-right">
             <button id='gtProcessButton1' type="button" class="btn btn-md btn-primary" attr.title="{{lang().INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{lang().INITIATE }}
             </button>
-            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{lang().REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && domain.gtData.gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && domain.gtData.gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{lang().REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice() == 'C' && domain.gtData().gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice() == 'P' && domain.gtData().gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
             {{ lang().REVERSE }}
             </button>
-            <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{lang().PREVIEW_CRITERIA}}" style="width: 140px;">{{lang().PREVIEW_CRITERIA}}</button>
+            <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited() || !canInitiate()" attr.title="{{lang().PREVIEW_CRITERIA}}" style="width: 140px;">{{lang().PREVIEW_CRITERIA}}</button>
             <button id='gtProcessButton4' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button id='gtProcessButton5' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='gtProcessButton5' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser()"><i class="fa fa-unlock fa-lg"></i></button>
             <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
                 [lang]="lang()"
                 [currentGridState]="domain.gridStateInfo"
@@ -31,11 +31,11 @@
                 [allowNext]="allowNextGT()"
                 (onNavigation)="navigateGtRecord($event)">
             </tip-nav-bar>
-            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
-                [hidden]="domain.gtSelectRow.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
-                [hidden]="domain.gtSelectRow.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser() || !domain.recordEdited() || (domain.gtSelectRow().businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow().status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser() || !domain.recordEdited() || (domain.gtSelectRow().businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow().status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow().toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 </div>
@@ -61,13 +61,13 @@
                         {{domain.criteriaTabName}}
                     </a>
             </li>
-            <li id="gtCaliResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'C'">
+            <li id="gtCaliResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice() == 'C'">
                 <a id="caliResults" attr.title="{{lang().CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesscaliresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{domain.resultTabName}}
                 </a>
             </li>
-            <li id="gtPmResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'P'">
+            <li id="gtPmResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice() == 'P'">
                 <a id="pmResults" attr.title="{{lang().PM_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesspmresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{lang().PM_RESULTS}}
@@ -80,9 +80,9 @@
     </div>
     <router-outlet></router-outlet>
     <div class="white-bk">
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{domain.gtData.gtype}} : &nbsp; {{domain.gtType?.gtypeDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{domain.gtData().gtype}} : &nbsp; {{domain.gtType?.gtypeDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{domain.gtData.stockroom}}: &nbsp; {{domain.gtData.stockRoomDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{domain.gtData().stockroom}}: &nbsp; {{domain.gtData().stockRoomDesc}}</div>
     </div>
 </div>
 
