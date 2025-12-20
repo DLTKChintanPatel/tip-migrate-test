@@ -412,7 +412,7 @@ public class TCMInventoryMasterService {
         
         // Enhanced Requalification Modal Fields (Bug TFS-2331817) - Initialize with default values
         inventory.setAccumulatedTime(0L);
-        inventory.setMechanicalLifeMinutes(0L);
+        inventory.setRoomLifeMinutes(0L);
         inventory.setStagingLifeMinutes(0L);
 
         InvAndInStatusResponseDTO statusResponseDTO = temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
@@ -623,7 +623,7 @@ public class TCMInventoryMasterService {
             
             // Enhanced Requalification Modal Fields (Bug TFS-2331817) - Initialize with default values
             inventory.setAccumulatedTime(0L);
-            inventory.setMechanicalLifeMinutes(0L);
+            inventory.setRoomLifeMinutes(0L);
             inventory.setStagingLifeMinutes(0L);
         } else {
             // Remaining Container Quantity update
@@ -730,11 +730,17 @@ public class TCMInventoryMasterService {
     private void calculateRemainingContainerQtyForExistingInventory(TCMInventorySaveOrUpdateRequestDTO req,
                                                                     TcmInventory inventory) {
         TcmInventory reqInventory = req.getInventory();
-        // Remaining Container Quantity update
         List<TcmTransaction> tcmTransactionOutList =
                 temperatureControlledMaterialDAO.getTcmOutTransactionListByInventoryNumber(reqInventory.getInventoryItemNumber(),
                         Arrays.asList(reqInventory.getBusinessUnit()));
-        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && (isNullorEmpty(inventory.getReasonForAdjustment()) && isNullorEmpty(req.getReasonForAdjustmentText()))) {
+
+        boolean initialContainerQtyChanged = !isNull(inventory.getInitialContainerQty()) &&
+                                             !isNull(reqInventory.getInitialContainerQty()) &&
+                                             inventory.getInitialContainerQty().compareTo(reqInventory.getInitialContainerQty()) != 0;
+
+        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) &&
+            (isNullorEmpty(inventory.getReasonForAdjustment()) && isNullorEmpty(req.getReasonForAdjustmentText())) &&
+            initialContainerQtyChanged) {
             inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
         } else {
             inventory.setRemainingContainerQty(reqInventory.getRemainingContainerQty());
@@ -1579,7 +1585,7 @@ public class TCMInventoryMasterService {
 
         // Enhanced Requalification Modal Fields (Bug TFS-2331817)
         if(!isNull(req.getRequalificationRecord().getNewMechanicalLifeMinutes())) {
-            inventory.setMechanicalLifeMinutes(req.getRequalificationRecord().getNewMechanicalLifeMinutes());
+            inventory.setRoomLifeMinutes(req.getRequalificationRecord().getNewMechanicalLifeMinutes());
         }
 
         if(!isNull(req.getRequalificationRecord().getNewHandlingLifeMinutes())) {
@@ -1635,7 +1641,7 @@ public class TCMInventoryMasterService {
         
         // Update new mechanical life minutes and calculate accumulated time
         if(!isNull(requalRecord.getNewMechanicalLifeMinutes())) {
-            inventory.setMechanicalLifeMinutes(requalRecord.getNewMechanicalLifeMinutes());
+            inventory.setRoomLifeMinutes(requalRecord.getNewMechanicalLifeMinutes());
             // Calculate accumulated time: Mechanical Life - Remaining Mechanical Life
             Long currentRemaining = inventory.getRemainingRoomMinutes();
             if(currentRemaining != null && requalRecord.getNewMechanicalLifeMinutes() > currentRemaining) {
@@ -1711,7 +1717,7 @@ public class TCMInventoryMasterService {
         
         // Handle mechanical life update calculations
         if(!isNull(requalRecord.getMechanicalLifeUpdateValue()) && !isNullorEmpty(requalRecord.getMechanicalLifeUpdateType())) {
-            Long currentMechLife = inventory.getMechanicalLifeMinutes() != null ? inventory.getMechanicalLifeMinutes() : 0L;
+            Long currentMechLife = inventory.getRoomLifeMinutes() != null ? inventory.getRoomLifeMinutes() : 0L;
             Long updateValue = requalRecord.getMechanicalLifeUpdateValue();
             Long newMechLife;
             
@@ -1721,7 +1727,7 @@ public class TCMInventoryMasterService {
                 newMechLife = Math.max(0L, currentMechLife - updateValue);
             }
             
-            inventory.setMechanicalLifeMinutes(newMechLife);
+            inventory.setRoomLifeMinutes(newMechLife);
             requalRecord.setNewMechanicalLifeMinutes(newMechLife);
             
             // Recalculate remaining mechanical life and accumulated time
@@ -1764,12 +1770,7 @@ public class TCMInventoryMasterService {
         if(!isNullorEmpty(requalRecord.getShelfLifeCalcDateType())) {
             inventory.setShelfLifeCalcDateType(requalRecord.getShelfLifeCalcDateType());
         }
-        
-        // Store reason for adjustment if provided
-        if(!isNullorEmpty(requalRecord.getReasonForAdjustment())) {
-            inventory.setReasonForAdjustment(getHtmlRemovedReasonForAdjustment(requalRecord.getReasonForAdjustment()));
-        }
-        
+
         // Set requalification mode and launched from header flag
         if(!isNullorEmpty(requalRecord.getRequalificationMode())) {
             requalRecord.setRequalificationMode(requalRecord.getRequalificationMode());

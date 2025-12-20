@@ -1,37 +1,41 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {LocationCodeService} from './locationCode.service';
 import {LocationCodeDomain} from './locationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SaveLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLocationCodeRequestDTO.model';
-
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'location-code',
-    templateUrl: './locationCode.html'
-  })
+    templateUrl: './locationCode.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
     locationCodeService: LocationCodeService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(locationCodeService: LocationCodeService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("locationCode", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("locationCode", angularDataService, navigationService, locationCodeDomain, tipSharedService, router);
 
         this.domain = locationCodeDomain;
         this.angularDataService = angularDataService;
@@ -39,7 +43,7 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.locationCodeService = locationCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -69,7 +73,6 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: SaveLocationCodeRequestDTO = {
@@ -82,7 +85,6 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
 
         this.locationCodeService.saveUpdateLocationCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateLocationCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

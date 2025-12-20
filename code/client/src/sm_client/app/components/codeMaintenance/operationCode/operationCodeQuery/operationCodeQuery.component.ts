@@ -1,13 +1,13 @@
-// LINT_TAG 66D536C9A05E472AC060B6A1ED65A17B795CAE1EB6A2F3B51FAEAE1947622AE2
 'use strict';
 
-import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {any, UIRouter} from '@uirouter/angular';
-
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -15,18 +15,26 @@ import { OperationCodeDomain } from '../operationCode.domain';
 import { OperationCodeQueryService } from './operationCodeQuery.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { DataSegmentService } from '../../dataSegment/dataSegment.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'operation-code-query',
-    templateUrl: './operationCodeQuery.html'
-  })
+    templateUrl: './operationCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        RouteCodeFindFormComponent,
+        ReassigneeFindFormComponent,
+        OperationFindFormComponent
+    ],  })
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;
@@ -34,7 +42,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
     warningMessage:string;
     segmentTypeList: any;
     operationMethodList: any;
@@ -91,10 +98,9 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
      };
     nmpOptions: { id: string; name: any; }[];
     approvalOnly: boolean;
-    
 
-    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService) {
-        super("operationCodeQuery", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService, protected router: Router) {
+        super("operationCodeQuery", angularDataService, navigationService, operationcodedomain,  tipSharedService, router);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
       //  this.dataSegmentService = datasegmentservice;
@@ -104,15 +110,14 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.operationcode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/operationcode")) {
             this.domain.clearDomain();
         }
-        if (uiRouter.globals.params && uiRouter.globals.params.accessType) {
-            this.domain.accessType = uiRouter.globals.params.accessType;
+        if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType) {
+            this.domain.accessType = this.navigationService.getCurrentParams().accessType;
         }
         
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
 
         let self1 = this;
         
@@ -134,12 +139,12 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
             "name": this.vari[0].NMP_PREVENT
         } ];
 
-
-        if(uiRouter.globals.params.operationCode){
-            this.operationCode = uiRouter.globals.params.operationCode;
-            if(uiRouter.globals.params.planNumber){
-                this.planNumber = uiRouter.globals.params.planNumber;
-                this.planRevision = uiRouter.globals.params.planRevision;
+        let currentParams = this.navigationService.getCurrentParams();
+        if(currentParams.operationCode){
+            this.operationCode = currentParams.operationCode;
+            if(currentParams.planNumber){
+                this.planNumber = currentParams.planNumber;
+                this.planRevision = currentParams.planRevision;
             }
             this.performQuery();
         }
@@ -248,21 +253,21 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                 this.domain.gridSettings = null;
                 this.domain.currentSelectedOperationRecord = {};
                 this.domain.showCurrentOperationSelected = false;
-                if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails');
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails'], {});
                     } else {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist');
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist'], {});
                     }
-                } else if (this.uiRouter.globals.params.operationCode && this.domain.operationCodeGridData.length > 0) {
+                } else if (this.navigationService.getCurrentParams().operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;
-                    this.uiRouter.stateService.go('app.operationcode.operationcodedetails');
-                    
+                    this.navigate(['/app/operationcode/operationcodedetails'], {});
+
                 } else {
-                    this.uiRouter.stateService.go('app.operationcode.operationcodelist');
+                    this.navigate(['/app/operationcode/operationcodelist'], {});
                 }
             }
         });
@@ -330,7 +335,4 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     }
     
 }
-
-
-
 

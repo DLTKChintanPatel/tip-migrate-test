@@ -1,21 +1,16 @@
-// LINT_TAG B14D72AD46EF9D30F45DE4C91DA3F67098A60513ECBA9AB2903276A8808C071C
 'use strict';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Injectable } from '@angular/core';
 import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
-
-
-const AP = new WeakMap();
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_MACHINE_CODE_CHANGES';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
@@ -43,7 +38,6 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     }
 
     clear () {
-        AP.set( this, {} );
         this.recordEdited = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
@@ -67,8 +61,9 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     }
 
     dumpToLog () {
-        $log.info( 'machineCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'machineCodeDomain ', AP.get( this ) );
     }
+
     public getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;
     }

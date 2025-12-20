@@ -1,5 +1,4 @@
-import lodash from "lodash";
-import $log from "hlog";
+import * as lodash from 'lodash';
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -15,7 +14,7 @@ export default class TaskPlanUtil {
         let gridConfig = GridComponent.getGridDefaultConfig(params.container); //Load default config from Grid Component
         gridConfig.columns = params.columns;
         gridConfig.editing = {
-            mode: "cell",
+    mode: "cell",
             allowUpdating: params.gridCanEdit,
         };
         gridConfig.selection = {
@@ -29,7 +28,7 @@ export default class TaskPlanUtil {
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info("onRowClick", e);
+            // TODO: Fix hlog usage - $log.info("onRowClick", e);
             if (e.data && e.rowType != "group" && e.rowType != "groupFooter") {
                 e.component.selectRows(e.key, true);
             }
@@ -46,7 +45,7 @@ export default class TaskPlanUtil {
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info("rowPrepared", e);
+            // TODO: Fix hlog usage - $log.info("rowPrepared", e);
             if (e.rowType != "data") {
                 return;
             }
@@ -58,6 +57,7 @@ export default class TaskPlanUtil {
     }
 
     static onReorderTask(
+        this: any,
         module: string,
         taskPlanGridDataName: string,
         taskPlanGridName: string,
@@ -71,11 +71,16 @@ export default class TaskPlanUtil {
         const draggingRowKey = this[taskPlanGridDataName][draggingIndex];
         const targetRowKey = this[taskPlanGridDataName][targetIndex];
         if (TaskPlanUtil.draggingAllowed(module, this[taskPlanGridDataName], draggingIndex, targetIndex)) {
-            let moveTo = lodash.cloneDeep(targetRowKey);
-            this[taskPlanGridDataName][draggingIndex].taskSequence =
-                moveTo.taskSequence;
+            // Remove task from original position and insert at new position
             this[taskPlanGridDataName].splice(draggingIndex, 1);
             this[taskPlanGridDataName].splice(targetIndex, 0, draggingRowKey);
+
+            // Resequence all tasks to ensure sequential numbering (1, 2, 3, ...)
+            for (let i = 0; i < this[taskPlanGridDataName].length; i++) {
+                this[taskPlanGridDataName][i].taskSequence = i + 1;
+            }
+
+            this.isRowUpdated = true;
             this[taskPlanGridName].getGridInstance().refresh();
             this[taskPlanGridName].getGridInstance().repaint();
         }
@@ -117,7 +122,7 @@ export default class TaskPlanUtil {
         return !allOpen;
     }
 
-    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted:(row: T) => boolean): boolean {
+    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
         let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;

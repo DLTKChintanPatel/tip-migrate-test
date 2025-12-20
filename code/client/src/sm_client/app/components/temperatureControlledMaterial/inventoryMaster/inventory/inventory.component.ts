@@ -2,25 +2,29 @@
 import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { InventoryMasterCommonController, TcmInventoryRecordType } from "../inventoryMasterCommon.controller";
 import { InventoryService } from "./inventory.service";
 import { InventoryMasterDomain } from "../inventoryMaster.domain";
 import { InventoryMasterService } from "../inventoryMaster.service";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, dateToFrmtLocalDateTime, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ReceiverFindFormComponent, ReceiverFindFormEvent } from '../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { FindFormPoListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
@@ -41,11 +45,13 @@ import { TCMInventoryPoValidationDTO } from 'src/sm_client/app/common/dataservic
 import { GtToolNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolNumRequestDTO.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
 import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
 
 interface TcmInventoryExtenedType extends TcmInventory {
@@ -54,7 +60,23 @@ interface TcmInventoryExtenedType extends TcmInventory {
 
 @Component({
     selector: 'inventory',
-    templateUrl: './inventory.html'
+    templateUrl: './inventory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDownloadFileComponent,
+        TipDateFieldModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule,
+        PoNumberFindFormComponent,
+        TipInfoDrilldownComponent,
+        AssetNumberFindFormComponent,
+        ReceiverFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoEdited: boolean;
@@ -115,8 +137,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(private inventoryService: InventoryService, public domain: InventoryMasterDomain,
-        public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService) {
-        super('inventory', inventoryMasterService, domain, tipSharedService);
+        public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService, router: Router) {
+        super('inventory', inventoryMasterService, domain, tipSharedService, router);
 
         this.memoEdited = false;
         this.memoText = '';
@@ -181,7 +203,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.findStorageLocationOnBlur();
             }
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'SAVE_CHANGES', () => {
             this.saveData();
         });
@@ -385,7 +407,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.record.coolerLifeMinutes = data.coolerLifeMinutes;
                 this.record.coolerLifeWarningMinutes = data.coolerLifeWarningMinutes;
                 this.record.itemMasterUom = data.itemMasterUom;
-                this.record.shelfLifeCalcDateType = data.shelfLifeCalcDateType;                
+                this.record.shelfLifeCalcDateType = data.shelfLifeCalcDateType;
                 this.updateShelfLifeCalcDateType(true);
                 this.formatForUi(this.record);
 
@@ -418,7 +440,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0
+            this.record.handlingLifeWarningMinutes = 0;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -441,7 +463,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.purchasingUom = null;
@@ -470,7 +492,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -498,7 +520,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.shelfLifeDaysWip = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.mslLevel = null;
             this.record.itemMasterUom = null;
@@ -541,10 +563,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disableFldForStorageLocationAssetNumber(){
-        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' 
-            || this.domain.isScreenReadOnly 
-            || !this.domain.currentSelectedIM 
-            || this.domain.copyRecordWIP  
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T'
+            || this.domain.isScreenReadOnly
+            || !this.domain.currentSelectedIM
+            || this.domain.copyRecordWIP
             || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord)
             || (this.record && this.record.statusType && this.record.statusType == 'OUT') );
     }
@@ -565,7 +587,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     // get appropriate Initial Container Quantity or Remaining Quantity when saving or updating an Inventory
     getInventoryParamsContainerQty(fieldName: string) {
-        let currentContainerQty = (fieldName == "initialContainerQty") 
+        let currentContainerQty = (fieldName == "initialContainerQty")
             ? this.record.initialContainerQty
             : this.record.remainingContainerQty;
 
@@ -1111,7 +1133,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.msdsNumber = null;
             this.record.roomLifeMinutes = null;
             this.record.handlingLifeMinutes = 0;
-            this.record.handlingLifeWarningMinutes = 0;
+            this.record.handlingLifeWarningMinutes = 0;;
             this.record.requalificationLimit = null;
             this.record.shelfLifeWarningDays = null;
             // mslLevel default value is 1(From Database)
@@ -1375,7 +1397,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findAssetNumberList(params).subscribe(data => {
-                if (data.message) {                    
+                if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.gtLocationList = [];
                     return;
@@ -1708,7 +1730,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     adjustmentModalClickOk() {
         console.log("closeModal");
         if (isNullOrEmptyZeroAsNotNull(this.reasonForAdjustmentText)) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_REASON_FOR_ADJUSTMENT'), 
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_REASON_FOR_ADJUSTMENT'),
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("reasonForAdjustmentTextId");
                 });
@@ -1731,7 +1753,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     refreshAdjustmentQty() {
-        let currentRemaininContainerQty 
+        let currentRemaininContainerQty
             = isNullOrEmptyZeroAsNotNull(this.record.remainingContainerQty)? 0: this.record.remainingContainerQty;
         this.newRemainingContainerQty = currentRemaininContainerQty + this.adjustmentQty;
     }

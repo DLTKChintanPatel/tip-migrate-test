@@ -1,8 +1,10 @@
-// LINT_TAG 34E14BCB878B80812DB51CA4ED988ECDBD075E77E479C8C8CA7EF062CA4A0A4B
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -11,7 +13,13 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
 
 @Component({
     selector: 'receiving-inspection-module',
-    templateUrl: './receivingInspectionModule.html'
+    templateUrl: './receivingInspectionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class ReceivingInspectionModuleComponent {
 
@@ -26,13 +34,11 @@ export class ReceivingInspectionModuleComponent {
     @ViewChild('receivingInspectionModule') receivingInspectionModule: ElementRef;
     receivingInspection: riPwadminExtended;
 
-
     constructor(private receivingInspectionModuleService: ReceivingInspectionModuleService,
         private tipSharedService: TipSharedService) {
         this.name = 'receivingInspectionModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
-
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
@@ -132,7 +138,6 @@ export class ReceivingInspectionModuleComponent {
             }
         });
 
-        
     }
 
     performUpdate(): void {

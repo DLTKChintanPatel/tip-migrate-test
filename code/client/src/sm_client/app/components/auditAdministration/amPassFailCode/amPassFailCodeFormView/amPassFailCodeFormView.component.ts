@@ -1,30 +1,39 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmPassFailCodeFormViewService } from './amPassFailCodeFormView.service';
 import { AmPassFailCodeDomain } from '../amPassFailCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { objectIsEmpty } from '../../../../utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
-import { AmPassFailCodeSaveRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular'; 
+import { AmPassFailCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/AmPassFailCodeSaveRequestDTO.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'am-pass-fail-code-form-view',
-    templateUrl: './amPassFailCodeFormView.html'
+    templateUrl: './amPassFailCodeFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule
+  ]
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeFormViewService: AmPassFailCodeFormViewService;
     angularDataService: AngularDataService;
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAmPassFailCodeRecord: any;
     record: any;
     vari: any[];
@@ -34,8 +43,8 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeFormView", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amPassFailCodeFormView", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService, router);
 
         this.amPassFailCodeFormViewService = amPassFailCodeFormViewService;
         this.domain = amPassFailCodeDomain;
@@ -86,7 +95,7 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
                 "reactivate": false
             };
             this.amPassFailCodeFormViewService.saveAmPassFailCode(params).subscribe(data => {
-                $log.info("saveAmPassFailCode result: ", data);
+                // TODO: Fix hlog usage - $log.info("saveAmPassFailCode result: ", data);
                 if (data?.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
@@ -125,11 +134,11 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,34 +1,43 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DispositionCodeDomain} from './dispositionCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { DispositionCodeService } from './dispositionCode.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router, RouterModule } from '@angular/router';
 @Component({
 	selector: 'disposition-code',
-    templateUrl: './dispositionCode.html'
+    templateUrl: './dispositionCode.html',
+    standalone: true,
+    imports: [
+        RouterModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];
     domain: DispositionCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private dispositionCodeService: DispositionCodeService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCode", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCode", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -73,4 +82,4 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
                 }
             });
     }
-}
+}// Missing CommonModule export

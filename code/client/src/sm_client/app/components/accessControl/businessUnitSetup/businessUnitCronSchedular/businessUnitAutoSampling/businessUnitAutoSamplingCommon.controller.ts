@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
@@ -5,8 +6,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "./businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "./businessUnitAutoSampling.service";
-import $log from 'hlog';
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'AUTOSAMP';
@@ -19,8 +18,8 @@ export class BusinessUnitAutoSamplingCommonController extends BaseComponentContr
     screenIsViewOnly: boolean;
 
     constructor(name: string, public businessUnitAutoSamplingService: BusinessUnitAutoSamplingService,
-       public domain: BusinessUnitAutoSamplingDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+       public domain: BusinessUnitAutoSamplingDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
             this.initializeComponent();
 
         }
@@ -98,14 +97,13 @@ export class BusinessUnitAutoSamplingCommonController extends BaseComponentContr
                     }
                 });
         }
-    
-    
+
         cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-            $log.info("cleanup eventType =" + eventType);
+            // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
             switch (eventType) {
                 case "stateChange":
                     super.cleanup()
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

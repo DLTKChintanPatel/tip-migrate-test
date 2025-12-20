@@ -1,31 +1,33 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
-import { ProjectFindFormModule } from "../../../common/findFormAngular/ProjectFindForm/ProjectFindForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.component";
-import { loginIdProgramCodeAccessState } from "./loginIdProgramCodeAccess.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { ProgramFindFormModule } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module";
+import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
-    declarations: [
-        LoginIdProgramCodeAccessComponent
-    ],
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
         ProgramFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                loginIdProgramCodeAccessState
-            ]
-        }),
-    ]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class LoginIdProgramCodeAccessModule {};
+export class LoginIdProgramCodeAccessModule {}
 
-export { LoginIdProgramCodeAccessModule };

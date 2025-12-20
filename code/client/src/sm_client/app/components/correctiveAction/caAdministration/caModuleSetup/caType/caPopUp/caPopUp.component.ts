@@ -1,19 +1,20 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCaPopUpService } from './caPopUp.service';
-import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
@@ -26,11 +27,27 @@ import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
 	selector: 'ca-pop-up',
-	templateUrl: './capopup.html'
+	templateUrl: './capopup.html',
+    standalone: true,
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    TipAttachmentBarComponent,
+    GridComponent,
+    Popup5WhyComponent,
+    DxHtmlEditorModule,
+    TipPopupComponent
+  ],
+    
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeCaPopUpService: CaTypeCaPopUpService;
@@ -64,8 +81,8 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     }
 
     constructor(caTypeCaPopUpService: CaTypeCaPopUpService, 
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caPopUp", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caPopUp", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.caTypeCaPopUpService = caTypeCaPopUpService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
@@ -197,7 +214,6 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         gridConfig.height = 250;
         return gridConfig;
     }
-
 
     clickCaSupplierRecoveryPopUpOkFunction () {
         hideModal('#caSupplierRecoveryPopUpForm');

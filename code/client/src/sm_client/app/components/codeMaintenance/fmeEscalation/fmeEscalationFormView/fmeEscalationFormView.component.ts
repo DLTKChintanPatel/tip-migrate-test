@@ -1,30 +1,47 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeEscalationFormViewService } from './fmeEscalationFormView.service';
 import { FmeEscalationDomain } from '../fmeEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'fme-escalation-form-view',
-    templateUrl: './fmeEscalationFormView.html'
+    templateUrl: './fmeEscalationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewComponent,
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationFormViewService: FmeEscalationFormViewService;
     angularDataService: AngularDataService;
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     newFmeEscalationRecord: any;
     record: FmeRecord;
     vari: any[];
@@ -34,11 +51,10 @@ export class FmeEscalationFormView extends BaseComponentController implements On
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-
     constructor(fmeEscalationFormViewService: FmeEscalationFormViewService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationFormView", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeEscalationFormView", angularDataService, navigationService, fmeEscalationDomain, tipSharedService, router);
 
         this.fmeEscalationFormViewService = fmeEscalationFormViewService;
         this.domain = fmeEscalationDomain;
@@ -55,7 +71,6 @@ export class FmeEscalationFormView extends BaseComponentController implements On
         super.onDestroy();
     }
 
-
     saveData() {
         this.validateEscalationId().then(success => {
             if (success) {
@@ -71,7 +86,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
                             "selectedStatus": this.domain.queriedData.selectedStatus,
                         };
                         this.fmeEscalationFormViewService.saveFmeEscalationData(params).subscribe(data => {
-                            $log.info('saveFmeEscalationData: ', data);
+                            // TODO: Fix hlog usage - $log.info('saveFmeEscalationData: ', data);
                             if (data.message) {
                                 let warningMessage = data.message;
                                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -92,8 +107,6 @@ export class FmeEscalationFormView extends BaseComponentController implements On
        
     }
 
-
-    
     filterBy(record: FmeRecord, item: FmeRecord) {
         return item.fmenumber == record.fmenumber;
     }
@@ -169,11 +182,11 @@ export class FmeEscalationFormView extends BaseComponentController implements On
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

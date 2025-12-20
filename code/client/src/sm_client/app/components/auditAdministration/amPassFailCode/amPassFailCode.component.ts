@@ -1,21 +1,29 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AmPassFailCodeService} from './amPassFailCode.service';
 import {AmPassFailCodeDomain} from './amPassFailCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 
 @Component({
 	selector: 'am-pass-fail-code',
-    templateUrl: './amPassFailCode.html'
+    templateUrl: './amPassFailCode.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class AmPassFailCode extends BaseComponentController implements OnInit, OnDestroy{
     amPassFailCodeService: AmPassFailCodeService;
@@ -23,13 +31,13 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amPassFailCodeService: AmPassFailCodeService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCode", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amPassFailCode", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService, router);
 
         this.domain = amPassFailCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +45,7 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.amPassFailCodeService = amPassFailCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,13 +71,12 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = lodash.cloneDeep(this.domain.currentSelectedRecord);
         params.rStatus = isReactivating ? "A" : "I";
         this.amPassFailCodeService.saveAmPassFailCode(params).subscribe(data => {
-            $log.info("delete result: ", data);
+            // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

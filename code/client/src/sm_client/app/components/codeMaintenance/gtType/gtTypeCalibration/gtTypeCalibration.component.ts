@@ -1,16 +1,26 @@
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedGtType, GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeCalibrationService } from './gtTypeCalibration.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtTypeService } from '../gtType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-void-rev-reassign',
-    templateUrl: './gtTypeCalibration.html'
-  })
+    templateUrl: './gtTypeCalibration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
     domain: GtTypeDomain;
     screenIsViewOnly: boolean;
@@ -19,8 +29,8 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     cdbOptions: { id: string; name: string; }[];
     
 	constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-       private gtTypeCalibrationService: GtTypeCalibrationService, gtTypeService: GtTypeService) {
-			super("gtTypeCalibration", domain, tipSharedService, gtTypeService);
+       private gtTypeCalibrationService: GtTypeCalibrationService, gtTypeService: GtTypeService, router: Router) {
+			super("gtTypeCalibration", domain, tipSharedService, gtTypeService, router);
             this.domain = domain;
             this.validationTypes = [ {
                 "id":   'T',
@@ -106,17 +116,17 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     }
 
     commentTextUpdated() {
-        $log.info("commentTextUpdated");
+        // TODO: Fix hlog usage - $log.info("commentTextUpdated");
         this.domain.gtType.certReportTextEdited = true;
         this.dataModified();
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -126,4 +136,4 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
         }
         return true;
     }
-}
+}// Missing CommonModule export

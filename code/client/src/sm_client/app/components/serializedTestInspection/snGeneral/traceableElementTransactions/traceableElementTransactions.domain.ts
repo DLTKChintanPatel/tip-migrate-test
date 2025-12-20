@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -16,8 +15,9 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from 'src/sm_client/ap
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
-import { ExportLicensePartNumberRel } from '../../../codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { ExportLicensePartNumberRel } from 'src/sm_client/app/components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';
 
@@ -32,7 +32,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     originalRecord: TraceElemTransactionsQueryResponseObj;
     originalGridData: (TraceElemTransactionsQueryResponseObj) [];
     newRecord: boolean;
-    queryData: any; //Add properties, or create a separate type for queryData
+    queryData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -69,7 +69,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
         }else{
             this.menuAccessKey = 'SNfrmSnTransHist214';
         }
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/traceableelementtransactions");
         this.clear();
         this.clearQueryData();
     }
@@ -187,10 +187,10 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
 
     updateTabInfo() {
         if (this.isShopFloorTransaction) {
-            this.tabInfoList = this.getTabInfoForSfe("app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist", 
-                    "app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionsformview");
+            this.tabInfoList = this.getTabInfoForSfe("/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist", 
+                    "/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionsformview");
         } else {
-            this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
+            this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/traceableelementtransactions");
         }
     }
 

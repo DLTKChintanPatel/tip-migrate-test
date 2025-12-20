@@ -1,31 +1,47 @@
 'use strict';
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './tcList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'tc-list',
-    templateUrl: './tcList.html'
+    templateUrl: './tcList.html',
+    standalone: true,
+    imports: [
+    QueryBuilderComponent,
+    TipDateFieldComponent,
+    FormsModule,
+    CommonModule,
+    GridComponent,
+    PartNumberFindFormComponent,
+    AssetNumberFindFormComponent
+  ]
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;
@@ -67,31 +83,37 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     @ViewChild(AssetNumberFindFormComponent) set AssetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
     }
-    
-    constructor ( public tcListService: DocumentViewerQueryService, public sfeDomain: ShopFloorExecutionDomain, 
-        public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain, 
-        tipSharedService: TipSharedService ) {
-        super( "tcList", domain, traceableConfigurationService, tipSharedService )
+
+    constructor ( public tcListService: DocumentViewerQueryService, public sfeDomain: ShopFloorExecutionDomain,
+        public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain,
+        tipSharedService: TipSharedService, protected router: Router ) {
+        super( "tcList", domain, traceableConfigurationService, tipSharedService, router )
         this.shelfLifeUpdateModalData = {};
     }
 
+
     ngOnInit(): void {
-       super.onInit();
-       
-       this.domain.clear();
-       
+        super.onInit();
+
+        this.domain.clear();
+
        this.tcListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
        this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-       let stateParams = this.tipSharedService.uiRouter.globals.params;
+       let stateParams = this.tipSharedService.navigationService.getCurrentParams();
        if (stateParams && stateParams.accessType) {
            this.domain.accessType = stateParams.accessType;
        }
 
+       // Store stateToReturn for Done button (Test/Inspection, Receiving Inspection, IP Inspection)
+       if (stateParams && stateParams.stateToReturn) {
+           this.domain.stateToReturn = stateParams.stateToReturn;
+       }
+
        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
-     
+
        this.needListRefresh = false;
 
        if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
@@ -110,25 +132,22 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.domain.tcCompletionApprovalGridData = [];
        }
 
-    
+
        this.subscribeToEventQueueService(this.sfeDomain, "OPERATION_CHANGED", (event) => {
            self.getTcList();
        });
 
        this.traceableConfigList = [];
 
-
        if ( this.vari ) {
-           
+
        } else {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
                self.vari = self.angularDataService.returnLanguage();
                self.tcListGridConfig = self.getListGridConfig();
            });
-   
 
        }
-   
 
        if ( this.domain.isShopFloorTc ) {
         this.domain.externalDomain = this.sfeDomain;
@@ -139,7 +158,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.domain.externalDomain = null;
     }
 
-      
        this.addCol = {};
        this.addCol.active = {
            "display": 'ACTIVE',
@@ -206,7 +224,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
         }
     }
-   
 
     loadMapSource() {
         if (!this.domain.tcList) {
@@ -397,7 +414,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 } else {
                this.dataGrid.getGridInstance().selectRows(this.domain.allSelectedListRows, false);
                 }
-            
 
             this.domain.allSelectedListRows = this.dataGrid.getGridInstance().getSelectedRowsData();
 
@@ -474,13 +490,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+            this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         } else {
-            this.tipSharedService.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail' );
+            this.navigate(['/app/traceableconfiguration/tcdetail']);
         }
     }
-
-   
 
     massCompletionClicked() {
         let message = this.getVariMessage("CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL");
@@ -764,7 +778,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         };
         this.findFormLoaded.assetNumber = true;
         setTimeout(() => {
-            
 
             this.assetNumberFindForm.loadComponent().then(element=>{
                 element.showFindForm(false, gtData)
@@ -776,7 +789,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         if (selectedRows && selectedRows[0].toolNum) {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
         }
-       
+
     }
 
     clearGridSelection() {
@@ -787,7 +800,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
     }
-    
 
     cleanup ( eventType, transitionInfo ) {
         var doLogout = true;
@@ -797,7 +809,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 this.goingToStateParam = transitionInfo.goingToStateParams;
                 if (transitionInfo && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
-                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
+                (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                         this.sfeDomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
                             if (result.lessSerialValidationFailed) {
@@ -808,7 +820,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                this.navigate([this.goingToStateWithoutSaving], this.goingToStateParam);
                             }, 100);
                         });
                     }
@@ -862,21 +874,35 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         });
     }
 
-
     navigateToDetailScreen(options){
         let params = {
                 "serialNum":  options.data.ulSerialNumber,
                 "partNumber": options.data.ulPartNumber,
                 "ulsn":       options.data.ulsn
             };
-            let navigateToState = 'app.traceableconfiguration.tcdetail';
+            let navigateToState = '/app/traceableconfiguration/tcdetail';
             if (this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution')) {
-                navigateToState = 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail';
+                navigateToState = '/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail';
             }
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
-            this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
-       
+            this.navigate([navigateToState], params);
+
+       }
+
+       // Done button functionality for Test/Inspection, Receiving Inspection, IP Inspection
+       canClickDone() {
+           return this.domain.stateToReturn &&
+                  (this.domain.stateToReturn.includes("testinspect") ||
+                   this.domain.stateToReturn.includes("ipinspectresult") ||
+                   this.domain.stateToReturn.includes("traceableresult"));
+       }
+
+       onDoneClick() {
+           if (this.domain.stateToReturn) {
+               this.navigate([this.domain.stateToReturn]);
+               this.domain.stateToReturn = null;
+           }
        }
 
        checkRecordLockStatus(lockSn) {
@@ -890,7 +916,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             if (result && result) {
                 if ( !(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
                     this.refreshData();
-                } 
+                }
                 return result;
             }
 

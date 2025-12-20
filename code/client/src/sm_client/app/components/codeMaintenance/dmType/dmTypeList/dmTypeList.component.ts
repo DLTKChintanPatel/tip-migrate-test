@@ -1,25 +1,34 @@
 
-import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeListService } from './dmTypeList.service';
-import { StateParams } from '@uirouter/core';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import * as lodash from 'lodash';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DmTypeService } from '../dmType.service';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'dm-type-list',
-    templateUrl: './dmTypeList.html'
-  })
+    templateUrl: './dmTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ]
+})
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	dmTypeListGridContainer: string;
 	dmTypeListGenericName: string;
 	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>;
@@ -30,13 +39,12 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
     gridDataSource: TipGridDataSource<ExtendedDmType>;
 	screenIsViewOnly: boolean;
 	
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService) {
-		super("dmTypeList", domain, tipSharedService, dmTypeService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService, router: Router) {
+		super("dmTypeList", domain, tipSharedService, dmTypeService, router);
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
@@ -66,15 +74,15 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 	}
 
     getDMTypeList(): void {
-        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.dmtype")) {
+        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/dmtype")) {
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};
 			this.dmTypeListService.getDMTypeList(params)
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.uiRouter.stateService.go( 'error', { "data": data.message } );
+						this.navigate(['error'], { "data": data.message });
                     } else {
                         if (data.dmTypeList.length > 0) {
                             this.dmTypeListGridData = lodash.cloneDeep(data.dmTypeList);
@@ -113,7 +121,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
 			e.component.beginUpdate();
 			superOnContentReady(e);
 			if (this.domain.originalGridData.length > 0) {
@@ -131,7 +139,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 		gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentRecordIndex = this.domain.dmTypeListGridData.findIndex(row => row.dmTypePk == e.data.dmTypePk);
                 this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
@@ -139,7 +147,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.dmtype.dmtypeactivation");
+                    this.navigate(['/app/dmtype/dmtypeactivation']);
                 }
             }
         };

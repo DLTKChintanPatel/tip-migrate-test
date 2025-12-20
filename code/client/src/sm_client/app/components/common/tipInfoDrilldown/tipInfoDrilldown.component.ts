@@ -1,18 +1,23 @@
-// LINT_TAG C04D7CA849F43A7A6A19C66C0D17882F0D4CBBE7E6EE9EA3F81E7AC17D26E17A
 'use strict';
-import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
+import { objectIsEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Enums } from '../enums-angular';
 import { INFO_DRILLDOWN_TYPE } from "../enums-angular";
-import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { KeyValueDTO } from 'src/sm_client/app/common/dataservice/dto/keyValueDTO.model';
 
 @Component({
   selector: 'tip-info-drill-down',
-  templateUrl: './tipInfoDrilldown.html'
+  templateUrl: './tipInfoDrilldown.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class TipInfoDrilldownComponent implements AfterViewInit {
 	
@@ -75,7 +80,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
     }
 
     showInfoDrilldown(caption: string, params: InfoDrilldownRequestDTO): void {
-        $log.info("showInfoDrilldown");
+        // TODO: Fix hlog usage - $log.info("showInfoDrilldown");
         this.clearData();
         this.formCaption = caption;
 
@@ -96,7 +101,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "drilldownType":  type as INFO_DRILLDOWN_TYPE
             };
             if (type == INFO_DRILLDOWN_TYPE.SPCCRITERIA) {
                 params.drilldownSn = parseInt(value);

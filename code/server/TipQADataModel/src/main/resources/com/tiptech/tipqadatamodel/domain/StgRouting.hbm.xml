@@ -28,8 +28,8 @@
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50"/>
         </property>
-        <property name="mrpRouteRev" type="string">
-            <column name="MRP_ROUTE_REV" length="20"/>
+        <property name="routingRevision" type="string">
+            <column name="ROUTING_REVISION" length="20"/>
         </property>
         <property name="routeDesc" type="string">
             <column name="ROUTE_DESC" length="60"/>
@@ -140,6 +140,18 @@
         <property name="operationHours" type="big_decimal">
             <column name="OPERATION_HOURS" precision="10" scale="4">
                 <comment>The standard time that it takes to perform this routing operation</comment>
+            </column>
+        </property>
+        
+        <property name="startDate" type="timestamp">
+            <column name="START_DATE" length="8">
+                <comment>Operation step start date from host ERP</comment>
+            </column>
+        </property>
+        
+        <property name="endDate" type="timestamp">
+            <column name="END_DATE" length="8">
+                <comment>Operation step end end date from host ERP (NULL = permanent)</comment>
             </column>
         </property>
     </class>

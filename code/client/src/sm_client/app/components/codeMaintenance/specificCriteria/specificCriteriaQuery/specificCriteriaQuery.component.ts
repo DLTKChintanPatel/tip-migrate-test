@@ -1,31 +1,57 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { SpecificCriteriaQueryService } from './specificCriteriaQuery.service';
 import {SpecificCriteriaDomain} from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../../common/findFormAngular/processFindForm/processFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from '../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
 	selector: 'specific-criteria-query',
-	templateUrl: './specificCriteriaQuery.html'
+	templateUrl: './specificCriteriaQuery.html',
+    standalone: true,
+    imports: [
+    TipDateFieldComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    OperationFindFormComponent,
+    ProcessFindFormComponent,
+    CustomerFindFormComponent,
+    PartNumberFindFormComponent,
+    LoginIdFindFormComponent,
+    SkillLevelFindFormComponent,
+    DefectLocationFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective,
+    ValidateNumber
+  ]
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -33,7 +59,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     domain: SpecificCriteriaDomain;
     specificCriteriaQueryService: SpecificCriteriaQueryService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
@@ -68,13 +94,13 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     findFormTarget: string;
     selectedField: string;
 
-    constructor(specificCriteriaQueryService: SpecificCriteriaQueryService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteriaQuery", specificCriteriaDomain, tipSharedService, specificCriteriaQueryService);
+    constructor(specificCriteriaQueryService: SpecificCriteriaQueryService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteriaQuery", specificCriteriaDomain, tipSharedService, specificCriteriaQueryService, router);
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = specificCriteriaDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
@@ -91,13 +117,13 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     }
 
     queryData(){
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
-        if (this.domain.queryData.customer) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+        if (this.domain.userData.customer) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: IpSpecificCriteriaRequestDTO = {
             "critCode":              queryDataCopy.critCode,
@@ -130,7 +156,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params)
             .subscribe( data => {
-                $log.info( 'specificCriteriaList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'specificCriteriaList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -158,7 +184,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     operationFindFormGridClickOK(rows: OperationFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             if (this.findFormTarget == 'query') {
-                this.domain.queryData.operationCode = rows[0].operationCode;
+                this.domain.userData.operationCode = rows[0].operationCode;
             }
         }
     }
@@ -173,7 +199,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     processFindFormGridClickOK(rows: ProcessFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].processCode) {
             if (this.findFormTarget == 'query') {
-                this.domain.queryData.processCode = rows[0].processCode;
+                this.domain.userData.processCode = rows[0].processCode;
             }
         }
     }
@@ -188,7 +214,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
             if (this.findFormTarget == 'query') {
-                this.domain.queryData.partNumber = rows[0].partNumber;
+                this.domain.userData.partNumber = rows[0].partNumber;
             }
         }
     }
@@ -200,7 +226,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     }
 
     customerFindFormGridClickOK (rows: CustomerFindFormEvent) {
-        this.domain.queryData.customer = rows[0].customer;
+        this.domain.userData.customer = rows[0].customer;
     }
 
     openLoginIdFindForm (fromField: string) {
@@ -212,7 +238,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     loginIdFindFormGridClickOK (rows: LoginIdFindFormEvent) {
         if (rows && rows[0].loginId) {
-            this.domain.queryData[this.selectedField] = rows[0].loginId;
+            this.domain.userData[this.selectedField] = rows[0].loginId;
         }
     }
 
@@ -224,7 +250,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     defectLocationFindFormGridClickOK (rows: DefectLocationFindFormEvent) {
         if (rows && rows[0].defectLocation) {
-            this.domain.queryData.defectLocation = rows[0].defectLocation;
+            this.domain.userData.defectLocation = rows[0].defectLocation;
         }
     }
 
@@ -236,7 +262,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     skillLevelFindFormGridClickOK (rows: SkillLevelFindFormEvent) {
         if (rows && rows[0].skillLevel) {
-            this.domain.queryData.skillLevel = rows[0].skillLevel;
+            this.domain.userData.skillLevel = rows[0].skillLevel;
         }
     }
 

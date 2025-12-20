@@ -1,27 +1,35 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RepairFormViewService } from './repairFormView.service';
 import { RepairDomain } from '../repair.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { Router } from '@angular/router';
 @Component({
     selector: 'repair-form-view',
-    templateUrl: './repairFormView.html'
+    templateUrl: './repairFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CapitalizeDirective
+  ]
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
     repairFormViewService: RepairFormViewService;
     angularDataService: AngularDataService;
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRepairRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +39,8 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
 
     constructor(repairFormViewService: RepairFormViewService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("repairFormView", angularDataService, uiRouter, repairDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("repairFormView", angularDataService, navigationService, repairDomain, tipSharedService, router);
 
         this.repairFormViewService = repairFormViewService;
         this.domain = repairDomain;
@@ -86,7 +94,6 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
         });
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -97,13 +104,12 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
          return item.repairCode == record.repairCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

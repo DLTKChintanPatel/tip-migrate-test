@@ -1,40 +1,58 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiMasterRelationDomain} from './riMasterRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RiMasterRelationService } from './riMasterRelation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import { RiMasterRelationCommonController } from './riMasterRelationCommon.controller';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
-import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'ri-master-relation',
-    templateUrl: './riMasterRelation.html'
+    templateUrl: './riMasterRelation.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CommonModule,
+    PartNumberFindFormComponent,
+    PartFamilyFindFormComponent,
+    SupplierFindFormComponent,
+    ManufacturerFindFormComponent,
+    TipInfoDrilldownComponent,
+    CapitalizeDirective
+  ]
   })
-export class RiMasterRelation extends RiMasterRelationCommonController implements OnInit, OnDestroy{
+export class RiMasterRelation extends RiMasterRelationCommonController {
     riMasterRelationService: RiMasterRelationService;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiMasterRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     siteCodeArray: string[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -43,15 +61,15 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
 	@ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
 	@ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent: ManufacturerFindFormComponent;
 
-    constructor(riMasterRelationService: RiMasterRelationService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("riMasterRelation", riMasterRelationDomain, tipSharedService, riMasterRelationService);
+    constructor(riMasterRelationService: RiMasterRelationService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riMasterRelation", riMasterRelationDomain, tipSharedService, riMasterRelationService, router);
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
     }
@@ -78,9 +96,9 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
             this.riMasterRelationService.getSiPwAdmin(params).subscribe(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', {
+                    this.navigate(['error'], {
                         "data": this.getVariMessage(data.message)
                     });
                 } else {
@@ -90,7 +108,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         }
     }
 
-    getRiSetup () {
+    getRiSetup(): void {
         if (!this.domain.riSetup?.risetupSn) {
             let params: BusinessUnitOnlyRequestDTO = {
                 "businessUnit": this.userData.businessUnit
@@ -106,18 +124,18 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     executeNewRecordAction(): void {
-        if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationskiplot")) {
-            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationskiplot";
+        if (this.navigationService.getCurrentState()?.includes("rimasterrelationskiplot")) {
+            this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationskiplot";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
-        } else if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationfirstreceipt")) {
-            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationfirstreceipt";
+        } else if (this.navigationService.getCurrentState()?.includes("rimasterrelationfirstreceipt")) {
+            this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationfirstreceipt";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.firstRcptKeyRel);
         } else {
-            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationsampling";
+            this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationsampling";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.uiRouter.stateService.go(this.domain.newRecordNavigationState, {},  { "reload": this.domain.newRecordNavigationState });
+        this.navigateWithReload(this.domain.newRecordNavigationState, { "reload": this.domain.newRecordNavigationState });
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {
@@ -127,10 +145,10 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         this.domain.manufacturerDisabled = ["S", "F"].includes(parameter);
         this.domain.partRevisionDisabled = this.domain.partNumberDisabled
             || this.domain.riSetup?.ignorePartRev == 'T'
-            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling";
+            || this.domain.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling";
     }
 
-    reactivateSelectedRecord() {
+    reactivateSelectedRecord(): void {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -141,11 +159,11 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
             });
     }
 
-    deleteSelectedRecord() {
+    deleteSelectedRecord(): void {
         this.deleteOrReactivateSelectedRecord(false);
     }
     
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+    deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
         let record: RiMasterQueryResultRecordDTO = lodash.cloneDeep(this.domain.record);
         this.convertDataForServer(record);
         let params: RiMasterSaveUpdateDeleteRequestDTO = {
@@ -172,7 +190,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
             });
     }
 
-    validateSupplierAndGetSiteCodes(checkSupplier = false) {
+    validateSupplierAndGetSiteCodes(checkSupplier = false): void {
         if (this.domain.record?.supplier && !this.domain.supplierSiteCodeDisabled) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -197,7 +215,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
             return;
         }
         if (this.domain.riSetup.ignorePartRev == "T" 
-            || this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationsampling")) {
+            || this.navigationService.getCurrentState()?.includes("rimasterrelationsampling")) {
             this.domain.record.partRevision = this.domain.riSetup.substPartRev;
             return;
         }
@@ -214,61 +232,61 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     getPartRevision(partRevision: string): string {
-        return this.domain.riSetup.ignorePartRev == "T" 
+        return this.domain.riSetup.ignorePartRev == "T"
             || !partRevision?.trim()
-            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
+            || this.domain.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling"
             ? this.domain.riSetup.substPartRev
             : partRevision;
     }
 
-    openPartNumberFindForm() {
+    openPartNumberFindForm(): void {
         if (!this.domain.partNumberDisabled) {
             this.partNumberFindFormComponent.showFindForm(false);
         }
     }
 
-    partNumberFindFormOkClick(rows: PartNumberFindFormEvent) {
+    partNumberFindFormOkClick(rows: PartNumberFindFormEvent): void {
         this.domain.record.partNumber = rows[0].partNumber;
         this.domain.record.partCriticalityCode = rows[0].partCriticalityCode;
         this.domain.record.partRevision = this.getPartRevision(rows[0].partRevision);
     }
 
-    openPartFamilyFindForm() {
+    openPartFamilyFindForm(): void {
         if (!this.domain.partFamilyDisabled) {
             this.partFamilyFindFormComponent.showFindForm(false);
         }
     }
 
-    partFamilyFindFormOkClick(rows: PartFamilyFindFormEvent) {
+    partFamilyFindFormOkClick(rows: PartFamilyFindFormEvent): void {
         this.domain.record.partFamily = rows[0].partFamily;
     }
 
-    openSupplierFindForm() {
+    openSupplierFindForm(): void {
         if (!this.domain.supplierSiteCodeDisabled) {
             this.supplierFindFormComponent.showFindForm();
         }
     }
 
-    supplierFindFormOkClick(rows: SupplierFindFormEvent) {
+    supplierFindFormOkClick(rows: SupplierFindFormEvent): void {
         this.domain.record.supplier = rows[0].supplierNumber;
         this.validateSupplierAndGetSiteCodes();
     }
 
-    openManufacturerFindForm() {
+    openManufacturerFindForm(): void {
         if (!this.domain.manufacturerDisabled) {
             this.manufacturerFindFormComponent.showFindForm(false);
         }
     }
 
-    manufacturerFindFormOkClick(rows: ManufacturerFindFormEvent) {
+    manufacturerFindFormOkClick(rows: ManufacturerFindFormEvent): void {
         this.domain.record.manufacturer = rows[0].manufacturer;
     }
 
-    drilldownPartNumber (partNumber: string) {
+    drilldownPartNumber(partNumber: string): void {
         this.infoDrilldown.viewInfoDrilldown( partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
     }
 
-    drilldownSupplier (supplier: string) {
+    drilldownSupplier(supplier: string): void {
         this.infoDrilldown.viewInfoDrilldown( supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
     }
 }

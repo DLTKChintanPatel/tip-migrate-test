@@ -1,10 +1,12 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -22,39 +24,42 @@ import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/fi
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { CaResponsePending } from "./caResponsePending.component";
-import { caResponsePendingState } from "./caResponsePending.state";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    DepartmentFindFormModule,
-    ReceiverFindFormModule,
-    CommodityFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    WorkCenterFindFormModule,
-    ReassigneeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caResponsePendingState
-      ]
-    })
-  ],
-  declarations: [ CaResponsePending ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        DepartmentFindFormModule,
+        ReceiverFindFormModule,
+        CommodityFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        WorkCenterFindFormModule,
+        ReassigneeFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    component: CaResponsePending
+  }
+]),
+        CaResponsePending
+    ],
 })
 class CaResponsePendingModule { }
 

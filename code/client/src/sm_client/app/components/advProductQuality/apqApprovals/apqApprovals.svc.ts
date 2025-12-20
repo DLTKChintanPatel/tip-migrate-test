@@ -7,7 +7,7 @@ import { ApqApprovalCommentsAttachRequestDTO } from "src/sm_client/app/common/da
 import { ApqApprovalsListSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"
@@ -82,9 +82,7 @@ export class ApqApprovalsService {
                 "caption":   lang.TASK_SEQUENCE,
                 "sortOrder": 'asc',
                 "visible":   false
-            },
-
-        ];
+            }];
         return columns;
     }
 }

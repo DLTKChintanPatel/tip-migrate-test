@@ -1,8 +1,11 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import {CaReportsAgingService} from './caReportsAging.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -26,13 +29,34 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { CaAgingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caAgingReportRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-aging',
-    templateUrl: './caReportsAging.html'
+    templateUrl: './caReportsAging.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CommodityFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        WorkCenterFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
   })
 export class CaReportsAging extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -54,7 +78,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: QueryValues;
     caTypes: string[];
     caStatusList: (CaStatus) [];
@@ -159,11 +183,10 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-	
     constructor(caReportsAgingService: CaReportsAgingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
-        super("caReportsAging", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsService: CaReportsService, router: Router) {
+        super("caReportsAging", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService, router);
 
         this.domain = caReportsDomain;
         this.caReportsAgingService = caReportsAgingService;

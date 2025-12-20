@@ -1,23 +1,32 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import DataSource from 'devextreme/data/data_source';
 import { FaiListService } from './faiList.service';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
     selector: 'fai-list',
-	templateUrl: './faiList.html'
-})
+	templateUrl: './faiList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 
 export class FaiListComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     faiListGridHelper: GridHelper;
@@ -28,12 +37,8 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
-    constructor(public faiListService: FaiListService, 
-            public domain: FaiDomain, 
-            public faiService: FaiService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('faiList', faiService, domain, tipSharedService, notificationService);
+    constructor(public faiListService: FaiListService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, public angularDataService: AngularDataService) {
+        super('faiList', faiService, domain, tipSharedService, notificationService, router);
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_CONTAINER;
         this.faiListGridName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_GENERIC_NAME;
@@ -89,7 +94,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             if (this.domain.faiListData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -105,10 +110,10 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         gridConfig.toolbar = this.faiListGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go( 'app.fai.faiinspect' );
+                    this.navigate(['/app/fai/faiinspect']);
                 } else {
                     this.domain.selectedRow = e.key;
                     this.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
@@ -121,9 +126,9 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     }
 
     changeSelectedRow () {
-        $log.info( "changeSelectedRow: ", this.domain.selectedRow );
+        // TODO: Fix hlog usage - $log.info( "changeSelectedRow: ", this.domain.selectedRow );
         let dataGrid = this.faiListGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedRow], false );
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.faiListIdx, this.domain.faiListData);
     }
-}
+}// Missing CommonModule export

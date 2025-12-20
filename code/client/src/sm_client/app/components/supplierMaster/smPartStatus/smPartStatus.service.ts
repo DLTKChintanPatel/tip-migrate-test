@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ValidatePartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model';
 import { ValidatePartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberResponseDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
@@ -18,7 +18,7 @@ import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dat
 import { SmPartStatusComponent } from './smPartStatus.component';
 import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
 import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
-import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestFromSmDTO.model';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
@@ -257,8 +257,7 @@ export class SmPartStatusService {
                 "dataField"     : 'owner',
                 "dataType"      : 'string',
                 "caption"       : lang['OWNER']
-            },
-        ];
+            }];
 
         return columns;
     }

@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { TipAttachmentBarComponent } from './tip-attachment-bar.component';
 import { DxPopoverModule } from 'devextreme-angular';
@@ -11,30 +11,26 @@ import { TipAttachmentBarContentComponent } from './tip-attachment-bar-content/t
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 import { TipAttachmentBarFileInsertComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
 import { TipAttachmentBarDmInsertModule } from './tip-attachment-bar-maintenance/tip-attachment-bar-dm-insert/tip-attachment-bar-dm-insert.module';
-import { TipDownloadFileModule } from '../tip-download-file/tip-download-file.module';
-
-
+import { TipDownloadFileModule } from "../tip-download-file/tip-download-file.module";
 
 @NgModule({
-  declarations: [
-    TipAttachmentBarComponent,
-    TipAttachmentBarMaintenanceComponent,
-    TipAttachmentBarLinkUrlComponent,
-    TipAttachmentBarCameraComponent,
-    TipAttachmentBarListComponent,
-    TipAttachmentBarContentComponent,
-    TipAttachmentBarCoreComponent,
-    TipAttachmentBarFileInsertComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxPopoverModule,
-    TipAttachmentBarDmInsertModule,
-    TipDownloadFileModule
-  ],
-  exports: [
-    TipAttachmentBarComponent
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxPopoverModule,
+        TipAttachmentBarDmInsertModule,
+        TipDownloadFileModule,
+        TipAttachmentBarComponent,
+        TipAttachmentBarMaintenanceComponent,
+        TipAttachmentBarLinkUrlComponent,
+        TipAttachmentBarCameraComponent,
+        TipAttachmentBarListComponent,
+        TipAttachmentBarContentComponent,
+        TipAttachmentBarCoreComponent,
+        TipAttachmentBarFileInsertComponent
+    ],
+    exports: [
+        TipAttachmentBarComponent
+    ],
 })
 export class TipAttachmentBarModule { }

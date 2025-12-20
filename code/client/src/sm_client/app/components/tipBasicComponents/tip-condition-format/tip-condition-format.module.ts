@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TipConditionFormatComponent } from "./tip-condition-format.component";
 import { TipConditionFormatListModule } from "./tip-condition-format-list/tip-condition-format-list.module";
@@ -10,12 +10,12 @@ import { TipConditionFormatDetailModule } from "./tip-condition-format-detail/ti
         FormsModule,
         CommonModule,
         TipConditionFormatListModule,
-        TipConditionFormatDetailModule
+        TipConditionFormatDetailModule,
+        TipConditionFormatComponent
     ],
-    declarations: [TipConditionFormatComponent],
     exports: [
         TipConditionFormatComponent
-    ]
+    ],
 })
 class TipConditionFormatModule { }
 

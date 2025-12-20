@@ -1,30 +1,40 @@
-// LINT_TAG 8F27197EE3792AE4AAD6678698CCDF2DE6E10C18AC4B1FBCBA90E6E7ACAD7AFB
 'use strict';
-import $log from 'hlog';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Enums } from '../enums-angular';
 import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../findFormAngular/genericFindForm/findFormGrid/findFormGrid.component';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 var childScope:any = {};
 var parentScope:any = {};
 @Component({
     selector: 'tip-uid-form',
-    templateUrl: './tipUidForm.html'
-  })
+    templateUrl: './tipUidForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent
+    ]
+})
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;
@@ -502,7 +512,7 @@ export class TipUidFormComponent implements OnInit {
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -598,11 +608,10 @@ export class TipUidFormComponent implements OnInit {
                 "dataField": 'dateUidConfirmed',
                 "dataType":  'date',
                 "caption":   lang["DATE_CONFIRMED"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
-
 
     clickUidOkFunction() {
        // angular.element('#uidForm').modal('hide');
@@ -610,7 +619,7 @@ export class TipUidFormComponent implements OnInit {
         try{
             parentScope.uidFormGridClickOK();
         }catch{
-            $log.info('parentScope not found');  
+            // TODO: Fix hlog usage - $log.info('parentScope not found');  
         }
     }
 
@@ -646,7 +655,6 @@ export class TipUidFormComponent implements OnInit {
        // angular.element('#supplierQuery').modal('hide');
     }
 
-
     // showFindForm(pageScope?: any, rows?: any, allowConfirm?: boolean, fromModule?: string, riSupplier?: any, riSiteCode?: any, isScreenViewOnly?: boolean, multiSelect?: boolean) {
     //   //  this.clearFields();
     //     this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
@@ -666,6 +674,4 @@ export class TipUidFormComponent implements OnInit {
          this.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly, customerNumber);
      }
 }
-
-
 

@@ -1,9 +1,10 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IndustrialSecurityClassificationListService } from './industrialSecurityClassificationList.service';
 import {IndustrialSecurityClassificationDomain, IndustrialSecurityClassificationDomainEventTypes} from '../industrialSecurityClassification.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -11,11 +12,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
-
 @Component({
 	selector: 'industrial-security-classification-list',
-	templateUrl: './industrialSecurityClassificationList.html'
-  })
+	templateUrl: './industrialSecurityClassificationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class IndustrialSecurityClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     industrialSecurityClassificationListService: IndustrialSecurityClassificationListService;
     domain: IndustrialSecurityClassificationDomain;
@@ -26,8 +30,8 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
 
     constructor(industrialSecurityClassificationListService: IndustrialSecurityClassificationListService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationList", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("industrialSecurityClassificationList", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService, router);
 
         this.industrialSecurityClassificationListService = industrialSecurityClassificationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER;

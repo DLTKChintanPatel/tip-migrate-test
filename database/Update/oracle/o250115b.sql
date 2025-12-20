@@ -32,22 +32,75 @@ BEGIN
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-        BEGIN
-            INSERT INTO SFE_TOOL_USAGE (GT_USAGE_SN, MODULE_SN, MODULE, TOOL_NUM, PART_NUMBER, 
-                                        BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER, 
+
+		-- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+		DECLARE
+		  v_use_new_names NUMBER := 0;
+		BEGIN
+		  SELECT COUNT(*) INTO v_use_new_names
+		  FROM user_tab_columns
+		  WHERE table_name = 'G_WORK_ORDER_OPERATION_STEPS' AND column_name = 'AUDIT_TRAIL_REVISION';
+
+		  IF v_use_new_names > 0 THEN
+		  BEGIN
+            INSERT INTO SFE_TOOL_USAGE (GT_USAGE_SN, MODULE_SN, MODULE, TOOL_NUM, PART_NUMBER,
+                                        BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER,
                                         STEP_ORDER_SUB, WHO_MODIFIED, DATE_MODIFIED)
-                                        SELECT gmu.GT_USAGE_SN, gwoos.STEP_SN, 'SFE', gmu.TOOL_NUM, 
-                                        gmu.PART_NUMBER, gmu.BUSINESS_UNIT, gmu.WORK_ORDER, gmu.OPERATION, 
+                                        SELECT gmu.GT_USAGE_SN, gwoos.STEP_SN, 'SFE', gmu.TOOL_NUM,
+                                        gmu.PART_NUMBER, gmu.BUSINESS_UNIT, gmu.WORK_ORDER, gmu.OPERATION,
                                         gmu.STEP_ORDER, gmu.STEP_ORDER_SUB, gmu.LOGINID, gmu.DATE_USED
-                                        FROM GT_MASTER_USAGE gmu 
-                                        INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos 
-                                        ON gmu.WORK_ORDER = gwoos.WORK_ORDER 
-                                        AND gmu.OPERATION = gwoos.OPERATION_CODE 
+                                        FROM GT_MASTER_USAGE gmu
+                                        INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos
+                                        ON gmu.WORK_ORDER = gwoos.WORK_ORDER
+                                        AND gmu.OPERATION = gwoos.OPERATION_CODE
                                         AND gmu.STEP_ORDER = gwoos.STEP_ORDER
-                                        AND gmu.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
+                                        AND gmu.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
                                         AND gmu.BUSINESS_UNIT = gwoos.BUSINESS_UNIT
                                         WHERE gmu.MODULE = 'SN'
-                                        AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N' AND gwoos.OPERATION_STATUS IN ('W', 'S') 
+                                        AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N' AND gwoos.OPERATION_STATUS IN ('W', 'S')
+                                        AND gwoos.AUDIT_TRAIL_REVISION = (SELECT MAX(gwoos1.AUDIT_TRAIL_REVISION)
+                                                                FROM G_WORK_ORDER_OPERATION_STEPS gwoos1
+                                                                WHERE gwoos1.WORK_ORDER = gwoos.WORK_ORDER
+                                                                AND gwoos1.OPERATION_CODE = gwoos.OPERATION_CODE
+                                                                AND gwoos1.STEP_ORDER = gwoos.STEP_ORDER
+                                                                AND gwoos1.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
+                                                                AND gwoos1.BUSINESS_UNIT = gwoos.BUSINESS_UNIT);
+
+            DELETE FROM GT_MASTER_USAGE
+                            WHERE EXISTS (SELECT 1 FROM G_WORK_ORDER_OPERATION_STEPS gwoos
+                                            WHERE GT_MASTER_USAGE.WORK_ORDER = gwoos.WORK_ORDER
+                                            AND GT_MASTER_USAGE.OPERATION = gwoos.OPERATION_CODE
+                                            AND GT_MASTER_USAGE.STEP_ORDER = gwoos.STEP_ORDER
+                                            AND GT_MASTER_USAGE.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
+                                            AND GT_MASTER_USAGE.BUSINESS_UNIT = gwoos.BUSINESS_UNIT
+                                            AND GT_MASTER_USAGE.MODULE = 'SN'
+                                            AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N'
+                                            AND gwoos.OPERATION_STATUS IN ('W', 'S')
+                                            AND gwoos.AUDIT_TRAIL_REVISION = (SELECT MAX(gwoos1.AUDIT_TRAIL_REVISION)
+                                                                    FROM G_WORK_ORDER_OPERATION_STEPS gwoos1
+                                                                    WHERE gwoos1.WORK_ORDER = gwoos.WORK_ORDER
+                                                                    AND gwoos1.OPERATION_CODE = gwoos.OPERATION_CODE
+                                                                    AND gwoos1.STEP_ORDER = gwoos.STEP_ORDER
+                                                                    AND gwoos1.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
+                                                                    AND gwoos1.BUSINESS_UNIT = gwoos.BUSINESS_UNIT));
+		  END;
+		  ELSE
+		  BEGIN
+            INSERT INTO SFE_TOOL_USAGE (GT_USAGE_SN, MODULE_SN, MODULE, TOOL_NUM, PART_NUMBER,
+                                        BUSINESS_UNIT, WORK_ORDER, OPERATION_CODE, STEP_ORDER,
+                                        STEP_ORDER_SUB, WHO_MODIFIED, DATE_MODIFIED)
+                                        SELECT gmu.GT_USAGE_SN, gwoos.STEP_SN, 'SFE', gmu.TOOL_NUM,
+                                        gmu.PART_NUMBER, gmu.BUSINESS_UNIT, gmu.WORK_ORDER, gmu.OPERATION,
+                                        gmu.STEP_ORDER, gmu.STEP_ORDER_SUB, gmu.LOGINID, gmu.DATE_USED
+                                        FROM GT_MASTER_USAGE gmu
+                                        INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos
+                                        ON gmu.WORK_ORDER = gwoos.WORK_ORDER
+                                        AND gmu.OPERATION = gwoos.OPERATION_CODE
+                                        AND gmu.STEP_ORDER = gwoos.STEP_ORDER
+                                        AND gmu.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
+                                        AND gmu.BUSINESS_UNIT = gwoos.BUSINESS_UNIT
+                                        WHERE gmu.MODULE = 'SN'
+                                        AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N' AND gwoos.OPERATION_STATUS IN ('W', 'S')
                                         AND gwoos.ROUTE_REV = (SELECT MAX(gwoos1.ROUTE_REV)
                                                                 FROM G_WORK_ORDER_OPERATION_STEPS gwoos1
                                                                 WHERE gwoos1.WORK_ORDER = gwoos.WORK_ORDER
@@ -56,16 +109,16 @@ BEGIN
                                                                 AND gwoos1.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
                                                                 AND gwoos1.BUSINESS_UNIT = gwoos.BUSINESS_UNIT);
 
-            DELETE FROM GT_MASTER_USAGE 
-                            WHERE EXISTS (SELECT 1 FROM G_WORK_ORDER_OPERATION_STEPS gwoos 
-                                            WHERE GT_MASTER_USAGE.WORK_ORDER = gwoos.WORK_ORDER 
-                                            AND GT_MASTER_USAGE.OPERATION = gwoos.OPERATION_CODE 
+            DELETE FROM GT_MASTER_USAGE
+                            WHERE EXISTS (SELECT 1 FROM G_WORK_ORDER_OPERATION_STEPS gwoos
+                                            WHERE GT_MASTER_USAGE.WORK_ORDER = gwoos.WORK_ORDER
+                                            AND GT_MASTER_USAGE.OPERATION = gwoos.OPERATION_CODE
                                             AND GT_MASTER_USAGE.STEP_ORDER = gwoos.STEP_ORDER
-                                            AND GT_MASTER_USAGE.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
+                                            AND GT_MASTER_USAGE.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
                                             AND GT_MASTER_USAGE.BUSINESS_UNIT = gwoos.BUSINESS_UNIT
                                             AND GT_MASTER_USAGE.MODULE = 'SN'
-                                            AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N' 
-                                            AND gwoos.OPERATION_STATUS IN ('W', 'S') 
+                                            AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N'
+                                            AND gwoos.OPERATION_STATUS IN ('W', 'S')
                                             AND gwoos.ROUTE_REV = (SELECT MAX(gwoos1.ROUTE_REV)
                                                                     FROM G_WORK_ORDER_OPERATION_STEPS gwoos1
                                                                     WHERE gwoos1.WORK_ORDER = gwoos.WORK_ORDER
@@ -73,6 +126,9 @@ BEGIN
                                                                     AND gwoos1.STEP_ORDER = gwoos.STEP_ORDER
                                                                     AND gwoos1.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB
                                                                     AND gwoos1.BUSINESS_UNIT = gwoos.BUSINESS_UNIT));
+		  END;
+		  END IF;
+		END;
 
             BEGIN
                 FOR bu_rec IN (SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT) LOOP

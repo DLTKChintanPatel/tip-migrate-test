@@ -1,12 +1,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { Correct } from 'src/sm_client/app/common/dataservice/domain/Correct.model';
+import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { CaType } from './../../../../../common/dataservice/domain/CaType.model';
+import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaEscalationDomainEventTypes = DomainEventTypes;
 
@@ -36,7 +37,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CAfrmCaEscalation160';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.caescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/caescalation", "RESULT");
         this.dateFields = ['nextEscDate', 'caFlwActionDue', 'caDateReq', 'caExtension', 'customerDueDate'];
         this.clear();
     }
@@ -51,6 +52,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
 
     clear () {
         this.queryData = {};
+
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];

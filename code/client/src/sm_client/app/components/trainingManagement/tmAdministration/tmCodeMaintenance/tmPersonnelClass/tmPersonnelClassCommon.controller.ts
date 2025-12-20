@@ -1,20 +1,21 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import {TmPersonnelClassDomain} from './tmPersonnelClass.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
- 
- 
+
 export class TmPersonnelClassCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     tmPersonnelClassService: any;
     domain: TmPersonnelClassDomain;
  
-    constructor(name: string,tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+    constructor(name: string, tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.domain = tmPersonnelClassDomain;
         this.tmPersonnelClassService = tmPersonnelClassService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -40,15 +41,15 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist');
+        this.navigate(['/app/trainingmanagement/tmpersonnelclass/tmpersonnelclasslist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery');
+        this.navigate(['/app/trainingmanagement/tmpersonnelclass/tmpersonnelclassquery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview');
+        this.navigate(['/app/trainingmanagement/tmpersonnelclass/tmpersonnelclassformview']);
     }
 
     saveData(record) {
@@ -62,7 +63,7 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
 
         this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmPersonnelClass: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU

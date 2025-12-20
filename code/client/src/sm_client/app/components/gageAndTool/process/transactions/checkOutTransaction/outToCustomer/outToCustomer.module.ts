@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { ProgramFindFormModule } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module";
@@ -12,28 +15,28 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { OutToCustomerComponent } from "./outToCustomer.component";
-import { outToCustomerState } from "./outToCustomer.state";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipTreeListModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                outToCustomerState,
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         CustomerFindFormModule,
         ContractFindFormModule,
         ProgramFindFormModule,
-        TipInfoDrilldownModule,        
+        TipInfoDrilldownModule,
+        OutToCustomerComponent
     ],
-    declarations: [OutToCustomerComponent]
 })
+export class OutToCustomerModule {}
 
-export class OutToCustomerModule {  }

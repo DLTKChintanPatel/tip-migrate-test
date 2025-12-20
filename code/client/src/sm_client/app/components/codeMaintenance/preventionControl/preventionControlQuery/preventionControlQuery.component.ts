@@ -1,44 +1,50 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { PreventionControlQueryService } from './preventionControlQuery.service';
 import {PreventionControlDomain} from '../preventionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
 	selector: 'prevention-control-query',
-	templateUrl: './preventionControlQuery.html'
-  })
-export class PreventionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './preventionControlQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class PreventionControlQuery extends BaseComponentController {
     preventionControlQueryService: PreventionControlQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 
-        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControlQuery", angularDataService, uiRouter, preventionControlDomain, tipSharedService);
+        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("preventionControlQuery", angularDataService, navigationService, preventionControlDomain, tipSharedService, router);
         
         this.preventionControlQueryService = preventionControlQueryService;
         this.angularDataService = angularDataService;
         this.domain = preventionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
+    
     ngOnInit(): void {
         super.onInit();
     }

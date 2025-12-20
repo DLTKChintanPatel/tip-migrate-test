@@ -1,8 +1,9 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ViewDpmResultsService} from './viewDpmResults.service';
 import {ViewDpmResultsDomain} from './viewDpmResults.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -10,23 +11,30 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
-
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'view-dpm-results',
-    templateUrl: './viewDpmResults.html'
-  })
+    templateUrl: './viewDpmResults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(viewDpmResultsService: ViewDpmResultsService,
-        viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResults", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+        viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResults", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService, router);
 
         this.domain = viewDpmResultsDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -34,7 +42,6 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.viewDpmResultsService = viewDpmResultsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

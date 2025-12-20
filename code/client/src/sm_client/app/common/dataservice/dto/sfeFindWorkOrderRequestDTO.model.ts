@@ -1,5 +1,5 @@
 import { BaseRequestDTO } from './baseRequestDTO.model';
-import { PaginatedGridQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { PaginatedGridQueryType } from "../../../components/tipBasicComponents/query-builder/query-builder.types";
 
 export interface SfeFindWorkOrderListRequestDTO extends BaseRequestDTO, PaginatedGridQueryType {
     workOrder?: string;
@@ -38,11 +38,12 @@ export interface SfeFindWorkOrderListRequestDTO extends BaseRequestDTO, Paginate
     warehouse?: string;
     hostOrganization?: string;
     parametersNeedToBeChecked?: string[];
-    mrpRouteRev?: string;
-    checkMrpRouteRev?: boolean;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
+    checkRoutingRevision?: boolean;  // TFS-2506375: Renamed from checkMrpRouteRev
     planNumber?: number
     planRevision?: number
     fromScreen?: string;
     routeNumber?: number
     psupplierSiteCodeMap?: Map<string, Set<string>>
+    requiresSerial?: boolean;
 }

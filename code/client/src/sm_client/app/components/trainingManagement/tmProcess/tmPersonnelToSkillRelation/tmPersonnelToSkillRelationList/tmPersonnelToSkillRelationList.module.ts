@@ -1,24 +1,25 @@
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { tmPersonnelToSkillRelationListState } from "./tmPersonnelToSkillRelationList.state";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
-import { TmPersonnelToSkillRelationListComponent } from './tmPersonnelToSkillRelationList.component';
 import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
+import { TmPersonnelToSkillRelationListComponent } from './tmPersonnelToSkillRelationList.component';
 
 @NgModule({
     imports: [
         CommonModule,
         QueryBuilderModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                tmPersonnelToSkillRelationListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),
+        TmPersonnelToSkillRelationListComponent
     ],
-    declarations: [TmPersonnelToSkillRelationListComponent],
-    
 })
-class TmPersonnelToSkillRelationListModule {};
-export { TmPersonnelToSkillRelationListModule };
+export class TmPersonnelToSkillRelationListModule {}

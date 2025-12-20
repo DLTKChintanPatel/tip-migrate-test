@@ -30,6 +30,11 @@
         <comment>Active status of the record: 'A' means active, 'I' means inactive</comment>
       </column>
     </property>
+    <property name="subtierSiteCode" type="string">
+      <column name="SUBTIER_SITE_CODE" length="50">
+        <comment>The site code of the subtier supplier</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

@@ -1,30 +1,40 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CommodityCodeFormViewService } from './commodityCodeFormView.service';
 import { CommodityCodeDomain } from '../commodityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeUpdateRequestDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'commodity-code-form-view',
-    templateUrl: './commodityCodeFormView.html'
+    templateUrl: './commodityCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class CommodityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeFormViewService: CommodityCodeFormViewService;
     angularDataService: AngularDataService;
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GCommCode;
     vari: any[];
     readOnly: boolean;
@@ -33,8 +43,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
 
     constructor(commodityCodeFormViewService: CommodityCodeFormViewService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeFormView", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("commodityCodeFormView", angularDataService, navigationService, commodityCodeDomain, tipSharedService, router);
 
         this.commodityCodeFormViewService = commodityCodeFormViewService;
         this.domain = commodityCodeDomain;
@@ -83,10 +93,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             "isReactivating": false
         };
 
-
         this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
@@ -114,13 +122,12 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

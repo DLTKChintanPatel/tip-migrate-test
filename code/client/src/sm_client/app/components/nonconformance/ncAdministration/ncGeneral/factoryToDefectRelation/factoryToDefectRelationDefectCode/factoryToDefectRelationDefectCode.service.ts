@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DefectFactoryRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 
@@ -43,7 +43,7 @@ export class FactoryToDefectRelationDefectCodeService {
             {
 				"id":	'factoryToDefectRelationDefectCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'defLongDesc' ? 'defLongDesc' : null,
+                "dataField":    'defLongDesc', // ? 'defLongDesc' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang['DESCRIPTION'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -51,7 +51,7 @@ export class FactoryToDefectRelationDefectCodeService {
             {
 				"id":	'factoryToDefectRelationDefectCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -59,7 +59,7 @@ export class FactoryToDefectRelationDefectCodeService {
             {
 				"id":	'factoryToDefectRelationDefectCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang['DATE_REVISED'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -79,8 +79,7 @@ export class FactoryToDefectRelationDefectCodeService {
                 "caption":      lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 }

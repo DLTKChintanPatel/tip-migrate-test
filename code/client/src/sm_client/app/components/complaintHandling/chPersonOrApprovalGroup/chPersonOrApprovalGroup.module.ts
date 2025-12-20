@@ -1,29 +1,31 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { ChPersonOrApprovalGroupQueryModule } from './chPersonOrApprovalGroupQuery/chPersonOrApprovalGroupQuery.module';
 import { ChPersonOrApprovalGroupListModule } from './chPersonOrApprovalGroupList/chPersonOrApprovalGroupList.module';
 import { ChPersonOrApprovalGroup }  from './chPersonOrApprovalGroup.component';
-import { chPersonOrApprovalGroupState } from './chPersonOrApprovalGroup.state';
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        chPersonOrApprovalGroupState
-      ]
-    }),
-    ChPersonOrApprovalGroupQueryModule,
-    ChPersonOrApprovalGroupListModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ChPersonOrApprovalGroup ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ChPersonOrApprovalGroupQueryModule,
+        ChPersonOrApprovalGroupListModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceTabsModule,
+        ChPersonOrApprovalGroup
+    ],
 })
 class ChPersonOrApprovalGroupModule { }
 

@@ -1,5 +1,8 @@
 import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -11,24 +14,42 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { JobCodeFindFormComponent } from '../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { ValidationSetupComponent } from '../tip-qa-ui/validation-setup/validation-setup.component';
+import { TipQaUiLabelComponent } from '../tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipDateFieldComponent } from '../tip-date-field/tip-date-field.component';
+import { DxTextAreaModule } from 'devextreme-angular/ui/text-area';
 
 @Component({
   selector: 'tip-popup-ui-elements',
-  templateUrl: './tip-popup-ui-elements.html'
-})
+  templateUrl: './tip-popup-ui-elements.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        DxTextAreaModule,
+        TipQaUiLabelComponent,
+        TipDateFieldComponent,
+        TipAttributeDirectivesModule,
+        ValidationSetupComponent
+    ],})
 
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: any;
     name: string;
     vari: Array<Map<string, string>>
-    
+
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
     angularDataService: AngularDataService;
-     
+
     // CRUD Event Emitters
     @Output() addRecordClicked = new EventEmitter<TipQaUiElement>();
     @Output() deleteRecordClicked = new EventEmitter<TipQaUiElement>();
@@ -64,7 +85,7 @@ export class TipPopupUiElements implements AfterViewInit {
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     checkifFieldIsNullOrUndefined(field: Object) {
@@ -226,7 +247,7 @@ export class TipPopupUiElements implements AfterViewInit {
         if (options.data && event.value !== undefined) {
             options.data.personnelId = event.value;
         }
-        
+
         if (this.element.dataGrid && options.rowIndex !== undefined) {
             const datagrid = this.element.dataGrid.getGridInstance();
             this.gridKey = datagrid.getKeyByRowIndex(options.rowIndex);
@@ -277,15 +298,15 @@ export class TipPopupUiElements implements AfterViewInit {
         if (options.data && event.value !== undefined) {
             const originalValue = options.data.jobCode || '';
             const newValue = event.value.toUpperCase();
-            
+
             options.data.jobCode = newValue;
-            
+
             // Only clear job code description if value actually changed
             if (originalValue !== newValue) {
                 options.data.jobCodeDesc = '';
             }
         }
-        
+
         // Set editing flags and update edited record index
         this.setEditingState();
     }
@@ -311,11 +332,11 @@ export class TipPopupUiElements implements AfterViewInit {
             if (element['isEditing']) {
                 return element.dataSource[element.bindValue] || '';
             }
-            
+
             // View mode - show formatted display
             const mainValue = element.dataSource[element.bindValue];
             const descValue = element.bindValue2 ? element.dataSource[element.bindValue2] : '';
-            
+
             if (mainValue && descValue) {
                 return `${mainValue} - ${descValue}`;
             }

@@ -1,20 +1,28 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeService } from './../fmeType.service';
+import { Router } from '@angular/router';import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-type-integration',
-    templateUrl: './fmeTypeIntegration.html' 
+    templateUrl: './fmeTypeIntegration.html' ,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class FmeTypeIntegrationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];
 
     constructor(public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeIntegration", domain, tipSharedService, fmeTypeService);
+        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeIntegration", domain, tipSharedService, fmeTypeService, router);
     }
     
     ngOnInit(): void {
@@ -38,4 +46,4 @@ export class FmeTypeIntegrationComponent extends FmeTypeCommonController impleme
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

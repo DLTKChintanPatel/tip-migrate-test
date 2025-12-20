@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { CleanUpEvents } from "../baseComponent.controller";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type TransferDomainEvents = "UPDATE_LANG" | CleanUpEvents;
 

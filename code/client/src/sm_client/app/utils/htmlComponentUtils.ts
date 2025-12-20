@@ -1,10 +1,11 @@
 import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
-import { AngularDataService } from "../common/dataservice/angularDataService.service";
-import lodash from 'lodash';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: Fixed lodash import for esModuleInterop compatibility
+import * as lodash from 'lodash'; //, TODO: Fix esModuleInterop
 import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";
 import tinymce from 'tinymce';
-export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
+export function makeModalResizableAndDraggable(selector: string | HTMLElement): void {
     ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector as any).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
     $(selector as any).on('show.bs.modal', function () {
@@ -16,7 +17,7 @@ export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
 
 export function makeAllTipUsedModalResizableAndDraggable() {
     const tipUsedModalSelected = ["div.modal","div.modal2","div.modal3"];
-    tipUsedModalSelected.forEach(makeModalResizableAndDraggable)
+    tipUsedModalSelected.forEach(makeModalResizableAndDraggable);
 }
 
 export function showModal(selector: string | HTMLElement) {
@@ -29,7 +30,7 @@ export function hideModal(selector: string | HTMLElement) {
 
 //When findform is open form such a screen where background tab is not implemented as Component.
 //Then tab of opened findform closes the tab of the background. So, to keep background tab opened we are displaying that particular element by using this method.
-export function unhideBackgroundTab(tabElementId) {
+export function unhideBackgroundTab(tabElementId: string): void {
     let tabElement = $('#' + tabElementId);
     setTimeout(() => {
         tabElement.css({
@@ -52,7 +53,6 @@ export function showTab(tabElement: any, menuItemElement: any) {
     showTabContent(tabElement);
     addClassToElement(menuItemElement, 'active');
 }
-
 
 export function hideTabContent(element: any) {
     removeClassFromElement(element, "active");
@@ -85,7 +85,7 @@ export function removeNegativeTabIndexFromExistingModals() {
     }
 }
 
-export function openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
+export function openTabFunction(evt: any, idName: string, specificTab?: string, specificTabLinks?: string): void {
     console.log(evt, idName);
     if (!document.getElementById(idName + "Tab") || !document.getElementById(idName + "Tab").className.includes("disabled")) {
         var i, tabcontent, tablinks;
@@ -301,12 +301,10 @@ export function cleanTinyMCEEditor(tinymceEditor: any) {
 
 /*
     The purpose of this method is to divide a html string into multiple segments based on the '<span>' element.
-    For example, we have a html string like following:
-
-    "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
+    For example, we have a html string like following: "<p>te</p><span id="1"></span><p>s</p><span id="2"><span id="3"></span></span><p>t</p>"
 
     So this method will divide the html string into multiple segments based on the '<span>' element and push those segments into instructionStringsPartionedBySpan.
-    instructionStringsPartionedBySpan will look like following after execution of this method:
+    instructionStringsPartionedBySpan will look like following after execution of this, method:
 
     instructionStringsPartionedBySpan = ["<p>te</p>", "<p>s</p>", "<p>t</p>"]
 
@@ -315,7 +313,7 @@ export function cleanTinyMCEEditor(tinymceEditor: any) {
 
     customElementSpanIds = [1, 2]
 */
-export function divideHtmlStringIntoSegmentsBySpan (html: string) {
+export function divideHtmlStringIntoSegmentsBySpan(html: string): { instructionStringsPartionedBySpan: string[], customElementSpanIds: number[] } {
     let instructionStringsPartionedBySpan = [];
     let customElementSpanIds = [];
     let tempString: string = '';
@@ -414,5 +412,4 @@ function hasClassInTag(html: string, startIdx: number, className: string): boole
     }
     return false;
 }
-
 

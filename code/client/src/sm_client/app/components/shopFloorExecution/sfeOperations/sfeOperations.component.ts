@@ -1,9 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { Router } from '@angular/router';import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
@@ -11,7 +13,13 @@ import { SfeOperationsService } from "./sfeOperations.service";
 
 @Component({
     selector: "sfe-operations",
-    templateUrl: "./sfeOperations.html"
+    templateUrl: "./sfeOperations.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class SfeOperationsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     
@@ -19,8 +27,8 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     @ViewChild("sfeOperationGrid") sfeOperationsDataGrid: GridComponent;
 
     constructor(public sfeOperationsService: SfeOperationsService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeOperations", domain, tipSharedService, shopFloorExecutionService);
+        public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
+        super("sfeOperations", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
     }
     ngOnInit(): void {
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
@@ -168,13 +176,11 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
     warningClickOk (): void {
     }
 
-
-
     cleanup(eventType?: CleanUpEvents,  transitionInfo?: StateTransitionInfo): boolean {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = transitionInfo.goingToState;
-                if (this.domain.isMultipleOperationStepSelected && goingToState.startsWith('app.shopfloorexecution') && !goingToState.endsWith('sfelist')) {
+                if (this.domain.isMultipleOperationStepSelected && goingToState.startsWith('/app/shopfloorexecution') && !goingToState.endsWith('sfelist')) {
                     this.messageDialogBoxService.show(this.getVariMessage("SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

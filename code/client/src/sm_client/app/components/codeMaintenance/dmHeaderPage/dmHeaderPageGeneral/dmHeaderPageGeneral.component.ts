@@ -1,21 +1,33 @@
-// LINT_TAG 539BACDF3C405A7E4B76E104B57C96DB86C4FC224106A19951261A6AE92E2C2
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {TipZoomMemoFormComponent, ZoomElementDataType} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {TipZoomMemoFormComponent, ZoomElementDataType} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DmHeaderPageGeneralService } from './dmHeaderPageGeneral.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-header-page-general',
-    templateUrl: './dmHeaderPageGeneral.html'
+    templateUrl: './dmHeaderPageGeneral.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 
 export class DmHeaderPageGeneral extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -23,7 +35,7 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     headerLoading: boolean;
 
@@ -31,8 +43,8 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(dmHeaderPageGeneralService: DmHeaderPageGeneralService, angularDataService: AngularDataService,
                 dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPageGeneral", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmHeaderPageGeneral", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageGeneralService = dmHeaderPageGeneralService;
         this.domain = dmHeaderPageDomain;

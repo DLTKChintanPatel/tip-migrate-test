@@ -2838,14 +2838,22 @@ public class ReceivingInspectionService {
         if (req.isPreview()) {
             riRecord.setReceiverNum(req.getReceiverNum());
             riRecord.setPartNumber(req.getPartNumber());
-            riRecord.setCommRefNum(req.getCommRefNum());
-            riRecord.setPartGroup(req.getPartGroup());
+            // Fix: Only set these fields if provided in request to preserve existing values
+            // This prevents clearing fields when user initiates inspection with preview
+            if (!StringUtils.isEmpty(req.getCommRefNum())) {
+                riRecord.setCommRefNum(req.getCommRefNum());
+            }
+            if (!StringUtils.isEmpty(req.getPartGroup())) {
+                riRecord.setPartGroup(req.getPartGroup());
+            }
             riRecord.setPoNumber(req.getPoNumber());
             try {
                 riRecord.setLineNumber(Long.valueOf(req.getLineNumber()));
             } catch (Exception ignored) {
             }
-            riRecord.setPartFamily(req.getPartFamily());
+            if (!StringUtils.isEmpty(req.getPartFamily())) {
+                riRecord.setPartFamily(req.getPartFamily());
+            }
             try {
                 riRecord.setLotQty(new BigDecimal(req.getLotQty()));
             } catch (Exception ignored) {
@@ -2901,6 +2909,9 @@ public class ReceivingInspectionService {
         }
         if (StringUtils.isNotEmpty(req.getWdsProject()) || req.isOverwriteRiData()) {
             riRecord.setWdsProject(req.getWdsProject());
+        }
+        if (StringUtils.isNotEmpty(req.getPartGroup())) {
+            riRecord.setPartGroup(req.getPartGroup());
         }
         if (StringUtils.isNotEmpty(req.getReinspect())) {
             String reinspect = req.getReinspect().toUpperCase();
@@ -3578,6 +3589,19 @@ public class ReceivingInspectionService {
         return count;
     }
 
+    private BigDecimal calculateMeanForRICriteria(List<RICriteriaRecordDTO> criteriaRecords) {
+        BigDecimal sumMeasures = BigDecimal.ZERO;
+        int numMeasurements = 0;
+        for (RICriteriaRecordDTO record : criteriaRecords) {
+            if (!isNull(record.getMeasure()) && record.getMeasurementType().equals("V")) {
+                sumMeasures = sumMeasures.add(record.getMeasure());
+                numMeasurements++;
+            }
+        }
+        numMeasurements = Math.max(numMeasurements, 1);
+        return sumMeasures.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP);
+    }
+
     public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Exception {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
@@ -3613,6 +3637,8 @@ public class ReceivingInspectionService {
                 List<RICriteriaRecordDTO> critData = new ArrayList<>();
                 List<RICriteriaRecordDTO> validationData = new ArrayList<>();
                 // find unprocessed and pull the set for the next unprocessed
+
+                BigDecimal mean = calculateMeanForRICriteria(data);
                 for(RICriteriaRecordDTO item : data) {
                     if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
                         continue;
@@ -3859,6 +3885,7 @@ public class ReceivingInspectionService {
                     } else {
                         copyProperties(receiverResult, riResult);
                         riResult.setRisn(req.getRisn());
+                        riResult.setMean(mean);
                         riResultDAO.saveRiResult(session, riResult);
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getResultAttachmentGrp(), "Result");
@@ -9302,7 +9329,7 @@ public class ReceivingInspectionService {
                 GVendorSubtiers gVendorSubtiers = gVendorSubtiersDAO.getGVendorSubtiersRecord(gVendor, gVendorSites);
                 if(isNull(gVendorSubtiers)){
                     long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
-                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk(), latestSupplierRevision);
+                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk(), record.getNewSubtierSiteCode(), latestSupplierRevision);
                 }
             }
         }

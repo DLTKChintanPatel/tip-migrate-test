@@ -1,4 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
@@ -12,12 +15,12 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from "src/sm_client/app/components/common/enums-angular";
 import { SrValidStatus } from "src/sm_client/app/common/dataservice/domain/srValidStatus.model";
 import { SupplierStatusUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusUpdateRequestDTO.model";
 import { SupplierStatusDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import dxDataGrid, { EditorPreparingEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent } from 'devextreme/ui/data_grid';
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -26,8 +29,15 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import lodash from "lodash";
 
 @Component({
+    selector: 'sm-status-update',
     templateUrl: './smStatusUpdate.html',
-    selector: 'sm-status-update'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 export class SmStatusUpdateComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -48,10 +58,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
     @ViewChild('smSupStatusGrid') smSupStatusGrid: GridComponent;
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public supplierMasterService: SupplierMasterService, public smStatusUpdateService: SmStatusUpdateService) {
-		super('smStatusUpdate', domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, public smStatusUpdateService: SmStatusUpdateService, router: Router) {
+        super('smStatusUpdate', domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -62,7 +70,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -87,7 +95,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.uiRouter.globals.current.name, {}, { "reload": this.uiRouter.globals.current.name });
+                    this.navigateWithReload(this.navigationService.getCurrentState());
                 }
             }
             if (this.suppliermasterSelectedRow) {
@@ -98,13 +106,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
             if(this.statusToBeSaved){
-                this.saveSupplierStatus(this.statusToBeSaved); 
-            } 
+                this.saveSupplierStatus(this.statusToBeSaved);
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
-            $log.info("cancel");
-            this.clickCancel(); 
+            this.clickCancel();
         });
     }
 
@@ -149,7 +156,6 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         this.supplierMasterService.getSupplierStatus(request).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
                 this.showWarningMessage(data.message).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -201,7 +207,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
-                    this.onStatusCodeChange(args.value, e); 
+                    this.onStatusCodeChange(args.value, e);
                 };
             }
             if(e.dataField == "creason") {
@@ -299,6 +305,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             let index: number = this.smSupplierStatusGridData.indexOf(rowData);
                             this.smSupplierStatusGridData[index] = data.supplierStatusList[0];
                             this.domain.dataEdited = false;
+                            if (this.domain.currentSupplier) {
+                                this.domain.currentSupplier.supplierStatus = rowData.supplierStatus;
+                                if (rowData.newStatus) {
+                                    this.domain.currentSupplier.mrp_Status = rowData.newStatus;
+                                }
+                            }
                             this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
                         }
                     });
@@ -315,10 +327,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     handleStaeParams(): void {
         let promise: Promise<void>;
-        if (this.uiRouter.globals.params?.data?.params?.amsn) {
+        const stateParams = this.navigationService.getCurrentParams();
+        if (stateParams?.amsn) {
             // get main record
-            let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.uiRouter.globals.params.data.params.supplier ] };
-            let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.uiRouter.globals.params.data.params.siteCode ] };
+            let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ stateParams.supplier ] };
+            let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ stateParams.siteCode ] };
             let crit: any = null;
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                 crit = { "relation": "AND", "conditions": [ supCond, siteCond ] };
@@ -328,12 +341,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             let params: QueryRequestDTO = {};
             params.queryType = "SM";
             params.conditions = JSON.stringify(crit);
-            this.userCanEdit = this.userCanEdit && !this.uiRouter.globals.params.data.params.readOnly;
-            this.domain.fromSn = this.uiRouter.globals.params.data.params.amsn;
-            this.domain.doneReturn = this.uiRouter.globals.params.data.params.returnDest;
-            
-            if (this.domain.doneReturn == "app.auditprocess.auditresult") {
-                this.domain.setSupplierReadOnly(lodash.get(this.uiRouter, 'globals.params.data.params.readOnly'));
+            this.userCanEdit = this.userCanEdit && !stateParams.readOnly;
+            this.domain.fromSn = stateParams.amsn;
+            this.domain.doneReturn = stateParams.returnDest;
+
+            if (this.domain.doneReturn == "/app/auditprocess/auditresult") {
+                this.domain.setSupplierReadOnly(lodash.get(this.navigationService.getCurrentParams(), 'data.params.readOnly'));
             }
 
             promise = firstValueFrom(this.supplierMasterService.getSupplierListData(params)).then(data => {
@@ -388,7 +401,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

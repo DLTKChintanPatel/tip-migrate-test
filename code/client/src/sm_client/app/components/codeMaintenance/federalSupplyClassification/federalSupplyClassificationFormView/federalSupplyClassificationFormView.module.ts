@@ -1,27 +1,31 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { federalSupplyClassificationFormViewState } from './federalSupplyClassificationFormView.state';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FederalSupplyClassificationFormView } from './federalSupplyClassificationFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        federalSupplyClassificationFormViewState
-      ]
-    }),
-  ],
-  declarations: [FederalSupplyClassificationFormView]
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([])  // Modal component - no routing needed
+        // MIGRATION: FederalSupplyClassificationFormView removed - now standalone component
+    ],
 })
 class FederalSupplyClassificationFormViewModule { }
 

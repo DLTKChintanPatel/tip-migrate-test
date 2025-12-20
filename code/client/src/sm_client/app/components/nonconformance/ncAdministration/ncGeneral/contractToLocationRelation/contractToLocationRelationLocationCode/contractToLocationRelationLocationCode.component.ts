@@ -1,26 +1,28 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ContractToLocationRelationLocationCodeService } from './contractToLocationRelationLocationCode.service';
 import { ContractToLocationRelationDomain } from '../contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
-import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
-import { ContractLocationRelDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDTO.model';
+import { ContractLocationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
+import { ContractLocationRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDTO.model';
 import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 interface LocationCodeToSave extends GLocationCodes {
     gcontractLocationRelPk?: number
@@ -28,14 +30,22 @@ interface LocationCodeToSave extends GLocationCodes {
 
 @Component({
     selector: 'contract-to-location-relation-location-code',
-    templateUrl: './contractToLocationRelationLocationCode.html'
+    templateUrl: './contractToLocationRelationLocationCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        DxTextBoxModule
+    ]  
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService;
     angularDataService: AngularDataService;
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectLocationFindForm: boolean;
     relationDataEdited: boolean;
@@ -52,18 +62,16 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     disableDeleteButton: boolean;
     selectedRelationIndex: number;
     locationGridkey: ContractLocationRelDTO;
-    
-    
+
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
     @ViewChild("contractToLocCodeGrid") dataGrid: GridComponent;
     selectedRelationOriginalData: ContractLocationRelDTO;
 
-
     constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService, router: Router) {
         super("contractToLocationRelationLocationCode", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, contractToLocationRelationDomain, tipSharedService);
+            navigationService, contractToLocationRelationDomain, tipSharedService, router);
 
         this.contractToLocationRelationLocationCodeService = contractToLocationRelationLocationCodeService;
         this.domain = contractToLocationRelationDomain;
@@ -124,7 +132,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
@@ -143,7 +150,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.contractToLocationRelationGridData.indexOf(e.selectedRowsData[0]);
@@ -167,7 +173,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -198,7 +203,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -213,7 +217,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         gridConfig.toolbar = this.contractToLocCodeRelGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-
 
     addLocationCodeRelation() {
         this.relationDataEdited = true;
@@ -291,7 +294,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.relationNewRecord = false;
     }
 
-
     openGridLocationFindForm(index) {
         this.locationGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
         if (this.relationDataEdited && this.locationGridkey != this.selectedRelation) {
@@ -306,7 +308,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.multiSelectLocationFindForm = false;
         this.locationFindFormComponent.showFindForm(findFormParams, false);
     }
-
 
     isNewLocationCodeAlreadyExists(newLocateCode: string) {
         let exists = false;
@@ -462,11 +463,11 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,12 +1,16 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { FmeProcessReportTypeIntroductionService } from './fmeProcessReportTypeIntroduction.service';
 import {FmeProcessReportTypeDomain} from '../fmeProcessReportType.domain';
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -14,34 +18,42 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
-
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'fme-process-report-type-introduction',
-	templateUrl: './fmeProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './fmeProcessReportTypeIntroduction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeIntroduction", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeProcessReportTypeIntroduction", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.fmeProcessReportTypeIntroductionService = fmeProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

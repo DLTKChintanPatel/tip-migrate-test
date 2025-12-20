@@ -1,22 +1,31 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {SourceCodeService} from './sourceCode.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {SourceCodeService} from './sourceCode.service';
 import {SourceCodeDomain} from './sourceCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import {ManufacturerSiteUpdateRequestDTO} from "../../../common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
-import {SourceCodeUpdateRequestDTO} from "../../../common/dataservice/dto/sourceCodeUpdateRequestDTO.model";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
+import {SourceCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/sourceCodeUpdateRequestDTO.model";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'source-code',
-    templateUrl: './sourceCode.html'
+    templateUrl: './sourceCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class SourceCode extends BaseComponentController implements OnInit, OnDestroy{
     sourceCodeService: SourceCodeService;
@@ -24,13 +33,12 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
     vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(sourceCodeService: SourceCodeService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCode", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sourceCode", angularDataService, navigationService, sourceCodeDomain, tipSharedService, router);
 
         this.domain = sourceCodeDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +46,7 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
         this.userData = this.angularDataService.getUser().getUserData();
         this.sourceCodeService = sourceCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -64,7 +72,6 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : SourceCodeUpdateRequestDTO = {

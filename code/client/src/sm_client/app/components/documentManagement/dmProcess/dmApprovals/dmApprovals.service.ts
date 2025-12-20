@@ -1,7 +1,6 @@
-// LINT_TAG B7B9BFD0F1B84B0E22C5824B752314340770A23C0F5A5AB9C2D6260D0579B743
 'use strict';
 import { Injectable } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmApprRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprRequestDTO.model';
@@ -73,9 +72,7 @@ export class DmApprovalsService {
                 "dataField": 'approvalStatus',
                 "dataType":  'string',
                 "caption":   lang["APPROVAL_STATUS"],
-            },
-
-        ];
+            }];
         return columns;
     }
 }

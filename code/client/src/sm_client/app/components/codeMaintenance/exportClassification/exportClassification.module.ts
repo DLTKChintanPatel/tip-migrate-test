@@ -1,26 +1,21 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
-import {exportClassificationState} from "./exportClassification.state";
+// MIGRATION: State import disabled
+// import {exportClassificationState} from [state file];
 import {ExportClassification} from "./exportClassification.component";
 import {ExportClassificationQueryModule} from "./exportClassificationQuery/exportClassificationQuery.module";
 import {ExportClassificationListModule} from "./exportClassificationList/exportClassificationList.module";
-import {ExportClassificationFormViewModule} from "./exportClassificationFormView/exportClassificationFormView.module";
+import {ExportClassificationFormViewModule} from './exportClassificationFormView/exportClassificationFormView.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                exportClassificationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
         ExportClassificationQueryModule,
         ExportClassificationListModule,
-        ExportClassificationFormViewModule
+        ExportClassificationFormViewModule,
+        ExportClassification
     ],
-    declarations: [ExportClassification],
-    
 })
 
 class ExportClassificationModule { }

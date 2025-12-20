@@ -50,14 +50,14 @@ public class GWorkOrdersAudit extends DomainBase{
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
-    private String woRoutingTemplate;
+    private String routingRevision;  // TFS-2506375: New property name (renamed from mrpRouteRev)
+    private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModifiedRouting;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private String routingFromHost;
     private String acctClassCode;
     private BigDecimal totalIncurredCost;
@@ -230,12 +230,14 @@ public class GWorkOrdersAudit extends DomainBase{
         this.workSupervisor = workSupervisor;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    // TFS-2506375: New setter (renamed from setMrpRouteRev)
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    // TFS-2506375: Renamed from setWoRoutingTemplate
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public void setWoRoutingTemplateRev(Long woRoutingTemplateRev) {
@@ -250,8 +252,8 @@ public class GWorkOrdersAudit extends DomainBase{
         this.dateModifiedRouting = dateModifiedRouting;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public void setRoutingFromHost(String routingFromHost) {
@@ -474,12 +476,15 @@ public class GWorkOrdersAudit extends DomainBase{
         return workSupervisor;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+
+    // TFS-2506375: New getter (renamed from getMrpRouteRev)
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
+    // TFS-2506375: Renamed from getWoRoutingTemplate
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
     public Long getWoRoutingTemplateRev() {
@@ -494,8 +499,8 @@ public class GWorkOrdersAudit extends DomainBase{
         return dateModifiedRouting;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
     public String getRoutingFromHost() {
@@ -770,12 +775,12 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: New field (renamed from mrpRouteRev)
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +  // TFS-2506375: Renamed from woRoutingTemplate
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +  // TFS-2506375: New field (renamed from auditTrailRevision;)
                 ", routingFromHost='" + routingFromHost + '\'' +
                 ", acctClassCode='" + acctClassCode + '\'' +
                 ", totalIncurredCost=" + totalIncurredCost +

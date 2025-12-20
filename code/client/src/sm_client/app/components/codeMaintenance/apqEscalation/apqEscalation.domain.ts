@@ -1,14 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { ApqRecord } from '../../../common/dataservice/domain/ApqRecord.model';
-import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 
 export type ApqEscalationDomainEventTypes = DomainEventTypes;
 
@@ -35,33 +34,10 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
         this.menuAccessKey = 'APQfrmApqEscalation1079';
-        this.tabInfoList = this.getDefaultTabInfoList("app.apqescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/apqescalation", "RESULT", "result");
         this.clear();
-    }
-
-     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.RESULT,
-                "url":      baseUrl + "result",
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
-            }
-        ]
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -185,9 +161,7 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
         };
         this.allOpenStatusSelected = false;
     }
-
 }
-
 
 interface QueryType {
     selectedStatus?: string[];

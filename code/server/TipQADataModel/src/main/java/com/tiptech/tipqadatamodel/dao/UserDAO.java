@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -630,6 +631,7 @@ public class UserDAO extends BaseDAO {
         }
         Long totalCount = 0L;
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String lockString = "";
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
@@ -638,7 +640,9 @@ public class UserDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = LoginIdFindFromColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -705,6 +709,10 @@ public class UserDAO extends BaseDAO {
             if(takeRows != null && takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
             }
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<Object[]> resultList = query.list();

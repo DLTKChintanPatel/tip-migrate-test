@@ -1,25 +1,35 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { MdManufacturingPlanRoutingRouteService } from './mdManufacturingPlanRoutingRoute.service';
-import { GRouteCode } from '../../../../../common/dataservice/domain/gRouteCode.model';
+import { GRouteCode } from 'src/sm_client/app/common/dataservice/domain/gRouteCode.model';
 import {  MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
 	selector: 'md-manufacturing-plan-routing-route',
-    templateUrl: './mdManufacturingPlanRoutingRoute.html'
-  })
+    templateUrl: './mdManufacturingPlanRoutingRoute.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective
+    ],  })
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
     domain: MdManufacturingPlanDomain;
@@ -31,8 +41,8 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     planAccessType: string;
 
-    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("MdManufacturingPlanRoutingRoute", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router) {
+        super("MdManufacturingPlanRoutingRoute", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
    
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
         this.mdManufacturingPlanRoutingComponent = mdManufacturingPlanRoutingComponent;
@@ -84,10 +94,9 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -154,7 +163,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
         this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params )
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
@@ -193,7 +202,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         let params = {
             "planNumber":             this.domain.currentSelectedRecord.planNumber,
             "planRevision":           this.domain.currentSelectedRecord.planRevision,
-            "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
+            "routingRevision":        this.domain.currentSelectedRecord.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
             "routeCode":              this.historyRecord,
             "businessUnit":           this.userData.businessUnit,
             "overwritePlanAlternate": false,
@@ -201,7 +210,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         };
         this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params )
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#generalRoutingRouteWarningModal");
@@ -246,7 +255,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;

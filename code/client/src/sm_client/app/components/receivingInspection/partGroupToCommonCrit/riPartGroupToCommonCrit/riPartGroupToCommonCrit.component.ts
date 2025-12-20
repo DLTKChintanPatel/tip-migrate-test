@@ -1,28 +1,38 @@
-// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
-import $log from 'hlog';
-import { RiPgrpToComCritDTO } from "../../../../common/dataservice/dto/riPgrpToComCritDTO.model";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { RiPgrpToComCritDTO } from "src/sm_client/app/common/dataservice/dto/riPgrpToComCritDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {RiPartGroupToCommonCritService} from "./riPartGroupToCommonCrit.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import lodash from "lodash";
+import { Router } from '@angular/router';import * as lodash from 'lodash';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import BaseComponentController from "../../../baseComponent.controller";
-import {WarehouseFindFormComponent} from "../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CommonCriteriaFindFormComponent} from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {RowDraggingReorderEvent} from "devextreme/ui/data_grid";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'ri-part-group-to-common-crit',
-    templateUrl: './riPartGroupToCommonCrit.html'
+    templateUrl: './riPartGroupToCommonCrit.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent,
+        DxTextBoxModule
+    ]
 })
 
 export class RiPartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
@@ -60,9 +70,9 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
-                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter,
-                                                           ripartgrouptocommonrelationdomain, tipSharedService);
+                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService,
+                                                           ripartgrouptocommonrelationdomain, tipSharedService, router);
         super.activate();
         this.riPartGroupToCommonCritService = riPartGroupToCommonCritService;
         this.domain = ripartgrouptocommonrelationdomain;
@@ -154,7 +164,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         };
         gridConfig['height'] = 500;
 
-
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !self.isScreenReadOnly,
@@ -171,7 +180,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         gridConfig['onContentReady'] = (e) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             this.riPGCritGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
                 forceSelection: true
@@ -184,14 +193,14 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             e.component.endUpdate();
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.relationDataEdited) {
                 this.domain.currentSelectedRecord = e.data;
             }
             this.changeSelectedRow();
         };
         gridConfig['onRowPrepared'] = (e) => {
-            $log.info('rowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
             $(e.rowElement).addClass('myRow').data('keyValue', e.key);
@@ -213,10 +222,10 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "critCode") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
                     if (currentCritCodes.includes(args.value)) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
@@ -426,8 +435,6 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             this.changeSelectedRow();
         }
     }
-
-
 
     openWarehouseFindFormModal(index) {
         let dataGrid = this.dataGrid.getGridInstance();

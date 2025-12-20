@@ -1,7 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { GtTypeExtHist } from "./gtTypeExtHist.model";
 
-
 export interface GtTypeHist extends BaseInterface {
      gtTypeHistPk?: number;
      gtype?: string;

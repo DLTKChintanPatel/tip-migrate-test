@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -7,8 +8,8 @@ import { ChTypeDomain } from "./chType.domain";
 
 export class ChTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(name: string, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public domain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     onInit(): void {
@@ -35,7 +36,7 @@ export class ChTypeCommonController extends BaseComponentController {
     }
 
     navToActivationTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.chtype.chactivation');
+        this.navigate(['/app/chtype/chactivation']);
     }
 
     activate(): void {

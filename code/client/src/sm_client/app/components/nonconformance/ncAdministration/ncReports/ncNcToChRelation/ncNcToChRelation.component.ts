@@ -1,10 +1,11 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcNcToChRelationService} from './ncNcToChRelation.service';
 
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -20,7 +21,13 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 
 @Component({
 	selector: 'nc-nc-to-ch-relation',
-    templateUrl: './ncNcToChRelation.html'
+    templateUrl: './ncNcToChRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LocationFindFormComponent
+    ],    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToChRelationService: NcNcToChRelationService;
@@ -31,7 +38,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         locateCode?: boolean,
     } = {};
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -44,8 +51,8 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     ncNumberMRUValues: string[];
     constructor(ncNcToChRelationService: NcNcToChRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncNcToChRelation", ncNcToChRelationService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncNcToChRelation", ncNcToChRelationService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;
@@ -53,7 +60,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncNcToChRelationService = ncNcToChRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
         this.activate();
         this.resetFields();

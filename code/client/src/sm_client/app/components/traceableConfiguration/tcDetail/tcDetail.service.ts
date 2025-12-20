@@ -1,12 +1,12 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TcCreateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateResponseDTO.model';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ApproveDeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/approveDeviceApprovalRequestDTO.model';
 import { DeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deviceApprovalRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
@@ -15,7 +15,7 @@ import { UpdateDrillDownOperationsRequestDTO } from 'src/sm_client/app/common/da
 import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { IpInspectResultComponent } from '../../ipInspect/ipInspectResult/ipInspectResult.component';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { EditorPreparingEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { TcDetail } from './tcDetail.component';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
@@ -31,7 +31,7 @@ import { TipBooleanType, TipPair } from 'src/sm_client/app/types/tipBasicTypes';
 import { UlLlDupCheckResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ulLlDupCheckResponseDTO.model';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import moment from 'moment';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { ValidateLowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validateLowerLevelResponseDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
@@ -2959,6 +2959,5 @@ export class TcDetailService {
         return this.angularDataService.getLatestInventoryShelfLifeData(params).pipe(map(response => response.body));
     }
 
-   
 }
 

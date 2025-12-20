@@ -1,12 +1,12 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DefectToFactoryRelationListService } from './defectToFactoryRelationList.service';
 import {DefectToFactoryRelationDomain, DefectToFactoryRelationDomainEventTypes} from '../defectToFactoryRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -16,10 +16,12 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-
 @Component({
 	selector: 'defect-to-factory-relation-list',
-	templateUrl: './defectToFactoryRelationList.html'
+	templateUrl: './defectToFactoryRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent],
+    
   })
 export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectToFactoryRelationListService: DefectToFactoryRelationListService;
@@ -31,8 +33,8 @@ export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonCo
 
     constructor(defectToFactoryRelationListService: DefectToFactoryRelationListService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationList", defectToFactoryRelationListService,angularDataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectToFactoryRelationList", defectToFactoryRelationListService,angularDataService, messageDialogBoxService, navigationService, defectToFactoryRelationDomain, tipSharedService, router);
 
         this.defectToFactoryRelationListService = defectToFactoryRelationListService;
 

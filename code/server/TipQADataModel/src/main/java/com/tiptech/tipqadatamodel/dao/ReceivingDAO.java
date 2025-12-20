@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PoLineClauseCodeRelationDTO;
@@ -880,6 +881,53 @@ public class ReceivingDAO extends BaseDAO {
         return response;
     }
 
+   
+    public String getReceiverNumByRisn(Integer risn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            Root<RiRecord> root = criteria.from(RiRecord.class);
+
+            final List<Predicate> predicates = new ArrayList<>(2);
+            predicates.add(builder.equal(root.get("risn"), risn));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+            criteria.select(root.get("receiverNum")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            return session.createQuery(criteria).getSingleResult();
+        } finally {
+            session.close();
+        }
+    }
+
+   
+    public Map<String, Object> getInspectionTypeInfo(Integer risn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<Object[]> criteria = builder.createQuery(Object[].class);
+            Root<RiRecord> root = criteria.from(RiRecord.class);
+
+            final List<Predicate> predicates = new ArrayList<>(2);
+            predicates.add(builder.equal(root.get("risn"), risn));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+            criteria.multiselect(root.get("inspOrigin"), root.get("srcsn"))
+                    .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            Object[] result = session.createQuery(criteria).getSingleResult();
+
+            Map<String, Object> info = new HashMap<>();
+            info.put("inspOrigin", result[0]);  // 'R' or 'S'
+            info.put("srcsn", result[1]);       // Long (can be null for Regular inspections)
+
+            return info;
+        } finally {
+            session.close();
+        }
+    }
+
     @Transactional
     public List<PoClauseDetailDTO> getPoClauseDetailList(List<String> businessUnitList, PoClauseDetailRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
@@ -1098,7 +1146,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2, \n"); // 110
-        sql.append("  RES.MEAN,  \n");
+        sql.append("  CASE WHEN RI_NUM_RESULT.MEASURE IS NULL THEN NULL ELSE RES.MEAN END AS MEAN,  \n");
         sql.append("  RES.INT_CRIT_TYPE,  \n");
         sql.append("  RI_CRITERIA.PERCENT_QTY, \n"); // 113
         sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2, \n"); //114
@@ -1433,6 +1481,7 @@ public class ReceivingDAO extends BaseDAO {
         Long takeRows = 0L;
         Long totalCount = 0L;
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String lockString = "";
         String currentDate = "";
 
@@ -1451,7 +1500,9 @@ public class ReceivingDAO extends BaseDAO {
         }
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = ReceivingInspectionRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -1552,6 +1603,10 @@ public class ReceivingDAO extends BaseDAO {
             if(takeRows != null && takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
             }
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<Object[]> queryResponse = query.list();

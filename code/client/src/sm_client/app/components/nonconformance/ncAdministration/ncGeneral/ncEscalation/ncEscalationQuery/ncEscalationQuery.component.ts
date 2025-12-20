@@ -1,40 +1,51 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NcEscalationQueryService } from './ncEscalationQuery.service';
 import {NcEscalationDomain} from '../ncEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'nc-escalation-query',
-	templateUrl: './ncEscalationQuery.html'
-  })
+	templateUrl: './ncEscalationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipDateFieldComponent,
+        NonconformanceFindFormComponent
+    ]
+})
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
     domain: NcEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
     ncNumberMRUValues: any[];
 
-    constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, 
-        ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalationQuery", angularDataService, uiRouter, ncEscalationDomain, tipSharedService);
+    constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncEscalationQuery", angularDataService, navigationService, ncEscalationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = ncEscalationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.domain.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
@@ -56,9 +67,9 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             };
             this.ncEscalationQueryService.getNcTypeListForCodeMaintenance(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.domain.ncTypeList = data.ncTypeList;
                     }
@@ -72,7 +83,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         if (this.domain.queryData.ncnumber) {
             this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncnumber);
         }
@@ -86,7 +97,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
         };
         this.ncEscalationQueryService.getNcListForEsca(params)
             .subscribe( data => {
-                $log.info( 'ncEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'ncEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

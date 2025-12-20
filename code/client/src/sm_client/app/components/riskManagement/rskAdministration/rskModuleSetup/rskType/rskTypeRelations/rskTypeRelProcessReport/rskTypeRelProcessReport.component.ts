@@ -1,7 +1,9 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelProcessReportService } from './rskTypeRelProcessReport.service';
 import { RskTypeService } from '../../rskType.svc';
@@ -9,7 +11,7 @@ import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/RskTypeRptTypeRel.model';
+import { RskTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/rskTypeRptTypeRel.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -21,7 +23,13 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'rsk-type-rel-process-report',
-    templateUrl: './rskTypeRelProcessReport.html'
+    templateUrl: './rskTypeRelProcessReport.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeRptTypeRel, RskTypeDomain, RskTypeRelProcessReportService> {
@@ -41,8 +49,8 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
     processReportList: string[];
     @ViewChild("rskTypeRelProcessReportGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelProcessReportService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelProcessReport", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelProcessReportService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelProcessReport", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -156,7 +164,7 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType == 'dataRow' && e.dataField == 'reportSetupType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.reportSetupType = args.value;
                     this.domain.relationDataEdited = true;
                 };

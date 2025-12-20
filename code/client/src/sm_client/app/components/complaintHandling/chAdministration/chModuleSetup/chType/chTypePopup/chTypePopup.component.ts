@@ -1,7 +1,7 @@
-// LINT_TAG EB22FC438F18737F8D387E17083822E5823835B0990C9836BFE61DF4271B16EB
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypePopupService } from './chTypePopup.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -10,11 +10,18 @@ import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { Router } from '@angular/router';
 import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
 	selector: 'ch-type-popup',
-	templateUrl: './chTypePopup.html'
+	templateUrl: './chTypePopup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        Popup5WhyComponent
+    ],    
   })
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {
     domain: ChTypeDomain;
@@ -30,8 +37,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
     }
 
     constructor(public chTypePopupService: ChTypePopupService, chTypeDomain: ChTypeDomain, 
-        chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chTypePopup", chTypeDomain, tipSharedService);
+        chTypeService: ChTypeService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("chTypePopup", chTypeDomain, tipSharedService, router);
         this.domain = chTypeDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -55,8 +62,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
 
         this.popupListforEval = [
             {
@@ -66,8 +73,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
 
         this.popupListforComplaint = [
             {
@@ -77,8 +84,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
 
         this.popupListforCLS = [
             {
@@ -88,8 +95,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
     }
 
     popupModified() {

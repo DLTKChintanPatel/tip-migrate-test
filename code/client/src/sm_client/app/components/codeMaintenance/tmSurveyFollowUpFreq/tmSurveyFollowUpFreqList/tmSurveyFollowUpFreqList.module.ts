@@ -1,21 +1,19 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { tmSurveyFollowUpFreqListState } from './tmSurveyFollowUpFreqList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { TmSurveyFollowUpFreqList } from './tmSurveyFollowUpFreqList.component';
-import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+// MIGRATION: GenericCodeMaintenanceListModule import removed - needs proper module path
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        tmSurveyFollowUpFreqListState
-      ]
-    }),
-  ],
-  declarations: [TmSurveyFollowUpFreqList]
+    imports: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TmSurveyFollowUpFreqList
+    ],
 })
-class TmSurveyFollowUpFreqListModule { }
-
-export { TmSurveyFollowUpFreqListModule };
+export class TmSurveyFollowUpFreqListModule {}

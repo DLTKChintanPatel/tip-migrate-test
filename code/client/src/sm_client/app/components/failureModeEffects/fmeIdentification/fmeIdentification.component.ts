@@ -2,46 +2,48 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { Router } from '@angular/router';import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { FmeIdentificationService } from "./fmeIdentification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { ProductGroupFindFormComponent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { ProductSubGroupFindFormComponent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ProductGroupFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { ProductSubGroupFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { FmeCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
-import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProductGroupFindFormEvent } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
-import { ProductSubGroupFindFormEvent } from '../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
-import { LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProductGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ProductSubGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
+import { LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { FmeTypeDomain } from '../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
@@ -49,12 +51,33 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'fme-identification',
-    templateUrl: './fmeIdentification.html'
+    templateUrl: './fmeIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        DataSegmentFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        AlternatePartFindFormComponent,
+        LoginIdFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent
+    ]
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {
         "workSupervisor"?: boolean,
-        "owner"?: boolean 
+        "owner"?: boolean
     };
     isFromUIConfig: boolean;
     fmeRecord: ExtendedFmeRecord;
@@ -87,7 +110,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.poNumberFindForm.componentSetter(element);
     }
 
-    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>(); 
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
     }
@@ -97,12 +120,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.partNumberFindForm.componentSetter(element);
     }
 
-    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>(); 
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
         this.programFindForm.componentSetter(element);
     }
 
-    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>(); 
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
     }
@@ -117,12 +140,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.productSubGroupFindForm.componentSetter(element);
     }
 
-    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>(); 
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
         this.contractFindForm.componentSetter(element);
     }
 
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>(); 
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(element);
     }
@@ -139,13 +162,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    constructor(public fmeIdentificationService: FmeIdentificationService, 
-        public domain: FailureModeEffectsDomain, 
+    constructor(public fmeIdentificationService: FmeIdentificationService,
+        public domain: FailureModeEffectsDomain,
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public fmeTypeDomain: FmeTypeDomain) {
-        super('fmeIdentification', failureModeEffectsService, domain, tipSharedService, notificationService);
+        public fmeTypeDomain: FmeTypeDomain, router: Router) {
+        super('fmeIdentification', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -368,8 +391,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-
-
     setValidationTypeBasedOnPoNumber() {
         this.lookUpUIElementById.get('fmeLn').validationType = this.lookUpUIElementById.get('fmePo').validationType;
         this.lookUpUIElementById.get('releaseNum').validationType = this.lookUpUIElementById.get('fmePo').validationType;
@@ -565,7 +586,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
                 this.loadedPn = this.fmeRecord.fmePn;
                 if (this.dmWhereUsedDataChanged) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn,
                     this.fmeRecord.fmesn, this.fmeRecord.fmePn);
                 }
                 this.saveCustomElementsData(this.domain.getFmeRecord())
@@ -1731,7 +1752,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             }
         ];
 
-
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.criticalView);
@@ -1742,8 +1762,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
-                ...this.standardView,
-            ]
+                ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
@@ -1824,10 +1844,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getFmeType()?.poNumberValidate));
-            } else {
-                this.fmeRecord.fmeSupplier = "";
-                this.fmeRecord.siteCode = "";
-                this.updateSupplierAndSiteCodeStatus();
             }
         }
     }
@@ -1850,7 +1866,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             .subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    if (shouldDisplayValidation) {  
+                    if (shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();

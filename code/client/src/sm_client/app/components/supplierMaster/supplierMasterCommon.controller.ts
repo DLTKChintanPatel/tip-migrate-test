@@ -1,39 +1,38 @@
-import lodash from "lodash";
-import { NotificationService } from "../../common/notification/notification.service";
+import * as lodash from 'lodash';
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
-import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "../../utils/objectUtils";
-import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
-import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { SrCategoryRequestDTO } from "../../common/dataservice/dto/srCategoryRequestDTO.model";
-import { SupplierSiteCodeRequestDTO } from "../../common/dataservice/dto/supplierSiteCodeRequestDTO.model";
+import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
-import { SrCustomDataGetRequestDTO } from "../../common/dataservice/dto/srCustomDataGetRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { SrCustomDataSaveRequestDTO } from "../../common/dataservice/dto/srCustomDataSaveRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import { SrCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SrCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCustomDataSaveRequestDTO.model";
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { SrSetup } from "../../common/dataservice/domain/srSetup.model";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { SrCategoryListResponseDTO } from "../../common/dataservice/dto/srCategoryListResponseDTO.model";
-import { SrCustomData } from "../../common/dataservice/domain/srCustomData.model";
-import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { SrSetup } from "src/sm_client/app/common/dataservice/domain/srSetup.model";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { SrCategoryListResponseDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListResponseDTO.model";
+import { SrCustomData } from "src/sm_client/app/common/dataservice/domain/srCustomData.model";
+import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
+import { Router } from '@angular/router';
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -56,11 +55,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
-    constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
@@ -84,6 +81,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
         this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
         this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
+        this.domain.accessMap.tsQualitativeAnalysis7 = this.checkUserPermission("tsQualitativeAnalysis7");
         if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.domain.accessMap.qic = "V";
         } else {
@@ -96,7 +94,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let sn = this.domain.fromSn;
         let to = this.domain.doneReturn;
         this.clearDone();
-        this.uiRouter.stateService.go(to, { "sn": sn });
+        this.navigate([to], { "sn": sn });
     }
 
     clearDone(): void {
@@ -132,15 +130,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {
         if (this.domain.accessMap.tsGeneralInfo7) {
-            this.uiRouter.stateService.go('app.suppliermaster.smgeneral', params);
+            this.navigate(['/app/suppliermaster/smgeneral'], params);
         } else if (this.domain.accessMap.tsAddress7 ) {
-            this.uiRouter.stateService.go('app.suppliermaster.smaddress', params);
+            this.navigate(['/app/suppliermaster/smaddress'], params);
         } else if (this.domain.accessMap.tsRatingHistory7 ) {
-            this.uiRouter.stateService.go('app.suppliermaster.smratinghistory', params);
+            this.navigate(['/app/suppliermaster/smratinghistory'], params);
         } else if (this.domain.accessMap.tsSurveyResults7 ) {
-            this.uiRouter.stateService.go('app.suppliermaster.smsurveyresults', params);
+            this.navigate(['/app/suppliermaster/smsurveyresults'], params);
         } else {
-            this.uiRouter.stateService.go('app.suppliermaster.smqualitativeanalysis', params);
+            this.navigate(['/app/suppliermaster/smqualitativeanalysis'], params);
         }
         // if a perm is added for qualitative analysis, this will have to be built out for the following
         // tabs as well
@@ -149,6 +147,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
     checkUserPermission(module: string): string {
         let permName = "SR" + module;
         if (!this.userData.menuAccessMap[permName]) {
+            return "";
+        } else if (this.userData.menuAccessMap[permName].accessType == "N") {
             return "";
         } else if (this.userData.menuAccessMap[permName].accessType == "V") {
             return "V";
@@ -171,7 +171,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             if (this.domain.supplierSelected) {
                 this.domain.dispatchEvent('SR_RECORD_CANCEL');
             } else {
-                this.uiRouter.stateService.go("app.suppliermaster.supplierquery");
+                this.navigate(['/app/suppliermaster/supplierquery']);
             }
         });
     }
@@ -731,7 +731,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navToAddressTab(warningMess?: string): void {
         hideModal("#" + warningMess);
-        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
+        this.navigate(['/app/suppliermaster/smaddress']);
     }
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {

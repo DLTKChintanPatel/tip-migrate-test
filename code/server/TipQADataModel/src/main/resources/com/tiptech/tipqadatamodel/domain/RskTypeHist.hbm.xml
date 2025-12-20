@@ -877,13 +877,18 @@
                 <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTI_TEMPLT_ASSIGNED" length="100">
+                <comment>Notification template to be used when task is assigned</comment>
+            </column>
+        </property>
         <property name="sendTaskEmailPrior" type="string">
             <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true">
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
             </column>
         </property>
         <property name="notifiTempltTaskCompleted" type="string">
-            <column name="NOTI_TEMPLT_ASSIGNED" length="100">
+            <column name="NOTI_TEMPLT_TASK_COMPLETED" length="100">
                 <comment>Notification template to be used when sending task completed</comment>
             </column>
         </property>

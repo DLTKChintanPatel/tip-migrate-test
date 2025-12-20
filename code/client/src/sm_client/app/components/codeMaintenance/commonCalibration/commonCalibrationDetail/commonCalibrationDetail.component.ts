@@ -1,25 +1,27 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CommonCalibrationDetailService } from './commonCalibrationDetail.svc';
-import { CommonCalibrationDomain } from '../commonCalibration.domain';
-import { CommonCalibrationService } from '../commonCalibration.svc';
-import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { CommonCalibrationDomain } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.domain';
+import { CommonCalibrationService } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.svc';
+import { CommonCalibrationCommonController } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibrationCommon.controller';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AssetFamilyFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
@@ -39,10 +41,23 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/commonCriteriaValidation.interface';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'common-calibration-detail',
-    templateUrl: './commonCalibrationDetail.html'
+    templateUrl: './commonCalibrationDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDateFieldModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent
+    ]
 })
 export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {
     commonCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -104,8 +119,8 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     @ViewChild('requiredToolsGrid') requiredToolsDataGrid: GridComponent;
 
     constructor(public commonCalibrationDetailService: CommonCalibrationDetailService, domain: CommonCalibrationDomain, 
-        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService) {
-        super('commonCalibrationDetail', domain, commonCalibrationService, tipSharedService);
+        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService, router: Router) {
+        super('commonCalibrationDetail', domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -671,7 +686,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: GtCommCritHistResponseDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.commonCalibrationHistoryList && this.commonCalibrationHistoryList.length > 0) {
@@ -748,14 +763,14 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     saveDataToDb(): void {
-        $log.info("saveDataToDb");
+        // TODO: Fix hlog usage - $log.info("saveDataToDb");
         this.critRecord.instText = !isNullOrEmptyZeroAsNotNull(this.critRecord.instText) ? removeHeadAndBodyTagsFromHTML(this.critRecord.instText) : null;
         let params: GtCommCritRequestDTO = lodash.cloneDeep(this.critRecord);
         params.isNew = params.critSn == 0;
         params.isReactivating = this.domain.isReactivating;
         params.requiredToolsList = this.requiredToolsList;
         this.commonCalibrationService.saveOrUpdateCommonCalibration(params).subscribe(data =>{
-            $log.info("saveOrUpdateCommonCalibration: ", data);
+            // TODO: Fix hlog usage - $log.info("saveOrUpdateCommonCalibration: ", data);
             if (data.message) {
                 this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -829,11 +844,11 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited || this.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
                     return false;

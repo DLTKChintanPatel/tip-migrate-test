@@ -1,23 +1,24 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChListService } from "./chList.service";
-import $log from 'hlog';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
-import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import { ShopFloorExecutionDomain } from "../../shopFloorExecution/shopFloorExecution.domain";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../tipBasicComponents/grid/grid.types";
-import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
-import lodash from 'lodash';
+import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import * as lodash from 'lodash';
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
@@ -27,10 +28,14 @@ import CustomStore from "devextreme/data/custom_store";
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: "ch-list",
-    templateUrl: "./chList.html"
+    templateUrl: "./chList.html",
+    standalone: true,
+    imports: [CommonModule, TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+    
 })
 
 export class ChListComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -56,8 +61,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
     constructor(public chListService: ChListService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public complainthandlingservice: ComplaintHandlingService,
-        public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
-        super("chList", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+        public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain, router: Router) {
+        super("chList", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         if (this.domain.isShopFloorCh) {
             this.domain.externalDomain = shopFloorExecutionDomain;
@@ -67,9 +72,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
 
         this.chListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COMPLAINT_HANDLING_LIST_GRID_CONTAINER;
@@ -315,3 +320,5 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C');
     }
 }
+
+export { ChListComponent as ChList };

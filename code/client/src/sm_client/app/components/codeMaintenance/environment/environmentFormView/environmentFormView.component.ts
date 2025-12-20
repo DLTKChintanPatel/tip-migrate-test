@@ -1,30 +1,34 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EnvironmentFormViewService } from './environmentFormView.service';
 import { EnvironmentDomain } from '../environment.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironment.model';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { ChEnvironment } from 'src/sm_client/app/common/dataservice/domain/chEnvironment.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { EnvironmentUpdateRequestDTO } from '../../../../common/dataservice/dto/environmentUpdateRequestDTO.model';
+import { EnvironmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/environmentUpdateRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'environment-form-view',
-    templateUrl: './environmentFormView.html'
+    templateUrl: './environmentFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
 export class EnvironmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     environmentFormViewService: EnvironmentFormViewService;
     angularDataService: AngularDataService;
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newEnvironmentRecord: any;
     record: ChEnvironment;
     vari: any[];
@@ -34,8 +38,8 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
 
     constructor(environmentFormViewService: EnvironmentFormViewService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("environmentFormView", angularDataService, uiRouter, environmentDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("environmentFormView", angularDataService, navigationService, environmentDomain, tipSharedService, router);
 
         this.environmentFormViewService = environmentFormViewService;
         this.domain = environmentDomain;
@@ -142,13 +146,12 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
         // return item.countryCode == record.countryCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

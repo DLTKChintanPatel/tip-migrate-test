@@ -51,11 +51,15 @@ Contributor(s):
       </key-many-to-one>
     </composite-id>
 
+    <property name="subtierSiteCode" type="string">
+      <column name="SUBTIER_SITE_CODE" length="50" />
+    </property>
+
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_VENDOR_SUBTIERS001" ON "G_VENDOR_SUBTIERS" ("G_VENDOR_SITES_PK", "G_VENDOR_PK")
+      CREATE UNIQUE INDEX "G_VENDOR_SUBTIERS001" ON "G_VENDOR_SUBTIERS" ("G_VENDOR_SITES_PK", "G_VENDOR_PK", "SUBTIER_SITE_CODE")
     </create>
     <drop></drop>
   </database-object>

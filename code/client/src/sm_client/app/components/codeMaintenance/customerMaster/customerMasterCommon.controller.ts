@@ -1,18 +1,17 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {
-    TabInfo
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomerMasterDomain} from "./customerMaster.domain";
-import {CustomerSitesRequestDTO} from "../../../common/dataservice/dto/customerSitesRequestDTO.model";
+import {CustomerSitesRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerSitesRequestDTO.model";
 import {map} from "rxjs/operators";
-import {DOMAIN_EVENT_TYPES} from "../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
 
 export class CustomerMasterCommonController extends BaseComponentController {
     domain: CustomerMasterDomain;
 
-    constructor(name: string, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, customerMasterDomain, tipSharedService);
+    constructor(name: string, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, customerMasterDomain, tipSharedService, router);
         this.domain = customerMasterDomain;
         this.setAccess();
     }
@@ -20,7 +19,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
     navToTab(tabName: string): void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigate([tab.url]);
         }
     }
 

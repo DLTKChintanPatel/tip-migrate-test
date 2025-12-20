@@ -1,17 +1,28 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 
 @Component({
   selector: 'tip-expired-skill-search-form',
-  templateUrl: './expiredSkillSearchForm.html'
+  templateUrl: './expiredSkillSearchForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule
+    ]
 })
 
 export class ExpiredSkillSearchFormComponent implements OnInit {
@@ -171,7 +182,6 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
             }
         });
 
-        
     }
 
     expiredSkillSearchFormGridClickOK() {
@@ -219,4 +229,4 @@ type ExpiredSkillSearchFormDataType = {
     lookAheadDays?: number;
     businessUnit?: string;
     description?: string;
-}
+}// Missing CommonModule export

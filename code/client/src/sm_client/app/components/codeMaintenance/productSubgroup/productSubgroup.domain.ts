@@ -1,10 +1,10 @@
-// LINT_TAG 238659A1C47249832975794950B5DEA65428BE5B3D4DC71ED346CB9D6A82B4A0
 'use strict';
 
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
-import {ChProductSubgroup} from "../../../common/dataservice/domain/chProductSubgroup.model";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {ChProductSubgroup} from "src/sm_client/app/common/dataservice/domain/chProductSubgroup.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProductSubgroupDomainEventTypes =
     'RECORD_CHANGED' |
@@ -13,7 +13,6 @@ export type ProductSubgroupDomainEventTypes =
     'CANCEL_DATA' |
     'VALIDATE_SAVE_DATA' |
     'SAVE_DATA';
-
 
 @Injectable({
     providedIn: 'root',
@@ -37,11 +36,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
     businessUnit: string;
     viewOnly: boolean;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
     }
-
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
@@ -75,7 +74,6 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
             productSubgroup: "",
             productSubgroupDesc: ""
         };
-        this.queryData.usingChildren = false;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

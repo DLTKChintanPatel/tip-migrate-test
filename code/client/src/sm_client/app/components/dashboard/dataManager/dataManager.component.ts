@@ -1,19 +1,23 @@
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import BaseComponentController from "../../baseComponent.controller";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DataManagerService } from "./dataManager.service";
-import $log from 'hlog';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DefaultDashboardNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/defaultDashboardNotificationTemplateDTO.model";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { CellClickEvent } from "devextreme/ui/data_grid";
 import { QueryTypeDTO } from "src/sm_client/app/common/dataservice/dto/queryTypeDTO.model";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
@@ -24,14 +28,22 @@ import Globalize from "jquery/globalize";
 import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/queryOperationDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { QuerySetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
-
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'data-manager',
-	templateUrl: './dataManager.html'
+	templateUrl: './dataManager.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipQaUiComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
     dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;
@@ -73,14 +85,13 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     isFromHigh: boolean;
     screenIsViewOnly: boolean;
 
-
     notificationFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set notificationFindFormInit(element: NotificationTemplateFindFormComponent) {
         this.notificationFindForm.componentSetter(element);
     }
 
-    constructor(private dataManagerService: DataManagerService, tipSharedService: TipSharedService) {
-        super("dataManager", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+    constructor(private dataManagerService: DataManagerService, tipSharedService: TipSharedService, router: Router) {
+        super("dataManager", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -91,7 +102,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     onConstructor(): void {
 
@@ -120,8 +130,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                 this.loadAggregateFunctions();
             });
         }
-
-       
 
         Globalize.addCultureInfo("en", {
             "messages": {
@@ -175,8 +183,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
         this.refreshedDataset = [];
     }
-
-   
 
     setLanguage(): void {
         this.vari = this.angularDataService.returnLanguage();
@@ -312,7 +318,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.isDrillDown = "";
         this.plusButtonClicked = false;
     }
-    
 
     loadAddDataSetModalWithRecordData(): void {
         this.initAddDataSet();
@@ -442,9 +447,9 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .dataManagerService
             .getDataManagerDataSources()
             .subscribe(data => {
-                $log.info('loadDataSources Received: ', data);
+                // TODO: Fix hlog usage - $log.info('loadDataSources Received: ', data);
                 if (data && data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.dataSourcesData = data && data.queryTypes ? data.queryTypes : [];
                 }
@@ -497,8 +502,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         ];
     }
 
-   
-
     fetchFieldsForQueryType(queryType: string) {
         return firstValueFrom(this
             .dataManagerService
@@ -518,7 +521,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     onChangeOfDataSource() {
         if (!this.isFreeFormDataset) {
             this.fetchOperatorsForQueryType(this.addDataSet.dataSource).subscribe( data => {
-                $log.info("fetchOperatorsForQueryType result: ", data);
+                // TODO: Fix hlog usage - $log.info("fetchOperatorsForQueryType result: ", data);
                 this.fieldsForQueryType = data.fields;
                 this.addDataSet.remainingColumns = this.filterRemainingColumns(data);
                 this.addDataSet.selectedColumns = [];
@@ -533,7 +536,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             });
         }
     }
-
 
     updateSelectedColumns(remainingColumns) {
         this.addDataSet.columnsToSelect = [];
@@ -612,9 +614,9 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     loadDataManagerGrid() {
           this.dataManagerService.getQueries()
             .subscribe(data => {
-                $log.info('loadDataManagerGrid Received: ', data);
+                // TODO: Fix hlog usage - $log.info('loadDataManagerGrid Received: ', data);
                 if (data && data[0].message) { // to do
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data[0].message });
+                    this.navigate(['error'], { "data": data[0].message });
                 } else {
                     this.dataManagerGridData = data;
                     // this.gridData = data.data;
@@ -732,7 +734,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                 this.loadDataManagerGrid();
             });
 
-
             hideModal("#AddDataSetModal");
         } else {
             let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
@@ -808,7 +809,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     addCondition() {
-        $log.info('addCondition:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
         let columnField: TipQaUiElement = {
             "id":                this.counter++,
@@ -866,7 +867,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         if (this.queryView.length > 0) {
             this.isQueryViewLengthZero = false;
         }
-        $log.info('addCondition:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('addCondition:counter: ', this.counter);
     }
 
     setupQueryBuilder() {
@@ -978,7 +979,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         if (this.currentQuery && this.currentQuery.conditions) {
             this.currentQuery.conditions.forEach((item, index) => {
                 this.bindCounter++;
-                $log.info("columnValue: " + item.columnValue);
+                // TODO: Fix hlog usage - $log.info("columnValue: " + item.columnValue);
                 let columnField: any = lodash.cloneDeep(column);
                 columnField.id = this.counter++;
                 columnField.bindValue = "column" + this.bindCounter;
@@ -991,7 +992,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
                 let field = this.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
-                $log.info("prepareUIFields opGroup: " + opGroup);
+                // TODO: Fix hlog usage - $log.info("prepareUIFields opGroup: " + opGroup);
 
                 let operationField: any = lodash.cloneDeep(operation);
                 operationField.id = this.counter++;
@@ -1006,7 +1007,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
                 let op = this.getOpById(item.operationValue);
                 let oid = op.id;
-                $log.info("prepareUIFields op: " + op);
+                // TODO: Fix hlog usage - $log.info("prepareUIFields op: " + op);
 
                 let criteriaField: any = lodash.cloneDeep(criteria);
                 criteriaField.id = this.counter++;
@@ -1085,10 +1086,10 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         let id = lookUpElem.id as number;
         let menu = lookUpElem;
         let oid = menu.dataSource[menu.bindValue];
-        $log.info("onColumnChange.oid = " + oid);
+        // TODO: Fix hlog usage - $log.info("onColumnChange.oid = " + oid);
         let field = this.getColumnById(oid);
         let ogName = field.opGroup;
-        $log.info("ogName: " + ogName);
+        // TODO: Fix hlog usage - $log.info("ogName: " + ogName);
         this.lookUpUIElementById.get(id + 1).dropdownselection = "op" + ogName;
         let selectedOp = this.lookUpUIElementById.get(id + 1);
         let selectedVal = this.lookUpUIElementById.get(id + 2);
@@ -1101,7 +1102,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         let id = lookUpElem.id as number;
         let menu = lookUpElem;
         let oid = menu.dataSource[menu.bindValue];
-        $log.info("onOperationChange.oid = " + oid);
+        // TODO: Fix hlog usage - $log.info("onOperationChange.oid = " + oid);
         if ( oid ) {
             let op = this.getOpById(oid);
             var element = this.lookUpUIElementById.get(id + 1);
@@ -1141,13 +1142,12 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     captureConditions() {
-        $log.info("captureConditions");
+        // TODO: Fix hlog usage - $log.info("captureConditions");
         let conditions = [];
         let delim = "[" + this.angularDataService.getListDelimiters() + "]";
-        $log.info("delim: " + delim);
+        // TODO: Fix hlog usage - $log.info("delim: " + delim);
         let sreg = new RegExp(delim);
-        $log.info("sreg: " + sreg);
-
+        // TODO: Fix hlog usage - $log.info("sreg: " + sreg);
 
         let tempCondition: any = {};
         this.queryView.every((element, index) => {
@@ -1179,10 +1179,10 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                                     {
                                         var result = [];
                                         let str = element.dataSource[element.bindValue];
-                                        $log.info("str: " + str);
+                                        // TODO: Fix hlog usage - $log.info("str: " + str);
                                         let temp = str.split(sreg);
                                         temp.forEach((s) => {
-                                            $log.info("s: " + s);
+                                            // TODO: Fix hlog usage - $log.info("s: " + s);
                                             if ( s.trim() ) {
                                                 result.push(s.trim());
                                             }
@@ -1230,7 +1230,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             return true;
         });
 
-        $log.info("captureConditions: " + JSON.stringify(conditions) );
+        // TODO: Fix hlog usage - $log.info("captureConditions: " + JSON.stringify(conditions) );
         return  conditions;
     }
 
@@ -1259,7 +1259,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     clearFilters() {
-        $log.info("clear");
+        // TODO: Fix hlog usage - $log.info("clear");
         try {
             while (this.queryView.length) {
                 this.deleteCondition(this.queryView[2].id as number);
@@ -1479,7 +1479,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard() {
-        this.tipSharedService.uiRouter.stateService.go('app.dashboard');
+        this.navigate(['/app/dashboard'], {});
     }
 
     testDefinedQuery() {
@@ -1589,7 +1589,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
 }
-
 
 type ColumnType = {
     "id":      number,

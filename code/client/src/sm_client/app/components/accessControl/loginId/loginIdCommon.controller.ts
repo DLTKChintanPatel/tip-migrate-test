@@ -1,4 +1,5 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { PersonnelIdResponseDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -6,10 +7,9 @@ import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
-import $log from 'hlog';
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
 import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
@@ -18,7 +18,6 @@ import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataserv
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
 import { LoadResultObject } from "devextreme/common/data";
-
 
 export class LoginIdCommonController extends BaseComponentController {
 
@@ -31,8 +30,8 @@ export class LoginIdCommonController extends BaseComponentController {
     personnelIdRecord: PersonnelIdResponseDTOMod;
     modifyPassModalPassFieldChanged: boolean;
 
-    constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.domain.isScreenReadOnly = false;
         this.domain.allAttachmentBarComponents = [];
@@ -47,7 +46,6 @@ export class LoginIdCommonController extends BaseComponentController {
             this.domain.isScreenReadOnly = true;
         }
 
-
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'BUSINESS_UNIT_CHANGED', () => {
             this.userData = this.loginIdService.getUser().getUserData();
             this.domain.onBusinessUnitUpdated(this.userData);
@@ -59,7 +57,6 @@ export class LoginIdCommonController extends BaseComponentController {
         this.getAcPwAdmin();
 
     }
-
 
     getAcPwAdmin() {
         if (!this.domain.acPwAdmin) {
@@ -258,11 +255,11 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
+        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
-        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.accesscontrol.loginid.loginiddetails")
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "/app/accesscontrol/loginid/loginiddetails")
         {
             this.triggerDisablePersonnelId();
         }
@@ -321,7 +318,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
             } else {
-                this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
+                this.navigate(['/app/accesscontrol/loginid/loginiddetails']);
             }
         });
     }
@@ -512,7 +509,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (erroneousTab) {
-                        this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid." + erroneousTab);
+                        this.navigate(['/app/accesscontrol/loginid/' + erroneousTab]);
                     }
                 } else {
                     if (data.acIds) {
@@ -655,7 +652,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.clearPreserveRecords.call(this);
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
-                    this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist');
+                    this.navigate(['/app/accesscontrol/loginid/loginidlist']);
                     this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -986,15 +983,13 @@ export class LoginIdCommonController extends BaseComponentController {
 
     checkShouldPreventStateChange (transitionInfo: StateTransitionInfo) {
 
-        let goingToState = transitionInfo.goingToState; 
+        let goingToState = transitionInfo.goingToState;
         let leavingState = transitionInfo.leavingState;
-        const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails", "app.accesscontrol.loginid.loginidsecuritygrouplist" ];
+        const freeSwitchableStates = [ "/app/accesscontrol/loginid/currentbusinessunit", "/app/accesscontrol/loginid/loginiddetails", "/app/accesscontrol/loginid/loginidsecuritygrouplist" ];
 
-        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState) 
-                && leavingState !== "app.accesscontrol.loginid.loginidsecuritygrouplist");
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState)
+                && leavingState !== "/app/accesscontrol/loginid/loginidsecuritygrouplist");
     }
-
-    
 
     personnelIdValidate() {
          if (this.domain.headerData.personelId) {
@@ -1032,8 +1027,6 @@ export class LoginIdCommonController extends BaseComponentController {
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
     }
-
-    
 
     validateAssociationData() {
         var warningMessage = this.domain.validateAssociationRowData();
@@ -1082,7 +1075,6 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-   
     isDisableDeleteReactive() {
         return this.domain.loginIdGridData === null || this.domain.loginIdGridData.length === 0;
     }
@@ -1096,24 +1088,24 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange(transitionInfo);
                 if ( shouldPreventStateChange ) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     return false;
                 }
-                 else if (transitionInfo.leavingState == 'app.accesscontrol.loginid.loginiddetails') {
+                 else if (transitionInfo.leavingState == '/app/accesscontrol/loginid/loginiddetails') {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                     } 
                 }
@@ -1130,7 +1122,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
     
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.accesscontrol.loginid.loginidlist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.accesscontrol.loginid.loginidquery'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/accesscontrol/loginid/loginidlist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/accesscontrol/loginid/loginidquery'){
             return true;
         }else{
             return false;
@@ -1143,14 +1135,21 @@ export class LoginIdCommonController extends BaseComponentController {
         if (data.index > -1) {
             this.domain.currentRecordIndex = data.index;
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('loginIdList')) {
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/loginidlist')) {
                 this.domain.dispatchEvent("LOGIN_ID_RECORD_CHANGED");
             }
         }
     }
 
-}
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Uses NavigationService for proper path mapping
+     */
+    protected convertStateToRoute(stateName: string): string {
+        return this.navigationService.getRouteForState(stateName);
+    }
 
+}
 
 type modifyPasswordType = {
     loginId?:                 string
@@ -1161,7 +1160,6 @@ type modifyPasswordType = {
     loginIdToChangePassword?: string,
     ssoUser?: boolean,
 }
-
 
 interface PersonnelIdResponseDTOMod extends PersonnelIdResponseDTO {
     phoneExtension?: string

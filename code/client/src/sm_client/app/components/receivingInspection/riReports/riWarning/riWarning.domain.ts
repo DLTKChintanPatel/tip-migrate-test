@@ -1,9 +1,10 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 export type RiWarningDomainEventTypes = "";
 
@@ -26,7 +27,7 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.riwarning', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/riwarning', this.customTabSettings);
 
     }
 
@@ -52,8 +53,7 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
                 title:'RECIPIENT',
                 url:'recipient',
                 name:'recipient',
-            },
-        ]
+            }]
     }
 
     getTabInfoList() {

@@ -1,28 +1,36 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SfeWorkOrderPriorityFormViewService } from './sfeWorkOrderPriorityFormView.service';
 import { SfeWorkOrderPriorityDomain } from '../sfeWorkOrderPriority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'sfe-work-order-priority-form-view',
-    templateUrl: './sfeWorkOrderPriorityFormView.html'
+    templateUrl: './sfeWorkOrderPriorityFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;
     angularDataService: AngularDataService;
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSfeWorkOrderPriorityRecord: any;
     record: SfeWorkOrderPriority;
     vari: any[];
@@ -32,8 +40,8 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
 
     constructor(sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityFormView", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sfeWorkOrderPriorityFormView", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService, router);
 
         this.sfeWorkOrderPriorityFormViewService = sfeWorkOrderPriorityFormViewService;
         this.domain = sfeWorkOrderPriorityDomain;
@@ -91,19 +99,16 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
         });
     }
 
-
-  
     filterBy(record: SfeWorkOrderPriority, item: SfeWorkOrderPriority) {
          return item.priority == record.priority;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

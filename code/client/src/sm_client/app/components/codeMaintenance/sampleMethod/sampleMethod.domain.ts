@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SampleMethodDomainEventTypes = DomainEventTypes;
 
@@ -21,7 +21,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     currentSelectedRecord: GSamplePlansDTO;
     originalGridData: (GSamplePlansDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +35,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmSampleMethod953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.samplemethod", "SAMPLE_METHOD");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/samplemethod", "SAMPLE_METHOD");
         this.tabInfoList.shift();
         this.clear();
     }
@@ -49,10 +49,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];

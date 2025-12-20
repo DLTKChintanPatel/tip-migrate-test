@@ -1,21 +1,32 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {RiClauseService} from './riClause.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {RiClauseService} from './riClause.service';
 import {RiClauseDomain} from './riClause.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import {ClauseCodeDeleteOrReactivateRequestDTO} from "../../../common/dataservice/dto/clauseCodeDeleteOrReactivateRequestDTO.model";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {ClauseCodeDeleteOrReactivateRequestDTO} from "src/sm_client/app/common/dataservice/dto/clauseCodeDeleteOrReactivateRequestDTO.model";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'ri-clause',
-    templateUrl: './riClause.html'
+    templateUrl: './riClause.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class RiClause extends BaseComponentController implements OnInit, OnDestroy{
     riClauseService: RiClauseService;
@@ -23,13 +34,13 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riClauseService: RiClauseService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riClause", angularDataService, uiRouter, riClauseDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riClause", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
 
         this.domain = riClauseDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +48,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
         this.userData = this.angularDataService.getUser().getUserData();
         this.riClauseService = riClauseService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,7 +74,6 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ClauseCodeDeleteOrReactivateRequestDTO = {

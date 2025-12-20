@@ -1,16 +1,16 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SpcParametersDomain} from "./spcParameters.domain";
-import $log from "hlog";
 
 export class SpcParametersCommonController extends BaseComponentController {
     domain: SpcParametersDomain;
 
-    constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, spcParametersDomain, tipSharedService);
+    constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, spcParametersDomain, tipSharedService, router);
         this.domain = spcParametersDomain;
         this.setAccess();
     }
@@ -18,7 +18,7 @@ export class SpcParametersCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigate([tab.url], {});
         }
     }
 
@@ -58,21 +58,20 @@ export class SpcParametersCommonController extends BaseComponentController {
         let tabList = ['spcParametersRevisionHistory', 'spcParametersGeneral', 'spcParametersControl',
             'spcParametersComments'];
         if (tabList.indexOf(this.name) != -1) {
-            let allowedState = ['app.statisticalprocesscontrol.spcparameters.spcparametersgeneral',
-                'app.statisticalprocesscontrol.spcparameters.spcparameterscontrol',
-                'app.statisticalprocesscontrol.spcparameters.spcparameterscomments'];
+            let allowedState = ['/app/statisticalprocesscontrol/spcparameters/spcparametersgeneral',
+                '/app/statisticalprocesscontrol/spcparameters/spcparameterscontrol',
+                '/app/statisticalprocesscontrol/spcparameters/spcparameterscomments'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

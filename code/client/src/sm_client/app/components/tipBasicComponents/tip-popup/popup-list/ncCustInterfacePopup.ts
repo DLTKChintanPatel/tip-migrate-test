@@ -1,8 +1,7 @@
 
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
-
 
 export const ncCustInterfacePopup: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP,
@@ -95,8 +94,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'},
@@ -126,8 +124,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
@@ -156,8 +153,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'},
@@ -187,8 +183,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
@@ -217,15 +212,13 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'},
                                                 "cssStyleParent":       {'padding-right': '0px'}
                                             
-                                            },
-                                        ],
+                                            }],
                 "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'padding-right':'50px', 'padding-left':'50px','margin-top': '2px', 'margin-left': '35px'},
                 "cssClassParent":       "col-sm-11  form-inline"
             },
@@ -273,8 +266,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'},
@@ -304,8 +296,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
@@ -334,8 +325,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'},
@@ -365,8 +355,7 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
@@ -395,15 +384,13 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N/A'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-6   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'},
                                                 "cssStyleParent":       {'padding-right': '0px'}
                                             
-                                            },
-                                        ],
+                                            }],
                 "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'padding-right':'50px', 'padding-left':'50px','margin-top': '2px', 'margin-left': '35px'},
                 "cssClassParent":       "col-sm-11  form-inline"
             },
@@ -543,8 +530,6 @@ export const ncCustInterfacePopup: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-12   form-inline",
                 "cssStyleParent":       {'text-align':'center'},
                 "cssStyle":             {}
-            },                        
-
-        ]
+            }]
     },
 }

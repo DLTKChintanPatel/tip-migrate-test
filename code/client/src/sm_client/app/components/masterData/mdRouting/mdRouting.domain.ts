@@ -2,16 +2,18 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
+import { MdPwadmin } from '../../../common/dataservice/domain/mdPwadmin.model';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
-import { MODULE_NAME } from '../../common/enums-angular';
-export type MdRoutingDomainEventType = "ROUTING_CHANGED" | 
+import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
+export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
     "ROUTING_CREATE" |
     "ROUTING_SAVE"|
-    'SET_SCREEN_VIEW_ONLY' | 
-    'REFRESH_RECORD' | 
+    'SET_SCREEN_VIEW_ONLY' |
+    'REFRESH_RECORD' |
     'RECORD_REFRESHED'| 'ROUTING_REFRESH';
 import { RoutingListDTO } from 'src/sm_client/app/common/dataservice/dto/routingListDTO.model';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from 'src/sm_client/app/interfaces/domain.interface';
 
 
 @Injectable({
@@ -30,6 +32,7 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     newRecord: boolean;
     routingData: any;
     sfeSetup: SfePwadmin;
+    mdSetup: MdPwadmin;
     applyOrCancelShow: boolean;
     isRouteReadOnly: boolean;
     isNew: boolean;
@@ -61,8 +64,8 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
           if (this.gridStateInfo) {
               this.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
               this.gridStateInfo.selectedHeaderRowIndex = null;
-              this.gridStateInfo.listQueryInitiated = true; 
-              this.gridStateInfo.allSelectedRows = []; 
+              this.gridStateInfo.listQueryInitiated = true;
+              this.gridStateInfo.allSelectedRows = [];
           }
       }
 
@@ -80,7 +83,7 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     }
 
     initGridStateInfo() {
-        this.resetGridStateInfo("grouteCodePk"); 
+        this.resetGridStateInfo("grouteCodePk");
     }
 
     clear () {
@@ -110,9 +113,9 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     emptyHeader() {
         this.routingData.routeCode = {
             routeCode: null,
-            routeRev: null,
+            auditTrailRevision: null,
             routeNumber: null,
-            mrpRouteRev: null,
+            routingRevision: null,
             planNumber: null,
             routeDesc: null,
             alternate: null,
@@ -123,7 +126,6 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
     //  ie. caRecord, caTypeObject, various CALines, isCaEditing, isCaCreating, etc
-
 
     setScreenReadOnly(): void {
         this.dispatchEvent('SET_SCREEN_VIEW_ONLY');

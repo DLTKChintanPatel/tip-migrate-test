@@ -1,24 +1,27 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { DmTypeIntegration } from "./dmTypeIntegration.component";
-import { dmTypeIntegrationState } from "./dmTypeIntegration.state";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            dmTypeIntegrationState
-        ]
-      })
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ DmTypeIntegration ],
-  })
-  class DmTypeIntegrationModule { }
-  
-  export { DmTypeIntegrationModule };
+})
+export class DmtypeintegrationModule {}

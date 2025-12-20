@@ -1,23 +1,34 @@
-// LINT_TAG BA51F1F0DBFE09E12FB1C9F86D8D32CD594DE5E63E9544A71DEBA4ABEC4AD86A
 'use strict';
-import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {ManufacturerDomain} from "../manufacturer.domain";
 import { ManufacturerCommonController } from "../manufacturerCommon.controller";
 import { ManufacturerFormViewService } from "./manufacturerFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ManufacturerUpdateRequestDTO } from '../../../../common/dataservice/dto/manufacturerUpdateRequestDTO.model';
-import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { ManufacturerUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturerUpdateRequestDTO.model';
+import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'manufacturer-form-view',
     templateUrl: './manufacturerFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CountryCodeFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {
@@ -25,7 +36,7 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     focusId: string;
@@ -33,14 +44,14 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
     constructor(manufacturerFormViewService: ManufacturerFormViewService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("manufacturerFormView", angularDataService, uiRouter, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("manufacturerFormView", angularDataService, navigationService, manufacturerDomain, tipSharedService, router);
     
         this.manufacturerFormViewService = manufacturerFormViewService;
         this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.warningMessOkClickAction = null;
@@ -174,11 +185,11 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

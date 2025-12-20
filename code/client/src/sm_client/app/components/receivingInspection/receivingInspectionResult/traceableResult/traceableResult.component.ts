@@ -1,7 +1,12 @@
-// LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { RIResultController } from "../RIResultController";
 import { TraceableResultService } from "./traceableResult.service";
 import { ReceivingInspectionService } from "../../receivingInspection.service";
@@ -9,16 +14,16 @@ import { ReceivingInspectionDomain, ReceivingInspectionDomainEventTypes } from "
 import { RiParametersDomain } from "../../../riAdministration/riParameters/riParameters.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { RITransactSplitRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactSplitRequestDTO.model";
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import lodash from 'lodash';
 import { RITraceability } from '../../receivingInspectionModals/RITraceability/RITraceability.component';
@@ -33,28 +38,56 @@ import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpp
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model';
 import { TcCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import Query from "devextreme/data/query"
+import Query from "devextreme/data/query";
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
-import { TipUidFormComponent } from '../../../common/uidForm/tipUidForm.component';
-import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipUidFormComponent } from 'src/sm_client/app/components/common/uidForm/tipUidForm.component';
+import { MemoTextFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'traceable-result',
-    templateUrl: './traceableResult.html'
+    templateUrl: './traceableResult.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipQaUiLabelComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipValidationTypeInfoComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        MemoTextFindFormComponent,
+        TipUidFormComponent,
+        DataSegmentFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipLinkedNcCreationPromptComponent,
+        RiNcHistory,
+        RiLabel
+    ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     uidEnabled: boolean;
@@ -150,17 +183,16 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
-    
+
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
     @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
-    
-    
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
-    
+
     @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptComponentInit(element: TipLinkedNcCreationPromptComponent) {
         this.linkedNcCreationPrompt.componentSetter(element);
     }
@@ -186,15 +218,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    
-    constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
+    constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService,
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
-        notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService);
+        notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
+        super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService, router);
         this.name = "traceableResultRI";
         this.domain.updateRiSetup = this.updateRITraceResult.bind(this);
     }
-    
+
     ngOnInit(): void {
         super.ngOnInit();
         this.uidEnabled = false;
@@ -206,7 +237,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.traceGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_TRACE_GRID_GENERIC_NAME;
         this.assignGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
         this.assignGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME;
-        
+
         this.loadGridData = this.loadGridDataLocal.bind(this);
         this.updateGrid = this.updateGridLocal.bind(this);
         this.getUILayoutView = this.getUILayoutViewLocal.bind(this);
@@ -232,7 +263,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.loadGridDataLocal();
         });
-    
+
         this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             if (event.payload) {
@@ -254,7 +285,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.loadGridDataLocal();
             this.loadData();
             this.setAccess();
@@ -277,13 +308,13 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.setLanguageFromUiConfiguration();
         }
         this.getRIResultAttachmentSettings();
-        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadGridDataLocal();
                 this.loadData();
                 this.setAccess();
             });
-        } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+        } else if(this.tipSharedService.navigationService.getCurrentParams().reload) {
             this.loadGridDataLocal();
             this.loadData();
             this.setAccess();
@@ -315,9 +346,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
         this.RiResultControllerFunctionalities();
 
-        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
-            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")
+            && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
             this.openRiNcHistoryModal();
         }
     }
@@ -339,7 +370,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     canSplit() {
-        if (this.domain.currentRiTraceableResultRecord && this.domain.currentRiTraceableResultRecord.action == 'O' 
+        if (this.domain.currentRiTraceableResultRecord && this.domain.currentRiTraceableResultRecord.action == 'O'
             && this.domain.currentRiTraceableResultRecord.qtySn > 1 && !this.domain.recordIsEdited) {
             return true;
         } else {
@@ -437,7 +468,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             });
             e.component.endUpdate();
         };
-        
+
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentRiTraceableResultRecord = e.data;
@@ -523,7 +554,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
         }
     }
 
@@ -635,7 +666,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "defaultValue":   0
             }
         ];
-        
+
         this.criticalView = [ {
             "id":                "additionalChanges",
             "elementType":       "input",
@@ -1012,20 +1043,21 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         });
     }
 
-    viewAuditTrail() {
-        if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params: RiAuditTrailModalParams = {
-                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "isTraceControlled": this.isTraceControlled(),
-                "riSetup": this.domain.riSetup
-            };
-            this.riAuditTrailModal.loadComponent().then(element => {
-                element.openRiAuditTrailModal(params);
-            });
-        }
-    }
+    // Old viewAuditTrail method - Commented out as new generic tip-audit-trail component is now used via history icon
+    // viewAuditTrail() {
+    //     if (this.domain.modifiedRiIdentRec.riRecord) {
+    //         let params: RiAuditTrailModalParams = {
+    //             "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
+    //             "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+    //             "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+    //             "isTraceControlled": this.isTraceControlled(),
+    //             "riSetup": this.domain.riSetup
+    //         };
+    //         this.riAuditTrailModal.loadComponent().then(element => {
+    //             element.openRiAuditTrailModal(params);
+    //         });
+    //     }
+    // }
 
     // BEGIN CODE COPIED FROM IP INSPECTION RESULT
 
@@ -1125,9 +1157,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "partNumber":     this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "snSetup":        this.snSetup,
             "snPwadmin":      this.snPwadmin,
-            "accessType":     "E"
+            "accessType":     "E",
+            "stateToReturn":  "/app/receivinginspection/traceableresult"
         };
-        this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail', params);
+        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
     }
 
     clickConfiguration() {
@@ -1143,7 +1176,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
     }
 
-    createTc() {
+    createTc(): void {
         this.tccData = {};
         this.tccTopView = this.traceableResultService.getTccTop(this);
         this.tccMiddleView = this.traceableResultService.getTccMiddle(this);
@@ -1156,19 +1189,19 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         showModal(this.sfeSnCreateConfigModal.nativeElement);
     }
 
-    assignViewDataSourcesTc(tccTopView: TipQaUiElement[], tccMiddleView: TipQaUiElement[], tccBottomView: TipQaUiElement[]) {
+    assignViewDataSourcesTc(tccTopView: TipQaUiElement[], tccMiddleView: TipQaUiElement[], tccBottomView: TipQaUiElement[]): void {
         this.assignUILayoutDataSources(tccTopView);
         this.assignUILayoutDataSources(tccMiddleView);
         this.assignUILayoutDataSources(tccBottomView);
     }
 
-    initCreateConfig(selectedRows: RiTransactDTO[]) {
+    initCreateConfig(selectedRows: RiTransactDTO[]): void {
         //check for Part Revision
         this.createConfigRowsData = selectedRows;
         this.startCreateConfig();
     }
 
-    startCreateConfig() {
+    startCreateConfig(): void {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
@@ -1227,7 +1260,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         });
     }
 
-    retrivePartRev() {
+    retrivePartRev(): void {
         let params: UpperLowerPartRevRequestDTO = {
             "loginId":      this.userData.loginId,
             "workOrder":    this.domain.modifiedRiIdentRec.riRecord.workOrder,
@@ -1235,7 +1268,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
         };
-        return this.traceableResultService.getConfigurationPartRev(params).subscribe(data => {
+        this.traceableResultService.getConfigurationPartRev(params).subscribe(data => {
             this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
@@ -1269,16 +1302,16 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         });
     }
 
-    noTcBomModalResponseYes() {
+    noTcBomModalResponseYes(): void {
         this.onlyCreateSNUpper = true;
         this.createTCConfig();
     }
 
-    singleTcBomModalResponseYes() {
+    singleTcBomModalResponseYes(): void {
         this.createTCConfig();
     }
 
-    getUserPreference() {
+    getUserPreference(): Promise<void> {
         let params: UserSettingsRequestDTO = {
             "loginId": this.userData.loginId,
         };
@@ -1321,7 +1354,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         // });
     }
 
-    createTCConfig() {
+    createTCConfig(): void {
         this.createConfig();
     }
 
@@ -1435,16 +1468,16 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         });
     }
 
-    cancelPartRevSelect() {
+    cancelPartRevSelect(): void {
         hideModal(this.bomPartRevisionModal.nativeElement);
         hideModal(this.sfeSnCreateConfigModal.nativeElement);
     }
 
-    partRevFromModal() {
+    partRevFromModal(): void {
         this.createConfig(true);
     }
 
-    warningResponse() {
+    warningResponse(): void {
         if (this.operationCodeField) {
             this.tccData.operationCode = "";
             this.skipOperationCodeValidation = false;
@@ -1605,7 +1638,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     saveUidRow(row: any) {
         this.updateUidRows([ row ]);
     }
-    
+
     uidFormGridClickOK() {
       try {
           this.traceableResultDataGrid.getGridInstance().refresh();
@@ -1804,7 +1837,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             };
         }
 
-        
+
     }
 }
 

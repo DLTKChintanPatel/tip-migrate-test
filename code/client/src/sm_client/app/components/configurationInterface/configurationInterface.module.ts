@@ -1,16 +1,22 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { AgentLogModule } from "./agentLog/agentLog.module";
-import { ConfigurationInterfaceComponent } from "./configurationInterface.component";
-import { configurationInterfaceState } from "./configurationInterface.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { HostMappingModule } from "./hostMapping/hostMapping.module";
-import { MaintainenceModule } from "./maintainence/maintainence.module";
+import { MaintenanceModule } from "./maintainence/maintainence.module";
 import { OptionsModule } from "./options/options.module";
 import { OverwriteSettingsModule } from "./overwriteSettings/overwriteSettings.module";
-import { ScheduleModule } from "./schedule/schedule.module";
+import { ScheduleModule } from './schedule/schedule.module';
+import { AgentLogModule } from './agentLog/agentLog.module';
 
 @NgModule({
     imports: [
@@ -21,19 +27,17 @@ import { ScheduleModule } from "./schedule/schedule.module";
         OverwriteSettingsModule,
         AgentLogModule,
         HostMappingModule,
-        MaintainenceModule,
+        MaintenanceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-          states: [
-            configurationInterfaceState
-          ]
-        }),
-    ],
-    declarations: [
-        ConfigurationInterfaceComponent
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
     ],
     exports: [
-        ConfigurationInterfaceComponent
-    ]
+    ],
 })
 export class ConfigurationInterfaceModule {}

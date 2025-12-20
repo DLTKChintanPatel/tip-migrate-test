@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.model';
+import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ActionDomainEventTypes = DomainEventTypes;
 
@@ -21,7 +21,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     currentSelectedRecord: GActionCodes;
     originalGridData: (GActionCodes) [];
     newRecord: boolean;
-    queryData: ActionQueryData; 
+    queryData: ActionQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +34,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmAction953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.action", "ACTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/action", "ACTION");
         this.clear();
     }
 
@@ -47,9 +47,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
-            active: true
-        };
+        this.clearQueryData()
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];

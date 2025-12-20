@@ -1,18 +1,28 @@
-// LINT_TAG 5C1927D7B7D3C1385AF9CAB292E486EAD30D01A3043D0107EBFE76E98A120752
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpTypeParamsReportSetupService } from './ipTypeParamsReportSetup.service';
+import { Router } from '@angular/router';import { IpTypeParamsReportSetupService } from './ipTypeParamsReportSetup.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ip-type-params-report-stup',
-	templateUrl: './ipTypeParamsReportSetup.html'
+	templateUrl: './ipTypeParamsReportSetup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
   })
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;
@@ -22,8 +32,8 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
     @ViewChild("reportFooterComments") reportFooterComments: DxHtmlEditorComponent;
 
     constructor(public ipTypeParamsReportSetupService: IpTypeParamsReportSetupService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService) {
-        super("ipTypeParamsReportSetup", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+        ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParamsReportSetup", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
     }
 

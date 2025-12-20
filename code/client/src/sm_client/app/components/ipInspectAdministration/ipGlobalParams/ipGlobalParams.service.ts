@@ -14,7 +14,6 @@ export class IpGlobalParamsService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-    
     getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
         return this.angularDataService.getDescriptionListsData(params).pipe(
             map(response => response.body)

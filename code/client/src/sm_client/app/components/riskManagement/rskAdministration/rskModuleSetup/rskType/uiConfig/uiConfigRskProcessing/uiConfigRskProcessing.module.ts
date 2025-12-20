@@ -1,16 +1,20 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { rskTypeUiConfigRskProcessingState } from "./uiConfigRskProcessing.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [ rskTypeUiConfigRskProcessingState ],
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
+    ],
 })
-export class RskTypeUiConfigRskProcessingModule {}
+export class UiConfigRskProcessingModule {}

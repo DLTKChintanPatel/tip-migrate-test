@@ -1,21 +1,30 @@
-// LINT_TAG 5B0C8D6CA356B416A2B30A9FD6D687DB8DB64678637E1A63133CCB217CBE1B0B
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupService } from '../acSecurityGroup.service';
 import { ItemMasterUiConfigDomain } from './itemMasterUiConfig.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'item-master-ui-config',
     templateUrl: './itemMasterUiConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
+        LanguageOptionsComponent
+    ],    
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupDomain: AcSecurityGroupDomain;
@@ -25,8 +34,8 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     domain: AcSecurityGroupDomain;
     languageOptionClassName: string;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
-        super("acSecurityGroupItemMaster", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, router: Router){
+        super("acSecurityGroupItemMaster", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDomain = acSecurityGroupDomain;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
@@ -77,14 +86,6 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
         super.onInit();
     }
 
-    // focusIntegrationModuleField(id) {
-    //     if (this.$state.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
-    //         setTimeout(() => {
-    //             $(`#${id}`).focus();
-    //         }, 100);
-    //     } else {
-    //         this.$state.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
-    //     }
     // }
 
     getUiConfig () {
@@ -209,7 +210,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     // createNewUiConfig() {
     //     this.itemmasteruiconfigdomain.setDefaults(this.userData);
     //     this.dataModified();
-    //     this.$state.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+    //     this.router.navigate([this.convertStateToRoute('app.nctypesetup.nctypesetupactivation.general')], { queryParams: { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' } });
     // }
 
     // deleteRecord() {
@@ -247,7 +248,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //                     this.itemmasteruiconfigdomain.uiConfigListGridData.splice( rowIndex, 1 );
     //                 }
     //                 this.itemmasteruiconfigdomain.uiConfig = null;
-    //                 this.$state.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+    //                 this.router.navigate([this.convertStateToRoute('app.nctypesetup.nctypesetupnctypelist')], { queryParams: {} });
     //             }
     //         }
     //     });
@@ -383,7 +384,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //     this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
     //     angular.element("#parentWarningMess").modal("show");
     //     this.preventWarningMessageClickOk = function() {
-    //         this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+    //         this.router.navigate([this.convertStateToRoute('app.nctypesetup.nctypesetupcodeusage.force')]);
     //     };
     //     return false;
     // }

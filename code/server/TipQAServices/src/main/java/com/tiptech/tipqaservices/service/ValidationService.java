@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
@@ -129,6 +130,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
@@ -180,7 +182,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -273,6 +274,9 @@ public class ValidationService {
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private GRouteCodeDAO gRouteCodeDAO;
 
     @Autowired
     private ItemDAO itemDAO;
@@ -624,6 +628,26 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateRouteCode(String routeCode, Long routeNumber, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(routeCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<GRouteCode> aRecords = gRouteCodeDAO.getRouteCodeList(routeCode, null, routeNumber, businessUnits);
+            resultPair.isSuccessful = (aRecords != null && !aRecords.isEmpty() &&
+                aRecords.stream().anyMatch(record ->
+                    routeCode.equals(record.getRouteCode()) &&
+                    routeNumber.equals(record.getRouteNumber()) &&
+                    "A".equals(record.getRStatus())));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "route code/route number combination", routeCode);
+            }
+        }
+
+        return resultPair;
+    }
+
     public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return validateFactory(session, aFactory, aBusinessUnit, aValidationType, moduleName);
@@ -840,6 +864,44 @@ public class ValidationService {
             partNumberValidationResponseDTO.setPartDesc(gItemMaster.getPartDesc());
         }
         return partNumberValidationResponseDTO;
+    }
+
+    /**
+     * Validates if a part number exists in the Customer Master Part Number Relationship
+     * for the specified customer.
+     *
+     * @param partNumber The part number to validate
+     * @param customerNumber The customer number
+     * @param businessUnit The business unit
+     * @return true if the relationship exists, false otherwise
+     */
+    public boolean validateCustomerPartNumberRelation(String partNumber, String customerNumber, String businessUnit) {
+        if (partNumber == null || partNumber.trim().isEmpty() ||
+            customerNumber == null || customerNumber.trim().isEmpty() ||
+            businessUnit == null || businessUnit.trim().isEmpty()) {
+            return false;
+        }
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Check if the part number exists in customer's part number relations
+        for (String bu : businessUnits) {
+            List customerPartRels = customerDAO.getCustomerPartNumRel(customerNumber, bu);
+            if (customerPartRels != null && !customerPartRels.isEmpty()) {
+                // Check if any relation matches the part number
+                for (Object obj : customerPartRels) {
+                    if (obj instanceof com.tiptech.tipqadatamodel.domain.GCustomerParts) {
+                        com.tiptech.tipqadatamodel.domain.GCustomerParts custPart =
+                            (com.tiptech.tipqadatamodel.domain.GCustomerParts) obj;
+                        if (partNumber.equals(custPart.getPartNumber())) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
     public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType) {

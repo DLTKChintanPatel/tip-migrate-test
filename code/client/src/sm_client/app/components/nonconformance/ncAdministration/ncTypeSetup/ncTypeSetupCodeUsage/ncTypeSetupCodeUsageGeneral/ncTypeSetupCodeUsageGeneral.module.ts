@@ -1,31 +1,33 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupCodeUsageGeneral }  from './ncTypeSetupCodeUsageGeneral.component';
-import { ncTypeSetupCodeUsageGeneralState } from './ncTypeSetupCodeUsageGeneral.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { StandardDispositionFindFormModule } from "src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.module";
 import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupCodeUsageGeneralState
-      ]
-    }),
-    StandardDispositionFindFormModule,
-    DispositionCodeFindFormModule
-  ],
-  declarations: [ NcTypeSetupCodeUsageGeneral ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        StandardDispositionFindFormModule,
+        DispositionCodeFindFormModule,
+        NcTypeSetupCodeUsageGeneral
+    ],
 })
 class NcTypeSetupCodeUsageGeneralModule { }
 

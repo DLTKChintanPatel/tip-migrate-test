@@ -1,18 +1,18 @@
 'use strict';
 
 import {Injectable} from '@angular/core';
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import {CodeMaintenanceDomainInterface} from '../../../interfaces/codeMaintenanceDomain.interface';
-import {BusinessUnitDTO} from "../../../common/dataservice/dto/businessUnitDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {GItemMasterIntControl} from "../../../common/dataservice/domain/gItemMasterIntControl.model";
-import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMasterUiConfig.model";
-import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
-import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
-import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
-import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
+import {BusinessUnitDTO} from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
+import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {GItemMasterIntControl} from "src/sm_client/app/common/dataservice/domain/gItemMasterIntControl.model";
+import {AcItemMasterUiConfig} from "src/sm_client/app/common/dataservice/domain/acItemMasterUiConfig.model";
+import {TipAttachmentBarComponent} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {SnSetupDTO} from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
+import {SnLowerLevelByPnDTO} from "src/sm_client/app/common/dataservice/dto/snLowerLevelByPnDTO.model";
+import { PaginatedGridDomain } from 'src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes
     | "SET_CURRENT_SCREEN"
@@ -54,7 +54,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-
     newQueryExecuted: boolean;
     saveDataDisable: boolean;
     createNewDisable: boolean;
@@ -64,14 +63,12 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     activeRecordsGrid?: boolean;
     buObject: BusinessUnitDTO;
     parentBuObject: BusinessUnitDTO;
-
     uiConfig: AcItemMasterUiConfig;
     uiConfigObject: AcItemMasterUiConfig;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     snSetupObj: SnSetupDTO;
     headerData: HeaderDataType;
     headerDisable: boolean;
-
     updateTcBomLowerList: SnLowerLevelByPnDTO[];
     isTraceByRecordChanged: boolean;
     updateTcBomListGridDataResult: SnLowerLevelByPnDTO[];
@@ -79,7 +76,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     currentSelectedUpdateTcBomRecordIndex: number;
     currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO;
     disableItemControlFields: boolean;
-
     intervalControlListGridData: GItemMasterIntControl[];
     intervalControlRecord: GItemMasterIntControl;
     intervalControlRecordIndex: number;
@@ -87,7 +83,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     intervalControlListGridGenericName: string;
     intervalControlDataFail: any;
     intervalControlDataGrid: GridComponent;
-
 	previousState: string;
 	isPivotGridUpdated: boolean;
 
@@ -95,23 +90,18 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmItemMaster953';
-
         this.uiConfig = {};
         this.newQueryExecuted = false;
-
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
-
         this.currentRecordIndex = -1;
         this.currentGridResults = [];
         this.gridSettings = {};
         this.headerDisable = false;
         this.intervalControlListGridData = [];
-
         this.modifiedItemMasterRecord = null;
-
         this.headerData = {};
         this.snSetupObj = null;   
         this.accessType = "";
@@ -129,12 +119,12 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         this.currentSelectedUpdateTcBomRecord = {};
     }
 
-    onBusinessUnitUpdated(userData: any) : void {
-        this.businessUnit = userData.businessUnit
+    onBusinessUnitUpdated(queryData: any) : void {
+        this.businessUnit = queryData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    shouldClear(queryData: any): boolean {
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear() : void {
@@ -273,9 +263,9 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": queryData.loginId
         };
     }
 

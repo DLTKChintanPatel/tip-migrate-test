@@ -14,14 +14,14 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private String routeCode;
     private Long routingNumber;
     private String description;
-    private String mrpRevision;
+    private String routingRevision;
     private String alternate;
     private String hostOrganization;
     private String orgRouteCode;
     private String ncNumber;
     private String routingType;
     private String routingReleased;
-    private long routeRev;
+    private long auditTrailRevision;
     private boolean currentBusinessUnitOnly;
     private Long planNumber;
     private Long planRevision;
@@ -29,17 +29,18 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private String partNumber;
     private String partRevision;
     private String planApprovalStatus;
+    private String hostManaged;
     
     public FindFormRouteCodeRequestDTO(){
         this.parentPlanNumber = -1L;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     
     
@@ -68,12 +69,12 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
         this.description = description;
     }
 
-    public String getMrpRevision() {
-        return mrpRevision;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRevision(String mrpRevision) {
-        this.mrpRevision = mrpRevision;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {
@@ -180,9 +181,17 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
         this.planApprovalStatus = planApprovalStatus;
     }
 
+    public String getHostManaged() {
+        return hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
+    }
+
     @Override
     public String toString() {
-        return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", mrpRevision=" + mrpRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", routeRev=" + routeRev + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus +'}';
+        return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", routingRevision=" + routingRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", auditTrailRevision=" + auditTrailRevision + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus +'}';
     }
 
    

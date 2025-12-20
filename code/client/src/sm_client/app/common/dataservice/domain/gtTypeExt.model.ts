@@ -1,8 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { GtType } from "./gtType.model";
 
-
-
 export interface GtTypeExt  {
      gtTypePk?: number;
      businessUnit?: string;

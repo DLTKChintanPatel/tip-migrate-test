@@ -1,27 +1,29 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
-import { apqTypeRelProcessReportState } from './apqTypeRelProcessReport.state';
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    UIRouterModule.forChild({
-      states: [
-        apqTypeRelProcessReportState
-      ]
-    }),
-  ],
-  declarations: [ApqTypeRelProcessReport],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ApqTypeRelProcessReport
+    ],
 })
 class ApqTypeRelProcessReportModule { }
 

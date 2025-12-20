@@ -1,10 +1,9 @@
-// LINT_TAG 76F34441FA0EA50CF7639904B51E4A2EFA3D5D9F9742ACBC2C0DAA284CA7A096
 'use strict';
 
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {IPInspectionResponseDTO} from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import {map} from "rxjs/operators";
-import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
@@ -12,11 +11,12 @@ import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class IpInspectIdentService {
     locus: string;
     constructor ( public angularDataService: AngularDataService, public domain: IpInspectDomain) {}
-
 
     saveIPInspectDTO(params: IPInspectionResponseDTO) {
         return this.angularDataService.updateIpRecord(params).pipe(
@@ -34,7 +34,6 @@ export class IpInspectIdentService {
             map(response => response.body)
         );
     }
-
 
     defaultUiFieldsCrit (isInitiating: boolean,domain: IpInspectDomain , isSerialized  ) {
         let criticalView = [
@@ -623,8 +622,7 @@ export class IpInspectIdentService {
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
-            },
-        ];
+            }];
 
         return adminDrawerView;
     }

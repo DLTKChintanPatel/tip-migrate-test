@@ -3,17 +3,28 @@
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DataSegmentDomain } from "../dataSegment.domain";
 import { DataSegmentService } from "../dataSegment.service";
 import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
 import { DataSegmentQueryService } from "./dataSegmentQuery.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'data-segment-query',
-    templateUrl: './dataSegmentQuery.html'
+    templateUrl: './dataSegmentQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule
+    ]
 })
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
     appliesToAM     : any;
@@ -46,19 +57,15 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     vari                    : any;
     warningMessage          : string;
 
-    constructor(
-        datasegmentdomain: DataSegmentDomain,
-        dataSegmentQueryService: DataSegmentQueryService,
-        datasegmentservice: DataSegmentService,
-        tipSharedService: TipSharedService
-    ) {
-        super('dataSegmentQuery', tipSharedService, datasegmentdomain);
+    constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, protected router: Router) {
+        super('dataSegmentQuery', tipSharedService, datasegmentdomain, router);
         super.activate();
 
         this.dataSegmentQueryService = dataSegmentQueryService;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
-        let params = tipSharedService.uiRouter.globals.params;
+
+        let params = tipSharedService.navigationService.getCurrentParams();
         if (params && params['accessType']) {
             this.domain.viewOnly = params['accessType'] != "E";
         }
@@ -72,7 +79,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.uiRouter.stateService.go("app.datasegment.datasegmentdetail", { 'initNew': true });
+            this.navigate(['/app/datasegment/datasegmentdetail'], { 'initNew': true });
         });
 
         // this.domain.clear();

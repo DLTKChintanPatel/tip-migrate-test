@@ -3,10 +3,12 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { StateOrName, UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionListService } from './specificInstructionList.service';
@@ -21,18 +23,25 @@ import { isNullOrEmpty, isObjectNullOrEmpty } from '../../../../utils/objectUtil
 import { map } from 'rxjs/operators';
 import DataSource from 'devextreme/data/data_source';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'specific-instruction-list',
-    templateUrl: './specificInstructionList.html'
+    templateUrl: './specificInstructionList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class SpecificInstructionListComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionListService: SpecificInstructionListService;
     angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     tipSharedService: TipSharedService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     specificInstructionListGridContainer: string;
     specificInstructionListGenericName: string;
     specificInstructionRecord: any;
@@ -45,16 +54,16 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     isAllInstructionMismatchedWithOperationStep: any;
     specificInstructionListGridCanEdit: boolean;
     specificInstructionGridHelper: any;
-    
-    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, public notificationService: NotificationService) {
-        super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
+
+    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, public notificationService: NotificationService, router: Router) {
+        super("specificinstructionlist", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService, router);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
         this.angularDataService = angularDataService;
         this.domain = specificInstructionDomain;
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain.saveDataDisable = true;
@@ -77,14 +86,14 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         }
         this.getSnSetUp();
         if (this.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             }
             this.domain.operationStepsLoaded = false;
             this.getOperationStepsOfRoutingUnderMFGPlan();
             this.domain.createNewDisable =  !this.canCreateSpecificInstruction();
             this.domain.deleteDisable = !this.canEditSpecInst();
-        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/codemaintenance/specificinstruction")) {
             this.domain.clearDomain();
         }
 
@@ -94,7 +103,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord = true;
-            this.uiRouter.stateService.go(this.urlNavigateToDetails);
+            this.navigate([this.urlNavigateToDetails], {});
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_UPDATED', () => {
@@ -134,7 +143,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
     ngAfterViewInit(): void{
       this.specificInstructionGridHelper = new GridHelper(this.angularDataService, this.specificInstructionListGridContainer, this.specificInstructionListGenericName, this.specificInstructionListGridComponent.getGridInstance());
-      this.loadData();   
+      this.loadData();
     }
 
     performPostNavigationOperationOnMfgPlan() {
@@ -180,7 +189,6 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         }
         this.specificInstrucionListGridConfig = this.listGetGridConfig();
     }
-
 
     listGetGridConfig() {
         //Load default config from Grid Component
@@ -302,9 +310,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {
-                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.navigate(['/app/codemaintenance/specificinstruction/specificinstructiondetails'], {});
                     } else {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails'], {});
                     }
                 } else {
                     this.domain.currentSelectedSpecificInstructionRecord = e.data;
@@ -321,7 +329,6 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         gridConfig.stateStoring = this.specificInstructionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.specificInstructionGridHelper.getToolBarConfig(gridConfig.columns);
-        
 
         return gridConfig;
     }
@@ -380,7 +387,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                     record.operationCode == this.domain.selectedStep.operationCode &&
                     record.partNumber == this.domain.snSetupObj.substPartNumber &&
                     record.workOrder == this.domain.snSetupObj.substWorkOrder &&
-                    (record.stepOrder ==  this.domain.selectedStep.stepOrder || isNullOrEmpty(record.stepOrder)) && 
+                    (record.stepOrder ==  this.domain.selectedStep.stepOrder || isNullOrEmpty(record.stepOrder)) &&
                     (record.stepOrderSub ==  this.domain.selectedStep.stepOrderSub || isNullOrEmpty(record.stepOrderSub))
                 ));
             }
@@ -445,7 +452,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                     this.domain.isCopyHeaderDisable = true;
                     this.domain.auditTrailDisable = true;
                     this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
-                    dataGrid.selectRowsByIndexes([rowIndex]); 
+                    dataGrid.selectRowsByIndexes([rowIndex]);
                 }
             }
         });

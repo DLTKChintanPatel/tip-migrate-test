@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
@@ -25,8 +28,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  *
@@ -158,8 +163,17 @@ public class GVendorDAO extends BaseDAO{
     }
 
     @Transactional
-    private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
+    private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level, Set<String> visitedSuppliers) {
         List<SubtierSupplierListItemDTO> tlist = new ArrayList();
+
+        // Create composite key for this supplier to track if already visited
+        String supplierKey = vid + "|" + (site != null ? site : "") + "|" + bu;
+
+        // Skip if already visited (prevents circular references and duplicates)
+        if (visitedSuppliers.contains(supplierKey)) {
+            return tlist;
+        }
+        visitedSuppliers.add(supplierKey);
 
         StringBuilder sb = new StringBuilder(800);
         sb.append("select v.v_number, \n");
@@ -176,12 +190,10 @@ public class GVendorDAO extends BaseDAO{
         sb.append("       v.issuing_agency_code, \n" );
         sb.append("       v.enterprise_identifier, \n");
         sb.append("       v.g_vendor_pk, \n");
-        sb.append("       vs2.site_code \n");
+        sb.append("       vst.subtier_site_code \n");
         sb.append("from g_vendor_sites vs \n");
         sb.append("inner join g_vendor_subtiers vst on vst.G_VENDOR_SITES_PK = vs.G_VENDOR_SITES_PK \n");
         sb.append("inner join g_vendor v on v.G_VENDOR_PK = vst.G_VENDOR_PK \n");
-        sb.append("left outer join g_vendor_sites vs2 on vs2.V_NUMBER = v.V_NUMBER \n");
-        sb.append("and vs2.BUSINESS_UNIT = v.BUSINESS_UNIT \n");
         sb.append("where vs.v_number = :supplier \n");
         sb.append("and vs.business_unit = :bu \n");
         sb.append("and vs.site_code = :site");
@@ -197,14 +209,24 @@ public class GVendorDAO extends BaseDAO{
         for (Object[] queryResult : gVendorSites) {
             SubtierSupplierListItemDTO dto = new SubtierSupplierListItemDTO(queryResult, Integer.toString(level));
             String site_code = (String)queryResult[14];
-            int idx = tlist.indexOf(dto);
-            if ( idx == -1 ) {
+
+            // Check if supplier already exists in list (ignore tier field)
+            boolean alreadyExists = tlist.stream().anyMatch(existing ->
+                existing.getSupplierNumber().equals(dto.getSupplierNumber()) &&
+                existing.getgVendorPk() == dto.getgVendorPk() &&
+                com.tiptech.tipqadatamodel.util.StringHelper.areEqual(existing.getSiteCode(), dto.getSiteCode())
+            );
+
+            int idx = -1;
+            if (!alreadyExists) {
                 tlist.add(dto);
+                idx = tlist.size() - 1;
             }
+
             //Recursively calling itself with the current level results, depth limited to 5
             if ( site_code != null && site_code.length() > 0 && level < 5) {
                 //
-                List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1);
+                List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1, visitedSuppliers);
                 if ( res.size() > 0 ) {
                     if ( idx > -1 && (idx + 1) < tlist.size() ) {
                         tlist.addAll(idx + 1, res);
@@ -220,7 +242,8 @@ public class GVendorDAO extends BaseDAO{
     @Transactional
     public SubtierSupplierListResponseDTO getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
         SubtierSupplierListResponseDTO subtierResponse = new SubtierSupplierListResponseDTO();
-        List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1);
+        Set<String> visitedSuppliers = new HashSet<>();
+        List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1, visitedSuppliers);
         subtierResponse.setSubtiers(subtierSuppliers);
         return subtierResponse;
     }
@@ -708,5 +731,42 @@ public class GVendorDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         GVendor vendor = querySingle(GVendor.class, conditions);
         return vendor;
+    }
+
+    @Transactional
+    public Object[] getStatusChangeBySiteCode(String vNumber, String businessUnit, String siteCode, String activateSupplierBySiteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        return getStatusChangeBySiteCode(session, vNumber, businessUnit, siteCode, activateSupplierBySiteCode);
+    }
+
+    public Object[] getStatusChangeBySiteCode(Session session, String vNumber, String businessUnit, String siteCode, String activateSupplierBySiteCode) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT SR_STAT.SUPPLIER_STATUS, \n");
+        sql.append("SR_STAT.NEW_STATUS \n");
+        sql.append("FROM G_VENDOR G_VENDOR \n");
+        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
+        sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.V_NUMBER = G_VENDOR.V_NUMBER \n");
+        sql.append("    AND SR_STAT.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append("    AND SR_STAT.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
+        sql.append("WHERE G_VENDOR.V_NUMBER = :vNumber \n");
+        sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode \n");
+        }
+        sql.append("ORDER BY SR_STAT.C_DATETIME DESC \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("vNumber", vNumber);
+        query.setParameter("businessUnit", businessUnit);
+        if ("T".equals(activateSupplierBySiteCode)) {
+            query.setParameter("siteCode", siteCode);
+        }
+        query.setMaxResults(1);
+
+        List<Object[]> results = query.list();
+        return (results != null && !results.isEmpty()) ? results.get(0) : null;
     }
 }

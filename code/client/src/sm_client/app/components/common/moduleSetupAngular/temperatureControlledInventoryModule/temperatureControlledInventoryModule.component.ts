@@ -1,6 +1,8 @@
-// LINT_TAG 333A08A1D6C935BFAA45DBF61AC8DD582B69693127F72AD6D851BBDA070B6C5F
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -13,7 +15,13 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'temperature-controlled-inventory-module',
-    templateUrl: './temperatureControlledInventoryModule.html'
+    templateUrl: './temperatureControlledInventoryModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class TemperatureControlledInventoryModuleComponent {
     @Input() lang: any;
@@ -27,7 +35,6 @@ export class TemperatureControlledInventoryModuleComponent {
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('tcmPwadminModule') tcmPwadminModule: ElementRef;
     enums: Enums;
-
 
     constructor(private temperatureControlledInventoryModuleService: TemperatureControlledInventoryModuleService, private tipSharedService: TipSharedService) {
         this.name = 'temperatureControlledInventoryModule';

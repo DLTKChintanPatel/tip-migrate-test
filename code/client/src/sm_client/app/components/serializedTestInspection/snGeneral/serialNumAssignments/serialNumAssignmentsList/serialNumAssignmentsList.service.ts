@@ -11,7 +11,6 @@ export class SerialNumAssignmentsListService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-
     getListGridColumns(lang: Map<string, string>, allowSecControlData: string): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

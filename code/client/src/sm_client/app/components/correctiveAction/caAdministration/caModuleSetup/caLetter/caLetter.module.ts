@@ -1,25 +1,27 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { CaLetter } from "./caLetter.component";
-import { caLetterState } from "./caLetter.state";
-
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
-    imports:[
+    imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxHtmlEditorModule,
-        UIRouterModule.forChild({
-            states: [caLetterState]
-        })
-    ], 
-    declarations: [
-        CaLetter
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
 })
-
-class CaLetterModule { };
-export { CaLetterModule };
+export class CaletterModule {}

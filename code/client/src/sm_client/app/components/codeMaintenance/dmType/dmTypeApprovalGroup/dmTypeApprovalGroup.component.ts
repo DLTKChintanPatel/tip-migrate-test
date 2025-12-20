@@ -1,6 +1,8 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeApprovalGroupService } from './dmTypeApprovalGroup.service';
 import { DmTypeDomain } from '../dmType.domain';
@@ -12,18 +14,25 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTypeToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmTypeToAprovals.model';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { DmTypeToAprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToAprovalsRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-approval-group',
-    templateUrl: './dmTypeApprovalGroup.html'
+    templateUrl: './dmTypeApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ReassigneeFindFormComponent
+    ]
 })
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToAprovals, DmTypeDomain, DmTypeApprovalGroupService> {
@@ -49,11 +58,10 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
 	@ViewChild(ReassigneeFindFormComponent) set partNumberFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    
 
     constructor(relationService: DmTypeApprovalGroupService, dmTypeDomain: DmTypeDomain, 
-        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
-        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService, dmTypeService);
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super("dmTypeApprovalGroup", dmTypeDomain, tipSharedService, dmTypeService, router);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;
@@ -166,20 +174,19 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
         };
-        
-      
+
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     this.domain.relationDataEdited = true;
                 };
             }
             if (e.dataField == 'approvalGroup') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.approvalGroup = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -351,11 +358,11 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.relationDataEdited == true) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

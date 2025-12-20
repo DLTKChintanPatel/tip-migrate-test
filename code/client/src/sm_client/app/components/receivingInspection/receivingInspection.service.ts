@@ -3,40 +3,40 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { InspectionMemoRequestDTO } from "../../common/dataservice/dto/inspectionMemoRequestDTO.model";
-import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { PartStatusRequestDTO } from "../../common/dataservice/dto/partStatusRequestDTO.model";
-import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { RICriteriaAuxRequestDTO } from "../../common/dataservice/dto/rICriteriaAuxRequestDTO.model";
-import { RICriteriaRequestDTO } from "../../common/dataservice/dto/rICriteriaRequestDTO.model";
-import { RiCustomDataGetRequestDTO } from "../../common/dataservice/dto/riCustomDataGetRequestDTO.model";
-import { RiCustomDataSaveRequestDTO } from "../../common/dataservice/dto/riCustomDataSaveRequestDTO.model";
-import { RIFirstArticleResponseDTO } from "../../common/dataservice/dto/rIFirstArticleResponseDTO.model";
-import { RIIdentificationRecordDTO } from "../../common/dataservice/dto/rIIdentificationRecordDTO.model";
-import { RIIdentificationRequestDTO } from "../../common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { RIInspectSaveRequestDTO } from "../../common/dataservice/dto/rIInspectSaveRequestDTO.model";
-import { RiMasterSaveRequestDTO } from "../../common/dataservice/dto/riMasterSaveRequestDTO.model";
-import { RiSkipLotRequestDTO } from "../../common/dataservice/dto/riSkipLotRequestDTO.model";
-import { RITransactListRequestDTO } from "../../common/dataservice/dto/rITransactListRequestDTO.model";
-import { SiCreateBeginRequestDTO } from "../../common/dataservice/dto/siCreateBeginRequestDTO.model";
-import { SpcCriteriaListRequestDTO } from "../../common/dataservice/dto/spcCriteriaListRequestDTO.model";
-import { SpcNumResultsRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
-import { SpcSessionUpdateRequestDTO } from "../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
-import { SpcSetupListRequestDTO } from "../../common/dataservice/dto/spcSetupListRequestDTO.model";
-import { SupplierNameRequestDTO } from "../../common/dataservice/dto/supplierNameRequestDTO.model";
-import { UpdateAssociatedInventoriesRequestDTO } from "../../common/dataservice/dto/updateAssociatedInventoriesRequestDTO.model";
-import { UpdateSiRecordTotalQtyRequestDTO } from "../../common/dataservice/dto/updateSiRecordTotalQtyRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
-import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
-import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
-import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
-import { GetTotalNcQtyForLinkedNCRequestDTO } from "../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
-import { AllCombineAttachmentRequestDTO } from "../../common/dataservice/dto/allCombineAttachmentRequestDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { InspectionMemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/inspectionMemoRequestDTO.model";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { PartStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/partStatusRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { RICriteriaAuxRequestDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaAuxRequestDTO.model";
+import { RICriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model";
+import { RiCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/riCustomDataGetRequestDTO.model";
+import { RiCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/riCustomDataSaveRequestDTO.model";
+import { RIFirstArticleResponseDTO } from "src/sm_client/app/common/dataservice/dto/rIFirstArticleResponseDTO.model";
+import { RIIdentificationRecordDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRecordDTO.model";
+import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { RIInspectSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model";
+import { RiMasterSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/riMasterSaveRequestDTO.model";
+import { RiSkipLotRequestDTO } from "src/sm_client/app/common/dataservice/dto/riSkipLotRequestDTO.model";
+import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
+import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
+import { SpcCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcCriteriaListRequestDTO.model";
+import { SpcNumResultsRegisterRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
+import { SpcSessionUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcSessionUpdateRequestDTO.model";
+import { SpcSetupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model";
+import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { UpdateAssociatedInventoriesRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAssociatedInventoriesRequestDTO.model";
+import { UpdateSiRecordTotalQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSiRecordTotalQtyRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { RiResultSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/riResultSaveRequestDTO.model";
+import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
+import { AllCombineAttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 import { Observable } from "rxjs";
 import { RiCustomDataGetResponseDTO } from "../../common/dataservice/dto/riCustomDataGetResponseDTO.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
@@ -50,19 +50,18 @@ import { RiPwadminResponseDTO } from "../../common/dataservice/dto/riPwadminResp
 export class ReceivingInspectionService {
     constructor(public angularDataService: AngularDataService) {}
 
-
     updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
-      
+
        return this.angularDataService.updateRiIdentificationRecord(params).pipe(map(response => response.body));
     }
 
     saveRITransactList(params: RITransactListRequestDTO) {
-       
+
         return this.angularDataService.saveRITransactList(params).pipe(map(response => response.body));
     }
 
     getRiCriteriaList(params: RICriteriaRequestDTO) {
-      
+
        return this.angularDataService.getRiCriteriaList(params).pipe(map(response => response.body));
     }
 
@@ -71,7 +70,7 @@ export class ReceivingInspectionService {
     }
 
     getRiInstructionMemoText(params: InspectionMemoRequestDTO ) {
-       
+
         return this.angularDataService.getRiInstructionMemoText(params).pipe(map(response => response.body));
     }
 
@@ -80,12 +79,12 @@ export class ReceivingInspectionService {
     }
 
     riGetRiFirstArticle(params: RICriteriaAuxRequestDTO) {
-      
+
         return this.angularDataService.riGetRiFirstArticle(params).pipe(map(response => response.body));
     }
 
     riSaveRiFirstArticle(params: RIFirstArticleResponseDTO) {
-      
+
         return this.angularDataService.riSaveRiFirstArticle(params).pipe(map(response => response.body));
     }
 
@@ -94,27 +93,27 @@ export class ReceivingInspectionService {
     }
 
     saveRiMaster(params: RiMasterSaveRequestDTO) {
-       
+
         return this.angularDataService.saveRiMaster(params).pipe(map(response => response.body));
     }
 
     riGetPurchasingDetail(params: RICriteriaAuxRequestDTO) {
-       
+
         return this.angularDataService.riGetPurchasingDetail(params).pipe(map(response => response.body));
     }
 
     riReverseRiRecord(params: RIIdentificationRequestDTO) {
-      
+
        return this.angularDataService.riReverseRiRecord(params).pipe(map(response => response.body));
     }
 
     saveOrUpdateSpcSession(request: SpcSessionUpdateRequestDTO) {
-      
+
         return this.angularDataService.saveOrUpdateSpcSession(request).pipe(map(response => response.body));
     }
 
     registerSpcNumResults(request: SpcNumResultsRegisterRequestDTO) {
-       
+
         return this.angularDataService.registerSpcNumResults(request).pipe(map(response => response.body));
     }
 
@@ -123,17 +122,17 @@ export class ReceivingInspectionService {
     }
 
     listSpcCriteria(request: SpcCriteriaListRequestDTO) {
-      
+
         return this.angularDataService.listSpcCriteria(request).pipe(map(response => response.body));
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-      
+
        return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
 
     updateRecordsToElementsRelation ( params: EnableCustomDataCaptureRequestDTO ) {
-       
+
         return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(response => response.body));
     }
 
@@ -142,12 +141,12 @@ export class ReceivingInspectionService {
     }
 
     saveCustomElementDataForRi (params: RiCustomDataSaveRequestDTO) {
-       
+
         return this.angularDataService.saveCustomElementDataForRi(params).pipe(map(response => response.body));
     }
 
     validateInspectionCompleteForInventoryList (params) {
-      
+
        return this.angularDataService.validateInspectionCompleteForInventoryList(params).pipe(map(response => response.body));
     }
 
@@ -156,7 +155,7 @@ export class ReceivingInspectionService {
     }
 
     getItemMaster(params: ItemMasterRequestDTO) {
-      
+
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
@@ -230,11 +229,9 @@ export class ReceivingInspectionService {
         );
     }
 
-    
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO): Observable<CombineAttachmentResponseDTO> {
         return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
     }
-
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
@@ -299,8 +296,7 @@ export class ReceivingInspectionService {
             "dataField":    "manufacturerDesc",
             "caption":      lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -325,11 +321,9 @@ export class ReceivingInspectionService {
             "alignment": 'center',
             "dataField": 'receiverShelfLife',
             "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
-        },
-        ];
+        }];
         return columns;
     }
 
-   
 }
 

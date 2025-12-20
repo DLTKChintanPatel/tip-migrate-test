@@ -1,28 +1,41 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
-import $log from 'hlog';
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { SourceIdentificationService } from "./sourceIdentification.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { InfoDrillDownType, InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SiInitiateResponseDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateResponseDTO.model";
 import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-
-
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 @Component({
     selector: 'source-identification',
-	templateUrl: './sourceIdentification.html'
+	templateUrl: './sourceIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipInfoDrilldownComponent,
+        DxChartModule,
+        TipUiSortableComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent
+    ]
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     fromState: string;
@@ -58,21 +71,19 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public sourceIdentificationService: SourceIdentificationService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
-        super("sourceInspection", sourceInspectionService, domain, tipSharedService);
+    constructor(public sourceIdentificationService: SourceIdentificationService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, router: Router)  {
+        super("sourceInspection", sourceInspectionService, domain, tipSharedService, router);
     }
-
 
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(),  {});
             this.activate();
         } );
     }
-   
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -104,13 +115,11 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.selectedRowData = {};
     }
 
-  
     assingViewDataSources ( criticalView: TipQaUiElement[], quantityView: TipQaUiElement[] ) {
      
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(quantityView);
 
-    
     }
 
     initUISortingOptions () {
@@ -295,9 +304,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "isReadOnly":     false,
                 "dataSource": this.siRecord,
                 "bindValue":      "reinspect",
-            },
-
-        ];
+            }
+    ];
         this.quantityView = [
             {
                 "id":             "poNumber",
@@ -376,12 +384,9 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "drawRedBorder":  false,
                 "dataSource":    this.siRecord,
                 "bindValue":      "dueDate",
-            },
-
-        ];
+            }
+    ];
     }
-
-  
 
     loadSIIdentificationData () {
         this.lockInspection();
@@ -414,9 +419,9 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
 
         this.sourceIdentificationService.getInitiatedCritData( params )
             .subscribe( data => {
-                $log.info( 'Received Selected Row Data: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
-                    this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.setDomainData( data );
                     this.siResultData = data;
@@ -485,9 +490,6 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             this.siRecord.dateCompleted = this.siRecord.dateCompleted ? frmtDateToDate( this.siRecord.dateCompleted ) : null;
         }
     }
-   
-
-  
 
     unlockInspection ( isCleanup: boolean ) {
         let params = {
@@ -495,7 +497,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             "whoModified":  this.userData.loginId,
             "risn":         this.siIdentificationData.risn
         };
-        $log.info( 'params: ' + params );
+        // TODO: Fix hlog usage - $log.info( 'params: ' + params );
         this.sourceIdentificationService.unlockSourceInspection( params, isCleanup ).subscribe();
     }
 
@@ -572,7 +574,6 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
- 
 
     generateSerialNums () {
         let params = {
@@ -677,8 +678,6 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     drilldownStartedBy() {
         this.viewInfoDrilldown(this.siRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-   
-
 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.siRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -697,7 +696,6 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -705,9 +703,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         }
     }
 
-  
 }
-
 
 type dateType = "srcDateInserted"  | "dueDate" | "dateInsp"  | "dateCompleted";
 

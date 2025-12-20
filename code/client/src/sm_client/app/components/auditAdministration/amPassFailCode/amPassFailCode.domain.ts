@@ -1,14 +1,13 @@
-// LINT_TAG 9053CC30D4BA95C4F816B7A6CF459EE30B072DB477E2EB35F78C23163D5CD944
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import lodash from 'lodash';
-import { AmPfCodes } from '../../../common/dataservice/domain/amPfCodes.model';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import * as lodash from 'lodash';
+import { AmPfCodes } from 'src/sm_client/app/common/dataservice/domain/AmPfCodes.model';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 const AP = new WeakMap();
 
@@ -48,7 +47,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmPassFailCodes398';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ampassfailcode", "PASS_FAIL_CODES");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/ampassfailcode", "PASS_FAIL_CODES");
         this.statusOptions = [{
             "id": '',
             "name": ''

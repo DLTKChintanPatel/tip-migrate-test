@@ -8,12 +8,12 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     imports: [
         FormsModule,
         CommonModule,
-        DxCheckBoxModule
+        DxCheckBoxModule,
+        TipQaUiCheckBoxComponent
     ],
-    declarations: [TipQaUiCheckBoxComponent],
     exports: [
         TipQaUiCheckBoxComponent
-    ]
+    ],
 })
 class TipQaUiCheckBoxModule { }
 

@@ -1,4 +1,3 @@
-// LINT_TAG EE7646194F424878835FA77D9C4F5FE7D2D5354ED66272C5576903E6006AE2EF
 'use strict';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -6,20 +5,34 @@ import { SpecificCalibrationService } from '../specificCalibration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificCalibrationDomain } from '../specificCalibration.domain';
 import { SpecificCalibrationQueryService } from './specificCalibrationQuery.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'specific-calibration-query',
     templateUrl: './specificCalibrationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        SkillLevelFindFormComponent,
+        ToolTypeFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
 })
-
 export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     skillLevelMRUValues: string[];
     defectLocationMRUValues: string[];
@@ -35,9 +48,8 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.toolTypeFindFormComponent.componentSetter(element);
     }
 
-    constructor(public specificCalibrationQueryService: SpecificCalibrationQueryService, public specificCalibrationService: SpecificCalibrationService,
-        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
-        super('specificCalibrationQuery', specificCalibrationService, domain, tipSharedService);
+    constructor(public specificCalibrationQueryService: SpecificCalibrationQueryService, public specificCalibrationService: SpecificCalibrationService, public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super('specificCalibrationQuery', specificCalibrationService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -113,7 +125,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationlist');
+                this.navigate(['/app/specificcalibration/specificcalibrationlist']);
             }
         });
     }

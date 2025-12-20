@@ -1,18 +1,26 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ValidationService } from './validation.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-parameters-validation',
-    templateUrl: './validation.html'
+    templateUrl: './validation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ]
 })
 export class Validation extends RiParametersCommonController implements OnInit, OnDestroy {
     validationService: ValidationService;
@@ -21,12 +29,11 @@ export class Validation extends RiParametersCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     validateOptions: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
-  
 
     constructor(validationService: ValidationService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("validation", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("validation", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.validationService = validationService;
         this.domain = riParametersDomain;

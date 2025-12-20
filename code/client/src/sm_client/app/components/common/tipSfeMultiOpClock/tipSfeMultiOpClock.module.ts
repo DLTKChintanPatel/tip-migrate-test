@@ -1,15 +1,14 @@
-import { NgModule } from "@angular/core";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { NgModule  } from "@angular/core";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipSfeMultiOpClockComponent } from "./tipSfeMultiOpClock.component";
-import { CommonModule } from "@angular/common";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
     imports: [
         GridModule,
         CommonModule,
+        TipSfeMultiOpClockComponent
     ],
-    declarations: [ TipSfeMultiOpClockComponent ],
-    exports: [ TipSfeMultiOpClockComponent ],
+    exports: [TipSfeMultiOpClockComponent],
 })
-class TipSfeMultiOpClockModule {};
-export { TipSfeMultiOpClockModule };
+export class TipSfeMultiOpClockModule {}

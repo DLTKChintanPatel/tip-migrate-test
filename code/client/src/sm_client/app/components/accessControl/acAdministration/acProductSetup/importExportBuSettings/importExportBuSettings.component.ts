@@ -1,8 +1,7 @@
-// LINT_TAG FFFBBF10E953F61C43F0DADDA445B7B97868FBCE203D01A31DA08BA450DF813F
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ExportBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model';
 import { ExportTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportTypeListResponseDTO.model';
@@ -13,13 +12,23 @@ import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_c
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExportImportLogComponent } from './exportImportLog/exportImportLog.component';
 import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBuSettingsDomain, isModuleEnabledType, ModuleTypeValidationMap } from './importExportBuSettings.domain';
-import { ImportExportBuSettingsService } from './importExportbuSettings.service';
+import { ImportExportBuSettingsService } from './importExportBuSettings.service';
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
 import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refactorBuSettingsRequestDTO.model';
+import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'import-export-bu-settings',
     templateUrl: './importExportBuSettings.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        ExportImportLogComponent,
+        TipTrueFalseValueDirective
+    ],    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -38,8 +47,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     fileRef: FileList;
 
     constructor(public importExportBuSettingsService: ImportExportBuSettingsService,
-        public domain: ImportExportBuSettingsDomain, public tipSharedServie: TipSharedService) {
-        super('importExportBuSettings', importExportBuSettingsService, domain, tipSharedServie);
+        public domain: ImportExportBuSettingsDomain, public tipSharedServie: TipSharedService, router: Router) {
+        super('importExportBuSettings', importExportBuSettingsService, domain, tipSharedServie, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {
@@ -503,7 +512,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             return;
         }
 
-        $log.info("Export BU Settings");
+        // TODO: Fix hlog usage - $log.info("Export BU Settings");
         let fields: ExportBuSettingsRequestDTO = {
             ...this.currentBuSettings,
             "exportAmType":     this.uiDataSource.amTypeCheckBox,
@@ -544,7 +553,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
 
     // WIP, Importing Bu Settings
     importBuSettings(): void {
-        $log.info("Import BU Settings");
+        // TODO: Fix hlog usage - $log.info("Import BU Settings");
 
         this.attachedDocuments = [];
         this.documentNames = [];

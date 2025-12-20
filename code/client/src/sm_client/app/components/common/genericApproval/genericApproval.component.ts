@@ -1,18 +1,21 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GenericApprovalService } from "./genericApproval.service";
-import $log from 'hlog';
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CreateUpdatePlanApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/createUpdatePlanApprovalRequestDTO.model";
 import { SavePlanApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/savePlanApprovalCommentsRequestDTO.model";
-import * as $ from 'jQuery';
+import $ from 'jquery';
 import { MfgPlanApplyRoutingStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model";
 import { GPlanApprListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanApprListRequestDTO.model";
 import { UpdateReadyForApprovalStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateReadyForApprovalStatusRequestDTO.model";
@@ -20,7 +23,7 @@ import { CancelPlanApprovalRequestDTO } from "src/sm_client/app/common/dataservi
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
@@ -32,10 +35,18 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 
-
 @Component({
     selector: 'generic-approval',
-    templateUrl: './genericApproval.html'
+    templateUrl: './genericApproval.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        ReassigneeFindFormComponent
+    ]
 })
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -93,11 +104,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @ViewChild("approvalEditor") approvalEditor : DxHtmlEditorComponent;
     @ViewChild("approvalCommentsEditor") approvalCommentsEditor : DxHtmlEditorComponent;
 
-
-
-
-    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService) {
-        super("gaApprovals", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, router: Router) {
+        super("gaApprovals", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -113,7 +121,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.subscribeToEventQueueService(this.parentVm.domain, 'UPDATE_LANG',  () => {
             this.vari = this.angularDataService.returnLanguage();
         });
-
 
     }
     ngAfterViewInit(): void {
@@ -139,7 +146,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.getSfeSetup();
     }
 
-
     getSfeSetup(): void {
         let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -158,8 +164,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
         ];
         for (let id of ids) {
             makeModalResizableAndDraggable(id);
-            $(id).on('shown.bs.modal',  () => {
-                $(document).off('focusin.modal');
+            ($ as any)(id).on('shown.bs.modal',  () => {
+                ($ as any)(document).off('focusin.modal');
             });
         }
 
@@ -266,8 +272,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.setupAttachBars(this.updatecommentsAttachSettings);
     }
 
-  
-
     isViewOnly(): boolean {
         return this.viewOnly || objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
     }
@@ -294,7 +298,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         };
        this.gaApprovalsService.getGAApprovalsData( param )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -326,18 +330,18 @@ export class GenericApprovalComponent extends BaseComponentController implements
         };
      
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedRowData = e.data;
             }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             var dataGrid = this.gaApprovalsGridComponent.getGridInstance();
             if ( dataGrid ) {
@@ -359,7 +363,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             showDragIcons: false
         };
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'rowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
                 return;
             }
@@ -810,7 +814,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             hideModal('#changeApprovalModel');
             this.gaApprovalsService.validateApprovedGrp( params )
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if (data.message) {
                         this.showWarningMessageAndUnlock(data.message);
                         this.apprModelClear();
@@ -973,4 +977,4 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.updatecommentsAttachComponent.settings.planRevision = this.planRevision?.toString();
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updatecommentsAttachComponent]);
     }
-}
+}// Missing CommonModule export

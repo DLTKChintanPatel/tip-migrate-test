@@ -1,15 +1,15 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmTrainingClassRecord, TmClassSchedulingDomain } from './tmClassScheduling.domain';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
@@ -21,8 +21,8 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     prevClassPurposeAttachGrp: number;
     prevInstructorAttachGrp: number;
 
-    constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService, public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -44,15 +44,15 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     navToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+        this.navigate(['/app/trainingmanagement/tmclassscheduling/classschedulinglist']);
     }
 
     navToQueryTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+        this.navigate(['/app/trainingmanagement/tmclassscheduling/classschedulinglist']);
     }
 
     navToFormViewTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.tmclass');
+        this.navigate(['/app/trainingmanagement/tmclassscheduling/tmclass']);
     }
 
     setRecord(record: TmTrainingClassRecord): void {
@@ -122,7 +122,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 };
 
                 this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-                    $log.info('saveUpdateClassScheduling: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateClassScheduling: ', data);
                     if (data.message) {
                         this.handleValidationErrors(data.message, record);
                     } else {

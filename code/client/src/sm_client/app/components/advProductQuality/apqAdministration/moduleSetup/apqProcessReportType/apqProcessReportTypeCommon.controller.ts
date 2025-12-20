@@ -1,28 +1,29 @@
 import BaseComponentController from "../../../../baseComponent.controller";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ApqProcessReportTypeDomain} from "./apqProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-import $log from "hlog";
-import lodash from "lodash";
-import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
+import * as lodash from 'lodash';
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class ApqProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, apqProcessReportTypeDomain: ApqProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, apqProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, apqProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -45,19 +46,19 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.apqprocessreporttype.apqprocessreporttypelist');
+        this.navigate(['/app/apqprocessreporttype/apqprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.uiRouter.stateService.go('app.apqprocessreporttype.apqprocessreporttypegeneral');
+        this.navigate(['/app/apqprocessreporttype/apqprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.uiRouter.stateService.go('app.apqprocessreporttype.apqprocessreporttypeintroduction');
+        this.navigate(['/app/apqprocessreporttype/apqprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.uiRouter.stateService.go('app.apqprocessreporttype.apqprocessreporttypebodyandclosing');
+        this.navigate(['/app/apqprocessreporttype/apqprocessreporttypebodyandclosing']);
     }
 
     loadApqProcessReportTypeMemoText(memoType, mtsn) {
@@ -110,11 +111,11 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -132,9 +133,9 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.apqprocessreporttype.apqprocessreporttypeintroduction',
-            'app.apqprocessreporttype.apqprocessreporttypegeneral',
-            'app.apqprocessreporttype.apqprocessreporttypebodyandclosing'
+            '/app/apqprocessreporttype/apqprocessreporttypeintroduction',
+            '/app/apqprocessreporttype/apqprocessreporttypegeneral',
+            '/app/apqprocessreporttype/apqprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

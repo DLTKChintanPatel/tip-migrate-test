@@ -1,19 +1,32 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormLocationCodeRequestDTO } from "../../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model";
+import { FindFormLocationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model";
 import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.component";
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
   selector: 'tip-location-find-form',
-  templateUrl: './locationFindForm.html'
+  templateUrl: './locationFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        LoginIdFindFormComponent
+    ]
 })
 
 export class LocationFindFormComponent implements OnInit {
@@ -232,9 +245,8 @@ export class LocationFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }

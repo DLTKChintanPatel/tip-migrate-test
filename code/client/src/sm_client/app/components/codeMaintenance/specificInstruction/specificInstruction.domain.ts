@@ -2,14 +2,15 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionComponent } from './specificInstruction.component';
-import { MODULE_NAME } from '../../common/enums-angular';
+import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED' | 'SET_SCREEN_VIEW_ONLY' | 'REFRESH_RECORD' | 'RECORD_REFRESHED' | 'SUBSCRIBE_PLAN_UPDATE';;
 const OC = new WeakMap();
@@ -71,6 +72,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     recordLockStatusMessage: string;
     lockedByOther: boolean;
     topicSubscribers: any[] = [];
+    readonly: boolean = false;
     readonly recordLockModuleCode: string = MODULE_NAME.SN;
     lastCheckedLockSn: number;
 

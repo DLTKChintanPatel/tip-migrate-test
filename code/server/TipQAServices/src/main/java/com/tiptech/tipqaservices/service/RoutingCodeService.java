@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GHostRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GHostRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -15,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GHostRouteCode;
+import com.tiptech.tipqadatamodel.domain.GHostRouteOperationSteps;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -82,7 +87,18 @@ public class RoutingCodeService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
+    // TFS-2093935-JMW-0007.13: DAOs for outbound routing records
+    @Autowired
+    private GHostRouteCodeDAO gHostRouteCodeDAO;
+
+    @Autowired
+    private GHostRouteOperationStepsDAO gHostRouteOperationStepsDAO;
+
+    // TFS-2093935-JMW-0007.21: DAO for deleting source operation steps with transtat='D'
+    @Autowired
+    private GRouteOperationStepsDAO gRouteOperationStepsDAO;
+
    public RoutingListResponseDTO getRoutingList(RoutingListRequestDTO req){
        RoutingListResponseDTO response = new RoutingListResponseDTO();
        List<String> businessUnitList;
@@ -142,7 +158,7 @@ public class RoutingCodeService {
        RoutingAuditListResponseDTO response = new RoutingAuditListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), req.getRoutingSequenceId(), businessUnitList,
-               req.getRoutingNumber(), req.getMrpRouteRev(), req.getAlternate(), req.getPlanNumber(), req.getPlanRevision()));
+               req.getRoutingNumber(), req.getRoutingRevision(), req.getAlternate(), req.getPlanNumber(), req.getPlanRevision()));
        return response;
    }
    
@@ -151,12 +167,12 @@ public class RoutingCodeService {
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        GRouteCode gRouteCode = null;
        if (!Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
-           gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(),
-                   businessUnitList, req.getrStatus(), req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate());
+           gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getAuditTrailRevision(), req.getRoutingSequenceId(),
+                   businessUnitList, req.getrStatus(), req.getPlanNumber(), req.getPlanRevision(), req.getRoutingRevision(), req.getAlternate());
        }
        else if(!req.getIgnoreRouteRev()){
-           gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), 
-                   businessUnitList, req.getrStatus(), req.getRouteNumber(), req.getMrpRouteRev(), req.getAlternate());
+           gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getAuditTrailRevision(), req.getRoutingSequenceId(),
+                   businessUnitList, req.getrStatus(), req.getRouteNumber(), req.getRoutingRevision(), req.getAlternate());
        }
        else {
            gRouteCode = routeCodeDAO.getRouteCode(
@@ -165,7 +181,7 @@ public class RoutingCodeService {
                    req.getRouteNumber(),
                    req.getPlanNumber(),
                    req.getPlanRevision(),
-                   req.getMrpRouteRev(),
+                   req.getRoutingRevision(),
                    req.getAlternate(),
                    req.getrStatus());
        }
@@ -173,8 +189,8 @@ public class RoutingCodeService {
        if(gRouteCode != null) {
            List<String> buForRoutings = new ArrayList<>();
            buForRoutings.add(gRouteCode.getBusinessUnit());
-           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), gRouteCode.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber(),
-                   gRouteCode.getPlanNumber(), gRouteCode.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate(), req.getLaunchExternalTypeList());
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), gRouteCode.getAuditTrailRevision(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber(),
+                   gRouteCode.getPlanNumber(), gRouteCode.getPlanRevision(), gRouteCode.getRoutingRevision(), gRouteCode.getAlternate(), req.getLaunchExternalTypeList());
 
            sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
            for(GRouteOperationSteps opstep : operationSteps){
@@ -227,19 +243,19 @@ public class RoutingCodeService {
        if(req.isIsNew()){
             GRouteCode routeNew = req.getRouteCode();
             GRouteCode activeRouteCode = routeCodeDAO.getRouteCode(routeNew.getRouteCode(), businessUnitList, routeNew.getRoutingSequenceId(), 
-                    routeNew.getRouteNumber(), routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(),
+                    routeNew.getRouteNumber(), routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(),
                     routeNew.getAlternate());
             
             if(activeRouteCode != null){
                response.setMessage("DUPLICATE_ROUTING"); 
             }else{
                 GRouteCode inActiveRouteCode = routeCodeDAO.getInactiveRouteCodeWithMaxRevision(routeNew.getRouteCode(), businessUnitList, routeNew.getRoutingSequenceId(), 
-                    routeNew.getRouteNumber(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+                    routeNew.getRouteNumber(), routeNew.getRoutingRevision(), routeNew.getAlternate());
                 
                 if(inActiveRouteCode != null){
                     GRouteCode historyCode = routeCodeDAO.getRouteCodeDetail(inActiveRouteCode.getRouteCode(),
-                            inActiveRouteCode.getRouteRev(), inActiveRouteCode.getRoutingSequenceId(), 
-                            businessUnitList, "I", inActiveRouteCode.getRouteNumber(), inActiveRouteCode.getMrpRouteRev(), 
+                            inActiveRouteCode.getAuditTrailRevision(), inActiveRouteCode.getRoutingSequenceId(), 
+                            businessUnitList, "I", inActiveRouteCode.getRouteNumber(), inActiveRouteCode.getRoutingRevision(), 
                             inActiveRouteCode.getAlternate());
                     response.setRouteCode(historyCode);
                     response.setMessage("ROUTING_HISTORY_EXISTS");
@@ -265,37 +281,59 @@ public class RoutingCodeService {
                 if(opSteps != null && opSteps.size() > 0){
                     for(GRouteOperationSteps op : opSteps){
                         op.setRouteCode(routeNew.getRouteCode());
-                        op.setRouteRev(routeNew.getRouteRev());
+                        op.setAuditTrailRevision(routeNew.getAuditTrailRevision());
                         op.setBusinessUnit(routeNew.getBusinessUnit());
                         op.setRouteNumber(routeNew.getRouteNumber());
                         op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
-                        op.setMrpRouteRev(routeNew.getMrpRouteRev());
+                        op.setRoutingRevision(routeNew.getRoutingRevision());
                         op.setAlternate(routeNew.getAlternate());
                         routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
                     }
                 }
 
+                // TFS-2093935-JMW-0007.13: Generate outbound records after successful Apply (NEW route)
+                // TFS-2093935-JMW-0012.06: Check hostOrganization populated for copy routing
+                // TFS-2093935-JMW-0012.07: Do not generate if hostOrganization not populated
+                if (isHostOrganizationPopulated(routeNew)) {
+                    processOutboundRouting(routeNew, opSteps);
+                }
+
+                // TFS-2093935-JMW-0007.21: Delete rows with transtat='D' after successful Apply
+                if (opSteps != null) {
+                    for(GRouteOperationSteps op : opSteps){
+                        if ("D".equals(op.getTranstat())) {
+                            gRouteOperationStepsDAO.deleteGRouteOperationSteps(op.getGRouteOperationStepsPk());
+                            java.util.logging.Logger.getLogger(getClass().getName()).info(
+                                "TFS-2093935-JMW-0007.21: Deleted G_ROUTE_OPERATION_STEPS row with PK=" +
+                                op.getGRouteOperationStepsPk() + ", transtat='D'"
+                            );
+                        }
+                    }
+                }
+
+                // TFS-2093935-JMW-0005.25: Fetch and set response AFTER successful outbound generation
+                // This ensures transtat is cleared only upon successful outbound record creation
                 businessUnitList = new ArrayList<>();
                 businessUnitList.add(routeNew.getBusinessUnit());
-                response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A", routeNew.getRouteNumber(), 
-                        routeNew.getMrpRouteRev(), routeNew.getAlternate()));
-                List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+                response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A", routeNew.getRouteNumber(),
+                        routeNew.getRoutingRevision(), routeNew.getAlternate()));
+                List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
                 sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
                 response.setOperationSteps(operationSteps);
             }
-            
+
        }else{
             businessUnitList = new ArrayList<>();
             GRouteCode routeNew = req.getRouteCode();
             businessUnitList.add(routeNew.getBusinessUnit());
             GRouteCode routeOld;
             if (routeNew.getPlanNumber() == 0) {
-                routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                        routeNew.getRouteNumber(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+                routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                        routeNew.getRouteNumber(), routeNew.getRoutingRevision(), routeNew.getAlternate());
             } else {
-                routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+                routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
             }
            
             if (routeOld.getPlanNumber() != 0) {
@@ -313,27 +351,47 @@ public class RoutingCodeService {
            
            routeNew.setWhoModified(userInfo.getLoginId());
            routeNew.setDateModified(now);
-           routeNew.setRouteRev(routeNew.getRouteRev()+1);
+           routeNew.setAuditTrailRevision(routeNew.getAuditTrailRevision()+1);
            routeCodeDAO.saveOrUpdateRouteCode(routeNew, true);
            
            List<GRouteOperationSteps> opSteps = req.getOperationSteps();
            for(GRouteOperationSteps op : opSteps){
-               op.setRouteRev(routeNew.getRouteRev());
+               op.setAuditTrailRevision(routeNew.getAuditTrailRevision());
                op.setRouteCode(routeNew.getRouteCode());
                op.setRouteNumber(routeNew.getRouteNumber());
                op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
                op.setBusinessUnit(routeNew.getBusinessUnit());
-               op.setMrpRouteRev(routeNew.getMrpRouteRev());
+               op.setRoutingRevision(routeNew.getRoutingRevision());
                op.setAlternate(routeNew.getAlternate());
                routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
            }
-           
-           response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
-           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
+
+           // TFS-2093935-JMW-0007.13: Generate outbound records after successful Apply (UPDATE route)
+           // TFS-2093935-JMW-0012.06: Check hostOrganization populated
+           // TFS-2093935-JMW-0012.07: Do not generate if hostOrganization not populated
+           if (isHostOrganizationPopulated(routeNew)) {
+               processOutboundRouting(routeNew, opSteps);
+           }
+
+           // TFS-2093935-JMW-0007.21: Delete rows with transtat='D' after successful Apply
+           for(GRouteOperationSteps op : opSteps){
+               if ("D".equals(op.getTranstat())) {
+                   gRouteOperationStepsDAO.deleteGRouteOperationSteps(op.getGRouteOperationStepsPk());
+                   java.util.logging.Logger.getLogger(getClass().getName()).info(
+                       "TFS-2093935-JMW-0007.21: Deleted G_ROUTE_OPERATION_STEPS row with PK=" +
+                       op.getGRouteOperationStepsPk() + ", transtat='D'"
+                   );
+               }
+           }
+
+           // TFS-2093935-JMW-0005.25: Fetch and set response AFTER successful outbound generation
+           // This ensures transtat is cleared only upon successful outbound record creation
+           response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
+           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
        }
-       
+
        return response;
    }
    
@@ -341,8 +399,8 @@ public class RoutingCodeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add( req.getBusinessUnit() );
-        GRouteCode route = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, "A",
-                req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate());
+        GRouteCode route = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getAuditTrailRevision(), req.getRoutingSequenceId(), businessUnitList, "A",
+                req.getPlanNumber(), req.getPlanRevision(), req.getRoutingRevision(), req.getAlternate());
         route.setRStatus("I");
         routeCodeDAO.saveOrUpdateRouteCode(route, false);
         return response;
@@ -424,15 +482,15 @@ public class RoutingCodeService {
        List<String> businessUnitList = new ArrayList<>();
        businessUnitList.add( req.getBusinessUnit() );
        
-       List<GRouteOperationSteps> operationList = routeCodeDAO.getRouteOperationDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, req.getRouteCode().getRouteNumber(),
-               req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision(), req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getAlternate());
+       List<GRouteOperationSteps> operationList = routeCodeDAO.getRouteOperationDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getAuditTrailRevision(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, req.getRouteCode().getRouteNumber(),
+               req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision(), req.getRouteCode().getRoutingRevision(), req.getRouteCode().getAlternate());
 
-       GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "I",
-               req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision(), req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getAlternate());
+       GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getAuditTrailRevision(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "I",
+               req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision(), req.getRouteCode().getRoutingRevision(), req.getRouteCode().getAlternate());
        routeOld.setWhoModified(req.getRouteCode().getWhoModified());
        routeOld.setRStatus("A");
        routeOld.setDateModified(now);
-       routeOld.setRouteRev(routeOld.getRouteRev()+1);
+       routeOld.setAuditTrailRevision(routeOld.getAuditTrailRevision()+1);
        if(req.getRouteCode() != null){
            routeOld.setPlanNumber(req.getRouteCode().getPlanNumber());
            routeOld.setPlanRevision(req.getRouteCode().getPlanRevision());
@@ -441,19 +499,19 @@ public class RoutingCodeService {
        routeCodeDAO.saveOrUpdateRouteCode(routeOld, true);
        
        for(GRouteOperationSteps op : operationList){
-            op.setRouteRev(routeOld.getRouteRev());
+            op.setAuditTrailRevision(routeOld.getAuditTrailRevision());
             op.setRouteCode(routeOld.getRouteCode());
             op.setRouteNumber(routeOld.getRouteNumber());
-            op.setMrpRouteRev(routeOld.getMrpRouteRev());
+            op.setRoutingRevision(routeOld.getRoutingRevision());
             op.setAlternate(routeOld.getAlternate());
 
             routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, false);
         }
        
-        response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, "A",
-                routeOld.getPlanNumber(), routeOld.getPlanRevision(), req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getAlternate()));
-        response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, routeOld.getRouteNumber(),
-                routeOld.getPlanNumber(), routeOld.getPlanRevision(), routeOld.getMrpRouteRev(), routeOld.getAlternate()));
+        response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getAuditTrailRevision(), routeOld.getRoutingSequenceId(), businessUnitList, "A",
+                routeOld.getPlanNumber(), routeOld.getPlanRevision(), req.getRouteCode().getRoutingRevision(), req.getRouteCode().getAlternate()));
+        response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeOld.getRouteCode(), routeOld.getAuditTrailRevision(), routeOld.getRoutingSequenceId(), businessUnitList, routeOld.getRouteNumber(),
+                routeOld.getPlanNumber(), routeOld.getPlanRevision(), routeOld.getRoutingRevision(), routeOld.getAlternate()));
  
        return response;
    }
@@ -471,8 +529,8 @@ public class RoutingCodeService {
        }
        List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
        if(!isNull(routeCodeObj)){
-           gOperationSteps.addAll(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), routeCodeObj.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, routeCodeObj.getRouteNumber(),
-                   routeCodeObj.getPlanNumber(), routeCodeObj.getPlanRevision(), routeCodeObj.getMrpRouteRev(), routeCodeObj.getAlternate()));
+           gOperationSteps.addAll(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), routeCodeObj.getAuditTrailRevision(), req.getRoutingSequenceId(), businessUnitList, routeCodeObj.getRouteNumber(),
+                   routeCodeObj.getPlanNumber(), routeCodeObj.getPlanRevision(), routeCodeObj.getRoutingRevision(), routeCodeObj.getAlternate()));
            for(GRouteOperationSteps opstep : gOperationSteps){
                if(!StringHelper.isNullorEmpty(opstep.getOperationCode())){
                    GOperation op = operationDAO.getOperationByHist(opstep.getGOperationHistPk());
@@ -499,7 +557,7 @@ public class RoutingCodeService {
                 req.getRouteCode().getRoutingSequenceId(),
                 req.getRouteCode().getPlanNumber(),
                 req.getRouteCode().getPlanRevision(), 
-                req.getRouteCode().getMrpRouteRev(), 
+                req.getRouteCode().getRoutingRevision(), 
                 req.getRouteCode().getAlternate());
         
         if (routeRelatedToUpdatingPlan != null) {
@@ -509,11 +567,11 @@ public class RoutingCodeService {
         GRouteCode routeNew = req.getRouteCode();
         routeNew.setDateModified(now);
         if(cloneRouteCode) {
-            routeNew.setRouteRev(1);
+            routeNew.setAuditTrailRevision(1);
         } else if (routeRelatedToUpdatingPlan != null) {
             routeRelatedToUpdatingPlan.setRStatus("I");
             saveObjectList.add(routeRelatedToUpdatingPlan);
-            routeNew.setRouteRev(routeRelatedToUpdatingPlan.getRouteRev() + 1);
+            routeNew.setAuditTrailRevision(routeRelatedToUpdatingPlan.getAuditTrailRevision() + 1);
         }
         routeNew.setBusinessUnit(req.getBusinessUnit());
         routeNew.setGRouteCodePk(0);
@@ -521,11 +579,11 @@ public class RoutingCodeService {
 
         List<GRouteOperationSteps> opSteps = req.getOperationSteps();
         for (GRouteOperationSteps op : opSteps) {
-            op.setRouteRev(routeNew.getRouteRev());
+            op.setAuditTrailRevision(routeNew.getAuditTrailRevision());
             op.setRouteCode(routeNew.getRouteCode());
             op.setRouteNumber(routeNew.getRouteNumber());
             op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
-            op.setMrpRouteRev(routeNew.getMrpRouteRev());
+            op.setRoutingRevision(routeNew.getRoutingRevision());
             op.setAlternate(routeNew.getAlternate());
             op.setBusinessUnit(req.getBusinessUnit());
             op.setGRouteOperationStepsPk(0);
@@ -536,14 +594,260 @@ public class RoutingCodeService {
 
     public List<GRouteOperationSteps> getOperationStepsForRoute(GRouteCode routeCode) {
         return routeCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(),
-                routeCode.getRouteRev(),
+                routeCode.getAuditTrailRevision(),
                 routeCode.getRoutingSequenceId(),
                 businessUnitService.getBusinessUnitList(routeCode.getBusinessUnit()),
                 routeCode.getRouteNumber(),
                 routeCode.getPlanNumber(),
                 routeCode.getPlanRevision(),
-                routeCode.getMrpRouteRev(),
+                routeCode.getRoutingRevision(),
                 routeCode.getAlternate());
     }
-    
+
+    /**
+     * TFS-2093935-JMW-0007.13: Process outbound routing records for host-managed routings
+     * Generates G_HOST_ROUTE_CODE and G_HOST_ROUTE_OPERATION_STEPS records
+     * ONLY for records where fromHost='T' AND transtat IN ('A','D','U')
+     */
+    private void processOutboundRouting(com.tiptech.tipqadatamodel.domain.GRouteCode routeCode,
+                                        java.util.List<com.tiptech.tipqadatamodel.domain.GRouteOperationSteps> opSteps) {
+        // Generate header record
+        processOutboundRouteHeader(routeCode);
+
+        // Generate operation step reLetcords for fromHost='T' rows with transtat IN ('A','D','U')
+        if (opSteps != null && !opSteps.isEmpty()) {
+            processOutboundOperationSteps(opSteps, routeCode);
+        }
+    }
+
+    /**
+     * TFS-2093935-JMW-0012.06: Check if hostOrganization is populated
+     * TFS-2093935-JMW-0012.07: Used to determine if outbound records should be generated
+     * Check both hostManaged='T' AND hostOrganization is populated
+     */
+    private boolean isHostOrganizationPopulated(com.tiptech.tipqadatamodel.domain.GRouteCode routeCode) {
+        // Must be Host Managed AND have hostOrganization populated
+        boolean isHostManaged = "T".equals(routeCode.getHostManaged());
+        String hostOrg = routeCode.getHostOrganization();
+        boolean hasHostOrg = hostOrg != null && !hostOrg.trim().isEmpty();
+
+        return isHostManaged && hasHostOrg;
+    }
+
+    /**
+     * TFS-2093935-JMW-0007.13: Generate G_HOST_ROUTE_CODE outbound record
+     * Checks for existing record to prevent duplicates when Apply is clicked multiple times
+     */
+    private void processOutboundRouteHeader(com.tiptech.tipqadatamodel.domain.GRouteCode routeCode) {
+        // Check for existing outbound record
+        com.tiptech.tipqadatamodel.domain.GHostRouteCode existing = gHostRouteCodeDAO.findExistingOutboundHeader(
+            routeCode.getBusinessUnit(),
+            routeCode.getRouteCode(),
+            routeCode.getRoutingSequenceId(),
+            routeCode.getRouteNumber(),
+            routeCode.getRoutingRevision()
+        );
+
+        com.tiptech.tipqadatamodel.domain.GHostRouteCode outbound;
+        boolean isUpdate = false;
+
+        if (existing != null) {
+            // Duplicate found - update existing record
+            outbound = existing;
+            isUpdate = true;
+            java.util.logging.Logger.getLogger(getClass().getName()).info(
+                "Found existing G_HOST_ROUTE_CODE (PK=" + existing.getGHostRouteCodePk() +
+                "), updating with latest values including auditTrailRevision"
+            );
+        } else {
+            // No duplicate - create new record
+            outbound = new com.tiptech.tipqadatamodel.domain.GHostRouteCode();
+            java.util.logging.Logger.getLogger(getClass().getName()).info(
+                "No existing G_HOST_ROUTE_CODE found, inserting new record"
+            );
+        }
+
+        // Copy fields from GRouteCode to GHostRouteCode (always update all fields)
+        outbound.setRouteCode(routeCode.getRouteCode());
+        outbound.setRouteDesc(routeCode.getRouteDesc());
+        outbound.setAuditTrailRevision(routeCode.getAuditTrailRevision()); // Always update to latest
+        outbound.setRStatus(routeCode.getRStatus());
+        outbound.setWhoModified(routeCode.getWhoModified());
+        outbound.setDateModified(routeCode.getDateModified());
+        outbound.setBusinessUnit(routeCode.getBusinessUnit());
+        outbound.setLineNumber(routeCode.getLineNumber());
+        outbound.setOrigRouteCode(routeCode.getOrigRouteCode());
+        outbound.setWorkOrder(routeCode.getWorkOrder());
+        outbound.setRoutingRevision(routeCode.getRoutingRevision());
+        outbound.setSupersedePrev(routeCode.getSupersedePrev());
+        outbound.setHostMrpType(routeCode.getHostMrpType());
+        outbound.setHostOrganization(routeCode.getHostOrganization());
+        outbound.setHostLastImportDate(routeCode.getHostLastImportDate());
+        outbound.setRouteType(routeCode.getRouteType());
+        outbound.setRouteReleased(routeCode.getRouteReleased());
+        outbound.setRouteNumber(routeCode.getRouteNumber());
+        outbound.setRoutingSequenceId(routeCode.getRoutingSequenceId());
+        outbound.setAlternate(routeCode.getAlternate());
+        outbound.setObsolete(null); // Not in source
+        outbound.setMoType(null); // Not in source
+        outbound.setTranstat("A"); // Always 'A' for header on Apply
+        outbound.setTransid(null); // Generated by system
+        outbound.setPersonelId(userInfo.getLoginId());
+
+        // Save to outbound table (insert if new, update if existing)
+        gHostRouteCodeDAO.saveOrUpdate(outbound, !isUpdate);
+    }
+
+    /**
+     * TFS-2093935-JMW-0007.13: Generate G_HOST_ROUTE_OPERATION_STEPS outbound records
+     * Only processes steps where fromHost='T' AND transtat IN ('A','D','U')
+     */
+    private void processOutboundOperationSteps(java.util.List<com.tiptech.tipqadatamodel.domain.GRouteOperationSteps> opSteps,
+                                               com.tiptech.tipqadatamodel.domain.GRouteCode routeCode) {
+        for (com.tiptech.tipqadatamodel.domain.GRouteOperationSteps step : opSteps) {
+            // TFS-2093935-JMW-0007.13: Only process fromHost='T' steps with transtat populated
+            if (!"T".equals(step.getFromHost())) {
+                continue; // Skip non-host steps
+            }
+
+            String transtat = step.getTranstat();
+            if (transtat == null || (!transtat.equals("A") && !transtat.equals("D") && !transtat.equals("U"))) {
+                continue; // Skip steps without valid transtat
+            }
+
+            // TFS-2093935-JMW-0007.15: Check for existing outbound record
+            GHostRouteOperationSteps existing = gHostRouteOperationStepsDAO.findExistingOutboundRecord(
+                step.getBusinessUnit(),
+                step.getRouteCode(),
+                step.getRoutingSequenceId(),
+                step.getRouteNumber(),
+                step.getRoutingRevision(),
+                step.getStepOrder(),
+                step.getStepOrderSub(),
+                step.getOperationCode()
+            );
+
+            // TFS-2093935-JMW-0007.15: Determine if update or insert
+            boolean isUpdate = false;
+            String finalTranstat = transtat;
+            GHostRouteOperationSteps outbound;
+
+            if (existing != null) {
+                // Duplicate found - check transtat logic
+                String existingTranstat = existing.getTranstat();
+
+                // JMW-0007.15: If existing='A' and new='U', update but keep transtat='A'
+                if ("A".equals(existingTranstat) && "U".equals(transtat)) {
+                    outbound = existing;  // Update existing record
+                    finalTranstat = "A";   // Keep transtat='A'
+                    isUpdate = true;
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.15: Found existing transtat='A', updating with new values but keeping transtat='A'"
+                    );
+                } else if ("U".equals(existingTranstat) && "U".equals(transtat)) {
+                    outbound = existing;  // Update existing record
+                    finalTranstat = "U";   // Keep transtat='U'
+                    isUpdate = true;
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.16: Found existing transtat='U', updating with new values but keeping transtat='U'"
+                    );
+                } else if ("A".equals(existingTranstat) && "D".equals(transtat)) {
+                    // JMW-0007.17: If existing='A' and new='D', DELETE the existing record
+                    gHostRouteOperationStepsDAO.delete(existing);
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.17: Found existing transtat='A' with new transtat='D', deleted existing outbound record"
+                    );
+                    continue;  // Skip to next step - do not insert/update
+                } else if ("U".equals(existingTranstat) && "D".equals(transtat)) {
+                    // JMW-0007.18: If existing='U' and new='D', update existing and set transtat='D'
+                    outbound = existing;  // Update existing record
+                    finalTranstat = "D";   // Change transtat to 'D'
+                    isUpdate = true;
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.18: Found existing transtat='U' with new transtat='D', updating existing record and setting transtat='D'"
+                    );
+                } else if ("E".equals(existingTranstat)) {
+                    // TFS-2093935-JMW-0007.19: If existing='E' (Error), update and set transtat='U'
+                    outbound = existing;  // Update existing record
+                    finalTranstat = "U";   // Always set to 'U' regardless of incoming transtat
+                    isUpdate = true;
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.19: Found existing transtat='E' with new transtat='" + transtat +
+                        "', updating existing record and setting transtat='U'"
+                    );
+                } else if ("C".equals(existingTranstat)) {
+                    // TFS-2093935-JMW-0007.20: If existing='C' (Complete), ignore and insert new record
+                    outbound = new GHostRouteOperationSteps();
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.20: Found existing transtat='C' (completed), ignoring and inserting new record with transtat='" + transtat + "'"
+                    );
+                } else {
+                    // For other combinations, insert new record
+                    outbound = new GHostRouteOperationSteps();
+                    java.util.logging.Logger.getLogger(getClass().getName()).info(
+                        "TFS-2093935-JMW-0007.15/16: Found existing transtat='" + existingTranstat +
+                        "', inserting new record with transtat='" + transtat + "'"
+                    );
+                }
+            } else {
+                // No duplicate - insert new record
+                outbound = new GHostRouteOperationSteps();
+            }
+
+            // Copy fields from GRouteOperationSteps to GHostRouteOperationSteps
+            outbound.setRouteCode(step.getRouteCode());
+            outbound.setOperationCode(step.getOperationCode());
+            outbound.setStepOrder(step.getStepOrder());
+            outbound.setAuditTrailRevision(step.getAuditTrailRevision());
+            outbound.setOperationHours(step.getOperationHours());
+            outbound.setBusinessUnit(step.getBusinessUnit());
+            outbound.setWorkCenter(step.getWorkCenter());
+            outbound.setDeptCode(step.getDeptCode());
+            outbound.setReworkType(step.getReworkType());
+            outbound.setPriorityOverrideType(step.getPriorityOverrideType());
+            outbound.setStepOrderDesc(step.getStepOrderDesc());
+            outbound.setHostItemid(step.getHostItemid());
+            outbound.setHostMrpType(step.getHostMrpType());
+            outbound.setHostOrganization(step.getHostOrganization());
+            outbound.setRouteNumber(step.getRouteNumber());
+            outbound.setStepOrderSub(step.getStepOrderSub());
+            outbound.setReworkStep(step.getReworkStep());
+            outbound.setRoutingSequenceId(step.getRoutingSequenceId());
+            outbound.setRoutingRevision(step.getRoutingRevision());
+
+            // Set fields not in source to null
+            outbound.setStepType(null);
+            outbound.setOperationType(null);
+            outbound.setLaborSubcontract(null);
+            outbound.setOperationReleaseStatus(null);
+            outbound.setProcessType(null);
+            outbound.setRunType(null);
+            outbound.setSetupHours(null);
+            outbound.setMoveHours(null);
+            outbound.setQueueHours(null);
+            outbound.setOverlapHours(null);
+            outbound.setRateSource(null);
+            outbound.setKeyResource(null);
+            outbound.setOrganization(null);
+            outbound.setOrgAbbrev(null);
+
+            // TFS-2093935-JMW-0007.15: Set audit fields and transtat
+            if (isUpdate) {
+                // Update existing record - preserve ENTRY_USER and ENTRY_DATE
+                outbound.setChangeUser(userInfo.getLoginId());
+                outbound.setChangeDate(dateUtils.getCurrentUTCDate());
+            } else {
+                // New record - set all audit fields
+                outbound.setEntryUser(userInfo.getLoginId());
+                outbound.setEntryDate(dateUtils.getCurrentUTCDate());
+                outbound.setChangeUser(userInfo.getLoginId());
+                outbound.setChangeDate(dateUtils.getCurrentUTCDate());
+            }
+            outbound.setTranstat(finalTranstat);  // Use computed transtat
+
+            // Save to outbound table
+            gHostRouteOperationStepsDAO.saveOrUpdate(outbound, !isUpdate);
+        }
+    }
+
 }

@@ -1,12 +1,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GdProgramToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/GdProgramToLoginDTO.model';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GdProgramToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginDTO.model';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProgramToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 
@@ -20,7 +21,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     currentSelectedRecord: GProgramCode;
     originalGridData: (GProgramCode) [];
     newRecord: boolean;
-    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
+    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +36,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
         this.buIndependent = false;
         
         this.menuAccessKey = 'MDfrmProgramToPlanAprovalRelation953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.programtoplanapprovalrelation", "PLAN_APPROVAL_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/programtoplanapprovalrelation", "PLAN_APPROVAL_RELATION");
         this.clear();
     }
 
@@ -152,7 +153,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             usingChildren: false,
             programCode: '',

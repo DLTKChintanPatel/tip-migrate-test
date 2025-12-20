@@ -1,4 +1,7 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 import { MdWorkOrderService } from "./mdWorkOrder.service";
@@ -14,21 +17,31 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import lodash from "lodash";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
 
 @Component({
     selector: 'md-work-order',
-    templateUrl: './mdWorkOrder.html'
+    templateUrl: './mdWorkOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        TipAuditTrailComponent,
+        TipNavigationBarComponent,
+        CapitalizeDirective
+    ]
 })
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    
+
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.domain.auditTrailComponent.componentSetter(element);
     }
-    constructor(public mdWorkOrderService: MdWorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('mdWorkOrder', domain, tipSharedService);
+    constructor(public mdWorkOrderService: MdWorkOrderService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('mdWorkOrder', domain, tipSharedService, router);
     }
 
-    
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
@@ -41,8 +54,6 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 
-
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -52,11 +63,11 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.domain.allAttachmentBarComponents = [];
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.domain.isBUOracleERPIntegrated = data;
-        }); 
+        });
         this.domain.screenIsViewOnly = false;
 
-        if (this.tipSharedService.uiRouter.globals.params.accessType) {
-            this.domain.accessType = this.tipSharedService.uiRouter.globals.params.accessType;
+        if (this.tipSharedService.navigationService.getCurrentParams().accessType) {
+            this.domain.accessType = this.tipSharedService.navigationService.getCurrentParams().accessType;
         }
 
         let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmWorkOrder953
@@ -69,7 +80,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //that's why if both the access is restricted, then redirect to the error state
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.tipSharedService.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+            this.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
         if (this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
@@ -81,22 +92,21 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //     this.domain.screenIsViewOnly = true;
         //     if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //         this.navigate(['error'], { "data": this.warningMessage });
         //     }
         // }
-       
+
     }
 
-
     navigateToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.wolist');
+        this.navigate(['/app/masterdata/mdworkorder/wolist']);
     }
 
     navigateToWorkOrderTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.workorder');
+        this.navigate(['/app/masterdata/mdworkorder/workorder']);
     }
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.wolist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.woquery'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/wolist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/woquery'){
             return true;
         }else{
             return false;
@@ -222,7 +232,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 this.domain.selectedListRow.partStdCost = null;
                 this.domain.selectedListRow.actualCost = null;
                 this.domain.selectedListRow.totalIncurredCost = null;
-                this.domain.selectedListRow.routeRev = null;
+                this.domain.selectedListRow.auditTrailRevision = null;
                 this.domain.selectedListRow.planNumber = null;
                 this.domain.selectedListRow.planRevision = null;
             }
@@ -379,7 +389,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                             this.domain.selectedListRow = {};
                             this.domain.setDeletionPerformed(true, reactivatedWorkOrder);
                             this.domain.dispatchEvent('RELOAD_WO_LIST');
-                            this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.wolist");
+                            this.navigate(['/app/masterdata/mdworkorder/wolist']);
                         }
                     });
                 }
@@ -411,5 +421,5 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 element.showAuditTrail("G", this.domain.selectedListRow.workOrder, this.domain.selectedListRow.businessUnit);
             })
     }
-    
+
 }

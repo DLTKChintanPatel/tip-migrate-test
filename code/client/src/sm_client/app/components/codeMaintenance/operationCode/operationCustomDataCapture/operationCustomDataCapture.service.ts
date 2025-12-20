@@ -1,22 +1,20 @@
-// LINT_TAG 93ADC85DE6384085E1AAC75F593505B4345B217A07D13B5EBD65B5E9A38EA880
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AddOperationCodeToPlanRequestDTO } from '../../../../common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
-import { CustomElementGetRequestDTO } from '../../../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { EnableCustomDataCaptureRequestDTO } from '../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
-import { FindCustomElementsRequestDTO } from '../../../../common/dataservice/dto/findCustomElementsRequestDTO.model';
-import { GetOperationTimeLapseRequestDTO } from '../../../../common/dataservice/dto/getOperationTimeLapseRequestDTO.model';
-import { OpCriteriaReqToolListRequestDTO } from '../../../../common/dataservice/dto/opCriteriaReqToolListRequestDTO.model';
-import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from '../../../../common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
-import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from '../../../../common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
-import { OperationCodeAuditTrailRequestDTO } from '../../../../common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
-import { RouteCodeTemplateListUpdateDTO } from '../../../../common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
-import { SaveOperationCodeDataRequestDTO } from '../../../../common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AddOperationCodeToPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
+import { GetOperationTimeLapseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getOperationTimeLapseRequestDTO.model';
+import { OpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/opCriteriaReqToolListRequestDTO.model';
+import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
+import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
+import { OperationCodeAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
+import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
+import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -272,8 +270,7 @@ export class OperationCustomDataCaptureService {
                 //     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
                 //     return cellvalue;
                 // },
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -319,8 +316,8 @@ export class OperationCustomDataCaptureService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang["ROUTE_REVISION"],
+                "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+                "caption":      lang["AUDIT_TRAIL_REVISION"],  // TFS-2506375: Updated caption from ROUTE_REVISION
                 "allowEditing": false
             },
             {
@@ -398,9 +395,7 @@ export class OperationCustomDataCaptureService {
                     return cellvalue;
                 },
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 
@@ -442,8 +437,8 @@ export class OperationCustomDataCaptureService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang["ROUTE_REVISION"],
+                "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+                "caption":      lang["AUDIT_TRAIL_REVISION"],  // TFS-2506375: Updated caption from ROUTE_REVISION
                 "allowEditing": false
             },
             {
@@ -527,9 +522,7 @@ export class OperationCustomDataCaptureService {
                     return cellvalue;
                 },
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 
@@ -685,7 +678,6 @@ export class OperationCustomDataCaptureService {
     findCustomElement(params : FindCustomElementsRequestDTO) {
         return this.angularDataService.findCustomElement(params);
     };
-    
 
     getAllCustomElements ( params : CustomElementGetRequestDTO) {
         return this.angularDataService.getAllCustomElements( params ).pipe( map(response => response.body ));
@@ -700,5 +692,4 @@ export class OperationCustomDataCaptureService {
     }
    
 }
-
 

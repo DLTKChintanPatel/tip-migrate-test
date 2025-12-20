@@ -1,30 +1,35 @@
-import { TipDownloadFileModule } from './../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component'
-import { UIRouterModule } from '@uirouter/angular';
-import { tcmWorkOrderRelationState } from './tcmWorkOrderRelation.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../../services/module-access.guard';
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from '@angular/forms';
 import { TcmWorkOrderRelationListModule } from "./tcmWorkOrderRelationList/tcmWorkOrderRelationList.module";
-import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipDownloadFileModule,
         WorkOrderFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                tcmWorkOrderRelationState
-            ]
-        }),
-        TcmWorkOrderRelationListModule
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
+        TcmWorkOrderRelationListModule,
     ],
-    declarations: [TcmWorkOrderRelationComponent],
-    
 })
 class TcmWorkOrderRelationModule { }
 export { TcmWorkOrderRelationModule };

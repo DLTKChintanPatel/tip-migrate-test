@@ -988,20 +988,74 @@ public class SupplierMasterService {
             response.setMessage( "INVALID_SUBTIER_SUPPLIER" );
             return response;
         }
-        
-        SubtierSupplierListResponseDTO currentList = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
-        for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
-            if(temp.getgVendorPk() == subvend.getGVendorPk()){
-                return currentList;
+
+        // Validate subtier's site code if provided
+        if ( req.getNewSubtierSiteCode() != null && !req.getNewSubtierSiteCode().isEmpty() ) {
+            GVendorSites subtierSiteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getNewSubtierSiteCode(), req.getNewSubtierNumber() );
+            if ( subtierSiteInfo == null ) {
+                logger.log( Level.DEBUG, "addSubtierSupplier: subtier site code not found for supplier" );
+                response.setMessage( "INVALID_SUBTIER_SITE_CODE" );
+                return response;
+            }
+            logger.log( Level.DEBUG, "addSubtierSupplier: validated subtier site code: " + req.getNewSubtierSiteCode() );
+        }
+
+        // Prevent circular reference (supplier adding itself as subtier)
+        if (req.getSupplierNumber().equals(req.getNewSubtierNumber())) {
+            // Check if same site code or both null
+            if ((req.getSiteCode() == null && req.getNewSubtierSiteCode() == null) ||
+                (req.getSiteCode() != null && req.getSiteCode().equals(req.getNewSubtierSiteCode()))) {
+                logger.log(Level.DEBUG, "addSubtierSupplier: circular reference detected - cannot add supplier as its own subtier");
+                response.setMessage("CIRCULAR_REFERENCE_NOT_ALLOWED");
+                return response;
             }
         }
-        
-        // get site pk
+
+        // Check for existing link - same supplier and site code combination
+        SubtierSupplierListResponseDTO currentList = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
+        if ( req.getNewSubtierSiteCode() != null && !req.getNewSubtierSiteCode().isEmpty() ) {
+            // Check if this specific site code already exists
+            for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
+                if(temp.getgVendorPk() == subvend.getGVendorPk()
+                   && temp.getSiteCode() != null
+                   && temp.getSiteCode().equals(req.getNewSubtierSiteCode())){
+                    logger.log( Level.DEBUG, "addSubtierSupplier: subtier with this site code already exists" );
+                    response.setMessage( "SUBTIER_ALREADY_EXISTS" );
+                    return response;
+                }
+            }
+        } else {
+            // No site code provided, check if supplier already exists with null site code
+            for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
+                if(temp.getgVendorPk() == subvend.getGVendorPk() && temp.getSiteCode() == null){
+                    logger.log( Level.DEBUG, "addSubtierSupplier: subtier already exists" );
+                    response.setMessage( "SUBTIER_ALREADY_EXISTS" );
+                    return response;
+                }
+            }
+        }
+
+        // get parent site pk
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
-        // insert site xref
-        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
+
+        // insert site xref - wrap in try-catch to handle duplicate key constraint violations
+        GVendorSubtiers link = null;
+        try {
+            link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), req.getNewSubtierSiteCode(), latestSupplierRevision );
+        } catch (Exception e) {
+            // Check if it's a duplicate key constraint violation
+            if (e.getMessage() != null && e.getMessage().contains("duplicate key")) {
+                logger.log( Level.DEBUG, "addSubtierSupplier: duplicate key constraint - subtier already exists" );
+                response.setMessage( "SUBTIER_ALREADY_EXISTS" );
+                return response;
+            }
+            // For other exceptions, log and return generic error
+            logger.log( Level.ERROR, "addSubtierSupplier: error creating subtier link", e );
+            response.setMessage( "SUBTIER_CREATE_FAILED" );
+            return response;
+        }
 
         if ( link == null ) {
             response.setMessage( "SUBTIER_CREATE_FAILED" );
@@ -1021,7 +1075,7 @@ public class SupplierMasterService {
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
-        boolean success = gVendorSubtierDAO.DeleteSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
+        boolean success = gVendorSubtierDAO.DeleteSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), req.getDelSubtierSiteCode(), latestSupplierRevision );
 
         if ( !success ) {
             response.setMessage( "SUBTIER_DELETE_FAILED" );
@@ -2530,6 +2584,31 @@ public class SupplierMasterService {
             GVendor gVendor = null;
             gVendor = gVendorDAO.getGVendor( req.getVnumber(),
                     req.getBusinessUnit() );
+
+            // Check if siteCode is populated and apply status logic
+            if ( gVendor != null && !isNullorEmpty(req.getSiteCode()) ) {
+                SupplierBySiteCodeDTO suppLierSiteCodeInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+                if (suppLierSiteCodeInfo != null) {
+                    Object[] statusResult = gVendorDAO.getStatusChangeBySiteCode(
+                        req.getVnumber(),
+                        req.getBusinessUnit(),
+                        req.getSiteCode(),
+                        suppLierSiteCodeInfo.getActivateSupplierBySiteCode()
+                    );
+
+                    // Update mrp_status and supplier_status if new_status is found
+                    if (statusResult != null) {
+                        String supplierStatus = (String) statusResult[0];
+                        String newStatus = (String) statusResult[1];
+
+                        if (newStatus != null || supplierStatus != null) {
+                            gVendor.setSupplierStatus(supplierStatus);
+                            gVendor.setVStatus(newStatus);
+                        }
+                    }
+                }
+            }
+
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties( gVendor, response, excludedProperties_ );
             response.setIsVendorSubtier( gVendorSubtiersDAO.checkIfVendorIsSubtier( gVendor ) );

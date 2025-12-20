@@ -1,9 +1,10 @@
-// LINT_TAG 3A905150AFC8E003075CC3CDA34C4C7CBAE9CE6C2C202C364AA404C25D0257D4
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import dxTreeList from 'devextreme/ui/tree_list';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
@@ -29,10 +30,20 @@ import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOu
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
 import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-out-transaction',
     templateUrl: './checkOutTransaction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent,
+        AssetNumberFindFormComponent
+    ],
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -52,8 +63,8 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.assetNumberFindFormComponent.componentSetter(element);
     }
 
-    constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService);
+    constructor(public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('checkOutTransaction', checkOutTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -83,8 +94,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.focusId('checkOutTransactionRequestEmployee');
         this.getAssetStatusList();
     }
-
-    
 
     getGtType(): void {
         let params: GtTypeGetRequestDTO = {
@@ -279,12 +288,12 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

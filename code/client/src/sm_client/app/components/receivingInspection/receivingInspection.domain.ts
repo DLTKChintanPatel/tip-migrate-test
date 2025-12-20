@@ -3,44 +3,46 @@ import { Injectable } from '@angular/core';
 import lodash from 'lodash';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
-import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
-import { RiFirstArticle } from '../../common/dataservice/domain/riFirstArticle.model';
-import { RiFirstArticleTransact } from '../../common/dataservice/domain/riFirstArticleTransact.model';
-import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
-import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
-import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
-import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartFamilyFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
+import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
+import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
+import { RIIdentificationRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRecordDTO.model';
+import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
-import { LinkedNcDTO } from '../../common/dataservice/dto/linkedNcDTO.model';
+import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
 import { RISkipLot } from './receivingInspectionModals/RISkipLot/RISkipLot.component';
 import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
-import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 import { RiPwadmin } from '../../common/dataservice/domain/riPwadmin.model';
 import { UserData } from '../../common/user/user';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
-export type ReceivingInspectionDomainEventTypes = 
-"CUSTOM_DATE_TIME_MODIFIED" 
-| "RECEIVING_INSPECTION_RECORD_CHANGED" 
-| "SAVE_RECEIVING_INSPECTION_CHANGES" 
-| "CANCEL_RECEIVING_INSPECTION_CHANGES" 
-| "RELOAD_PREVIEW_CRITERIA_TAB" 
+export type ReceivingInspectionDomainEventTypes =
+"CUSTOM_DATE_TIME_MODIFIED"
+| "RECEIVING_INSPECTION_RECORD_CHANGED"
+| "SAVE_RECEIVING_INSPECTION_CHANGES"
+| "CANCEL_RECEIVING_INSPECTION_CHANGES"
+| "RELOAD_PREVIEW_CRITERIA_TAB"
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
 | "RELOAD_CRITERIA_TAB"
@@ -68,6 +70,10 @@ export interface keyDataType extends RiTransactDTO{
 export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     beginningSn?: string;
     configCreated?: string;
+}
+
+export interface SkipLotModalResultType {
+    action: 'cancel' | 'continue' | 'skip' | 'none';
 }
 
 @Injectable({
@@ -168,7 +174,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     selectedCriteria: RICriteriaRecordDTO;
     riIdentRec: RIIdentificationRecordDTO;
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
-    previewCriteria: boolean; 
+    previewCriteria: boolean;
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
@@ -181,6 +187,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     previewCriteriaLoaded: boolean;
+    findFormLoaded: any;
+    skipLotModalResolve: ((value: SkipLotModalResultType) => void) | null;
 
     constructor() {
         super();
@@ -284,6 +292,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
         this.isPendingInitialization = false;
+        this.findFormLoaded = {};
+        this.skipLotModalResolve = null;
     }
 
     clearQueryCheckBoxData() {
@@ -321,7 +331,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        
+
         // Handle both active initialization and pending initialization
         this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
         console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
@@ -359,12 +369,12 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
             this.isScreenReadOnly = false;
         }
         else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-           
+
             this.isScreenReadOnly = false;
             //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
             this.recordIsEdited = value;
             // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
-                
+
             // } else {
             //     this.recordIsEdited = value;
             // }
@@ -373,7 +383,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
             this.recordIsEdited = value;
         }
     }
-    
+
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
     }
@@ -390,7 +400,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.currentSelectedKeyDataIndex;
     }
 
-    setCurrentKeyDataGridResult(data): void{    
+    setCurrentKeyDataGridResult(data): void{
         this.currentKeyDataResults= data;
     }
 
@@ -417,7 +427,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     getselectedCriteriaIndex() {
         return this.selectedCriteriaIndex;
     }
-  
+
     setCurrentRiCriteriaGridDataList(currentCriteriaGridData: RICriteriaRecordDTO[]) {
         this.RICriteriaListData = currentCriteriaGridData;
     }
@@ -445,7 +455,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     setCurrentRiTraceableResultList(currentRiTraceableResultList: RiTransactDTO[]) {
         this.currentRITraceableResultList = currentRiTraceableResultList;
     }
-    
+
     getcurrentRiTraceableResultRecord() {
         return this.currentRiTraceableResultRecord;
     }

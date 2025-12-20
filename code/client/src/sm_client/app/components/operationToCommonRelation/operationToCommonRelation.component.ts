@@ -1,28 +1,36 @@
-// LINT_TAG 96EA02BF8DE7C10D7CB71DA5A9FC1F8D59442761C498CD4B0F3BAAD5F585B017
 'use strict';
 import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
+import { RouterModule, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {OperationToCommonRelationService} from "./operationToCommonRelation.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
+import { NavigationService } from '../../services/navigation.service';
 
 @Component({
     selector: 'operation-to-common-relation',
-    templateUrl: './operationToCommonRelation.html'
+    templateUrl: './operationToCommonRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 export class OperationToCommonRelation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 
     angularDataService: AngularDataService;
     operationToCommonRelationService: OperationToCommonRelationService;
     domain: OperationToCommonRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     operationToCommmonRelationService: OperationToCommonRelationService;
     tipSharedService: TipSharedService;
 
-    constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService ) {
-        super( 'operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationToCommonRelationDomain, tipSharedService);
+    constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService, router: Router ) {
+        super('operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationToCommonRelationDomain, tipSharedService, router);
         this.domain = operationToCommonRelationDomain;
         this.operationToCommmonRelationService = operationToCommonRelationService;
         super.activate();
@@ -91,8 +99,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     }
 
     navToRelTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.operationtocommonrelation.operationtocommoncriteria', {});
+        this.navigate(['/app/operationtocommonrelation/operationtocommoncriteria'], {});
     }
-
 
 }

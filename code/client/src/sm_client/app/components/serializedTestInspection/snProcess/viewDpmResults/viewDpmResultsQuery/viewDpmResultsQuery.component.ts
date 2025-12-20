@@ -1,17 +1,15 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import $log from 'hlog'
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
-import { ViewDpmResultsQueryService } from './viewDpmResultsQuery.service';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { ViewDpmResultsQueryService } from './viewDpmResultsQuery.service';
 import {ViewDpmResultsDomain} from '../viewDpmResults.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
@@ -19,18 +17,33 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ViewDPMResultsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewDPMResultsQueryRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'view-dpm-results-query',
-	templateUrl: './viewDpmResultsQuery.html'
-  })
+	templateUrl: './viewDpmResultsQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        GenericCodeMaintenanceQueryComponent,
+        PartNumberFindFormComponent,
+        PartGroupFindFormComponent,
+        OperationFindFormComponent
+    ]
+})
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     partNumberMRUValues: string[];
     lookupParams: any;
 
@@ -51,20 +64,23 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.partNumberFindForm.componentSetter(element);
     }
 
-    constructor(viewDpmResultsQueryService: ViewDpmResultsQueryService, 
-            viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
-        
+    constructor(viewDpmResultsQueryService: ViewDpmResultsQueryService,
+            viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResultsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService, router);
+
         this.viewDpmResultsQueryService = viewDpmResultsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = viewDpmResultsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
 
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmViewDPMResults5?.accessType;
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+
+        // Initialize lookupParams to prevent undefined errors
+        this.lookupParams = {};
     }
 
     ngOnInit(): void {
@@ -72,7 +88,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
 
         var self = this; 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("viewDpmResultsQuery tip:logout");
+            // TODO: Fix hlog usage - $log.info("viewDpmResultsQuery tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -171,7 +187,5 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             this.domain.queryData.operationCode = selectedRows[0].operationCode;
         }
     }
-
-
 
 }

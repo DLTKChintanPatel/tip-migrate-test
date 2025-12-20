@@ -1,12 +1,11 @@
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
-import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
-import CustomStore from "devextreme/data/custom_store"
+import CustomStore from "devextreme/data/custom_store";
 import dxSelectBox from "devextreme/ui/select_box";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import lodash from 'lodash'
+import * as lodash from 'lodash';
 import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -193,8 +192,7 @@ export class TipDxListHelper {
             },
             "addRowButton",
             "exportButton",
-            "columnChooserButton",
-        ];
+            "columnChooserButton"];
         return {
             items: toolbar
         }
@@ -235,7 +233,7 @@ export class TipDxListHelper {
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk && !this.selectedLayoutConfig.canEdit && this.configList.length > 0) {
-            $log.warn('You can not delete this public config.');
+            // TODO: Fix hlog usage - $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             showModal('#' + this.container + 'Warn');
             return;
@@ -435,12 +433,14 @@ export class TipDxListHelper {
             return;
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
+        //Trim the configuration name before saving to avoid whitespace issues
+        let trimmedConfigName = this.selectedLayoutConfig.configName.trim();
         //Save the settings in database
-        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
+        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, trimmedConfigName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
             .subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {
-                    "configName":      this.selectedLayoutConfig.configName,
+                    "configName":      trimmedConfigName,
                     "gUserSettingsPk": result.gUserSettingsPk,
                     "isPublic":        this.selectedLayoutConfig.isPublic,
                     "ldata":           gridSetting,
@@ -462,7 +462,7 @@ export class TipDxListHelper {
                 if (!found) {
                     this.configList.push({
                         "value": this.selectedLayoutConfig.configPk,
-                        "text":  this.selectedLayoutConfig.configName
+                        "text":  trimmedConfigName
                     });
                 }
                 if (!found || confirm) {
@@ -474,7 +474,6 @@ export class TipDxListHelper {
             }
         });
     }
-    
 
     static getColumnIndex ( columns, dataIndex ) {
         for ( let i = 0; i < columns.length; i++ ) {

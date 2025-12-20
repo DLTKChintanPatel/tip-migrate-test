@@ -1,32 +1,36 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { processToCommonCriteriaState } from './processToCommonCriteria.state';
-import { ProcessToCommonCriteria } from './processToCommonCriteria.component';
-import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DxTextBoxModule } from 'devextreme-angular';
-import { CommonCriteriaFindFormModule } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
-import { WarehouseFindFormModule } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
+import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
 import { FormsModule } from "@angular/forms";
-import { CommonModule } from "@angular/common";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    CommonCriteriaFindFormModule,
-    WarehouseFindFormModule,
-    DxTextBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        processToCommonCriteriaState
-      ]
-    }),
-  ],
-  declarations: [ProcessToCommonCriteria]
+    imports: [
+        GridModule,
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        CommonCriteriaFindFormModule,
+        WarehouseFindFormModule,
+        DxTextBoxModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class ProcessToCommonCriteriaModule { }
-
-export { ProcessToCommonCriteriaModule };
+export class ProcesstocommoncriteriaModule {}

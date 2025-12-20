@@ -1,26 +1,43 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import $log from 'hlog';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
-import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
+import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-work-order-find-form',
-  templateUrl: './workOrderFindForm.html'
+  templateUrl: './workOrderFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 
 export class WorkOrderFindFormComponent implements AfterViewInit {
@@ -60,7 +77,6 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     woFindFormCustomStore: CustomStore;
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "workOrder";
-    
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -168,7 +184,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             },
             {
                 alignment: 'center',
-                dataField: 'templateRouteCodeUsed',
+                dataField: 'templateRouterCodeUsed',
                 caption:   this.lang.ROUTE_TEMPLATE
             },
             {
@@ -303,7 +319,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             woPriority:                this.findFormData.woPriority,
             woOffset:                  this.findFormData.woOffset,
             workSupervisor:            this.findFormData.workSupervisor,
-            templateRouteCodeUsed:     this.findFormData.templateRouteCodeUsed,
+            templateRouteCodeUsed:     this.findFormData.templateRouterCodeUsed,
             templateRouteRevUsed:      this.findFormData.templateRouteRevUsed,
             routeType:                 this.findFormData.routeType,
             traceMethod:               this.traceMethod,
@@ -323,7 +339,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             fromScreen:                this.fromScreen,
             routeNumber:               this.findFormData.routeNumber,
             supplierSiteCodeMap:       this.userData.supplierSiteCodeMap,
-            exportingData:             this.isExporting
+            exportingData:             this.isExporting,
+            requiresSerial:            this.findFormData.requiresSerial
         };
 
         return params;
@@ -333,7 +350,6 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(this.FIND_FORM_GRID_ROW_KEY, params, (params) => this.performWorkOrderQuery(params));
             return customStore;
     }
-
 
     performWorkOrderQuery(params: SfeFindWorkOrderListRequestDTO) {
         // The filter handling is already done by the GridHelper.replaceFilterSelectors method
@@ -379,7 +395,6 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         });
 
     }
-    
 
     clickWorkOrderOkFunction() {
         let selectedRecord = this.multiSelect? this.findFormGridComponent.getSelectedRows() : this.findFormGridComponent.getSelectedRows()[0];
@@ -424,8 +439,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             {id: 'P', name: this.lang.PRIMARY},
             {id: 'S', name: this.lang.STANDARD},
             {id: 'R', name: this.lang.REWORK},
-            {id: 'O', name: this.lang.OTHER},
-        ];
+            {id: 'O', name: this.lang.OTHER}
+    ];
 
         this.toggleBtn = this.lang.CLEAR;
         this.findFormData = {...findFormParams};
@@ -521,7 +536,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     }
 
     setup ( forcedPartNumber, traceMethod ) {
-        $log.info( "workOrderFindForm setup" );
+        // TODO: Fix hlog usage - $log.info( "workOrderFindForm setup" );
 
         this.forcedPartNumber = forcedPartNumber ? forcedPartNumber : "";
         this.traceMethod = traceMethod ? traceMethod : "";
@@ -531,12 +546,10 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         this.clearFields();
     }
 
-   
     isOkDisable() {
         return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
-    
-    
+
 }
 
 // Used for getWorkOrderTypeList()
@@ -570,7 +583,7 @@ type FindFormDataType = {
     woPriority?: number;
     woOffset?: number;
     workSupervisor?: string;
-    templateRouteCodeUsed?: string;
+    templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
     routeType?: string;
     traceMethod?: string;
@@ -588,6 +601,7 @@ type FindFormDataType = {
     hostOrganization?: string;
     parametersNeedToBeChecked?: string[];
     routeNumber?: number;
+    requiresSerial?: boolean;
 
     // NOT BEING SET
     disableRouteNumber?: boolean;
@@ -599,4 +613,4 @@ type FindFormDataType = {
 }
 
 export type WorkOrderFindFormListEvent = SfeWorkOrderDTO[];
-export type WorkOrderFindFormEvent = SfeWorkOrderDTO;
+export type WorkOrderFindFormEvent = SfeWorkOrderDTO;// Missing CommonModule export

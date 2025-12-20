@@ -1,20 +1,24 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
-import  $log from 'hlog';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { WOQueryService } from "./woQuery.service";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
@@ -22,13 +26,33 @@ import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/w
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
-
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'work-order-query',
-    templateUrl: './woQuery.html'
-})
+    templateUrl: './woQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        CustomerFindFormComponent,
+        RouteCodeFindFormComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -91,8 +115,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderQuery', domain, tipSharedService);
+    constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('workOrderQuery', domain, tipSharedService, router);
         
     }
     ngOnInit(): void {
@@ -105,12 +129,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     onConstructor(): void {
 
-        if (this.domain.queryData && this.domain.queryData != null) {
+        if (this.domain.userData && this.domain.userData != null) {
             //blank for now
         } else {
             this.initMiscProperties();
         }
-
 
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
@@ -119,7 +142,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
 
-        let module = this.tipSharedService.uiRouter.globals.params.module;
+        let module = this.tipSharedService.navigationService.getCurrentParams().module;
         if (module == "sfeWoPriority" || this.appDomain.currentScreenName === "Work Order Priority") {
             this.domain.fromSfeWoPriorty = true;
             this.domain.screenIsViewOnly = true;
@@ -148,9 +171,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             this.domain.isReadOnlyFromSfeWoPriority = true;
         }
 
-
-        if (this.domain.queryData && this.domain.queryData != null) {
-            this.dataObject = this.domain.queryData;
+        if (this.domain.userData && this.domain.userData != null) {
+            this.dataObject = this.domain.userData;
         } else {
             this.loadPreQueryData();
         }
@@ -158,10 +180,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.initializeWorkOrderStatuseLists();
         this.initiateWorkOrderStatusList();
 
-   
     }
 
-    
     initializeWorkOrderStatuseLists(): void {
         this.workOrderStatusList = [
             {
@@ -183,7 +203,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         ];
 
     }
-
 
     initMiscProperties(): void {
         this.dataObject = {};
@@ -218,7 +237,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
                         }
                         this.domain.gWarehouseList = gWarehouseList;
                     }
-                    this.domain.queryData = this.dataObject;
+                    this.domain.userData = this.dataObject;
                 }
             });
     }
@@ -260,13 +279,13 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             this.angularDataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
         this.dataObject.mdWOStatus = this.selectedWOStatusList.length > 0 ? this.selectedWOStatusList : [];
-        this.domain.queryData = this.dataObject;
+        this.domain.userData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
         this.domain.selectedListRow = {};
         let params: WorkOrderQueryRequestDTO = this.setBaseParams();
         this.domain.query = params;
-        this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.wolist");
+        this.navigate(['/app/masterdata/mdworkorder/wolist']);
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
     
@@ -356,7 +375,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow: RouteCodeFindFormEvent): void {
-        this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow[0].routeCode;
+        //this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow[0].routeCode;
+        this.dataObject.mdTemplateRouteCodeUsed = routeCodeSelectedRow[0].routeCode;
     }
 
     openLoginFindForm(): void {
@@ -429,13 +449,14 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             "partStdCost":             this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
             "actualCost":              this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
             "totalIncurredCost":       this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
-            "templateRouteCodeUsed":   this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
+            //"templateRouteCodeUsed":   this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteCodeUsed":   this.dataObject.mdTemplateRouteCodeUsed ? this.dataObject.mdTemplateRouteCodeUsed : null,
             "templateRouteRevUsed":    this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.dataObject.mdRoutingNum ? this.dataObject.mdRoutingNum : null,
-            "mrpRouteRev":             this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
+            "routingRevision":         this.dataObject.mdRoutingRev ? this.dataObject.mdRoutingRev : null,  // TFS-2506375: Renamed from mrpRouteRev
             "routeReleased":           this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' : this.dataObject.routingReleased),
             "routingFromHost":         this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' : this.dataObject.fromHost),
-            "woRoutingTemplate":       this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
+            "workOrderTemplateUsed":   this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,  // TFS-2506375: Renamed from woRoutingTemplate
             "woRoutingTemplateRev":    this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
             "routeType":               this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
             'planNumber':              this.dataObject.planNumber,
@@ -489,10 +510,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdPartStandardCost = null;
         this.dataObject.mdActualCost = null;
         this.dataObject.mdTotalIncurCost = null;
-        this.dataObject.mdRoutingTemplateUsed = "";
+        //this.dataObject.mdRoutingTemplateUsed = "";
+        this.dataObject.mdTemplateRouteCodeUsed = "";
         this.dataObject.mdRoutingTemplateRev = null;
         this.dataObject.mdRoutingNum = null;
-        this.dataObject.mdMRPRev = "";
+        this.dataObject.mdRoutingRev = "";
         this.dataObject.routingReleased = undefined;
         this.dataObject.fromHost = undefined;
         this.dataObject.mdWOTemplateUsed = "";
@@ -544,10 +566,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
 }
 
-
 type WoStatusType = {
     key: string,
     display: string;
 }
-
 

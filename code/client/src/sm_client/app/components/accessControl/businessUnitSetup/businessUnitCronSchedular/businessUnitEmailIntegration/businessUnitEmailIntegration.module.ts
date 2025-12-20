@@ -1,14 +1,17 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { BusinessUnitEmailIntegrationComponent } from "./businessUnitEmailIntergration.component";
-import { businessUnitEmailIntegrationState } from "./businessUnitEmailIntergration.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { EmailIntegrationEscalationModule } from "./emailIntegrationEscalation/emailIntegrationEscalation.module";
 import { EmailIntegrationEventViewerModule } from "./emailIntegrationEventViewer/emailIntegrationEventViewer.module";
-import { EmailIntegrationSmtpConfigurationModule } from "./emailntegrationSmtpConfiguration/emailntegrationSmtpConfiguration.module";
-
-
+import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.module';
 
 @NgModule({
     imports: [
@@ -17,12 +20,12 @@ import { EmailIntegrationSmtpConfigurationModule } from "./emailntegrationSmtpCo
         EmailIntegrationEscalationModule,
         EmailIntegrationEventViewerModule,
         EmailIntegrationSmtpConfigurationModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitEmailIntegrationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
-    declarations: [ BusinessUnitEmailIntegrationComponent ]
 })
 export class BusinessUnitEmailIntegrationModule {};

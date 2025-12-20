@@ -45,7 +45,6 @@ export interface CalineCaCo extends DomainBase {
     correctiveActionDescription?: string;
     preventiveActionDescription?: string;
 
-    
     containImplemented?: string;
     containPerformedBy?: string;
     dateContainComplete?: string;

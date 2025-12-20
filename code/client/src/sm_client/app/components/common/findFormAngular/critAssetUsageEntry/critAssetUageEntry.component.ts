@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import $log from 'hlog';
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -11,9 +12,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
@@ -21,10 +22,18 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'crit-asset-usage-entry',
   templateUrl: './critAssetUsageEntry.component.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        AssetNumberFindFormComponent
+    ]
 })
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: any;
@@ -33,7 +42,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() selectedCriteria: any;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     tipSharedService: TipSharedService;
     critAssetUsageEntryService: CritAssetUsageEntryService
     name: string;
@@ -85,11 +94,11 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetNumberFindForm.componentSetter(e);
     }
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter,
-        tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
-        super('assetUsageEntry', angularDataService, uiRouter, null, tipSharedService);
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService,
+        tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService, router: Router) {
+        super('assetUsageEntry', angularDataService, navigationService, null, tipSharedService, router);
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.critAssetUsageEntryService = critAssetUsageEntryService;
@@ -150,11 +159,11 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.setAssetRecordedAndListingData();
     }
 
-    getAllRequiredAssets() { 
+    getAllRequiredAssets() {
         let params: RiCriteriaMultiReqToolListRequestDTO = {
-            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ 
-                ['critSn']: crit.critSn, 
-                ['critCode']: crit.critCode, 
+            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({
+                ['critSn']: crit.critSn,
+                ['critCode']: crit.critCode,
                 ['critRev']: crit.critRev,
                 ['critType']: crit.critType
             })),
@@ -263,7 +272,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.validateAndSaveToolNumberEntry().then(() => {
                 this.reqToolSatisfied();
             });
-            
+
         }
     }
 
@@ -337,7 +346,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             }
         }));
     }
-
 
     saveToolNumEntered(defaultAll) {
        return this.saveToolNumUsage(defaultAll).then(() => {

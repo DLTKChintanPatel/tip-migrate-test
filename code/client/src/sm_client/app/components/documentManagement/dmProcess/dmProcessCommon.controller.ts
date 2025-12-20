@@ -1,10 +1,11 @@
 import $log from 'hlog';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { DmProcessService } from "./dmProcess.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { DmRecordGetResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetResponseDTO.model";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
@@ -19,7 +20,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../co
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import lodash from "lodash";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
 import { DmCustomData } from "src/sm_client/app/common/dataservice/domain/dmCustomData.model";
 import { frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -30,18 +31,18 @@ import { NcCustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
 import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
-import { LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { getRestrictSupplierParamInfoObj, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
-import { isNullOrUndefined } from '../../../utils/objectUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export type AttachmentUploadDTO = {
     "file"?: File,
@@ -49,7 +50,7 @@ export type AttachmentUploadDTO = {
     "documentStoredAs"?: DocumentStoredAsType,
     "businessUnit"?: string,
     "document"?: string,
-    "docAuthor"?: string, 
+    "docAuthor"?: string,
     "owner"?: string,
     "autoFillTitle"?: boolean,
     "autoSaveDoc"?: boolean,
@@ -61,7 +62,6 @@ export type AttachmentUploadDTO = {
 export interface ExtendedDmData extends DmRecordGetResponseDTO {
     attachedDocuments?: AttachmentUploadDTO[];
 }
-
 
 export type DocumentStoredAsType = "P" | "S";
 
@@ -85,17 +85,16 @@ export class DmProcessCommonController extends BaseComponentController {
     screenIsViewOnly: boolean;
     isRecordLockProcessing: boolean = false;
 
-    constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
-            public dmProcessService: DmProcessService, public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
+    constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
 	    if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    
+        }
         this.notificationService = notificationService;
-    } 
+    }
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -664,10 +663,10 @@ export class DmProcessCommonController extends BaseComponentController {
             this.domain.isFetchingDmRecord = true;
             return firstValueFrom(this.dmProcessService.getDmRecord(request))
                 .then(data => {
-                    this.domain.isFetchingDmRecord = false; 
+                    this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
-                        this.uiRouter.stateService.go('app.dashboard');
+                        this.navigate(['/app/dashboard']);
                         return;
                     } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
                         if (data.messageType === 'INFO') {
@@ -678,10 +677,10 @@ export class DmProcessCommonController extends BaseComponentController {
                         }
                         self.domain.setDmData(data);
                         if (nav) {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                            this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument']);
                         }
                         if (this.goToApprovals) {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                            this.navigate(['/app/documentmanagement/dmprocess/dmapprovals']);
                         } else {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         }
@@ -691,14 +690,14 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
-            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
-        } 
+            this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument']);
+        }
         return Promise.resolve();
     }
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -750,7 +749,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     hasTypeEditAccess(): boolean {
-        const isNewDocument = !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmRecordPk;   
+        const isNewDocument = !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmRecordPk;
         return this.domain.dmData.dmType && (this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode) || isNewDocument);
     }
 
@@ -880,7 +879,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
                     }
-                    
+
                     this.focusId = errors[i].fieldName;
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
@@ -1111,7 +1110,7 @@ export class DmProcessCommonController extends BaseComponentController {
     resetEditFlags() {
         this.domain.saveDataDisable = true;
     }
-    
+
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -1206,6 +1205,35 @@ export class DmProcessCommonController extends BaseComponentController {
 
     setScreenReadOnly() {
         this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("DM hasUnsavedChanges called - saveDataDisable:", this.domain.saveDataDisable);
+
+        // If save button is enabled, it means there are unsaved changes
+        if (!this.domain.saveDataDisable) {
+            $log.info("DM has unsaved changes - save button is enabled");
+            return true;
+        }
+
+        // Check if data has been modified by comparing with copy
+        if (this.domain.dmData && this.domain.copyDmData) {
+            const hasDataChanges = !lodash.isEqual(this.domain.dmData, this.domain.copyDmData);
+            $log.info("DM data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("DM form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking DM records on confirmed exit");
+        if (this.domain.dmData?.dmRecord?.dmsn && this.domain.lockedDmsn !== 0) {
+            this.unlockDocument(true);
+        }
     }
 }
 

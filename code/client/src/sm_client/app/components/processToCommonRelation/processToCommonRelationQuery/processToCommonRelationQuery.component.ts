@@ -1,46 +1,48 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
 import { ProcessToCommonRelationQueryService } from './processToCommonRelationQuery.service';
 import {ProcessToCommonRelationDomain} from '../processToCommonRelation.domain';
 import { GetProcessCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getProcessCodesRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'process-to-common-relation-query',
-	templateUrl: './processToCommonRelationQuery.html'
-  })
-export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './processToCommonRelationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class ProcessToCommonRelationQuery extends BaseComponentController {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("processToCommonRelationQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService,
+        messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("processToCommonRelationQuery", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService, router);
         
         this.processToCommonRelationQueryService = processToCommonRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = processToCommonRelationDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
 
+   
     ngOnInit(): void {
         super.onInit();
     }

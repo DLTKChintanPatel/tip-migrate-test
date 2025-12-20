@@ -1,11 +1,10 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { DefectFactoryRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
-import { DefectFactoryRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
-import { DefectListRequestDTO } from '../../../../../../common/dataservice/dto/defectListRequestDTO.model';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
+import { DefectFactoryRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
+import { DefectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectListRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -52,13 +51,12 @@ export class DefectToFactoryRelationFactoryCodeService {
                     {
                         "type":    "required",
                         "message": lang["ENTER_VALID_FACTORY_CODE"]
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'factoryDesc' ? 'factoryDesc' : null,
+                "dataField":    'factoryDesc',
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -66,7 +64,7 @@ export class DefectToFactoryRelationFactoryCodeService {
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -74,7 +72,7 @@ export class DefectToFactoryRelationFactoryCodeService {
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -94,8 +92,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ]
+            }]
         return columns;
     }
 }

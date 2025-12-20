@@ -1,27 +1,34 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import $log from "hlog";
 import {ItemMasterSnControlService} from "./itemMasterSnControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {
-    PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import lodash from "lodash";
-import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
-import {
-    GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import * as lodash from 'lodash';
+import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
+import { GetItemMasterQueryResponseObject } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'item-master-sn-control',
-    templateUrl: './itemMasterSnControl.html'
+    templateUrl: './itemMasterSnControl.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        PartNumberFindFormComponent
+    ]
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
     itemMasterSnControlService: ItemMasterSnControlService;
-
     isDataModified: boolean;
     dataLoading: boolean;
     isScreenReadOnly: boolean;
@@ -33,8 +40,8 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
         this.partNumberFindForm.componentSetter(e);
     }
 
-    constructor(itemMasterSnControlService: ItemMasterSnControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterSnControl", itemMasterDomain, tipSharedService);
+    constructor(itemMasterSnControlService: ItemMasterSnControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterSnControl", itemMasterDomain, tipSharedService, router);
         this.itemMasterSnControlService = itemMasterSnControlService;
         this.domain = itemMasterDomain;
     }
@@ -219,11 +226,11 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

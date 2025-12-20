@@ -1,45 +1,57 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmEscalationQueryService } from './amEscalationQuery.service';
 import {AmEscalationDomain} from '../amEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
-import $log from 'hlog';
+import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 import { AmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationListRequestDTO.model';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'am-escalation-query',
-	templateUrl: './amEscalationQuery.html'
-  })
+	templateUrl: './amEscalationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        AuditTypeFindFormComponent
+    ]
+})
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationQueryService: AmEscalationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: AmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
 
-
     constructor(amEscalationQueryService: AmEscalationQueryService, angularDataService: AngularDataService, 
-        amEscalationDomain: AmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amEscalationQuery", angularDataService, uiRouter, amEscalationDomain, tipSharedService);
+        amEscalationDomain: AmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amEscalationQuery", angularDataService, navigationService, amEscalationDomain, tipSharedService, router);
         
         this.amEscalationQueryService = amEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = amEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -71,7 +83,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
         };
 
         this.amEscalationQueryService.getAmEscalations(params).subscribe(data => {
-            $log.info("getAmEscalations results: ", data);
+            // TODO: Fix hlog usage - $log.info("getAmEscalations results: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -100,7 +112,6 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
 
     auditTypeFindFormGridClickOK(rows: AuditTypeFindFormEvent) {
         this.domain.queryData.auditTypeQuery = rows[0].auditTypeCode;
-
     }
 
 }

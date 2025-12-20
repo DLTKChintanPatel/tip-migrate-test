@@ -1,10 +1,10 @@
-// LINT_TAG 18829A3F24880065444294F6A17E4201A29215FB7765BBEF6524FB99DDD5B3D5
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
-
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,28 +12,34 @@ import { ApqTypeService } from './apqType.service';
 import { ApqTypeDomain } from './apqType.domain';
 import ApqTypeCommonController from './apqTypeCommonController';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
-import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { isObjectNullOrEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'apq-type',
-    templateUrl: './apqType.html'
+    templateUrl: './apqType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService;
     apqTypeDomain: ApqTypeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: ApqTypeDomain
 
-    constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+    constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqType", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.domain = apqTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -53,10 +59,9 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         super.onDestroy();
     }
 
-    
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.apqtype.apqtypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/apqtype/apqtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -126,7 +131,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewApqType();
-        this.uiRouter.stateService.go('app.apqtype.apqtypeactivation');
+        this.navigate(['/app/apqtype/apqtypeactivation']);
     }
 
     openDeleteConfirmModal() {
@@ -403,9 +408,9 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         }
         if (params.apqType.scheduleAutomation == "A" && isNullOrEmpty(params.apqType.nextRunDate)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                if (!this.uiRouter.stateService.includes('apqtypeactivation')) {
+                if (!this.navigationService.getCurrentState().name.includes('apqtypeactivation')) {
                     this.domain.timeOfDayWarn = true;
-                    this.uiRouter.stateService.go('app.apqtype.apqtypeactivation');
+                    this.navigate(['/app/apqtype/apqtypeactivation']);
                 } else {
                     this.doFocus("nextRunDate");
                 }

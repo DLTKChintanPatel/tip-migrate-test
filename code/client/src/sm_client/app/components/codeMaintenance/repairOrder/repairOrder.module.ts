@@ -1,36 +1,38 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { RepairOrderQueryModule } from './repairOrderQuery/repairOrderQuery.module';
-import { RepairOrderListModule } from './repairOrderList/repairOrderList.module';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { RepairorderqueryModule } from './repairOrderQuery/repairOrderQuery.module';
+import { RepairorderlistModule } from './repairOrderList/repairOrderList.module';
 import { RepairOrderFormViewModule } from './repairOrderFormView/repairOrderFormView.module';
 import { RepairOrder }  from './repairOrder.component';
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { repairOrderState } from "./repairOrder.state";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { RepairOrderWorkOrdersModule } from "./repairOrderWorkOrders/repairOrderWorkOrders.module";
+import { RepairorderworkordersModule } from './repairOrderWorkOrders/repairOrderWorkOrders.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        repairOrderState
-      ]
-    }),
-    RepairOrderQueryModule,
-    RepairOrderListModule,
-    RepairOrderFormViewModule,
-    RepairOrderWorkOrdersModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-  ],
-  declarations: [ RepairOrder ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        RepairorderqueryModule, RepairorderlistModule,
+        RepairOrderFormViewModule,
+        RepairorderworkordersModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        RepairOrder
+    ],
 })
 class RepairOrderModule { }
 

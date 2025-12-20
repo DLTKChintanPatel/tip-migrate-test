@@ -1,20 +1,31 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {AngularDataService} from '../../../../common/dataservice/angularDataService.service';
-import { CodeusageService } from './codeusage.service';
+import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CodeusageService } from './codeUsage.service';
 import {RiParametersDomain} from '../riParameters.domain';
-
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+
 
 @Component({
 	selector: 'ri-parameters-code-usage',
-	templateUrl: './codeusage.html'
-  })
+	templateUrl: './codeUsage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective,
+        TipTrimSpaceDirective
+    ]
+})
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
     codeusageService: CodeusageService;
     domain: RiParametersDomain;
@@ -23,8 +34,8 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
    
     constructor(codeusageService: CodeusageService, 
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("codeusage", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("codeusage", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.codeusageService = codeusageService;
 
@@ -47,7 +58,6 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
             "name": this.vari[0].NMP_PREVENT
         } ];
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();

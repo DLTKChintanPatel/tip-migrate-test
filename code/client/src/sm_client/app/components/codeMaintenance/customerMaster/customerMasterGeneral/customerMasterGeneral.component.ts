@@ -1,27 +1,40 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from "lodash";
-import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
-import {isNullOrEmpty} from "../../../../utils/objectUtils";
+import * as lodash from 'lodash';
+import {GCustomer} from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {CustomerMasterGeneralService} from "./customerMasterGeneral.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CustomerFindFormComponent,} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
-import $log from "hlog";
-import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
+import {CustomerFindFormComponent,} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
+import {CustomerMasterSaveGeneralRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-general',
-    templateUrl: './customerMasterGeneral.html'
+    templateUrl: './customerMasterGeneral.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CustomerFindFormComponent,
+        TipDateFieldModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     customerMasterGeneralService: CustomerMasterGeneralService
-
     copyGeneralData: GCustomer;
     generalDataObj: GCustomer;
     accessType: string;
@@ -32,8 +45,9 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(e);
     }
-    constructor(customerMasterGeneralService: CustomerMasterGeneralService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterGeneral", customerMasterDomain, tipSharedService);
+
+    constructor(customerMasterGeneralService: CustomerMasterGeneralService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterGeneral", customerMasterDomain, tipSharedService, router);
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.customerMasterGeneralService = customerMasterGeneralService;
@@ -164,11 +178,11 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

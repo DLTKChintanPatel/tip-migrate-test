@@ -1,5 +1,7 @@
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
@@ -7,11 +9,17 @@ import { SnParamsValidationService } from './snParamsValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SnParamsService } from '../snParams.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-validation',
-    templateUrl: './snParamsValidation.html'
-  })
+    templateUrl: './snParamsValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ]})
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;
@@ -21,8 +29,8 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
     serialPartNumberOptions: BasicDropdownElement[];
 
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService) {
-        super("snParamsValidation", domain, tipSharedService, snParamsService);
+        private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService, router: Router) {
+        super("snParamsValidation", domain, tipSharedService, snParamsService, router);
     }
     
     ngOnInit(): void {
@@ -80,12 +88,12 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -99,7 +107,7 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "logout" );
+                // TODO: Fix hlog usage - $log.info( "logout" );
                 // doLogout = false;
                 break;
         }

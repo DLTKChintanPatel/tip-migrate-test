@@ -1,6 +1,8 @@
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 
-import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChLetterTypeDomain } from "./chLetterType.domain";
@@ -10,8 +12,8 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 export class ChLetterTypeCommonController extends BaseComponentController {
     domain: ChLetterTypeDomain;
     checkBoxes: string[];
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         this.domain = chLetterTypeDomain;
         this.checkBoxes = [
             'showAddress',
@@ -32,7 +34,7 @@ export class ChLetterTypeCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigate([tab.url]);
         }
     }
 

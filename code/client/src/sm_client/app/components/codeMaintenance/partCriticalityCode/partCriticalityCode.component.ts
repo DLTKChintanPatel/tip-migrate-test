@@ -1,49 +1,53 @@
-// LINT_TAG 2E4D0CDE02D835BCF79D3C37CB092C1D6F7D1B4E3D2506AAA65AA4D723D1F8CB
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeService } from './partCriticalityCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
-import lodash from 'lodash';
+import { PartCriticalityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'part-criticality-code',
     templateUrl: './partCriticalityCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeService: PartCriticalityCodeService;
     angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     accessType: String;
-    constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService,
-        partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('partcriticalitycode', angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+
+    constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('partcriticalitycode', angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
         
         this.partCriticalityCodeService = partCriticalityCodeService;
         this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
-        // if (!this.$state.previousState.includes("app.codemaintenance.partcriticalitycode")) {
-        //     this.domain.clear();
-        // }
         
         this.setAccess();
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.accessType = lodash.get(this.userData.menuAccessMap.MDfrmPartCriticalityCode953, "accessType" , "N");
     }
 
@@ -96,7 +100,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
-                    this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist', {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'});
+                    this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodelist']);
                 }
             });
     }
@@ -123,7 +127,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist', {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'});
+                this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodelist']);
             }
         });
     }
@@ -148,7 +152,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
+        this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodeformview']);
     }
 
     cancelChanges() {

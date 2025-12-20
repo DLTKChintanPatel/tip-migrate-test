@@ -1,28 +1,44 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AfterViewInit, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationFirstReceiptService } from './riMasterRelationFirstReceipt.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { showModal } from './../../../../utils/htmlComponentUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 import { RiFirstRcptHist } from 'src/sm_client/app/common/dataservice/domain/riFirstRcptHist.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'ri-master-relation-first-receipt', 
-    templateUrl: './riMasterRelationFirstReceipt.html'
+    templateUrl: './riMasterRelationFirstReceipt.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        GridComponent,
+        TipTrueFalseValueDirective,
+        ValidateNumber
+    ]
 })
-export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements AfterViewInit {
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('dataGridHist') dataGridHist: GridComponent;
@@ -33,8 +49,8 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
     firstReceiptHistoryList: RiFirstRcptHist[];
 
     constructor(private riMasterRelationFirstReceiptService: RiMasterRelationFirstReceiptService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
-        super("riMasterRelationFirstReceipt", riMasterRelationDomain, tipSharedService, riMasterRelationService)
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService, router: Router) {
+        super("riMasterRelationFirstReceipt", riMasterRelationDomain, tipSharedService, riMasterRelationService, router)
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -9,8 +9,6 @@ import { WorkOrderCompleteRequest } from "src/sm_client/app/common/dataservice/d
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 
-
-
 @Injectable({
     providedIn: 'root'
 })

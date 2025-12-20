@@ -1,12 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TcManageIndentureComponent } from "./tcManageIndenture.component";
-import { tcManageIndentureState } from "./tcManageIndenture.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { TcManageIndentureEventHistoryModule } from "./tcManageIndentureEventHistory/tcManageIndentureEventHistory.module";
-import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
-import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
+import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
+import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import {TcManageIndentureNcModule} from "./tcManageIndentureNc/tcManageIndentureNc.module";
 import {TcManageIndentureIpModule} from "./tcManageIndentureIp/tcManageIndentureIp.module";
@@ -15,8 +21,8 @@ import {TcManageIndentureRiModule} from "./tcManageIndentureRi/tcManageIndenture
 import {TcManageIndentureTiModule} from "./tcManageIndentureTi/tcManageIndentureTi.module";
 import {TcManageIndentureConfigModule} from "./tcManageIndentureConfig/tcManageIndentureConfig.module";
 import {TcManageIndentureRoutingModule} from "./tcManageIndentureRouting/tcManageIndentureRouting.module";
-import {TipNodeViewModule} from "../../tipBasicComponents/tip-node-view/tip-node-view.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import {TipNodeViewModule} from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -35,14 +41,14 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         TcManageIndentureConfigModule,
         TcManageIndentureRoutingModule,
         TipNodeViewModule,
-        UIRouterModule.forChild({
-            states: [
-                tcManageIndentureState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
     ],
-    declarations: [ TcManageIndentureComponent ],
-    
 })
 
 export class TcManageIndentureModule {}

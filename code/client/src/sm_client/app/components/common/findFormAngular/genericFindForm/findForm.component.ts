@@ -1,17 +1,24 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
   selector: 'find-form',
-  templateUrl: './findForm.html'
+  templateUrl: './findForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class FindFormComponent implements AfterViewInit, OnDestroy {
-	
+
 	@Input() modalTitle: string;
 	@Input() lang: Map<string, string>;
 	@Input() ignoreDrag: boolean = false;
@@ -42,7 +49,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	listTabGridHeightDifference: number = 0;
 	additionalTabGridHeightDifference: number = 0;
 	additionalTabGridInstance: GridComponent = null;
-	
+
 	private readonly LIST_GRID_HEIGHT_OFFSET = 100;
 	private readonly ADDITIONAL_GRID_HEIGHT_OFFSET = 100;
 	private readonly SCREEN_BOTTOM_OFFSET = 90;
@@ -58,8 +65,8 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 
 	ngAfterViewInit(): void {
 		if (!this.ignoreResize) {
-			(this.modalContent as any).resizable({ 
-				"minWidth": this.width, 
+			(this.modalContent as any).resizable({
+				"minWidth": this.width,
 				"minHeight": 450,
 				"maxHeight": this.calculateMaxResizableHeight(),
 				"handles": 'e,s,se',
@@ -186,15 +193,15 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			}
 			this.hideQueryTab();
 			this.showListTab();
-			
+
 			const dataGrid = this.findFormService.getGridInstance();
-			
+
 			// Calculate list tab height difference for resizing
 			const listTabHeight = $(this.listTabElement.nativeElement).height() || 0;
 			const gridHeight = dataGrid.getGridInstance()?.option('height') as number || 0;
 			this.listTabGridHeightDifference = listTabHeight - gridHeight;
 			this.updateGridHeightOnResize();
-			
+
 			if(this.needCleanUp) {
 				//select first row if user queries and navigates to list tab and no row is selected
 				this.selectFirstRow = !ignoreSelection;
@@ -209,7 +216,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 						this.selectFirstRow = false;
 					}
 				});
-	
+
 				dataGrid.getGridInstance().option("onRowClick", (e) => {
 					let grid = dataGrid.getGridInstance();
 					if (grid && !e.event.ctrlKey && !isSingleSelectionMode) {
@@ -222,7 +229,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 					        e.component.selectRows([e.data], false);
                                         }
 				});
-	
+
 				if(!this.preserveSelection && !ignoreSelection) {
 					// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
 					// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
@@ -231,11 +238,11 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 					if(!this.isTipTreeList) {
 						// Clear selection for new queries
 						dataGrid.getGridInstance().clearSelection();
-						
+
 						// 2025-06-05: Clear page state for new queries - reset to page 1
 						// This ensures new queries always start on page 1 instead of preserving previous page
 						dataGrid.getGridInstance().option('paging.pageIndex', 0);
-						
+
 						if (isSingleSelectionMode) {
 							GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
 						}
@@ -248,7 +255,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			} else {
 				$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 			}
-		}	
+		}
 	}
 
 	navigateToAdditionalTab() {
@@ -256,7 +263,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			this.hideQueryTab();
 			this.hideListTab();
 			this.showAdditionalTab();
-			
+
 			// Calculate additional tab height difference for resizing
 			if (this.additionalTabGridInstance) {
 				const additionalTabHeight = $(this.additionalTabElement.nativeElement).height() || 0;
@@ -280,23 +287,23 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	private updateGridHeightOnResize(): void {
 		const modalContentHeight = this.modalContent.height();
 		const modalHeaderHeight = this.modalContent.find('.modal-header').outerHeight() || 0;
-		
+
 		// Update list tab grid with its specific height difference
 		const listGridHeight = modalContentHeight - this.LIST_GRID_HEIGHT_OFFSET - modalHeaderHeight - this.listTabGridHeightDifference;
 		const gridInstance = this.findFormService.getGridInstance();
 		if (gridInstance && gridInstance.getGridInstance()) {
 			gridInstance.getGridInstance().option('height', listGridHeight);
 		}
-		
+
 		// Update additional tab grid with its specific height difference
 		if (this.additionalTabGridInstance && this.additionalTabGridInstance.getGridInstance()) {
 			const additionalGridHeight = modalContentHeight - this.ADDITIONAL_GRID_HEIGHT_OFFSET - modalHeaderHeight - this.additionalTabGridHeightDifference;
 			this.additionalTabGridInstance.getGridInstance().option('height', additionalGridHeight);
 		}
-		
+
 		this.updateTabHeightOnResize(this.queryTabElement, modalContentHeight, modalHeaderHeight);
 	}
-	
+
 	private updateTabHeightOnResize(tabElement: ElementRef, modalContentHeight: number, modalHeaderHeight: number): void {
 		if (tabElement && tabElement.nativeElement) {
 			const availableHeight = modalContentHeight - modalHeaderHeight - this.SCREEN_BOTTOM_OFFSET;
@@ -308,7 +315,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			});
 		}
 	}
-	
+
 	private calculateMaxResizableHeight(): number {
 		const modalTop = this.modalContent.offset()?.top || this.GRID_TOP_POSITION_OFFSET;
 		return window.innerHeight - modalTop;

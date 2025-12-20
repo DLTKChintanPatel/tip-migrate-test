@@ -1,11 +1,10 @@
-// LINT_TAG 8545C7AB4B6AA49CCA44920A22317DB3599CB766F46B54133EF758D99806470F
 'use strict';
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/CriteriaStatusDeleteOrReactivateRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

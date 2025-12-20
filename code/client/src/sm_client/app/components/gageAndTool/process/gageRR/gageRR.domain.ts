@@ -1,12 +1,13 @@
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GageRRDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
 
@@ -39,10 +40,10 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     constructor() {
         super();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.gagerr', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/gagerr', this.customTabSettings);
         let additionalTab = {
             "name":   "GageRRAnalysis",
-            "url":    "app.gagerr.gagerranalysis.gagerrappraiser",
+            "url":    "/app/gagerr/gagerranalysis",
             "title":  "ANALYSIS"
         };
         this.tabInfoList.push(additionalTab);
@@ -139,8 +140,7 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
                 title:'LIST',
                 url:'list',
                 name:'list',
-            },
-        ]
+            }]
     }
 
     getTabInfoList() {
@@ -169,5 +169,4 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
         this.originalRecord = {};
     }
 
-  
 }

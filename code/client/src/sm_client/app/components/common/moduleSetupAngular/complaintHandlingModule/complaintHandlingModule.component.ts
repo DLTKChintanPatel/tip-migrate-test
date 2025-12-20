@@ -1,8 +1,10 @@
-// LINT_TAG 2848A72DAF2E14F079E862208FF6855C3C6D2C806E3581D755AEAAEEAA8F6BAC
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -50,7 +52,13 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
 
 @Component({
     selector: 'complaint-handling-module',
-    templateUrl: './complaintHandlingModule.html'
+    templateUrl: './complaintHandlingModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class ComplaintHandlingModuleComponent {
     @Input() lang: any;

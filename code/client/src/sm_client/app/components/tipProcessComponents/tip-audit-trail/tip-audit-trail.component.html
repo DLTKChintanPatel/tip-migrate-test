@@ -13,11 +13,41 @@
                         <div class="panel panel-default panel-border" id="panel1{{i}}">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{vari[0][auditTrailGridHeaders[i]] ? vari[0][auditTrailGridHeaders[i]] : auditTrailGridHeaders[i]}}</a>
+                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{auditTrailGridHeaderStrings[i] || vari[0][auditTrailGridHeaders[i]] || auditTrailGridHeaders[i]}}</a>
                                 </h4>
                             </div>
                             <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">
                                 <div class="panel-body">
+                                    <!-- Criteria Code and Description text fields for RI Criteria section -->
+                                    <div class="row" [hidden]="auditTrailModule !== 'RI' || i !== 2" style="margin-bottom: 10px;">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="margin-bottom: 0;">
+                                                <label class="control-label" style="display: inline-block; width: 40%; margin-right: 5px;">Criteria Code:</label>
+                                                <input type="text" class="form-control" style="display: inline-block; width: 55%;" [value]="currentCriteriaCode" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group" style="margin-bottom: 0;">
+                                                <label class="control-label" style="display: inline-block; width: 30%; margin-right: 5px;">Description:</label>
+                                                <input type="text" class="form-control" style="display: inline-block; width: 65%;" [value]="currentCriteriaDesc" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <button type="button" class="btn" title="First" [disabled]="isFirstCriteria()" (click)="navigateToFirstCriteria()">
+                                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                            </button>
+                                            <button type="button" class="btn" title="Previous" [disabled]="isFirstCriteria()" (click)="navigateToPreviousCriteria()">
+                                                <i class="glyphicon glyphicon-backward noMargin"></i>
+                                            </button>
+                                            <button type="button" class="btn" title="Next" [disabled]="isLastCriteria()" (click)="navigateToNextCriteria()">
+                                                <i class="glyphicon glyphicon-forward noMargin"></i>
+                                            </button>
+                                            <button type="button" class="btn" title="Last" [disabled]="isLastCriteria()" (click)="navigateToLastCriteria()">
+                                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
                                     <tip-grid
                                         #auditGrid
                                         [gridContainer]="auditTrailGridContainers[i]"
@@ -26,6 +56,7 @@
                                         [lang]="vari[0]"
                                         [gridHelper]="auditTrailGridHelpers[i]"
                                     ></tip-grid>
+
                                     <div class="row" [hidden]="auditTrailModule !== 'IP' || i != 0">
                                         <div class="col-md-12">
                                             <label class="wrap-lablel equal-margin" title="{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}">{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
@@ -35,14 +66,17 @@
                                             ></dx-html-editor>
                                         </div>
                                     </div>
-                                    <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[i]">
+                                    <div [ngClass]="auditTrailModule === 'RI' && i === 0 ? 'col-md-6' : 'col-md-12'" *ngFor="let memo of auditTrailMemoAttach[i]">
                                         <div class="slimAttachmentBar">
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <label>{{vari[0][memo.caption]}}</label>
-                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText" 
-                                                        class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"></tip-attachment-bar>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText"
+                                                        class="form-control"
+                                                        [style.height]="auditTrailModule === 'RI' && i === 0 && memo.caption === 'REVERSAl_CLOSURE_EDIT_COMMENT' ? '108px' : '83px'"
+                                                        style="overflow: auto;" contenteditable="false"></div>
+                                                    <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"
+                                                        [hidden]="auditTrailModule === 'RI' && i === 0 && memo.caption === 'REVERSAl_CLOSURE_EDIT_COMMENT'"></tip-attachment-bar>
                                                 </div>
                                             </div>
                                         </div>

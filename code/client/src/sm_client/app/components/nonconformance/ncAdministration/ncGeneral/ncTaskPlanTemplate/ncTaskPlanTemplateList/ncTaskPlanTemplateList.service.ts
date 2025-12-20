@@ -28,8 +28,7 @@ export class NcTaskPlanTemplateListService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['templateDesc']
-            },
-        ]
+            }]
         return columns;
     }
 }

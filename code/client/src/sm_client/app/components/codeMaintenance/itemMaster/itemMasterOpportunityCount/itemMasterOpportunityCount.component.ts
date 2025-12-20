@@ -1,37 +1,50 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import $log from "hlog";
 import {ItemMasterOpportunityCountService} from "./itemMasterOpportunityCount.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import lodash from 'lodash';
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import * as lodash from 'lodash';
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {ProcessFindFormComponent} from "../../../common/findFormAngular/processFindForm/processFindForm.component";
+import {ProcessFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
 import {
     OperationFindFormComponent
-} from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import {LoginIdFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetPnToOpeationRelListRequestDTO
-} from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
-import {GPnToOperation} from "../../../../common/dataservice/domain/gPnToOperation.model";
+} from "src/sm_client/app/common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
+import {GPnToOperation} from "src/sm_client/app/common/dataservice/domain/gPnToOperation.model";
 import {
     CreateOrUpdateOpportunityCountRequestDTO
-} from "../../../../common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'item-master-opportunity-count',
-    templateUrl: './itemMasterOpportunityCount.html'
+    templateUrl: './itemMasterOpportunityCount.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridComponent,
+        OperationFindFormComponent,
+        ProcessFindFormComponent,
+        LoginIdFindFormComponent
+    ]
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -58,7 +71,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     focusId: string;
     oppertunityCountGridSetting: any
 
-
     locationCodeParams = {
         appliesTo: [],
         unsetAll: true
@@ -84,8 +96,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(itemMasterOpportunityCountService: ItemMasterOpportunityCountService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterOpportunityCount", itemMasterDomain, tipSharedService);
+    constructor(itemMasterOpportunityCountService: ItemMasterOpportunityCountService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterOpportunityCount", itemMasterDomain, tipSharedService, router);
         this.itemMasterOpportunityCountService = itemMasterOpportunityCountService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -198,7 +210,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -211,7 +222,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
             if (e.dataField == 'opportunityCount') {
                 this.columnValueChanged(e, "opportunityCount");
             }
@@ -232,7 +242,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             let index = this.opportunityCountList.indexOf(e.data);
             if ((this.isDataModified == true && index != this.selectedRelationIndex) || this.itemMasterRecord.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
@@ -254,7 +263,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (this.isDataModified == false) {
                 let data = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
@@ -275,7 +283,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoving', e);
             let defer = $.Deferred();
             this.deleteRow(e.data, defer, e);
         };
@@ -302,7 +309,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     columnValueChanged(e, fieldName) : void {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isModified = true;
             this.dataChanged();
@@ -352,7 +358,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         if (selectedRows) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             rowKeys.forEach((row) => {
-                $log.info('clickDelete row', row);
                 let rIndex = dataGrid.getRowIndexByKey(row);
                 dataGrid.deleteRow(rIndex);
             });
@@ -388,7 +393,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 "partNumber": this.itemMasterRecord.partNumber
             };
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount(params).subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == "RELATION_EXIST") {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
@@ -498,11 +502,11 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

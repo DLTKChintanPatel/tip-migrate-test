@@ -1,18 +1,18 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { DmDocumentResultDTO } from '../../common/dataservice/dto/dmDocumentResultDTO.model';
-import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { DMDocumentQueryRequestDTO } from '../../common/dataservice/dto/dmDocumentQueryRequestDTO.model';
-import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
+import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
+import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
-import { BusinessUnitDTO } from '../../common/dataservice/dto/businessUnitDTO.model';
-import { GDepartments } from '../../common/dataservice/domain/gDepartments.model';
+import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
+import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY';
 
@@ -26,7 +26,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     currentSelectedRecord: DmDocumentResultDTO;
     originalGridData: (DmDocumentResultDTO) [];
     newRecord: boolean;
-    queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
+    queryData: DocumentViewerQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -68,7 +68,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList(
-            unAuthorized ? "app.unauthorizeddocumentviewer" : "app.documentviewer", "DOCUMENT_VIEWER");
+            unAuthorized ? "/app/unauthorizeddocumentviewer" : "/app/documentviewer", "DOCUMENT_VIEWER");
         this.tabInfoList.pop();
     }
     

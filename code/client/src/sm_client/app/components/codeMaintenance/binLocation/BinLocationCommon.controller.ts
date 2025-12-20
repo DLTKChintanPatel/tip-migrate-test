@@ -1,16 +1,17 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
 import BaseComponentController from '../../baseComponent.controller';
 import { BinLocationDomain } from './binLocation.domain'
 
 export class BinLocationCommonController extends BaseComponentController {
-
     domain: BinLocationDomain
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, binLocationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         this.domain = binLocationDomain;
     }
 
@@ -66,15 +67,15 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationlist');
+        this.navigate(['/app/codemaintenance/binlocation/binlocationlist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationquery');
+        this.navigate(['/app/codemaintenance/binlocation/binlocationquery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationformview');
+        this.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
     }
 
 }

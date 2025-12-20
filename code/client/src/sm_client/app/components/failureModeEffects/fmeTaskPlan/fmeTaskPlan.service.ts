@@ -3,7 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FmeTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model";
 import { FmeTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { FmeSaveMemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model";
 import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
 
@@ -268,8 +268,7 @@ export class FmeTaskPlanService {
                         "caption":      lang.CA_STATUS,
                         "allowEditing": false,
                         "width":        100,
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -324,8 +323,7 @@ export class FmeTaskPlanService {
                         "cellTemplate": function(container, options) {
                             viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
                         }
-                    },
-                ]
+                    }]
             },
             {
                 "alignment": 'center',
@@ -377,8 +375,7 @@ export class FmeTaskPlanService {
                             $(container).css('background-color', self.getRpnColor(options.data.reEvalRpn));
                             $(container).append(options.data.reEvalRpn);
                         },
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -407,8 +404,7 @@ export class FmeTaskPlanService {
                 "caption":      lang.COMPLETED_BY,
                 "cssClass":     'readonly',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -426,6 +422,12 @@ export class FmeTaskPlanService {
 
     fmeSaveMemo(request: FmeSaveMemoRequestDTO) {
         return this.angularDataService.fmeSaveMemo(request).pipe(
+            map(res => res.body)
+        );
+    }
+
+    sendTaskPlanAssignEmails(request) {
+        return this.angularDataService.sendTaskPlanAssignEmails(request).pipe(
             map(res => res.body)
         );
     }

@@ -1,25 +1,27 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApqEscalationListService } from './apqEscalationList.service';
 import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord.model';
-import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-
+import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 @Component({
 	selector: 'apq-escalation-list',
-	templateUrl: './apqEscalationList.html'
-  })
+	templateUrl: './apqEscalationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     apqEscalationListService: ApqEscalationListService;
     domain: ApqEscalationDomain;
@@ -30,8 +32,8 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
 
     constructor(apqEscalationListService: ApqEscalationListService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationList", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqEscalationList", angularDataService, navigationService, apqEscalationDomain, tipSharedService, router);
 
         this.apqEscalationListService = apqEscalationListService;
 

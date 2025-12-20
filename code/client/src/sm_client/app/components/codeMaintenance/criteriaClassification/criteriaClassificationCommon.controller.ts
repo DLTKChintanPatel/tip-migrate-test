@@ -1,31 +1,26 @@
-// LINT_TAG F52FF1D5F3464B0B8FC3E8BDADCB378F46706014061D81863ADA1706943D0FFD
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { CriteriaClassificationDomain } from './criteriaClassification.domain'
-import { isNull } from 'lodash';
 
 export class CriteriaClassificationCommonController extends BaseComponentController {
-   
     domain: CriteriaClassificationDomain;
     criticalityCodeList: string[];
-   
-   
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, criteriaClassificationDomain: CriteriaClassificationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, criteriaClassificationDomain: CriteriaClassificationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, criteriaClassificationDomain, tipSharedService, router);
        
         this.domain = criteriaClassificationDomain;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.criticalityCodeList = ['', 'Major', 'Minor', 'Critical'];
-       
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', ()=> {
             this.vari = this.angularDataService.returnLanguage();
         });
-
 
         this.setAccess();
     }
@@ -78,5 +73,11 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
         this.domain.newRecord = false;
     }
 
-}
+    navToList() {
+        this.navigate(["/app/codemaintenance/criteriaclassification/criteriaclassificationlist"]);
+    }
 
+    navToFormView() {
+        this.navigate(["/app/codemaintenance/criteriaclassification/criteriaclassificationformview"]);
+    }
+}

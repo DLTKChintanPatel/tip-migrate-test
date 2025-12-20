@@ -45,8 +45,7 @@ export class PlanningApprovalTypeListService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang.BUSINESS_UNIT,
-            },
-        ];
+            }];
         return columns;
     }
 }

@@ -1,30 +1,49 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtCalibrationHistoryService} from './gtCalibrationHistory.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCalibrationHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibrationHistoryRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
-import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from '../../common/findFormAngular/assetStatusFindForm/assetStatusFindForm.component';
+import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
+import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetStatusFindForm/assetStatusFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-calibration-history',
-    templateUrl: './gtCalibrationHistory.html'
-  })
+    templateUrl: './gtCalibrationHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule,
+        LocationFindFormComponent,
+        WorkCenterFindFormComponent,
+        ToolTypeFindFormComponent,
+        StockRoomFindFormComponent,
+        StockRoomLocFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetStatusFindFormComponent,
+        AssetCategoryFindFormComponent
+    ],  })
 export class GtCalibrationHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {
         locationCode?: boolean;
@@ -51,7 +70,6 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     assetNumberFindFormComponent: AssetNumberFindFormComponent;
     assetStatusFindFormComponent: AssetStatusFindFormComponent;
     assetCategoryFindFormComponent: AssetCategoryFindFormComponent;
-    
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         if (element && this.findFormLoaded.locationCode) {
@@ -110,10 +128,9 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     }
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-
     constructor(private gtCalibrationHistoryService: GtCalibrationHistoryService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtCalibrationHistory", angularDataService, uiRouter, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtCalibrationHistory", angularDataService, navigationService, null, tipSharedService, router);
         this.record = {};
     }
 

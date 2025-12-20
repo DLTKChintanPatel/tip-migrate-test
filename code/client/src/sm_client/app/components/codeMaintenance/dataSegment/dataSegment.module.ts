@@ -1,28 +1,30 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { DataSegmentQueryModule } from './dataSegmentQuery/dataSegmentQuery.module';
-import { DataSegmentListModule } from './dataSegmentList/dataSegmentList.module';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// //
+import { RouterModule } from "@angular/router";
+import { DatasegmentqueryModule } from './dataSegmentQuery/dataSegmentQuery.module';
+import { DatasegmentlistModule } from './dataSegmentList/dataSegmentList.module';
 import { DataSegmentDetailModule } from './dataSegmentDetail/dataSegmentDetail.module';
 import { DataSegment } from './dataSegment.component';
-import { dataSegmentState } from './dataSegment.state';
-import { FormsModule } from "@angular/forms";
-import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: State import disabled
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [ dataSegmentState ]
-        }),
-        DataSegmentQueryModule,
-        DataSegmentListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        DatasegmentqueryModule, DatasegmentlistModule,
         DataSegmentDetailModule,
-        TipNavigationBarModule,
+        DataSegment
     ],
-    declarations: [DataSegment],
-    
 })
 class DataSegmentModule { }
 

@@ -310,6 +310,19 @@
             <DefaultRolloverStrategy max="15"/>
         </RollingFile>
 
+        <!-- Log file for System.out and System.err redirection (Bug 2520206: Rolling Apache Logs) -->
+        <!-- Captures all System.out.println() and System.err.println() calls from the application -->
+        <!-- This prevents these logs from going to Tomcat's stdout/stderr files, reducing file growth -->
+        <RollingFile name="SystemOutRollingFile" fileName="${sys:catalina.home}/TipQA/logs/system-out.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/system-out-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="100 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="min" max="15"/>
+        </RollingFile>
+
 
     </Appenders>
     <Loggers>
@@ -2479,6 +2492,13 @@
         </Logger>
 
         <!-- Module based logger references end -->
+
+        <!-- SystemOut Logger for System.out and System.err redirection (Bug 2520206: Rolling Apache Logs) -->
+        <!-- Captures all System.out.println() and System.err.println() calls from the application -->
+        <!-- additivity=false prevents these logs from also going to the Root logger -->
+        <Logger name="SystemOut" level="INFO" additivity="false">
+            <AppenderRef ref="SystemOutRollingFile"/>
+        </Logger>
 
         <Root level="ALL">
             <AppenderRef ref="Console" level="ERROR"/>

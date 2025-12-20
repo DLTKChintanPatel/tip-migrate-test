@@ -3,8 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -141,8 +140,7 @@ export class BusinessUnitSetupService {
                 "alignment": 'center',
                 "dataField": 'sendWarnDirectToEscid',
                 "caption":   lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -181,6 +179,5 @@ export class BusinessUnitSetupService {
             map(response => response.body)
         );;
     }
-
 
 }

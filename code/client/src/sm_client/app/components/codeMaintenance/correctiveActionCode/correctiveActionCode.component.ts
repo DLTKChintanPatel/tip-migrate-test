@@ -1,33 +1,39 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
 import { CorrectiveActionCodeService } from './correctiveActionCode.service';
 import { CorrectiveActionCodeCommonController } from './correctiveActionCodeCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'corrective-action-code',
-    templateUrl: './correctiveActionCode.html'
-  })
+    templateUrl: './correctiveActionCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class CorrectiveActionCode extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeService: CorrectiveActionCodeService;
     dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
-    constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCode', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+    constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('correctiveActionCode', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
         this.correctiveActionCodeService = correctiveActionCodeService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmCorrectiveAction953.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;
@@ -87,7 +93,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
         this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
@@ -114,7 +119,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
                     this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
                         .then( data => {
-                            $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                             if ( data.message ) {
                                 params.correctiveRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];
@@ -180,9 +184,5 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
-    }
-
-    navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.correctiveactioncode.correctiveactioncodequery');
     }
 }

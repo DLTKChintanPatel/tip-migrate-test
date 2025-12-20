@@ -1,27 +1,30 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DmTypeComments } from "./dmTypeComments.component";
-import { dmTypeCommentsState } from "./dmTypeComments.state";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
-      UIRouterModule.forChild({
-        states: [
-            dmTypeCommentsState
-        ]
-      })
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ DmTypeComments ],
-  })
-  class DmTypeCommentsModule { }
-  
-  export { DmTypeCommentsModule };
-  
+})
+export class DmtypecommentsModule {}

@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
-import $log from 'hlog';
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from "devextreme-angular";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { ServerLogRequestDTO } from "src/sm_client/app/common/dataservice/dto/serverLogRequestDTO.model";
@@ -21,12 +23,20 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 @Component({
     selector: 'server-log-maintenance',
     templateUrl: './serverLogMaintenance.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        DxHtmlEditorModule,
+        TipAttachmentBarComponent
+    ],    
 })
 
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     serverLogMaintenanceService: ServerLogMaintenanceService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     serverLogGridContainer: string;
     serverLogGridConfig: TipGridConfig<any>;
@@ -52,13 +62,13 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     @ViewChild('commentsAttachment') emailAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('viewLogModal', { static: false }) viewLogModal: ElementRef;
     constructor(serverLogMaintenanceService: ServerLogMaintenanceService, angularDataService: AngularDataService,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("serverLogMaintenance", angularDataService, uiRouter, null, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("serverLogMaintenance", angularDataService, navigationService, null, tipSharedService, router);
         
         this.serverLogMaintenanceService = serverLogMaintenanceService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -137,11 +147,11 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.dataField == "logLevel") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.setValue(args.value);
                     this.setCachedModuleLogLevelValue(e.row.data.moduleKey, args.value);
                 };
@@ -149,7 +159,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
 
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' ) {
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
@@ -182,7 +192,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     }
 
     getServerLogs(moduleName, logLevel) : void {
-        $log.info('getServerLogs ');
+        // TODO: Fix hlog usage - $log.info('getServerLogs ');
         let params : ServerLogRequestDTO = {
             "module":   moduleName,
             "logLevel": logLevel,
@@ -216,7 +226,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     openEmailSendingModal() : void {
         this.defaultEmailDetails();
         let dataGrid = this.dataGrid.getGridInstance();
-        $log.info('getServerLogs ', dataGrid);
+        // TODO: Fix hlog usage - $log.info('getServerLogs ', dataGrid);
 
         let selectedRows = dataGrid.getSelectedRowsData();
         let moduleLogLevelList = selectedRows.map(item => {
@@ -265,7 +275,6 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         let modules = moduleList.join(", ");
         return this.getVariMessage("TIPQA_SERVER_LOGS_OF_MODULES").replace("%1%", modules);
     }
-
 
     setEmailEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -365,4 +374,4 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     dmDocumentFindClickCancel(): void {
         // Dummy function to prevent console error when cancelling DM Document modal from attachment bar
     }
-}
+}// Missing CommonModule export

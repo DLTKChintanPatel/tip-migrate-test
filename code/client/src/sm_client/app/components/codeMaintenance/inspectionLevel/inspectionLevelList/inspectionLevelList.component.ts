@@ -1,12 +1,12 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InspectionLevelListService } from './inspectionLevelList.service';
 import {InspectionLevelDomain, InspectionLevelDomainEventTypes} from '../inspectionLevel.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -15,11 +15,14 @@ import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { InspectionLevelListRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelListRequestDTO.model';
 import { GSampleLevelsDTO } from 'src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model';
-
 @Component({
 	selector: 'inspection-level-list',
-	templateUrl: './inspectionLevelList.html'
-  })
+	templateUrl: './inspectionLevelList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class InspectionLevelList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inspectionLevelListService: InspectionLevelListService;
     domain: InspectionLevelDomain;
@@ -31,19 +34,17 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
 
     constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelList", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inspectionLevelList", angularDataService, navigationService, inspectionLevelDomain, tipSharedService, router);
 
         this.inspectionLevelListService = inspectionLevelListService;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_GRID_GENERIC_NAME;
 
         this.domain = inspectionLevelDomain;
         this.angularDataService = angularDataService;
-
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -1,27 +1,39 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import {FormsModule} from "@angular/forms";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {eventsPartNumberRelationState} from "./eventsPartNumberRelation.state";
-import {EventsPartNumberRelationComponent} from "./eventsPartNumberRelation.component";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {eventsPartNumberRelationState} from [state file];
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {PartNumberFindFormModule} from '../../../../components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
 
+// MIGRATION: EventsPartNumberRelationComponent is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                eventsPartNumberRelationState
-            ]
-        }),
+        RouterModule,
         GridModule,
         TipAttributeDirectivesModule,
-        PartNumberFindFormModule,
+        PartNumberFindFormModule
+        // MIGRATION: EventsPartNumberRelationComponent is now standalone and loaded via routes
+        // EventsPartNumberRelationComponent removed from imports
     ],
-    declarations: [EventsPartNumberRelationComponent]
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class EventsPartNumberRelationModule {
 }

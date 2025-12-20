@@ -1,60 +1,64 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import $log from 'hlog';
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import moment from "moment";
 import { CmEngChngReqRelDTO } from "src/sm_client/app/common/dataservice/domain/cmEngChngReqRelDTO.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmProcessingService } from "./cmProcessing.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
-import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
-import { CmTaskPlanListRequestDTO } from "../../../common/dataservice/dto/cmTaskPlanListRequestDTO.model";
-import { FindFormNCRequestDTO } from "../../../common/dataservice/dto/findFormNcRequestDTO.model";
-import { FindFormDmNumberRequestDTO } from "../../../common/dataservice/dto/findFormDmNumberRequestDTO.model";
-import { FindFormCorrectiveActionRequestDTO } from "../../../common/dataservice/dto/findFormCorrectiveActionRequestDTO.model";
-import { ComplaintFindFormRequestDTO } from "../../../common/dataservice/dto/complaintFindFormRequestDTO.model";
-import { FindFormChangeManagementListRequestDTO } from "../../../common/dataservice/dto/findFormChangeManagementRequestDTO.model";
-import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
-import { CmEngChngReqRelListRequestDTO } from "../../../common/dataservice/dto/cmEngChngReqRelListRequestDTO.model";
-import { CmEngChngReqRelSaveDeleteRequestDTO } from "../../../common/dataservice/dto/cmEngChngReqRelSaveDeleteRequestDTO.model";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
+import { CmTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTaskPlanListRequestDTO.model";
+import { FindFormNCRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormNcRequestDTO.model";
+import { FindFormDmNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDmNumberRequestDTO.model";
+import { FindFormCorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormCorrectiveActionRequestDTO.model";
+import { ComplaintFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/complaintFindFormRequestDTO.model";
+import { FindFormChangeManagementListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormChangeManagementRequestDTO.model";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { CmEngChngReqRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmEngChngReqRelListRequestDTO.model";
+import { CmEngChngReqRelSaveDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmEngChngReqRelSaveDeleteRequestDTO.model";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { getSnFromNumber } from "src/sm_client/app/utils/stringUtils";
-import { ChangeManagementFindFormComponent } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component";
-import { CorrectiveActionFindFormComponent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
-import { DmNumberFindFormComponent } from "../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component";
-import { NonconformanceFindFormComponent } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component";
+import { ChangeManagementFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component";
+import { CorrectiveActionFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
+import { DmNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component";
+import { NonconformanceFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component";
 import { FindFormChangeManagementResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormChangeManagementResponseDTO.model";
-import { ComplaintFindFormComponent } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.component";
+import { ComplaintFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.component";
 import { ChComplaintFindFormDTO } from "src/sm_client/app/common/dataservice/dto/chComplaintFindFormDTO.model";
 import { Correct } from "src/sm_client/app/common/dataservice/domain/correct.model";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import { FindFormDmNumberRecordDTO } from "src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
@@ -77,7 +81,27 @@ interface CmProcessingRecord extends ExtendedCmRecord {
 
 @Component({
     selector: 'cm-processing',
-    templateUrl: './cmProcessing.html'
+    templateUrl: './cmProcessing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipZoomMemoFormComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent,
+        TipInfoDrilldownComponent,
+        PartNumberFindFormComponent,
+        ReassigneeFindFormComponent,
+        DataSegmentFindFormComponent,
+        DmNumberFindFormComponent,
+        NonconformanceFindFormComponent,
+        CorrectiveActionFindFormComponent,
+        ComplaintFindFormComponent,
+        ChangeManagementFindFormComponent,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmProcessingRecord;
@@ -150,9 +174,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain,
-        changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("cmProcessing", domain, tipSharedService, notificationService, changeManagementService);
+    constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super("cmProcessing", domain, tipSharedService, notificationService, changeManagementService, router);
     }
 
     ngOnInit(): void {
@@ -163,7 +186,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.cmProcessingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_PROCESSING_GRID_GENERIC_NAME;
         this.clearGridData();
 
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
@@ -397,12 +420,12 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -444,7 +467,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
@@ -633,7 +656,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.formatDatesToString(cmRecordParams.cmRecord);
 
         this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data?.message;
             if (message) {
                 if (data?.validationFailed) {
@@ -1098,8 +1121,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         if (this.isFromUIConfig && this.cmTypeDomain) {
             [ ...this.adminDrawerView,
                 ...this.engineeringSectionView,
-                ...this.standardView,
-            ]
+                ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;
@@ -1110,7 +1133,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.changemanagement.cmtaskplan');
+        this.navigate(['/app/changemanagement/cmtaskplan']);
     }
 
     openPersonApprovalGroupModal(): void {
@@ -1370,7 +1393,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn: number = getSnFromNumber(this.cmRecord.caNum);
-            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.uiRouter.globals.current.name });
+            this.navigate(['/app/correctiveaction/caidentification'], { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", MESSAGE_DIALOG_BOX.OK);
         }
@@ -1429,7 +1452,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         let uiLayoutUtilsOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             uiLayoutUtilsOnContentReady(e);
             if (this.cmProcessingGridData.length > 0) {
                 let selectedKeys: CmEngChngReqRelDTO[] = e.component.getSelectedRowKeys();
@@ -1488,7 +1511,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index: number = this.cmProcessingGridData.indexOf(e.data);
             if (this.domain.processingGridDataEdited == true && index != this.currentProcessingGridRecordIndex) {
                 e.cancel = true;
@@ -1732,7 +1755,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     addCustomElementColumnsToCmProcessingGrid(): void {
         let dataGrid = this.cmProcessingGrid.getGridInstance();
         let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
-
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {

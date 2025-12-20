@@ -1,15 +1,29 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {LazyLoadedChildHelper} from "../../../../../../sharedTools/LazyLoadedChildHelper";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import {
     LoginIdFindFormComponent
-} from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'GPP-activation',
-    templateUrl: './globalProductParametersActivation.html'
+    templateUrl: './globalProductParametersActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ],    
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain;
@@ -20,8 +34,8 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
         this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParametersActivation", globalProductParametersDomain, tipSharedService);
+    constructor(globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersActivation", globalProductParametersDomain, tipSharedService, router);
         this.domain = globalProductParametersDomain;
     }
 

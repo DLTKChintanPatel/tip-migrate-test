@@ -1,19 +1,22 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import lodash from 'lodash';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import * as lodash from 'lodash';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { RiMaster } from 'src/sm_client/app/common/dataservice/domain/riMaster.model';
 import { RiSampLevel } from 'src/sm_client/app/common/dataservice/domain/riSampLevel.model';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiMasterRelationDomainEventTypes = DomainEventTypes;
 
@@ -56,17 +59,17 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     supplierSiteCodeDisabled: boolean;
     partFamilyDisabled: boolean;
     manufacturerDisabled: boolean;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     relationDataEdited: boolean;
     newRecordNavigationState: string;
 
     constructor (tipSharedService: TipSharedService) {
         super();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmRiMaster70';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.rimasterrelation", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/rimasterrelation", this.customTabSettings);
         this.clear();
     }
 
@@ -186,7 +189,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             isFirstReceiptModified: false,
             isSamplingModified:     false,
             rstatus:                "A",
-            partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
+            partRevision:           this.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling"
                                         ? this.riSetup.substPartRev
                                         : null,
             partNumber:             "",

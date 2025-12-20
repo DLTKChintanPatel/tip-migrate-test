@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GetGWorkOrderOperationStepsListRequestDTO } from '../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { GetGWorkOrderOperationStepsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
 
 @Component({
   selector: 'tip-step-order-find-form',
-  templateUrl: './stepOrderFindForm.html'
+  templateUrl: './stepOrderFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule
+    ]
 })
 
 export class StepOrderFindFormComponent implements OnInit {
@@ -61,8 +72,8 @@ export class StepOrderFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
-                dataField: 'routeRev',
-                caption:   this.lang.ROUTE_REVISION,
+                dataField: 'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+                caption:   this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
             },
             {
                 alignment: 'center',
@@ -78,9 +89,8 @@ export class StepOrderFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'stepOrderSub',
                 caption:   this.lang.SUB_STEP_ORDER,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -156,4 +166,4 @@ export type StepOrderFindFormEventType = FindFormGWorkOrderOperationStepsDTO[];
 
 type FindFormDataType = {
     findFormValue?: string;
-}
+}// Missing CommonModule export

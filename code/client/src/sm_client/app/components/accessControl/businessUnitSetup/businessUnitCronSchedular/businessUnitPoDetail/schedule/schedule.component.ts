@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TPODetailOptions } from "src/sm_client/app/common/dataservice/domain/tPODetailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -12,12 +15,22 @@ import { BusinessUnitPoDetailDomain } from "../businessUnitPoDetail.domain";
 import { BusinessUnitPoDetailService } from "../businessUnitPoDetail.service";
 import { BusinessUnitPoDetailCommonController } from "../businessUnitPoDetailCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitPoDetailCommonController implements  OnInit, OnDestroy {
 
@@ -33,15 +46,14 @@ export class ScheduleComponent extends BusinessUnitPoDetailCommonController impl
     monthList: number[];
     loggingLevel: string[];
 
-
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent)  set loginIdFindInit(element:   LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitPoDetailService: BusinessUnitPoDetailService,
-        public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -86,7 +98,6 @@ export class ScheduleComponent extends BusinessUnitPoDetailCommonController impl
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -270,4 +281,4 @@ export class ScheduleComponent extends BusinessUnitPoDetailCommonController impl
             });
     }
 
-}
+}// Missing CommonModule export

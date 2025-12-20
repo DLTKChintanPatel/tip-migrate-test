@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { GCommCode } from '../../common/dataservice/domain/gCommCode.model';
-import { IpCommodityToCommonCritResponseDTO } from '../../common/dataservice/dto/ipCommodityToCommonCritResponseDTO.model';
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritResponseDTO.model';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CommodityToCommonRelationDomainEventTypes = DomainEventTypes | "COMMODITY_RECORD_CHANGED";
 
@@ -22,7 +22,7 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     currentSelectedRecord: GCommCode;
     originalGridData: (GCommCode) [];
     newRecord: boolean;
-    queryData: QueryType; 
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -45,17 +45,17 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                "url":      "/app/ipcommoditytocommonrelation/commoditytocommonquery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.ipcommoditytocommonrelation.commoditytocommonlist",
+                "url":      "/app/ipcommoditytocommonrelation/commoditytocommonlist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":     "app.ipcommoditytocommonrelation.commoditytocommoncriteria",
+                "url":     "/app/ipcommoditytocommonrelation/commoditytocommoncriteria",
                 "title":    "COMMODITY_TO_COMMON_RELATION"
             }
         ]
@@ -184,7 +184,6 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     }
 
 }
-
 
 interface QueryType {
     commodityCode?: string;

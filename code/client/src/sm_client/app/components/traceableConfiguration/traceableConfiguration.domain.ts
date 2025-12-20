@@ -1,22 +1,23 @@
 'use strict';
 import { ElementRef, Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
-import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.model';
-import { TraceableIndenturedListsResponseDTO } from '../../common/dataservice/dto/traceableIndenturedListsResponseDTO.model';
-import { TraceableIndenturedTreeView } from '../../common/dataservice/dto/traceableIndenturedTreeView.model';
-import { TraceableIndenturedViewResponseDTO } from '../../common/dataservice/dto/traceableIndenturedViewResponseDTO.model';
-import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
+import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
+import { TraceableIndenturedListsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedListsResponseDTO.model';
+import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model';
+import { TraceableIndenturedViewResponseDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewResponseDTO.model';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.model";
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import {MemoResponseDTO} from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
 import { TcIndentureGridDTO } from './tcManageIndenture/tcManageIndenture.component';
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
-import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
-import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
+import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -127,7 +128,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-
     clear () {
         this.memoMap = new Map();
         this.fullView = true;
@@ -150,6 +150,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.manageIndenturedSelectedRow = {};
         this.allAttachmentBarComponents = [];
         this.prevComboFilterAppliedOnLowerLevelGrid = false;
+        this.tcCompletionApprovalGridData = [];
     }
 
     getOriginalTcListGridResults(){

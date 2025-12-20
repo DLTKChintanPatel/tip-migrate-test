@@ -1,19 +1,32 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormWarehouseRequestDTO } from '../../../../common/dataservice/dto/findFormWarehouseRequestDTO.model';
+import { FindFormWarehouseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWarehouseRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 
 @Component({
   selector: 'tip-warehouse-find-form',
-  templateUrl: './warehouseFindForm.html'
+  templateUrl: './warehouseFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FormsModule,
+        DxCheckBoxModule,
+        FindFormButtonRowComponent
+    ]
 })
 
 export class WarehouseFindFormComponent implements OnInit {
@@ -72,9 +85,8 @@ export class WarehouseFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption:   this.lang.BUSINESS_UNIT,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -141,4 +153,4 @@ type FindFormDataType = {
     autoCompleteReceiver?: boolean;
 }
 
-export type WarehouseFindFormEvent = GWarehouse[]
+export type WarehouseFindFormEvent = GWarehouse[]// Missing CommonModule export

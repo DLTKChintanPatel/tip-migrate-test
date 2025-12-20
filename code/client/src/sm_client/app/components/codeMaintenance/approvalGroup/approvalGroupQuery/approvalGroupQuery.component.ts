@@ -1,19 +1,31 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprGroupsRequestDTOMod, ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupQueryService } from "./approvalGroupQuery.service";
-import $log from 'hlog';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
-
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'approval-group-query',
-	templateUrl: './approvalGroupQuery.html'
+	templateUrl: './approvalGroupQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        SupplierFindFormComponent,
+        TipTrimSpaceModule
+    ]
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
    
@@ -27,8 +39,8 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
         this.supplierFindForm.componentSetter(element);
     }
 
-    constructor(public approvalGroupQueryService: ApprovalGroupQueryService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("approvalgroupquery", approvalGroupService, domain,tipSharedService );
+    constructor(public approvalGroupQueryService: ApprovalGroupQueryService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("approvalgroupquery", approvalGroupService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -45,7 +57,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.approvalgroup")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/approvalgroup")) {
             this.domain.clearQueryData();
         }
     }
@@ -74,7 +86,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
             "siteCode":          this.domain.queryData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).subscribe(data =>{
-            $log.info("findApprovalGroup: ", data);
+            // TODO: Fix hlog usage - $log.info("findApprovalGroup: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -86,7 +98,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.tipSharedService.uiRouter.stateService.go("app.approvalgroup.approvalgrouplist");
+                this.navigate(['/app/codemaintenance/approvalgroup/approvalgrouplist']);
             }
         });
     }

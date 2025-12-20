@@ -1,32 +1,36 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChIdentificationService } from "./chIdentification.service";
+import { ChProductComplaintService } from "../chProductComplaint/chProductComplaint.service";
 import $log from 'hlog';
 import lodash from 'lodash';
-import { StateParams } from "@uirouter/core";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ComplaintHandlingDTO } from "src/sm_client/app/common/dataservice/dto/complaintHandlingDTO.model";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ChCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCreateAndUpdateRequestDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
@@ -35,23 +39,29 @@ import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SourceCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { CustomerFindFormComponent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { CustomerFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import { FindFormCustomerResponseDTO } from "src/sm_client/app/common/dataservice/dto/FindFormCustomerResponseDTO.model";
 import { CustomerRequestDTO } from "src/sm_client/app/common/dataservice/dto/customerRequestDTO.model";
 import { GCustomer } from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
 import { GCustomerSites } from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
+
+import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
+
+import { ValidateCustomerPartRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationRequestDTO.model";
+import { ValidateCustomerPartRelationResponseDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationResponseDTO.model";
+
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -59,12 +69,26 @@ interface TraceSerialGridRecod extends ChSerialMaster {
 
 @Component({
     selector: 'ch-identification',
-    templateUrl: './chIdentification.html'
+    templateUrl: './chIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        TipTwoPaneFormComponent,
+        CustomerFindFormComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 export class ChIdentificationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     chsn: number;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     goToApprovals: boolean;
     chPwAdmin: ChPwadmin;
     stateName: string;
@@ -127,7 +151,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    
+
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
     }
@@ -145,23 +169,34 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
-    
-    constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
-            super("chIdentification", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
-            
-            // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
-            //     this.domain.setChType(this.stateParams.chType);
-            //     this.isFrom
-            // }
-    }
+constructor(
+  public chIdentificationService: ChIdentificationService,
+  public domain: ComplaintHandlingDomain,
+  public tipSharedService: TipSharedService,
+  public notificationService: NotificationService,
+  public chTypeDomain: ChTypeDomain,
+  public complainthandlingservice: ComplaintHandlingService,
+  public chProductComplaintService: ChProductComplaintService,
+  router: Router
+) {
+  super(
+    "chIdentification",
+    domain,
+    tipSharedService,
+    notificationService,
+    complainthandlingservice,
+    chTypeDomain,
+    router
+  );
+}
+
 
     ngOnInit(): void {
         super.onInit();
         this.domain.updateChType = this.updateChType.bind(this);
         // Initialize original quantity tracking
         this.originalChQtyCh = 0;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.stateName =  this.tipSharedService.stateInfoService.getCurrentState();
         //if redirected from a ca-link
         let url = new URL(window.location.href);
@@ -186,15 +221,15 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -236,28 +271,20 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
 
-        
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
-            //Called from UI config tab of CH Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
-
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_SAVE', () => {
             this.saveDataAfterValidation();
         });
 
-        
         this.subscribeToEventQueueService(this.chTypeDomain, "SAVE_CONFIGURATION", () => {
             this.saveConfiguration();
         });
-
-        //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
-        //            self.reverseRecord( args.newChStatus );
-        //        } );
 
         this.activate();
 
@@ -286,7 +313,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -349,7 +376,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.chRecord = this.chData.chRecord;
                         this.setHeaderInfo( this.chRecord);
                         if (this.goToApprovals) {
-                            this.tipSharedService.uiRouter.stateService.go("app.complainthandling.chapprovals", {});
+                            this.navigate(['/app/complainthandling/chapprovals']);
                         } else {
                             this.setAccess();
                             this.initUISortingOptions();
@@ -390,8 +417,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (this.isSfeLinkedSerializedCh()) {
                     this.handleLinkedSerializedAssignment();
                 }
-            } 
-            
+            }
+
             if(this.chsn) {
                 this.getSerialCreate(false);
             }
@@ -457,7 +484,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.saveData();
         }
     }
-    
+
     saveData(): void {
         if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
             if (this.isSfeLinkedSerializedCh()) {
@@ -479,7 +506,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         uiLayoutUtils.bindDataSourceToAllUiElements(this.getCombinedArrayOfAllSections(), this);
     }
 
-    
     clickWarningYes(): void {
         let index = this.savedDataWarningMsgs.indexOf(this.focusId);
         if (index > -1) {
@@ -493,7 +519,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.showNextWarningMessage();
     }
 
-    
     clickWarningNo(): void {
         hideModal("#warningMessYesNoChIdent");
         this.doFocus();
@@ -582,6 +607,24 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     saveChDataToDb(cleanup?: boolean): void {
+        // NEW: Validate customer-part relationship before save if parameter is enabled
+        let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+        if (chTypeObj.useCustomerToPartRel === 'T') {
+            // Perform validation and block save if invalid
+            this.validateCustomerPartRelationBeforeSave().then(isValid => {
+                if (isValid) {
+                    // Validation passed, proceed with save
+                    this.proceedWithSave(cleanup);
+                }
+                // If validation failed, save is blocked (user already saw popup)
+            });
+        } else {
+            // Parameter OFF, proceed with save directly
+            this.proceedWithSave(cleanup);
+        }
+    }
+
+    private proceedWithSave(cleanup?: boolean): void {
         if (this.domain.isChCreating || this.domain.isChUpdating || cleanup) {
             if (this.chRecord.chPo) {
                 this.chRecord.chPo = (this.chRecord.chPo).toUpperCase();
@@ -716,7 +759,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
         this.resetEditFlags();
         this.updateViews();
-        // this.$state.go('app.nonconformance.chlist');
+        // this.navigate([this.convertStateToRoute('app.nonconformance.chlist')]);
         super.navigateToPage('chlist');
     }
 
@@ -987,11 +1030,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 for (let i = 0; i < this.serialMasterList.length; i++) {
                     let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
                     this.traceBySerialGridData.push(serial);
-                }               
-                
+                }
+
                 if(shouldOpenSerialModal) {
                     this.createSerial();
-                }                
+                }
             }
         });
     }
@@ -1029,7 +1072,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     processNextFromSerialModel(): void {
         // Ensure original quantity is stored before processing
         this.storeOriginalQuantityIfNeeded();
-        
+
         // ROBUST APPROACH: Always preserve original quantity if user manually entered one
         // and serial count is 0 (i.e., all serials were removed)
         if (this.originalChQtyCh > 0 && this.traceBySerialGridData.length === 0) {
@@ -1043,7 +1086,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             // For truly serialized items or when no original quantity exists, use serial count
             this.chRecord.chQtyCh = this.traceBySerialGridData.length;
         }
-        
+
         // if (this.isTraceByLotDateHeat) {
         //     angular.element('#traceBySerial').modal('hide');
         //     angular.element('#traceByLot').modal('show');
@@ -1051,7 +1094,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         // } else {
         this.populateChSerialMaster(this.traceBySerialGridData);
         this.saveChDataToDb();
-        
+
         // Dispatch event to notify other components
         this.domain.dispatchEvent("CH_MODIFY_KEY_DATA_UPDATED");
         // }
@@ -1524,7 +1567,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         }
     }
 
-    
+
     defaultUiFields(): void {
         this.CHDrawerView = [
 
@@ -2421,8 +2464,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         return currentDate;
     }
 
-    
-
     /** Save UI layout configuration into the database */
     saveConfiguration(): void {
         //First save CH Type then use new revision of CH type to go with UI layout
@@ -2552,7 +2593,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         gridConfig.onContentReady = (e) => {
             if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
-                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;  
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;
             }
         };
 
@@ -2586,7 +2627,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.resetEditFlags();
-                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }
@@ -2613,7 +2654,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     // this.saveDataAfterValidation();
-                    if ((!transitionInfo.goingToState.includes("app.complainthandling") || transitionInfo.goingToState.includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
+                    if ((!transitionInfo.goingToState.includes("/app/complainthandling") || transitionInfo.goingToState.includes("/app/complainthandling/chlist")) && this.chRecord && this.chRecord.chsn > 0) {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }
@@ -2651,7 +2692,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     openCustomerFindForm() {
         this.customerFindFormComponent.loadComponent().then(customerFindForm => {
-            customerFindForm.showFindForm();  
+            customerFindForm.showFindForm();
         });
     }
 
@@ -2687,7 +2728,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         });
     }
 
-    
     drilldownPlanner() {
         this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
@@ -2807,10 +2847,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     addLinkedSerials(serialNumbers: string[]): void {
         let qty: number = serialNumbers.length;
-        
+
         // Store original quantity before modifying
         this.storeOriginalQuantityIfNeeded();
-        
+
         // ROBUST APPROACH: Always preserve original quantity if user manually entered one
         // and serial count is 0 (i.e., all serials were removed)
         if (this.originalChQtyCh > 0 && qty === 0) {
@@ -2824,7 +2864,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             // For truly serialized items or when no original quantity exists, use serial count
             this.chRecord.chQtyCh = qty;
         }
-        
+
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
@@ -2856,6 +2896,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     loadCustomerDetails(): void {
         this.dataModified();
+
         if (this.chRecord.customerNumber) {
             let params1: CustomerRequestDTO = {
                 "customerNumber": this.chRecord.customerNumber,
@@ -2875,6 +2916,137 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             let customerSite: GCustomerSites = {};
             this.updateCustomerInfo(customer, customerSite);
         }
+    }
+
+    /**
+     * Validates all part numbers in CH Product Complaint section before save.
+     * If parameter is enabled and any part number is invalid for the selected customer:
+     * - Shows popup warning
+     * - Blocks save operation
+     * - Resets the invalid part number(s) after user clicks OK
+     * Returns Promise<boolean> - true if valid, false if invalid
+     */
+    validateCustomerPartRelationBeforeSave(): Promise<boolean> {
+        return new Promise<boolean>((mainResolve) => {
+        let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+
+        // Check if parameter is enabled
+        if (chTypeObj.useCustomerToPartRel !== 'T') {
+            mainResolve(true); // Parameter OFF - no validation needed
+            return;
+        }
+
+        // Check if customer is selected
+        if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
+            mainResolve(true); // No customer selected - skip validation
+            return;
+        }
+
+        // Check if there are any product complaints with part numbers
+        if (!this.chData?.chProductComplaint || this.chData.chProductComplaint.length === 0) {
+            mainResolve(true); // No product complaints to validate
+            return;
+        }
+
+        // Collect all part numbers and their indices for validation
+        let invalidPartNumbers: { index: number, partNumber: string, letter: string }[] = [];
+        let validationPromises: Promise<boolean>[] = [];
+
+        this.chData.chProductComplaint.forEach((complaint, index) => {
+            if (complaint.product?.partNumber && complaint.product.partNumber.trim() !== '') {
+                let params: ValidateCustomerPartRelationRequestDTO = {
+                    "partNumber": complaint.product.partNumber,
+                    "customerNumber": this.chRecord.customerNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+
+                let validationPromise = new Promise<boolean>((resolve) => {
+                    this.chProductComplaintService.validateCustomerPartRelation(params)
+                        .subscribe({
+                            next: (data: ValidateCustomerPartRelationResponseDTO) => {
+                                if (!data.isValid) {
+                                    invalidPartNumbers.push({
+                                        index: index,
+                                        partNumber: complaint.product.partNumber,
+                                        letter: complaint.product.chLetter || `Letter ${index + 1}`
+                                    });
+                                }
+                                resolve(data.isValid);
+                            },
+                            error: (error) => {
+                                $log.error("Error validating customer-part relation on customer change:", error);
+                                resolve(false);
+                            }
+                        });
+                });
+
+                validationPromises.push(validationPromise);
+            }
+        });
+
+        // Wait for all validations to complete
+        if (validationPromises.length > 0) {
+            Promise.all(validationPromises).then(() => {
+                if (invalidPartNumbers.length > 0) {
+                    // Build warning message listing all invalid part numbers
+                    let warningMessage = "The following Part Number(s) do not exist in the Customer Master Part Number Relationship for the selected customer:\n\n";
+                    invalidPartNumbers.forEach(item => {
+                        warningMessage += `• ${item.letter}: ${item.partNumber}\n`;
+                    });
+                    warningMessage += "\nThese Part Numbers and the Customer information will be cleared. Please review and re-enter valid data.";
+
+                    // Show popup warning
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        // After user clicks OK, reset ALL part numbers in ALL CH Product Complaint letters
+                        if (this.chData?.chProductComplaint && this.chData.chProductComplaint.length > 0) {
+                            this.chData.chProductComplaint.forEach((complaint) => {
+                                if (complaint?.product) {
+                                    complaint.product.partNumber = "";
+                                    complaint.product.partDescription = "";
+                                }
+                            });
+                        }
+
+                        // Also reset customer fields since the customer change caused validation to fail
+                        this.chRecord.customerNumber = "";
+                        this.chRecord.customerName = "";
+                        this.chRecord.customerAddr1 = "";
+                        this.chRecord.customerAddr2 = "";
+                        this.chRecord.customerAddr3 = "";
+                        this.chRecord.customerAddr4 = "";
+                        this.chRecord.customerCity = "";
+                        this.chRecord.customerState = "";
+                        this.chRecord.customerZip = "";
+                        this.chRecord.customerPhone = "";
+                        this.chRecord.customerFax = "";
+                        this.chRecord.customerEmail = "";
+                        this.chRecord.customerCountry = "";
+                        this.chRecord.customerContact = "";
+                        this.chRecord.customerHostAddressId = "";
+                        this.chRecord.customerType = "";
+
+                        // Mark data as modified since all part numbers and customer were cleared
+                        this.dataModified();
+
+                        // Use setTimeout to ensure UI updates on next tick
+                        setTimeout(() => {
+                            // Notify other components (especially CH Product Complaint) to refresh their views
+                            this.domain.dispatchEvent("RECORD_REFRESHED");
+
+                            // Resolve with false to block save
+                            mainResolve(false);
+                        }, 100);
+                    });
+                } else {
+                    // All validations passed
+                    mainResolve(true);
+                }
+            });
+        } else {
+            // No part numbers to validate
+            mainResolve(true);
+        }
+        });
     }
 
     updateCustomerInfo( customer: GCustomer, customerSite: GCustomerSites ): void {
@@ -2902,5 +3074,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.traceBySerialGridData = [...this.serialMasterList];
         this.numberOfSn = this.traceBySerialGridData.length;
     }
-    
+
 }
+
+export { ChIdentificationComponent as ChIdentification };

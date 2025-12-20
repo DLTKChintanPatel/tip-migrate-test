@@ -1,37 +1,49 @@
-// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {  TaskCodeQueryService } from './taskCodeQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'task-code-query',
-	templateUrl: './taskCodeQuery.html'
+	templateUrl: './taskCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        SkillLevelFindFormModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {
-
     taskCodeQueryService:  TaskCodeQueryService;
     domain: TaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
-    
 
-    constructor(taskCodeQueryService:  TaskCodeQueryService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('taskCodeQuery', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
+    constructor(taskCodeQueryService:  TaskCodeQueryService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('taskCodeQuery', angularDataService, navigationService, taskCodeDomain, tipSharedService, router);
 
         this.taskCodeQueryService = taskCodeQueryService;
         this.domain = taskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         } );
     }
 
@@ -44,7 +56,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             "active": true,
             "usingChildren": false
@@ -54,7 +65,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params = {
             "taskCode":     this.domain.queryData.taskCode,
             "taskDesc":     this.domain.queryData.taskDesc,
@@ -65,7 +75,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
         };
         this.taskCodeQueryService.getTaskCodeList( params )
             .subscribe( data => {
-                $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                 } else {
@@ -81,7 +90,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
       this.skillLevelFindFormComponent.showFindForm();
    }
 
-   
   findFormOkClicked(rows) {
     this.domain.queryData.skillLevel = rows[0].skillLevel;
    }

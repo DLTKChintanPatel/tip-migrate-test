@@ -1,10 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmSkillLevelDetailService } from './tmSkillLevelDetail.service';
 import { TmSkillLevelDomain } from '../tmSkillLevel.domain';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -18,19 +19,27 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'tm-skill-level-detail',
-    templateUrl: './tmSkillLevelDetail.html'
+    templateUrl: './tmSkillLevelDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule
+    ],    
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;
     angularDataService: AngularDataService;
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     commentAttachmentSetting: TipAttachmentSettings;
     commentsText: string;
@@ -41,8 +50,8 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(tmSkillLevelDetailService: TmSkillLevelDetailService,
-            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-        super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
+        super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
 
         this.tmSkillLevelDetailService = tmSkillLevelDetailService;
         this.domain = tmSkillLevelDomain;
@@ -219,15 +228,17 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.domain.currentSelectedRecord.allowSupervisorOverride = "T";
         this.commentsText = "";
         this.initAttachmentBars();
+
+        // Fix: Mark as unsaved so navigation warning appears
+        this.domain.saveDataDisable = false;
     }
 
-
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(!this.domain.saveDataDisable &&!transitionInfo.goingToState.includes("tmskillleveldetail") && !transitionInfo.goingToState.includes("tmskillleveltraining")) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

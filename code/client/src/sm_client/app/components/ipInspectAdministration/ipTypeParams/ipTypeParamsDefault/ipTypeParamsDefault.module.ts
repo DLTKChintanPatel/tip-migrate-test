@@ -1,25 +1,21 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { CommonModule } from "@angular/common";
-import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
 
-import { ipTypeParamsDefaultState } from './ipTypeParamsDefault.state';
-import { IpTypeParamsDefault } from './ipTypeParamsDefault.component';
+// MIGRATION: Replacing UI-Router with Angular Router
+//
+import { RouterModule } from "@angular/router";
 
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: Standalone components now import their own dependencies
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    UIRouterModule.forChild({
-      states: [
-        ipTypeParamsDefaultState
-      ]
-    }),
-  ],
-  declarations: [IpTypeParamsDefault]
+    imports: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class IpTypeParamsDefaultModule { }
-
-export { IpTypeParamsDefaultModule };
+export class IptypeparamsdefaultModule {}

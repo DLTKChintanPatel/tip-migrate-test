@@ -1,25 +1,28 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { validationState } from './validation.state';
-import { Validation } from './validation.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+// MIGRATION: UI-Router removed
 
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CommonModule } from '@angular/common';
+// Removed duplicate RouterModule import
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        validationState
-      ]
-    }),
-  ],
-  declarations: [Validation]
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        // Component is now loaded dynamically
+    ],
 })
-class ValidationModule { }
-
-export { ValidationModule };
+export class ValidationModule {}

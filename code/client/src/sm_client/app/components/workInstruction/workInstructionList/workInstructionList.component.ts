@@ -1,29 +1,32 @@
-// LINT_TAG C1D05A045AAD425550D3F5CCEF2CC8A3188A3976EAA18B0866588DED684E33B1
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
-import { workInstructionService } from "../workInstruction.service";
-import { NotificationService } from "../../../common/notification/notification.service";
-import $log from 'hlog';
-import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.model";
-import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
+import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model"
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'work-instruction-list',
-    templateUrl: './workInstructionList.html'
+    templateUrl: './workInstructionList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent
+    ]
 })
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {
 
@@ -39,12 +42,12 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     isGridFirstLoad: boolean;
     sortOptions: any;
     filter: any;
-
+    
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
     @ViewChild("routeListGrid") routeListGridComponent: GridComponent;
     
-    constructor (public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService ) {
-        super( 'workInstructionList', domain, tipSharedService , workInstructionService, notificationService);
+    constructor ( private workinstructionService: SfeWorkInstructionListService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, router: Router ) {
+        super( 'workInstructionList', domain, tipSharedService, router );
     }
     ngOnInit(): void {
         super.onInit();
@@ -173,7 +176,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad) {
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
@@ -188,7 +191,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             // var currentIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
             if (self.domain.routeListGridData.length > 0) {
                 self.domain.workInstructions.selectedRoutingIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
@@ -206,7 +209,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             // self.domain.workInstructions.selectedRouting = e.data;
             // self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
@@ -234,7 +237,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.workOrderList.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
@@ -267,7 +270,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.woListGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -281,7 +284,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
                 self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(e.selectedRowsData[0]);
@@ -292,14 +295,13 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
                 self.setHeader();
                 this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
-                self.performNavigationLockSequence(self.domain.workInstructions.selectedWo.workOrder);
             } else {
                 self.clearGridSelection();
             }
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navigateToSpecificInstructionTab();
@@ -367,8 +369,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang.ROUTING_REVISION
+                "dataField": 'auditTrailRevision',
+                "caption":   lang.AUDIT_TRAIL_REVISION
             },
             {
                 "alignment": 'center',
@@ -377,8 +379,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "dataField": 'routingRevision',
+                "caption":   lang.ROUTING_REVISION
             },
             {
                 "alignment": 'center',
@@ -430,8 +432,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -573,7 +575,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.ROUTING_TEMPLATE_USED
+                "caption":   lang.TEMPLATE_ROUTE_CODE_USED
             },
             {
                 "alignment": 'center',
@@ -597,17 +599,18 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang.WORK_ORDER_TEMPLATE_USED
             },
+            // TFS-2506375: Removed WO_TEMPLATE_REV column from grid per requirements. Field still exists in backend data but should not be displayed to users.
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'woRoutingTemplateRev',
+            //     "caption":   lang.WO_TEMPLATE_REV
+            // },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
-                "caption":   lang.WO_TEMPLATE_REV
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeRev', // FInd value
+                "dataField": 'auditTrailRevision', // FInd value
                 "caption":   lang.ROUTING_HEADER_REVISED
             },
             {
@@ -623,8 +626,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "dataField": 'routingRevision',
+                "caption":   lang.ROUTING_REVISION
             },
             {
                 "alignment": 'center',

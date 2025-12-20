@@ -41,6 +41,16 @@ export class SnParamsTraceableConfigReportService {
                 "caption":   lang["DATE_NC_CLOSED"]
             },
             {
+                "alignment": 'center',
+                "dataField": 'ncDrawNum',
+                "caption":   lang['NC_DRAWING_NUMBER'],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDrawRev',
+                "caption":   lang['NC_DRAWING_REVISION'],
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'externallyManaged',
                 "caption":            lang["EXTERNALLY_MANAGED"],
@@ -497,8 +507,7 @@ export class SnParamsTraceableConfigReportService {
                 "alignment": 'center',
                 "dataField": 'buildComment',
                 "caption":   lang['BUILD_COMMENT']
-            },
-        ];
+            }];
         return columns;
     }
     

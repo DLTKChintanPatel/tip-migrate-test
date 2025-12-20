@@ -1,20 +1,26 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
-	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html'
-  })
+	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
@@ -34,11 +40,10 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Output() onReactivate = new EventEmitter();
 
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("codeMaintenanceHeaderButtonRow", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super("codeMaintenanceHeaderButtonRow", angularDataService, navigationService, tipSharedService, router);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

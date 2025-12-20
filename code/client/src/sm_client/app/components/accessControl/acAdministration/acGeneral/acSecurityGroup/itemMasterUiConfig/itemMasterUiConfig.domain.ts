@@ -1,9 +1,8 @@
-// LINT_TAG 284448E6A7B73805C1903FA72ADDAE29A55326726AC6C62FDE1B79C2A5B05ECF
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { EventQueueService } from '../../../../../../appEvent/event.queue.service';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ItemMasterUiConfigTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'ITEM_MASTER_UI_CONFIG_EDITED' | 'UPDATE_UI_CONFIG' | 'SAVE_CONFIGURATION';
 @Injectable({
     providedIn: 'root',
@@ -36,13 +35,6 @@ export class ItemMasterUiConfigDomain extends EventQueueService<ItemMasterUiConf
         this.uiConfigHist = {};
         this.uiConfigNameList = [];
         this.uiConfigEdited = false;
-        // this.dispositionCodeList = [];
-        // this.processReportList = [];
-        // this.causeCodeList = [];
-        // this.defectCodeList = [];
-        // this.disCodeList = [];
-        // this.originalGridData = [];
-        // this.uiConfigListGridData = [];
     }
 
     /**Call on new NC Type creation */
@@ -130,64 +122,8 @@ export class ItemMasterUiConfigDomain extends EventQueueService<ItemMasterUiConf
         this.uiConfigEdited = false;
     }
 
-    // resetUiConfig(userData) {
-    //     if (Object.keys(this.originalUiConfig).length > 0) {
-    //         this.uiConfig = angular.copy(this.originalUiConfig);
-    //     } else {
-    //         this.uiConfig = this.defaultUiConfig();
-    //         this.setDefaults(userData);
-    //     }
-    //     this.editedUiConfig = {};
-    //     this.edited = false;
-    //     this.saveDataDisable = true;
-    // }
-    // //used to set message on save
-    // setEditedUiConfig(param, value) {
-    //     this.editedUiConfig[param] = value;
-    //     this.edited = true;
-    //     this.saveDataDisable = false;
-    // }
-
-    // setUiConfigAndEditedType(param, value) {
-    //     this.uiConfig[param] = value;
-    //     this.setEditedUiConfig(param, value);
-    // }
-
-    // //if a param change needs to be called outside the current controller, the method is extended here.
-    // //ex: "activation/general activation -- WCL - waiting close" disables activation/auto-assign/task plan,
-    // //which in turn alters assignAuthorAfterTaskplan in activation/generalActivation
-    // autoAssignTaskplanWclEdit() {
-    //     if (this.uiConfig.autoAssignTaskplanWcl == 'F' && this.uiConfig.assignAuthorAfterTaskplan == 'T') {
-    //         this.setUiConfigAndEditedType('assignAuthorAfterTaskplan', 'F');
-    //     }
-    // }
-
-    // getSaveUiConfigReqDto() {
-    //     let uiConfigReq = {};
-    //     uiConfigReq.acItemMasterUiConfigPk = this.uiConfig.acItemMasterUiConfigPk ? this.uiConfig.acItemMasterUiConfigPk : 0;
-    //     uiConfigReq.typeCode = this.uiConfig.typeCode;
-    //     uiConfigReq.uiConfigRev = this.uiConfig.uiConfigRev;
-    //     uiConfigReq.businessUnit = this.uiConfig.businessUnit;
-    //     for (var prop in this.uiConfig) {
-    //         // if (this.uiConfig[prop] != this.originalUiConfig[prop] ) {
-    //         uiConfigReq[prop] = this.uiConfig[prop];
-    //         // }
-    //     }
-    //     let params = {
-    //         "uiConfig":    uiConfigReq,
-    //         "newUiConfig": uiConfigReq.acItemMasterUiConfigPk ? false : true
-    //     };
-    //     return params;
-    // }
-
     saveUiConfigCallback( savedUiConfig, newUiConfig ) {
         this.uiConfig = savedUiConfig;
-        // if ( !newUiConfig ) {
-        //     this.uiConfigListGridData[this.currentRecordIndex] = savedUiConfig;
-        // } else {
-        //     this.uiConfigListGridData.push( savedUiConfig );
-        //     this.currentRecordIndex = this.uiConfigListGridData.length - 1;
-        // }
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = true;

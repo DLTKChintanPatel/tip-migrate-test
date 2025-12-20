@@ -9,7 +9,7 @@ import { CASortApprovalRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { CorrectHistListRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctHistListRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"
@@ -117,8 +117,7 @@ export class CaApprovalsService {
                 "caption":   lang["TASK_SEQUENCE"],
                 "sortOrder": 'asc',
                 "visible":   false
-            },
-        ];
+            }];
         return columns;
     }
 

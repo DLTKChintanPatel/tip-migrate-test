@@ -109,10 +109,10 @@
                         <!--  -->
                 </div>
                 <div class="col-md-6">
-                    <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label><span class="required">*</span>
-                    <input id='mdManufacturingPlan2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.mrpRouteRev" capitalize="true"
-                        [disabled]="disableMfgPlanHeaderSelectedFields()" (change)="recordChanged()" maxlength="20"
-                        (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" >
+                    <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label><!-- TFS-2506384: Changed from MRP_REVISION --><span class="required">*</span>
+                    <input id='mdManufacturingPlan2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.routingRevision" capitalize="true"
+                        [disabled]="disableRoutingRevisionField()" (change)="recordChanged()" maxlength="20"
+                        (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" ><!-- TFS-2506384: Changed from mrpRouteRev, MRP_REVISION and MRP_Revision; uses disableRoutingRevisionField() for DELTEK-specific logic -->
                 </div>
             </div>
         </div>
@@ -157,60 +157,63 @@
     <div class="row">
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="list" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="list" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist" aria-controls=""
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanlist']" aria-controls=""
                         role="tab"> {{vari[0].LIST}} </a>
                 </li>
-                <li id="plan" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="plan" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_0" attr.title="{{vari[0].PLAN}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview" aria-controls=""
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']" aria-controls=""
                         role="tab"> {{vari[0].PLAN}} </a>
                 </li>
-                <li id="planApproval" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="planApproval" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_2" attr.title="{{vari[0].PLAN_APPROVAL}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanapproval" aria-controls=""
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanapproval']" aria-controls=""
                         role="tab"> {{vari[0].PLAN_APPROVAL}} </a>
                 </li>
-                <li id="routing" role="presentation"  uiSrefActive="active" style="max-width:18em" [hidden]="hideRoutingTab">
+                <li id="routing" role="presentation"  routerLinkActive="active" style="max-width:18em" [hidden]="hideRoutingTab">
+                    <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null && domain.currentSelectedRecord.routeCode != null" id="tab_3"
                         attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep"
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep']"
                         aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null && domain.currentSelectedRecord.routeCode == null" id="tab_3"
                         attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute']"
                         aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
 
                 </li>
                 <!-- uiSrefActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.**'}" -->
-                <li id="operationCode" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="operationCode" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vari[0].OPERATION_CODE}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null" id="tab_3"
                         attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist"
-                        [uiParams]="{accessType: planAccessType}"
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist']"
+                        [queryParams]="{accessType: planAccessType}"
                         aria-controls="" role="tab"> {{vari[0].OPERATION_CODE}}</a>
                 </li>
                 <!-- uiSrefActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.**'}" -->
-                <li id="specificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="specificInstructions" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vari[0].SPECIFIC_INSTRUCTIONS}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null" id="tab_3"
                         attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist"
+                        [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist']"
                         aria-controls="" role="tab"> {{vari[0].SPECIFIC_INSTRUCTIONS}} </a>
                 </li>
             </ul>
         </div>
     </div>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 <div class="modal" id="mfgPlanReportModal" tabindex="-1" role="dialog">
     <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">

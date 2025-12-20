@@ -244,7 +244,7 @@ public class InterfaceDeltekWebToTipQaService extends InterfaceDeltekService {
                     (dataNode.has("MO_NOTES") ? dataNode.get("MO_NOTES").asText(): "");
             Long memoMtsn = StringHelper.isNullorEmpty(memoText) ? 0 : memoService.saveMemo("G", agentInfo.getBusinessUnit(), memoText, 0L);
             stgWorkOrder.setWorkOrderNoteMtsn(memoMtsn);
-            stgWorkOrder.setMrpRouteRev(stgWorkOrder.getPartRevision());
+            stgWorkOrder.setRoutingRevision(stgWorkOrder.getPartRevision());  // TFS-2506375
         }
         stgWorkOrder.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         return stgWorkOrder;

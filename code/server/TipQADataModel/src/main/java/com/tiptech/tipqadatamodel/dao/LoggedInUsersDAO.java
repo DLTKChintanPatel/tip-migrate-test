@@ -75,6 +75,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         return response;
     }
 
+    @Transactional
     public void saveOrUpdateLoggedInUsers(GLoggedInUsers request, boolean isLoginApi, String client) {
         Session session = sessionFactory.openSession();
         try {
@@ -139,6 +140,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public void saveOrUpdateGAudit(GAudit request, String client) {
         Session session = sessionFactory.openSession();
         try {

@@ -1,30 +1,33 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeListService } from "./sfeList.service";
 import lodash from 'lodash';
-import { StateParams } from "@uirouter/core";
-import { ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
+import { ConditionFormatEvent, ConditionalFormatItem } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
-import { SfeQueryBuilderComponent } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
-import { QueryConditionType, QueryDetailsType, SfeDefaultQueryType } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipConditionFormatComponent } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { SfeQueryBuilderComponent } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
+import { QueryConditionType, QueryDetailsType, SfeDefaultQueryType } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipConditionFormatComponent } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import moment from 'moment';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import DataSource from "devextreme/data/data_source";
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
 import { ShopFloorWorkOrderItem } from "../shopFloorExecution.types";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { map } from "rxjs/operators";
 import { HttpResponse } from "@angular/common/http";
 import { interval, Observable } from "rxjs";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { SnCustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/snCustomElementDataDTO.model";
 import { SfeMaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/sfeMaterialAllocationDTO.model";
@@ -35,16 +38,25 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
 
 @Component({
     selector: "sfe-list",
-    templateUrl: "./sfeList.html"
+    templateUrl: "./sfeList.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        SfeQueryBuilderComponent,
+        TipConditionFormatComponent
+    ]
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     fromState: String;
     sfeListgridCanEdit: boolean;
     formattingConditions: ConditionalFormatItem[];
-    clickTimer: any; 
+    clickTimer: any;
     loadFunction: Function;
-    stateParams: StateParams;
+    stateParams: any;
     currentDate: Date;
     sfeRowData: ShopFloorWorkOrderItem;
     queryResultPromise: Promise<any>;
@@ -54,7 +66,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     isExecutingQuery: boolean;
     showDataCapture: boolean = false;
 
-
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
 
     @ViewChild('infoWoGrid') infoWoDataGrid: GridComponent;
@@ -62,12 +73,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     @ViewChild('infoWoRouteGrid') infoWoRouteGrid: GridComponent;
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
-    
-    constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeList", domain, tipSharedService, shopFloorExecutionService);
-    }
 
+    constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
+        super("sfeList", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
+    }
 
     ngOnInit(): void {
         super.onInit();
@@ -93,7 +102,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         let self = this;
         this.showDataCapture = false;
 
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.vari = this.angularDataService.returnLanguage();
 
         super.subMenuDisableAll();
@@ -160,13 +169,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     initializeGridHelper(): void {
-        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
+        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName,
                 this.infoWoDataGrid.getGridInstance());
-        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
+        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName,
                 this.infoTiDataGrid.getGridInstance());
-        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
+        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName,
                 this.infoWoRouteGrid.getGridInstance());
-        
+
     }
 
     getListCurrentDate(): void {
@@ -179,7 +188,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
     }
 
-    
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
             "businessUnit":  this.userData.businessUnit,
@@ -334,7 +342,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
                 this.domain.current.mapSource.filter(filter ? filter : null);
                 this.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
-                
 
                 this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._array : []);
 
@@ -439,7 +446,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
                 this.getTcmImSetup(e);
             }));
-            gridConfig.toolbar.items.unshift(GridHelper.getSfeShowRouteOperationCheckboxConfig(this.vari[0], 
+            gridConfig.toolbar.items.unshift(GridHelper.getSfeShowRouteOperationCheckboxConfig(this.vari[0],
                 this.domain.current.showRouteOperations ? this.domain.current.showRouteOperations : false,
                 (data) => {
                     this.showRouteOperationCheckBoxOnValueChangedFunction(data);
@@ -537,7 +544,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    
     executeFromQueryBuilder(params: QueryRequestDTO) {
         if (params.showRouteOperations || params.showGroupOp == 'T') {
             this.domain.current.showRouteOperations = true;
@@ -1236,7 +1242,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
             "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
-            "routeRev":        this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+            "auditTrailRevision": this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision ? this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision : 0,
             "mfgQty":          null,
             "partNumber":      this.domain.selectedWorkOrderData.partNumber
         };
@@ -1252,7 +1258,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
             "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
-            "routeRev":        selectedRow.routeRev ? selectedRow.routeRev : 0,
+            "auditTrailRevision": selectedRow.auditTrailRevision ? selectedRow.auditTrailRevision : 0,
             "mfgQty":          null,
             "partNumber":      selectedRow.partNumber
         };
@@ -1273,7 +1279,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     refreshGrid(): void {
-        let dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType); 
+        let dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType);
         dataGrid.refresh();
         dataGrid.repaint();
     }
@@ -1294,7 +1300,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     navigateToInstruction(params: any): void {
-        this.tipSharedService.uiRouter.stateService.go("app.shopfloorexecution.sfeinstructions", params);
+        this.navigate(['/app/shopfloorexecution/sfeinstructions'], params);
     }
 
     changeSelectedRow(): void {
@@ -1361,7 +1367,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     deselectDuplicateRows(e: SelectionChangedEvent<ShopFloorWorkOrderItem, ShopFloorWorkOrderItem>): void {
         let duplicateRows: ShopFloorWorkOrderItem[] = [];
         e.selectedRowKeys.forEach((item1, index1) => {
-            let duplicateRow: ShopFloorWorkOrderItem = e.selectedRowKeys.find((item2, index2) => 
+            let duplicateRow: ShopFloorWorkOrderItem = e.selectedRowKeys.find((item2, index2) =>
                 index1 < index2 && item1.workOrder == item2.workOrder && item1.gworkOrderOperStepsPk == item2.gworkOrderOperStepsPk);
             if (duplicateRow) {
                 duplicateRows.push(item1);

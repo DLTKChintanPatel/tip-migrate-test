@@ -1,27 +1,32 @@
 
-// LINT_TAG 7B78E7D085DAE8F753E19D010D1F514285E032FF3FFCFBEF4E0F8990DFCD4E2D
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component} from "@angular/core";
-import lodash from 'lodash';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { workInstructionService } from "../workInstruction.service";
-import { NotificationService } from "../../../common/notification/notification.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
+import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'work-order-approval',
-    templateUrl: './workOrderApproval.html'
+    templateUrl: './workOrderApproval.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericApprovalComponent
+    ]
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
     gridIsViewOnly: boolean;
     thisContext: any;
     
-    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService) {
-        super('workOrderApproval', domain, tipSharedService, workInstructionService, notificationService);
+    constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('workOrderApproval', domain, tipSharedService, router);
         if (!this.vari) {
             this.initLanguage();
         }
@@ -34,7 +39,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         this.thisContext = this;
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
         });
 
         // $scope.$on('tip:logout', () => {
@@ -56,8 +61,8 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         if (updatedWorkOrder) {
             lodash.merge(this.domain.workInstructions.selectedWo, updatedWorkOrder);
             this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
             this.setHeader();
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");

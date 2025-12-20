@@ -1,18 +1,27 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { TcSessionVariablesService } from "./tcSessionVariables.service";
-
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'tc-session-variables',
-    templateUrl: './tcSessionVariables.html'
-  })
+    templateUrl: './tcSessionVariables.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        OperationFindFormComponent,
+        TipTrueFalseValueDirective,
+        CapitalizeDirective
+    ],  })
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {
 
     localStorage: Storage;
@@ -27,8 +36,8 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
          this.operationFindForm.componentSetter(e);
     }
 
-     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tcSessionVariables', angularDataService, uiRouter, null, tipSharedService);
+     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tcSessionVariables', angularDataService, navigationService, null, tipSharedService, router);
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

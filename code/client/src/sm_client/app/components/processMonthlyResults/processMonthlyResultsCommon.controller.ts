@@ -1,18 +1,17 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {
-    TabInfo
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ProcessMonthlyResultsDomain} from "./processMonthlyResults.domain";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
-import {SupplierPerformanceRequestDTO} from "../../common/dataservice/dto/supplierPerformanceRequestDTO.model";
-import {SpRatingResult} from "../../common/dataservice/domain/spRatingResult.model";
-import {SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE} from "../common/enums-angular";
-import {SpNcRate} from "../../common/dataservice/domain/spNcRate.model";
-import {isNullOrUndefined} from "../../utils/objectUtils";
-import {SupplierNameRequestDTO} from "../../common/dataservice/dto/supplierNameRequestDTO.model";
-import { SpSettings } from "../../common/dataservice/domain/spSettings.model";
+import {SupplierPerformanceRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierPerformanceRequestDTO.model";
+import {SpRatingResult} from "src/sm_client/app/common/dataservice/domain/spRatingResult.model";
+import {SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE} from "src/sm_client/app/components/common/enums-angular";
+import {SpNcRate} from "src/sm_client/app/common/dataservice/domain/spNcRate.model";
+import {isNullOrUndefined} from "src/sm_client/app/utils/objectUtils";
+import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { SpSettings } from "src/sm_client/app/common/dataservice/domain/spSettings.model";
 
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;
@@ -28,9 +27,8 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     supplierMRUValues: string[];
     commodityCodeMRUValues: string[];
 
-
-    constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, processMonthlyResultsDomain, tipSharedService);
+    constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, processMonthlyResultsDomain, tipSharedService, router);
         this.domain = processMonthlyResultsDomain;
         this.setAccess();
 
@@ -49,7 +47,6 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
 
-
         if (this.userData.restrictSupplier && name === 'processmonthlyresults') {
             this.domain.supplier = this.userData.restrictSupplier;
             this.findSupplier(this.domain.supplier);
@@ -59,7 +56,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     navToTab(tabName: string) : void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigate([tab.url]);
         }
     }
 
@@ -264,7 +261,6 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         return isValid;
     }
 
-
     ratingBySupplierValidation() : boolean {
         let isValid : boolean = true;
         if (!(this.domain.supplier.length > 0) && !(this.printGroup.length > 0)) {
@@ -318,8 +314,6 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         this.domain.formulaMessage += "\n\n" + "* Result: " + (result ? result : "0");
         this.showWarningMessage(this.domain.formulaMessage);
     }
-
-
 
     prepareForumalaStringsForNc(formulaStrings) : void {
         this.domain.formulaMessage += this.getVariMessage("QUAL_USES_DATE_REC") + " = "

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Injectable({
@@ -85,8 +85,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
                 alignment: 'center',
                 dataField: 'hostMrpType',
                 caption: lang["HOST_MRP_TYPE"]
-            },
-        ];
+            }];
         return columns;
     }
 }

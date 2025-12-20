@@ -1,15 +1,24 @@
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { TraceableConfigurationCommonController } from './traceableConfigurationCommon';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
 	selector: 'traceable-configuration',
-    templateUrl: './traceableConfiguration.html'
-  })
+    templateUrl: './traceableConfiguration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        TipDownloadFileComponent
+    ],  })
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {
 
     partNumberMRUValues: any;
@@ -22,11 +31,11 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     warningMessage: string;
-    constructor (public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService , public tipSharedService: TipSharedService ) {
-        super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService );
+    constructor(public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService, router );
         this.tcTabUrlMap =  new Map();
         this.updateTcTabUrls();
-       
+
     }
     ngOnInit(): void {
         super.onInit();
@@ -59,8 +68,15 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     }
 
     updateTcTabUrls(fromSfe: boolean = false): void {
-        this.tcTabUrlMap.set("tcList", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetclist" : "app.traceableconfiguration.tclist"); 
-        this.tcTabUrlMap.set("tcDetails", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" : "app.traceableconfiguration.tcdetail"); 
+        this.tcTabUrlMap.set("tcList", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetclist" : "/app/traceableconfiguration/tclist");
+        this.tcTabUrlMap.set("tcDetails", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail" : "/app/traceableconfiguration/tcdetail");
+    }
+
+    navigateToTab(tabKey: string): void {
+        const routeUrl = this.tcTabUrlMap.get(tabKey);
+        if (routeUrl) {
+            this.navigate([routeUrl]);
+        }
     }
    
-}     
+}     // Missing CommonModule export

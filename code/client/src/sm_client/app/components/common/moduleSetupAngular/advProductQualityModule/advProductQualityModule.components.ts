@@ -1,8 +1,7 @@
-// LINT_TAG 64B41671974DAF706FB80502E00C85035CB222C17F7816321CC949F69321CF6B
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -149,6 +148,4 @@ export class AdvProductQualityModuleComponent {
         this.initializeData();
     }
 }
-
-
 

@@ -1,25 +1,33 @@
-import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import { OnInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeHistoryService } from './gtTypeHistory.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtTypeHist } from 'src/sm_client/app/common/dataservice/domain/gtTypeHist.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtTypeService } from '../gtType.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'gt-type-history',
-    templateUrl: './gtTypeHistory.html'
-  })
+    templateUrl: './gtTypeHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],  })
 export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	gtTypeHistoryListGridContainer: string;
 	gtTypeHistoryListGenericName: string;
@@ -35,10 +43,9 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("certificationReportTextContainer") ertificationReportHtmlEditorComponent: DxHtmlEditorComponent;
 
-
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeHistoryService: GtTypeHistoryService, gtTypeService: GtTypeService) {
-		super("gtTypeHistory", domain, tipSharedService, gtTypeService);
+        private gtTypeHistoryService: GtTypeHistoryService, gtTypeService: GtTypeService, router: Router) {
+		super("gtTypeHistory", domain, tipSharedService, gtTypeService, router);
         this.certificationReportForType = "";
     }
 	ngOnInit(): void {
@@ -119,7 +126,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 			pageSize: 10,
 		};
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (this.gtTypeHistoryList.length > 0 && this.firstload) {
                 this.loadHistoryData(this.gtTypeHistoryList[0]);
                 this.firstload = false;
@@ -130,7 +137,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadHistoryData(e.data);
             }
@@ -204,4 +211,4 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
 		setHtmlConfigToComponent(this.ertificationReportHtmlEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

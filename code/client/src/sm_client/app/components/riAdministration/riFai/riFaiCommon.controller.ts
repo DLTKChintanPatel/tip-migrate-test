@@ -1,15 +1,14 @@
+import { Router } from '@angular/router';
 import { RiFaiTransactRequestDTO } from "src/sm_client/app/common/dataservice/dto/riFaiTransactRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
-
 
 export class RiFaiCommonController extends BaseComponentController {
     domain: RiFaiDomain;
@@ -17,8 +16,8 @@ export class RiFaiCommonController extends BaseComponentController {
     currentModified: boolean;
     isNewRecord: boolean;
 
-    constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riFaiDomain, tipSharedService);
+    constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riFaiDomain, tipSharedService, router);
         this.domain = riFaiDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -42,7 +41,7 @@ export class RiFaiCommonController extends BaseComponentController {
             "businessUnit":     this.domain.currentRecord.businessUnit
         };
         this.riFaiService.getRiFaiTransact(params).subscribe( data => {
-            $log.info( "getRiFaiTransact: ", data );
+            // TODO: Fix hlog usage - $log.info( "getRiFaiTransact: ", data );
             if ( data.message ) {
                 this.showOkWarningMessage(data.message);
             } else {
@@ -81,7 +80,7 @@ export class RiFaiCommonController extends BaseComponentController {
             this.riFaiService.getSupplierName(params).subscribe(data => {
                 this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.domain.siteCodeList && this.domain.currentRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
-                    this.domain.queryData.siteCode = "";
+                    this.domain.userData.siteCode = "";
                 }
                 this.domain.siteCodeList.sort();
             });

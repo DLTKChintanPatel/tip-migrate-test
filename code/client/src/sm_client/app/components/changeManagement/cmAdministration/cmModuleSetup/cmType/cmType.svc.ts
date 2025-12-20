@@ -1,8 +1,7 @@
-// LINT_TAG 376958A865A02709CBD0E43B3A41C5A30FE9CA9358E6F1281B5E7EB1B1E9BB95
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CmTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';

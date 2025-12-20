@@ -1,26 +1,26 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { UIRouterModule } from '@uirouter/angular';
-import { PartCriticalityCodeQueryModule } from './partCriticalityCodeQuery/partCriticalityCodeQuery.module';
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router disabled during Angular Router migration
+// 
+import { PartcriticalitycodequeryModule } from './partCriticalityCodeQuery/partCriticalityCodeQuery.module';
 import { PartCriticalityCodeFormViewModule } from './partCriticalityCodeFormView/partCriticalityCodeFormView.module';
-import { PartCriticalityCodeListModule } from './partCriticalityCodeList/partCriticalityCodeList.module';
-import { partCriticalityCodeState } from './partCriticalityCode.state';
+import { PartcriticalitycodelistModule } from './partCriticalityCodeList/partCriticalityCodeList.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { PartCriticalityCode } from './partCriticalityCode.component';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                partCriticalityCodeState
-            ]
-        }),
-        PartCriticalityCodeQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        PartcriticalitycodequeryModule,
         PartCriticalityCodeFormViewModule,
-        PartCriticalityCodeListModule
+        PartcriticalitycodelistModule,
+        PartCriticalityCode
     ],
-    declarations: [PartCriticalityCode],
-    
 })
 
 class PartCriticalityCodeModule { }

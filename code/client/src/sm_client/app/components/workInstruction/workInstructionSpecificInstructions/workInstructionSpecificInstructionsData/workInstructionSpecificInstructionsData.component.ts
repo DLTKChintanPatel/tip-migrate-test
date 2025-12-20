@@ -1,45 +1,61 @@
-// LINT_TAG 6CADF8758C346A95B870AB869C6A67E09325BAD1FD3B611668951D6B883DC3F6
 'use strict';
 import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
-import { WorkInstructionCommonController } from '../../workInstructionCommon.controller';
-import $log from 'hlog';
+import BaseComponentController from '../../../baseComponent.controller';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
-import { workInstructionService } from '../../workInstruction.service';
-import { NotificationService } from '../../../../common/notification/notification.service';
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { addElementsToEditor, addSingleCustomElementToEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
-import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import DataSource from 'devextreme/data/data_source';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { AssetFamilyFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/common/tipOperationUpdateForm/tipOperationUpdateForm.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { EditorComponent } from '@tinymce/tinymce-angular';
+import { EditorComponent, EditorModule } from '@tinymce/tinymce-angular';
 import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from "@angular/platform-browser";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
-    templateUrl: './workinstructionspecificinstructionsdata.html'
+    templateUrl: './workinstructionspecificinstructionsdata.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        EditorModule,
+        TipOperationUpdateFormComponent,
+        DataSegmentFindFormComponent,
+        AssetFamilyFindFormComponent,
+        AssetNumberFindFormComponent,
+        TipAttachmentBarModule,
+        GridModule,
+        TipAttachmentBarComponent
+    ]
 })
-export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstructionCommonController {
+export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 
     workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
     customElementData: any;
+    domain: WorkInstructionDomain;
     recordAssetGroupsGridContainer: string;
     customDataCaptureView: any;
     visibleAttachSettings: any;
@@ -109,9 +125,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, workInstructionDomain : WorkInstructionDomain, tipSharedService: TipSharedService, workInstructionService: workInstructionService, notificationService: NotificationService,
-        private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
-        super( 'WorkInstructionSpecificInstructionsData', workInstructionDomain, tipSharedService, workInstructionService, notificationService);
+    constructor (workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
+        private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer, protected router: Router) {
+        super( 'WorkInstructionSpecificInstructionsData', angularDataService, navigationService, workInstructionDomain, tipSharedService, router);
+        this.domain = workInstructionDomain;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         if ( !this.vari ) {
             this.initLanguage( );
@@ -119,7 +137,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         //this.$scope = $scope;
         //this.$compile = $compile;
         this.customDataCaptureView = [];
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, true);
         this.tinyMceLoaded = false;
         this.tinymceFirstLoad = true;
         this.isAuditTrailGridContentReady = false;
@@ -193,11 +211,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         //this.initializeCustomVariable();
         var self = this;
 
-
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_LIST_CHANGED', () => {
             this.loadSpecificInstructionData();
         });
-
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_CHANGED', () => {
             this.loadSpecificInstructionData();
@@ -218,7 +234,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         //     // transitionTo() promise will be rejected with
         //     // a 'transition prevented' error
         // });
-
 
         // $scope.$on( 'tip:logout', () => {
         //     $log.info( " tip:logout" );
@@ -259,7 +274,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;
-        return !this.domain.screenIsViewOnly && !this.domain.wiSpecInstLockState.lockedByOther && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        return !this.domain.screenIsViewOnly && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (this.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
@@ -367,43 +382,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
     }
 
     editRecord() {
-        this.lockSpecInstRecord(this.domain.workInstructions.specificInstructions?.specInstSn);
-    }
-
-    /**
-     * Lock specific instruction record when user starts editing
-     */
-    private lockSpecInstRecord(specInstSn: number): void {
-        // Don't lock if invalid, already locked by this user, or locked by other user
-        if (!specInstSn ||
-            specInstSn <= 0 ||
-            this.domain.wiSpecInstLockState.lockedSn === specInstSn ||
-            this.domain.wiSpecInstLockState.lockedByOther) {
-            return;
-        }
-
-        // Set lockedSn immediately to prevent race condition from multiple rapid calls
-        this.domain.wiSpecInstLockState.lockedSn = specInstSn;
-
-        const requestBody = {
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            lockSN: specInstSn,
-            moduleCode: this.domain.wiSpecInstLockModuleCode
-        };
-
-        this.angularDataService.lockRecord(requestBody).subscribe(
-            (response: any) => {
-                if (!response || !response.body) {
-                    // If lock failed, reset lockedSn
-                    this.domain.wiSpecInstLockState.lockedSn = 0;
-                }
-            },
-            (error) => {
-                // Reset lockedSn on error
-                this.domain.wiSpecInstLockState.lockedSn = 0;
-            }
-        );
+        this.domain.workInstructions.recordEdited = true;
+        this.domain.workInstructions.textEdited = true;
     }
 
     async setSpecificInstructionData() {
@@ -420,7 +400,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
                 await this.loadElements();
                 let self = this;
                 setTimeout(() => {
-                    if (!this.checkEditOrDeleteSpecificInstruction(self) || this.domain.wiSpecInstLockState.lockedByOther) {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
                         this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
                         this.tinyMceEditor.editor.nodeChanged();
                     } else {
@@ -466,7 +446,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         };
 
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#generalRoutingOpWarningModal');
@@ -531,10 +511,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            $log.info("params: ", params);
+            // TODO: Fix hlog usage - $log.info("params: ", params);
             const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
             const data = result.body;    
-            $log.info("getAllCustomElements: ", data);
+            // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -724,7 +704,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         };
 
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             let temp = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -914,7 +894,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         };
 
         gridConfig.onEditorPreparing = (e: any) => {
-            $log.info('onEditorPreparing', e);
+            //, TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -1089,10 +1069,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
             }
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor.editor);
-            const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
-            if (specInstSn) {
-                this.lockSpecInstRecord(specInstSn);
-            }
+            this.domain.workInstructions.recordEdited = true;
+            this.domain.workInstructions.textEdited = true;
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal( '#generalWorkInstructionDataWarningModal' );
@@ -1150,7 +1128,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
 
     updateRecordsToElementsRelation() {
         var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
-        $log.info("elements ===>", elements);
+        // TODO: Fix hlog usage - $log.info("elements ===>", elements);
         let elementIds: any = [];
         let elementList: any = [];
         for (var i = 0; i < elements.length; i++) {
@@ -1203,10 +1181,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
-        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
-        if (specInstSn) {
-            this.lockSpecInstRecord(specInstSn);
-        }
+        this.domain.workInstructions.recordEdited = true;
     }
 
     saveVisibleAttachments(group) {
@@ -1217,10 +1192,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
-        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
-        if (specInstSn) {
-            this.lockSpecInstRecord(specInstSn);
-        }
+        this.domain.workInstructions.recordEdited = true;
     }
 
     openAuditTrailModal () {
@@ -1280,19 +1252,19 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
             if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter =  dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  lodash.isEqual(lastSelectedRow, {})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null ||  lodash.isEqual(lastSelectedRow, {}) )) {
                     e.component.selectRowsByIndexes([0]);
                     self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData()[0];
                     if (self.specificInstructionAuditTrailRowData) {
@@ -1309,7 +1281,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.currentSpecificInstructionAuditTrailGridResults = items;
                             if (!self.auditTrailFirstLoad) {
                                 self.currentRecordIndex = 0;
@@ -1324,7 +1296,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         };
 
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.isAuditTrailGridContentReady = false;
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
@@ -1505,8 +1477,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -1792,13 +1764,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         //                     if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
         //                         let template = "";
         //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
+        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
         //                         let template = "";
         //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
+        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     }
@@ -1822,7 +1794,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if (e.newData.assetValue) {
                 this.validateAssetValue(e.newData.assetValue);
             }

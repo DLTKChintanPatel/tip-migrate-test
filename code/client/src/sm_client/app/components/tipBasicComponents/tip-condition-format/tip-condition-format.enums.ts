@@ -13,7 +13,6 @@ export enum CONDITIONAL_FORMAT_OPERATION_GROUPS {
     list =           'list'
 };
 
-
 export enum CONDITIONAL_FORMAT_MODULE_NAMES {
     TCM_INVENTORY_MASTER = "TCM_INVENTORY_MASTER",
     TCM_VIEW_TRANSACTION = "TCM_VIEW_TRANSACTION",
@@ -241,6 +240,5 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["caPriority", caPriority],
         ["caStatus", caStatus]
         ])
-    ],
-]);
+    ]]);
 

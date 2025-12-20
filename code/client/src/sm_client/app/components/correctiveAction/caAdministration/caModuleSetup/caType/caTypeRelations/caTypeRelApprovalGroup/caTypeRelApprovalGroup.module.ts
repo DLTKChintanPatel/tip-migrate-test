@@ -1,32 +1,38 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeRelApprovalGroupState } from "./caTypeRelApprovalGroup.state";
-import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DevExtremeModule } from "devextreme-angular";
-import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
-import { ReassigneeFindFormModule } from "../../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
-
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    ReassigneeFindFormModule,
-    LocationFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeRelApprovalGroupState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeRelApprovalGroup ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        ReassigneeFindFormModule,
+        // LocationFindFormModule removed - was incorrectly imported
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-class CaTypeRelApprovalGroupModule { }
-
-export { CaTypeRelApprovalGroupModule };
+export class CatyperelapprovalgroupModule {}

@@ -1,31 +1,43 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
-import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { MdManufacturingPlanRoutingOpStepService } from './mdManufacturingPlanRoutingOpStep.service';
-import { GRouteOperationSteps } from '../../../../../common/dataservice/domain/gRouteOperationSteps.model';
+import { GRouteOperationSteps } from 'src/sm_client/app/common/dataservice/domain/gRouteOperationSteps.model';
 import { MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
-import { isNullOrEmptyString, objectIsEmpty } from '../../../../../utils/objectUtils';
-import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { DepartmentFindFormComponent } from '../../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
 	selector: 'md-manufacturing-plan-routing-op-step',
-    templateUrl: './mdManufacturingPlanRoutingOpStep.html'
-})
+    templateUrl: './mdManufacturingPlanRoutingOpStep.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent,
+        DxTextBoxModule
+    ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;
     operationCodes: any[];
@@ -64,8 +76,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.operationFindFormComponent.componentSetter(element);
     }
 
-    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("MdManufacturingPlanRoutingOpStep", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router) {
+        super("MdManufacturingPlanRoutingOpStep", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
@@ -86,7 +98,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.isCommaneOperation = false;
         this.dataWithCommaneOperation = null;
         this.alternateGrpPopulating = false;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.mdManufactruingPlanRoutingComponent = mdManufactruingPlanRoutingComponent;
         this.additionalCondition = false;
@@ -136,8 +148,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.domain, 'GO_TO_MFG_SPECIFIC_INSTRUCTION', () => {
             self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
-            this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
-        
+            this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
+
         }); 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
             self.domain.routeScreenReadOnly = true;
@@ -146,7 +158,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
-            //this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            //this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 
@@ -186,8 +198,11 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             "fromHost":               'F',
             "reworkStep":             'F',
             "businessUnit":           this.userData.businessUnit,
-            "addedAt":                new Date().getTime() // this is a unique id for the step without pk
-
+            // TFS-2093935-JMW-0014.04: Date effectiveness fields
+            "startDate":              new Date(),   // Default to current date on new insert
+            "endDate":                null,        // Default to NULL
+            "addedAt":                new Date().getTime(), // this is a unique id for the step without pk,
+            "auditTrailRevision":     self.domain.routingData.gRouteCode?.auditTrailRevision
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -244,11 +259,133 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         }
 
         response = response && this.opStepListValid(data, applyingStepList);
+        
+        // TFS-2093935-JMW-0014.04, 0014.06, 0014.08: Date effectiveness validation
+        if (!this.validateOperationStepDates(data)) {
+            response = false;
+        }
 
         return response;
     }
+    /**
+     * Validate operation step date effectiveness
+     * TFS-2093935-JMW-0014.04, 0014.06, 0014.08
+     */
+
+    validateOperationStepDates(data): boolean {
+        // // PREVENT-UM-0002: Start Date is required
+        if( !data.startDate || data.startDate === null || data.startDate === '' ) {
+            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
+            // TFS-2093935-JMW-0014.05: Focus to Start Date after modal closes
+            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                this.setFocusToDateField(data, 'startDate');
+            });
+            showModal("#generalRoutingOpWarningModal");
+            return false;
+        }
+        // PREVENT-UM-0004: End Date >= Start Date
+        if( data.endDate && data.startDate ){
+            let startTime = new Date(data.startDate).getTime();
+            let endTime = new Date(data.endDate).getTime();
+            if ( endTime <startTime ) {
+                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
+                // TFS-2093935-JMW-0014.10: Focus to End Date after modal closes
+                $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                    this.setFocusToDateField(data, 'endDate');
+                });
+                showModal("#generalRoutingOpWarningModal");
+                return false;
+            }
+        }
+
+         // PREVENT-UM-0003: Sub-step start date validation
+        const parentSubStep = this.findParentSubStep(data.stepOrder);
+
+        if (parentSubStep && data.startDate) {
+            const currentStepTime = new Date(data.startDate).getTime();
+
+            if (parentSubStep.stepOrderSub ==  data.stepOrderSub) {
+                // This IS the parent substep - check that its date is <= all other substeps
+                const childSubSteps = this.opStepListGridData.filter( step =>
+                    step.stepOrder === data.stepOrder && step.stepOrderSub > data.stepOrderSub
+                );
+
+                for ( const childStep of childSubSteps ) {
+                    if ( childStep.startDate ) {
+                        const childStepTime = new Date(childStep.startDate).getTime();
+                        if(currentStepTime > childStepTime) {
+                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                            // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
+                            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                                this.setFocusToDateField(data, 'startDate');
+                            });
+                            showModal("#generalRoutingOpWarningModal");
+                            return false;
+                        }
+                    }
+                }
+            } else if (parentSubStep.stepOrderSub < data.stepOrderSub) {
+                //This is NOT the parent - validate the parent date <= current date
+                if ( parentSubStep.startDate ) {
+                    const parentStepTime = new Date(parentSubStep.startDate).getTime();
+                    if( parentStepTime > currentStepTime ) {
+                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                        // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
+                        $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                            this.setFocusToDateField(data, 'startDate');
+                        });
+                        showModal("#generalRoutingOpWarningModal");
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Find the parent substep (smallest/lowest substep) for the same step order
+     * Example: If Step 10 has substeps 4, 5, 6 → Parent is 10.4
+     * TFS-2093935-JMW-0014.06
+     */
+    findParentSubStep(stepOrder: number): any {
+        // Get all sub-steps for the same step order
+        const allSubSteps = this.opStepListGridData.filter(step =>
+            step.stepOrder === stepOrder
+        );
+
+        // If no sub-steps found, return null
+        if (!allSubSteps || allSubSteps.length === 0) {
+            return null;
+        }
+
+        // Find the substep with the minimum stepOrderSub (parent)
+        return allSubSteps.reduce((minSubStep, current) => {
+            return (current.stepOrderSub < minSubStep.stepOrderSub) ? current : minSubStep;
+        });
+    }
+
+    /**
+     * Set focus to date field after validation error
+     * TFS-2093935-JMW-0014.05, 0014.07, 0014.10
+     */
+    setFocusToDateField(data: any, fieldName: string): void {
+        if (this.opStepListGridComponent) {
+            const dataGrid = this.opStepListGridComponent.getGridInstance();
+            const rowIndex = this.opStepListGridData.indexOf(data);
+            if (rowIndex >= 0) {
+                setTimeout(() => {
+                    dataGrid.editCell(rowIndex, fieldName);
+                }, 100);
+            }
+        }
+    }
 
     saveStepRelation() {
+        if(this.opStepListGridComponent){
+            const dataGrid = this.opStepListGridComponent.getGridInstance();
+            dataGrid.closeEditCell();
+        }
         if (this.RowValidation(this.selectedStep, false)) {
             this.opRecordedEdited = false;
             this.domain.recordEdited = false;
@@ -402,7 +539,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
             this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params)
                 .subscribe(data => {
-                    $log.info('routingList: ', data);
+                    // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal("#generalRoutingOpWarningModal");
@@ -477,7 +614,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             // if (self.updateValueMap && e.component) {
             //     this.$timeout(() => {
@@ -529,7 +666,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.newRec = self.selectedStepIndex;
@@ -540,7 +677,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
 
         gridConfig.onInitNewRow = ( e ) => {
@@ -582,7 +719,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
 
             //var keys = e.component.getSelectedRowKeys();
 
@@ -617,8 +754,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
-                            { "key": 'P', "value": 'P' },
-                        ];
+                            { "key": 'P', "value": 'P' }
+    ];
                     }
                     col.lookup = {
                         "dataSource":  dropDownList,
@@ -636,8 +773,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     col.lookup = {
                         "dataSource": [
                             { "key": 'Y', "value": 'Y' },
-                            { "key": 'N', "value": 'N' },
-                        ],
+                            { "key": 'N', "value": 'N' }
+    ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
@@ -719,8 +856,17 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             });
         };
 
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data") {
+                // TFS-2093935-JMW-0014.03: Add red border to Start Date cell
+                if (e.column.dataField === 'startDate') {
+                    $(e.cellElement).addClass('required-field2');
+                }
+            }
+        };
+
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
 
             if ( e.parentType == 'dataRow' ) {
                 if (!this.allowUpdatingPlanRouting()) {
@@ -896,6 +1042,29 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         self.opRecordedEdited = true;
                     };
                     e.editorOptions.readOnly = e.row.data.altOperation !== 'Y' || !canOpEditSpecInst;
+                } else if (e.dataField == 'startDate') {
+                    // TFS-2093935-JMW-0014.01, 0014.03: Add red border and control editability
+                    e.editorElement.classList.add('required-field2');
+                    // Only allow editing if not from host and can edit step
+                    e.editorOptions.readOnly = !canOpEditSpecInst || e.row.data.fromHost === 'T';
+                    e.editorOptions.onValueChanged = (args) => {
+                        if (self.opRecordedEdited == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        }
+                        e.setValue(args.value);
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == 'endDate') {
+                    // TFS-2093935-JMW-0014.02: Control editability based on From Host flag
+                    // Only allow editing if not from host and can edit step
+                    e.editorOptions.readOnly = !canOpEditSpecInst || e.row.data.fromHost === 'T';
+                    e.editorOptions.onValueChanged = (args) => {
+                        if (self.opRecordedEdited == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        }
+                        e.setValue(args.value);
+                        self.opRecordedEdited = true;
+                    };
                 }
             }
             self.domain.recordEdited = self.opRecordedEdited;
@@ -957,7 +1126,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
         gridConfig.stateStoring = this.opStepListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.opStepListGridHelper.getToolBarConfig(gridConfig.columns);
-        
 
         return gridConfig;
     }
@@ -981,7 +1149,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.dataEdited();
         this.domain.recordEdited = true;
     }
-
 
     canEditOpStep(data) {
         return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
@@ -1040,7 +1207,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     // operationFindFormGridClickOK(rows: OperationFindFormEvent) {
     //     if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
     //         if (this.findFormTarget == 'query') {
-    //             this.domain.queryData.operationCode = rows[0].operationCode;
+    //             this.domain.userData.operationCode = rows[0].operationCode;
     //         }
     //     }
     // }
@@ -1207,7 +1374,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     navigateToRouteTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute'], {});
     }
 
     canAddToPlan(): boolean {
@@ -1233,7 +1400,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;

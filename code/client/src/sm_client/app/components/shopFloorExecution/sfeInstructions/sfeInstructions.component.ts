@@ -1,13 +1,17 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeInstructionsService } from "./sfeInstructions.service";
-import lodash from 'lodash';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import * as lodash from 'lodash';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DataSegmentSupOverride } from "src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model";
 import { SFEInstructionDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
@@ -21,7 +25,7 @@ import { SfeSnCustomElementDataDTO, SfeTipQaUiElement } from "../shopFloorExecut
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TimeLapseOperationDataRowDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRowDTO.model";
-import { findDataGridByContainerName, GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { findDataGridByContainerName, GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { SnAssetCustomDataSaveDTO } from "src/sm_client/app/common/dataservice/dto/snAssetCustomDataSaveDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
@@ -34,16 +38,26 @@ import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "src/sm_client/app/c
 import { createRecordLockSubscriptionTopic } from "src/sm_client/app/utils/recordLockUtils";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipZoomZoomImageComponent } from "../../common/tipZoomZoomImage/tipZoomZoomImage.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipZoomZoomImageComponent } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 @Component({
     selector: "sfe-instructions",
-    templateUrl: "./sfeInstructions.html"
+    templateUrl: "./sfeInstructions.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        SpecInstComponent,
+        TipZoomZoomImageComponent
+    ]
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -83,10 +97,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     @ViewChild("specInstDisplayForSfeInt") specInstDisplayComponent: SpecInstComponent;
 
-
-    constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService,
-        public tipSharedService: TipSharedService) {
-            super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService);
+    constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService, public tipSharedService: TipSharedService, router: Router) {
+            super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
     }
 
     ngOnInit(): void {
@@ -103,7 +115,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.allAttachmentBarSettings = [];
         this.instructionData = null;
         this.domain.fullScreenDisable = false;
-       
 
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
@@ -112,7 +123,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.dataSegmentSupOverrideGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
-        
 
         var self = this;
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
@@ -121,7 +131,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             self.getSpecificInstructions(doNotResetBatch);
             self.getOperationNotesData();
         })
-
 
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             self.getSpecificInstructions();
@@ -147,7 +156,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.subscribeToEventQueueService(this.domain, "FOCUS_ON_INSTRUCTION_DATA_SEGMENT", () => {
             self.setFocusFromBarcode();
         })
-
 
         this.subscribeToEventQueueService(this.domain, "BATCH_LOCKED", () => {
             self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
@@ -242,8 +250,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 "workOrder":              this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
                 "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode":              this.domain.selectedWorkOrderData.templateRouterCodeUsed,
-                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "routeCode":              this.domain.selectedWorkOrderData.templateRouteCodeUsed,
+                "routeNumber":            this.domain.selectedWorkOrderData.routingNumber,
                 "businessUnit":           this.userData.businessUnit,
                 'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
                 'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
@@ -256,7 +264,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.sfeInstructionsService.getSFEInstructionData( request )
                 .subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        // this.$state.go( 'error', { "data": data.message } );
+                        // this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     }
                     this.instructionData = data;
                     if (this.instructionData.instructionData.length > 1) {
@@ -683,8 +691,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             })
 
-            
-            
         }
     }
 
@@ -786,7 +792,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         return gridData;
     }
 
-    
     getTimeLapseInfoGridConfig(): TipGridConfig<TimeLapseOperationDataRowDTO> {
         let gridConfig: TipGridConfig<TimeLapseOperationDataRowDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.sfeInstructionsService.getTimeLapseInfoGridColumns(this.vari[0]);

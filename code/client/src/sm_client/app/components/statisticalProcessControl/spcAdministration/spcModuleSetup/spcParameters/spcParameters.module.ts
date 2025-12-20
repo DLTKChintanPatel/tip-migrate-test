@@ -1,38 +1,31 @@
 import {CommonModule} from "@angular/common";
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import { RouterModule } from "@angular/router";
 import {SpcParameters} from './spcParameters.component';
-import {spcParametersState} from './spcParameters.state';
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {spcParametersState} from [state file];
 import {FormsModule} from "@angular/forms";
 import {SpcParametersControlModule} from "./spcParametersControl/spcParametersControl.module";
 import {SpcParametersCommentsModule} from "./spcParametersComments/spcParametersComments.module";
 import {SpcParametersRevisionHistoryModule} from "./spcParametersRevisionHistory/spcParametersRevisionHistory.module";
-import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGeneral.module";
-import {
-    GenericCodeMaintenanceTabsModule
-} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
-
+import {SpcparametersgeneralModule} from "./spcParametersGeneral/spcParametersGeneral.module";
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                spcParametersState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         SpcParametersControlModule,
         SpcParametersCommentsModule,
         SpcParametersRevisionHistoryModule,
-        SpcParametersGeneralModule,
-        GenericCodeMaintenanceTabsModule,
-        DownloadModuleTypeSettingsModule,
+        SpcparametersgeneralModule,
+        SpcParameters
     ],
-    declarations: [SpcParameters],
-    
 })
-class SpcParametersModule {
-}
-
-export {SpcParametersModule};
+export class SpcParametersModule {}

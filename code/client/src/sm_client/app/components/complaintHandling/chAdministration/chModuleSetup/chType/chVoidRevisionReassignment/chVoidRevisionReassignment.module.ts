@@ -1,25 +1,27 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignment.component";
-import { chVoidRevisionReassignmentState } from "./chVoidRevisionReassignment.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                chVoidRevisionReassignmentState
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ChVoidRevisionReassignmentComponent]
 })
-
-class ChVoidRevisionReassignmentModule {  }
-
-export { ChVoidRevisionReassignmentModule };
+export class ChVoidRevisionReassignmentModule {  }

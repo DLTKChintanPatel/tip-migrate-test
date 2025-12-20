@@ -1,14 +1,15 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import QRCode from 'qrcode';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
@@ -33,18 +34,15 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     storageLifeExpirationDate?: string | Date;
 };
 
-
 export class InventoryMasterCommonController extends BaseComponentController {
     gtLocationList: GtLocationResponseDTO[];
     record: TcmInventoryRecordType;
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
+    massReasonForAdjustmentOfContainerQty: string;
 
-    constructor(public name: string, 
-        public inventoryMasterService: InventoryMasterService,
-        public domain: InventoryMasterDomain,
-        public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain, public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     onAfterViewInit(): void {
@@ -143,7 +141,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-        this.tipSharedService.uiRouter.stateService.go('app.inventorymaster.inventory');
+        this.navigate(['/app/inventorymaster/inventory']);
         if (this.qrImage) {
             this.qrImage.src = "";
         }
@@ -167,8 +165,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
             { "recordKey": "container", "qrKey": "SN" },
             { "recordKey": "inventoryItemNumber", "qrKey": "INV" },
             { "recordKey": "shelfLifeExpirationDate", "qrKey": "EXPIR" },
-            { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" },
-        ];
+            { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" }];
         let QRString = "";
         for (let i = 0; i < keys.length; i++) {
             let val = record[keys[i].recordKey];

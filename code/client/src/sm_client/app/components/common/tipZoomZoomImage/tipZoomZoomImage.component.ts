@@ -1,15 +1,22 @@
 'use strict';
 import $log from 'hlog';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { OnInit, AfterViewInit, OnChanges, SimpleChanges, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tip-zoom-zoom-image',
-  templateUrl: './tipZoomZoomImage.html'
+  templateUrl: './tipZoomZoomImage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
-export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
+export class TipZoomZoomImageComponent implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: any;
     @Input() fieldName: any;
     @Input() visibleImage: any;
@@ -41,6 +48,12 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
         this.activate();
     }
 
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['visibleImage'] && !changes['visibleImage'].firstChange) {
+            this.activate();
+        }
+    }
+
     activate() {
         if (!this.visibleImage) {
             //transparent image so null is not thrown
@@ -48,7 +61,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
             this.isVisible = false;
         }
         this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.visibleImage+'');
-        
+
         ($(this.sfeInstructionImageDiv) as any).draggable({ "handle": 'img' });
         $log.info("isVisible: ", this.isVisible);
     }
@@ -62,7 +75,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
                 this.zoom = 1;
             }
         }
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     zoomOut () {
@@ -74,12 +87,12 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
         } else if (this.zoom > 0.1) {
             this.zoom = this.zoom - 0.1;
         }
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     zoomOne() {
         this.zoom = 1;
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     zoomFit() {
@@ -90,10 +103,17 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
         } else {
             this.zoom = 500 / h;
         }
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     changeExpand() {
         this.expanded = this.expanded ? false : true;
+    }
+
+    applyZoom() {
+        $( '#sfeImageDiv' + this.fieldName + ' img' ).css({
+            'transform': 'scale(' + this.zoom + ')',
+            'transform-origin': 'left top'
+        });
     }
 }

@@ -1,16 +1,19 @@
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
 import { TitleOccupationDomain } from './titleOccupation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class TitleOccupationCommonController extends BaseComponentController {
     domain: TitleOccupationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
 
         this.domain = titleOccupationDomain;
     }
@@ -32,15 +35,15 @@ export class TitleOccupationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationlist');
+        this.navigate(['/app/codemaintenance/titleoccupation/titleoccupationlist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationquery');
+        this.navigate(['/app/codemaintenance/titleoccupation/titleoccupationquery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationdetails');
+        this.navigate(['/app/codemaintenance/titleoccupation/titleoccupationdetails']);
     }
 
     setAccess() {

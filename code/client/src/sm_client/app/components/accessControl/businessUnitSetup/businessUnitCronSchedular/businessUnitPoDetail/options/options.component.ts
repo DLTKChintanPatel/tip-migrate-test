@@ -1,5 +1,9 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import * as lodash from 'lodash';
 import { TPODetailOptions } from "src/sm_client/app/common/dataservice/domain/tPODetailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -11,12 +15,16 @@ import { BusinessUnitPoDetailService } from "../businessUnitPoDetail.service";
 import { BusinessUnitPoDetailCommonController } from "../businessUnitPoDetailCommon.controller";
 import { OptionsService } from "./options.service";
 
-
-
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 @Component({
     selector: 'options',
-    templateUrl: "./options.html"
+    templateUrl: "./options.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule
+    ],    
 })
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 
@@ -24,11 +32,10 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
     interfaceAgentOptionsData: TPODetailOptions;
     checkBoxValueChangeAfterNavigation: boolean;
     prevValue: boolean = null;
-    
 
     constructor(private optionsService: OptionsService, businessUnitPoDetailService: BusinessUnitPoDetailService,
-    public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("options", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitPoDetailDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("options", businessUnitPoDetailService, domain, businessSetupDomain, tipSharedService, router);
     }
     
     ngOnInit(): void {
@@ -103,4 +110,4 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
        this.checkBoxValueChangeAfterNavigation = false;
     }
 
-}
+}// Missing CommonModule export

@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -3580,20 +3581,23 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
-        } 
+        }
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
-        if (loadOptions.containsKey("sort")) {
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
+        Map<String, Object> filterParams = new HashMap<>();
         Map<String, Map<String,String>> columnMapping = DmDocumentColumns.toMap();
-        if (loadOptions.containsKey("filter")) {
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
@@ -3654,6 +3658,10 @@ public class DMDocumentDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for ( String key : dates.keySet() ) {
             query.setParameter(key, dates.get(key));
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<DmDocumentResultDTO> response = new ArrayList<>();
