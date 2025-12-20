@@ -1,14 +1,16 @@
-// LINT_TAG 4D7E8913259BAEA255C2680DF1CFB4462BE923761828769A17418E0C64B613E7
 'use strict';
-import $log from 'hlog';
 import { ChTypeCommonController } from './chTypeCommon.controller';
 import { ChTypeService } from './chType.service';
 import { ChTypeDomain } from './chType.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
 import { ChTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeSaveUpdateRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -19,7 +21,13 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'ch-type',
-    templateUrl: './chType.html'
+    templateUrl: './chType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -29,8 +37,8 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
     
-    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
-        super('chType', domain, tipSharedService);
+    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('chType', domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -42,7 +50,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
             this.angularDataService.returnLanguage();
         });
         this.domain.allAttachmentBarComponents = [];
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.chtype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/chtype")) {
             this.domain.clear();
         }
 
@@ -497,27 +505,27 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
             'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
         let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
             'chTypeEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
-        let allowedState = ['app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
-            'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chtypeescalation',
-            'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
+        let allowedState = ['/app/chtype/chactivation', '/app/chtype/chcodeusage/chforcecodeusage',
+            '/app/chtype/chcodeusage/chgeneralcodeusage', '/app/chtype/chdefaults', '/app/chtype/chtypeescalation',
+            '/app/chtype/chintegration', '/app/chtype/chtypecomments', '/app/chtype/chvoidrevisionreassignment'];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.domain.recordEdited && (!goingToState.startsWith('app.chtype.chtypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.domain.recordEdited && (!goingToState.startsWith('/app/chtype/chtypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 {
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                     this.goingToStateParam = transitionInfo.goingToStateParams;
                     if (shouldPreventStateChange) {
@@ -534,7 +542,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                         if (!this.hasSavedAttachmentBars) {
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.tipSharedService.uiRouter.stateService.go(stateGoingTo, this.goingToStateParam);
+                                this.navigate([stateGoingTo], this.goingToStateParam );
                             });
                         }
                     }
@@ -544,7 +552,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
             default: {
@@ -554,3 +562,5 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
         return doLogout;
     }
 }
+
+export { ChTypeComponent as ChType };

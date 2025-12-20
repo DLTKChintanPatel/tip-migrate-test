@@ -1,31 +1,38 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RevisionHistoryService } from './revisionHistory.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { RiParametersService } from '../riParameters.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-parameters-revision-history',
-    templateUrl: './revisionHistory.html'
+    templateUrl: './revisionHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     revisionHistoryGridContainer: string;
     revisionHistoryGridConfig: TipGridConfig<RiSetupHistDTO>;
     revisionHistoryGenericName: string;
@@ -33,10 +40,8 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
     @ViewChild(GridComponent) dataGrid: GridComponent;
     receivingInspectionRowData: RiSetupHistDTO;
 
-    constructor(revisionHistoryService: RevisionHistoryService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("revisionHistory", riParametersService, riParametersDomain, tipSharedService);
+    constructor(revisionHistoryService: RevisionHistoryService, riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService, riParametersService: RiParametersService, router: Router) {
+        super("revisionHistory", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.revisionHistoryService = revisionHistoryService;
         this.domain = riParametersDomain;
@@ -91,13 +96,13 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.revisionHistoryData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRevision;
@@ -120,7 +125,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRevisionHistoryGridResults = items;
                             if (!this.domain.firstRILoad) {
                                 this.domain.currentRevisionHistoryIndex = 0;
@@ -136,7 +141,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.riparameters.activation');
+                    this.navigate(['/app/riparameters/activation']);
                 } else {
                     if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                         this.domain.currentSelectedRevision = e.data;
@@ -150,7 +155,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         };
         
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             let dataGrid = this.dataGrid.getGridInstance();
             GridHelper.scrollToSelectedListRowStandard(dataGrid); 
         };

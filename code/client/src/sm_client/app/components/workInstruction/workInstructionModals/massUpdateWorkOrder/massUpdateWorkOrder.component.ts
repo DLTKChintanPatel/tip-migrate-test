@@ -1,40 +1,52 @@
-// LINT_TAG 6BB131F430218D0DF4C562D7DFB8DD4BA2DCA46C9F58F2AD65832DD9EAC05BE2
 'use strict';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { WoOpStepResultDTO } from "../../../../common/dataservice/dto/woOpStepResultDTO.model";
-import { GWorkOrders } from "../../../../common/dataservice/domain/gWorkOrders.model";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { WoOpStepResultDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultDTO.model";
+import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import {map} from "rxjs/operators";
 import {
     MassUpdateWorkInstructionWorkOrderRequestDTO
-} from "../../../../common/dataservice/dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/massUpdateWorkInstructionWorkOrderRequestDTO.model";
 import {
     GetWorkOrderOperationStepsForMassUpdateRequestDTO
-} from "../../../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
-import {SFEInstructionDataRequestDTO} from "../../../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
+import {SFEInstructionDataRequestDTO} from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import baseComponentController from "../../../baseComponent.controller";
 import {Properties} from "devextreme/ui/html_editor";
 import {
     FindFormTextAttachmentUtils
-} from "../../../common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
+} from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 import { ChangeEventMassUpdateDTO } from '../../workInstruction.domain';
 
+import { CommonModule } from '@angular/common';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @Component({
     selector: 'mass-update-work-order',
-    templateUrl: './massUpdateWorkOrder.html'
+    templateUrl: './massUpdateWorkOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
+        TipAttachmentBarComponent
+    ]
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 
@@ -72,10 +84,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     upperGridGenericName: string;
     lowerGridGenericName: string;
 
-
     @ViewChild("upperGrid") upperGridComponent: GridComponent;
     @ViewChild("lowerGrid") lowerGridComponent: GridComponent;
-
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
@@ -319,7 +329,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "workOrder":                this.currentWorkOrder.workOrder,
                 "stepOrder":                this.specificInstruction.stepOrder,
                 "stepOrderSub":             this.specificInstruction.stepOrderSub,
-                "routeRev":                 this.currentWorkOrder.routeRev,
+                "auditTrailRevision":       this.currentWorkOrder.auditTrailRevision,
                 "operationCode":            this.specificInstruction.operationCode,
                 "businessUnit":             this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
@@ -502,12 +512,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'templateRouteRevUsed',
             "caption":      lang.ROUTE_TEMPLATE_REV,
             "allowEditing": false
-        }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang.WO_TEMPLATE_REV,
-            "allowEditing": false
-        }, {
+        },
+        // TFS-2506375: Removed WO_TEMPLATE_REV column from mass update grid per requirements. Field still exists in backend data but should not be displayed to users.
+        // {
+        //     "alignment":    'center',
+        //     "dataField":    'woRoutingTemplateRev',
+        //     "caption":      lang.WO_TEMPLATE_REV,
+        //     "allowEditing": false
+        // },
+        {
             "alignment":    'center',
             "dataField":    'productGroup',
             "caption":      lang.PRODUCT_GROUP,
@@ -517,8 +530,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'businessUnit',
             "caption":      lang.BUSINESS_UNIT,
             "allowEditing": false
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -624,8 +637,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
             },
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -729,7 +742,6 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
-
 
     prepareAttachmentSettings() {
         this.attachmentSettings = {

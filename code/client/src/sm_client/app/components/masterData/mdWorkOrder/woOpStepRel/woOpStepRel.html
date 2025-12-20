@@ -2,8 +2,8 @@
 <div class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-sm-12 col-md-3 col-lg-3">
-            <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
-            <input id='woOpStepRel1' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.routeRev" readonly capitalize="true" (focus)="helpModalListener(vari[0].CURR_ROUTING_HEADER_REV, 'Route_Revision')"> 
+            <label for="mdRoutingNum">{{vari[0].CURR_AUDIT_TRAIL_REVISION}}</label>  <!-- TFS-2506375: Re-labeled from "Current Routing Header Revision" to "Current Audit Trail Revision" -->
+            <input id='woOpStepRel1' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.auditTrailRevision" readonly capitalize="true" (focus)="helpModalListener(vari[0].CURR_AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision')">
         </div>
         <div class="col-sm-12 col-md-3 col-lg-3">
             <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
@@ -27,13 +27,13 @@
                 <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
 				<button id='woOpStepRelButton3' class="btn" attr.title="{{vari[0].NEW}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
-                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.routeRev" 
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.auditTrailRevision" 
                     (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='woOpStepRelButton4' class="btn" attr.title="{{vari[0].DELETE}}" 
                     [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true || !selectedStep 
-                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.routeRev"
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.auditTrailRevision"
                     (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

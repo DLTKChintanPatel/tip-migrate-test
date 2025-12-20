@@ -1,6 +1,8 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Component, ViewChild } from "@angular/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameDeleteRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -9,30 +11,40 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CaTaskPlanTemplateDomain } from "./caTaskPlanTemplate.domain";
 import { CaTaskPlanTemplateService } from "./caTaskPlanTemplate.service";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'ca-task-plan-template',
-    templateUrl: './caTaskPlanTemplate.html'
+    templateUrl: './caTaskPlanTemplate.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ],
+    
   })
-export class CaTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
+export class CaTaskPlanTemplate extends BaseComponentController {
     angularDataService: AngularDataService;
     vari: any[];
     domain: CaTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, uiRouter : UIRouter,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService) {
-        super("caTaskPlanTemplate", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+    constructor(angularDataService: AngularDataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, navigationService : NavigationService,
+        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService, router: Router) {
+        super("caTaskPlanTemplate", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
 
         this.domain = caTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
+
+        // Initialize domain in constructor to prevent data clearing issues
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {

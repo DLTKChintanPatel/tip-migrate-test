@@ -1,17 +1,28 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { SpcMachineListRequestDTO } from "../../../../common/dataservice/dto/spcMachineListRequestDTO.model";
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { SpcMachineListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcMachineListRequestDTO.model";
 
 @Component({
   selector: 'tip-machine-code-find-form',
-  templateUrl: './machineCodeFindForm.html'
+  templateUrl: './machineCodeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent
+    ]
 })
 
 export class MachineCodeFindFormComponent implements OnInit {
@@ -119,4 +130,4 @@ export class MachineCodeFindFormComponent implements OnInit {
 type FindFormDataType = {
     machine?: string;
     machineDesc?: string;
-}
+}// Missing CommonModule export

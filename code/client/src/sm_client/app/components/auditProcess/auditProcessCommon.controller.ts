@@ -1,34 +1,35 @@
-import $log from 'hlog';
 import lodash from 'lodash';
+import $log from 'hlog';
+import { Router } from '@angular/router';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
-import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
-import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { NotificationService } from '../../common/notification/notification.service';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AmTypeDomain } from '../auditAdministration/amType/amType.domain';
-import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
-import { AmCustomDataGetRequestDTO } from '../../common/dataservice/dto/amCustomDataGetRequestDTO.model';
-import { AmCustomData } from '../../common/dataservice/domain/amCustomData.model';
-import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
-import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCustomDataSaveRequestDTO.model';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { AmCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCustomDataGetRequestDTO.model';
+import { AmCustomData } from 'src/sm_client/app/common/dataservice/domain/amCustomData.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { AmCustomDataSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCustomDataSaveRequestDTO.model';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
-import { PopupAdditionalParamsType } from '../tipBasicComponents/tip-popup/tip-popup.component';
-import { AmRecord } from '../../common/dataservice/domain/amRecord.model';
+import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
+import { PopupAdditionalParamsType } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
+import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -44,12 +45,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
     
-    constructor(public name: string, 
-        public auditProcessService: AuditProcessService,
-        public domain: AuditProcessDomain,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
             this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
         } else {
@@ -61,9 +58,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     setPwadmin() {
         if (objectIsEmpty(this.domain.amPwadmin)) {
             return firstValueFrom(this.auditProcessService.getAMPwadmin()).then(data => {
-                $log.info('get AMPWADMIN: ', data);
+                // TODO: Fix hlog usage - $log.info('get AMPWADMIN: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message});
                 } else {
                     this.domain.setAmPwadmin(data.pwadmin);
                     this.isAmSchedulingDisabled = true;
@@ -100,7 +97,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params) {
-        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
+        this.navigate(['/app/auditprocess/auditidentification'], params);
     }
 
     setRecord(record) {
@@ -316,7 +313,6 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.isFlowOverIconVisible = true;
         }
 
-
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -502,7 +498,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
     }
 
-    
     /**Save custom element data in DB*/
     saveCustomElementsData() {
         let dataToSave = this.createCustomElementDataDto();
@@ -724,5 +719,38 @@ export class AuditProcessCommonController extends BaseComponentController {
                 resolve('');
              });
         });
+    }
+
+    unlockAudit(cleanup?: boolean): void {
+        if (!this.domain.lockedByOther && this.domain.amRecord?.amsn) {
+            let params: RecordLockingRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       this.domain.amRecord.amsn,
+                "moduleCode":   "AM"
+            };
+            $log.info('Unlocking audit record - params:', params);
+            this.auditProcessService.unlockAudit(params, cleanup || false).subscribe();
+            this.domain.lockedSn = 0;
+        }
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged);
+
+        // Check if record has been modified
+        if (this.domain.recordChanged) {
+            $log.info("Audit has unsaved changes - recordChanged flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking Audit records on confirmed exit");
+        if (this.domain.amRecord?.amsn && this.domain.lockedSn !== 0) {
+            this.unlockAudit(true);
+        }
     }
 }

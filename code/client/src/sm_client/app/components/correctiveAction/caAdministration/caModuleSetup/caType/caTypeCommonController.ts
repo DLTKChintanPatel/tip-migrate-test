@@ -1,8 +1,9 @@
-// LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
+import { Router } from '@angular/router';
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { UIRouter } from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -22,9 +23,8 @@ class CaTypeCommonController extends BaseComponentController {
     stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, caTypeDomain, tipSharedService);
+    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, caTypeDomain, tipSharedService, router);
         this.caTypeService = caTypeService;
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -254,11 +254,11 @@ class CaTypeCommonController extends BaseComponentController {
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
@@ -267,19 +267,19 @@ class CaTypeCommonController extends BaseComponentController {
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
-                } else if (this.uiRouter.globals.current.name.includes('catypecomments')) {
+                } else if (this.navigationService.getCurrentState().name.includes('/app/catype/catypecomments')) {
                     //this.stateInfoService.getCurrentState()
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
-                        return false; 
+                        return false;
                     }
                 }
-                if (!transitionInfo.goingToState.includes("app.catype")) {
+                if (!transitionInfo.goingToState.includes("/app/catype")) {
                     this.domain.caTypeGridData = [];
                 }
                 break;
@@ -296,12 +296,12 @@ class CaTypeCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
         let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'caPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
-        let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
+        let allowedState = [ '/app/catype/activation', '/app/catype/integration', '/app/catype/codeusage', '/app/catype/capopup', '/app/catype/escalation', '/app/catype/validation', '/app/catype/voidrevisionreassignment', '/app/catype/catypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.catype.catypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('/app/catype/catypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;

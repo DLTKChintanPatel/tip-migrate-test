@@ -1,32 +1,41 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmListService } from "./cmList.svc";
-import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
-import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { ChangeManagementDomain } from "../changeManagement.domain";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
     templateUrl: './cmList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        GridComponent
+    ],
     selector: 'cm-list'
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -55,8 +64,8 @@ export class CmListComponent extends ChangemanagementCommonController implements
     passedQuery: any;
     
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmListService: CmListService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-        super('cmList', domain, tipSharedService, notificationService, changeManagementService);
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, router: Router) {
+        super('cmList', domain, tipSharedService, notificationService, changeManagementService, router);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {
             "showDetail": {
@@ -85,9 +94,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
     
     ngOnInit(): void {
         super.onInit();
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
@@ -205,7 +214,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                             if (newFilter || newSortOptions) {
                                 this.cmMapSource.load()
                                     .then((items) => {
-                                        $log.info('My filtered datasource', items);
+                                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;
                                         if (this.domain.selectedCmListRow) {
                                             this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedCmListRow);
@@ -233,21 +242,21 @@ export class CmListComponent extends ChangemanagementCommonController implements
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // Double Click
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     this.getDataAndGo(e.data);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
                     this.clickTimer = setTimeout( () => {
                         //single click
-                        $log.info("single");
+                        // TODO: Fix hlog usage - $log.info("single");
                         if (e.data) {
                             this.setCurrentRecord(e.data);
                             if (this.userData.restrictSupplier) {
@@ -317,7 +326,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     getDataAndGo(record) {
         this.getCmData(record).subscribe(data => {
-            $log.info('Received Selected Row Data: ', data);
+            // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data) {
@@ -343,7 +352,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         params.showDetail = this.queryArg.addCol.showDetail.val;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.cmListService.queryCmList(params).subscribe(data => {
-            $log.info('loadCmList Received: ', data);
+            // TODO: Fix hlog usage - $log.info('loadCmList Received: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showWarningMessage(data.message);
             } else {
@@ -354,7 +363,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                 let datagrid = this.cmListGrid.getGridInstance();
                 datagrid.beginUpdate();
 
-                $log.info("loadCmList.messageType: " + data.messageType);
+                // TODO: Fix hlog usage - $log.info("loadCmList.messageType: " + data.messageType);
                 this.domain.originalCmGridData = data.cmResultDTOList ? data.cmResultDTOList : [];
                 this.updateDateGridColumnsToMapSource();
                 this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalCmGridData);
@@ -443,4 +452,4 @@ export class CmListComponent extends ChangemanagementCommonController implements
         dataGrid.state(state);
         dataGrid.refresh();
     }
-}
+}// Missing CommonModule export

@@ -1,9 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
+import { Router } from '@angular/router';import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -14,9 +15,10 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { FmeTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/fmeTypeCaTypeRel.model';
 import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { FmeCaTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
-import { FmeCaTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
+import { FmeCaTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
+import { FmeCaTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
+import { DevExtremeModule } from 'devextreme-angular';
 
 interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
     description?: string
@@ -24,7 +26,14 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
 
 @Component({
     selector: 'fme-type-rel-ca-type',
-    templateUrl: './fmeTypeRelCaType.html'
+    templateUrl: './fmeTypeRelCaType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DevExtremeModule
+    ]
 })
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {
@@ -46,8 +55,8 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
     @ViewChild("fmeTypeRelCaTypeGrid") dataGrid: GridComponent;
 
     constructor(relationService: FmeTypeRelCaTypeService, FmeTypeDomain: FmeTypeDomain,
-        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService) {
-        super("fmeTypeRelCaType", FmeTypeDomain, tipSharedService, FmeTypeService);
+        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeTypeRelCaType", FmeTypeDomain, tipSharedService, FmeTypeService, router);
         this.relationService = relationService;
         this.domain = FmeTypeDomain;
     }
@@ -162,7 +171,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'caType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.caType = args.value;
                     this.domain.relationDataEdited = true;
                 };

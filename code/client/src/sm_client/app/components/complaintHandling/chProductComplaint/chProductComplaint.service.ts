@@ -19,8 +19,9 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignChRequestDTO.model";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
+import { ValidateCustomerPartRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -96,6 +97,11 @@ export class ChProductComplaintService {
 
     validatePartNum(params: ValidatePartNumberRequestDTO) {
         return this.angularDataService.validatePartNum(params).pipe(map(response => response.body));
+    }
+
+    validateCustomerPartRelation(params: ValidateCustomerPartRelationRequestDTO) {
+        debugger
+        return this.angularDataService.validateCustomerPartRelation(params).pipe(map(response => response.body));
     }
 
     validateSerialAllotment(params: ChBaseDTO) {

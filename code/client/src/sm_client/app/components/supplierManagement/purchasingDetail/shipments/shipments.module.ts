@@ -1,22 +1,25 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { shipmentsState } from "./shipments.state";
-import { Shipments } from "./shipments.component";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
+import { CommonModule } from "@angular/common";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { Shipments } from "./shipments.component";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                shipmentsState
-            ]
-        }),
-        GridModule
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        GridModule,
+        Shipments
     ],
-    declarations: [ Shipments ]
 })
 
 export class ShipmentsModule {};

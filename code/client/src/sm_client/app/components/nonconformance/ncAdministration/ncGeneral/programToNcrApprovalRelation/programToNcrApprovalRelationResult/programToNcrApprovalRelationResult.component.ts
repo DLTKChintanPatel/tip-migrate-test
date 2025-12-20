@@ -1,10 +1,8 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
-import { ProgramToNcrApprovalRelationResultService } from './programToNcrApprovalRelationResult.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { ProgramToNcrApprovalRelationResultService } from './programToNcrApprovalRelationResult.service';
 import { ProgramToNcrApprovalRelationDomain } from '../programToNcrApprovalRelation.domain';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -18,7 +16,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { ProgramToNcrApprovalRelationService } from '../programToNcrApprovalRelation.service';
 import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
 import { ProgramNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelDeleteRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProgramNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelSaveRequestDTO.model';
@@ -26,18 +24,28 @@ import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/programLoginRelDTO.model';
 import { NcProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/ncProgramToLogin.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'program-to-ncr-approval-relation-form-view',
-    templateUrl: './programToNcrApprovalRelationResult.html'
+    templateUrl: './programToNcrApprovalRelationResult.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    GridComponent,
+    LoginIdFindFormComponent
+  ],
+    
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
     programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;
     angularDataService: AngularDataService;
     domain: ProgramToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: NcGeneralProgramDataDTO;
     vari: any[];
     readOnly: boolean;
@@ -65,8 +73,8 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     gridConfig: TipGridConfig<ProgramLoginRelDTO>;
     constructor(programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
             programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService,
-            public programToNcrApprovalRelationService : ProgramToNcrApprovalRelationService) {
-        super("programToNcrApprovalRelationResult", tipSharedService.angularDataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
+            public programToNcrApprovalRelationService : ProgramToNcrApprovalRelationService, router: Router) {
+        super("programToNcrApprovalRelationResult", tipSharedService.angularDataService, tipSharedService.navigationService, programToNcrApprovalRelationDomain, tipSharedService, router);
 
         this.programToNcrApprovalRelationResultService = programToNcrApprovalRelationResultService;
         this.domain = programToNcrApprovalRelationDomain;
@@ -127,7 +135,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {
-                $log.info('programNcrApprovalData: ', data);
+                // TODO: Fix hlog usage - $log.info('programNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -251,7 +259,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (self.programToNcrApprovalRelationGridData && self.programToNcrApprovalRelationGridData.length > 0) {
                 if (keys.length == 0 && !self.newRec) {
@@ -267,7 +275,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.programToNcrApprovalRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.programToNcrApprovalRelationGridData[self.selectedRelationIndex];
@@ -302,7 +310,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.programToNcrApprovalRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -448,11 +456,11 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 	}
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -487,7 +495,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {
-                $log.info('programNcrApprovalData: ', data);
+                // TODO: Fix hlog usage - $log.info('programNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);

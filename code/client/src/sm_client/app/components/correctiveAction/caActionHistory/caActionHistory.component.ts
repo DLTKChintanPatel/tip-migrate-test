@@ -1,5 +1,8 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import $log from 'hlog';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
@@ -8,24 +11,30 @@ import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaActionHistoryService } from "./caActionHistory.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
-import { NotificationService } from "../../../common/notification/notification.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { CaAging } from "src/sm_client/app/common/dataservice/domain/caAging.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { listNullOrEmpty } from "../../../utils/listUtils";
-import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarSaveAttachmentGrpEvent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
 	selector: 'ca-action-history',
 	templateUrl: './caActionHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericHistory
+    ],
 })
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
-	stateParams: StateParams;
+	stateParams: any;
 	caRecord: ExtendedCaRecord;
 	caRecordRec: ExtendedCaRecord;
 	caActionHistoryGridContainer: string;
@@ -45,11 +54,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 
 	@ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caActionHistoryService: CaActionHistoryService) {
-		super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caActionHistoryService: CaActionHistoryService, router: Router) {
+        super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService, router);
 
 		this.caActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
 		this.caActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
@@ -59,7 +65,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
@@ -67,7 +73,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
-			this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
+			this.navigate([this.tipSharedService.stateInfoService.getPreviousState()], {});
 		}
 
 		if (this.caRecordRec) {
@@ -285,8 +291,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				super.cleanup();
 				$log.info("goingtostate=", transitionInfo.goingToState);
 				// this.saveData();
-				if ((!transitionInfo.goingToState.includes("app.correctiveaction") 
-					|| transitionInfo.goingToState.includes("app.correctiveaction.calist")) 
+				if ((!transitionInfo.goingToState.includes("/app/correctiveaction")
+					|| transitionInfo.goingToState.includes("/app/correctiveaction/calist"))
 					&& this.domain.caData?.caResults?.casn) {
 					super.unlockCa(this.domain.caData.caResults.casn);
 					this.domain.setCaReturnState(null);

@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 
 export type StandardTextDomainEventTypes = DomainEventTypes;
 
@@ -21,7 +21,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     currentSelectedRecord: GStandardText;
     originalGridData: (GStandardText) [];
     newRecord: boolean;
-    queryData: QueryDataType; //Add properties, or create a separate type for queryData
+    queryData: QueryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +35,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmStandardText953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.standardtext", "STANDARD_TEXT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/standardtext", "STANDARD_TEXT");
         this.clear();
     }
 
@@ -48,10 +48,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -175,7 +172,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false

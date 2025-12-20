@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TLaborDataSyncOptions } from "src/sm_client/app/common/dataservice/domain/tLaborDataSyncOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -12,12 +15,22 @@ import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.do
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController implements  OnInit, OnDestroy {
 
@@ -39,8 +52,8 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -85,7 +98,6 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
         }
        
     }
-
 
     setScheduleTime(): void {
         if (!isNullOrEmpty(this.interfaceAgentOptionsData.ScheduleInterval)) {
@@ -269,4 +281,4 @@ export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController
             });
     }
 
-}
+}// Missing CommonModule export

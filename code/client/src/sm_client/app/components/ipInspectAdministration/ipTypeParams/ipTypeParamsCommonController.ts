@@ -1,7 +1,6 @@
-// LINT_TAG 36E175A8828B37D82C7DCA177746BBCB7A3A9BE40417972E2CB41EB9CED6384E
+import { Router } from '@angular/router';
 'use strict';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -9,7 +8,7 @@ import { IpTypeParamsDomain } from './ipTypeParams.domain';
 import { IpTypeParamsService } from './ipTypeParams.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 
@@ -21,9 +20,8 @@ export class IpTypeParamsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, ipTypeParamsDomain, tipSharedService);
+    constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -76,12 +74,12 @@ export class IpTypeParamsCommonController extends BaseComponentController {
     }
 
     cleanupHandlerEvent ( eventType, transitionInfo? ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
@@ -96,7 +94,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParmas;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         return false;
                     } else {
@@ -109,7 +107,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -119,8 +117,8 @@ export class IpTypeParamsCommonController extends BaseComponentController {
     checkShouldPreventStateChange(transitionInfo) {
         let goingToState = transitionInfo.goingToState;
         let shouldPreventStateChange = this.domain.dataChanged || this.isLanguageEdited();
-        shouldPreventStateChange = shouldPreventStateChange 
-                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig')
+        shouldPreventStateChange = shouldPreventStateChange
+                    && (!goingToState.startsWith('/app/iptypeparams/iptypeparamsuiconfig')
                     && !goingToState.includes("iptypeparams"))
         return shouldPreventStateChange;
     }

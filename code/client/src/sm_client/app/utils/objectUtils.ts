@@ -1,26 +1,26 @@
 import { listNullOrEmpty } from "./listUtils";
 
-export function isNullOrEmpty(field: any) {
+export function isNullOrEmpty(field: any): boolean {
     return (field == null || field == '' || (field == 0 && typeof field !== "string"));
 }
 
-export function isNullOrEmptyString(field: any) {
+export function isNullOrEmptyString(field: any): boolean {
     return field == null || field == "";
 }
 
-export function objectIsEmpty(obj: any) {
+export function objectIsEmpty(obj: any): boolean {
     return (!obj || Object.keys(obj).length <= 0);
 }
 
-export function isNullOrEmptyZeroAsNotNull(field: any) {
+export function isNullOrEmptyZeroAsNotNull(field: any): boolean {
     return field == undefined || field == null || field === "";
 }
 
-export function isNullOrUndefined(field) {
+export function isNullOrUndefined(field: any): boolean {
     return (field == null || field == undefined);
 }
 
-export function isObjectNullOrEmpty(obj: any) {
+export function isObjectNullOrEmpty(obj: any): boolean {
     return objectIsEmpty(obj) || obj == null
 }
 
@@ -32,7 +32,7 @@ export function copyProperties(fromItem: any, toItem: any, propertiesToIgnore?: 
   return toItem;
 }
 
-export function isNullOrUndefinedOrOnlySpaces(field: string) {
+export function isNullOrUndefinedOrOnlySpaces(field: string): boolean {
     return !field || !field.trim();
 }
 
@@ -45,14 +45,14 @@ export function isMapNullOrUndefinedOrEmpty(map: Map<any, any>): boolean {
 // businessUnit: "PRD"
 // ncsn: "532"
 // state: "app.nonconformance.ncidentification"
-export function getJsonObjFromUrl(url: string) {
+export function getJsonObjFromUrl(url: string): any {
     const params = new URLSearchParams(url);
     // Initialize an empty object to store the parsed data
     const parsedObject: any = {};
     params.forEach((value, key) => {
         const decodedValue = decodeURIComponent(value);
             parsedObject[key] = decodedValue;
-    })
+    });
     console.log(parsedObject);
     return parsedObject;
 }

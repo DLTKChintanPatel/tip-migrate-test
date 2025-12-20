@@ -1,22 +1,34 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GetCommodityCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 
 @Component({
   selector: 'tip-commodity-find-form',
-  templateUrl: './commodityFindForm.html'
+  templateUrl: './commodityFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FindFormComponent,
+        FindFormGridComponent,
+        FormsModule
+    ]
 })
 
 export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() includeInactive: boolean;
     @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -88,6 +100,7 @@ export class CommodityFindFormComponent implements OnInit {
         let params : GetCommodityCodesRequestDTO = {
             description:   this.findFormData.description,
             commodityCode: this.findFormData.commodity ? this.findFormData.commodity.toUpperCase() : this.findFormData.commodity,
+            includeInactive: this.includeInactive
         };
         this.angularDataService.getCommodityList( params ).subscribe( data =>{
             if ( data?.message ) {

@@ -1,17 +1,28 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
 
 @Component({
   selector: 'tip-asset-family-find-form',
-  templateUrl: './assetFamilyFindForm.html'
+  templateUrl: './assetFamilyFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent
+    ]
 })
 
 export class AssetFamilyFindFormComponent implements OnInit {
@@ -27,7 +38,7 @@ export class AssetFamilyFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
-		this.findFormData = {}
+		this.findFormData = {};
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
@@ -60,8 +71,8 @@ export class AssetFamilyFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'toolFamilyDesc',
                 "caption":   this.lang.DESCRIPTION
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -113,4 +124,4 @@ type AssetFamilyFindFormType = {
     description?: string;
 }
 
-export type AssetFamilyFindFormEvent = GtToolFamilyResponseDTO[];
+export type AssetFamilyFindFormEvent = GtToolFamilyResponseDTO[];// Missing CommonModule export

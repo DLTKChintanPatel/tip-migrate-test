@@ -1,19 +1,23 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { gtTypeUiConfigGtMasterPropertyRecordState } from "./gtTypeUiConfigGtMasterPropertyRecord.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        gtTypeUiConfigGtMasterPropertyRecordState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
+    ],
 })
 class GtTypeUiConfigGtMasterPropertyRecordModule { }
 

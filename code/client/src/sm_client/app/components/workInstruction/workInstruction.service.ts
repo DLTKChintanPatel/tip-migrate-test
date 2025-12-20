@@ -1,14 +1,10 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { RoutingDataRequestDTO } from '../../common/dataservice/dto/routingDataRequestDTO.model';
-import { WoOpStepRelRequestDTO } from '../../common/dataservice/dto/woOpStepRelRequestDTO.model';
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { Observable } from "rxjs";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
+import { WoOpStepRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'
@@ -235,7 +231,7 @@ export class workInstructionService {
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_USED
+                "caption":   lang.TEMPLATE_ROUTE_CODE_USED
             },
             {
                 "alignment": 'center',
@@ -319,8 +315,8 @@ export class workInstructionService {
             //     alignment: 'center',
             //     dataField: '',
             //     caption: lang.BUYOFF_NC_QTY
-            // },
-        ];
+            // }
+            ];
 
         return columns;
     }

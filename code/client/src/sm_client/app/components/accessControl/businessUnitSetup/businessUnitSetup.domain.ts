@@ -1,11 +1,12 @@
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GBusinessUnit } from "src/sm_client/app/common/dataservice/domain/gBusinessUnit.model";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type businessUnitSetupEvent = "RECORD_SAVED" | "CANCEL_DATA" | "RECORD_CHANGED";
 @Injectable({
@@ -79,8 +80,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         this.buTypeList = [
             "CHILD",
             "MASTER",
-            "STANDALONE",
-        ];
+            "STANDALONE"];
         this.navigateList = [];
         this.isControlInspectionsAtMbuModified = false;
         this.allAttachmentBarComponents = [];
@@ -269,6 +269,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
             "mrpDispositionCode":          'Accept',
             "purgeDbRecordsOlderThan":     0,
             "timeZoneInfo":                record.timeZoneInfo,
+            "createOutboundHostRoutingRecords": "F",
             "gBusinessUnitExt":            {
                 "sendLaborChargingDataExt":   'F',
                 "hostMatConsumption":         'T',
@@ -372,7 +373,6 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         return childList;
     }
 }
-
 
 export interface BusinessUnitDTOExt extends BusinessUnitDTO {
     isCommentRevised?: string;

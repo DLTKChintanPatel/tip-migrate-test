@@ -1,29 +1,32 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { programToNotificationRelationQueryState } from "./programToNotificationRelationQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { ProgramToNotificationRelationQueryComponent } from "./programToNotificationRelationQuery.component";
-import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
+import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-          states: [
-            programToNotificationRelationQueryState
-          ]
-        }),
-        GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
+        TipTrimSpaceModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GenericCodeMaintenanceQueryModule, GenericCodeMaintenanceQueryButtonRowModule,
         ProgramFindFormModule,
+        ProgramToNotificationRelationQueryComponent
     ],
-    declarations: [ ProgramToNotificationRelationQueryComponent ],
 })
 
 class ProgramToNotificationRelationQueryModule { }

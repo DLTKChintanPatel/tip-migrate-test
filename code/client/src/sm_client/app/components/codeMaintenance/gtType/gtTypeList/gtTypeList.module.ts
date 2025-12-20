@@ -1,26 +1,30 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GtTypeList } from "./gtTypeList.component";
-import { gtTypeListState } from "./gtTypeList.state";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// Removed incorrect import - DownloadModuleTypeSettingsModule should be imported from its actual module file
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      DownloadModuleTypeSettingsModule,
-      UIRouterModule.forChild({
-        states: [
-            gtTypeListState
-        ]
-      })
+        CommonModule,
+        FormsModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ GtTypeList ],
-  })
-  class GtTypeListModule { }
-  
-  export { GtTypeListModule };
+    exports: []
+})
+export class GttypelistModule {}

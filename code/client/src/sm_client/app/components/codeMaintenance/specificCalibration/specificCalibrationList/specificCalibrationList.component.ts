@@ -1,27 +1,32 @@
-// LINT_TAG 8A736957AE828CF788B8E88CD32833E28CC41F40736D3D2A129B88CB3650D25B
 'use strict';
 
-import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GtCalCriteriaExt, SpecificCalibrationDomain } from "../specificCalibration.domain";
 import { SpecificCalibrationService } from "../specificCalibration.service";
 import { SpecificCalibrationCommonController } from "../specificCalibrationCommon.controller";
 import { SpecificCalibrationListService } from "./specificCalibrationList.service";
 import dxDataGrid from 'devextreme/ui/data_grid';
 
-
 @Component({
     selector: 'specific-calibration-list',
     templateUrl: './specificCalibrationList.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 
 export class SpecificCalibrationListComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -42,8 +47,8 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor ( public specificCalibrationService: SpecificCalibrationService, public specificCalibrationListService: SpecificCalibrationListService,
-        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService ) {
-        super( 'specificCalibrationList', specificCalibrationService, domain, tipSharedService );
+        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService, router: Router ) {
+        super( 'specificCalibrationList', specificCalibrationService, domain, tipSharedService, router );
         this.angularDataService = this.tipSharedService.angularDataService;
     }
     ngOnInit(): void {
@@ -128,7 +133,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
 
             if ( lodash.size(this.domain.criteriaGridData) > 0 ) {
@@ -152,12 +157,12 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationdetail');
+                    this.navigate(['/app/specificcalibration/specificcalibrationdetail']);
                 } else {
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];
@@ -167,10 +172,10 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoving', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
             $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });

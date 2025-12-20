@@ -21,7 +21,7 @@ public class GRouteOperationSteps  extends DomainBase {
      private String routeCode;
      private String operationCode;
      private long stepOrder;
-     private long routeRev;
+     private long auditTrailRevision;
      private String altOperation;
      private BigDecimal operationHours;
      private String businessUnit;
@@ -52,13 +52,14 @@ public class GRouteOperationSteps  extends DomainBase {
      private long opcodeRevision;
      private Long planNumber;
      private Long planRevision;
-     private String mrpRouteRev;
+     private String routingRevision;
      private String alternate;
      private Long alternateGrp;
      private String operator;
      private Long GOperationHistPk;
      private BigDecimal stepQty;
-
+     private Date startDate;
+     private Date endDate;
      // non-db field
      private String workCenterDesc;
      private String operationDesc;
@@ -66,6 +67,8 @@ public class GRouteOperationSteps  extends DomainBase {
      private String cloneAssociatedSpecInst;
     private String origBusinessUnit;
     private  String preventIfPriorIncomplete;
+    // TFS-2093935-JMW-0007.13: non-db field for outbound transtat tracking
+    private String transtat;
 
     public Long getGOperationHistPk() {
         return GOperationHistPk;
@@ -115,12 +118,12 @@ public class GRouteOperationSteps  extends DomainBase {
     public void setStepOrder(long stepOrder) {
         this.stepOrder = stepOrder;
     }
-    public long getRouteRev() {
-        return this.routeRev;
+    public long getAuditTrailRevision() {
+        return this.auditTrailRevision;
     }
     
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     public String getAltOperation() {
         return this.altOperation;
@@ -321,12 +324,12 @@ public class GRouteOperationSteps  extends DomainBase {
         this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {
@@ -396,9 +399,24 @@ public class GRouteOperationSteps  extends DomainBase {
     public BigDecimal getStepQty() { return stepQty; }
     public void setStepQty(BigDecimal stepQty) { this.stepQty = stepQty; }
 
+    public Date getStartDate() { return startDate;}
+    public void setStartDate(Date startDate) { this.startDate = startDate; }
+
+    public Date getEndDate() { return endDate; }
+    public void setEndDate(Date endDate) { this.endDate = endDate;}
+
+    // TFS-2093935-JMW-0007.13: Getter/Setter for transtat
+    public String getTranstat() {
+        return transtat;
+    }
+
+    public void setTranstat(String transtat) {
+        this.transtat = transtat;
+    }
+
     @Override
     public String toString() {
-        return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", routeRev=" + routeRev + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlInspection=" + opControlInspection + ",opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", operator=" + operator + ", opcodeRevision=" + opcodeRevision + '}';
+        return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", auditTrailRevision=" + auditTrailRevision + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlInspection=" + opControlInspection + ",opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", operator=" + operator + ", opcodeRevision=" + opcodeRevision + ", startDate=" + startDate + ", endDate=" + endDate + '}';
     }
 }
 

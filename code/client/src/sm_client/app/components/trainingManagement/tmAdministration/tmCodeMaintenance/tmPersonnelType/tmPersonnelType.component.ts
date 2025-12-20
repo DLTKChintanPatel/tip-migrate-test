@@ -1,20 +1,29 @@
-// LINT_TAG AD928D1554D123B47F4B7A715CADD6955A20E7E2E14BB1C5CF42B9CFD5050706
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmPersonnelTypeCommonController } from './tmPersonnelTypeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import  { TmPersonnelTypeService } from './tmPersonnelType.service'
 import  { TmPersonnelTypeDomain } from './tmPersonnelType.domain'
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-personnel-type',
-    templateUrl: './tmPersonnelType.html'
+    templateUrl: './tmPersonnelType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
   
   export class TmPersonnelType extends TmPersonnelTypeCommonController implements OnInit, OnDestroy  {
@@ -22,8 +31,8 @@ import lodash from 'lodash';
     tmPersonnelTypeService: TmPersonnelTypeService;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmPersonnelType', uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmPersonnelType', navigationService, tmPersonnelTypeDomain, tipSharedService, router);
         this.domain = tmPersonnelTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -31,7 +40,6 @@ import lodash from 'lodash';
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
-        
         super.activate();
         super.setAccess();
        
@@ -52,7 +60,6 @@ import lodash from 'lodash';
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
     }
-
 
     cancelData() {
         if (this.domain.newRecord) {
@@ -106,7 +113,7 @@ import lodash from 'lodash';
 
         this.tmPersonnelTypeService.deleteOrReactivateTmPersonnelType( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmPersonnelType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -133,12 +140,9 @@ import lodash from 'lodash';
             } );
     }
 
-   
-
     isRecordInactive() {
         return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I');
     }
 
-  
 }
 

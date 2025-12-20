@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChangePriorityListService } from './changePriorityList.service';
 import {ChangePriorityDomain, ChangePriorityDomainEventTypes} from '../changePriority.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import {CmChangePriority} from "../../../../common/dataservice/domain/cmChangePriority.model";
+import {CmChangePriority} from "src/sm_client/app/common/dataservice/domain/cmChangePriority.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-
 @Component({
 	selector: 'change-priority-list',
-	templateUrl: './changePriorityList.html'
-  })
+	templateUrl: './changePriorityList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ChangePriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changePriorityListService: ChangePriorityListService;
     domain: ChangePriorityDomain;
@@ -29,8 +31,8 @@ export class ChangePriorityList extends BaseComponentController implements OnIni
 
     constructor(changePriorityListService: ChangePriorityListService, angularDataService: AngularDataService,
         changePriorityDomain: ChangePriorityDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changePriorityList", angularDataService, uiRouter, changePriorityDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changePriorityList", angularDataService, navigationService, changePriorityDomain, tipSharedService, router);
 
         this.changePriorityListService = changePriorityListService;
 

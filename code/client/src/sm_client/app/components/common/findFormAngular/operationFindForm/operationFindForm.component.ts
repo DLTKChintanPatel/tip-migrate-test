@@ -1,7 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -9,15 +13,25 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { MfgPlanFindFormComponent } from '../mfgPlanFindForm/mfgPlanFindForm.component';
-import { FindFormSaveQueryComponent } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
-import lodash from 'lodash';
+import { FindFormSaveQueryComponent } from 'src/sm_client/app/components/tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
+import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 
-
 @Component({
   selector: 'tip-operation-find-form',
-  templateUrl: './operationFindForm.html'
+  templateUrl: './operationFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        DxCheckBoxModule,        
+        FormsModule,
+        FindFormSaveQueryComponent,
+        MfgPlanFindFormComponent
+    ]
 })
 
 export class OperationFindFormComponent implements OnInit {
@@ -33,7 +47,6 @@ export class OperationFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(FindFormSaveQueryComponent) saveQueryFindForm : FindFormSaveQueryComponent;
-
 
     ocMRU: string[];
     methodTypes: any[];
@@ -113,7 +126,6 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm.opControlManufacturing = undefined;
         this.findForm.opControlOsp = undefined;
         this.fixedPlanNumber = this.lookupParams?.fixedPlanNumber;
-
 
         this.disableAllAppliesToFields = this.lookupParams?.disableAllAppliesToFields && this.lookupParams?.disableAllAppliesToFields == "T" ? true : false;
         if (this.lookupParams?.allowGrpOpCompletion) {
@@ -505,4 +517,4 @@ type FindFormDataType = {
 
 type AppliesToType = "APPLIES_TO_IP" | "APPLIES_TO_ROUTING" |"APPLIES_TO_TC" |"APPLIES_TO_NC" |"APPLIES_TO_MFG";
 
-export type OperationFindFormEvent = GOperation[];
+export type OperationFindFormEvent = GOperation[];// Missing CommonModule export

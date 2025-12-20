@@ -1,8 +1,8 @@
 import { map } from "rxjs";
-import { CustomerRequestDTO } from "../common/dataservice/dto/customerRequestDTO.model";
+import { CustomerRequestDTO } from "src/sm_client/app/common/dataservice/dto/customerRequestDTO.model";
 import { isNullOrEmpty } from "./objectUtils";
-import { AngularDataService } from "../common/dataservice/angularDataService.service";
-import { CustomerResponseDTO } from "../common/dataservice/dto/customerResponseDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CustomerResponseDTO } from "src/sm_client/app/common/dataservice/dto/customerResponseDTO.model";
 
 export function populateCustomerName(record: any, angularDataService: AngularDataService): Promise<void> {
     if(record && angularDataService) {

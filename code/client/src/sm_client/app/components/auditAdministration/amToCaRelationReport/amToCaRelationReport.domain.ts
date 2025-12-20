@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AmToCaRelationReportDomainEventTypes = "";
 

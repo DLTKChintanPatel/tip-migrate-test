@@ -1,27 +1,45 @@
 'use strict';
 
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from "../../baseComponent.controller";
 import { BidCalculatorDomain } from "./bidCalculator.domain";
 import { BidCalculatorService } from "./bidCalculator.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { BidCalculatorReportRequestDTO } from '../../../common/dataservice/dto/BidCalculatorReportRequest.model';
-import { BidCalculatorDTO } from '../../../common/dataservice/dto/BidCalculatorDTO.model';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { BidCalculatorReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/BidCalculatorReportRequest.model';
+import { BidCalculatorDTO } from 'src/sm_client/app/common/dataservice/dto/BidCalculatorDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'bid-calculator',
-    templateUrl: './bidCalculator.html'
+    templateUrl: './bidCalculator.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class BidCalculatorComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     bidCalculatorService: BidCalculatorService;
@@ -43,7 +61,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     supplierBidsAndData: BidCalculatorDTO[];
     supplierBidsGenericName: string;
     supplierList: any[];
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -59,17 +77,13 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    constructor(
-        bidCalculatorService: BidCalculatorService,
-        bidCalculatorDomain: BidCalculatorDomain,
-        tipSharedService: TipSharedService,
-    ) {
-        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.uiRouter, bidCalculatorDomain, tipSharedService);
+    constructor(bidCalculatorService: BidCalculatorService, bidCalculatorDomain: BidCalculatorDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.navigationService, bidCalculatorDomain, tipSharedService, router);
 
         this.domain = bidCalculatorDomain;
         this.bidCalculatorService = bidCalculatorService;
-        this.uiRouter = tipSharedService.uiRouter;
     }
+
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
@@ -172,14 +186,12 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowRemoving', e);
             e.component.refresh();
         };
 
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data && e.dataField == "bidPrice") {
-                e.editorOptions.onValueChanged = (args: any)=>{
-                    $log.info('onValueChanged', args);
+                e.editorOptions.onValueChanged = (args: any) => {
                     e.row.data.bidPrice = args.value;
                     //*calculate relative cost
                     e.row.data.relativeCost = Number((e.row.data.costFactor * args.value).toFixed(2));
@@ -206,8 +218,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
                 };
             }
             if (e.row && e.row.data && e.dataField == "siteCode") {
-                e.editorOptions.onValueChanged = (args: any)=>{
-                    $log.info('onValueChanged', args);
+                e.editorOptions.onValueChanged = (args: any) => {
                     e.row.data.siteCode = args.value;
                     let foundSite: boolean = false;
                     lodash.forEach(e.row.data.siteRatingList, (value)=>{
@@ -228,7 +239,6 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
             e.data.supplierId = '';
             e.data.siteCode = '';
             e.data.costFactor = 0;
@@ -237,7 +247,6 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if (e && e.data && e.data.businessUnit) {
                 //* does nothing
             } else {
@@ -248,7 +257,6 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
@@ -268,19 +276,16 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         let params = this.getParamBase();
         params['supplierList'] = suppliers; //! this property does not exist on BidCalculatorRequestDTO
         this.bidCalculatorService.getSupplierData(params).then(data => {
-            $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigate(['error'], { "data": data.message });
             }
             this.supplierBidsAndData = data['amTypes']; //! amTypes does not exist on BidCalculatorResponseDTO
-            $log.info('RESULTS: ', this.supplierBidsAndData);
         });
     }
 
     findPart() {
         if (this.partNumber) {
             this.bidCalculatorService.getPartInfo(this.partNumber).then(data => {
-                $log.info('Received: ', data);
                 if (!data.message) {
                     this.bidCalculatorService.angularDataService.addMRUEntry('partNumberMRU', this.partNumber);
                     this.partNumberDescription = data.partNumberDescription;

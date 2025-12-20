@@ -1,49 +1,47 @@
-// LINT_TAG 16D77A8571BB2B4BB0474547CE339BA2CF4D8D931A6EE13D0783857C0E5AC733
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import { IpRecordDeleteRequestDTO } from '../../common/dataservice/dto/ipRecordDeleteRequestDTO.model';
-import { GetGWorkOrderOperationStepsListRequestDTO } from '../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
-import { IpCheckSkipLotRecordRequestDTO } from '../../common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
-import { GProcessCodeByOperationRequestDTO } from '../../common/dataservice/dto/gProcessCodeByOperationRequestDTO.model';
-import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
-import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
-import { OperationCodeRequestDTO } from '../../common/dataservice/dto/operationCodeRequestDTO.model';
-import { IPFaiRecordRequestDTO } from '../../common/dataservice/dto/iPFaiRecordRequestDTO.model';
-import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { WorkOrderRequestDTO } from '../../common/dataservice/dto/workOrderRequestDTO.model';
-import { IPWorkOrderSerialListRequestDTO } from '../../common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model';
-import { WorkOrderSnOperationsListRequestDTO } from '../../common/dataservice/dto/workOrderSnOperationsListRequestDTO.model';
-import { SerialDispositionRequestDTO } from '../../common/dataservice/dto/serialDispositionRequestDTO.model';
-import { SFEClockRequestDTO } from '../../common/dataservice/dto/sfeClockRequestDTO.model';
-import { NonconformanceGetRequestDTO } from '../../common/dataservice/dto/nonconformanceGetRequestDTO.model';
-import { IpCustomDataGetRequestDTO } from '../../common/dataservice/dto/ipCustomDataGetRequestDTO.model';
-import { AttachmentCopyRequestDTO } from '../../common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { ValidateSerialNumbersRequestDTO } from '../../common/dataservice/dto/validateSerialNumbersRequestDTO.model';
-import { SerialNumberRangeRequestDTO } from '../../common/dataservice/dto/serialNumberRangeRequestDTO.model';
-import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
-import { IpCustomDataSaveRequestDTO } from '../../common/dataservice/dto/ipCustomDataSaveRequestDTO.model';
-import { AutoFillInspectionProcessCodeRequestDTO } from '../../common/dataservice/dto/autoFillInspectionProcessCodeRequestDTO.model';
-import { ItemMasterHoldRequestDTO } from '../../common/dataservice/dto/itemMasterHoldRequestDTO.model';
-import { FindFormProjectListRequestDTO } from '../../common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
-import { DefectDTO } from '../../common/dataservice/dto/defectDTO.model';
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { IpTypeSaveDeleteRequestDTO } from '../../common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
-import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
-import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
-import { IPInspectDetailRequestDTO } from '../../common/dataservice/dto/iPInspectDetailRequestDTO.model';
-import { IPInspectionResponseDTO } from '../../common/dataservice/dto/iPInspectionResponseDTO.model';
-import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationFactoryRelListResponseDTO } from '../../common/dataservice/dto/locationFactoryRelListResponseDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { IpRecordDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipRecordDeleteRequestDTO.model';
+import { GetGWorkOrderOperationStepsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
+import { IpCheckSkipLotRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCheckSkipLotRecordRequestDTO.model';
+import { GProcessCodeByOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gProcessCodeByOperationRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
+import { IPFaiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/iPFaiRecordRequestDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { IPWorkOrderSerialListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model';
+import { WorkOrderSnOperationsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderSnOperationsListRequestDTO.model';
+import { SerialDispositionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model';
+import { SFEClockRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeClockRequestDTO.model';
+import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
+import { IpCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCustomDataGetRequestDTO.model';
+import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { ValidateSerialNumbersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model';
+import { SerialNumberRangeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { IpCustomDataSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCustomDataSaveRequestDTO.model';
+import { AutoFillInspectionProcessCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/autoFillInspectionProcessCodeRequestDTO.model';
+import { ItemMasterHoldRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterHoldRequestDTO.model';
+import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { DefectDTO } from 'src/sm_client/app/common/dataservice/dto/defectDTO.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
+import { IPInspectDetailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model';
+import { IPInspectionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model';
 import { Observable } from 'rxjs';
-import { GProcessCodeResponseDTO } from '../../common/dataservice/dto/gProcessCodeResponseDTO.model';
-import { InspectTypeListResponseDTO } from '../../common/dataservice/dto/inspectTypeListResponseDTO.model';
-import { IPSetupResponseDTO } from '../../common/dataservice/dto/iPSetupResponseDTO.model';
-
+import { GProcessCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gProcessCodeResponseDTO.model';
+import { InspectTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/inspectTypeListResponseDTO.model';
+import { IPSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPSetupResponseDTO.model';
 
 @Injectable({
     providedIn: "root"
@@ -250,6 +248,10 @@ export class IpInspectService {
 
     getIpInspectionDetails(params: IPInspectDetailRequestDTO) {
         return this.angularDataService.getIpInspectionDetails(params).pipe(map(response => response.body));
+    }
+
+    loadIpAttachments(params: IPInspectionResponseDTO) {
+        return this.angularDataService.loadIpAttachments(params).pipe(map(response => response.body));
     }
 
     createIpRecord(params: IPInspectionResponseDTO) {

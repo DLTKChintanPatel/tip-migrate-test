@@ -1,25 +1,28 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {UIRouter} from "@uirouter/core";
 import {TraceableConfigurationDomain} from "../traceableConfiguration.domain";
 
 export class TcManageIndentureCommmonController extends BaseComponentController {
     domain: TraceableConfigurationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
+    constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, traceableConfigurationDomain, tipSharedService, router);
         this.domain = traceableConfigurationDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
 
         this.setAccess();
     }
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigateWithReload(url);
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigate([url]);
         }
 
     }
@@ -77,13 +80,12 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                     "columnValue":    115,
                     "operationValue": "10",
                     "criteriaValue":  [ ]
-                },
-            ]
+                }]
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
-        // this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
-        this.openInNewWindow('app.nonconformance.nclist', params);
+        // this.router.navigate(['/app/nonconformance/nclist'], { queryParams: { "data": { "params": params } }  });
+        this.openInNewWindow('/app/nonconformance/nclist', params);
     }
 
     generateRiQueryDataAndMove(riRecList) : void {
@@ -98,13 +100,12 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                     "columnValue":    385,
                     "operationValue": "10",
                     "criteriaValue":  [ ]
-                },
-            ]
+                }]
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
-        // this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
-        this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
+        // this.router.navigate(['/app/receivinginspection/receivinginspectionlist'], { queryParams: { "data": { "params": params } }  });
+        this.openInNewWindow('/app/receivinginspection/receivinginspectionlist', params);
     }
 
     generateIpQueryDataAndMove(ipRecList) : void {
@@ -119,19 +120,18 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                     "columnValue":    532,
                     "operationValue": "10",
                     "criteriaValue":  [ ]
-                },
-            ]
+                }]
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
-        // this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
-        this.openInNewWindow('app.ipinspect.ipinspectlist', params);
+        // this.router.navigate(['/app/ipinspect/ipinspectlist'], { queryParams: { "data": { "params": params } }  });
+        this.openInNewWindow('/app/ipinspect/ipinspectlist', params);
     }
 
     openInNewWindow(state, query) : void {
         let link = window.location.href;
         let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC#!/app/transfer";
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC#/app/transfer";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
         clipboardLink = clipboardLink.replace("%state%", state);

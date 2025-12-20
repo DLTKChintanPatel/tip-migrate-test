@@ -1,35 +1,44 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
-import { NcVoidFormViewService } from './ncVoidFormView.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { NcVoidFormViewService } from './ncVoidFormView.service';
 import { NcVoidDomain } from '../ncVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../baseComponent.controller';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import { NcTypeRequestDTO } from '../../../common/dataservice/dto/ncTypeRequestDTO.model';
+import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'nc-void-form-view',
-    templateUrl: './ncVoidFormView.html'
+    templateUrl: './ncVoidFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipQaUiComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule
+    ]
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidFormViewService: NcVoidFormViewService;
     angularDataService: AngularDataService;
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newNcVoidRecord: any;
     record: any;
     vari: any[];
@@ -48,8 +57,8 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     attachmentSettings?: TipAttachmentSettings;
     constructor(ncVoidFormViewService: NcVoidFormViewService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidFormView", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncVoidFormView", angularDataService, navigationService, ncVoidDomain, tipSharedService, router);
 
         this.ncVoidFormViewService = ncVoidFormViewService;
         this.domain = ncVoidDomain;
@@ -131,10 +140,10 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     doVoid() {
-        $log.info("doVoid", this.record.voidComment);
+        // TODO: Fix hlog usage - $log.info("doVoid", this.record.voidComment);
 
         this.ncVoidFormViewService.voidNonconform(this.record).subscribe( data=>{
-            $log.info("doVoid", data);
+            // TODO: Fix hlog usage - $log.info("doVoid", data);
             if ( data?.message ) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
@@ -484,13 +493,12 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
         }
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

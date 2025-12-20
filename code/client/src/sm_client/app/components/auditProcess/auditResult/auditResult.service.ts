@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { AmApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model";
 import { AmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataGetRequestDTO.model";
@@ -20,7 +20,7 @@ import { UpdateCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model";
 import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
 import { AllCombineAttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 import { Observable } from "rxjs";
 import { CaTypesResponseDTO } from "src/sm_client/app/common/dataservice/dto/caTypesResponseDTO.model";
@@ -163,6 +163,9 @@ export class AuditResultService {
     }
 
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {
+        // Check if audit is completed with editCompletedAudit set to false
+        let isCompletedNotEditable = auditCriteriaAndDetails?.auditRecord?.auditStatus == "C" &&
+                                      (!thisScope.domain?.getAmPwadmin() || thisScope.domain?.getAmPwadmin()?.editCompletedAudit == 'F');
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -200,7 +203,7 @@ export class AuditResultService {
                 "caption":      lang.WEIGHT
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.score',
                 "editCellTemplate": 'scoreEditTemplate',
@@ -222,7 +225,7 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment":    'center',
                 "dataField":    'amResult.pfCode',
                 "caption":      lang.PASS_OR_FAIL,
@@ -239,7 +242,7 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing":  !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment":          'center',
                 "dataField":          'amResult.caRequired',
                 "caption":            lang.CA_REQUIRED,
@@ -257,7 +260,7 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.operationStatus',
                 "caption":   lang.CRITERIA_STATUS,

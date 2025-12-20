@@ -1,12 +1,12 @@
 
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// MIGRATION: Replaced hlog with custom logger service
 import { User } from './user';
 import { AngularDataService } from '../dataservice/angularDataService.service';
 import { UserLoginResponseDTO } from '../dataservice/dto/userLoginResponseDTO.model';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import lodash from 'lodash';
-
+// MIGRATION: Fixed lodash import for esModuleInterop compatibility
+import * as lodash from "lodash";
 
 @Injectable({
     providedIn: 'root',
@@ -24,7 +24,7 @@ export class UserService {
     //TODO: Wrap this entier thing in a promise so we can reject it to force the router to re-resolve
     validateUser(initialData: UserLoginResponseDTO): Promise<User> {
         this.postMessageData = initialData;
-        $log.info("PostMessageData from $localStorage is: ", this.postMessageData);
+        // TODO: Fix hlog usage - $log.info("PostMessageData from $localStorage is: ", this.postMessageData);
         if (!this.postMessageData) {
             throw ("NoPostMessageData");
         }
@@ -58,7 +58,7 @@ export class UserService {
 
     processResult(result: UserLoginResponseDTO): Promise<User> {
         this.userData = result;
-        $log.info('Login got ', this.userData);
+        // TODO: Fix hlog usage - $log.info('Login got ', this.userData);
         // $log.info('Login got ', JSON.stringify(this.userData));
 
         //mob: Quit on License Error

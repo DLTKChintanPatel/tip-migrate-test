@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
 import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";
 import { ActiveDirectoryConnectionTestReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
@@ -8,23 +10,30 @@ import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/datas
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
+import { Router } from '@angular/router';import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitDTOExt } from "../../accessControl/businessUnitSetup/businessUnitSetup.domain";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { NotificationTemplateFindFormComponent } from "../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { OptionsService } from "./options.service";
 
-
-
 @Component({
     selector: 'options',
-    templateUrl: './options.html'
+    templateUrl: './options.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -59,15 +68,14 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     @ViewChild(GridComponent) sapVendorGrid: GridComponent;
     @ViewChild(GridComponent) activeDirectoryAgentDBMappingGrid: GridComponent;
 
-
     notificationFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set notificationFindFormInit(element: NotificationTemplateFindFormComponent) {
         this.notificationFindForm.componentSetter(element);
     }
 
     constructor(private optionsService: OptionsService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("options",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("options",configurationInterfaceService,  domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -107,7 +115,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                             "id":   'U'
                         } ],
         this.getActiveRecords();
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams) { 
             this.queryData = lodash.get(stateParams, "agentData", {});
             this.mutateCurrentBuRecord = lodash.get(stateParams, "currentBuRecord", {});
@@ -169,7 +177,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                 }
 
             }
-         
 
             this.formatPropertiesForUI();
         }
@@ -221,7 +228,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0], this);
         gridConfig.height = 200;
 
-
         gridConfig.editing = {
             "mode":          'row',
             "allowUpdating": !this.screenIsViewOnly,
@@ -249,7 +255,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             return this.saveVendor();
         }
    
-        let agentOptionsString = this.queryData.interfaceOptionsString;
+        let agentOptionsString = this.queryData.interfaceOptions;
         let agentOptionsJson = {};
         if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
             agentOptionsJson = JSON.parse(agentOptionsString);
@@ -259,8 +265,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             'WIPOperation',
             'WIPTransType',
             'SNAssignOperation',
-            'RSTATUS',
-        ];
+            'RSTATUS'
+    ];
 
         let allowedSAPVendorColumns = [ "companyCode", "purchasingOrganization" ];
         this.formatPropertiesForAPI();
@@ -310,9 +316,9 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                     this.outboundAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
 
                     this.domain.originalGridData.forEach((agent)=> {
-                        if (agent.interfaceOptionsPk == this.queryData.interfaceOptionsPk) {
+                        if (agent.interfaceOptions == this.queryData.interfaceOptions) {
                             agent.interfaceOptions = this.queryData.interfaceOptions;
-                            agent.interfaceOptionsString = this.queryData.interfaceOptionsString;
+                            agent.interfaceOptions = this.queryData.interfaceOptions;
                         }
                     });
 
@@ -368,7 +374,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     getActiveRecords() {
         this.getServerInfo();
     }
-
 
     getServerInfo() {
         this.optionsService.getAgentServers().subscribe(data => {
@@ -577,6 +582,4 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         options.setValue(e.value);
     }
 
-  
-
-}
+}// Missing CommonModule export

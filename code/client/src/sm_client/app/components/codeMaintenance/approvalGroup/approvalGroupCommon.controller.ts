@@ -1,18 +1,17 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
 import { ApprovalGroupService } from "./approvalGroup.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 
-
 export class ApprovalGroupCommonController extends BaseComponentController {
 
-    constructor(name: string,public approvalGroupService: ApprovalGroupService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public approvalGroupService: ApprovalGroupService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.initiate();
     }
 
@@ -27,7 +26,6 @@ export class ApprovalGroupCommonController extends BaseComponentController {
         this.vari = this.angularDataService.returnLanguage();
     });
    }
-
 
    getLoginIdRelationByModule( allRelations, module ) {
     let relationForModule = allRelations.filter( relation => {
@@ -44,7 +42,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
         let params: ApprGroupsRequestDTO = lodash.cloneDeep(record);
         params.isCreating = this.domain.isNew;
         return firstValueFrom(this.approvalGroupService.updateApprovalGroup(params)).then( data => {
-            $log.info("updateApprovalGroup:", data);
+            // TODO: Fix hlog usage - $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 //DUPLICATE_RECORD_IN_OTHER_BU
@@ -83,7 +81,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
         params.rstatus = newStatus;
         params.isReactivating = newStatus == "A";
         this.approvalGroupService.updateApprovalGroup(params).subscribe( data => {
-            $log.info("updateApprovalGroup:", data);
+            // TODO: Fix hlog usage - $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 //DUPLICATE_RECORD_IN_OTHER_BU
@@ -105,7 +103,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
                     }
-                    this.tipSharedService.uiRouter.stateService.go( 'app.approvalgroup.approvalgrouplist', {}, { "reload": 'app.approvalgroup.approvalgrouplist' } );
+                    this.navigateWithReload('/app/codemaintenance/approvalgroup/approvalgrouplist', {});
                 }
             }
         });
@@ -126,10 +124,10 @@ export class ApprovalGroupCommonController extends BaseComponentController {
     }
 
     createRecord() {
-        $log.info("createRecord");
+        // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.isNew = true;
-        if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.approvalgroup.approvalgroupformview') {
-            this.tipSharedService.uiRouter.stateService.go('app.approvalgroup.approvalgroupformview', { "redirectToState": 'new' }, { "reload": 'app.approvalgroup.approvalgroupformview' });
+        if (this.tipSharedService.stateInfoService.getCurrentState() != '/app/codemaintenance/approvalgroup/approvalgroupformview') {
+            this.navigateWithReload('/app/codemaintenance/approvalgroup/approvalgroupformview', { "redirectToState": 'new' });
         } else {
             this.domain.dispatchEvent('CREATE_RECORD');
         }

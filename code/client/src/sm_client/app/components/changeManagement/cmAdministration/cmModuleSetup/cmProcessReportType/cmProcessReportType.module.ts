@@ -1,31 +1,32 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { CmProcessReportTypeIntroductionModule } from './cmProcessReportTypeIntroduction/cmProcessReportTypeIntroduction.module';
 import { CmProcessReportTypeListModule } from './cmProcessReportTypeList/cmProcessReportTypeList.module';
 import { CmProcessReportTypeGeneralModule } from './cmProcessReportTypeGeneral/cmProcessReportTypeGeneral.module';
 import { CmProcessReportType }  from './cmProcessReportType.component';
-import { cmProcessReportTypeState } from './cmProcessReportType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import {CmProcessReportTypeBodyAndClosingModule} from "./cmProcessReportTypeBodyAndClosing/cmProcessReportTypeBodyAndClosing.module";
-import {FormsModule} from "@angular/forms";
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        cmProcessReportTypeState
-      ]
-    }),
-    CmProcessReportTypeIntroductionModule,
-    CmProcessReportTypeListModule,
-    CmProcessReportTypeGeneralModule,
-    CmProcessReportTypeBodyAndClosingModule
-  ],
-  declarations: [ CmProcessReportType ],
-  
-})
-class CmProcessReportTypeModule { }
+import { FormsModule } from '@angular/forms';
 
-export { CmProcessReportTypeModule };
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CmProcessReportTypeIntroductionModule,
+        CmProcessReportTypeListModule,
+        CmProcessReportTypeGeneralModule,
+        CmProcessReportTypeBodyAndClosingModule,
+        CmProcessReportType
+    ],
+})
+export class CmProcessReportTypeModule { }

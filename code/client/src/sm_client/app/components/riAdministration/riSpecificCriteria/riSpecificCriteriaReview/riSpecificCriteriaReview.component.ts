@@ -1,35 +1,45 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaReviewService } from './riSpecificCriteriaReview.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'specific-criteria-review',
-    templateUrl: './riSpecificCriteriaReview.html'
+    templateUrl: './riSpecificCriteriaReview.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule
+    ]
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     critRecord: RiCriteria;
 
-    constructor(riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaReview", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaReviewService)
+    constructor(riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaReview", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaReviewService, router)
         this.riSpecificCriteriaReviewService = riSpecificCriteriaReviewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riSpecificCriteriaDomain;

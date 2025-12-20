@@ -1,45 +1,53 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { ProcedureCodeQueryService } from './procedureCodeQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { ProcedureCodeQueryService } from './procedureCodeQuery.service';
 import {ProcedureCodeDomain} from '../procedureCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'procedure-code-query',
-	templateUrl: './procedureCodeQuery.html'
-  })
+	templateUrl: './procedureCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
-        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCodeQuery", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
+        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("procedureCodeQuery", angularDataService, navigationService, procedureCodeDomain, tipSharedService, router);
         
         this.procedureCodeQueryService = procedureCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = procedureCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
-        this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
     }
 
+    
     ngOnInit(): void {
         super.onInit();
     }
@@ -75,5 +83,4 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-
 }

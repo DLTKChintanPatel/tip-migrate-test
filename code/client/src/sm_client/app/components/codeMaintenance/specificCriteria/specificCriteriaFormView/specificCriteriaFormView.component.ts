@@ -1,42 +1,40 @@
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaFormViewService } from './specificCriteriaFormView.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { hideModal, showModal } from './../../../../utils/htmlComponentUtils';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
 import { IpCriteriaHist } from 'src/sm_client/app/common/dataservice/domain/ipCriteriaHist.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/ipCritRequiredTools.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { isNullOrEmpty } from './../../../../utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
@@ -44,17 +42,41 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'specific-criteria-form-view',
-    templateUrl: './specificCriteriaFormView.html'
+    templateUrl: './specificCriteriaFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    TipDateFieldComponent,
+    DxHtmlEditorModule,
+    DxTextBoxModule,
+    TipAttachmentBarComponent,
+    GridComponent,
+    AssetNumberFindFormComponent,
+    AssetFamilyFindFormComponent,
+    PartNumberFindFormComponent,
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
+  ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     specificCriteriaFormViewService: SpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: SpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
@@ -155,8 +177,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     @Output() onContentReady = new EventEmitter();
     
     constructor(specificCriteriaFormViewService: SpecificCriteriaFormViewService, specificCriteriaDomain: SpecificCriteriaDomain, 
-            tipSharedService: TipSharedService, private workInstructionDomain: WorkInstructionDomain) {
-        super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService)
+            tipSharedService: TipSharedService, private workInstructionDomain: WorkInstructionDomain, protected router: Router) {
+        super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService, router)
         this.specificCriteriaFormViewService = specificCriteriaFormViewService;
         this.domain = specificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -217,7 +239,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.updateDmWhereUsedList();
-        })
+        });
+        this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
+            this.setMemoAndAttachment()
+        });
         this.getAttachmentSettings();
     }
 
@@ -270,7 +295,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         editorConfig.readOnly = this.readOnly;
         editorConfig.width = '100%';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstance = instance.getQuillInstance();
             quillInstance.on('text-change', (delta, oldDelta, source) => {
@@ -546,8 +571,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             appliesToModule: "IP"
         };
         return firstValueFrom(this.specificCriteriaFormViewService.getDescriptionListsData(params)).then( data =>{
-            if ( data.message ) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            if ( (data as any).message ) {
+                let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else {
@@ -607,7 +632,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     resetMethod () {
         let sampMethod = this.domain.ipSetup.sampMthdDflt ? this.domain.ipSetup.sampMthdDflt : "";
-        $log.info( "resetMethod: ", sampMethod );
+        // TODO: Fix hlog usage - $log.info( "resetMethod: ", sampMethod );
         this.domain.record.planCode = sampMethod;
     }
 
@@ -759,8 +784,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 "planCode":     this.domain.record.planCode
             };
             this.specificCriteriaFormViewService.getAqlSampleList( params ).subscribe( data =>{
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if ( (data as any).message ) {
+                    let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let initAqlArrayList = [];
@@ -820,7 +845,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
@@ -1113,8 +1138,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 "businessUnit": this.domain.record.businessUnit
             };
             this.specificCriteriaFormViewService.getIpCriteriaHistory(params).subscribe(data =>{
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if ((data as any).message) {
+                    let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     showModal('#criteriaAuditTrailModal');
@@ -1134,7 +1159,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         gridConfig.columns = this.specificCriteriaFormViewService.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && this.specificCriteriaHistoryList && this.specificCriteriaHistoryList.length > 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -1286,8 +1311,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 } 
                 this.domain.segmentRecord = {};
                 this.customDataCalcGridData = [];
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if ((data as any).message) {
+                    let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -1445,7 +1470,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach(row => {
-                            $log.info('clickDelete row', row);
+                            // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                             let index = this.customDataCalcGridData.indexOf(row);
                             if (index == this.customDataCalcGridData.length - 1 && this.customDataCalcGridData.length > 1) {
                                 this.customDataCalcGridData[this.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -1523,8 +1548,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 "operationCode": ""
             };
             this.specificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ((data as any).message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1572,11 +1597,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

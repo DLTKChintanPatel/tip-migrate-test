@@ -1,10 +1,9 @@
-// LINT_TAG 4A0EF17EFB6B72075A24638BE0BB020ADFE1403DC6D5225E246ACADCEB67053C
 'use strict';
 import { Injectable } from "@angular/core";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UnlockRecordLockRequestDTO } from "../../../../common/dataservice/dto/unlockRecordLockRequestDTO.model";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { UnlockRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/unlockRecordLockRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -67,9 +66,7 @@ export class RecordLockListService {
                 alignment: 'center',
                 dataField: 'lockedForOffline',
                 caption:   lang['LOCKED_FOR_OFFLINE']
-            },
-
-        ];
+            }];
         return columns;
     }
 

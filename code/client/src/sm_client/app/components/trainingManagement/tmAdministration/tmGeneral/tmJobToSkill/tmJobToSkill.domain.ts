@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -9,7 +8,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmJobToSkillDomainEventTypes = DomainEventTypes;
 
@@ -47,7 +46,7 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.trainingmanagement.tmjobtoskill", "SKILL_RELATION",'relation');
+        this.tabInfoList = this.getDefaultTabInfoList("/app/trainingmanagement/tmjobtoskill", "SKILL_RELATION",'relation');
         this.clear();
     }
 
@@ -60,23 +59,22 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
+                "url":      baseUrl + "/" + baseScreenName + "query",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
+                "url":      baseUrl + "/" + baseScreenName + "list",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + formViewUrl,
+                "url":      baseUrl + "/" + baseScreenName + formViewUrl,
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

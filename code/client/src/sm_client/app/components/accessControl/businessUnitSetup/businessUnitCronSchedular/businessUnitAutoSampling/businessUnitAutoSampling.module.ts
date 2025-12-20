@@ -1,13 +1,16 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { AgentLogModule } from "./agentLog/agentLog.module";
-import { BusinessUnitAutoSamplingComponent } from "./businessUnitAutoSampling.component";
-import { businessUnitAutoSamplingState } from "./businessUnitAutoSampling.state";
-import { ScheduleModule } from "./schedule/schedule.module";
-
-
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { ScheduleModule } from './schedule/schedule.module';
+import { AgentLogModule } from './agentLog/agentLog.module';
 
 @NgModule({
     imports: [
@@ -15,13 +18,13 @@ import { ScheduleModule } from "./schedule/schedule.module";
         FormsModule,
         AgentLogModule,
         ScheduleModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitAutoSamplingState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ BusinessUnitAutoSamplingComponent ]
 })
 
-export class BusienssUnitAutoSamplingModule {};
+export class BusinessUnitAutoSamplingModule {};

@@ -1,9 +1,9 @@
-// LINT_TAG 9D5891440444B1427FD0B7858DDED226C1F1EF8A8B4D8BD606F8FCA904242B25
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 interface QueryModel {
     active: boolean,

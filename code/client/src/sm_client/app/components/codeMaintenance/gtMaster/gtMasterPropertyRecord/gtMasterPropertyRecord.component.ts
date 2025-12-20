@@ -1,16 +1,19 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterPropertyRecordService } from "./gtMasterPropertyRecord.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
@@ -19,17 +22,33 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'gt-master-property-record',
-    templateUrl: './gtMasterPropertyRecord.html'
+    templateUrl: './gtMasterPropertyRecord.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 export class GtMasterPropertyRecordComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;
@@ -70,14 +89,8 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-
-    constructor(private gtMasterPropertyRecordService: GtMasterPropertyRecordService, 
-        public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain,
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterPropertyRecord", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+    constructor(private gtMasterPropertyRecordService: GtMasterPropertyRecordService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
+        super("gtMasterPropertyRecord", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -96,7 +109,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -109,11 +122,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -122,7 +135,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -133,8 +146,8 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.stateName, {});
         });
     }
 
@@ -262,7 +275,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     }
 
     updateViews() {
-        $log.info('updateViews');
+        // TODO: Fix hlog usage - $log.info('updateViews');
         this.formatDate();
         this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView);
@@ -273,7 +286,6 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.updateViews();
-        // this.$state.go('app.nonconformance.chlist');
         // super.navigateToPage('chlist');
     }
 
@@ -308,7 +320,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     }
 
     isElementValid(element: TipQaUiElement) {
-        $log.info("isElementValid --> " + element);
+        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
             ((element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) ||
@@ -380,7 +392,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -397,9 +409,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView);
@@ -990,8 +1002,8 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
             [ ...this.criticalView,
                 ...this.contractView,
-                ...this.inventoryView,
-            ]
+                ...this.inventoryView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;
@@ -1056,7 +1068,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1082,16 +1094,16 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
-                                (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
-                                (transitionInfo.goingToState != "app.gtmaster.gtmastercalibration") &&
-                                (transitionInfo.goingToState != "app.gtmaster.gtmasteridentification")) ||
+                                (transitionInfo.goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
+                                (transitionInfo.goingToState != "/app/gtmaster/gtmastercalibration") &&
+                                (transitionInfo.goingToState != "/app/gtmaster/gtmasteridentification")) ||
                                 (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
@@ -1100,7 +1112,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -1112,7 +1124,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                         this.saveGtMasterDataToDb(true);
@@ -1169,4 +1181,4 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.warningClickOk()
         });
     }
-}
+}// Missing CommonModule export

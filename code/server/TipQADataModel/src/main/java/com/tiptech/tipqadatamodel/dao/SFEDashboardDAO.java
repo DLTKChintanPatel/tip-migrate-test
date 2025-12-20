@@ -105,7 +105,7 @@ public class SFEDashboardDAO extends BaseDAO {
                 INNER JOIN AC_IDS AI ON AI.LOGINID = Z.LOGINID
                 INNER JOIN G_WORK_ORDERS GWO 
                     ON GWO.WORK_ORDER = Z.WORK_ORDER
-                    AND W.ROUTE_REV >= GWO.ROUTE_REV
+                    AND W.AUDIT_TRAIL_REVISION >= GWO.AUDIT_TRAIL_REVISION
                     AND GWO.BUSINESS_UNIT = W.BUSINESS_UNIT
                 INNER JOIN AC_IDS_BUM AIB ON AIB.LOGINID = Z.LOGINID
                 WHERE AIB.SUPERVISOR = :loginId
@@ -179,7 +179,7 @@ public class SFEDashboardDAO extends BaseDAO {
             LEFT JOIN AC_IDS ai %s ON ai.LOGINID = gwoos.OPERATOR
             LEFT JOIN AC_IDS_BUM aib %s ON aib.LOGINID = gwoos.OPERATOR
             LEFT JOIN G_WORK_ORDERS gwo %s ON gwo.WORK_ORDER = gwoos.WORK_ORDER
-               AND gwoos.ROUTE_REV <= gwo.ROUTE_REV
+               AND gwoos.AUDIT_TRAIL_REVISION <= gwo.AUDIT_TRAIL_REVISION
                AND gwoos.BUSINESS_UNIT = gwo.BUSINESS_UNIT
             WHERE aib.SUPERVISOR = :loginId
         """;

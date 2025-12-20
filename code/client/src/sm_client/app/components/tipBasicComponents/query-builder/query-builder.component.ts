@@ -1,21 +1,25 @@
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
-import { TipBooleanType } from '../../../types/tipBasicTypes';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import $log from 'hlog';
-import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
+import $log from 'hlog';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { QuerySetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model';
 import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
 import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
@@ -24,51 +28,85 @@ import { QuerySetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/q
 import { QSavedQueryDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model';
 import { QueryUserSavedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryUserSavedRequestDTO.model';
 import { QueryDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryDeleteRequestDTO.model';
-import { BinLocationFindFormComponent, BinLocationFindFormEvent } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
-import { CaCodeFindFormComponent, CaCodeFindFormEvent } from "../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component";
-import { CategoryCodeFindFormComponent, CategoryCodeFindFormEvent } from "../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component";
-import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from "../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component";
-import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from "../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component";
-import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
-import { DispositionCodeFindFormComponent, DispositionCodeFindFormEvent } from "../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component";
-import { FactoryFindFormComponent, FactoryFindFormEvent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LocationFindFormComponent, LocationFindFormEvent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from "../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from "../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component";
-import { KeywordFindFormComponent, KeywordFindFormEvent } from "../../common/findFormAngular/keywordFindForm/keywordFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { BinLocationFindFormComponent, BinLocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
+import { CaCodeFindFormComponent, CaCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/caCodeFindForm/caCodeFindForm.component";
+import { CategoryCodeFindFormComponent, CategoryCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component";
+import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component";
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component";
+import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
+import { DispositionCodeFindFormComponent, DispositionCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component";
+import { FactoryFindFormComponent, FactoryFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component";
+import { KeywordFindFormComponent, KeywordFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/keywordFindForm/keywordFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryAcIdRelDTO.model';
 
-
 @Component({
   selector: 'tip-query-builder',
-  templateUrl: './query-builder.html'
+  templateUrl: './query-builder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        NgMultiSelectDropDownModule,
+        BinLocationFindFormComponent,
+        CaCodeFindFormComponent,
+        CategoryCodeFindFormComponent,
+        CauseCodeFindFormComponent,
+        DefectCodeFindFormComponent,
+        DefectLocationFindFormComponent,
+        DispositionCodeFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        PersonnelIdFindFormComponent,
+        PoNumberFindFormComponent,
+        ProcedureCodeFindFormComponent,
+        ProcessFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        SkillLevelFindFormComponent,
+        SupplierFindFormComponent,
+        WorkCenterFindFormComponent,
+        WorkOrderFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        CustomerFindFormComponent,
+        KeywordFindFormComponent,
+        ContractFindFormComponent,
+        WorkShiftFindFormComponent,
+        TipQaUiComponent
+    ]
 })
-
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: Map<string, string>;
     @Input() queryBuilderConfig: QueryBuilderConfig = {};
@@ -85,7 +123,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	@ViewChild('queryBuilderTab', { static: false }) queryBuilderTabElement: ElementRef;
 	@ViewChild('quickFindTabMenuItem', { static: false }) quickFindTabMenuElement: ElementRef;
 	@ViewChild('queryBuilderTabMenuItem', { static: false }) queryBuilderTabMenuElement: ElementRef;
-
 
     //Find form component view child - start
     @ViewChild(BinLocationFindFormComponent) binLocationFindFormComponent: BinLocationFindFormComponent;
@@ -193,11 +230,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         ["CUSTOM3", 1432]
     ]);
 
-
-
-    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService,
-            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("queryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService,
+            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, router: Router) {
+        super("queryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
 
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -687,7 +722,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.getSavedQueries().then((data) => {
                     if (data) {
                         if ( this.queryBuilderConfig.autoLoad ) {
-                            if (this.defaultQuery) {
+                            if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                                 this.runQuery(this.defaultQuery, 'QB');
                                 if(this.firstLoad) {
                                     this.moveToQueryBuilder();
@@ -977,8 +1012,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     runQuery(query: QueryRecord, querySource: QuerySourceType): void {
-        query.details.conditions = this.checkForSupplierNameColumnIds(query.details.conditions);
-        this.loadData(this.prepareQueryParamsForRun(query), querySource);
+        if (query && query.details && query.details.conditions) {
+            query.details.conditions = this.checkForSupplierNameColumnIds(query.details.conditions);
+            this.loadData(this.prepareQueryParamsForRun(query), querySource);
+        } else {
+            $log.error("runQuery called with invalid query object", query);
+        }
     }
 
     updateParamsWithAdditionalColumnValues(params: QueryBuilderQueryType): void {
@@ -1686,7 +1725,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 $log.info('query deleted successfully');
                 this.getUserSavedQueries().then((data) => {
                     if (data) {
-                        if (this.defaultQuery) {
+                        if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                             this.runQuery(this.defaultQuery, 'QB');
                         }
                     }
@@ -1844,7 +1883,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 break;
         }
     }
-
 
     approvalFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;

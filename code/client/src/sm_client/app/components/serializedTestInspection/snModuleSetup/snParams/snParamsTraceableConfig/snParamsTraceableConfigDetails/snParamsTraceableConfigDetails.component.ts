@@ -1,6 +1,8 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -11,11 +13,24 @@ import { SnParamsCommonController } from "../../snParamsCommon.controller";
 import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-traceable-config-details',
-    templateUrl: './snParamsTraceableConfigDetails.html'
-  })
+    templateUrl: './snParamsTraceableConfigDetails.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        OperationFindFormComponent,
+        NotificationTemplateFindFormComponent
+    ]
+})
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
 	nmpOptions: BasicDropdownElement[];
     trnOptions: BasicDropdownElement[];
@@ -33,8 +48,8 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
     }
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
-        private snParamsTraceableConfigDetailsService: SnParamsTraceableConfigDetailsService) {
-        super("snParamsTraceableConfigDetails", domain, tipSharedService, snParamsService);
+        private snParamsTraceableConfigDetailsService: SnParamsTraceableConfigDetailsService, router: Router) {
+        super("snParamsTraceableConfigDetails", domain, tipSharedService, snParamsService, router);
 	}
 
 	ngOnInit(): void {
@@ -109,12 +124,12 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=",  transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
                     if(!this.allowStateChange(transitionInfo.goingToState)) {
                         doLogout = false;
@@ -130,7 +145,7 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

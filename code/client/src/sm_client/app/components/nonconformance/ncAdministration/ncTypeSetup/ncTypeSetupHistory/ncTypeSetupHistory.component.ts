@@ -1,10 +1,10 @@
-// LINT_TAG 7B6588E4865C41E60041C7468FC88657845836AE45222B848A2A188F59E9105A
 'use strict';
 
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupHistoryService } from './ncTypeSetupHistory.service';
+import { Router } from '@angular/router';import { NcTypeSetupHistoryService } from './ncTypeSetupHistory.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
@@ -15,7 +15,13 @@ import { GenericHistory } from 'src/sm_client/app/components/tipTypeParameterCom
 
 @Component({
 	selector: 'nc-type-setup-history',
-	templateUrl: './ncTypeSetupHistory.html'
+	templateUrl: './ncTypeSetupHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericHistory
+    ],    
   })
 export class NcTypeSetupHistory extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -29,9 +35,9 @@ export class NcTypeSetupHistory extends NcTypeSetupCommonController implements O
     ncTypeHistoryList: NcTypeHist[];
     @ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 
-    constructor(public ncTypeSetupHistoryService: NcTypeSetupHistoryService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupHistory", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupHistoryService: NcTypeSetupHistoryService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupHistory", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

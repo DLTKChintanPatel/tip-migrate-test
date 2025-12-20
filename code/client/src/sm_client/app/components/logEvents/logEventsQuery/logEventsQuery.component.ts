@@ -1,25 +1,38 @@
-// LINT_TAG 34C11B64AF78A489B0E6BA89C3B751BE02654A3A90316BF0191C7DC24760AF25
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GenericCodeMaintenanceQueryComponent } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { GenericCodeMaintenanceQueryComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsQueryService } from "./logEventsQuery.service";
 import {LogEventsCommonController} from "../logEventsCommon.controller";
-import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
-import {LogEventSummaryListRequestDTO} from "../../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
-import lodash from "lodash";
-
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'log-events-query',
-    templateUrl: './logEventsQuery.html'
+    templateUrl: './logEventsQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {
@@ -28,7 +41,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
     angularDataService: AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     eventTypeList = [ '' ];
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -51,13 +64,12 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 		this.dataSegmentFindForm.componentSetter(element)
 	}
 
-
-    constructor(logEventsQueryService: LogEventsQueryService, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
-        super("logEventsQuery", logEventsDomain, tipSharedService);
+    constructor(logEventsQueryService: LogEventsQueryService, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("logEventsQuery", logEventsDomain, tipSharedService, router);
         this.logEventsQueryService = logEventsQueryService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -95,23 +107,23 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
     }
 
     queryData() : void {
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
-        if (this.domain.queryData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        if (this.domain.userData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
         }
-        if (this.domain.queryData.segment) {
-            this.angularDataService.addMRUEntry('segmentMRU', this.domain.queryData.segment);
+        if (this.domain.userData.segment) {
+            this.angularDataService.addMRUEntry('segmentMRU', this.domain.userData.segment);
         }
         let params : LogEventSummaryListRequestDTO = {
-            "partNumber": this.domain.queryData.partNumber,
-            "serialNumber": this.domain.queryData.serialNumber,
-            "workOrder": this.domain.queryData.workOrder,
-            "eventType": this.domain.queryData.eventType,
-            "segment": this.domain.queryData.segment,
-            "segmentResult": this.domain.queryData.segmentResult,
-            "rStatus": this.domain.queryData.active == true ? "A" : "I",
+            "partNumber": this.domain.userData.partNumber,
+            "serialNumber": this.domain.userData.serialNumber,
+            "workOrder": this.domain.userData.workOrder,
+            "eventType": this.domain.userData.eventType,
+            "segment": this.domain.userData.segment,
+            "segmentResult": this.domain.userData.segmentResult,
+            "rStatus": this.domain.userData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };
         this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {
@@ -142,10 +154,9 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     partNumberFindFormGridClickOK(selectedRows) : void {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.queryData.partNumber = selectedRows[0].partNumber;
+            this.domain.userData.partNumber = selectedRows[0].partNumber;
         }
     }
-
 
     openWorkOrderFindForm() : void {
         setTimeout(() => {
@@ -157,7 +168,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     selectWorkOrderFind(rowData) : void {
         if (rowData) {
-            this.domain.queryData.workOrder = rowData.workOrder;
+            this.domain.userData.workOrder = rowData.workOrder;
         }
     }
 
@@ -174,9 +185,8 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     dataSegmentFindFormGridClickOK(selectedRows) : void {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.queryData.segment = selectedRows[0].label;
+            this.domain.userData.segment = selectedRows[0].label;
         }
     }
 }
-
 

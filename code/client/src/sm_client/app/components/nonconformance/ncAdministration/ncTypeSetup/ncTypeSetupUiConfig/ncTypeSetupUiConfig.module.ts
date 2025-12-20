@@ -1,9 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { ncTypeSetupUiConfigState } from './ncTypeSetupUiConfig.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { NcTypeSetupUiConfigIdentificationModule } from './ncTypeSetupUiConfigIdentification/ncTypeSetupUiConfigIdentification.module';
@@ -13,23 +19,19 @@ import { NcTypeSetupUiConfigDispositionModule } from './ncTypeSetupUiConfigDispo
 import { NcTypeSetupUiConfigClosureModule } from './ncTypeSetupUiConfigClosure/ncTypeSetupUiConfigClosure.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupUiConfigState
-      ]
-    }),
-    NcTypeSetupUiConfigIdentificationModule,
-    NcTypeSetupUiConfigDiscrepancyModule,
-    NcTypeSetupUiConfigCauseCorrectiveActionModule,
-    NcTypeSetupUiConfigDispositionModule,
-    NcTypeSetupUiConfigClosureModule
-  ],
-  declarations: [ NcTypeSetupUiConfig ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NcTypeSetupUiConfigIdentificationModule,
+        NcTypeSetupUiConfigDiscrepancyModule,
+        NcTypeSetupUiConfigCauseCorrectiveActionModule,
+        NcTypeSetupUiConfigDispositionModule,
+        NcTypeSetupUiConfigClosureModule,
+        NcTypeSetupUiConfig
+    ],
 })
 class NcTypeSetupUiConfigModule { }
 

@@ -1,14 +1,25 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ActivationService } from './activation.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 @Component({
     selector: 'ri-parameters-activation',
-    templateUrl: './activation.html'
+    templateUrl: './activation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective,
+        TipTrimSpaceDirective
+    ]
 })
 export class Activation extends RiParametersCommonController implements OnInit, OnDestroy {
     activationService: ActivationService;
@@ -19,8 +30,8 @@ export class Activation extends RiParametersCommonController implements OnInit, 
 
     constructor(activationService: ActivationService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("activation", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("activation", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.activationService = activationService;
         this.domain = riParametersDomain;
@@ -46,15 +57,13 @@ export class Activation extends RiParametersCommonController implements OnInit, 
             'notifyFai',
             'deactivateFaiForCots',
             'labelPrompt',
-            'allowLblPrintingStarted',
-        ];
+            'allowLblPrintingStarted'
+    ];
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     loadOptions() {
         this.dispRiNcBthHstOptions = [

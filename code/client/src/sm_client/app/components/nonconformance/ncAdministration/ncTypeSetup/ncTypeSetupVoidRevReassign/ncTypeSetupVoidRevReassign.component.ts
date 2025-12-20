@@ -1,26 +1,34 @@
-// LINT_TAG F87707D8B49A4F7160F8319771010E5C4CFB77F7B6002F6C4A25368D3F01F36C
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupVoidRevReassignService } from './ncTypeSetupVoidRevReassign.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-void-rev-reassign',
-	templateUrl: './ncTypeSetupVoidRevReassign.html'
+	templateUrl: './ncTypeSetupVoidRevReassign.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
   })
 export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(public ncTypeSetupVoidRevReassignService: NcTypeSetupVoidRevReassignService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupVoidRevReassign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupVoidRevReassignService: NcTypeSetupVoidRevReassignService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("ncTypeSetupVoidRevReassign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -68,12 +76,12 @@ export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController impl
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -86,7 +94,7 @@ export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController impl
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

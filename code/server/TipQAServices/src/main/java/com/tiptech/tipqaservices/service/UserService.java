@@ -279,7 +279,7 @@ public class UserService {
         defaultBU = acIds.getDfltBusinessUnit();
         //AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, businessUnitName);
-        if(isNull(acIdsBum)) {
+        if(isNull(acIdsBum) || "F".equals(acIdsBum.getAllowBuAccess())) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
             logger.debug("User does not have access to business unit : " + businessUnitName);
@@ -369,7 +369,15 @@ public class UserService {
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to updateRelation table on successful login
         } else if (userLoginRequestDTO.isSamlUser()) { // need to add saml auth to login otherwise login date never gets updated.
-            businessUnitDAO.setLoginSuccess(loginId, true);
+            if(!"A".equals(acIds.getRStatus())) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                logger.debug("Invalid login id or Password");
+                businessUnitDAO.setLoginSuccess(loginId, false);
+                return userLoginResponseDTO;
+            } else {
+                businessUnitDAO.setLoginSuccess(loginId, true);
+            }
         }else {
             if(!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login

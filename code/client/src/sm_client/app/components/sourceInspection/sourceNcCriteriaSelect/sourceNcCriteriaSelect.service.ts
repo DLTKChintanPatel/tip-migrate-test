@@ -1,14 +1,12 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { IPInstructionsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInstructionsListRequestDTO.model";
 import { SaveSourceInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
-
-
 
 @Injectable({
     providedIn: 'root'
@@ -91,7 +89,6 @@ export class SourceNcCriteriaSelectService {
        return columns;
    }
 
-
    getNcTypeListGridColumns(lang: Map<string, string>): TipGridColumn[] {
     let columns: TipGridColumn[] = [
         {
@@ -116,5 +113,4 @@ export class SourceNcCriteriaSelectService {
     return columns;
 }
 
-  
 }

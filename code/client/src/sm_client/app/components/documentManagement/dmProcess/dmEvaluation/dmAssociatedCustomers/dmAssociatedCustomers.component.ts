@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
@@ -12,8 +13,6 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmProcessCommonController } from '../../dmProcessCommon.controller';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -27,11 +26,19 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
 import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'dm-associated-customers',
-    templateUrl: './dmAssociatedCustomers.html'
-})
+    templateUrl: './dmAssociatedCustomers.html',
+    standalone: true,
+    imports: [
+        DxTextBoxModule,
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        CustomerFindFormComponent
+    ],})
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {
 
@@ -57,9 +64,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.customerFindForm.componentSetter(element);
     }
 
-    constructor(relationService: DmAssociatedCustomerService, DmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService, notificationService);
+    constructor(relationService: DmAssociatedCustomerService, DmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+        super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
         this.todayDate = new Date();
@@ -82,7 +88,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         super.recordLockCheck();
@@ -140,7 +146,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'siteId') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.siteId = args.value;
                     this.domain.relationDataEdited = true;
                     let customerNumber = e.row.data.customerNumber;
@@ -151,7 +157,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 };
             }else if(e.dataField == 'notification'){
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     if(args.value == true){
                         e.row.data.notification = 'T';
                     }else{
@@ -363,7 +369,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -378,7 +384,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -386,8 +392,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 break;

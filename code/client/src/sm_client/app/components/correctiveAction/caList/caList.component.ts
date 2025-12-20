@@ -1,30 +1,31 @@
+// LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
 import $log from 'hlog';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
 import lodash from "lodash";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { NotificationService } from '../../../common/notification/notification.service';
-import { UIRouter } from '@uirouter/core';
-import { TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { CAListResultDTO } from '../../../common/dataservice/dto/cAListResultDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import DataSource from 'devextreme/data/data_source';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { CAListResultDTO } from 'src/sm_client/app/common/dataservice/dto/cAListResultDTO.model';
 import { firstValueFrom } from '../../../utils/observableUtils';
-import { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
+import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
-import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { MassReassCommForNcCaComponent } from 'src/sm_client/app/components/common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { MassRecordLockRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model';
 import { CaListService } from './caList.service';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
@@ -33,16 +34,35 @@ import CustomStore from 'devextreme/data/custom_store';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { map } from 'rxjs';
 import { LoadResultObject } from 'devextreme/common/data';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
+    selector: 'ca-list',
     templateUrl: './caList.html',
-    selector: 'ca-list'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        GridComponent,
+        TipConditionFormatComponent,
+        MassReassCommForNcCaComponent
+    ]
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Angular 20 Route Parameter Input Binding - automatically injected from route
+    @Input() status?: string;
+
     passedQuery: any;
     caListGridContainer: string;
     caListConfigGenericName: string;
@@ -68,21 +88,18 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
-    constructor(private caListService: CaListService, public uiRouter: UIRouter,
-        public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public correctiveActionService: CorrectiveActionService) {
-        super('caList', domain, tipSharedService, notificationService, correctiveActionService);
+    constructor(private caListService: CaListService, public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router) {
+        super('caList', domain, tipSharedService, notificationService, correctiveActionService, router);
 
-        if (uiRouter.globals.current.params && uiRouter.globals.current.params.data) {
-            this.passedQuery = uiRouter.globals.current.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        let currentParams = this.navigationService.getCurrentParams();
+        if (currentParams && currentParams.data) {
+            this.passedQuery = currentParams.data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
             this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
-        } else if (uiRouter.globals.params) {
-            let stateParams = uiRouter.globals.params;
-            if (stateParams.data) {
-                this.passedQuery = stateParams.data.params;
-                $log.info("passedQuery: ", this.passedQuery);
+        } else if (currentParams) {
+            if (currentParams.data) {
+                this.passedQuery = currentParams.data.params;
+                // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
                 this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
             }
         }
@@ -92,9 +109,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.angularDataService = tipSharedService.angularDataService;
         this.caListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.domain.setProcessEnabled(false);
-        this.domain.sName = this.uiRouter.globals.current.name;
+        this.domain.sName = this.navigationService.getCurrentState().name;
 		this.domain.isPivotGridUpdated = false;
-        
+
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_GENERIC_NAME;
 
@@ -129,9 +146,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     ngAfterViewInit(): void {
-        this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, 
+        this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer,
             this.caListConfigGenericName, this.caListGrid.getGridInstance());
-        
+
         this.domain.pwadminLoaded.then(() => {
             if (this.vari) {
                 this.caListGridConfig = this.getListGridConfig(this.vari);
@@ -146,7 +163,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.activate();
         this.conditionFormatComponent.setupConditionFormat();
-        
+
         this.loadListGridBasedOnPreviousActions();
     }
 
@@ -178,7 +195,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         } else {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['error'], { "data": this.warningMessage });
         }
     }
 
@@ -239,11 +256,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
-        
+
         return gridConfig;
     }
 
-    openPivotGrid() {		
+    openPivotGrid() {
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
@@ -272,7 +289,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         if (isObjectNullOrEmpty(params)) {
             params = { queryType: "CA", conditions: '{}' };
         }
-        
+
         if (!listNullOrEmpty(this.caListGrid?.getGridInstance()?.getCombinedFilter())) {
             let loadoption = {filter: this.caListGrid.getGridInstance().getCombinedFilter()};
             params.loadOptions = this.caListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
@@ -285,8 +302,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
         this.caListGridCustomStore = this.caListGrid.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
+            this.domain.getKeyName(),
+            params,
             (params) => this.performCaListQuery(params)
         );
     }
@@ -327,7 +344,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         let dataGrid = this.caListGrid.getGridInstance();
         let columns = this.caListService.getListGridColumns(this.vari[0]);
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, 
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid,
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;

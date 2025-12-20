@@ -1,33 +1,36 @@
-// LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
+import { RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { DepartmentFindFormComponent } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { DepartmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { WorkOrderStepRelationService } from "./workOrderStepRelation.service"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "../workInstruction.domain";
-import { workInstructionService } from "../workInstruction.service";
-import { NotificationService } from "../../../common/notification/notification.service";
+import { WorkInstructionDomain } from "../workInstruction.domain"
 import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { Router, ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularSplitModule } from 'angular-split';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../../utils/objectUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
@@ -37,11 +40,25 @@ import NonconformanceService from '../../nonconformance/nonconformance.service';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
-
-
 @Component({
     selector: 'work-order-step-relation',
-    templateUrl: './workOrderStepRelation.html'
+    templateUrl: './workOrderStepRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,        GridComponent,
+        FormsModule,
+        GridModule,
+        AngularSplitModule,
+        RouterOutlet,
+        RouterLink,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent,
+        RouteCodeFindFormComponent,
+        WorkOrderFindFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
@@ -109,8 +126,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     stepsToCopy: any;
 
-
-
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
 
     @ViewChild('selectCopyStepsGrid') selectCopyStepsGridComponent: GridComponent;
@@ -144,9 +159,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService,
-                  public nonconformanceService: NonconformanceService, public notificationService: NotificationService) {
-        super( 'workInstructionStepRelation', domain, tipSharedService, workInstructionService, notificationService );
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService,
+                  public nonconformanceService: NonconformanceService, protected router: Router, private activatedRoute: ActivatedRoute) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, router );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.deletedStepRelationList = [];
@@ -162,10 +177,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.activate(isFromNavigation.payload);
         } );
 
-        this.subscribeToEventQueueService(this.domain, 'RESET_ALL_DIRTY_FLAGS', () => {
-            this.domain.wiLockState.isStepOrderDirty = false;
-        });
-
         this.subscribeToEventQueueService(this.domain, 'OP_STEP_LIST_CHANGED', (fromChangeEvent?) => {
             if(fromChangeEvent.payload == true){
                 this.setOpStepListGridData(this.domain.workInstructions.opListGridData, true);
@@ -173,7 +184,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.setOpStepListGridData(this.domain.workInstructions.opListGridData, false);
             }
         } );
-
 
         // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.recordEdited || self.opRecordedEdited) {
@@ -199,7 +209,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         this.activate();
         this.domain.assignedSerialNumbers = [];
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
+        if (!this.router.url.includes("/workordersteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
@@ -234,13 +244,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     onValueChanged: function(args) {
                         // Clone the row if we haven't already
                         if (!self.opRecordedEdited) {
-                            self.acquireLockAndMarkDirty(
-                                'Step Order',
-                                () => self.domain.wiLockState.isStepOrderDirty,
-                                (value) => { self.domain.wiLockState.isStepOrderDirty = value; },
-                                self.domain.screenIsViewOnly,
-                                () => { self.selectedStepCopy = lodash.cloneDeep(self.selectedStep); }
-                            );
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
                         // Set the edited state immediately
                         self.domain.recordEdited = true;
@@ -552,8 +556,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     activate(isFromNavigation?: boolean) {
         if (this.domain.workInstructions.selectedWo) {
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
         } else {
             this.domain.auditTrailRouteRev = null;
             this.domain.maxRouteRev = null;
@@ -572,7 +576,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.opStepListGridData = [];
         this.initOpStepListGridData = [];
         this.loadData(isFromNavigation);
-        
+
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -585,19 +589,16 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         // update screenIsViewOnly based on current selected work orders status
         if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
             this.domain.screenIsViewOnly = true;
-            this.unlockAndResetState();
         } else if (this.domain.workInstructions.selectedWo) {
             if (this.checkWorkOrderNotOpen(this.domain.workInstructions.selectedWo)) {
                 this.domain.screenIsViewOnly = true;
-                this.unlockAndResetState();
             } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
                 this.domain.screenIsViewOnly = false;
             } else {
                 this.domain.screenIsViewOnly = true;
-                this.unlockAndResetState();
             }
         }
-       
+
         this.serialNumbersGridData = [];
         this.assignedSerialNumbersGridData = [];
         this.stepQuantity = this.domain.workInstructions.selectedWo.orderQty;
@@ -614,12 +615,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     addStepRelation() {
-        this.acquireLockAndMarkDirty(
-            'Step Order - Add',
-            () => this.domain.wiLockState.isStepOrderDirty,
-            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-            this.domain.screenIsViewOnly
-        );
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
@@ -724,7 +719,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             // checkWordOrder will be replaced by serialize and non serialize condition
             response = false;
             this.setStepQuantityWarningMessage();
-        
+
             let row = this.workOrderStepGridComponent.getGridInstance().getSelectedRowsData();
             let fieldName = "stepQty";
             this.showWarningMessage(this.getVariMessage(this.warningMessage)).then(() => {
@@ -850,26 +845,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.getOperationNotesData(this.selectedStep);
             }
 
-            this.releaseLockAndMarkClean(
-                'Step Order',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                () => {
-                    this.selectedStepCopy = null;
-                    this.opRecordedEdited = false;
-                    this.opNewRecord = false;
-                }
-            );
+            this.opRecordedEdited = false;
+            this.opNewRecord = false;
         });
     }
 
     deleteStepRelation() {
-        this.acquireLockAndMarkDirty(
-            'Step Order - Delete',
-            () => this.domain.wiLockState.isStepOrderDirty,
-            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-            this.domain.screenIsViewOnly
-        );
         let request: NonconformanceGetRequestDTO = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
@@ -914,7 +895,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         dataGrid.selectRows([this.selectedStep], false);
                     }
                 }
-            });     
+            });
     }
 
     applyRequest() {
@@ -951,7 +932,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.workOrderRecord.workOrderRevision = -1;
             this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
                 .subscribe(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
@@ -968,8 +949,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                         this.convertDates(this.domain.workInstructions.selectedWo);
-                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.opStepListGridData = data.woOperationStepsList;
                         this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
@@ -992,11 +973,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         if (data.workOrder && data.workOrder.planApprovalStatus) {
                             this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                         }
-                        this.releaseLockAndMarkClean(
-                            'Step Order',
-                            () => this.domain.wiLockState.isStepOrderDirty,
-                            (value) => { this.domain.wiLockState.isStepOrderDirty = value; }
-                        );
 
                         this.isFetchByStep = true;
                         this.loadAssignedSerialNumbersForOperationStep();
@@ -1010,7 +986,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             return;
         }
         let selectedWo = this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex];
-        selectedWo.routeRev = updatedWo.routeRev;
+        selectedWo.auditTrailRevision = updatedWo.auditTrailRevision;
         selectedWo.whoModifiedRouting = updatedWo.whoModifiedRouting;
         selectedWo.dateModifiedRouting = updatedWo.dateModifiedRouting;
         selectedWo.workOrderRevision = updatedWo.workOrderRevision;
@@ -1034,16 +1010,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     cancelStepRelation() {
-        this.releaseLockAndMarkClean(
-            'Step Order',
-            () => this.domain.wiLockState.isStepOrderDirty,
-            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-            () => {
-                this.domain.recordEdited = false;
-                this.opNewRecord = false;
-                this.opRecordedEdited = false;
-            }
-        );
+        this.domain.recordEdited = false;
+        this.opNewRecord = false;
+        this.opRecordedEdited = false;
         this.opStepListGridData = [];
         this.initOpStepListGridData = [];
         this.domain.workInstructions.header.approvalStatus = "APPROVED";
@@ -1074,10 +1043,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     allowGridUpdate() {
-        return this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW'
-            && !this.domain.screenIsViewOnly
-            && !this.domain.workInstructions.selectedWo.changeEventParentWorkOrder
-            && !this.domain.wiLockState.lockedByOther;
+        return this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' && !this.domain.screenIsViewOnly && !this.domain.workInstructions.selectedWo.changeEventParentWorkOrder;
     }
 
     woGetListGridConfigs() {
@@ -1122,7 +1088,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
             if (self.opRecordedEdited) {
                 self.isAutoSaving = true;
-                self.saveStepRelation(e.selectedRowsData[0]);   
+                self.saveStepRelation(e.selectedRowsData[0]);
             } else {
                 self.updateSelectedData(e.selectedRowsData[0], self);
                 self.loadAssignedSerialNumbersForOperationStep();
@@ -1365,13 +1331,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     e.editorOptions.onValueChanged = function (args) {
                         $log.info('onValueChanged', args);
                         if (self.opRecordedEdited == false) {
-                            self.acquireLockAndMarkDirty(
-                                'Step Order - Grid Edit',
-                                () => self.domain.wiLockState.isStepOrderDirty,
-                                (value) => { self.domain.wiLockState.isStepOrderDirty = value; },
-                                self.domain.screenIsViewOnly,
-                                () => { self.selectedStepCopy = lodash.cloneDeep(self.selectedStep); }
-                            );
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
                         if (e.dataField == "altOperation") {
                             e.row.data.altOperation = args.value;
@@ -1462,11 +1422,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
-    
     showFindFormEllipses(options: any): boolean {
-        return options.data.businessUnit == this.userData.businessUnit
-            && !this.domain.screenIsViewOnly
-            && !this.domain.wiLockState.lockedByOther
+        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
     }
 
     openOperationFindForm(index) {
@@ -1491,18 +1448,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     selectOperationFind (rows) {
+        // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
-            this.acquireLockAndMarkDirty(
-                'Step Order - Operation Selection',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                this.domain.screenIsViewOnly,
-                () => {
-                    if (!this.opRecordedEdited) {
-                        this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-                    }
-                }
-            );
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+            }
             this.gridKey.operationCode = rows[0].operationCode;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.opcodeRevision = rows[0].revision;
@@ -1514,16 +1464,16 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
             this.gridKey.goperationHistPk = rows[0].goperationHistPk;
-            this.domain.recordEdited = true;
             this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
         }
     }
 
     getRouteCodeData() {
-        if (this.domain.workInstructions.selectedWo && this.domain.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.routeRev && this.domain.auditTrailRouteRev != null) {
+        if (this.domain.workInstructions.selectedWo && this.domain.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.auditTrailRevision && this.domain.auditTrailRouteRev != null) {
             let params = {
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
-                "routeRev":     this.domain.auditTrailRouteRev,
+                "auditTrailRevision":     this.domain.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -1634,36 +1584,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     updateText() {
+        if (this.opRecordedEdited == false) {
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+        }
         this.selectedStep.text = this.operationNotes;
         this.selectedStep.textEdited = true;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
     }
 
-    onNotesFocus(): void {
-        if (!this.opRecordedEdited) {
-            this.acquireLockAndMarkDirty(
-                'Step Order - Notes Focus',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                this.domain.screenIsViewOnly,
-                () => { this.selectedStepCopy = lodash.cloneDeep(this.selectedStep); }
-            );
-
-            this.domain.recordEdited = true;
-            this.opRecordedEdited = true;
-        }
-    }
-
     saveAttachments(grp) {
-        if (!this.opRecordedEdited) {
-            this.acquireLockAndMarkDirty(
-                'Step Order - Attachment',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                this.domain.screenIsViewOnly,
-                () => { this.selectedStepCopy = lodash.cloneDeep(this.selectedStep); }
-            );
+        if (this.opRecordedEdited == false) {
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
         this.stepOrderAttachSettings.attachmentGrp = grp;
         this.selectedStep.stepOrderAttachmentGrp = grp;
@@ -1689,20 +1621,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     workCenterFindFormGridClickOK(data: WorkCenterFindFormEvent): void {
         if (data && data.length > 0 && data[0].workCenter) {
-            this.acquireLockAndMarkDirty(
-                'Step Order - Work Center Selection',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                this.domain.screenIsViewOnly,
-                () => {
-                    if (!this.opRecordedEdited) {
-                        this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-                    }
-                }
-            );
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+            }
             this.gridKey.workCenter = data[0].workCenter;
-            this.domain.recordEdited = true;
             this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
         }
     }
 
@@ -1722,25 +1646,15 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             element.showFindForm();
         });
     }
-    
 
     departmentFindFormGridClickOK(rows) {
         if (rows != null && rows.length > 0) {
-            this.acquireLockAndMarkDirty(
-                'Step Order - Department Selection',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                this.domain.screenIsViewOnly,
-                () => {
-                    if (!this.opRecordedEdited) {
-                        this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
-                    }
-                }
-            );
-
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+            }
             this.gridKey.deptCode = rows[0].deptCode;
-            this.domain.recordEdited = true;
             this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
         }
     }
 
@@ -1778,11 +1692,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "routeCode":         routeData.routeCode,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision": routeData.auditTrailRevision,
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
+            // TFS-2434522 / TFS-2506384: Changed from mrpRouteRev to routingRevision to match RoutingDataRequestDTO
+            "routingRevision":   routeData.routingRevision,
             "rStatus":           "A"
         };
 
@@ -2002,7 +1917,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
-        
 
         if (copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost != "T") {
             params.gSerialAssignPkList = this.assignSerialPkList;
@@ -2021,7 +1935,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         params.workOrder.workOrderRevision = -1;
 
-
         this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2037,8 +1950,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                 this.convertDates(this.domain.workInstructions.selectedWo);
 
-                this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                 this.opStepListGridData = data.woOperationStepsList;
                 this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                 this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
@@ -2058,7 +1971,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
                 this.getSpecificInstructionList(this.selectedStep);
-                this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, this.domain.wiLockModuleCode);
             }
         });
     }
@@ -2261,7 +2173,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     initStepOrderAttachSettings() {
         this.stepOrderAttachSettings = {
-            "isViewOnly":          (this.domain.workInstructions.header.approvalStatus !== 'NEW' || !this.canEditOpStep(this, this.domain.workInstructions.selectedOperationStep) || this.domain.wiLockState.lockedByOther === true),
+            "isViewOnly":          (this.domain.workInstructions.header.approvalStatus !== 'NEW' || !this.canEditOpStep(this, this.domain.workInstructions.selectedOperationStep)),
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -2393,8 +2305,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
                 && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
                 || self.domain.workInstructions.header.approvalStatus !== 'NEW'
-                || !self.canEditOpStep(self, self.domain.workInstructions.selectedOperationStep)
-                || self.domain.wiLockState.lockedByOther === true;
+                || !self.canEditOpStep(self, self.domain.workInstructions.selectedOperationStep);
 
             if (!self.objectIsEmpty(self.opStepListGridData)) {
                 self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
@@ -2414,8 +2325,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         dataGrid.repaint()
         showModal("#serialNumbersModal");
     }
-
-
 
     loadAssignedSerialNumbersForOperationStep() {
         this.hasDestroyedSerial = false;
@@ -2458,7 +2367,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
-       
+
         return gridConfig;
     }
 
@@ -2546,7 +2455,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         ];
         return columns;
     }
-
 
     /// Serial Number Completion modal functions
     showSerialNumberCompletionModal() {
@@ -2668,13 +2576,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     onValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         if (!this.opRecordedEdited) {
-            this.acquireLockAndMarkDirty(
-                'Step Order - Value Changed',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                this.domain.screenIsViewOnly,
-                () => { this.selectedStepCopy = lodash.cloneDeep(this.selectedStep); }
-            );
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
         options.setValue(e.value ? e.value.toUpperCase() : '');
         options.data[options.column.name] = e.value ? e.value.toUpperCase() : '';
@@ -2683,8 +2585,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     isCopyStepsDisabled() {
-        return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true 
-            || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus 
+        return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true
+            || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus
             && this.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || this.hasChangeEventParent();
     }
 

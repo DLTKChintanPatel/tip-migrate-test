@@ -1,42 +1,59 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RepairOrderQueryService } from './repairOrderQuery.service';
 import {RepairOrderDomain} from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { RepairOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'repair-order-query',
-	templateUrl: './repairOrderQuery.html'
-  })
+	templateUrl: './repairOrderQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDateFieldModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
     domain: RepairOrderDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 	@ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     siteCodeList: string[];
 
-    constructor(private repairOrderQueryService: RepairOrderQueryService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super("repairOrderQuery", repairOrderDomain, tipSharedService);
+    constructor(private repairOrderQueryService: RepairOrderQueryService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrderQuery", repairOrderDomain, tipSharedService, router);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = repairOrderDomain;
-        this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -53,8 +70,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         super.onDestroy();
     }
 
-    queryData(){
-        $log.info( 'queryData' );
+    queryData() {
         if ( this.domain.queryData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
         }
@@ -89,7 +105,6 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         };
         this.repairOrderQueryService.getRepairOrderList(params)
             .subscribe( data => {
-                $log.info( 'getRepairOrderList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -105,7 +120,6 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
                 }
             } );
     }
-
 
     openCustomerFindForm() {
         this.customerFindFormComponent.showFindForm();

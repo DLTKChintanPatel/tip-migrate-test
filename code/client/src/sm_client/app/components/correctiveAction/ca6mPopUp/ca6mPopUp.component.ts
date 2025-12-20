@@ -3,20 +3,25 @@ import { ExtendedCaRecord } from './../correctiveAction.domain';
 import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { Enums } from '../../common/enums-angular';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { Ca6mPopUpService } from './ca6mPopUp.service';
 import { Ca6MPopupDataDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDataDTO.model';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
-import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { Ca6MPopupDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDTO.model';
 import { Ca6MPopup } from 'src/sm_client/app/common/dataservice/domain/ca6MPopup.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'tip-ca6m-popup',
-    templateUrl: './ca6mPopUp.html'
+    templateUrl: './ca6mPopUp.html',
+    standalone: true,
+    imports: [TipTreeListComponent, FormsModule, CommonModule],
+    
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

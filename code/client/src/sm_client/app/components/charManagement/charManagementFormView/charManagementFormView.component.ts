@@ -1,12 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
-import $log from 'hlog';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { Marvin, MarvinImage } from "marvinj-angular/marvinj";
@@ -16,18 +15,18 @@ import * as createjs from 'createjs-module';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridGetSelectedRowsDataAll } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {  jsPDF } from "jspdf";
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { CharManagementService } from '../charManagement.service';
 import { RiSpecificCriteriaFormView } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.component';
-import { SpecificCriteriaFormView } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GCharMngmntBubbles } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntBubbles.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
@@ -38,22 +37,39 @@ import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/data
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
-import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
+import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/gAqlSample.model';
 import * as pdfjsLib from 'pdfjs-dist';
-import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-
+import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'char-management-form-view',
-    templateUrl: './charManagementFormView.html'
+    templateUrl: './charManagementFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        DxLoadIndicatorModule,
+        TipAttributeDirectivesModule,
+        RiSpecificCriteriaFormView,
+        SpecificCriteriaFormView
+    ]
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementFormViewService: CharManagementFormViewService;
     angularDataService: AngularDataService;
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     charManagementDomain: CharManagementDomain;
@@ -230,7 +246,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         viewport: any;
     };
 
-
     riSpecificCriteria = new LazyLoadedChildHelper<RiSpecificCriteriaFormView>();
     @ViewChild(RiSpecificCriteriaFormView) set riSpecificCriteriaInit(element: RiSpecificCriteriaFormView) {
         this.riSpecificCriteria.componentSetter(element);
@@ -242,14 +257,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     constructor(charManagementFormViewService: CharManagementFormViewService, charManagementService: CharManagementService,
-            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementFormView", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagementFormView", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
 
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        $log.info("CharManagementFormViewController");
+        // TODO: Fix hlog usage - $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -301,7 +316,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
     }
 
-
     resetAndLoadScreenRelatedData() {
         this.initUi();
         this.loadScreenRelatedData();
@@ -348,11 +362,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -366,8 +380,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
         return true;
     }
-
-
 
     loadPartNumbersOfHeader() {
         if (!objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
@@ -941,8 +953,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         self.stage.update();
         self.loadBubbles();
     }
-
-
 
     cropAndDetect(x?, y?, height?, width?, rectangle?, selectCommand?) {
         let scan : any = {};
@@ -1658,8 +1668,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
         }
-        
-        
+
     }
 
     removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete, keepText, warn) {
@@ -1700,7 +1709,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return id;
     }
 
-
     processCodeFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.processCode = selectedRow[0].processCode;
         this.dataModified();
@@ -1711,13 +1719,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.dataModified();
     }
 
-
     poNumberFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.poNumber = selectedRow[0].poNumber;
         this.charManagementRecord.poLine = selectedRow[0].poLine;
         this.dataModified();
     }
-
 
     manufacturerFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.manufacturer = selectedRow[0].manufacturer;
@@ -2830,7 +2836,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             });
         });
 
-        
     }
 
     checkIfInspectionTypesEmpty(record) {
@@ -2880,7 +2885,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             self.originalCanvas.height = viewport.height;
             self.originalCanvas.width = viewport.width;
 
-            
             let renderContext = {
                 "canvasContext": context,
                 "viewport":      viewport
@@ -3892,10 +3896,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType === "dataRow" && e.dataField == "isPNSelected" ) {
                 e.editorOptions.onValueChanged =  ( args ) => {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     if (args.value || self.countSelectedPartNumber() > 1) {
                         e.row.data.isPNSelected = args.value;
                         let index = self.partNumPartRevGridData.indexOf(e.row.data);

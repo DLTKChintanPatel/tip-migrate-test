@@ -1,4 +1,4 @@
-@import "../tip-attachment-bar-core.component.scss";
+@use "../tip-attachment-bar-core.component" as *;
 
 .attachment_selected {
     text-decoration: underline;

@@ -6,9 +6,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { TcBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMRequestDTO.model";
 import { TcBOMUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpdateRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-
-
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -18,7 +16,6 @@ export class TraceableBOMService {
     constructor(private angularDataService: AngularDataService) {
         
     }
-
 
     getTraceableBOMAuditList(params: TcBOMRequestDTO) {
         return this.angularDataService.getTraceableBOMAuditList(params).pipe(
@@ -61,7 +58,6 @@ export class TraceableBOMService {
             map(response => response.body)
         )
     }
-
 
     getTraceableBOMUpperHistoryColumns(lang) {
         const columns: TipGridColumn[] = [

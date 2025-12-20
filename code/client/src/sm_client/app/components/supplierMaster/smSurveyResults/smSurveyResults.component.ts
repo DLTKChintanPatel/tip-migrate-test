@@ -1,5 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { FindFormSurveyApprovalListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
@@ -11,30 +15,43 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmSurveyResultsService } from "./smSurveyResults.svc";
-import $log from 'hlog';
 import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
 import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { SurveyApprovalFindFormComponent } from "../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 @Component({
+    selector: 'sm-survey-results',
     templateUrl: './smSurveyResults.html',
-    selector: 'sm-survey-results'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAdminUiDrawerComponent,
+        TipInfoDrilldownComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        LoginIdFindFormComponent,
+        DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
+        SurveyApprovalFindFormComponent,
+    ]
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     lookUp: any;
@@ -75,11 +92,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService) {
-		super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService);
-        this.stateName = this.uiRouter.globals.current.name;
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService, router: Router) {
+        super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService, router);
+        this.stateName = this.navigationService.getCurrentState().name;
     }
 
     ngOnInit(): void {
@@ -100,7 +115,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -118,12 +133,10 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
         var self = this;
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
-            $log.info("SMSurveyResults SITE_CODE_CHANGED");
             self.loadSurveyResults();
         });
 
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
-            $log.info("SMSurveyResults SUPPLIER_CHANGED");
             if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -131,7 +144,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 self.domain.setSupplierReadOnly(false);
                 self.isSmViewOnly = !self.userCanEdit;
                 if (self.domain.rwChange) {
-                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             }
             self.loadSurveyResults();
@@ -202,11 +215,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         var curSite = this.domain.getCurrentSiteCode();
         var curSup = this.domain.getCurrentSupplierNumber();
         var curBU = this.domain.getSupplierBusinessUnit();
-        $log.info(curSup + ":" + curBU + ":" + curSite);
         let isCreating = false;
         if (this.domain.smRecords.smResults) {
             isCreating = true;
-            $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
         }
         if (isCreating) {
             this.smRecord.isSmUpdating = "F";
@@ -222,7 +233,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         };
         this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO)
             .subscribe(data => {
-                $log.info("loadSurveyResults: " + data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
@@ -549,12 +559,12 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "bindValue":         "pcntPassed",
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "PERCENT_QUANTITY_PASSED"
-            },
-        ];
+            }
+    ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
             [ ...this.criticalView,
-                ...this.auditResultsView,
-            ]
+                ...this.auditResultsView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -604,7 +614,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             smRecordParams.acceptWarning = acceptWarning;
             this.smSurveyResultsService.saveSurveyRecord(smRecordParams)
                 .subscribe(data => {
-                    $log.info('survey Received: ', data);
                     let message = data.message;
                     if (message) {
                         if (data.validationFailed) {
@@ -652,7 +661,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             }
             this.showWarningMessage(this.warningMessage);
         }
-        $log.info("validateRequired: " + isValid);
 
         return isValid;
     }
@@ -691,11 +699,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
-                $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView, uiLayoutObj.auditResultsView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView, this.auditResultsView ]);
                         if (uiLayoutObj.criticalView) {
@@ -710,9 +716,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
 
@@ -771,7 +776,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -781,7 +785,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     updateViews(): void {
-        $log.info('updateViews');
         this.assingViewDataSources(this.criticalView, this.adminDrawerView, this.auditResultsView);
     }
 
@@ -835,7 +838,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             this.supplierMasterService.getMemo(memoRequestDto)
                 .subscribe(data => {
                     this.smRecord.comments = data.text;
-                    $log.info("memo:" + data.text);
                 });
         } else {
             this.smRecord.comments = '';
@@ -1023,9 +1025,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         }
     }
 
-
     cleanup( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "messageHandler":
@@ -1046,7 +1047,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                            this.navigate([this.goingToStateWithoutSaving]);
                                         });
                                     }
                                 }
@@ -1056,7 +1057,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
                 break;
             case "unloadHandler": {

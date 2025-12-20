@@ -1,48 +1,61 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { LocationCodeQueryService } from './locationCodeQuery.service';
 import {LocationCodeDomain} from '../locationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'location-code-query',
-	templateUrl: './locationCodeQuery.html'
-  })
+	templateUrl: './locationCodeQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        LoginIdFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class LocationCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeQueryService: LocationCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     contactLoginFind: string;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
     constructor(locationCodeQueryService: LocationCodeQueryService, angularDataService: AngularDataService, 
-        locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeQuery", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
-        
+        locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
+
+        super("locationCodeQuery", angularDataService, navigationService, locationCodeDomain, tipSharedService, router);        
         this.locationCodeQueryService = locationCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = locationCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -64,7 +77,6 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        
         let params: LocationCodeListRequestDTO = {
             "locateCode":               this.domain.queryData.locateCode,
             "locateCodeDesc":           this.domain.queryData.locateCodeDesc,
@@ -90,7 +102,6 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
 
         this.locationCodeQueryService.listLocationCodes(params)
             .subscribe( data => {
-                $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -126,5 +137,4 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-
 }

@@ -4,32 +4,40 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AssetStatusService} from './assetStatus.service';
 import {AssetStatusDomain} from './assetStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'asset-status',
-    templateUrl: './assetStatus.html'
-  })
+    templateUrl: './assetStatus.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class AssetStatus extends BaseComponentController implements OnInit, OnDestroy{
     assetStatusService: AssetStatusService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO', 'I', 'IC', 'OE'];
+    systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetStatusService: AssetStatusService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatus", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetStatus", angularDataService, navigationService, assetStatusDomain, tipSharedService, router);
 
         this.domain = assetStatusDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +45,6 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetStatusService = assetStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
@@ -69,7 +76,6 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
             this.deleteOrReactivateSelectedRecord(false);
         }
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

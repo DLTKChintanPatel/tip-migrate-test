@@ -85,11 +85,9 @@ export class ReceivingMaintenanceService {
         return this.angularDataService.getSiPwAdmin(params).pipe(map(response => response.body));
     }
 
-   
-
     getPurchasingDetailsColumns(lang: Map<string, string>,) {
         let columns: TipGridColumn[] = [
-        {    
+        {
             "alignment": 'center',
             "dataField": 'clauseCode',
             "caption":   lang['CLAUSE_ID']
@@ -98,13 +96,12 @@ export class ReceivingMaintenanceService {
             "alignment": 'center',
             "dataField": 'clauseDesc',
             "caption":   lang['DESCRIPTION']
-        },
-        ];
+        }];
         return columns;
     }
 
     getModifyKeyDataColumns(lang:  Map<string, string>) {
-        let columns: TipGridColumn[] =[ 
+        let columns: TipGridColumn[] =[
         {
             "alignment":    "center",
             "dataField":    "beginningSn",
@@ -149,8 +146,7 @@ export class ReceivingMaintenanceService {
             "dataField":    "manufacturerDesc",
             "caption":      lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
-        },
-        ];
+        }];
     return columns
     }
 

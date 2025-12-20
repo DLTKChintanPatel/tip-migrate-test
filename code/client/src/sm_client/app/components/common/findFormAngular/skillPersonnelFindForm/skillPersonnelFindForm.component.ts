@@ -1,20 +1,28 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { SkillPersonnelDataDTO } from 'src/sm_client/app/common/dataservice/dto/skillPersonnelDataDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import moment from 'moment';
 
 @Component({
   selector: 'tip-skill-personnel-find-form',
-  templateUrl: './skillPersonnelFindForm.html'
+  templateUrl: './skillPersonnelFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,        
+        FormsModule,
+        FindFormGridComponent
+    ]
 })
-
 export class SkillPersonnelFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() skillLevel: string;

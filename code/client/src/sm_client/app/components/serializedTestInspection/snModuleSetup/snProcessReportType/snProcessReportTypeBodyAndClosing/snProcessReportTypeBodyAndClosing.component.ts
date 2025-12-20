@@ -1,38 +1,50 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { SnProcessReportTypeBodyAndClosingService } from './snProcessReportTypeBodyAndClosing.service';
 import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
+import { NavigationService } from '../../../../../services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'sn-process-report-type-body-and-closing',
-    templateUrl: './snProcessReportTypeBodyAndClosing.html'
+    templateUrl: './snProcessReportTypeBodyAndClosing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipTrueFalseValueDirective
+    ]
 })
 export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService;
     angularDataService: AngularDataService;
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportTypeBodyAndClosing", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("snProcessReportTypeBodyAndClosing", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.snProcessReportTypeBodyAndClosingService = snProcessReportTypeBodyAndClosingService;
         this.domain = snProcessReportTypeDomain;

@@ -1,17 +1,17 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-
-import { UIRouter } from "@uirouter/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FactoryCodeDomain} from './factoryCode.domain';
 import BaseComponentController from "../../baseComponent.controller";
 
 export class FactoryCodeCommonController extends BaseComponentController {
     domain: FactoryCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
-        factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService){
-            super(name, angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
+        factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService, router: Router) {
 
-            this.domain = factoryCodeDomain;
+        super(name, angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
+        this.domain = factoryCodeDomain;
     }
     
     // In PARENT and QUERY components
@@ -31,14 +31,14 @@ export class FactoryCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodelist');
+        this.navigate(['/app/codemaintenance/factorycode/factorycodelist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodequery');
+        this.navigate(['/app/codemaintenance/factorycode/factorycodequery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodeformview');
+        this.navigate(['/app/codemaintenance/factorycode/factorycodeformview']);
     }
 }

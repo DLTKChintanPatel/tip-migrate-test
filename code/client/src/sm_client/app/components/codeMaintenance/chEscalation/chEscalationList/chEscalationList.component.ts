@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChEscalationListService } from './chEscalationList.service';
 import {ChEscalationDomain, ChEscalationDomainEventTypes} from '../chEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/ChIdentification.model';
-
+import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
 @Component({
 	selector: 'ch-escalation-list',
-	templateUrl: './chEscalationList.html'
-  })
+	templateUrl: './chEscalationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ChEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chEscalationListService: ChEscalationListService;
     domain: ChEscalationDomain;
@@ -29,8 +31,8 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
 
     constructor(chEscalationListService: ChEscalationListService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationList", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chEscalationList", angularDataService, navigationService, chEscalationDomain, tipSharedService, router);
 
         this.chEscalationListService = chEscalationListService;
 

@@ -1,34 +1,47 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
 import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
-import {GenericCodeMaintenanceQueryComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import {CODE_MAINTENANCE_TABS} from "../../../../common/enums-angular";
+import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {CODE_MAINTENANCE_TABS} from "src/sm_client/app/components/common/enums-angular";
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
-	templateUrl: './projectToPlanApprovalRelationQuery.html'
-  })
+	templateUrl: './projectToPlanApprovalRelationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -36,14 +49,14 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, angularDataService: AngularDataService,
-        projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationQuery", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("projectToPlanApprovalRelationQuery", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.projectToPlanApprovalRelationQueryService = projectToPlanApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = projectToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

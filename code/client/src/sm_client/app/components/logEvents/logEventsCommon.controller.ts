@@ -1,27 +1,29 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {LogEventsDomain} from "./logEvents.domain";
-import {UIRouter} from "@uirouter/core";
-
 export class LogEventsCommonController extends BaseComponentController {
     domain: LogEventsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, logEventsDomain, tipSharedService);
+    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, logEventsDomain, tipSharedService, router);
         this.domain = logEventsDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
 
         this.setAccess();
     }
 
     navToTab(url: string, reload?: boolean): void {
+        // MIGRATION: Replaced router.navigate with navigate, removed queryParams wrapper
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigate([url], {reload: url});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigate([url]);
         }
-
     }
 
     isFieldReadOnly(): boolean {
@@ -52,16 +54,17 @@ export class LogEventsCommonController extends BaseComponentController {
         return this.domain.accessType != 'E';
     }
 
+    // MIGRATION: Replaced legacy state URLs with mapped route URLs
     navToListTab() : void {
-        this.navToTab('app.logevents.logeventslist');
+        this.navToTab('/app/logevents/logeventslist');
     }
 
     navToQueryTab() : void {
-        this.navToTab('app.logevents.logeventsquery');
+        this.navToTab('/app/logevents/logeventsquery');
     }
 
     navToFormViewTab() : void {
-        this.navToTab('app.logevents.logeventsformview');
+        this.navToTab('/app/logevents/logeventsformview');
     }
 
 }

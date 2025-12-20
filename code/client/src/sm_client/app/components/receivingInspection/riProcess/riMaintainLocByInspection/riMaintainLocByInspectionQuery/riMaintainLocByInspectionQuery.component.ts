@@ -1,38 +1,59 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { RiMaintainLocByInspectionQueryService } from './riMaintainLocByInspectionQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { RiMaintainLocByInspectionQueryService } from './riMaintainLocByInspectionQuery.service';
 import {RiMaintainLocByInspectionDomain} from '../riMaintainLocByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS} from '../../../../common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from 'src/sm_client/app/components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import {ReceiverFindFormComponent} from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
-import {PartNumberFindFormComponent} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {SupplierFindFormComponent} from "../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import {PoNumberFindFormComponent} from "../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import {FactoryFindFormComponent} from "../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import {RiMaintainLocByInspListRequestDTO} from "../../../../../common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
-import {SupplierNameRequestDTO} from "../../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import {ReceiverFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {SupplierFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import {PoNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {FactoryFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import {RiMaintainLocByInspListRequestDTO} from "src/sm_client/app/common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
+import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-queryData',
-	templateUrl: './riMaintainLocByInspectionQuery.html'
-  })
+	templateUrl: './riMaintainLocByInspectionQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        WarehouseFindFormComponent,
+        FactoryFindFormComponent,
+        ReceiverFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     partNumberMRUValues: string[];
     supplierMRUValues: string[];
@@ -53,14 +74,14 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
 
     constructor(riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService, angularDataService: AngularDataService, 
-        riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionQuery", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riMaintainLocByInspectionQuery", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService, router);
         
         this.riMaintainLocByInspectionQueryService = riMaintainLocByInspectionQueryService;
         this.angularDataService = angularDataService;
         this.domain = riMaintainLocByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

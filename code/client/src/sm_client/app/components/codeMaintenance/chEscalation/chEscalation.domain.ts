@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { ChIdentification } from '../../../common/dataservice/domain/ChIdentification.model';
+import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChEscalationDomainEventTypes = DomainEventTypes;
 
@@ -22,7 +22,7 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
     currentSelectedRecord: ChIdentification;
     originalGridData: (ChIdentification) [];
     newRecord: boolean;
-    queryData: queryType; 
+    queryData: queryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,7 +39,7 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmChEscalation508';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chescalation", "ESCALATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/chescalation", "ESCALATION");
         this.clear();
     }
 
@@ -166,7 +166,6 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
     }
 
 }
-
 
 interface queryType {
     chType?: string[];

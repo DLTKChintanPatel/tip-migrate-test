@@ -1,28 +1,29 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeNotificationsState } from "./caNotifications.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CaTypeNotifications } from "./caNotifications.component";
-import { CaNotificationModule } from "./notification/notification.module";
-import { CaEscalationModule } from "./escalation/escalation.module";
-
+import { NotificationModule } from "./notification/notification.module";
+// TODO: Missing module - CaEscalationModule not exported from component
+// import { CaEscalationModule } from './caNotifications.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeNotificationsState
-      ]
-    }),
-    CaNotificationModule,
-    CaEscalationModule
-  ],
-  declarations: [ CaTypeNotifications ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NotificationModule
+        // TODO: CaEscalationModule commented out - module not found
+        ,
+        CaTypeNotifications
+    ],
 })
-class CaTypeNotificationsModule { }
-
-export { CaTypeNotificationsModule };
+export class CaTypeNotificationsModule { }

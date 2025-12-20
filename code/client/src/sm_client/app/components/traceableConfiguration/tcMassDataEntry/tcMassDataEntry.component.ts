@@ -5,18 +5,29 @@ import { MassEntryDataService } from './tcMassDataEntry.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import DataSource from 'devextreme/data/data_source';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
 	selector: 'tc-mass-datae-ntry',
-    templateUrl: './tcMassDataEntry.html'
-})
+    templateUrl: './tcMassDataEntry.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipUiSortableComponent
+    ],})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    
     tcLowerLevelGridContainer: string;
@@ -41,21 +52,20 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     isScreenViewOnly: boolean;
   
     lowerRowData: any;
- 
-  
+
     tcLowerLevelGridConfig: TipGridConfig<any>;
     upperLevelAttachSettings: any;
     lowerLevelAttachSettings: any;
   
-    constructor ( public tcMassDataEntryService: MassEntryDataService, public traceableconfigurationdomain: TraceableConfigurationDomain,  public shopfloorexecutiondomain: ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
-        super( "tcMassDataEntry", traceableconfigurationdomain, traceableConfigurationService, tipSharedService );
+    constructor(public tcMassDataEntryService: MassEntryDataService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super( "tcMassDataEntry", traceableconfigurationdomain, traceableConfigurationService, tipSharedService, router );
      
         this.tcMassDataEntryService = tcMassDataEntryService;
         
     }
     ngOnInit(): void {
         super.onInit();
-       
+
         var self = this;
 
         this.tcLowerLevelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
@@ -96,8 +106,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
-     
-
         if ( this.tcdomain.isShopFloorTc ) {
             this.tcdomain.externalDomain = this.shopfloorexecutiondomain;
             if ( this.tcdomain.externalDomain ) {
@@ -123,8 +131,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "paginate": false
         } );
 
-       
-
         this.filterChange();
         this.activate();
     }
@@ -145,7 +151,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         );
         this.getLowerLevelList();
     }
-    
 
     defaultUiFields() {
         let showTraceCodes = this.tcdomain.showTraceCodes;
@@ -475,7 +480,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     applyMenuItemAccess () {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
-            this.tipSharedService.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+            this.navigate(['/app/error'], { "data": this.warningMessage });
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = true;
@@ -700,7 +705,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 } else {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
-                        this.tipSharedService.uiRouter.stateService.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureconfig']);
                     }
                 }
             } );
@@ -718,7 +723,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     toggleView ( toggleFullView ) {
         this.tcdomain.fullView = toggleFullView;
         if (this.tcdomain.isShopFloorTc) {
-            this.tipSharedService.uiRouter.stateService.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" );
+            this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         }
     }
 
@@ -939,5 +944,4 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         return Promise.resolve([]);
     }
 }
-
 

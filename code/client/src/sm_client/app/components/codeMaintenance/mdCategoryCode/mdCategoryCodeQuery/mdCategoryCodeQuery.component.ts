@@ -1,44 +1,57 @@
-import { MDCategoryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
+import { MDCategoryCodeQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
 import { MDCategoryCodeQueryService } from './mdCategoryCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'mdcategory-code-query',
-	templateUrl: './mdCategoryCodeQuery.html'
-  })
-  export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
+	templateUrl: './mdCategoryCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
+export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, 
-        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeQuery",mdCategoryCodeQueryService, angularDataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, tipSharedService);
+    constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("mdCategoryCodeQuery",mdCategoryCodeQueryService, angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService, router);
         
         this.mdCategoryCodeQueryService = mdCategoryCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.params.module) {
-            this.domain.module = this.uiRouter.globals.params.module;
+        if (this.navigationService.getCurrentParams().module) {
+            this.domain.module = this.navigationService.getCurrentParams().module;
         }
         this.setAppliesToCheckBox();
     }
@@ -46,7 +59,6 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     performQuery(){
         let params : MDCategoryCodeQueryRequestDTO = {
@@ -66,16 +78,18 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 					this.domain.originalGridData = data.gCategoryList ? data.gCategoryList : [];
 					this.domain.firstLoad = true;
 					this.domain.currentSelectedRecord = null;
-					this.uiRouter.stateService.go("app.codemaintenance.mdcategorycode.mdcategorycodelist");
+					this.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodelist']);
                 }
             });
     }
-	convertBooleanQueryDataToString(params, booleanFields) {
+
+    convertBooleanQueryDataToString(params, booleanFields) {
         booleanFields.forEach(dataField => {
             params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
         });
     }
-	clear() {
+
+    clear() {
         this.domain.active = true;
         this.domain.clearQueryData();
         this.setAppliesToCheckBox();
@@ -97,6 +111,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
                 break;
         }
     }
+
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }

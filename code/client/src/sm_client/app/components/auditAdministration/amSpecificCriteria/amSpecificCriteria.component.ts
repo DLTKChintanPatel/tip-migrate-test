@@ -1,35 +1,54 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AmSpecificCriteriaDomain} from './amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { AmSpecificCriteriaService } from './amSpecificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
 import { AmSpecificCriteriaCommonController } from './amSpecificCriteriaCommon.controller';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'am-specific-criteria',
-    templateUrl: './amSpecificCriteria.html'
+    templateUrl: './amSpecificCriteria.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CommonModule,
+    AuditTypeFindFormComponent,
+    LocationFindFormComponent,
+    SupplierFindFormComponent,
+    PartNumberFindFormComponent,
+    ProcessFindFormComponent,
+    TipInfoDrilldownComponent
+  ]
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];
     domain: AmSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
         this.processFindForm.componentSetter(e);
@@ -43,13 +62,13 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
 
     constructor(private amSpecificCriteriaService: AmSpecificCriteriaService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteria", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amSpecificCriteria", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService, router);
         this.domain = amSpecificCriteriaDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

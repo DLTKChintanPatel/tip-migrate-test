@@ -1,20 +1,21 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { subscriptionIdentifierListState } from './subscriptionIdentifierList.state';
-import { SubscriptionIdentifierList } from './subscriptionIdentifierList.component';
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
- 
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
 @NgModule({
-  imports: [
-    GridModule,
-    UIRouterModule.forChild({
-      states: [
-        subscriptionIdentifierListState
-      ]
-    }),
-  ],
-  declarations: [SubscriptionIdentifierList]
+    imports: [
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
 })
-class SubscriptionIdentifierListModule { }
- 
-export { SubscriptionIdentifierListModule };
+export class SubscriptionidentifierlistModule {}

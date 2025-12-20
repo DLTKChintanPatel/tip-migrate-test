@@ -1,15 +1,16 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
-import lodash from 'lodash';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
+import * as lodash from 'lodash';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ExportLicenseDomainEventTypes = DomainEventTypes;
 
@@ -50,7 +51,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
         this.buIndependent = false;
         this.menuAccessKey = 'ACfrmExportLicense330';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.exportlicense", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/codemaintenance/exportlicense", this.customTabSettings);
         this.clear();
     }
 
@@ -85,8 +86,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
                 title:  'COUNTRY_CODE_REL',
                 url:    'countrycoderel',
                 name:   'countrycoderel',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: any) {

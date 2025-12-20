@@ -1,4 +1,4 @@
-import { PaginatedGridQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { PaginatedGridQueryType } from "../../../components/tipBasicComponents/query-builder/query-builder.types";
 
 export interface FindPartNumberRequestDTO extends PaginatedGridQueryType {
     businessUnit?: string;
@@ -20,4 +20,5 @@ export interface FindPartNumberRequestDTO extends PaginatedGridQueryType {
     intervalControlledItem?: string;
     availableForMtbf?: string;
     supplierSiteCodeMap?: { [key: string]: string[] };
+    customerNumber?: string; // Added for customer-based part number filtering
 }

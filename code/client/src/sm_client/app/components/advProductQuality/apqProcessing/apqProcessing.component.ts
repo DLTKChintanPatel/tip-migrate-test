@@ -1,7 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import $log from 'hlog';
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
@@ -17,21 +19,22 @@ import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaDropDownSelectOptions, TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
 import { ApqProcessingService } from "./apqProcessing.svc";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 interface ApqProcessingRecord extends ExtendedApqRecord {
     riskAssessmentComment?: string;
@@ -42,8 +45,21 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
 }
 
 @Component({
+    selector: 'apq-processing',
     templateUrl: './apqProcessing.html',
-    selector: 'apq-processing'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqProcessingRecord;
@@ -76,13 +92,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService,
-        private apqProcessingService: ApqProcessingService,
-        public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqProcessing', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqProcessingService: ApqProcessingService, public apqTypeDomain: ApqTypeDomain, router: Router) {
+        super( 'apqProcessing', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
         this.thisContext = this;
@@ -90,7 +101,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.apqRecord = {};
@@ -303,14 +314,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
-                        // this.domain.uiLayout = result; // TODO:
+                        // this.domain.uiLayout = result;                         
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -352,7 +363,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -502,7 +513,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.formatDatesToString(apqRecordParams.apqRecord);
 
         this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -973,9 +984,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
-            },
-
-        ];
+            }
+    ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.riskAssessmentView);
@@ -983,8 +993,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
             [ ...this.standardView,
-                ...this.riskAssessmentView,
-            ]
+                ...this.riskAssessmentView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;
@@ -995,7 +1005,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openTaskPlanning() {
-        this.uiRouter.stateService.go('app.advproductquality.apqtaskplan');
+        this.navigate(['/app/advproductquality/apqtaskplan']);
     }
 
     updateDmWhereUsedList(): void {

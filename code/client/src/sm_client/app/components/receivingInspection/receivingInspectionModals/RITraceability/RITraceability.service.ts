@@ -1,11 +1,10 @@
-// LINT_TAG 1CEABA0BFB8B2018161C120E5A495D143DED19F4870EB03B0BF75460F337D90F
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetRiTransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
 @Injectable({
     providedIn: 'root',
@@ -126,11 +125,9 @@ export class RITraceabilityService {
                 "dataField":    "custom3",
                 "allowEditing": true,
                 "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
-            },
-        ];
+            }];
         return columns;
     }
 
 }
-
 

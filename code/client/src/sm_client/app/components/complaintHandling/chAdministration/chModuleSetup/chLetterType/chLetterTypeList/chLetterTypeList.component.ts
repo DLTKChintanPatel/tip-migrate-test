@@ -1,9 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeListService } from "./chLetterTypeList.service";
@@ -14,11 +16,17 @@ import { getGridInstance, GridComponent, gridDoubleClick } from "src/sm_client/a
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'ch-letter-type-list',
     templateUrl: './chLetterTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -26,7 +34,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     chLetterTypeRowData: any;
@@ -40,13 +48,13 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(chLetterTypeListService: ChLetterTypeListService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeList", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chLetterTypeList", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         this.chLetterTypeListService = chLetterTypeListService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;
@@ -142,7 +150,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -180,4 +188,4 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
         return gridConfig;
     }
-}
+}// Missing CommonModule export

@@ -1,20 +1,24 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
@@ -23,18 +27,37 @@ import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { map } from 'rxjs/operators';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-initiation-modal',
-    templateUrl: './RIInitiation.html'
+    templateUrl: './RIInitiation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        ManufacturerFindFormComponent,
+        TipInfoDrilldownComponent,
+        RiAssociatedSubTierSuppliersListing,
+        RISerialNumber,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        TipTrueFalseValueDirective
+    ]
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;
@@ -68,7 +91,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormComponentInit(element: ManufacturerFindFormComponent) {
         this.manufacturerFindFormComponent.componentSetter(element);
     }
-    
+
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormComponentInit(element: FactoryFindFormComponent) {
         this.factoryFindFormComponent.componentSetter(element);
@@ -98,12 +121,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
     }
-    
-    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
-        super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
-        
-       
-        
+
+    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+        super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
+
     }
     ngOnInit(): void {
         super.onInit();
@@ -118,7 +139,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         let self = this;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
         this.savedManufacturer = null;
-        
+
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_INITIALIZE_LAYOUT", () => {
             self.getDefaultUIConfig();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
@@ -153,7 +174,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "validateRiIdentification": false,
                 "validationStep":           validationStep
             };
-            
+
             this.riInitiationService.validateInitialization(params).subscribe({
                 next: (data) => {
                     if (data.message) {
@@ -214,7 +235,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             });
         }
     }
-    
+
     // Helper method: Build modal validation parameters
     private buildInspectionParamAndIdentificationValidationParams(validationStep: "InspectionParam" | "Identification"): RICriteriaRequestDTO {
         const isValidatingIdentification = validationStep === "Identification";
@@ -271,16 +292,25 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (hasTransactData) {
             // Save serials with full error handling, then proceed if successful
             this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
-                // Only proceed if save was successful (or warnings accepted)
-                this.loadCriteriaBeforeInitiation();
+                return this.checkAndShowSkipLotModal();
+            }).then((result) => {
+                if (result.action === 'none' || result.action === 'continue') {
+                    return this.loadCriteriaBeforeInitiation();
+                }
             }).catch(() => {
                 // If save failed or warnings rejected, stay in modal
                 console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
                 // Don't call loadCriteriaBeforeInitiation() - user stays in modal
             });
         } else {
-            // No serials to save, proceed directly
-            this.loadCriteriaBeforeInitiation();
+            // No serials to save, check skip lot then proceed directly
+            this.checkAndShowSkipLotModal().then((result) => {
+                if (result.action === 'none' || result.action === 'continue') {
+                    return this.loadCriteriaBeforeInitiation();
+                }
+            }).catch(() => {
+                console.log("[Initiation] Criteria loading failed, staying in modal");
+            });
         }
     }
 
@@ -294,10 +324,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             }
         });
         this.domain.integrationPromptShown = false;
-        
+
         // Set the record to non-edited state BEFORE saving to prevent valueChanged from setting it back to true
         this.domain.recordIsEdited = false;
-        
+
         this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
             if (res.yes) {
                 this.reinspectRecord();
@@ -306,18 +336,18 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.domain.initiationRecordsSavedLocally = false;
             this.okOrCancelClickedInInitiationModal = true;
             this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
-            
+
             // Update record status to "S" (Started) from "W" (Waiting)
             if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "W") {
                 this.domain.modifiedRiIdentRec.riRecord.inspStatus = "S";
-                
+
                 // Keep fields editable after successful save
                 this.domain.isScreenReadOnly = false;
-                
+
                 // For all types, there should be no pending changes
                 this.domain.recordIsEdited = false;
             }
-            
+
             this.updateRiRecordLocally(res.transactList, hasSerialNumber);
             this.saveRiRecord().then(() => {
                 // This will trigger navigation to criteria tab through parent component
@@ -333,12 +363,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
      */
     private saveSerialNumbersWithErrorHandling(serialList: RiTransact[]): Promise<void> {
         return new Promise((resolve, reject) => {
-            // CRITICAL: Set this.transactList before calling saveRITransactList 
+            // CRITICAL: Set this.transactList before calling saveRITransactList
             // because saveRITransactList() uses this.transactList internally
             this.transactList = lodash.cloneDeep(serialList);
             let hasSerialNumber = serialList?.filter(item => item.beginningSn).length > 0;
             let hasTransactData = serialList && serialList.length > 0;
-            
+
             if (hasTransactData) {
                 // Format dates for server (same as saveInitializationData)
                 this.transactList.forEach(item => {
@@ -346,14 +376,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
                     }
                 });
-                
+
                 // Save transact data with validation - same params as saveInitializationData
                 this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
                     // Handle reinspection case (same as saveInitializationData)
                     if (res.yes) {
                         this.reinspectRecord();
                     }
-                    
+
                     // Update the transact list with server response
                     this.domain.modifiedRiIdentRec.transactList = res.transactList;
                     this.domain.initiationRecordsSavedLocally = false;
@@ -671,6 +701,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "faiIncomplete": 'F',
                 "programCode":   this.domain.currentSelectedRI.programCode,
                 "wdsProject":    this.domain.currentSelectedRI.wdsProject,
+                "partGroup":     this.domain.currentSelectedRI.partGroup,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -726,14 +757,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         // Call domain's cancel changes first (clears criteria, resets flags)
         this.domain.cancelChanges();
         this.okOrCancelClickedInInitiationModal = true;
-        
+
         // Status reversion is now handled in the main component's cancelChanges method
-        
+
         // Restore original transaction data
         if (this.domain.initiationRecordsSavedLocally) {
             this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
         }
-        
+
         // Emit cancel event to parent component
         if (this.RIInitiationClickCancel) {
             this.RIInitiationClickCancel.emit();
@@ -988,7 +1019,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.inspectionParams.manufacturer = rowData[0].manufacturer;
             this.manufacturerChanged();
         }
-        
+
     }
 
     supplierDrillDownOpen() {
@@ -1050,7 +1081,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     openRIAssociatedSubTierModal() {
         if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
-            
+
             this.openRiAssociatedSubTierSuppliersModal();
             return;
         }
@@ -1083,7 +1114,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
     }
 
-  
     disableAddSubTier() {
         return this.domain.riSetup.activateSubTierSupplier == "D" || this.isSourceInspRecord();
     }
@@ -1115,7 +1145,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
-            
+
             if (!this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted) {
                 if(!this.domain.isInitiationStarted) {
                     this.domain.cancelChanges();
@@ -1151,7 +1181,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 let warningMessage = this.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        }) 
+        })
     }
 
     openProgramFindForm() {
@@ -1208,14 +1238,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             return {
                 "supplier":             riRecord.supplier,
                 "siteCode":             riRecord.siteCode,
-                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
+                "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
                 // Removed all other field validations from the initialization modal
             }
         }
     }
 
-    
-    validateTraceability(): Promise<void> { 
+    validateTraceability(): Promise<void> {
         return new Promise<void>((resolve, reject) => {
             let missingParams = this.getMissingSiRequiredParams();
             if (!isNullOrEmpty(missingParams)) {
@@ -1262,9 +1292,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForSerial(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        if (this.isSourceInspRecord() 
-        && (this.domain.currentSelectedRI.isSerialized == 'T' || this.isPartNumTraceBySerial()) 
-        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        if (this.isSourceInspRecord()
+        && (this.domain.currentSelectedRI.isSerialized == 'T' || this.isPartNumTraceBySerial())
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
         currentTransactList.some(row => !row.beginningSn))) {
             missingParam = "Serial Numbers";
         }
@@ -1274,37 +1304,37 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForLotCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        if (this.isSourceInspRecord() 
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
-        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        if (this.isSourceInspRecord()
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled())
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
         currentTransactList.some(row => !row.lotCode))) {
             missingParam = "Lot Code";
-        } 
+        }
         return missingParam;
     }
 
     shouldWarnSiForDateCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        if (this.isSourceInspRecord() 
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
-        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 
+        if (this.isSourceInspRecord()
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled())
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0
         || currentTransactList.some(row => !row.dateCode))) {
             missingParam = "Date Code";
-        } 
+        }
         return missingParam;
     }
 
     shouldWarnSiForHeatCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        if (this.isSourceInspRecord() 
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
-        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
-        currentTransactList.some(row => !row.heatCode) 
+        if (this.isSourceInspRecord()
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled())
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
+        currentTransactList.some(row => !row.heatCode)
         )) {
             missingParam = "Heat Code";
-        } 
+        }
         return missingParam;
     }
 
@@ -1325,7 +1355,4 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         return !this.canAddOrRemoveTraceability() && !this.isPartNumLotControlled();
     }
 }
-
- 
-
 

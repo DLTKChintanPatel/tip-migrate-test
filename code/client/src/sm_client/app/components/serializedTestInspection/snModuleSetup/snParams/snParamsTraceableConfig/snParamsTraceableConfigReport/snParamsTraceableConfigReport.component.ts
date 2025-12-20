@@ -1,6 +1,8 @@
 'use strict';
-import $log from 'hlog';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigReport.service';
 import { SnParamsDomain } from '../../snParams.domain';
 import { SnParamsService } from '../../snParams.service';
@@ -13,18 +15,21 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-traceable-config-report',
-    templateUrl: './snParamsTraceableConfigReport.html'
-  })
+    templateUrl: './snParamsTraceableConfigReport.html',
+    standalone: true,
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent]
+})
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	snTraceTemplateContainer: string;
 	snTraceTemplateGridGenericName: string;
     snTraceTemplateConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
-	firstLoad: boolean;
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
-        private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService) {
-		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService); 
+        private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService, router: Router) {
+		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService, router); 
 		this.snTraceTemplateContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER;
         this.snTraceTemplateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME;       
         this.snTraceTemplateConfig = this.getListGridConfigs();
@@ -32,7 +37,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
 	ngOnInit(): void {
 		super.onInit();
-        this.firstLoad = true;
 
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.setGridLayout();
@@ -56,9 +60,12 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
     saveGridState() {
         let dataGrid = this.dataGrid.getGridInstance();
-        this.dataChanged();
-        dataGrid.refresh();
-        this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
+        dataGrid.saveEditData().then(() => {
+            this.dataChanged();
+            dataGrid.refresh().then(() => {
+                this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
+            });
+        });
     }
 
     getListGridConfigs() {
@@ -86,11 +93,8 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
         gridConfig.onOptionChanged = (e) => {
             if (e.name === "columns") {
-                if (this.firstLoad) {
-                    this.firstLoad = false;
-                    return;
-                }
-                if (e.previousValue != null) {
+                if ((e.previousValue == true && e.value == false) 
+                || (e.previousValue == false && e.value == true) ) {
                     this.saveGridState();
                 }
             }
@@ -98,7 +102,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
 
@@ -106,12 +110,12 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=",  transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
                     if(!this.allowStateChange(transitionInfo.goingToState)) {
                         doLogout = false;
@@ -127,7 +131,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

@@ -1,32 +1,42 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig,TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig,TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
-import $log from 'hlog';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import CustomStore from "devextreme/data/custom_store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { WOQueryService } from "../woQuery/woQuery.service";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResponseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'work-order-list',
-    templateUrl: './woList.html'
-})
+    templateUrl: './woList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        ValidateNumber
+    ],})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
     woListGridContainer: string;
@@ -47,8 +57,8 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
    
-    constructor(private woQueryService: WOQueryService,private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderList', domain, tipSharedService);
+    constructor(private woQueryService: WOQueryService, private woListService: WOListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('workOrderList', domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -174,7 +184,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         };
    
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.toolbar = this.woListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -245,13 +255,13 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     }
     navigateToDetailPage() : void {
-        this.navToTab('app.masterdata.mdworkorder.workorder');
+        this.navToTab('/app/masterdata/mdworkorder/workorder');
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigateWithReload(url);
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigate([url]);
         }
 
     }
@@ -372,5 +382,4 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         return additionalColumns;
     }
 
-  
 }

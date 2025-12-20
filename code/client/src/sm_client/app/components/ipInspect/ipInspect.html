@@ -109,33 +109,33 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipListing')"
+            <li id="ipListing" routerLinkActive="active" role="presentation" style="max-width:12em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [routerLink]="[ipTabUrlMap.get('ipListing')]"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipIdentification')"
+            <li id="ipIdentification" routerLinkActive="active" role="presentation" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="[ipTabUrlMap.get('ipIdentification')]"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="ipInspection" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipInspection')"
+            <li id="ipInspection" routerLinkActive="active" role="presentation" style="max-width:12em">
+                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" [routerLink]="[ipTabUrlMap.get('ipInspection')]"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].INSPECTION}}
                     </a>
             </li>
-           <li id="ipResult" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipResult')"
+           <li id="ipResult" routerLinkActive="active" role="presentation" style="max-width:12em">
+                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" [routerLink]="[ipTabUrlMap.get('ipResult')]"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].RESULT}}
                     </a>
                 </li>
         </ul>
     </div>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 
 <!-- IP Create Modal -->

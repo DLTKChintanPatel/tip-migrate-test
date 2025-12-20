@@ -29,61 +29,61 @@
     </div>
     <div class="Header-drawable-wrapper" style="padding-bottom:10px">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="gttypelist" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="GT Type List" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypelist"
+            <li id="gttypelist" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="GT Type List" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypelist']"
                     aria-controls="" role="tab">
                     {{vari[0].GT_TYPE_LIST}}
                 </a>
             </li>
-            <li id="activation" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="Activation" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypeactivation"
+            <li id="activation" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="Activation" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypeactivation']"
                     aria-controls="" role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li id="integration" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="Integration" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypeintegration"
+            <li id="integration" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="Integration" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypeintegration']"
                     aria-controls="" role="tab">
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li id="escalation" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypeescalation"
+            <li id="escalation" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypeescalation']"
                     aria-controls="" role="tab">
                     {{vari[0].ESCALATION}}
                 </a>
             </li>
-            <li id="approvalgroup" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="{{vari[0].CALIBRATION_PM}}" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypecalibration"
+            <li id="approvalgroup" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].CALIBRATION_PM}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypecalibration']"
                     aria-controls="" role="tab">
                     {{vari[0].CALIBRATION_PM}}
                 </a>
             </li>
-            <li id="approvalgroup" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypeuiconfig.identification"
+            <li id="approvalgroup" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypeuiconfig']"
                     aria-controls="" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
-            <li id="validation" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypevalidation"
+            <li id="validation" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypevalidation']"
                     aria-controls="" role="tab">
                     {{vari[0].VALIDATION}}
                 </a>
             </li>
-            <li id="comments" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypecomments"
+            <li id="comments" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypecomments']"
                     aria-controls="" role="tab">
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li id="history" role="presentation" uiSrefActive="active">
-                <a id="tab_0" attr.title="{{vari[0].HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.gttype.gttypehistory"
+            <li id="history" role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gttype/gttypehistory']"
                     aria-controls="" role="tab">
                     {{vari[0].HISTORY}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

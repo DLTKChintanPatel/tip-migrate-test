@@ -1,6 +1,10 @@
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
 import { RskTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model";
 import { RskTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeSaveOrUpdateRequestDTO.model";
@@ -16,18 +20,24 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'rsk-type',
-	templateUrl: './rskType.html'
+	templateUrl: './rskType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
 
-    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskType", domain, rskTypeService, tipSharedService);
+    constructor(domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskType", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.rsktype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/rsktype")) {
             this.domain.clear();
         }
         this.useHistory = null;

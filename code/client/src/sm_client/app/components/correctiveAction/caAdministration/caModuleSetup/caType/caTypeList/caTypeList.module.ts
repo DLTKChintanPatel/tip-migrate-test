@@ -1,28 +1,31 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { CaTypeList } from "./caTypeList.component";
-import { caTypeListState } from "./caTypeList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
-import { CommonModule } from "@angular/common";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeListState
-      ]
-    }),
-  ],
-  declarations: [CaTypeList]
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DownloadModuleTypeSettingsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class CaTypeListModule { }
-
-export { CaTypeListModule };
+export class CatypelistModule {}

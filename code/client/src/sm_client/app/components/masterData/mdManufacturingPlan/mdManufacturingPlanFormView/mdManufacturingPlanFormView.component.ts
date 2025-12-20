@@ -1,37 +1,52 @@
-// LINT_TAG A61EE0A7421F9AC7B57DEADD33C21D5567323243ED35C476B56D1E97C4E48821
 'use strict';
 
-import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { MdManufacturingPlanComponent } from "../mdManufacturingPlan.component";
 import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
 import { MdManufacturingPlanFormViewService } from "./mdManufacturingPlanFormView.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import lodash from "lodash";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import * as lodash from 'lodash';
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommon.controller";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
-    templateUrl: './mdManufacturingPlanFormView.html'
-  })
+    templateUrl: './mdManufacturingPlanFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent
+    ],  })
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;
@@ -79,8 +94,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     @ViewChild('changeComments') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
-    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService) {
-        super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService, protected router: Router) {
+        super("mdManufacturingPlanFormView", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
    
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
@@ -137,7 +152,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
     }
 
@@ -196,7 +211,6 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             });
         }
     }
-    
 
     initCommentsAndAttachmentBar() {
         this.loadManufacturingPlanComments('#changeComments');
@@ -436,7 +450,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         let message = data.message;
         const messageToDiv = new Map();
         messageToDiv.set('ENTER_VALID_PART_NUMBER', 'partNumber');
-        messageToDiv.set('ENTER_MRP_REVISION', 'mrpRouteRev');
+        messageToDiv.set('ENTER_ROUTING_REVISION', 'routingRevision');  // TFS-2506384: Changed from ENTER_MRP_REVISION and mrpRouteRev
         messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'mfgRouteNumber');
         messageToDiv.set('PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING', 'mfgRouteNumber');
         if (messageToDiv.has(message)) {
@@ -749,8 +763,14 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.enableDisableAttachSetting(this.changeCommentsAttachmentSettings);
         this.enableDisableAttachSetting(this.planCommentsAttachmentSettings);
     }
+
+     // TFS-2506384: Handle Part Revision change - auto-populate Routing Revision for DELTEK during initial insert
+    onPartRevisionChange() {
+        // For DELTEK interface during initial insert: Auto-populate Routing Revision from Part Revision
+        if (this.doesBuHaveDeltekInterfaceProfile() && this.domain.newRecord && this.domain.currentSelectedRecord.partRevision) {
+            this.domain.currentSelectedRecord.routingRevision = this.domain.currentSelectedRecord.partRevision;
+        }
+        this.recordChanged();
+    }
 }
-
-
-
 

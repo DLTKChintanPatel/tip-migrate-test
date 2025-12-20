@@ -1,7 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { GTaskPlanTemplateLower } from "./gTaskPlanTemplateLower.model";
 
-
 export interface  GTaskPlanTemplateUpper extends BaseInterface {
      templateULSN?: number;
      templateName?: string;

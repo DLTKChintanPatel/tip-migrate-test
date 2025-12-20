@@ -1,8 +1,7 @@
-// LINT_TAG 3B77310B9D81EE10B58394C966C2CBF4E75A035A20F9FCC710282565C8429E6
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 const AP = new WeakMap();
 @Injectable({
@@ -51,7 +50,7 @@ export class SpcPastResultsCodeDomain implements DomainInterface{
     }
 
     dumpToLog () {
-        $log.info( 'spcPastResultsCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'spcPastResultsCodeDomain ', AP.get( this ) );
     }   
 
     onBusinessUnitUpdated(userData: any) {

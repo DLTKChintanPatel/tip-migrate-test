@@ -1,43 +1,46 @@
-// LINT_TAG CCB968C33B33148A562875900F64460F895D20530248FC551443C13E56D10C8A
 'use strict';
 import $log from 'hlog';
 import lodash, { isEmpty } from 'lodash';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { MenuItemAccessCommonController } from '../../menuItemAccess/menuItemAccessCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { MenuItemAccessCommonController } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccessCommon.controller';
 import { MenuItemAccessDetailsService } from './menuItemAccessDetails.service';
-import { MenuItemAccessDomain } from '../../menuItemAccess/menuItemAccess.domain';
-import { MenuItemAccessService } from '../../menuItemAccess/menuItemAccess.service';
+import { MenuItemAccessDomain } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccess.domain';
+import { MenuItemAccessService } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccess.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { UIRouter } from '@uirouter/core';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { AcMenuItemDTO } from 'src/sm_client/app/common/dataservice/dto/acMenuItemDTO.model';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { AccessControlModuleComponent } from '../../../common/moduleSetupAngular/accessControlModule/accessControlModule.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { AccessControlModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/accessControlModule/accessControlModule.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
-import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
-import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
-import { ComplaintHandlingModuleComponent } from '../../../common/moduleSetupAngular/complaintHandlingModule/complaintHandlingModule.component';
-import { CorrectiveActionModuleComponent } from '../../../common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.component';
-import { DocumentManagementModuleComponent } from '../../../common/moduleSetupAngular/documentManagementModule/documentManagementModule.component';
-import { FailureModeEffectsModuleComponent } from '../../../common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.component';
-import { TrainingManagementModuleComponent } from '../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.component';
-import { TemperatureControlledInventoryModuleComponent } from '../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.component';
-import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
-import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
-import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
-import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
-import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
-import { InProcessInspectionModuleComponent } from '../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
-import { NonConformanceModuleComponent } from '../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.component';
-import { SerialNumberModuleComponent } from '../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.component';
-import { ReceivingInspectionModuleComponent } from '../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.component';
+import { AdvProductQualityModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
+import { AuditManagementModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
+import { ChangeManagementModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
+import { ComplaintHandlingModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/complaintHandlingModule/complaintHandlingModule.component';
+import { CorrectiveActionModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.component';
+import { DocumentManagementModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/documentManagementModule/documentManagementModule.component';
+import { FailureModeEffectsModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.component';
+import { TrainingManagementModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.component';
+import { TemperatureControlledInventoryModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.component';
+import { SupplierRatingModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
+import { StatisticalProcessControlModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
+import { ShopFloorExecutionModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
+import { RiskManagementModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
+import { GageAndToolModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
+import { InProcessInspectionModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
+import { NonConformanceModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.component';
+import { SerialNumberModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/serialNumberModule/serialNumberModule.component';
+import { ReceivingInspectionModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.component';
+import { MasterDataModuleComponent } from '../../../common/moduleSetupAngular/masterDataModule/masterDataModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -45,12 +48,18 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
 
 @Component({
 	selector: 'menu-item-access-details',
-	templateUrl: './menuItemAccessDetails.html'
+	templateUrl: './menuItemAccessDetails.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent
+    ],
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultAccessType: string;
     viewonlyAccessType: string;
-    uiRouter: UIRouter;
     menuItemAccessListGridCanEdit: boolean;
     menuItemAccessListGridContainer: string;
     menuItemAccessListGenericName: string;
@@ -148,6 +157,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.inProcessInspectionModule.componentSetter(element);
     }
 
+    masterDataModule = new LazyLoadedChildHelper<MasterDataModuleComponent>();
+    @ViewChild(MasterDataModuleComponent) set masterDataModuleInit(element: MasterDataModuleComponent) {
+        this.masterDataModule.componentSetter(element);
+    }
+
     nonConformanceModule = new LazyLoadedChildHelper<NonConformanceModuleComponent>();
     @ViewChild(NonConformanceModuleComponent) set nonConformanceModuleInit(element: NonConformanceModuleComponent) {
         this.nonConformanceModule.componentSetter(element);
@@ -168,20 +182,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.shopFloorExecutionModule.componentSetter(element);
     }
 
-
-
-
-
-
-
-
-
     //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
 
-    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain,
-        public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
-        super("menuItemAccessDetails", domain, tipSharedService);
-        this.uiRouter = tipSharedService.uiRouter;
+    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain, public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("menuItemAccessDetails", domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -198,7 +202,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
-            this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+            this.navigate(['/app/accesscontrol/menuitemaccess/securitygrouplist']);
         }
 
         if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
@@ -354,6 +358,15 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         }
     }
 
+    isFirstRecordDisabled(): boolean {
+        return !this.currentGridResults || this.currentGridResults.length <= 1 || this.currentRecordIndex === 0;
+    }
+
+    isLastRecordDisabled(): boolean {
+        return !this.currentGridResults || this.currentGridResults.length <= 1 ||
+               this.currentRecordIndex === this.currentGridResults.length - 1;
+    }
+
     generateAcModuleAccessListForSave() {
         let acModuleAccessList: ExtendedAcMenuItemDTO[] = [];
         let unChangedMenuItemById: {[key: number]: ExtendedAcMenuItemDTO} = {};
@@ -423,9 +436,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     cancelAccessTypeChanges() {
         this.menuItemAccessGridData = lodash.cloneDeep(this.unChangedMenuItemAccessData);
-        this.currentGridResults = this.unChangedMenuItemAccessData;
+        this.currentGridResults = lodash.cloneDeep(this.unChangedMenuItemAccessData);
         this.domain.accessTypeChanged = false;
         this.menuItemAccessGridDataSource.refreshMapSource();
+        // Force grid to reload with original data
+        if (this.dataGrid && this.dataGrid.getGridInstance()) {
+            this.dataGrid.getGridInstance().refresh();
+        }
     }
 
     loadMenuItemAccessList() {
@@ -506,7 +523,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -523,7 +540,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedMenuItemAccessRecord = e.data;
                 this.currentRecordIndex = this.currentGridResults.indexOf(e.data);
@@ -576,6 +593,12 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 				}, 50);
             }
         }
+
+        // Add state storing for grid configuration save/load
+        gridConfig.stateStoring = this.menuItemAccessGridHelper.initGridStateStoring(this.getGridSetting());
+
+        // Add toolbar with save configuration option
+        gridConfig.toolbar = this.menuItemAccessGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
@@ -758,11 +781,17 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadMasterDataModule(){
+        this.masterDataModule.loadComponent().then(element => {
+            element.openMasterDataModule(this);
+        });
+    }
+
     loadNonConformanceModule(){
         this.nonConformanceModule.loadComponent().then(element => {
             element.openNonConformanceModule(this);
         });
-    } 
+    }
 
     loadSerialNumberModule(){
         this.serialNumberModule.loadComponent().then(element => {
@@ -803,19 +832,22 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 break;
             case "DM":
                 this.loadDocumentManagementModule();
-                break;    
+                break;
             case "IP":
                 this.loadInProcessInspectionModule();
                 break;
             case "SN":
                 this.loadSerialNumberModule();
                 break;
-        
+
             case "GT":
                 this.loadGageAndToolModule();
                 break;
             case "SFE":
                 this.loadShopFloorExecutionModul();
+                break;
+            case "MD":
+                this.loadMasterDataModule();
                 break;
             case "APQ":
                 this.loadAdvProductQualityModule();
@@ -922,7 +954,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     setGridSetting(gridSetting: any) {
         this.gridSettings = gridSetting;
     }
-
 
 }
 

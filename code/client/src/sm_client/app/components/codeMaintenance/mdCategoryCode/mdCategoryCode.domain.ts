@@ -1,17 +1,14 @@
-// LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
-import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
+import { GCategory } from 'src/sm_client/app/common/dataservice/domain/gCategory.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type MDCategoryCodeDomainEventTypes = 'CREATE_RECORD' |
     'RECORD_CHANGED' |
     'CANCEL_DATA' |
     'SAVE_DATA';
 
-
-const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
@@ -34,6 +31,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
+
     constructor() {
         super();
         this.clear();
@@ -81,6 +79,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
+
     clearQueryData() {
         this.queryData = {
             active: true,
@@ -99,18 +98,9 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     }
 
     clear() {
-        AP.set(this, {});
         this.memoMap = new Map();
         this.active = true;
-        this.queryData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
-            categoryDesc: null
-        };
-       
+        this.clearQueryData();
         this.originalGridData = [];
         this.currentMDCategoryCodeGridResults = [];
         this.booleanFields = this.getBooleanFields();
@@ -123,8 +113,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
             "appliesToFme",
             "appliesToRsk",
             "appliesToCm",
-            "appliesToSfe",
-        ];
+            "appliesToSfe"];
     }
 }
 interface Query {

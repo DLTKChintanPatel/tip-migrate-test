@@ -1,29 +1,39 @@
-// LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MDCategoryCodeFormViewService } from './mdCategoryCodeFormView.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
-import $log from 'hlog';
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'md-category-code-form-view',
-	templateUrl: './mdCategoryCodeFormView.html'
-  })
+	templateUrl: './mdCategoryCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
     angularDataService: AngularDataService;
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -33,8 +43,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService, router);
         this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = mdCategoryCodeDomain;
@@ -171,11 +181,11 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -194,5 +204,4 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         triStateCheckBoxToggled(event);
     }
 }
-
 

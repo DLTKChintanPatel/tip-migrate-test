@@ -7,31 +7,50 @@ import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { InventoryMasterService } from "../inventoryMaster.service";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
-import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType, ValueSourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { KeyPressEvent } from 'devextreme/ui/text_box';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
-import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { TCMInventoryMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
 import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'inventory-master-list',
     templateUrl: './inventoryMasterList.html',
-    styleUrls: ['./revised-modal.css']
+    styleUrls: ['./revised-modal.css'],
+    standalone: true,
+    imports: [
+        QueryBuilderComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipConditionFormatComponent,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     inventoryMasterListGridContainer: string;
@@ -83,7 +102,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     remainingContainerQtyUpdate: number;
     increaseRemContainerQty: boolean;
     decreaseRemContainerQty: boolean;
-	massReasonForAdjustmentOfContainerQty: string;
+
 	manufactureDateToCalculateShelfExpDate: string;
 
 	// Enhanced Modal Fields (Bug TFS-2331817) - These work with parent component's modal
@@ -110,8 +129,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     constructor(public inventoryMasterService: InventoryMasterService,
         private inventoryMasterListService: InventoryMasterListService,
-        public domain: InventoryMasterDomain, public tipSharedService: TipSharedService) {
-        super('inventoryMasterList', inventoryMasterService, domain, tipSharedService);
+        public domain: InventoryMasterDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('inventoryMasterList', inventoryMasterService, domain, tipSharedService, router);
 
         this.inventoryMasterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.inventoryMasterListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
@@ -357,7 +376,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go('app.inventorymaster.inventory');
+                    this.navigate(['/app/inventorymaster/inventory']);
                 } else {
                     this.domain.currentSelectedIM = e.data;
                     this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
@@ -518,9 +537,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             this.showWarningMsgForRequalification = (this.showWarningMsgForRequalification || element.disableRow);
 
             // Populate new Enhanced Modal fields for grid display (JMW-0001.15)
-            element.mechanicalLifeMinutes = element.remainingRoomMinutes; // Current mechanical life from inventory
+            element.roomLifeMinutes = element.remainingRoomMinutes; // Current mechanical life from inventory
             element.handlingLifeMinutes = element.remainingHandlingLifeMinutes; // Current handling life from inventory
-            element.accumulatedTime = element.mechanicalLifeMinutes ? (element.mechanicalLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
+            element.accumulatedTime = element.roomLifeMinutes ? (element.roomLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
             element.stagingLifeMinutes = element.handlingLifeMinutes ? Math.floor(element.handlingLifeMinutes * 0.1) : 0;
             element.newLifeLimitExpDate = null; // Will be calculated when refresh is clicked
         });
@@ -547,9 +566,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             launchedFromHeader: false,
             selectedRows: this.selectedRowsDataForMassUpdate
         });
-
-        // Open the modal directly since both components reference the same modal (JMW-0001.01)
-        showModal('#inventoryMassUpdateModal');
 
         this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
 		this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].manufactureDate);

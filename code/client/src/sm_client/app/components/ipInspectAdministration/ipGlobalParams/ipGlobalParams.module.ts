@@ -1,40 +1,43 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { IpGlobalParams } from "./ipGlobalParams.component";
-import { ipGlobalParamsState } from "./ipGlobalParams.state";
-import { IpGlobalParamsActivationModule } from "./ipGlobalParamsActivation/ipGlobalParamsActivation.module";
-import { IpGlobalParamsAutoSamplingModule } from "./ipGlobalParamsAutoSampling/ipGlobalParamsAutoSampling.module";
-import { IpGlobalParamsCommentsModule } from "./ipGlobalParamsComments/ipGlobalParamsComments.module";
-import { IpGlobalParamsCriteriaModule } from "./ipGlobalParamsCriteria/ipGlobalParamsCriteria.module";
-import { IpGlobalParamsDefaultModule } from "./ipGlobalParamsDefault/ipGlobalParamsDefault.module";
-import { IpGlobalParamsHistoryModule } from "./ipGlobalParamsHistory/ipGlobalParamsHistory.module";
-import { IpGlobalParamsValidationModule } from "./ipGlobalParamsValidation/ipGlobalParamsValidation.module";
-import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
-
+import { IpglobalparamsautosamplingModule } from "./ipGlobalParamsAutoSampling/ipGlobalParamsAutoSampling.module";
+import { IpglobalparamscommentsModule } from "./ipGlobalParamsComments/ipGlobalParamsComments.module";
+import { IpglobalparamscriteriaModule } from "./ipGlobalParamsCriteria/ipGlobalParamsCriteria.module";
+import { IpglobalparamsdefaultModule } from "./ipGlobalParamsDefault/ipGlobalParamsDefault.module";
+import { IpglobalparamshistoryModule } from "./ipGlobalParamsHistory/ipGlobalParamsHistory.module";
+import { IpglobalparamsvalidationModule } from "./ipGlobalParamsValidation/ipGlobalParamsValidation.module";
+import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       IpGlobalParamsActivationModule,
-       IpGlobalParamsAutoSamplingModule,
-       IpGlobalParamsHistoryModule,
-       IpGlobalParamsCommentsModule,
-       IpGlobalParamsCriteriaModule,
-       IpGlobalParamsDefaultModule,
-       IpGlobalParamsValidationModule,
-       DownloadModuleTypeSettingsModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsState    
-        ]
-    })
+        CommonModule,
+        FormsModule,
+        IpglobalparamsautosamplingModule,
+        IpglobalparamshistoryModule,
+        IpglobalparamscommentsModule,
+        IpglobalparamscriteriaModule,
+        IpglobalparamsdefaultModule,
+        IpglobalparamsvalidationModule,
+        DownloadModuleTypeSettingsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
+        IpGlobalParams
     ],
-    declarations: [IpGlobalParams]
-   
 })
-class IpGlobalParamsModule {};
+export class IpGlobalParamsModule {}
 
-export { IpGlobalParamsModule };

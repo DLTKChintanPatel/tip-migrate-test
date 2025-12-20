@@ -1,9 +1,8 @@
-// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { InspectionLevelListRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelListRequestDTO.model';
 
 @Injectable({
@@ -49,9 +48,7 @@ export class InspectionLevelListService {
               dataField: 'dateRevised',
               dataType: 'date',
               caption: lang['DATE_REVISED']
-          },
-
-      ]
+          }]
         return columns;
     }
     

@@ -1,37 +1,40 @@
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
-import $log from 'hlog';
-import { RskType } from "../../common/dataservice/domain/rskType.model";
-import { NotificationService } from "../../common/notification/notification.service";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
+import { RskType } from "src/sm_client/app/common/dataservice/domain/rskType.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ExtendedRskRecord, RiskManagementDomain, RskData } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
 import { RiskManagementCommonController } from "./riskManagementCommon.controller";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
-import { RskRecord } from "../../common/dataservice/domain/rskRecord.model";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { RskTypeRptTypeRel } from "../../common/dataservice/domain/rskTypeRptTypeRel.model";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { RskProcessReport } from "../../common/dataservice/domain/rskProcessReport.model";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { RskReportRequestDTO } from "../../common/dataservice/dto/rskReportRequestDTO.model";
+import { RskTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/rskTypeRptTypeRel.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { RskProcessReport } from "src/sm_client/app/common/dataservice/domain/rskProcessReport.model";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { RskReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskReportRequestDTO.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { RskProcessStatusRequestDTO } from "../../common/dataservice/dto/rskProcessStatusRequestDTO.model";
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
-import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
+import { RskProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskProcessStatusRequestDTO.model";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
+import { ReassignRskRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignRskRequestDTO.model";
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
-import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
-import { getCustomerName, populateCustomerName } from "../../utils/customerUtils";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
+import { getCustomerName } from "../../utils/customerUtils";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -43,7 +46,19 @@ type ProcessReportOption = {
 }
 @Component({
     selector: 'risk-management',
-    templateUrl: './riskManagement.html'
+    templateUrl: './riskManagement.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        TipAuditTrailComponent,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
+    ]
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: any;
@@ -90,9 +105,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     @ViewChild(RskSubscriptionComponent) set cmSubscriptionComponentInit(element: RskSubscriptionComponent) {
         this.rskSubscriptionComponent.componentSetter(element);
     }
-    constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService);
+    constructor(public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public riskManagementService: RiskManagementService, router: Router) {
+            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService, router);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
         }
@@ -212,7 +226,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -222,7 +236,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.rskTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -230,7 +244,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
@@ -239,7 +253,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.rskTypeSelectOKClick();
@@ -340,7 +354,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.riskmanagement.rsklist");
+                    this.navigate(['/app/riskmanagement/rsklist']);
                 }
             }
         });
@@ -359,7 +373,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                this.navigate(['/app/riskmanagement/rsklist']);
             }
         });
     }
@@ -558,7 +572,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     checkCurrentPage(list: string[]): boolean {
         let response: boolean = false;
         list.forEach(pageName => {
-            if (this.uiRouter.globals.current.name.includes(pageName)) {
+            if (this.navigationService.getCurrentState().name.includes(pageName)) {
                 response = true;
             }
         });

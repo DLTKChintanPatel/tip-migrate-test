@@ -1,17 +1,28 @@
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, Input, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { ApqRiskStatusGanttChartComponent } from './apq-risk-status-gantt-chart/apq-risk-status-gantt-chart.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { ApqProcessHeaderInfo } from '../../advProductQuality.domain';
-import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
+    selector: 'apq-status-presentation-modal',
     templateUrl: './apq-status-presentation-modal.component.html',
-    selector: 'apq-status-presentation-modal'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        GridComponent,
+        ApqRiskStatusGanttChartComponent
+    ]
 })
 export class ApqStatusPresentationModalComponent {
     @Input() lang: any;

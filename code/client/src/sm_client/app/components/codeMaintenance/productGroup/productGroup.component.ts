@@ -1,34 +1,37 @@
-// LINT_TAG 12425DF078C4D65C94A2BBCCFBD1A4E39BFAF31153FE0C15188048750D478BB3
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ProductGroupCommonController } from './productGroupCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { ProductGroupService } from './productGroup.service'
-import  { ProductGroupDomain } from './productGroup.domain'
-import lodash from "lodash"
-
-
+import  { ProductGroupDomain } from './productGroup.domain';
 
 @Component({
 	selector: 'product-group',
-    templateUrl: './productGroup.html'
-  })
+    templateUrl: './productGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
-    
     domain: ProductGroupDomain;
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     productGroupService: ProductGroupService;
    
-    constructor(productGroupService: ProductGroupService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('productGroup', angularDataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupService: ProductGroupService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('productGroup', angularDataService, navigationService, productGroupDomain, tipSharedService, router);
         this.domain = productGroupDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -42,8 +45,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
-
-      
     }
 
     ngOnInit(): void {
@@ -55,12 +56,10 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         super.onDestroy();
     }
 
-
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
     }
 
-  
     cancelData() {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
@@ -101,7 +100,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
         this.productGroupService.deleteOrReactivateProductGroup( params )
             .subscribe( data => {
-                $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -129,7 +127,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
                     this.productGroupService.deleteOrReactivateProductGroup( params )
                         .subscribe( data => {
-                            $log.info( 'productGroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU

@@ -1,7 +1,5 @@
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
-
-
 export interface  FindOperationRequestDTO extends BaseRequestDTO {
      operationCode?: string;
      operationDesc?: string;

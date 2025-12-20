@@ -1,11 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { WorkInstructionStepSpecificCriteriaState } from "./workInstructionStepSpecificCriteria.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
 import { WorkInstructionStepSpecCritDetailModule } from "./workInstructionStepSpecCritDetail/workInstructionsStepSpecCritDetail.module";
 import { WorkInstructionStepSpecCritListModule } from "./workInstructionStepSpecCritList/workInstructionStepSpecCritList.module";
-import { WorkInstructionStepSpecCritReviewModule } from "./workInstructionStepSpecCritReview/workInstructionStepSpecCritReview.component";
+// MIGRATION: Module disabled - workInstructionStepSpecCritReview.module.ts missing
 import { WorkInstructionStepSpecCritUsageModule } from "./workInstructionStepSpecCritUsage/workInstructionStepSpecCritUsage.module";
 
 @NgModule({
@@ -14,13 +21,12 @@ import { WorkInstructionStepSpecCritUsageModule } from "./workInstructionStepSpe
       FormsModule,
       WorkInstructionStepSpecCritDetailModule,
       WorkInstructionStepSpecCritListModule,
-      WorkInstructionStepSpecCritReviewModule,
+      // WorkInstructionStepSpecCritReviewModule, // Module file missing
       WorkInstructionStepSpecCritUsageModule,
-      UIRouterModule.forChild({
-        states: [
-            WorkInstructionStepSpecificCriteriaState
-        ]
-      }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+          // Routes will be handled by parent router
+        ])
     ],
   })
   class WorkInstructionStepSpecificCriteriaModule { }

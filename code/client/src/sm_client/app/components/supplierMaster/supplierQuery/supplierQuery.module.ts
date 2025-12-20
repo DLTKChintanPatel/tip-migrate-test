@@ -1,12 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { SupplierQueryComponent } from "./supplierQuery.component";
-import { supplierQueryState } from "./supplierQuery.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -15,17 +20,14 @@ import { supplierQueryState } from "./supplierQuery.state";
         GridModule,
         QueryBuilderModule,
         TipPivotGridModule,
-        UIRouterModule.forChild({
-          states: [
-            supplierQueryState
-          ]
-        }),
-    ],
-    declarations: [
-        SupplierQueryComponent
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
     exports: [
-        SupplierQueryComponent
-    ]
+        ],
 })
 export class SupplierQueryModule {}

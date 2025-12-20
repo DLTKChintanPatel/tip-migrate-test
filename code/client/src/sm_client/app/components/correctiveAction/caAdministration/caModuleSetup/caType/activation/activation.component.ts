@@ -1,22 +1,33 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeActivationService } from './activation.service';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
-import lodash from 'lodash';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import * as lodash from 'lodash';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'activation',
-    templateUrl: './activation.html'
+    templateUrl: './activation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        LoginIdFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeActivationService: CaTypeActivationService;
@@ -28,14 +39,13 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     assigneeFindFor: any;
     moduleType: string;
 
-
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     constructor(caTypeActivationService: CaTypeActivationService,
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("activation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("activation", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.caTypeActivationService = caTypeActivationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;

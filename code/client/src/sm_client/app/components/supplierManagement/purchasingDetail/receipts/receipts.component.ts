@@ -1,6 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
@@ -10,19 +13,24 @@ import { PurchasingDetailService } from "../purchasingDetail.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'receipts',
     templateUrl: './receipts.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
-
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     receiptsService: ReceiptsService;
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     receiptsList: any[];
@@ -34,14 +42,14 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     warningMessage: any;
 
     constructor(receiptsService: ReceiptsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
-        super("receipts", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
+                purchasingDetailService: PurchasingDetailService, router: Router) {
+        super("receipts", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.receiptsService = receiptsService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.receiptsList = this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.receipts : [];
         this.gridContainer = 'gridContainer';

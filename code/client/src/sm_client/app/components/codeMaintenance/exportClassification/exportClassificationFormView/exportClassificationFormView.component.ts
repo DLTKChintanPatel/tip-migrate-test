@@ -1,19 +1,29 @@
-// LINT_TAG 9DAD8EF721530CAEA842C1E3D5E95C38CFEE5C0E97EDB3A62A183A11A6B5CBC4
 'use strict';
-import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationFormViewService} from "./exportClassificationFormView.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'export-classification-form-view',
     templateUrl: './exportClassificationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CapitalizeDirective,
+        TipTrimSpaceModule
+    ]
 })
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{
@@ -21,12 +31,12 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
-    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationFormView", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, navigationService : NavigationService,
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("exportClassificationFormView", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
 
         this.exportClassificationFormViewService = exportClassificationFormViewService;
         this.domain = exportClassificationDomain;
@@ -83,11 +93,11 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

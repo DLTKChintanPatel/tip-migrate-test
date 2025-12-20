@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
@@ -2675,61 +2676,53 @@ public class InspectionDAO extends BaseDAO {
 
 
         if(!isNullorEmpty(request.getOperationCode())) {
-            sql.append(" ((OPERATION_CODE = :operationCode) or ");
+            sql.append(" (OPERATION_CODE = :operationCode) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (OPERATION_CODE is null OR OPERATION_CODE = '') AND ");
         }
-
-        sql.append(" (OPERATION_CODE is null) or (OPERATION_CODE = '')) AND ");
 
         if(!isNullorEmpty(request.getPartNumber())){
-            sql.append(" ((PART_NUMBER = :partNumber) or ");
+            sql.append(" (PART_NUMBER = :partNumber) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (PART_NUMBER is null OR PART_NUMBER = '') AND ");
         }
-        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND ");
 
         if(!isNullorEmpty(request.getProcessCode())){
-            sql.append(" ( (PROCESS_CODE = :processCode) or ");
+            sql.append(" (PROCESS_CODE = :processCode) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (PROCESS_CODE is null OR PROCESS_CODE = '') AND ");
         }
-        sql.append(" (PROCESS_CODE is null)  or  (PROCESS_CODE = '')) AND ");
 
         if(!isNullorEmpty(request.getPartRevision())){
-            sql.append(" ((PART_REVISION = :partRevision) or ");
+            sql.append(" (PART_REVISION = :partRevision) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (PART_REVISION is null OR PART_REVISION = '') AND ");
         }
-        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
 
         if(!isNullorEmpty(request.getCustomer())){
-            sql.append(" ((CUSTOMER_NUMBER = :customerNumber) or ");
+            sql.append(" (CUSTOMER_NUMBER = :customerNumber) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (CUSTOMER_NUMBER is null OR CUSTOMER_NUMBER = '') AND ");
         }
-        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND ");
 
         if(request.getStepOrder() != null){
-            sql.append(" ((STEP_ORDER = :stepOrder) or ");
+            sql.append(" (STEP_ORDER = :stepOrder) AND ");
         }
         else{
-            sql.append("( ");
+            sql.append(" (STEP_ORDER is null OR STEP_ORDER = 0) AND ");
         }
-        sql.append(" (STEP_ORDER is null)  or  (STEP_ORDER = 0)) AND");
 
         if(request.getStepOrderSub()!= null){
-            sql.append(" ((STEP_ORDER_SUB = :stepOrderSub) or ");
+            sql.append(" (STEP_ORDER_SUB = :stepOrderSub) AND ");
         }
         else{
-            sql.append("( ");
+            sql.append(" (STEP_ORDER_SUB is null OR STEP_ORDER_SUB = 0) AND ");
         }
-        sql.append(" (STEP_ORDER_SUB is null)  or  (STEP_ORDER_SUB = 0)) AND");
 
         if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
             sql.append("  BUSINESS_UNIT IN :businessUnit  \n");
@@ -3216,9 +3209,12 @@ public class InspectionDAO extends BaseDAO {
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = InspectionRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -3295,6 +3291,10 @@ public class InspectionDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for(String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         query.setParameter("loginId", loginId);

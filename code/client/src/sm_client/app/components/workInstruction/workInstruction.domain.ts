@@ -1,18 +1,16 @@
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { IpSetup } from "../../common/dataservice/domain/ipSetup.model";
-import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.model";
-import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
+import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
+import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from 'lodash';
-import { SnSpecInstructions } from '../../common/dataservice/domain/snSpecInstructions.model';
-import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
-import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
-import { MODULE_NAME } from '../common/enums-angular';
-
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import * as lodash from 'lodash';
+import { SnSpecInstructions } from 'src/sm_client/app/common/dataservice/domain/snSpecInstructions.model';
+import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
+import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
     'UPDATE_LANG'|
@@ -25,8 +23,7 @@ export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
     'SPECIFIC_INSTRUCTION_LIST_CHANGED' |
     'APPROVAL_PARENT_RECORD_CHANGED' |
     'WO_RECORD_CHANGED' |
-    'SPECIFIC_LIST_GRID_DATA_CLEARED' |
-    'RESET_ALL_DIRTY_FLAGS';
+    'SPECIFIC_LIST_GRID_DATA_CLEARED';
 
 const TIC = new WeakMap();
 const AP = new WeakMap();
@@ -34,24 +31,6 @@ const AP = new WeakMap();
 export type PartitionedHtmlStringsAndSpanIds = {
     instructionStringsPartionedBySpan: string[];
     customElementSpanIds: number[];
-}
-
-export interface WILockState {
-    lockedWorkOrder: string;
-    lockedByOther: boolean;
-    recordLockStatusMessage: string;
-    pendingSaveCount: number;
-    isStepOrderDirty: boolean;
-    lastWorkOrder: string;
-    lockedWorkOrdersByOthers: string[];
-}
-
-export interface WISpecificInstructionLockState {
-    lockedSn: number;
-    lockedByOther: boolean;
-    recordLockStatusMessage: string;
-    lastCheckedLockSn: number;
-    lockedWorkOrdersByOthers: string[];
 }
 
 @Injectable({
@@ -105,44 +84,6 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     scrapStatusBySerial: Map<any,any>;
     openNcSerialNumbers: any;
     changeCommentsAttachSettings: TipAttachmentSettings;
-    wiLockState: WILockState = {
-        lockedWorkOrder: '',
-        lockedByOther: false,
-        recordLockStatusMessage: '',
-        pendingSaveCount: 0,
-        isStepOrderDirty: false,
-        lastWorkOrder: '',
-        lockedWorkOrdersByOthers: []
-    };
-    topicSubscribers: any[] = [];
-
-    // Specific Instruction Lock (independent of work order lock)
-    wiSpecInstLockState: WISpecificInstructionLockState = {
-        lockedSn: 0,
-        lockedByOther: false,
-        recordLockStatusMessage: '',
-        lastCheckedLockSn: null,
-        lockedWorkOrdersByOthers: []
-    };
-    wiSpecInstTopicSubscribers: any[] = [];
-    readonly wiSpecInstLockModuleCode: string = MODULE_NAME.SN;
-    readonly wiLockModuleCode: string = MODULE_NAME.WO;
-
-    // Method required by lock infrastructure
-    setScreenReadOnlyForSpecInst(): void {}
-
-    /**
-     * Clear Specific Instruction lock state
-     * @param resetLastChecked - Optional: also reset lastCheckedLockSn (used on component destroy)
-     */
-    clearSpecificInstructionLockState(resetLastChecked: boolean = false): void {
-        this.wiSpecInstLockState.lockedSn = 0;
-        this.wiSpecInstLockState.lockedByOther = false;
-        this.wiSpecInstLockState.recordLockStatusMessage = '';
-        if (resetLastChecked) {
-            this.wiSpecInstLockState.lastCheckedLockSn = null;
-        }
-    }
 
     constructor () {
         super();
@@ -278,11 +219,11 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     setTiCreateObj ( dto ) {
         this.addData( { "tiCreateObj": null } );
         this.addData( { "tiCreateObj": dto } );
-        $log.info( 'ticDomain::tiCreateObj', dto );
+        // TODO: Fix hlog usage - $log.info( 'ticDomain::tiCreateObj', dto );
     }
 
     dumpToLog () {
-        $log.info( 'testInspectCreate', TIC.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'testInspectCreate', TIC.get( this ) );
     }
 
     // clearDomain () {
@@ -403,15 +344,14 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     }
 }
 
-
 export type QueryType = {
     businessUnit?: string
     routeCode?: string
     description?: string
     routingNumber?: number
     routingReleased?: boolean
-    routeRev?: number
-    mrpRevision?: string
+    auditTrailRevision?: number
+    routingRevision?: string
     alternate?: string
     hostOrganization?: string
     orgRouteCode?: string
@@ -467,10 +407,10 @@ export type DataObject = {
     mdPartStandardCost?: number
     mdActualCost?: number
     mdTotalIncurCost?: number
-    mdRoutingTemplateUsed?: string
+    mdTemplateRouteCodeUsed?: string
     mdRoutingTemplateRev?: number
     mdRoutingNum?: number
-    mdMRPRev?: string
+    mdRoutingRev?: string  // TFS-2506384: Renamed from mdMRPRev to match ROUTING_REVISION
     mdWOTemplateUsed?: string
     mdWOTemplateRev?: number
     mdRoutingType?: string
@@ -481,7 +421,6 @@ export type DataObject = {
     routingReleased?: boolean
     fromHost?: boolean
 }
-
 
 type dateField = "adddate" | "jobdate" | "schCompleteDate" 
            | "configEffDate" | "dateModifiedRouting" | "hostLastImportDate";

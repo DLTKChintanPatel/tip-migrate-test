@@ -1,21 +1,25 @@
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {ItemMasterDomain} from "../itemMaster.domain";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterIntegrationService} from "./itemMasterIntegration.service";
-import $log from "hlog";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     CountryCodeFindFormComponent
-} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
-import {LocationFindFormComponent} from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import {
     DesignAuthorityFindFormComponent
-} from "../../../common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 type tcmOverConsumptionValidationType = {
     id: string,
@@ -24,7 +28,17 @@ type tcmOverConsumptionValidationType = {
 
 @Component({
     selector: 'item-master-integration',
-    templateUrl: './itemMasterIntegration.html'
+    templateUrl: './itemMasterIntegration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DesignAuthorityFindFormComponent,
+        CountryCodeFindFormComponent,
+        LocationFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+    ]
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterIntegrationService: ItemMasterIntegrationService;
@@ -59,8 +73,8 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     }
 
     constructor(itemMasterIntegrationService: ItemMasterIntegrationService,
-                domain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterIntegration", domain, tipSharedService);
+                domain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterIntegration", domain, tipSharedService, router);
 
         this.itemMasterIntegrationService = itemMasterIntegrationService;
         this.domain = domain;
@@ -203,11 +217,11 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/caTaskPlanTemplateUpper.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -12,11 +13,14 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTaskPlanTemplateDomain, CaTaskPlanTemplateDomainEventTypes } from '../caTaskPlanTemplate.domain';
 import { CaTaskPlanTemplateListService } from './caTaskPlanTemplateList.service';
-
 @Component({
 	selector: 'ca-task-plan-template-list',
-	templateUrl: './caTaskPlanTemplateList.html'
-  })
+	templateUrl: './caTaskPlanTemplateList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CaTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caTaskPlanTemplateListService: CaTaskPlanTemplateListService;
     domain: CaTaskPlanTemplateDomain;
@@ -29,8 +33,8 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
 
     constructor(caTaskPlanTemplateListService: CaTaskPlanTemplateListService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caTaskPlanTemplateList", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caTaskPlanTemplateList", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
 
         this.caTaskPlanTemplateListService = caTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;

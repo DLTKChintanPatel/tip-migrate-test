@@ -1,32 +1,33 @@
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router removed
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {NgModule} from "@angular/core";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import { NgModule } from "@angular/core";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {OperationToCommonCrit} from "./operationToCommonCrit.component";
-import {OperationToCommonCritState} from "./operationToCommonCrit.state";
-import {CommonCriteriaFindFormModule} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {OperationToCommonCritState} from [state file];
+import {CommonCriteriaFindFormModule} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import {DxTextBoxModule} from "devextreme-angular";
-import {WarehouseFindFormModule} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import {WarehouseFindFormModule} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                OperationToCommonCritState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         CommonCriteriaFindFormModule,
         WarehouseFindFormModule,
         DxTextBoxModule,
-        GridModule
-
+        GridModule,
+        OperationToCommonCrit
     ],
-    declarations: [OperationToCommonCrit]
 })
 class OperationToCommonCritModule { }
 

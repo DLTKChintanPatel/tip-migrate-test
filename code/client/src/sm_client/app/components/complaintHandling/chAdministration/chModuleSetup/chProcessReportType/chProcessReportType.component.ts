@@ -1,20 +1,28 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ChProcessReportTypeService} from './chProcessReportType.service';
 import {ChProcessReportTypeDomain} from './chProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
 import {ChProcessReportTypeCommonController} from "./chProcessReportTypeCommon.controller";
-import {ChProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/chProcessReportUpdateSaveRequestDTO.model";
+import {ChProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/chProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
 	selector: 'ch-process-report-type',
-    templateUrl: './chProcessReportType.html'
+    templateUrl: './chProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class ChProcessReportType extends ChProcessReportTypeCommonController implements OnInit, OnDestroy{
     chProcessReportTypeService: ChProcessReportTypeService;
@@ -22,14 +30,14 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
     vari: any[];
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
     constructor(chProcessReportTypeService: ChProcessReportTypeService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportType", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("chProcessReportType", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = chProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +45,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.chProcessReportTypeService = chProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -158,7 +166,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
 
         this.chProcessReportTypeService.updateSaveChProcessReport( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -215,3 +223,6 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
         return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
     }
 }
+
+// Export alias for router compatibility
+export { ChProcessReportType as ChProcessReportTypeComponent };

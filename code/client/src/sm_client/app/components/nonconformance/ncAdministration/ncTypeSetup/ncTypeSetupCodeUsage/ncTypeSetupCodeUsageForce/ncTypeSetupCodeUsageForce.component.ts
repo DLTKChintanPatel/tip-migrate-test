@@ -1,10 +1,10 @@
-// LINT_TAG 7CC8FFDFA177548E5747725C730A7FDD7BC19C1EA9260E905E88AB4BDD31A2B9
 'use strict';
 
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupCodeUsageForceService } from './ncTypeSetupCodeUsageForce.service';
+import { Router } from '@angular/router';import { NcTypeSetupCodeUsageForceService } from './ncTypeSetupCodeUsageForce.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
@@ -12,10 +12,17 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'nc-type-setup-code-usage-force',
-	templateUrl: './ncTypeSetupCodeUsageForce.html'
+	templateUrl: './ncTypeSetupCodeUsageForce.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],    
   })
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -25,9 +32,9 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
     dispositionCodeList: GDispCodes[];
     processCodeList: GProcessCode[];
 
-    constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupCodeUsageForce", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupCodeUsageForce", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -37,6 +44,8 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
         this.causeCodeList = [];
         this.dispositionCodeList = [];
         this.processCodeList = [];
+
+        // Load data
         this.loadCauseCodeByNcType("T");
         this.loadDispositionCodeByNcType("T");
         this.loadProcessCodeList();
@@ -146,12 +155,12 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -164,7 +173,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

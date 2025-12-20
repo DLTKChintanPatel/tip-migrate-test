@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { TCMInventoryMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model";
 import { Observable } from "rxjs";
@@ -197,11 +197,6 @@ export class InventoryMasterListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'project',
-                "caption":   lang.ORIGINAL_PROJECT
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'customerId',
                 "caption":   lang.CUSTOMER
             },
@@ -359,27 +354,27 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'newLifeLimitExpDate',
                 "dataType":  'date',
-                "caption":   'New Life Limit Expiration Date'
+                "caption":   lang.NEW_LIFE_LIMIT_EXP_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'handlingLifeMinutes',
-                "caption":   'Handling Life Minutes'
+                "caption":   lang.HANDLING_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
-                "dataField": 'mechanicalLifeMinutes',
-                "caption":   'Mechanical Life Minutes'
+                "dataField": 'roomLifeMinutes',
+                "caption":   lang.MECHANICAL_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
                 "dataField": 'stagingLifeMinutes',
-                "caption":   'Staging Life Minutes'
+                "caption":   lang.STAGING_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
                 "dataField": 'accumulatedTime',
-                "caption":   'Accumulated Time'
+                "caption":   lang.ACCUMULATED_TIME
             }
         ];
     }

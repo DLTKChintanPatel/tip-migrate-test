@@ -1,17 +1,16 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
-import {UIRouter} from "@uirouter/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
 
 export class WorkOrderTypeCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: WorkOrderTypeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, workOrderTypeDomain: WorkOrderTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, workOrderTypeDomain, tipSharedService);
-        this.uiRouter = uiRouter;
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, workOrderTypeDomain, tipSharedService, router);
         this.domain = workOrderTypeDomain;
     }
 
@@ -21,15 +20,15 @@ export class WorkOrderTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workordertype.workordertypelist');
+        this.navigate(['/app/codemaintenance/workordertype/workordertypelist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workordertype.workordertypequery');
+        this.navigate(['/app/codemaintenance/workordertype/workordertypequery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workordertype.workordertypeformview');
+        this.navigate(['/app/codemaintenance/workordertype/workordertypeformview']);
     }
 
 }

@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
-import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
-import { MemoResponseDTO } from "../../../common/dataservice/dto/memoResponseDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
 import { firstValueFrom } from "../../../utils/observableUtils";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { CaData } from "../correctiveAction.domain";
 import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 
@@ -44,6 +44,10 @@ export class CaTaskPlanService {
 
     validateAssignToData ( request ) {
         return this.angularDataService.validateAssignToData(request);
+    }
+
+    sendTaskPlanAssignEmails ( request ) {
+        return this.angularDataService.sendTaskPlanAssignEmails( request ).pipe(map(result => result.body));
     }
 
     getTaskPlanGridColumns(lang: Map<string, string>, caData: CaData, caPwAdmin: CaPwadmin, caRecord): TipGridColumn[] {
@@ -190,8 +194,7 @@ export class CaTaskPlanService {
                 cellTemplate: (container, options) => {
                     viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
                 }
-            },
-        ];
+            }];
         return columns;
     }
 

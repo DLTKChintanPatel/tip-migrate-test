@@ -1,32 +1,45 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterStockRoomLocationService } from "./gtMasterStockRoomLocation.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GridComponent, getAllSortOptions } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent, getAllSortOptions } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import DataSource from 'devextreme/data/data_source';
 import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
 import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'gt-master-stock-room-location',
-    templateUrl: './gtMasterStockRoomLocation.html'
+    templateUrl: './gtMasterStockRoomLocation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        StockRoomLocFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     assetToStockRoomLocationGridContainer: string;
@@ -68,8 +81,9 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterStockRoomLocation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain,
+        router: Router) {
+        super("gtMasterStockRoomLocation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -114,7 +128,6 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.assetToStockRoomLocationGridConfig = this.getAssetToStockRoomLocationGridConfig();
     }
 
-    
     useAssetToStockLocRelCheckBoxClick() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
@@ -608,4 +621,4 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.tabViewOnly = true;
         this.gridCanEdit = false;
     }
- }
+ }// Missing CommonModule export

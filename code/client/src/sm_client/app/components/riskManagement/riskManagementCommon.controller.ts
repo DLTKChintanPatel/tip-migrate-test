@@ -1,41 +1,42 @@
-import lodash from "lodash";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
-import { RskCustomDataSaveRequestDTO } from "../../common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
-import { NotificationService } from "../../common/notification/notification.service";
+import lodash from 'lodash';
+import { Router } from '@angular/router';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { RskCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCustomDataGetRequestDTO.model";
+import { RskCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ExtendedRskRecord, RiskManagementDomain, RskData, RskDomainEvents } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
 import $log from 'hlog'
-import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManagementRequestDTO.model";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { PotentialAreasOfImpactRequestDTO } from "../../common/dataservice/dto/potentialAreasOfImpactRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { RskListResultDTO } from "../../common/dataservice/dto/rskListResultDTO.model";
-import { RskTaskPlanListRequestDTO } from "../../common/dataservice/dto/rskTaskPlanListRequestDTO.model";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { RskCustomDataGetResponseDTO } from "../../common/dataservice/dto/rskCustomDataGetResponseDTO.model";
-import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.model";
+import { RiskManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/riskManagementRequestDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { PotentialAreasOfImpactRequestDTO } from "src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
+import { RskTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { RskCustomDataGetResponseDTO } from "src/sm_client/app/common/dataservice/dto/rskCustomDataGetResponseDTO.model";
+import { RskCustomData } from "src/sm_client/app/common/dataservice/domain/rskCustomData.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
@@ -63,12 +64,11 @@ export class RiskManagementCommonController extends BaseComponentController {
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     isRecordLockProcessing: boolean = false;
-    
-    constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+
+    constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public riskManagementService: RiskManagementService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -77,6 +77,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.activate();
         this.subscribeForRecordLockNotification();
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("rsksn")) {
@@ -85,10 +86,10 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.rsksn = Number.parseInt(rsksn);
             }
         } else {
-            this.rsksn = this.uiRouter.globals.params.rsksn;
+            this.rsksn = this.navigationService.getCurrentParams().rsksn;
         }
     }
-    
+
     doesUserHasEditMenuAccessOnScreen(): boolean {
         return true && this.domain.userHasEditAccess;
     }
@@ -107,7 +108,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
     }
 
-    
     /** formate Date field to save the record */
     formatDatesToString (rskRecord: ExtendedRskRecord): void {
         if (rskRecord) {
@@ -156,7 +156,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             return Promise.resolve(null);
         }
     }
-    
+
     lockRsk ( lockSn: number ): Promise<any> {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
             if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
@@ -296,7 +296,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         let currentSelectedRow = lodash.cloneDeep(this.domain.selectedRskListRow);
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
-    
+
     cleanUpForPreviousRecord(): void {
         if (this.isCurrentRecordLockedByCurrentSession()) {
             this.unlockRsk(this.getRecordLockedInCurrentSession(), true);
@@ -322,7 +322,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                         if (data.contactList[1]) {
                             this.domain.defaultContacts[1] = data.contactList[1];
                         }
-                    } 
+                    }
                 }
             });
         }
@@ -545,7 +545,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element)
     }
-    
+
     textAttachmentSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
         element.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
@@ -874,7 +874,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 });
         }
     }
-   
+
     getSubscriptionTokenForCurrentRskRecord(rsksn?: number): string {
         if (!rsksn) {
             rsksn = this.getCurrentRecordSn();
@@ -905,7 +905,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
-    
+
     updateTaskPlanData (): void {
         let params: RskTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -925,7 +925,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     isGoingToIdentificationToCreate(goingToState: string): boolean {
-        return goingToState.includes( "app.riskmanagement.rskidentification") && this.domain.isRskCreating;
+        return goingToState.includes( "/app/riskmanagement/rskidentification") && this.domain.isRskCreating;
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ): boolean {
@@ -943,8 +943,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup();
-                $log.info( "goingtostate=", goingToState);
-                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "app.riskmanagement" ) || goingToState.includes( "app.riskmanagement.rsklist" ) )
+                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "/app/riskmanagement" ) || goingToState.includes( "/app/riskmanagement/rsklist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockRsk( this.getRecordLockedInCurrentSession() );
                 }
@@ -964,7 +963,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
         return true;
     }
-    
+
     isEditingRecord(): boolean {
         return (this.domain.isRskCreating || this.domain.isRskUpdating);
     }
@@ -1019,7 +1018,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             "isRskViewOnly": true
         };
     }
-    
+
     updateSelectedListRow(rskListRow: RskListResultDTO): void {
         let selectedListRow: RskListResultDTO = this.domain.getSelectedListRow();
         if (objectIsEmpty(selectedListRow)) {
@@ -1148,7 +1147,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         return warningMessage;
     }
 
-    
     validateRequiredCustomFields(viewList: string[] = []): boolean {
         let isValid = true;
         let invalidCustomElements: string[] = [];
@@ -1197,7 +1195,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             }
         });
     }
-    
+
     getDisplayLabel(key: string): void {
         let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
         return displayLabelOfAllValidationRequiredField[key];
@@ -1245,7 +1243,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    
     getRskRecordToRead(): ExtendedRskRecord {
         let rskRecord: ExtendedRskRecord = lodash.cloneDeep(this.domain.getRskRecord());
         if(objectIsEmpty(rskRecord)) {
@@ -1255,25 +1252,25 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage: RskDomainEvents = null): void {
-        if (objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.riskmanagement.rskidentification')) {
+        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('/app/riskmanagement/rskidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.uiRouter.stateService.go( 'app.riskmanagement.rskidentification', stateParams );
+            this.navigate(['/app/riskmanagement/rskidentification'], { queryParams: stateParams  });
         }
     }
 
     navigateToProcessing(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskprocessing');
+        this.navigate(['/app/riskmanagement/rskprocessing']);
     }
 
     navigateToApproval(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskapprovals');
+        this.navigate(['/app/riskmanagement/rskapprovals']);
     }
 
     navigateToClosure(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskclosure');
+        this.navigate(['/app/riskmanagement/rskclosure']);
     }
 
     drilldownRevisedBy(): void {
@@ -1298,7 +1295,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1319,5 +1316,25 @@ export class RiskManagementCommonController extends BaseComponentController {
                 }
             });
 
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("RSK hasUnsavedChanges called - isRskCreating:", this.domain.isRskCreating, "isRskUpdating:", this.domain.isRskUpdating);
+
+        // Check if user is currently creating or updating a record
+        if (this.domain.isRskCreating || this.domain.isRskUpdating) {
+            $log.info("RSK has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking RSK records on confirmed exit");
+        // Unlock the current record if it exists and is locked in current session
+        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
+            this.unlockRsk(this.getRecordLockedInCurrentSession(), true);
+        }
     }
 }

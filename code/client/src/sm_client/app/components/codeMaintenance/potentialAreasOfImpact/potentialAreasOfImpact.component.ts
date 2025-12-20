@@ -1,21 +1,28 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {PotentialAreasOfImpactService} from './potentialAreasOfImpact.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {PotentialAreasOfImpactService} from './potentialAreasOfImpact.service';
 import {PotentialAreasOfImpactDomain} from './potentialAreasOfImpact.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "../../../common/dataservice/dto/potentialAreasOfImpactSaveUpdateRequestDTO.model";
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactSaveUpdateRequestDTO.model";
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'potential-areas-of-impact',
-    templateUrl: './potentialAreasOfImpact.html'
+    templateUrl: './potentialAreasOfImpact.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class PotentialAreasOfImpact extends BaseComponentController implements OnInit, OnDestroy{
     potentialAreasOfImpactService: PotentialAreasOfImpactService;
@@ -23,13 +30,13 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     vari: any[];
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(potentialAreasOfImpactService: PotentialAreasOfImpactService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpact", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("potentialAreasOfImpact", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService, router);
 
         this.domain = potentialAreasOfImpactDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +44,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.potentialAreasOfImpactService = potentialAreasOfImpactService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,7 +70,6 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {

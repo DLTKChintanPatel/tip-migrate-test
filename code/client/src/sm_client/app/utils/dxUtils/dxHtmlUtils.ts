@@ -481,11 +481,32 @@ export function getDefaultHtmlEditorConfig() {
 }
 
 export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, editorConfig: Properties) {
+    // Apply options using the original method
     for(let key in editorConfig) {
         if(key !== 'onInitialized') {
             component.instance.option(key, editorConfig[key]);
         }
     }
+
+    // Apply Quill-specific optimizations when the editor is ready
+    component.instance.on('contentReady', () => {
+        if (component.instance) {
+            const quillInstance = component.instance.getQuillInstance();
+            if (quillInstance) {
+                // Optimize Quill's update cycle for faster typing
+                if (quillInstance.options && quillInstance.options.modules && quillInstance.options.modules.keyboard) {
+                    quillInstance.options.modules.keyboard.delay = 0;
+                }
+
+                // Reduce history overhead during typing
+                if (quillInstance.history) {
+                    quillInstance.history.delay = 1000;
+                    quillInstance.history.maxStack = 50;
+                }
+            }
+        }
+    });
+
     component.instance.repaint();
 }
 
@@ -506,16 +527,19 @@ This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
 */
 export function removeFontOnPasteFromHtml(quillInstane: any){
+    // Instead of using a costly deep clone on every operation,
+    // make a more efficient copy only of the attributes object
     quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {
         delta.ops = delta.ops.map(op => {
-            let updated_op = lodash.cloneDeep(op);
-            if (updated_op.attributes !== undefined && updated_op.attributes !== null) {
-                updated_op.attributes.font = 'Open Sans';
+            // Don't deep clone the entire operation, which is expensive
+            if (op.attributes) {
+                // Create a shallow copy of the attributes only
+                op.attributes = { ...op.attributes, font: 'Open Sans' };
             }
-            return updated_op;
-        })
+            return op;
+        });
         return delta;
-    })
+    });
 }
 
 
@@ -642,14 +666,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
                                     const altInput = dialog.querySelector('input[placeholder*="Alternate" i], input[aria-label*="Alternate" i], textarea[placeholder*="Alternate" i]') as HTMLInputElement;
 
-                                    console.log('TIP Debug: Dialog values:', {
-                                        url: urlInput?.value,
-                                        width: widthInput?.value,
-                                        height: heightInput?.value,
-                                        alt: altInput?.value
-                                    });
-
-                                    // Let the original handler run first
+                                                                        // Let the original handler run first
                                     if (originalClick) {
                                         originalClick.call(updateButton, event);
                                     }

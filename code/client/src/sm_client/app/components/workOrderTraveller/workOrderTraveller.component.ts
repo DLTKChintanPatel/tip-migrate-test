@@ -1,28 +1,45 @@
-// LINT_TAG 77EFC01410040178F119BD25841AE7546A2DAA04D6424B5495586CF365E0ECB9
 'use strict';
-import $log from 'hlog';
 import BaseComponentController from '../baseComponent.controller';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { WorkOrderTravellerService } from './workOrderTraveller.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { RouteCodeFindFormComponent } from '../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { hideModal } from '../../utils/htmlComponentUtils';
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { WorkOrderTravellerValidationResponseDTO } from '../../common/dataservice/dto/workOrderTravellerValidationResponseDTO.model';
-import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { WorkOrderTravellerValidationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderTravellerValidationResponseDTO.model';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { Router, RouterLink } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'work-order-traveller',
-    templateUrl: './workordertraveller.html'
+    templateUrl: './workordertraveller.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        ProjectFindFormComponent,
+        WorkCenterFindFormComponent,
+        RouteCodeFindFormComponent,
+        TipDownloadFileComponent,
+        RouterLink,
+        DxCheckBoxModule,
+        CapitalizeDirective
+    ]
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -65,8 +82,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         this.routeCodeFindFormComponent.componentSetter(element);
     }
 
-    constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService) {
-        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.uiRouter, null/* no domain */, tipSharedService);
+    constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService, router: Router) {
+        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.navigationService, null/* no domain */, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -172,7 +189,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
         let reportCheckResult: WorkOrderTravellerValidationResponseDTO =  await firstValueFrom(this.tipSharedService.angularDataService.checkForPrintableWOTravelerReports( params ));
         if (reportCheckResult) {
-            $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
+            //, TODO: Fix hlog usage - $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
             this.printableWorkOrderList = reportCheckResult.approvedWorkOrderList;
             if (reportCheckResult.message) {
                 let warningMessage = this.getVariMessage(reportCheckResult.message);
@@ -202,7 +219,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     downloadReport (): void {
         hideModal('#processReport');
         let downloadParams: DownloadAttachmentHttpParams = {
-            name: 'workOrderTravelerReport',
+    name: 'workOrderTravelerReport',
             method: "PUT",
             fields: this.prepParamsForReport()            
         }

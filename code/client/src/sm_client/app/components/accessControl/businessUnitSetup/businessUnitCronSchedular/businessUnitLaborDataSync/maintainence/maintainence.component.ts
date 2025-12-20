@@ -1,4 +1,7 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild, ViewChildren, QueryList } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -7,11 +10,10 @@ import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.do
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { MaintainenceService } from "./maintainence.service";
-import $log from 'hlog';
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import CustomStore from "devextreme/data/custom_store";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -23,10 +25,15 @@ import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/
 import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 
-
 @Component({
     selector: 'maintainence',
-    templateUrl: "./maintainence.html"
+    templateUrl: "./maintainence.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -58,10 +65,9 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;
 
-
     constructor(private maintainenceService: MaintainenceService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("maintainence", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("maintainence", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
      }
     ngOnInit(): void {
         super.onInit();
@@ -169,7 +175,6 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     getGridMaintenanceConfig(columns, agent) {
 
-
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentMaintenanceContainer[agent.grid]);
         gridConfig.columns = columns;
         let parentGridIndex = this.agentParentGrids.findIndex(row => row.grid == agent);
@@ -222,9 +227,8 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
           
         };
 
-    
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             let index = this.agentMaintenanceGrid[agent].indexOf(e.data);
             let editedIndex = this.editedGridRows.get(agent);
             if (editedIndex != null && editedIndex != index) {
@@ -238,7 +242,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             if (agent === this.agentGrids[0].grid) {
                 let columnChooserView = (e.component as any).getView("columnChooserView"); 
                 if (!columnChooserView._popupContainer) {
@@ -354,7 +358,6 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
         return disableFlag;
 
-    
     }
 
     disablePurgeSelected() {
@@ -377,7 +380,6 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         }
         return disableFlag;
 
-        
     }
 
     toggleSwitchToShowRecords(state: string) {
@@ -558,7 +560,6 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                         });
                     } 
 
-                 
                     if (loadOptions.filter && loadOptions.filter.length > 0) {
                         let filterOptions = [];
                         this.prepareFilterOptionsList(loadOptions.filter, filterOptions, this.agentParentGrids[i].grid);
@@ -814,8 +815,4 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
 }
-
-
-
-
 

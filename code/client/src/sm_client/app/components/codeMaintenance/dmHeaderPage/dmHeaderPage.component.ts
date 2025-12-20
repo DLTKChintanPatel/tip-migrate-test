@@ -1,20 +1,28 @@
-// LINT_TAG B85E68A3587CEE1459B9DB1A5F5319773BE3B2B7638D3BB9F2740D756F85D602
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../baseComponent.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
-import { DmProcessReportRequestDTO } from '../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
+import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmProcessReportRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
     selector: 'dm-header-page',
-    templateUrl: './dmHeaderPage.html'
+    templateUrl: './dmHeaderPage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
@@ -22,13 +30,10 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     vari: any[];
     
-    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPage", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageService = dmHeaderPageService;
         this.angularDataService = angularDataService;
@@ -45,7 +50,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
 
         this.validateUnAuthorizedAccess("DMfrmDMRptSetup651", "NOT_AUTHORIZED");
 
-        if (!this.uiRouter.globals.$current.name.includes('app.dmheaderpage')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/dmheaderpage')) {
             this.domain.clear();
         }
     }
@@ -117,7 +122,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.uiRouter.stateService.go('app.dmheaderpage.dmheaderpagegeneral');
+        this.navigate(['/app/dmheaderpage/dmheaderpagegeneral']);
     }
 
     getNewDmHeaderPage() {
@@ -243,8 +248,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         ];
         if (dmHeaderPageTabList.indexOf(this.name) != -1) {
             let allowedState = [
-                'app.dmheaderpage.dmheaderpagegeneral',
-                'app.dmheaderpage.dmheaderpagebody'
+                '/app/dmheaderpage/dmheaderpagegeneral',
+                '/app/dmheaderpage/dmheaderpagebody'
             ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }

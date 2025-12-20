@@ -1,49 +1,50 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { CharManagementQueryModule } from './charManagementQuery/charManagementQuery.module';
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { CharmanagementqueryModule } from './charManagementQuery/charManagementQuery.module';
 import { CharManagementListModule } from './charManagementList/charManagementList.module';
 import { CharManagementFormViewModule } from './charManagementFormView/charManagementFormView.module';
 import { CharManagement }  from './charManagement.component';
-import { charManagementState } from './charManagement.state';
-import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from "@angular/forms";
-import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { ProcessFindFormModule } from "../common/findFormAngular/processFindForm/processFindForm.module";
-import { PoNumberFindFormModule } from "../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        charManagementState
-      ]
-    }),
-    OperationFindFormModule,
-    PartNumberFindFormModule,
-    CustomerFindFormModule,
-    ProcessFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    ManufacturerFindFormModule,
-    CharManagementQueryModule,
-    CharManagementListModule,
-    CharManagementFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    
-  ],
-  declarations: [ CharManagement ],
-  
+    imports: [
+        FormsModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        OperationFindFormModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        ProcessFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        ManufacturerFindFormModule,
+        CharmanagementqueryModule,
+        CharManagementListModule,
+        CharManagementFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule
+        // CharManagement removed - component is now standalone
+    ],
 })
 class CharManagementModule { }
 

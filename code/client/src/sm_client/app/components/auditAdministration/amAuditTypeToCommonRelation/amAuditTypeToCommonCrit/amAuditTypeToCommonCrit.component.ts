@@ -1,37 +1,47 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxTextBoxModule } from 'devextreme-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmAuditTypeToCommonCritService } from './amAuditTypeToCommonCrit.service';
 import { AmAuditTypeToCommonRelationDomain } from '../amAuditTypeToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import * as lodash from 'lodash';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { AuditTypeCommCritSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypeCommCritSaveRequestDTO.model';
 import { AuditTypeCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypeCommonCritRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { AmCommCrit } from '../../../../common/dataservice/domain/amCommCrit.model';
+import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'am-audit-type-to-common-crit',
-    templateUrl: './amAuditTypeToCommonCrit.html'
+    templateUrl: './amAuditTypeToCommonCrit.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        CommonCriteriaFindFormComponent
+    ]
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
     angularDataService: AngularDataService;
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
 
@@ -56,8 +66,8 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     constructor(amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonCrit", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amAuditTypeToCommonCrit", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService, router);
 
         this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
         this.domain = amAuditTypeToCommonRelationDomain;
@@ -144,7 +154,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let lastSelectedRow = this.selectedRelationRecord;
@@ -163,13 +173,13 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .done((items) => {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this.domain.auditTypeCritList = items;
                     });
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.selectedRelationRecord = e.data;
@@ -189,7 +199,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'critCodeOrder') {
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = (args) => {
@@ -436,13 +446,12 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         return !this.relationDataEdited || this.domain.isViewOnly();
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

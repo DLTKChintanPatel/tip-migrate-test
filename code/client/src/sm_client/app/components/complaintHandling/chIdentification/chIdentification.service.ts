@@ -20,7 +20,7 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -198,8 +198,7 @@ export class ChIdentificationService {
                 "dataField": 'businessUnit',
                 "dataType":  'string',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -340,8 +339,7 @@ export class ChIdentificationService {
                 "dataType":     'string',
                 "width":        '100',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -397,8 +395,7 @@ export class ChIdentificationService {
                 "validationRules": [ { "type": "required", "message": 'Quantity can not be empty' } ],
                 "dataType":        'number',
                 "allowEditing":    !isTraceBySerial
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -457,8 +454,7 @@ export class ChIdentificationService {
                 "dataField": 'businessUnit',
                 "dataType":  'string',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -600,8 +596,7 @@ export class ChIdentificationService {
                 "dataType":  'number',
                 "caption":   lang["QUANTITY"],
                 "width":     110
-            },
-        ];
+            }];
         return columns;
     }
 

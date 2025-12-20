@@ -1,30 +1,17 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { caProcessReportTypeIntroductionState } from './caProcessReportTypeIntroduction.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CaProcessReportTypeIntroduction } from './caProcessReportTypeIntroduction.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import {DxHtmlEditorModule} from "devextreme-angular";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-		TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                caProcessReportTypeIntroductionState
-            ]
-        }),
-        TipZoomMemoFormModule,
-        DxHtmlEditorModule,
-    ],
-  declarations: [CaProcessReportTypeIntroduction]
-})
-class CaProcessReportTypeIntroductionModule { }
-
-export { CaProcessReportTypeIntroductionModule };

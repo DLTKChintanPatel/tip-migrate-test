@@ -1,10 +1,8 @@
-// LINT_TAG 4466A78A8BCC0262CE155C23126946283AC88698C662F446C86C77E213A0B466
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root',
 })
@@ -95,8 +93,7 @@ export class SpecificInstructionDetailsService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
-            },
-        ];
+            }];
         return columns;
     }
 

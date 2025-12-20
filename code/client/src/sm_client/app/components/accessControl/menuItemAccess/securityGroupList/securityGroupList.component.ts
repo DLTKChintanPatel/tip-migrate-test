@@ -1,17 +1,18 @@
-// LINT_TAG B2EE82DA2E125404B73307762C30766742C2F9CCF47882AD331FA4C5AC9A33DB
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SecurityGroupListService } from './securityGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, getGridInstance } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CopyMenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyMenuItemAccessRequestDTO.model';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import lodash from 'lodash';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import * as lodash from 'lodash';
 import { MenuItemAccessDomain } from '../menuItemAccess.domain';
 import { MenuItemAccessService } from '../menuItemAccess.service';
 import { MenuItemAccessCommonController } from '../menuItemAccessCommon.controller';
@@ -21,7 +22,14 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 @Component({
 	selector: 'security-group-list',
-	templateUrl: './securityGroupList.html'
+	templateUrl: './securityGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ],    
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild("copyWizard") copyWizardModal: ElementRef;
@@ -37,8 +45,8 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private securityGroupListService: SecurityGroupListService, public domain: MenuItemAccessDomain, 
-        public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
-        super("securityGroupList", domain, tipSharedService);
+        public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("securityGroupList", domain, tipSharedService, router);
     }
     
     ngOnInit(): void {
@@ -145,7 +153,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -162,7 +170,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedSecurityGroupRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentSecurityGroupGridResults.indexOf(e.data);
@@ -210,7 +218,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     }
 
     runCopyWizard() {
-        $log.info("runCopyWizard: ", this.copySource, this.copyTarget);
+        // TODO: Fix hlog usage - $log.info("runCopyWizard: ", this.copySource, this.copyTarget);
         let params: CopyMenuItemAccessRequestDTO = {
             "sourceGroup":   this.copySource.securityGroup,
             "targetGroup":   this.copyTarget.securityGroup,
@@ -218,7 +226,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             "targetBusUnit": this.copyTarget.businessUnit
         };
         this.securityGroupListService.copyMenuItemAccess(params).subscribe(data => {
-            $log.info("copyMenuItemAccess data: ", data);
+            // TODO: Fix hlog usage - $log.info("copyMenuItemAccess data: ", data);
             if (data.message && data.messageType == "ERROR") {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

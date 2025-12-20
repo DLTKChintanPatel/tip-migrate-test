@@ -22,7 +22,7 @@ export interface GManufacturingPlanAudit extends DomainBase {
     dateModified?: string;
     approvalMtsn?: number;
     attachGrpAppr?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506384: New property name (renamed from mrpRouteRev)
     cmRecordPk?: number;
     cmNumber?: string;
     cmDateCreated?: string;

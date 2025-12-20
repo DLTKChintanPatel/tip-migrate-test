@@ -1,29 +1,31 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { reportSetupState } from './reportSetup.state';
-import { ReportSetup } from './reportSetup.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { TipZoomMemoFormModule } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { RouterModule } from "@angular/router";
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
-
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    TipZoomMemoFormModule,
-    DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        reportSetupState
-      ]
-    }),
-  ],
-  declarations: [ReportSetup]
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        TipZoomMemoFormModule,
+        DxHtmlEditorModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        // Component is now loaded dynamically
+    ],
 })
-class ReportSetupModule { }
-
-export { ReportSetupModule };
+export class ReportsetupModule {}

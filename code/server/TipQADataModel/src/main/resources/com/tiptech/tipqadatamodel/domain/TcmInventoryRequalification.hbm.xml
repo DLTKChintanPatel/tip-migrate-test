@@ -110,9 +110,6 @@ and open the template in the editor.
     <property name="handlingLifeUpdateValue" type="java.lang.Long">
       <column name="HANDLING_LIFE_UPDATE_VALUE" precision="10" scale="0"/>
     </property>
-    <property name="reasonForAdjustment" type="text">
-      <column name="REASON_FOR_ADJUSTMENT"/>
-    </property>
     <property name="dateOfInvManRecShi" type="timestamp">
       <column name="DATE_OF_INV_MAN_REC_SHI" length="8"/>
     </property>

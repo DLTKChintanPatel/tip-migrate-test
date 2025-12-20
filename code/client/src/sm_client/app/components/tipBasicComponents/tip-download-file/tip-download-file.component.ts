@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { Enums } from '../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 type SUPPORTED_METHOD = "POST" | "PUT";
@@ -15,10 +15,11 @@ export type DownloadAttachmentHttpParams = {
 
 @Component({
   selector: 'tip-download-file',
-  templateUrl: './tip-download-file.component.html'
+  templateUrl: './tip-download-file.component.html',
+  standalone: true
 })
 export class TipDownloadFileComponent implements OnInit {
-  @Input() private vari: any[];
+  @Input() public vari: any[];
 
   private enums = new Enums();
   private savedFiles: any[] = [];
@@ -65,32 +66,32 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   static convertReserved(text: string) {
-    text = text.replaceAll('%', '%25');
-    text = text.replaceAll('!', '%21');
-    text = text.replaceAll('#', '%23');
-    text = text.replaceAll('$', '%24');
-    text = text.replaceAll('&', '%26');
-    text = text.replaceAll('\'', '%27');
-    text = text.replaceAll('(', '%28');
-    text = text.replaceAll(')', '%29');
-    text = text.replaceAll('*', '%2A');
-    text = text.replaceAll('+', '%2B');
-    text = text.replaceAll(',', '%2C');
-    text = text.replaceAll('/', '%2F');
-    text = text.replaceAll(':', '%3A');
-    text = text.replaceAll(';', '%3B');
-    text = text.replaceAll('=', '%3D');
-    text = text.replaceAll('?', '%3F');
-    text = text.replaceAll('@', '%40');
-    text = text.replaceAll('[', '%5B');
-    text = text.replaceAll(']', '%5D');
+    text = text.split('%').join('%25');
+    text = text.split('!').join('%21');
+    text = text.split('#').join('%23');
+    text = text.split('$').join('%24');
+    text = text.split('&').join('%26');
+    text = text.split('\'').join('%27');
+    text = text.split('(').join('%28');
+    text = text.split(')').join('%29');
+    text = text.split('*').join('%2A');
+    text = text.split('+').join('%2B');
+    text = text.split(',').join('%2C');
+    text = text.split('/').join('%2F');
+    text = text.split(':').join('%3A');
+    text = text.split(';').join('%3B');
+    text = text.split('=').join('%3D');
+    text = text.split('?').join('%3F');
+    text = text.split('@').join('%40');
+    text = text.split('[').join('%5B');
+    text = text.split(']').join('%5D');
     return text;
   }
 
   static convertFilename(text: string) {
-    text = text.replaceAll(':', '_');
-    text = text.replaceAll('/', '_');
-    text = text.replaceAll('\\', '_');
+    text = text.split(':').join('_');
+    text = text.split('/').join('_');
+    text = text.split('\\').join('_');
     return text;
   }
 
@@ -278,7 +279,7 @@ export class TipDownloadFileComponent implements OnInit {
         blob = response.body;
         const warningMessage = response.headers.get('Warning');
         if (warningMessage) {
-          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
           return false;
         }
       }
@@ -315,7 +316,8 @@ export class TipDownloadFileComponent implements OnInit {
       this.angularDataService.updateResponses(false);
       let message = resp.headers.get('Warning');
       if (message) {
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        const translatedMessage = this.getTranslatedMessage(message);
+        this.messageDialogBoxService.show(translatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         return false;
       } else {
         let filename = overrideFilename ? overrideFilename : this.getFilename(resp);
@@ -327,6 +329,16 @@ export class TipDownloadFileComponent implements OnInit {
         document.body.removeChild(dllink);
         return true;
       }
+    }).catch((error) => {
+      this.angularDataService.updateResponses(false);
+      let message = error.message || 'Unknown error'; 
+      // Check if it's a server response with Warning header
+      if (error && error.headers && error.headers.get('Warning')) {
+        message = error.headers.get('Warning');
+      }
+      const translatedMessage = this.getTranslatedMessage(message);
+      this.messageDialogBoxService.show(translatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+      return false;
     });
   }
   /**
@@ -395,6 +407,13 @@ export class TipDownloadFileComponent implements OnInit {
         };
       }
     });
+  }
+
+  private getTranslatedMessage(messageKey: string): string {
+    if (this.vari && this.vari[0] && this.vari[0][messageKey]) {
+      return this.vari[0][messageKey];
+    }
+    return messageKey;
   }
 
 }

@@ -1,39 +1,41 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// //
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {IpInspectInspectState} from "./ipInspectInspect.state";
+import {TipInfoDrilldownModule} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+//
+// MIGRATION: State import disabled
+// import {IpInspectInspectState} from [state file];
 import {IpInspectInspect} from "./ipInspectInspect.component";
-import {TipSkillLevelOverrideModule} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
-import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import {TipSkillValidationModule} from "../../common/tipSkillValidation/tipSkillValidation.module";
-import {MemoTextFindFormModule} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
-import {CommonCriteriaFindFormModule} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
-import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import {TipSkillLevelOverrideModule} from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.module";
+import {AssetNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import {TipSkillValidationModule} from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.module";
+import {MemoTextFindFormModule} from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import {CommonCriteriaFindFormModule} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
-import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
-import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
-
-
+import { CritRecMeasurementPopUpModule } from "src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
+import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                IpInspectInspectState
-            ]
-        }),
-        TipSkillLevelOverrideModule,
-        AssetNumberFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TipSkillLevelOverrideModule, AssetNumberFindFormModule,
         TipSkillValidationModule,
         TipInfoDrilldownModule,
         MemoTextFindFormModule,
@@ -42,10 +44,10 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule,
-        CritAssetUsageEntryModule
+        CritAssetUsageEntryModule,
+        IpInspectInspect
     ],
     providers: [IpInspectInspectService],
-    declarations: [IpInspectInspect]
 })
 class IpInspectInspectModule { }
 

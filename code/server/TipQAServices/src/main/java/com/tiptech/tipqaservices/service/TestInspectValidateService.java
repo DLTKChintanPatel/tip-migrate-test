@@ -241,7 +241,7 @@ public class TestInspectValidateService {
             //check it's a Non serialized and the param is on
             if(itemMaster != null && "F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())) {
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
-                WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), businessUnits, record.getRouteRev(), false);
+                WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), businessUnits, record.getAuditTrailRevision(), false);
                 int prevInspQty = 0;
                 for(WorkOrderOperationsResponseDTO workOrderOperation : operationList.getWorkOrderOperationsList()) {
                     if(!requestDTO.getOperationCode().equals(workOrderOperation.getOperationCode())) {
@@ -655,7 +655,7 @@ public class TestInspectValidateService {
             GWorkOrderOperationSteps woOpStepOpcodeRevision = workOrderDAO.getGWorkOrderOperationStep(requestDTO.getWorkOrder(), requestDTO.getOperationCode(), requestDTO.getStepOrder().toString(), requestDTO.getStepOrderSub().toString(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
 
             if(woOpStepOpcodeRevision != null) {
-                iOpCodeRevision = woOpStepOpcodeRevision.getRouteRev();
+                iOpCodeRevision = woOpStepOpcodeRevision.getAuditTrailRevision();
             }
         }
         return iOpCodeRevision;

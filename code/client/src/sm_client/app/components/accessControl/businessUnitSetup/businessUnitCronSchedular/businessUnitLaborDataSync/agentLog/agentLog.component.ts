@@ -1,8 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -10,8 +13,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { AgentLogService } from "./agentLog.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -19,7 +21,6 @@ import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'LaborDataSync';
@@ -31,7 +32,13 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 @Component({
     selector: 'agent-log',
-    templateUrl: "./agentLog.html"
+    templateUrl: "./agentLog.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -46,8 +53,8 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-    public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("agentLog", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("agentLog", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -136,7 +143,6 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
 
     }
 
-
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
@@ -159,7 +165,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -237,4 +243,4 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
         return isNullOrEmptyString(laborOptionsData.Username) || isNullOrEmptyString(laborOptionsData.Password)
             || isNullOrEmptyString(laborOptionsData.ApiUrl) || isNullOrEmptyString(laborOptionsData.ApiKey);
     }
-}
+}// Missing CommonModule export

@@ -1,39 +1,41 @@
-// LINT_TAG 1103D02AD93C15716A7329673C35B4DE7F60E23C7B2A3F9AED6E8CCE0066BF51
 'use strict';
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { UIRouter } from '@uirouter/angular'; 
-import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MachineCodeDomain } from './machineCode.domain';
 import { MachineCodeService } from './machineCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeCommonController } from './machineCodeCommon.controller';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'machine-code',
     templateUrl: './machineCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
     machineCodeService: MachineCodeService;
     angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
-    constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService,
-        machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('machineCode', angularDataService, uiRouter, machineCodeDomain, tipSharedService);
+    constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('machineCode', angularDataService, navigationService, machineCodeDomain, tipSharedService, router);
             
             this.machineCodeService = machineCodeService;
             this.angularDataService = angularDataService;
             this.domain = machineCodeDomain;
             this.userData = this.angularDataService.getUser().getUserData();
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.setAccess();
@@ -41,6 +43,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -116,7 +119,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodelist', {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'});
+                this.navigate(['/app/codemaintenance/machinecode/machinecodelist'], { queryParams: {} });
             }
         });
     }
@@ -141,7 +144,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodeformview');
+        this.navigate(['/app/codemaintenance/machinecode/machinecodeformview']);
     }
 
     cancelChanges() {

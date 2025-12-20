@@ -1,9 +1,9 @@
 'use strict';
 
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Injectable} from "@angular/core";
 import {map} from "rxjs/operators";
-import {FracasIdentifierRequestDTO} from "../../../common/dataservice/dto/fracasIdentifierRequestDTO.model";
+import {FracasIdentifierRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

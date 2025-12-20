@@ -1,22 +1,37 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RISerialNumberService } from './RISerialNumber.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
     selector: 'ri-serial-number-modal',
-    templateUrl: './RISerialNumber.html'
+    templateUrl: './RISerialNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipTrimSpaceDirective,
+        CapitalizeDirective
+    ]
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumberParams: any;
@@ -42,8 +57,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     disOkRemoveSerialBtn: boolean;
 
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
-        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
     }
 
     ngOnInit(): void {

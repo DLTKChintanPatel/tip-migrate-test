@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedPartNumbersService } from './dmAssociatedPartNumbers.service';
 import { DmProcessService } from '../../dmProcess.service';
@@ -10,7 +11,7 @@ import { DmProcessDomain } from '../../dmProcess.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { DmItemDTO } from 'src/sm_client/app/common/dataservice/dto/DmItemDTO.model';
+import { DmItemDTO } from 'src/sm_client/app/common/dataservice/dto/dmItemDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -29,12 +30,20 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'dm-associated-part-numbers',
-    templateUrl: './dmAssociatedPartNumbers.html'
-})
+    templateUrl: './dmAssociatedPartNumbers.html',
+    standalone: true,
+    imports: [
+        DxTextBoxModule,
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        PartNumberFindFormComponent
+    ],})
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
 
@@ -66,9 +75,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
     isDeletingAssociatedPN: boolean = false;
 
-    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
+    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+        super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = dmProcessDomain;
         this.todayDate = new Date();
@@ -91,7 +99,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         super.recordLockCheck();
@@ -495,7 +503,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -510,7 +518,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -518,8 +526,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 break;

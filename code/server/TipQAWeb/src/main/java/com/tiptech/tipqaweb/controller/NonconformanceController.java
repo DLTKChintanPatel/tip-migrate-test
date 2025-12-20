@@ -2642,7 +2642,7 @@ public class NonconformanceController {
     public @ResponseBody GDllFormsResponseDTO getPopupListData(@RequestBody GDllFormsRequestDTO req) {
         GDllFormsResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCfrmNcType372"};
+        String[] menuAccessMapValues = {"NCfrmNcType372", "CAfrmCaType416"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

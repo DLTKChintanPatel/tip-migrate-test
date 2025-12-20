@@ -1,15 +1,13 @@
-// // LINT_TAG 1C720744DDE8F9ADDB9710123BAB012433B6F95178402AD986CD7A1EAF12D37B
-'use strict';
+// 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GetRouteCodeByPlanRequestDTO } from '../../../../common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
-import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
-import { RoutingDataRequestDTO } from '../../../../common/dataservice/dto/routingDataRequestDTO.model';
-import { RoutingListRequestDTO } from '../../../../common/dataservice/dto/routingListRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GetRouteCodeByPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
+import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
+import { RoutingListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingListRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 @Injectable({
     providedIn: 'root',
@@ -58,8 +56,8 @@ export class MdManufacturingPlanRoutingService {
         },
         {
             "alignment": 'center',
-            "dataField": 'routeRev',
-            "caption":   lang["ROUTING_REVISION"]
+            "dataField": 'auditTrailRevision',  // TFS-2506384: Changed from routeRev to auditTrailRevision
+            "caption":   lang["AUDIT_TRAIL_REVISION"]  // TFS-2506384: Changed from ROUTING_REVISION to AUDIT_TRAIL_REVISION
         },
         {
             "alignment": 'center',
@@ -68,8 +66,8 @@ export class MdManufacturingPlanRoutingService {
         },
         {
             "alignment": 'center',
-            "dataField": 'mrpRouteRev',
-            "caption":   lang["MPR_REVISION"]
+            "dataField": 'routingRevision',  // TFS-2506384: Changed from mrpRouteRev
+            "caption":   lang["ROUTING_REVISION"]
         },
         {
             "alignment": 'center',
@@ -135,8 +133,7 @@ export class MdManufacturingPlanRoutingService {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -304,8 +301,7 @@ export class MdManufacturingPlanRoutingService {
             "dataField":    'routingSequenceId',
             "caption":      lang["ROUTE_SEQ_ID"],
             "allowEditing": false
-        },
-        ];
+        }];
         return columns;
     }
     

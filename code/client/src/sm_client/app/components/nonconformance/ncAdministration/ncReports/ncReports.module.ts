@@ -1,40 +1,31 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { NcDailyActivityLogModule } from "./ncDailyActivityLog/ncDailyActivityLog.module";
-import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.module";
-import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcReports }  from './ncReports.component';
-import { ncReportsState } from './ncReports.state';
-import { NcReportsAgingModule } from "./ncReportsAging/ncReportsAging.module";
-import { NcReportsHistoryModule } from "./ncReportsHistory/ncReportsHistory.module";
-import { NcReportsListingModule } from "./ncReportsListing/ncReportsListing.module";
-import { NcReportsParetoModule } from "./ncReportsPareto/ncReportsPareto.module";
-import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module";
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    NcReportsListingModule,
-    TipDownloadFileModule,
-    NcWorkOrderSpecificRouterModule,
-    NcNcToCaRelationModule,
-    NcNcToChRelationModule,
-    NcReportsParetoModule,
-    NcReportsHistoryModule,
-    NcReportsAgingModule,
-    NcDailyActivityLogModule,
-    FormsModule,
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        ncReportsState
-      ]
-    }),
-  ],
-  declarations: [ NcReports ],
-  
+    imports: [
+        TipDownloadFileModule,
+        FormsModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
+        NcReports
+    ],
 })
 class NcReportsModule { }
 

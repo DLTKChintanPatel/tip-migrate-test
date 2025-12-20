@@ -1,14 +1,12 @@
-// LINT_TAG 1473617621AB3E614BF3F82CACF0D8C0B0B863944695C914F3BFF08291293A0A
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
-import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 import {map} from "rxjs/operators";
-import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-
+import {LogEventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventListRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -188,8 +186,7 @@ export class LogEventsLogEventService {
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang["REVISED_BY"]
-            },
-        ];
+            }];
         return columns;
     }
 }

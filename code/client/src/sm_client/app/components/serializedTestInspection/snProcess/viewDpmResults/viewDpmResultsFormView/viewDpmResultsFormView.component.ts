@@ -1,8 +1,5 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import { UIRouter } from '@uirouter/angular';
 import { ViewDpmResultsFormViewService } from './viewDpmResultsFormView.service';
 import { ViewDpmResultsDomain } from '../viewDpmResults.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -10,18 +7,30 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'view-dpm-results-form-view',
-    templateUrl: './viewDpmResultsFormView.html'
+    templateUrl: './viewDpmResultsFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewComponent
+    ]
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;
     angularDataService: AngularDataService;
     domain: ViewDpmResultsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -29,8 +38,8 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(viewDpmResultsFormViewService: ViewDpmResultsFormViewService,
-            viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+            viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResultsFormView", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService, router);
 
         this.viewDpmResultsFormViewService = viewDpmResultsFormViewService;
         this.domain = viewDpmResultsDomain;
@@ -43,7 +52,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("viewDpmResultsFormView tip:logout");
+            // TODO: Fix hlog usage - $log.info("viewDpmResultsFormView tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -61,7 +70,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            $log.info("viewDpmResultsFormView tip:logout");
+            // TODO: Fix hlog usage - $log.info("viewDpmResultsFormView tip:logout");
             if (self.domain.currentSelectedRecord) {
                 self.domain.currentSelectedRecord.calcDateString = self.domain.currentSelectedRecord ? dateToFrmtDateDetailed(self.domain.currentSelectedRecord.calcDate) : "";
             }
@@ -88,11 +97,11 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -16,17 +18,21 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CustomStore, LoadResultObject } from 'devextreme/common/data';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
 	selector: 'tm-personnel-to-skill-relation-list',
-	templateUrl: './tmPersonnelToSkillRelationList.html'
+	templateUrl: './tmPersonnelToSkillRelationList.html',
+    standalone: true,
+    imports: [QueryBuilderComponent, GridComponent],
+
 })
 
 export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmPersonnelToSkillRelationListGridHelper: GridHelper;
     tmPersonnelToSkillRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmPersonnelToSkillRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmPersonnelToSkillRelationListGridConfig: TipGridConfig<ExtendedPersonnelToSkillRelationObject>;      
+    tmPersonnelToSkillRelationListGridConfig: TipGridConfig<ExtendedPersonnelToSkillRelationObject>;
     queryArg: QueryBuilderConfig;
     gridCanEdit: boolean;
     qyeryButton: boolean;
@@ -36,10 +42,9 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
     @ViewChild(GridComponent) tmPersonnelToSkillRelationListGrid: GridComponent;
 
-    constructor(private tmPersonnelToSkillRelationListService: TmPersonnelToSkillRelationListService, public domain: TmPersonnelToSkillRelationDomain, 
-        public tipSharedService: TipSharedService, public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService) {
-        super("tmPersonnelToSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService);
-        
+    constructor(private tmPersonnelToSkillRelationListService: TmPersonnelToSkillRelationListService, public domain: TmPersonnelToSkillRelationDomain, public tipSharedService: TipSharedService, public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, router: Router) {
+        super("tmPersonnelToSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService, router);
+
         this.tmPersonnelToSkillRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER;
         this.tmPersonnelToSkillRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME;
     }
@@ -133,8 +138,8 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 		if (queryParams.querySource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
         }
-		
-		this.domain.clear();		
+
+		this.domain.clear();
 		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.shouldNavigateToIdentificationAfterQuery = true;
 		this.loadDataOnQuery(queryParams.params);
@@ -145,14 +150,14 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 			let loadoption = {filter: this.tmPersonnelToSkillRelationListGrid.getGridInstance().getCombinedFilter()};
 			params.loadOptions = this.tmPersonnelToSkillRelationListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
 		}
-		
+
 		this.setupCustomStoreForQuery(params);
     }
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
 		this.listGridCustomStore = this.tmPersonnelToSkillRelationListGrid.setupCustomStoreForQuery(
-			this.domain.getRowKeyPropertyName(), 
-			params, 
+			this.domain.getRowKeyPropertyName(),
+			params,
 			(params) => this.performQuery(params)
 		);
 	}
@@ -188,6 +193,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.uiRouter.stateService.go( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );
+        this.navigate(['/app/trainingmanagement/tmpersonneltoskillrelation/tmskillrelationlist']);
     }
 }

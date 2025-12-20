@@ -1,10 +1,9 @@
-// LINT_TAG F7E4E57B0CF984A51F9F208D60A4D0AC30EE0736C0D75094C62B73BB1E188C69
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 @Injectable({
@@ -567,10 +566,7 @@ export class RiAuditTrailService {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
             "caption":   lang['INVENTORY_ITEM_NUMBER']
-        },
-        ];
-
-        
+        }];
 
         if (riSetup) {
           columns = columns.concat([
@@ -596,6 +592,77 @@ export class RiAuditTrailService {
         }
         return columns;
     }
-}
 
+    getRiCriteriaAuditTrailListGridColumns(lang: Map<string, string> ) {
+        let columns: Array<TipGridColumn> = [
+        {
+            "alignment": 'center',
+            "dataField": 'passQty',
+            "caption":   lang['PASS_QTY']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'failQty',
+            "caption":   lang['FAIL_QTY']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationStatus',
+            "caption":   lang['CRITERIA_STATUS']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'defectCode',
+            "caption":   lang['DEFECT_CODE']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'isTextRevised',
+            "caption":   lang['IS_TEXT_REVISED']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'resultMtsn',
+            "caption":   lang['RESULT_MTSN']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revision',
+            "caption":   lang['REVISION']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'loginId',
+            "caption":   lang['LOGIN_ID']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisionDate',
+            "dataType":  'datetime',
+            "caption":   lang['REVISION_DATE']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'originatingBusinessUnit',
+            "caption":   lang['ORIGINATING_BUSINESS_UNIT']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'resultAttachmentGrp',
+            "caption":   lang['RESULT_ATTACHMENT_GRP']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'instAttachmentGrp',
+            "caption":   lang['INST_ATTACHMENT_GRP']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang['BUSINESS_UNIT']
+        }
+        ];
+        return columns;
+    }
+}
 

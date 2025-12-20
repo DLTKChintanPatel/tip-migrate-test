@@ -1,12 +1,18 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tip-list-common-config',
   templateUrl: './tip-list-common-config.component.html',
-  styleUrls: ['./tip-list-common-config.component.scss']
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  styleUrls: ['./tip-list-common-config.component.scss']
 })
 export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;
@@ -39,6 +45,23 @@ export class TipListCommonConfigComponent implements OnInit {
     } else {
       this.listHelper.selectedLayoutConfig.canEdit = true;
     }
+  }
+
+  onConfigNameBlur() {
+    if(this.listHelper.selectedLayoutConfig.configName) {
+      this.listHelper.selectedLayoutConfig.configName = this.listHelper.selectedLayoutConfig.configName.trim();
+    }
+  }
+
+  isOkButtonDisabled(): boolean {
+    return !this.listHelper.selectedLayoutConfig.canEdit
+           || !this.listHelper.selectedLayoutConfig.configName
+           || this.listHelper.selectedLayoutConfig.configName.trim() === '';
+  }
+
+  isConfigNameInvalid(): boolean {
+    return !this.listHelper.selectedLayoutConfig.configName
+           || this.listHelper.selectedLayoutConfig.configName.trim() === '';
   }
 
 }

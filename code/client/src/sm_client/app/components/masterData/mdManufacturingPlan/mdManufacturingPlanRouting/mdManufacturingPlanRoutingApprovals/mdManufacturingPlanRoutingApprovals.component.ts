@@ -1,9 +1,11 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+// MIGRATION: UI-Router removed, using NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -14,10 +16,16 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing-approvals',
-    templateUrl: './mdManufacturingPlanRoutingApprovals.html'
+    templateUrl: './mdManufacturingPlanRoutingApprovals.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericApprovalComponent
+    ]
 })
 export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
@@ -30,8 +38,8 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     planAccessType: string;
 
-    constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("MdManufacturingPlanRoutingApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router) {
+        super("MdManufacturingPlanRoutingApprovals", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
         this.angularDataService = angularDataService;
@@ -63,7 +71,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
         
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
@@ -102,7 +110,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;

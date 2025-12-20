@@ -10,7 +10,7 @@ import { TcLowerLevelListsForMassCompleteRequestDTO } from "src/sm_client/app/co
 import { TcMassApproveRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassApproveRequestDTO.model";
 import { TcMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassCompleteRequestDTO.model";
 import { TraceableConfigurationSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableConfigurationSetupRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 import { Observable } from "rxjs";
 import { TcLowerLevelListsForMassCompleteResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcLowerLevelListsForMassCompleteResponseDTO.model";

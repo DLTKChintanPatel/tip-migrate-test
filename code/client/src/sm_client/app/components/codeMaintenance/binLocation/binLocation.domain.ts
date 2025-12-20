@@ -1,12 +1,11 @@
-// LINT_TAG ED0294294DF10460FEAB65417DC3362D78BF938DB9ADA6B2E4A1ED3DF37EB75C
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type BinLocationDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
-
 
 @Injectable({
     providedIn: 'root'
@@ -27,7 +26,6 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
     dataGrid: any;
     viewOnly: boolean;
     binLocationGridState: any;
-
 
     constructor () {
         super();  
@@ -131,5 +129,4 @@ interface Query {
     binLocationCode?: string;
     binLocationCodeDesc?: string; 
 }
-
 

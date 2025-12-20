@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -16,12 +19,16 @@ import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteF
 import { hideModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
-
 @Component({
   selector: 'tip-notification-template-find-form',
-  templateUrl: './notificationTemplateFindForm.html'
+  templateUrl: './notificationTemplateFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule
+    ]
 })
-
 export class NotificationTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() shouldIncludeActionItem: boolean = false;
@@ -390,8 +397,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
                 { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' },
                 { 'displayKey': 'CA_TASK_PLAN.DATE_EXTENDED', 'displayValue': 'Task Date Extended' },
-                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Task Date Action Due' },
-            ];
+                { 'displayKey': 'CA_TASK_PLAN.DATE_ACTION_DUE', 'displayValue': 'Task Date Action Due' }
+    ];
         }
         if (moduleType == 'NC') {
             return [
@@ -426,9 +433,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'NONCONFORM.FRACAS_IDENTIFIER', 'displayValue': 'Fracas Identifier' },
                 { 'displayKey': 'NONCONFORM.CUSTOMER_NCNUMBER', 'displayValue': 'Customer NC Number' },
                 { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' },
-                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
-
-            ];
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' }
+    ];
         } else if (moduleType == 'DM') {
             return [
                 { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
@@ -452,8 +458,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'DM_DOCUMENT.PROJECT', 'displayValue': 'Project' },
                 { 'displayKey': 'DM_DOCUMENT.DM_CATEGORY', 'displayValue': 'DM Category' },
                 { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' },
-                { 'displayKey': 'DM_DOCUMENT.DOCUMENT_IDENTIFIER', 'displayValue': 'Identifier' },
-            ];
+                { 'displayKey': 'DM_DOCUMENT.DOCUMENT_IDENTIFIER', 'displayValue': 'Identifier' }
+    ];
         }
         if (moduleType == 'CH') {
             return [
@@ -480,9 +486,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'CH_IDENTIFICATION.CH_QTY_CH', 'displayValue': 'Complaint Qty' },
                 { 'displayKey': 'CH_IDENTIFICATION.CH_LOT_QTY', 'displayValue': 'Lot Qty' },
                 { 'displayKey': 'CH_IDENTIFICATION.CH_DATE_AWARE', 'displayValue': 'Date Aware' },
-                { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' },
-
-            ];
+                { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' }
+    ];
         }
         if (moduleType == 'TCM') {
             return [
@@ -548,7 +553,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Work Order', 'displayValue': 'Work Order' },
                 { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
                 { 'displayKey': 'Part Revision', 'displayValue': 'Part Revision' },
-                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Routing Revision', 'displayValue': 'Routing Revision' },  // TFS-2506384: Changed from "MRP Revision"
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Date Released', 'displayValue': 'Date Released' }
             ];
@@ -624,8 +629,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Task Date Completed', 'displayValue': 'Task Date Completed' },
                 { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
-                { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
-            ];
+                { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' }
+    ];
         }
 
         if (moduleType == 'CM') {
@@ -781,7 +786,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'Responsible for Approval', 'displayValue': 'Responsible for Approval' },
                 { 'displayKey': 'Routing Number', 'displayValue': 'Routing Number' },
-                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Routing Revision', 'displayValue': 'Routing Revision' },  // TFS-2506384: Changed from "MRP Revision"
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Change Comments', 'displayValue': 'Change Comments' },
                 { 'displayKey': 'Planning Approval Type', 'displayValue': 'Planning Approval Type' },
@@ -807,7 +812,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'Responsible for Approval', 'displayValue': 'Responsible for Approval' },
                 { 'displayKey': 'Routing Number', 'displayValue': 'Routing Number' },
-                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Routing Revision', 'displayValue': 'Routing Revision' },  // TFS-2506384: Changed from "MRP Revision"
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Change Comments', 'displayValue': 'Change Comments' },
                 { 'displayKey': 'Planning Approval Type', 'displayValue': 'Planning Approval Type' },
@@ -930,4 +935,4 @@ const ELEMENT_TYPE = {
     "SUBJECT": 'subject',
 };
 
-export type NotificationTemplateFindFormEvent = GNotificationTemplate;
+export type NotificationTemplateFindFormEvent = GNotificationTemplate;// Missing CommonModule export

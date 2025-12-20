@@ -1,7 +1,10 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -13,7 +16,15 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-factory-find-form',
-  templateUrl: './factoryFindForm.html'
+  templateUrl: './factoryFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
 })
 
 export class FactoryFindFormComponent implements OnInit {
@@ -104,9 +115,8 @@ export class FactoryFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'appliesToDm',
                 caption:   this.lang.APPLIES_TO_DM
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -171,4 +181,4 @@ type FactoryFindFormDataType = {
     description?: string;
 }
 
-export type FactoryFindFormEvent = GFactoryCode[];
+export type FactoryFindFormEvent = GFactoryCode[];// Missing CommonModule export

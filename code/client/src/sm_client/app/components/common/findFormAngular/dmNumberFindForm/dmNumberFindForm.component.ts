@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -11,7 +14,15 @@ import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/
 
 @Component({
   selector: 'tip-dm-number-find-form',
-  templateUrl: './dmNumberFindForm.html'
+  templateUrl: './dmNumberFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormButtonRowComponent,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
 })
 
 export class DmNumberFindFormComponent implements OnInit {
@@ -101,8 +112,8 @@ export class DmNumberFindFormComponent implements OnInit {
                 "dataField": 'location',
                 "caption":   this.lang.LOCATION,
                 "cssClass":  'readonly'
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -169,4 +180,4 @@ type DMNumberFindFormDataType = {
     keyword?: string;
 }
 
-export type DmNumberFindFormEvent = FindFormDmNumberRecordDTO[];
+export type DmNumberFindFormEvent = FindFormDmNumberRecordDTO[];// Missing CommonModule export

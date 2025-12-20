@@ -1,12 +1,16 @@
 import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'validation-setup',
-  templateUrl: './validation-setup.html'
-})
-
-
+  templateUrl: './validation-setup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ValidationSetupComponent {
     @Input() element: TipQaUiElement;

@@ -1,13 +1,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BidCalculatorRating } from 'src/sm_client/app/common/dataservice/domain/bidCalculatorRating.model';
 import { BidCalculatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorRequestDTO.model';
 import { GItemMasterPartInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gItemMasterPartInfoRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -165,8 +165,7 @@ export class BidCalculatorService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "visible":      false
-            },
-        ];
+            }];
         return columns;
     }
 }

@@ -1,16 +1,15 @@
-// LINT_TAG 354A76D61C5897C6CDF234A34A499AE6D7BB846473988D9223D67C2BB095967E
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type IpTypeDomainEventTypes =
     'RECORD_CHANGED' |
@@ -51,7 +50,6 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
 
     saveDataWarningModalActive: boolean;
     ipType : IpTypeSaveDeleteRequestDTO;
-
 
     gridSettings: any;
     dataGrid: GridComponent;
@@ -137,12 +135,12 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
 
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 

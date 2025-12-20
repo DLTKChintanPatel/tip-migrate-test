@@ -1,5 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -34,6 +38,7 @@ import { GInspSkillClass } from "src/sm_client/app/common/dataservice/domain/gIn
 import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 interface TypeCodeDropDownItem {
     id: string;
@@ -44,14 +49,26 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
 
 @Component({
     selector: 'tm-skill-level-training',
-    templateUrl: './tmSkillLevelTraining.html'
+    templateUrl: './tmSkillLevelTraining.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        SkillLevelFindFormComponent,
+        TrainingTypeFindFormComponent,
+        SkillClassificationFindFormComponent,
+        CourseTemplateFindFormComponent
+    ],
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
-   
+
     tmSkillLevelTrainingService: TmSkillLevelTrainingService;
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     trainingCommentAttachmentSetting: TipAttachmentSettings;
 
     trainingTypeCodeArray: TypeCodeDropDownItem[];
@@ -113,10 +130,9 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     skillToPrereqSkillgridDataKey: TmSkillToPrereqSkill;
     courseTemplateGridDataKey: TmSkillToCourseTemplate;
 
-
     constructor(tmSkillLevelTrainingService: TmSkillLevelTrainingService,
-        tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-            super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+        tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
+            super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
             this.angularDataService = tipSharedService.angularDataService;
             this.domain = tmSkillLevelDomain;
             this.tmSkillLevelTrainingService = tmSkillLevelTrainingService;
@@ -149,7 +165,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.setEditorConfigForCommentText();
         this.applicableProcListGridHelper = new GridHelper(this.angularDataService, this.applicableProcListGridContainer, this.applicableProcListGenericName,
             this.applicableProcListDataGrid.getGridInstance());
-        this.preSkillsReqListGridHelper = new GridHelper(this.angularDataService, this.preqSkillsReqListGridContainer, this.preqSkillsReqListGenericName, 
+        this.preSkillsReqListGridHelper = new GridHelper(this.angularDataService, this.preqSkillsReqListGridContainer, this.preqSkillsReqListGenericName,
             this.preqSkillReqListDataGrid.getGridInstance());
         this.courseTempListGridHelper = new GridHelper(this.angularDataService, this.courseTempListGridContainer, this.courseTempListGenericName,
             this.courseTempListDataGrid.getGridInstance());
@@ -157,89 +173,87 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.loadCommentData();
     }
 
-
     prepareDropDownItems(): void {
-        this.trainingTypeCodeArray = [ 
+        this.trainingTypeCodeArray = [
             {
                 "id":   '',
                 "name": ''
-            }, 
+            },
             {
                 "id":   'M',
                 "name": this.vari[0].MANDATORY
-            }, 
+            },
             {
                 "id":   'O',
                 "name": this.vari[0].OPTIONAL
-            } 
+            }
         ];
 
-        this.durationTypeArray = [ 
+        this.durationTypeArray = [
             {
                 "id":   '',
                 "name": ''
-            }, 
+            },
             {
                 "id":   'H',
                 "name": this.vari[0].HOURS
-            }, 
+            },
             {
                 "id":   'D',
                 "name": this.vari[0].DAYS
-            }, 
+            },
             {
                 "id":   'W',
                 "name": this.vari[0].WEEKS
-            }, 
+            },
             {
                 "id":   'M',
                 "name": this.vari[0].MONTHS
-            }, 
+            },
             {
                 "id":   'Y',
                 "name": this.vari[0].YEARS
-            } 
+            }
         ];
 
-        this.requiredArray = [ 
+        this.requiredArray = [
             {
                 "id":   '',
                 "name": ''
-            }, 
+            },
             {
                 "id":   'T',
                 "name": this.vari[0].TRUE
-            }, 
+            },
             {
                 "id":   'F',
                 "name": this.vari[0].FALSE
-            } 
+            }
         ];
 
-        this.frequencyTypeArray = [ 
+        this.frequencyTypeArray = [
             {
                 "id":   '',
                 "name": ''
-            }, 
+            },
             {
                 "id":   'D',
                 "name": this.vari[0].DAYS
-            }, 
+            },
             {
                 "id":   'W',
                 "name": this.vari[0].WEEKS
-            }, 
+            },
             {
                 "id":   'M',
                 "name": this.vari[0].MONTHS
-            }, 
+            },
             {
                 "id":   'Y',
                 "name": this.vari[0].YEARS
-            } 
+            }
         ];
     }
-
 
     initAttachmentBars (): void {
         this.trainingCommentAttachmentSetting = {
@@ -518,7 +532,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             "mode": "virtual"
         };
         gridConfig.height = 200;
-        gridConfig.paging = { 
+        gridConfig.paging = {
             pageSize: 10
         }
         // gridConfig.bindingOptions = {
@@ -667,8 +681,8 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         };
         gridConfig.height = 200;
         gridConfig.paging = {
-            pageSize: 10  
-        } 
+            pageSize: 10
+        }
         // gridConfig.bindingOptions = {
         //     "dataSource": 'vm.results',
         // };
@@ -746,7 +760,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             //     e.component.selectRowsByIndexes(self.selectedRelationIndexForCourseTempGrid);
             // }
         };
-       
+
         gridConfig.stateStoring = this.courseTempListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.courseTempListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -928,7 +942,32 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isTmSkillLevelViewOnly();
-        
+
         setHtmlConfigToComponent(this.trainingCommentComponent, editorConfig);
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo?.goingToState);
+
+                const destState = transitionInfo?.goingToState || "";
+                const isWithinSkillLevel = destState.includes("tmskillleveldetail") || destState.includes("tmskillleveltraining");
+
+                // Block navigating outside skill-level module if we're creating a new record OR have unsaved changes
+                if ((!this.domain.saveDataDisable) && !isWithinSkillLevel) {
+                    const warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

@@ -1,7 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
 export interface GApprGroups extends BaseInterface {
       GApprGroupsPk?: number;
       approvalGroup?: string;

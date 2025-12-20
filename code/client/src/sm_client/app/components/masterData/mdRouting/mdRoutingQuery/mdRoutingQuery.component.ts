@@ -1,8 +1,12 @@
 // LINT_TAG A24E02DB786D588D3FB80F409ACA2FF5DC4A0CE525BA2ADF053965F7F39DFC7A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
@@ -17,10 +21,36 @@ import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingQueryService } from './mdRoutingQuery.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { NonconformanceFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
+import { WorkCenterFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module';
+import { DepartmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module';
+import { ProcessFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'md-routing-query',
     templateUrl: './mdRoutingQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        NonconformanceFindFormModule,
+        OperationFindFormModule,
+        WorkCenterFindFormModule,
+        DepartmentFindFormModule,
+        ProcessFindFormModule,
+        AssetNumberFindFormModule,
+        SkillLevelFindFormModule,
+        ValidateNumber,
+        CapitalizeDirective
+    ]
 })
 export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
     domain: MdRoutingDomain;
@@ -41,8 +71,8 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     operationFormParams: any = {};
     isBUOracleERPIntegrated: boolean;
 
-    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingQuery", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, router: Router){
+        super("mdRoutingQuery", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
            this.angularDataService = angularDataService;
@@ -63,7 +93,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.isBUOracleERPIntegrated = data;
-        }); 
+        });
         var self = this;
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
@@ -112,10 +142,11 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "description":      this.queryData.description,
             "routingNumber":    this.queryData.routingNumber,
             "routingReleased":  this.queryData.routingReleased,
-            "routeRev":         this.queryData.routeRev,
-            "mrpRevision":      this.queryData.mrpRevision,
+            "auditTrailRevision": this.queryData.auditTrailRevision,
+            "routingRevision":  this.queryData.routingRevision,
             "alternate":        this.queryData.alternate,
             "hostOrganization": this.queryData.hostOrganization,
+            "hostManaged":      this.queryData.hostManaged === true ? "T" : this.queryData.hostManaged === false ? "F" : "",
             "orgRouteCode":     this.queryData.orgRouteCode ?  this.queryData.orgRouteCode.toUpperCase() : "",
             "ncNumber":         this.queryData.ncNumber ? this.queryData.ncNumber.toUpperCase() : "",
             "dateRevisedFrom":  this.queryData.dateRevisedFrom ? dateToFrmtDate(this.queryData.dateRevisedFrom) : null,
@@ -137,17 +168,17 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "partRevision":     this.queryData.partRevision,
            // "allowMaxRecordsLimit": true  // ✅ ADD: Enable max records limit check
         };
-        
+
         // ✅ CRITICAL FIX: Store query params in domain for pagination use
         this.domain.queryData = { ...params };
         console.log("🎯 mdRoutingQuery: Stored queryData for pagination:", this.domain.queryData);
-        
+
         // ✅ FIX: Don't call the API here - let the list component handle it
         // The query component should only set up the parameters and navigate to list
         this.domain.active = this.active;
         this.domain.routingData = {};
         this.domain.emptyHeader();
-        
+
         // ✅ ADD: Reset grid state for fresh query (like itemMaster)
         this.domain.resetGridStateForFreshQuery();
         console.log("🎯 mdRoutingQuery: Fresh query executed - will auto-select first row");

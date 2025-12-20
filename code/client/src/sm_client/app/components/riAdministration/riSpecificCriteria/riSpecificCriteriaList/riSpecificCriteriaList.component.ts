@@ -1,22 +1,26 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaListService } from './riSpecificCriteriaList.service';
 import {RiSpecificCriteriaDomain, RiSpecificCriteriaDomainEventTypes} from '../riSpecificCriteria.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/RiCriteria.model';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
-
 @Component({
 	selector: 'specific-criteria-list',
-	templateUrl: './riSpecificCriteriaList.html'
-  })
+	templateUrl: './riSpecificCriteriaList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     riSpecificCriteriaListService: RiSpecificCriteriaListService;
     domain: RiSpecificCriteriaDomain;
@@ -25,8 +29,8 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
     gridInfo: CodeMaintenanceGridInfo<RiCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(riSpecificCriteriaListService: RiSpecificCriteriaListService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaList", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaListService);
+    constructor(riSpecificCriteriaListService: RiSpecificCriteriaListService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaList", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaListService, router);
 
         this.riSpecificCriteriaListService = riSpecificCriteriaListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;

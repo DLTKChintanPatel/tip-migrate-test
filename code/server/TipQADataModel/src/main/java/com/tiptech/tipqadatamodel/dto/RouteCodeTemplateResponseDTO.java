@@ -17,7 +17,7 @@ public class RouteCodeTemplateResponseDTO {
     private String updated;
     private String routeCode;
     private String routeDesc;
-    private long routeRev;
+    private long auditTrailRevision;
     private long routeNumber;
     private String operationCode;
     private String launchExternalType;
@@ -33,7 +33,7 @@ public class RouteCodeTemplateResponseDTO {
     private String hostOrganization;
     private long planNumber;
     private long planRevision;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String alternate;
 
     public RouteCodeTemplateResponseDTO() {
@@ -44,7 +44,7 @@ public class RouteCodeTemplateResponseDTO {
         this.updated = (String) element[1];
         this.routeCode = (String)(element[2]);
         this.routeDesc = (String)element[3];
-        this.routeRev = (element[4] != null)?((BigDecimal)element[4]).longValueExact() : 0;
+        this.auditTrailRevision = (element[4] != null)?((BigDecimal)element[4]).longValueExact() : 0;
         this.routeNumber  = (element[5] != null)?((BigDecimal)element[5]).longValueExact() : 0;
         this.operationCode  = (String)element[6];
         this.launchExternalType = (String)element[7];
@@ -60,7 +60,7 @@ public class RouteCodeTemplateResponseDTO {
         this.hostOrganization = (String)element[17];
         this.planNumber = (element[18] != null)?((BigDecimal)element[18]).longValueExact() : 0;
         this.planRevision = (element[19] != null)?((BigDecimal)element[19]).longValueExact() : 0;
-        this.mrpRouteRev = (String)element[20];
+        this.routingRevision = (String)element[20];  // TFS-2506375: Renamed from mrpRouteRev
         this.alternate = (String)element[21];
     }
     
@@ -96,14 +96,6 @@ public class RouteCodeTemplateResponseDTO {
 
     public void setRouteDesc(String routeDesc) {
         this.routeDesc = routeDesc;
-    }
-
-    public long getRouteRev() {
-        return routeRev;
-    }
-
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
     }
 
     public long getRouteNumber() {
@@ -226,12 +218,13 @@ public class RouteCodeTemplateResponseDTO {
         this.planRevision = planRevision;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {
@@ -240,6 +233,14 @@ public class RouteCodeTemplateResponseDTO {
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
+    }
+
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     
 }

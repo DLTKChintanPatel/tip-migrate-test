@@ -215,6 +215,29 @@ public class IPInspectionController {
         return response;
     }
 
+    @RequestMapping(value = "ip/loadAttachments", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO loadAttachments(@RequestBody IPInspectionResponseDTO req) {
+        IPInspectionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121", "RIfrmRIInspect2"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req == null) {
+                    throw new IllegalStateException("IPInspectionResponseDTO is missing");
+                }
+                response = inspectionService.loadAttachmentsForInspection(req);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            logger.error("Exception loading attachments: " + th.getMessage(), th);
+            response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "ip/setup", method = RequestMethod.PUT)
     public IPSetupResponseDTO getIPSetup(/* @RequestBody IPSetupRequestDTO req */) {
         IPSetupResponseDTO response = null;

@@ -1,21 +1,28 @@
-// LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeCommonController } from './customerTypeCommon.controller';
 import { CustomerTypeService } from './customerType.service';
 import { CustomerTypeDomain } from './customerType.domain';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'customer-type',
-    templateUrl: './customerType.html'
+    templateUrl: './customerType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {
@@ -23,27 +30,25 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
-    constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService,
-        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('customerType', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+    constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('customerType', angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
 
             this.customerTypeService = customerTypeService;
             this.angularDataService = angularDataService;
             this.domain = customerTypeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
             
             if (this.userData.restrictCustomer) {
-                this.uiRouter.stateService.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
+                this.navigate(['error'], { queryParams: { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } });
                 return;
             }
 
-            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.customertype")) {
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/customertype")) {
                 this.domain.clear();
             }
 
@@ -181,7 +186,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.customertype.customertypeformview');
+        this.navigate(['/app/codemaintenance/customertype/customertypeformview']);
     }
 
     cancelChanges() {

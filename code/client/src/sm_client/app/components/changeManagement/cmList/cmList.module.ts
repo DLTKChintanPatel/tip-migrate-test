@@ -1,12 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+// MIGRATION: UI-Router removed
 
-import { CmListComponent } from "./cmList.component";
-import { cmListState } from "./cmList.state";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -14,17 +19,14 @@ import { cmListState } from "./cmList.state";
         GridModule,
         QueryBuilderModule,
         TipPivotGridModule,
-        UIRouterModule.forChild({
-          states: [
-            cmListState
-          ]
-        }),
-    ],
-    declarations: [
-        CmListComponent
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
     exports: [
-        CmListComponent
-    ]
+        ],
 })
 export class CmListModule {}

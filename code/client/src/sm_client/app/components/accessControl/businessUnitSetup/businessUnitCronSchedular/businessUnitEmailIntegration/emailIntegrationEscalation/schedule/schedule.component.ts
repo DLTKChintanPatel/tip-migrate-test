@@ -1,7 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../../../businessUnitSetup.domain";
@@ -9,11 +13,18 @@ import { BusinessUnitEmailIntegrationDomain } from "../../businessUnitEmailInteg
 import { EmailIntegrationEscalationService } from "../emailIntegrationEscalation.service";
 import { EmailIntegrationEscalationCommonController } from "../emailIntegrationEscalationCommon.controller";
 import { ScheduleService } from "./schedule.service";
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class ScheduleComponent extends EmailIntegrationEscalationCommonController implements  OnInit, OnDestroy {
 
@@ -30,8 +41,8 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
     }
 
     constructor(private scheduleService: ScheduleService, emailIntegrationEscalationService: EmailIntegrationEscalationService,
-        public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("agentLog", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("agentLog", emailIntegrationEscalationService, domain, businessSetupDomain, tipSharedService, router);
         }
 
     ngOnInit(): void {
@@ -57,7 +68,6 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
         this.getAgentServerList();
         this.refreshDataFields();
     }
-
 
     valueChanged() {
         this.recordEdited = true;
@@ -182,4 +192,4 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
             }
         }
     }
-}
+}// Missing CommonModule export

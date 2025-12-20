@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -10,11 +13,22 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
 import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-serial-assign-find-form',
-  templateUrl: './serialAssignFindForm.html'
+  templateUrl: './serialAssignFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,        
+        FindFormButtonRowComponent,        
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent
+    ]
 })
 
 export class SerialAssignFindFormComponent implements OnInit {
@@ -110,8 +124,8 @@ export class SerialAssignFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -195,7 +209,6 @@ export class SerialAssignFindFormComponent implements OnInit {
         this.findForm.partNumber = rows[0].partNumber;
     }
 
-    
 }
 
 export type SerialAssignFindFormEventType = GSerialAssign[];
@@ -209,4 +222,4 @@ type FindFormDataType = {
     lastOperation?: string;
     customerSn?: string;
     assetNumber?: number;
-}
+}// Missing CommonModule export

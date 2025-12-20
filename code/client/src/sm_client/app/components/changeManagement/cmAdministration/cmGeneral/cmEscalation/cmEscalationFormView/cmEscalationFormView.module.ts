@@ -1,8 +1,14 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { cmEscalationFormViewState } from './cmEscalationFormView.state';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CmEscalationFormView } from './cmEscalationFormView.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
@@ -13,23 +19,20 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
-    TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        cmEscalationFormViewState
-      ]
-    }),
-  ],
-  declarations: [CmEscalationFormView]
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
+        TipDateFieldModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CmEscalationFormView
+    ],
 })
 class CmEscalationFormViewModule { }
 

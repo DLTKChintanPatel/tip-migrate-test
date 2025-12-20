@@ -1,30 +1,30 @@
 import { Injectable } from "@angular/core";
-import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
-import { ChPwadmin } from "../../common/dataservice/domain/chPwadmin.model";
-import { ChType } from "../../common/dataservice/domain/ChType.model";
-import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
-import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
-import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import $log from 'hlog';
+import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
+import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
+import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
+import { ComplaintHandlingDTO } from "src/sm_client/app/common/dataservice/dto/complaintHandlingDTO.model";
+import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
-import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
-import { NcPwadmin } from "../../common/dataservice/domain/ncPwadmin.model";
-import { ChCca } from "../../common/dataservice/domain/chCca.model";
-import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
-import { QueryBuilderField, QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
+import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
+import { ChCca } from "src/sm_client/app/common/dataservice/domain/chCca.model";
+import { SfeClock } from "src/sm_client/app/common/dataservice/domain/sfeClock.model";
+import { QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { ShopFloorWorkOrderItem, ShopFloorOperationInfo } from "../shopFloorExecution/shopFloorExecution.types";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecution.domain";
-import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
-import { UserData } from "../../common/user/user";
+import { UserData } from "src/sm_client/app/common/user/user";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -48,11 +48,9 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "UI_CONFIG_LANGUAGE_CHANGED"
     | "RECORD_REFRESHED";
 
-
 export type FindFormEventPayload = {
     "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;
 }
-
 
 export type WarningMessageType = { 
     fieldName: string; 
@@ -253,33 +251,33 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     getMemoText(keyString: string | number): string {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
+            // TODO: Fix hlog usage - $log.info("new memoMap");
         }
         let retval: string = null;
         if (this.memoMap.has(keyString)) {
-            $log.info("getMemoText: ", this.memoMap);
+            // TODO: Fix hlog usage - $log.info("getMemoText: ", this.memoMap);
             retval = this.memoMap.get(keyString);
         }
-        $log.info("getMemoText retval: ", retval);
+        // TODO: Fix hlog usage - $log.info("getMemoText retval: ", retval);
         return retval;
     }
 
     setMemoText ( keyString: string | number, keyValue: string ): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
+            // TODO: Fix hlog usage - $log.info("new memoMap");
         }
-        $log.info("setMemoText: ", keyString, keyValue);
+        // TODO: Fix hlog usage - $log.info("setMemoText: ", keyString, keyValue);
         this.memoMap.set( keyString, keyValue );
-        $log.info("setMemoText: ", this.memoMap);
+        // TODO: Fix hlog usage - $log.info("setMemoText: ", this.memoMap);
     }
 
     clearMemoText (): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
+            // TODO: Fix hlog usage - $log.info("new memoMap");
         }
-        $log.info("clearMemoText");
+        // TODO: Fix hlog usage - $log.info("clearMemoText");
         this.memoMap.clear();
     }
 

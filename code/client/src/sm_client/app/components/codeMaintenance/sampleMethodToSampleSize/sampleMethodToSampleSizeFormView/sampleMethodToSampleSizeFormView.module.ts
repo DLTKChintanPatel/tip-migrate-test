@@ -1,19 +1,23 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeFormView.component";
-import { sampleMethodToSampleSizeFormViewState } from "./sampleMethodToSampleSizeFormView.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                sampleMethodToSampleSizeFormViewState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([]),  // Modal component - no routing needed
+        SampleMethodToSampleSizeFormView
     ],
-    declarations: [SampleMethodToSampleSizeFormView]
 })
 class SampleMethodToSampleSizeFormViewModule {  }
 

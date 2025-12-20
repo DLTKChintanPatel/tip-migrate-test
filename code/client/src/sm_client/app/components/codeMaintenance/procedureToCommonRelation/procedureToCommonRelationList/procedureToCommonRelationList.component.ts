@@ -1,11 +1,9 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProcedureToCommonRelationListService } from './procedureToCommonRelationList.service';
+import { Router } from '@angular/router';import { ProcedureToCommonRelationListService } from './procedureToCommonRelationList.service';
 import {ProcedureToCommonRelationDomain, ProcedureToCommonRelationDomainEventTypes} from '../procedureToCommonRelation.domain';
-
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -13,11 +11,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
-
 @Component({
 	selector: 'procedure-to-common-relation-list',
-	templateUrl: './procedureToCommonRelationList.html'
-  })
+	templateUrl: './procedureToCommonRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     procedureToCommonRelationListService: ProcedureToCommonRelationListService;
     domain: ProcedureToCommonRelationDomain;
@@ -26,8 +27,8 @@ export class ProcedureToCommonRelationList extends ProcedureToCommonRelationComm
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(procedureToCommonRelationListService: ProcedureToCommonRelationListService, procedureToCommonRelationService: ProcedureToCommonRelationService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationList", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("procedureToCommonRelationList", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService, router);
 
         this.procedureToCommonRelationListService = procedureToCommonRelationListService;
         this.domain = procedureToCommonRelationDomain;

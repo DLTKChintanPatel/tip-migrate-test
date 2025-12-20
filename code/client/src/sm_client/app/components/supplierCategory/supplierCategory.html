@@ -118,7 +118,7 @@
             </li>
         </ul>
         <div id="uiConfig" class="tabcontent white-bk" style="padding:20px" *ngIf="uiConfigTabActive">
-            <ui-view></ui-view>
+            <router-outlet></router-outlet>
         </div>
         <div id="general" class="tabcontent white-bk" style="padding:20px" [hidden]="uiConfigTabActive">
             <div class="row ">

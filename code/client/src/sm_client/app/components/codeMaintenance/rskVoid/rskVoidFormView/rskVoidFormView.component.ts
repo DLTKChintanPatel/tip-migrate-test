@@ -1,34 +1,46 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RskVoidFormViewService } from './rskVoidFormView.service';
 import { RskVoidDomain } from '../rskVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { Enums, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import lodash from 'lodash';
+import { Enums, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import * as lodash from 'lodash';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'rsk-void-form-view',
-    templateUrl: './rskVoidFormView.html'
+    templateUrl: './rskVoidFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        TipQaUiComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        TipTrimSpaceModule
+  ]
 })
 export class RskVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidFormViewService: RskVoidFormViewService;
     angularDataService: AngularDataService;
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRskVoidRecord: any;
     vari: any[];
     readOnly: boolean;
@@ -40,10 +52,8 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
-    constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService,
-        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidFormView", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
+    constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskVoidFormView", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
 
         this.rskVoidFormViewService = rskVoidFormViewService;
         this.domain = rskVoidDomain;
@@ -67,11 +77,11 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -92,9 +102,8 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         this.initializeUi();
     }
 
-
     initializeUi() {
-        $log.info("initializeUi domain", this.domain);
+        // TODO: Fix hlog usage - $log.info("initializeUi domain", this.domain);
         if ( this.domain ) {
             this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -353,11 +362,11 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.rskvoid.' + pageName;
+        let pagePath = `/app/rskvoid/${pageName}`;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.navigate([pagePath], params);
         }
     }
 

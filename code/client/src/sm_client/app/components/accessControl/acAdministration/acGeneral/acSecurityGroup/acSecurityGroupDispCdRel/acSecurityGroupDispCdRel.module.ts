@@ -1,32 +1,36 @@
-// // LINT_TAG C3EDE26DFE89A96F8DD5C576E5101A0B93C1FA97D6BC7E5ABADD0E12C555188D
-'use strict';
+// 'use strict';
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
-import { AcSecurityGroupDispCdRelComponent } from "./acSecurityGroupDispCdRel.component";
-import { acSecurityGroupDispCdRelState } from "./acSecurityGroupDispCdRel.state";
-import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { DispositionCodeFindFormModule } from "../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DispositionCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      TipAttributeDirectivesModule,
-      DispositionCodeFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            acSecurityGroupDispCdRelState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        TipAttributeDirectivesModule,
+        DispositionCodeFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [AcSecurityGroupDispCdRelComponent]
-  })
+})
 
 class AcSecurityGroupDispCdRelModule { }
 

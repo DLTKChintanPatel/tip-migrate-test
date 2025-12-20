@@ -1,24 +1,32 @@
-// LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
 'use strict';
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { LetterDistributionDomain, LetterDistributionGridDataType } from './letterDistribution.domain';
 import { LetterDistributionService } from './letterDistribution.svc';
 import { LetterDistributionCommonController } from './letterDistributionCommon.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'letter-distribution',
-    templateUrl: './letterDistribution.html'
+    templateUrl: './letterDistribution.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 export class LetterDistributionComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     letterDistributionService: LetterDistributionService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService) {
-        super("letterdistribution", letterDistributionDomain, letterDistributionService, tipSharedService);
+
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService, router: Router) {
+        super("letterdistribution", letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionService = letterDistributionService;
     }
 
@@ -38,26 +46,22 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
         let params = this.getParamBase();
         this.letterDistributionService.getLetterSetupTypes(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/app/error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.letterSetupTypeList = data.letterSetupList;
-                $log.info('RESULTS: ', this.domain.letterSetupTypeList);
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
 
         this.letterDistributionService.getSupplierTypeList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/app/error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.supplierTypeList = data.srVendorTypeList;
-                $log.info('RESULTS: ', this.domain.supplierTypeList);
 
                 let blankSupplierType = this.domain.supplierTypeList.find(item => item.vendorType == "" && item.vendorTypeDesc == "");
-                if (this.objectIsEmpty(blankSupplierType)) {
+                if (objectIsEmpty(blankSupplierType)) {
                     this.domain.supplierTypeList.push({ "vendorType": "", "vendorTypeDesc": "" });
                 }
 
@@ -67,12 +71,10 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
 
         this.letterDistributionService.getsrCategoryList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/app/error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.srCategoryList = data.srCategoryList;
-                $log.info('RESULTS: ', this.domain.srCategoryList);
                 this.domain.srCategoryList.push({ "srCategory": "" });
                 this.domain.srCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });

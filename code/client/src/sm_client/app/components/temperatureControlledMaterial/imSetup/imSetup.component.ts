@@ -1,18 +1,27 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupService} from './imSetup.service';
 import {ImSetupDomain} from './imSetup.domain';
 import {ImSetupCommonController} from "./imSetupCommon.controller";
-import lodash from "lodash";
-import {SaveImSetupRequestDTO} from "../../../common/dataservice/dto/saveImSetupRequestDTO.model";
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import * as lodash from 'lodash';
+import {SaveImSetupRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveImSetupRequestDTO.model";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'imsetup',
-    templateUrl: './imSetup.html'
+    templateUrl: './imSetup.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceTabsComponent,
+        CommonModule,
+        DownloadModuleTypeSettingsComponent
+    ],
+    
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
     imSetupService: ImSetupService;
@@ -23,8 +32,8 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(imSetupService: ImSetupService, imSetupDomain: ImSetupDomain,
-                tipSharedService: TipSharedService) {
-        super("imSetup", imSetupDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("imSetup", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
         this.userData = this.angularDataService.getUser().getUserData();

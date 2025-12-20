@@ -137,9 +137,7 @@ export const ncDisPopup3: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-4",
                         "integerLen":           11,
                         "floatLen":             4,
-                    },
-                ]
-            },
-        ];
+                    }]
+            }];
     }
 }

@@ -580,7 +580,12 @@ public class LookupService {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         String loginId = userInfo.getLoginId();
-        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
+
+        // Extract customer number from request only (from CH record)
+        // DO NOT use userInfo.getRestrictCustomer() - only use customer from complaint handling context
+        String customerNumber = request.getCustomerNumber();
+
+        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId, customerNumber);
         List<GItemMaster> resultList = new ArrayList<>();
         Long totalCount = 0L;
 
@@ -1222,9 +1227,9 @@ public class LookupService {
         List<GModelNumber> modelNumberList = null;
         if(utilService.isSupplierRestricted()) {
             boolean activeBySiteCode = userInfo.isActivateSupplierBySiteCode();
-            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode);
+            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode, req.getIncludeInactive());
         } else {
-            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getIncludeInactive());
         }
         response.setModelNumberList(modelNumberList);
         return response;

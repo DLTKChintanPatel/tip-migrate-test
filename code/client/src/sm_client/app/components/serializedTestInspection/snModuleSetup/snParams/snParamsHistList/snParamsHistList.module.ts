@@ -1,24 +1,38 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { snParamsHistListState } from "./snParamsHistList.state";
-import { SnParamsHistList } from "./snParamsHistList.component";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
+// MIGRATION: SnParamsHistList is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      UIRouterModule.forChild({
-        states: [
-            snParamsHistListState
-        ]
-      })
+        CommonModule,
+        FormsModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+        // MIGRATION: SnParamsHistList is now standalone and loaded via routes
+        // SnParamsHistList removed from imports
     ],
-    declarations: [ SnParamsHistList ],
-  })
-  class SnParamsHistListModule { }
-  
-  export { SnParamsHistListModule };
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
+})
+export class SnparamshistlistModule {}

@@ -1,10 +1,9 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetFamilyQueryService } from './assetFamilyQuery.service';
 import {AssetFamilyDomain} from '../assetFamily.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,32 +11,42 @@ import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
-import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
-
+import { GtToolFamilyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'asset-family-query',
-	templateUrl: './assetFamilyQuery.html'
-  })
+	templateUrl: './assetFamilyQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyQueryService: AssetFamilyQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetFamilyQueryService: AssetFamilyQueryService, angularDataService: AngularDataService, 
-        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyQuery", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetFamilyQuery", angularDataService, navigationService, assetFamilyDomain, tipSharedService, router);
         
         this.assetFamilyQueryService = assetFamilyQueryService;
         this.angularDataService = angularDataService;
         this.domain = assetFamilyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -56,7 +65,7 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : GtToolFamilyRequestDTO = {
             toolFamily:     this.domain.queryData.assetFamily,
             toolFamilyDesc: this.domain.queryData.assetFamilyDesc,
@@ -65,7 +74,7 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
         };
         this.assetFamilyQueryService.getAssetFamilyList(params)
             .subscribe(data => {
-                $log.info('assetFamilyList: ', data);
+                // TODO: Fix hlog usage - $log.info('assetFamilyList: ', data);
                 if (data?.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

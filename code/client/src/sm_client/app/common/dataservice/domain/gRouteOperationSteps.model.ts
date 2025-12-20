@@ -4,7 +4,7 @@ export interface GRouteOperationSteps extends DomainBase {
     routeCode?: string;
     operationCode?: string;
     stepOrder?: number;
-    routeRev?: number;
+    auditTrailRevision?: number;
     altOperation?: string;
     operationHours?: number;
     businessUnit?: string;
@@ -33,7 +33,7 @@ export interface GRouteOperationSteps extends DomainBase {
     opcodeRevision?: number;
     planNumber?: number;
     planRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     alternate?: string;
     alternateGrp?: number;
     operator?: string;
@@ -45,4 +45,7 @@ export interface GRouteOperationSteps extends DomainBase {
     origBusinessUnit?: string;
     preventIfPriorIncomplete?: string;
     stepQty?: number;
+    // TFS-2093935-JMW-0013.01, 0013.08: Date effectiveness
+    startDate?: Date;
+    endDate?: Date;
 }

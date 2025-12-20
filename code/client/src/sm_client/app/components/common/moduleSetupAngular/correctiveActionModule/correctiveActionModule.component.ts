@@ -1,8 +1,10 @@
-// LINT_TAG EBBC9709F8C9A6606BF1CD4258116858CA6704934C4EA6E01B2AF80302860396
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -50,7 +52,13 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
 
 @Component({
     selector: 'corrective-action-module',
-    templateUrl: './correctiveActionModule.html'
+    templateUrl: './correctiveActionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class CorrectiveActionModuleComponent {
     @Input() lang: any;
@@ -202,6 +210,4 @@ export class CorrectiveActionModuleComponent {
         this.initializeData();
     }
 }
-
-
 

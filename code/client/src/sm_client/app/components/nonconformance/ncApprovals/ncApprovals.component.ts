@@ -1,25 +1,29 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcApprovalsService } from "./ncApprovals.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { NcApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncApprovalsListRequestDTO.model";
 import { NcAppr } from "src/sm_client/app/common/dataservice/domain/ncAppr.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import config from "devextreme/core/config";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NCApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/nCApprovalCommentsRequestDTO.model";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
@@ -32,12 +36,20 @@ import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataserv
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-approvals',
     templateUrl: './ncApprovals.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,        
+        TipAttachmentBarComponent,        
+        DxHtmlEditorModule,        
+        FormsModule,
+        GridComponent
+    ]
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
 
@@ -58,7 +70,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 	
 	stateName: string;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
 	ncApprovalsGridData: NcAppr[] = [];
 	currentRevision: string = "";
@@ -83,12 +96,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	ApprPassword: string;
 	thisContext: any;
     splittedWarningMsgs: string[];
+	private isProcessing: boolean = false;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, 
-        public nonconformanceService: NonconformanceService,
-        private ncApprovalsService: NcApprovalsService) {
-			super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, router: Router) {
+        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
 		
 			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 			this.ncData = {};
@@ -96,10 +107,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.thisContext = this;
 	}
 
+
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
@@ -127,8 +139,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			forceIsoDateParsing: false,
 		})
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.router.url, {});
         });
 	}
 
@@ -308,7 +320,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 }
             }
 
-            if (this.ncApprovalsGridData) {
+            if (this.ncApprovalsGridData && !this.isProcessing) {
                 if (this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA") {
                     this.process(this.stateParams.canAutoProcess);
                 }
@@ -461,7 +473,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
+        // Block if already processing
+        if (this.isProcessing) {
+            return;
+        }
+
         if (canAutoProcess) {
+            // Set the flag at the start of processing
+            this.isProcessing = true;
+
             let approvedList = [];
             for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
                 if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
@@ -476,7 +496,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
             if (count == 0) {
                 this.processToNextNcStatus();
+                // Flag will be cleared after status change or in error handler
             } else {
+                // Clear flag if processing doesn't proceed
+                this.isProcessing = false;
                 if (processButtonPressed) {
                     this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -491,43 +514,57 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(data => {
-            if (data.message) {
-				this.showNcApprovalsWarning(data.message);
-            } else {
-                if (data.approvalGroup && data.approvalGroup.length > 0) {
-                    this.nextStatusAssignee = data.approvalGroup;
-                    if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
-                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
-                        this.processToNextStatus();
-                    } else {
-                        let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
-                            "approvalGroup": this.nextStatusAssignee
-                        };
-                        this.ncApprovalsService.getApprovalData(params)
-                            .subscribe(result => {
-                                if (result.message) {
-									this.showNcApprovalsWarning(result.message);
-                                } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if (this.loginIdGridData && this.loginIdGridData.length > 0) {
-                                        this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        this.doProcessToNextStatus = true;
-										this.approveStatus = "";
-                                        showModal('#loginIdModal');
-                                    } else {
-                                        this.ncRecord.ncWhoResp = result.approvalGroup;
-                                        this.processToNextStatus();
-                                    }
-                                }
-                            });
-                    }
+        this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(
+            data => {
+                if (data.message) {
+                    // Clear flag on error
+                    this.isProcessing = false;
+                    this.showNcApprovalsWarning(data.message);
                 } else {
-                    this.processToNextStatus();
+                    if (data.approvalGroup && data.approvalGroup.length > 0) {
+                        this.nextStatusAssignee = data.approvalGroup;
+                        if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
+                            this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                            this.processToNextStatus();
+                        } else {
+                            let params: ApprovalGroupRequestDTO = {
+                                "businessUnit":  this.userData.businessUnit,
+                                "approvalGroup": this.nextStatusAssignee
+                            };
+                            this.ncApprovalsService.getApprovalData(params)
+                                .subscribe(result => {
+                                    if (result.message) {
+                                        // Clear flag on error
+                                        this.isProcessing = false;
+                                        this.showNcApprovalsWarning(result.message);
+                                    } else {
+                                        this.loginIdGridData = result.loginIdList;
+                                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                                            this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                            this.doProcessToNextStatus = true;
+                                            this.approveStatus = "";
+                                            showModal('#loginIdModal');
+                                            // Keep flag set as user will continue processing
+                                        } else {
+                                            this.ncRecord.ncWhoResp = result.approvalGroup;
+                                            this.processToNextStatus();
+                                        }
+                                    }
+                                }, error => {
+                                    // Clear flag on HTTP error
+                                    this.isProcessing = false;
+                                });
+                        }
+                    } else {
+                        this.processToNextStatus();
+                    }
                 }
+            },
+            error => {
+                // Clear flag on HTTP error
+                this.isProcessing = false;
             }
-        });
+        );
     }
 
     handleReverse(): void {
@@ -630,55 +667,78 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.ncApprovalsService.processToNextNcStatus(params)
-            .subscribe(data =>{
-                if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-						this.showNcApprovalsWarning();
-                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                        this.warningMessage = data.message;
-						this.showNcApprovalsWarning();
-                    } else if (data.message && data.messageType == "WARNING") {
-                        this.splittedWarningMsgs = data.message.split("%split%");
-                        this.showNextSplittedWarningMessage();
+            .subscribe(
+                data =>{
+                    if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
+                        // Clear flag on error
+                        this.isProcessing = false;
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                            // Clear flag on error
+                            this.isProcessing = false;
+                            this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+                            this.showNcApprovalsWarning();
+                        } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                            // Clear flag on error
+                            this.isProcessing = false;
+                            this.warningMessage = data.message;
+                            this.showNcApprovalsWarning();
+                        } else if (data.message && data.messageType == "WARNING") {
+                            // Keep flag set for warning messages that allow continuation
+                            this.splittedWarningMsgs = data.message.split("%split%");
+                            this.showNextSplittedWarningMessage();
+                        } else {
+                            // Clear flag on error
+                            this.isProcessing = false;
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                            this.showNcApprovalsWarning();
+                        }
                     } else {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-						this.showNcApprovalsWarning();
+                        if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                            this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                            this.showNcApprovalsWarning();
+                        }
+                        let reqParams: NonconformanceGetRequestDTO = {
+                            "ncnumber":       this.ncRecord.ncnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           this.ncRecord.ncsn,
+                            "siteCode":       this.ncRecord.siteCode,
+                            "supplierNumber": this.ncRecord.ncSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.ncApprovalsService.getNcRecord(reqParams)
+                            .subscribe(ncData => {
+                                if (ncData.message) {
+                                    // Clear flag on error
+                                    this.isProcessing = false;
+                                    this.warningMessage = ncData.message;
+                                    this.showNcApprovalsWarning();
+                                } else {
+                                    this.domain.setNcData(ncData);
+                                    this.ncRecord = ncData.ncRecord;
+                                    this.updateWithNcRecord(this.ncRecord);
+                                    // Based on NC status change the state
+                                    this.changeState();
+                                }
+                            }, error => {
+                                // Clear flag on HTTP error
+                                this.isProcessing = false;
+                            });
                     }
-                } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
-						this.showNcApprovalsWarning();
-                    }
-                    let reqParams: NonconformanceGetRequestDTO = {
-                        "ncnumber":       this.ncRecord.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           this.ncRecord.ncsn,
-                        "siteCode":       this.ncRecord.siteCode,
-                        "supplierNumber": this.ncRecord.ncSupplier,
-                        "securityGroups": this.userData.securityGroups
-                    };
-                    this.ncApprovalsService.getNcRecord(reqParams)
-                        .subscribe(ncData => {
-                            if (ncData.message) {
-                                this.warningMessage = ncData.message;
-								this.showNcApprovalsWarning();
-                            } else {
-                                this.domain.setNcData(ncData);
-                                this.ncRecord = ncData.ncRecord;
-                                this.updateWithNcRecord(this.ncRecord);
-                                // Based on NC status change the state
-                                this.changeState();
-                            }
-                        });
+                },
+                error => {
+                    // Clear flag on HTTP error
+                    this.isProcessing = false;
                 }
-            });
+            );
     }
 
     changeState(): void {
+        // Clear the processing flag as the process is complete
+        this.isProcessing = false;
+
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
@@ -965,6 +1025,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     loginIdModalClickCancel(): void {
         //do nothing else for now this might be disabled in the future - rjs
+        // Clear the processing flag when user cancels
+        this.isProcessing = false;
         super.unlockNc(this.ncRecord.ncsn);
         hideModal('#loginIdModal');
     }
@@ -1159,8 +1221,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -1226,12 +1288,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     checkFromState(): void {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
-        } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate") {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
@@ -1345,4 +1407,4 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
-}
+}// Missing CommonModule export

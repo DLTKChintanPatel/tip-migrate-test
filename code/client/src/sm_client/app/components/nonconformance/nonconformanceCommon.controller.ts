@@ -1,4 +1,6 @@
 import lodash from "lodash";
+import $log from 'hlog';
+import { Router } from '@angular/router';
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
@@ -6,15 +8,15 @@ import NonconformanceDomain from "./nonconformance.domain";
 import NonconformanceService from "./nonconformance.service";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { NonconformanceDTO } from "../../common/dataservice/dto/nonconformanceDTO.model";
-import { NonconformanceGetRequestDTO } from "../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { Nonconform } from "../../common/dataservice/domain/nonconform.model";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { NcCostPopupRequestDTO } from "../../common/dataservice/dto/ncCostPopupRequestDTO.model";
-import { GDllForms } from "../../common/dataservice/domain/gDllForms.model";
-import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
+import { NcCostPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCostPopupRequestDTO.model";
+import { GDllForms } from "src/sm_client/app/common/dataservice/domain/gDllForms.model";
+import { NcCostPopup } from "src/sm_client/app/common/dataservice/domain/ncCostPopup.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
@@ -23,11 +25,11 @@ import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCusto
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { tfToBoolean } from "../../utils/tipUtils";
-import { TraceableElementDTO } from "../../common/dataservice/dto/traceableElementDTO.model";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
-import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
+import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { NcCustomDataGetRequestDTO } from "../../common/dataservice/dto/ncCustomDataGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
@@ -59,14 +61,14 @@ import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
 import { GDefectCodes } from "../../common/dataservice/domain/gDefectCodes.model";
 import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
 import { listNullOrEmpty } from "../../utils/listUtils";
-import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent, SupplierRestrictOptions } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
+import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent, SupplierRestrictOptions } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassignNcRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignNcRequestDTO.model';
 import { map } from "rxjs/operators";
-import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
-import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
+import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
 import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution.types";
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
@@ -233,13 +235,11 @@ export class NonconformanceCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
-    combinedArrayOfAllSection: TipQaUiElement[][];    
-   
+    combinedArrayOfAllSection: TipQaUiElement[][];
 
-	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
-		
-			super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, router: Router) {
+
+			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
 	}
 
@@ -280,7 +280,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
                 return true;
             });
-        
+
     }
 
     getCAPwAdmin(): void {
@@ -402,37 +402,42 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean) {
-        let pagePath = this.tipSharedService.stateInfoService.getCurrentState();
-        if (pagePath.indexOf('app.nonconformance') != -1) {
-            pagePath = 'app.nonconformance.' + pageName;
+        // Convert to URL path based on current context
+        let currentPath = this.tipSharedService.stateInfoService.getCurrentState();
+        let urlPath: string;
+
+        if (currentPath.indexOf('/app/nonconformance') != -1) {
+            urlPath = `/app/nonconformance/${pageName}`;
         } else {
-            pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
+            urlPath = `/app/shopfloorexecution/sfenonconformance/sfe${pageName}`;
         }
+
         //If menu item access is 'N' for goingTo state then keep the user in same screen
+        const currentUrl = this.router.url;
         if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && this.getMenuAccessMatch('NCtsCauseCorrect349') == 'N') {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate([currentUrl], {});
             return;
         }
         if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && this.getMenuAccessMatch('NCtsDisposition349') == 'N') {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate([currentUrl], {});
             return;
         }
         if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && this.getMenuAccessMatch('NCtsApprovals349') == 'N') {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate([currentUrl], {});
             return;
         }
         if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && this.getMenuAccessMatch('NCtsClosure349') == 'N') {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate([currentUrl], {});
             return;
         }
         //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigateWithReload(urlPath, params);
         } else {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
+            this.navigate([urlPath], params);
         }
     }
-    
+
     getNc(row): Promise<NonconformanceDTO> {
         if (row) {
             if (!row.isNcViewOnly) {
@@ -536,7 +541,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return null;
         }
     }
-    
+
     unlockNc(ncsn: number, cleanup?: boolean, hideLoadPanel?: boolean) {
         // if ( this.domain.lockedNcsn != 0 ) {
         if (ncsn != 0) {
@@ -595,7 +600,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return null;
         });
     }
-    
+
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenReadOnly();
@@ -631,7 +636,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     ncDataWasSaved() {
 		if (this.domain.isNcCreating) {
-			this.domain.isGridUninitializedAfterRecordCreation = true
+			this.domain.isGridUninitializedAfterRecordCreation = true;
 		}
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
@@ -640,12 +645,12 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
             this.unlockNc(this.domain.ncData.ncRecord.ncsn);
             if (this.dmWhereUsedDataChanged) {
-                this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", this.domain.ncData.ncRecord.ncsn, 
+                this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", this.domain.ncData.ncRecord.ncsn,
                 this.domain.ncData.ncRecord.ncsn, this.domain.ncData.ncRecord.ncPn);
             }
         }
         this.dmWhereUsedDataChanged = false;
-        if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
+        if ( this.siState != '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;
             }
@@ -794,8 +799,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                 lodash.merge(selectedListRowItem, row);
                 this.domain.setSelectedListRow(selectedListRowItem);
             }
-              //1965958/ 230426-000638 - handle case where user open NC using link in email. 
-              if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.transfer")) {
+              //1965958/ 230426-000638 - handle case where user open NC using link in email.
+              if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/transfer")) {
                 this.domain.setSelectedListRow(row);
             }
         }
@@ -820,7 +825,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             dataToSave[i].docRevision = docRevision;
         }
         let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
-        
+
         if (ncsn && this.domain.isCustomDataLoading != true) {
             let params: NcCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
@@ -878,7 +883,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if ((data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal && !this.customElementMemoUpdating 
+                            if ((data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal && !this.customElementMemoUpdating
                                     && (!this.lookUpUIElementById.get(data.elementId).textMtsn || 'memoTextOriginal' in this.lookUpUIElementById.get(data.elementId))) || this.saveCustomDataFromOtherModule) {
                                 data.isMemoTextChanged = true;
                             }
@@ -1004,7 +1009,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                this.domain.updateNcType(); 
+                this.domain.updateNcType();
             };
         }
         elementToView.isRequiredIconVisible = true;
@@ -1784,7 +1789,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.currentIndexOfSerialForTcUpdate++;
         this.populateUpdateTcModal();
     }
-    
+
     getTaskPlanTemplates(disposition: string): Promise<NcTaskPlanTemplateResponseDTO[]> {
         this.ncRecord = this.domain.getNcData().ncRecord;
         let request: NcBaseDTO = {
@@ -1842,10 +1847,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
             if (ncRecordParams.nonconformance.ncDateCreat) {
                 ncRecordParams.nonconformance.ncDateCreat = dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
-            } 
+            }
             if (ncRecordParams.nonconformance.dueDate) {
                 ncRecordParams.nonconformance.dueDate = dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
-            } 
+            }
 
             ncRecordParams.loginId = this.userData.loginId;
             ncRecordParams.businessUnit = this.userData.businessUnit;
@@ -1956,27 +1961,25 @@ export class NonconformanceCommonController extends BaseComponentController {
         return Boolean(this.domain.stateToReturn);
     }
 
-    
     invalidGoingToStateForSFETestInspection(goingToState: string) {
         return this.domain.isShopFloorNc
-        && (!goingToState.includes("app.shopfloorexecution.sfenonconformance") || goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"));
+        && (!goingToState.includes("/app/shopfloorexecution/sfenonconformance") || goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"));
     }
 
     invalidGoingToStateForSNTestInspection(goingToState: string) {
-        return this.domain.stateToReturn == "app.testinspect.testinspectcreate"
-        && (!goingToState.includes("app.nonconformance") || goingToState.includes("app.nonconformance.nclist"));
+        return this.domain.stateToReturn == "/app/testinspect/testinspectcreate"
+        && (!goingToState.includes("/app/nonconformance") || goingToState.includes("/app/nonconformance/nclist"));
     }
 
-
     checkBeforeGoingToTestInspection(goingToState: string): boolean {
-     
+
         if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
         && (this.invalidGoingToStateForSFETestInspection(goingToState) || this.invalidGoingToStateForSNTestInspection(goingToState))) {
-       
+
         let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
          return false;
-         
+
         }
 
         return true;
@@ -2016,7 +2019,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     record : ncRecord,
                     isRequired : isRequired,
                     lineNumber: lineNumber,
-                    additionalParams: additionalParams ? additionalParams : {}	
+                    additionalParams: additionalParams ? additionalParams : {}
                 };
                 params.additionalParams.popupCodeSetupData = this.domain.popupCodeSetupData;
                 element.openTipPopup(params);
@@ -2058,7 +2061,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
-        } 
+        }
         return true;
     }
 
@@ -2162,7 +2165,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -2194,7 +2197,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         additionalParams.parentNcDefectCode = selectedDefectCode?.defectCode ? selectedDefectCode.defectCode : "";
         additionalParams.parentNcDefectCodeDesc = selectedDefectCode?.defLongDesc ? selectedDefectCode.defLongDesc : "";
     }
-    
+
     populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
@@ -2241,8 +2244,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord 
-            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' 
+        this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord
+            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N'
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
     }
 
@@ -2395,9 +2398,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     navigateToChildNc(stateName: string): void {
 	    this.domain.parentncsn = this.domain.getNcData().ncsn;
         if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": this.ncLineItem.childDocNcsn });
         } else if (this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+            this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { "ncsn": this.ncLineItem.childDocNcsn });
         }
     }
 
@@ -2457,11 +2460,44 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     ncRecordChangedEvent(): void {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            // Get current URL path directly instead of converting state
+            const currentUrl = this.router.url;
+            this.navigate([currentUrl], {});
         });
     }
 
     isPopupRequiredIdn(): boolean{
         return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("NC hasUnsavedChanges called - isNcCreating:", this.domain.isNcCreating, "isNcUpdating:", this.domain.isNcUpdating);
+
+        // Check if user is currently creating or updating an NC record
+        if (this.domain.isNcCreating || this.domain.isNcUpdating) {
+            $log.info("NC has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        // Check if form data has been modified by comparing with original copy
+        if (this.domain.ncData && this.ncDataCopy) {
+            // Use lodash deep equality check to detect any changes in the data
+            const hasDataChanges = !lodash.isEqual(this.domain.ncData, this.ncDataCopy);
+            $log.info("NC data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("NC form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking NC records on confirmed exit");
+        // Unlock the current NC record if it exists
+        if (this.domain.ncData?.ncRecord?.ncsn && this.domain.lockedNcsn !== 0) {
+            this.unlockNc(this.domain.ncData.ncRecord.ncsn, true);
+        }
     }
 }

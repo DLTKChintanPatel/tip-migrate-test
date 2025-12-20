@@ -1,20 +1,17 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
-import { riPriorityByPoLineNumberListState } from './riPriorityByPoLineNumberList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RiPriorityByPoLineNumberList } from './riPriorityByPoLineNumberList.component';
-import { GenericCodeMaintenanceListModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        riPriorityByPoLineNumberListState
-      ]
-    }),
-  ],
-  declarations: [RiPriorityByPoLineNumberList]
+    imports: [
+        GenericCodeMaintenanceListModule,
+        RiPriorityByPoLineNumberList],
 })
 class RiPriorityByPoLineNumberListModule { }
 

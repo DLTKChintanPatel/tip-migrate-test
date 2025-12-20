@@ -1,21 +1,29 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaProcessReportTypeService} from './caProcessReportType.service';
 import {CaProcessReportTypeDomain} from './caProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
 import {CaProcessReportTypeCommonController} from "./caProcessReportTypeCommon.controller";
-import {CaProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model";
+import {CaProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
-import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
+import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Component({
 	selector: 'ca-process-report-type',
-    templateUrl: './caProcessReportType.html'
+    templateUrl: './caProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
     caProcessReportTypeService: CaProcessReportTypeService;
@@ -23,14 +31,14 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
     vari: any[];
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
     constructor(caProcessReportTypeService: CaProcessReportTypeService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caProcessReportType", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caProcessReportType", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = caProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +46,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.caProcessReportTypeService = caProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -158,7 +166,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
 
         this.caProcessReportTypeService.deleteCaProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

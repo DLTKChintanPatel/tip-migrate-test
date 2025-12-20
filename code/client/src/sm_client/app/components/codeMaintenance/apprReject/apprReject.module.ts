@@ -1,25 +1,29 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { ApprReject } from "./apprReject.component";
-import { ApprRejectState} from './apprReject.state';
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import { ApprRejectState} from [state file];
 import { ApprRejectFormViewModule } from "./apprRejectFormView/apprRejectFormView.module";
-import { ApprRejectListModule } from "./apprRejectList/apprRejectList.module";
-import { ApprRejectQueryModule } from "./apprRejectQuery/apprRejectQuery.module";
+import { ApprrejectlistModule } from "./apprRejectList/apprRejectList.module";
+import { ApprrejectqueryModule } from './apprRejectQuery/apprRejectQuery.module';
+
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        ApprRejectState
-      ]
-    }),
-    ApprRejectFormViewModule,
-    ApprRejectListModule,
-    ApprRejectQueryModule
-  ],
-  declarations: [ ApprReject ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ApprRejectFormViewModule, ApprrejectlistModule,
+        ApprrejectqueryModule,
+        ApprReject
+    ],
 })
 class ApprRejectModule { }
 

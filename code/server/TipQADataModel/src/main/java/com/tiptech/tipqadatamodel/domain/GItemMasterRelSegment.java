@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -15,11 +16,13 @@ import java.util.Date;
  */
 public class GItemMasterRelSegment extends DomainBase {
 
+    @JsonProperty("gitemMasterRelSegmentPk")
     private long GItemMasterRelSegmentPk;
     private String partNumber;
     private String businessUnit;
     private long elementId;
     private String origBusinessUnit;
+    @JsonProperty("rstatus")
     private String RStatus;
     private BigDecimal intervalHours;
     private BigDecimal intervalHoursWarn;

@@ -1,7 +1,6 @@
-// LINT_TAG 92C3B22A21CA6CD395D76EE205E2AEC705A0906231C162DAEE456B00FEF5AE1E
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationUpdateRequestDTO.model';
 

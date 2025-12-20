@@ -1,8 +1,7 @@
-// LINT_TAG A2AD092E44A5EC1FE0685A8DB8E79745A490643E09625FF8C4567B0BE1261FA3
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -11,18 +10,21 @@ import { ProgramToNotificationRelationService } from '../programToNotificationRe
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationListService } from './programToNotificationRelationList.svc';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
-
 @Component({
 	selector:    'program-to-notification-relation-list',
-	templateUrl: './programToNotificationRelationList.html'
+	templateUrl: './programToNotificationRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class ProgramToNotificationRelationListComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     programToNotificationRelationListService: ProgramToNotificationRelationListService;
     gridInfo: CodeMaintenanceGridInfo<GProgramCode> = {};
     
-    constructor(programToNotificationRelationListService: ProgramToNotificationRelationListService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super('programToNotificationRelationList', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService);
+    constructor(programToNotificationRelationListService: ProgramToNotificationRelationListService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('programToNotificationRelationList', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService, router);
         this.programToNotificationRelationListService = programToNotificationRelationListService;
     }
 
@@ -42,4 +44,4 @@ export class ProgramToNotificationRelationListComponent extends ProgramToNotific
             this.programToNotificationRelationListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
-}
+}// Missing CommonModule export

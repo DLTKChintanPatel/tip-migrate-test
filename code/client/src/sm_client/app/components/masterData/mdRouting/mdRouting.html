@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.masterdata.mdrouting.mdroutingquery">{{vari[0].ROUTING}}</a>
+            <a [routerLink]="['/app/masterdata/mdrouting/mdroutingquery']">{{vari[0].ROUTING}}</a>
         </li>
     </ul>
 </div>
@@ -70,9 +70,9 @@
             (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}">{{vari[0].ROUTE_REVISION}}</label>
-            <input id='mdRouting2' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].AUDIT_TRAIL_REVISION}}">{{vari[0].AUDIT_TRAIL_REVISION}}</label>
+            <input id='mdRouting2' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.auditTrailRevision" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
@@ -80,9 +80,9 @@
             (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
-            <input id='mdRouting4' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label>
+            <input id='mdRouting4' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routingRevision" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
@@ -91,7 +91,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-5">
+        <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
             <input id='mdRouting6' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
@@ -111,32 +111,38 @@
             <input id='mdRouting9' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
         </div>
+        <div class="col-md-2" style="padding-top: 20px">
+            <input id='hostManagedHeaderCheckbox' type="checkbox"
+            [disabled]="true"
+            [checked]="domain.routingData?.routeCode?.hostManaged === 'T'">
+            <label attr.title="{{vari[0].HOST_MANAGED}}">{{vari[0].HOST_MANAGED}}</label>
+        </div>
     </div>
 </div>
 <div class="Header-drawable-wrapper">
     <div class="row"> 
         <div class="col-md-12">  
             <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingquery"
+                <li id="query" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/masterdata/mdrouting/mdroutingquery']"
                         aria-controls="" role="tab">
                             {{vari[0].QUERY}}
                         </a>
                 </li>
-                <li id="list" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutinglist"
+                <li id="list" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/masterdata/mdrouting/mdroutinglist']"
                         aria-controls="" role="tab">
                             {{vari[0].LIST}}
                         </a>
                 </li>
-                <li id="routing" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingroute"
+                <li id="routing" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/masterdata/mdrouting/mdroutingroute']"
                         aria-controls="" role="tab">
                             {{vari[0].ROUTING}}
                         </a>
                 </li>
-                <li id="stepRelation" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingopstep"
+                <li id="stepRelation" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/masterdata/mdrouting/mdroutingopstep']"
                         aria-controls="" role="tab">
                             {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
@@ -144,7 +150,7 @@
             </ul>
         </div>
     </div>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 
 
@@ -156,7 +162,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdRoutingButton12' type="button" class="btn-sm btn-primary" (click)="genWarnOK()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -186,12 +192,12 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"  uiSrefActive="active" style="max-width:14em">
+                    <li role="presentation" class="active" style="max-width:14em">
                         <a attr.title="{{vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
                             {{vari[0].ROUTE_CODE_HISTORY}}
                         </a>
                     </li>
-                    <li role="presentation"  uiSrefActive="active" style="max-width:14em">
+                    <li role="presentation" style="max-width:14em">
                         <a attr.title="{{vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
                             {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
@@ -273,10 +279,10 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vari[0].OLD_MRP_REVISION }}</label>
+                        <label>{{ vari[0].OLD_ROUTING_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input id='mdRouting13' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                        <input id='mdRouting13' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routingRevision" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="margin-btn-rows">
@@ -308,10 +314,10 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vari[0].NEW_MRP_REVISION }}</label>
+                        <label>{{ vari[0].NEW_ROUTING_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="routingRevision" capitalize="true" maxlength="6" name="none" autocomplete="off" [style.border-color]="showRoutingRevisionRedBorder ? 'red' : ''">
                     </div>
                 </div>
             </div>

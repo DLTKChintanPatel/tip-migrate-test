@@ -2302,7 +2302,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
         sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
-        sql.append(" AND gwoos2.ROUTE_REV  <= (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        sql.append(" AND gwoos2.AUDIT_TRAIL_REVISION  <= (select AUDIT_TRAIL_REVISION from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
         sql.append(" GROUP BY GROUP_ID) \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -3447,7 +3447,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines, BigDecimal totalOrderQtyToAdd) throws Exception {
+    public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines, BigDecimal totalOrderQtyToAdd, String workOrder) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
         try {
@@ -3472,6 +3472,7 @@ public class NonconformanceDAO extends BaseDAO {
             //nonconform.setNcQtyInsp(newCount);
             newCount = nonconform.getNcQtyNc().add(transQty);
             nonconform.setNcQtyNc(newCount);
+            nonconform.setWorkOrder(workOrder);
             session.update(nonconform);
 
             NonconformHist ncHist = new NonconformHist();

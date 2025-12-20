@@ -198,7 +198,6 @@ function setUpDocumentStateManager() {
     };
 }
 
-
 function setUpPageStateManager() {
     var mgr = $axure.prototype.pageStateManager = {};
 

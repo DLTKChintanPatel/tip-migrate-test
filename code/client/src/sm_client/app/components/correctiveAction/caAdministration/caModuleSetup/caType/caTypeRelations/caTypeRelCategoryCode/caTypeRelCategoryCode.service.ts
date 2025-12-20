@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
@@ -41,8 +41,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'caTypeRelCategoryCodeGrid2',

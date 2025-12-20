@@ -1,4 +1,4 @@
-import { TipAttachmentModuleType } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentModuleType } from "../../../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export interface ApplyDMTemplateRequestDTO{
     moduleType?: TipAttachmentModuleType;

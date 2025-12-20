@@ -1,24 +1,27 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { RiFaiList } from "./riFaiList.component";
-import { riFaiListState } from "./riFaiList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-      FormsModule,
-      CommonModule,
-      GridModule,
-      UIRouterModule.forChild({
-          states: [
-            riFaiListState
-          ]
-        }),
+        FormsModule,
+        CommonModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ RiFaiList ],
-  })
-  class RiFaiListModule { }
-  
-  export { RiFaiListModule };
+})
+export class RifailistModule {}

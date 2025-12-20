@@ -1,33 +1,43 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from "hlog";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { Router } from '@angular/router';
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsPartNumberRelationService} from "./eventsPartNumberRelation.service";
 import {EventsDomain} from "../events.domain";
 import {
     PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
-import {EventPartNumberRelDTO} from "../../../../common/dataservice/dto/eventPartNumberRelDTO.model";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
+import {EventPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/eventPartNumberRelDTO.model";
 import {
     SaveUpdateEventPartNumberRelRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
-import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
 import {
     GetEventPartNumberRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
+import {TipTrueFalseValueDirective} from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 @Component({
     selector: 'events-part-number-relation',
-    templateUrl: './eventsPartNumberRelation.html'
-})
+    templateUrl: './eventsPartNumberRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        TipTrueFalseValueDirective
+    ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
     eventsPartNumberRelationService: EventsPartNumberRelationService;
@@ -57,8 +67,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(eventsPartNumberRelationService: EventsPartNumberRelationService, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsPartNumberRelation", eventsDomain, tipSharedService);
+    constructor(eventsPartNumberRelationService: EventsPartNumberRelationService, eventsDomain: EventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("eventsPartNumberRelation", eventsDomain, tipSharedService, router);
         this.eventsPartNumberRelationService = eventsPartNumberRelationService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -75,7 +85,6 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
 
         this.eventPartNumberRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER;
         this.eventPartNumberRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME;
-
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.isDataModified = false;
@@ -249,7 +258,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -268,7 +277,6 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     getEventsPartNumberRelationGridSetting() {
         return this.eventsPartNumberRelationGridSetting;
     }
-
 
     manageScreenAccess(): void {
         this.isScreenReadOnly = false;
@@ -319,11 +327,11 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

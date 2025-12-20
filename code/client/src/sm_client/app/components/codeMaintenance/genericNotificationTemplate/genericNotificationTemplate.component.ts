@@ -1,7 +1,11 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GNotificationTemplate } from "src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model";
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
@@ -26,7 +30,13 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
 
 @Component({
 	selector: 'generic-notification-template',
-	templateUrl: './genericNotificationTemplate.html'
+	templateUrl: './genericNotificationTemplate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule
+    ]
 })
 export class GenericNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy  {
 
@@ -51,8 +61,8 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     @ViewChild("editTemplateModal", { static: false }) editTemplateModal: ElementRef;
     @ViewChild("intertFieldModal", { static: false }) insertFieldModal: ElementRef;
 
-    constructor(angularDataService: AngularDataService,private genericNotificationTemplateService: GenericNotificationTemplateService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('genericNotificationTemplate', angularDataService, uiRouter, null, tipSharedService);
+    constructor(angularDataService: AngularDataService,private genericNotificationTemplateService: GenericNotificationTemplateService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('genericNotificationTemplate', angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -248,7 +258,6 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.editorOptions = editorConfig;
         setHtmlConfigToComponent(this.templateEditor, editorConfig);
     }
-
 
     subjectFocused() {
         this.currentFocusElement = ELEMENT_TYPE.SUBJECT;

@@ -1,4 +1,4 @@
-import { TipBooleanType, TipRStatus } from "src/sm_client/app/types/tipBasicTypes";
+import { TipBooleanType, TipRStatus } from "../../../types/tipBasicTypes";
 
 export interface GPlanningApprovalType {
     gPlanningApprovalTypePk?: number;

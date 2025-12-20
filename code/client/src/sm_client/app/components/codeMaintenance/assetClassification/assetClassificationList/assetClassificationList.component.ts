@@ -1,9 +1,10 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetClassificationListService } from './assetClassificationList.service';
 import {AssetClassificationDomain, AssetClassificationDomainEventTypes} from '../assetClassification.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -11,11 +12,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
-
 @Component({
 	selector: 'asset-classification-list',
-	templateUrl: './assetClassificationList.html'
-  })
+	templateUrl: './assetClassificationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class AssetClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetClassificationListService: AssetClassificationListService;
     domain: AssetClassificationDomain;
@@ -26,8 +30,8 @@ export class AssetClassificationList extends BaseComponentController implements 
 
     constructor(assetClassificationListService: AssetClassificationListService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassificationList", angularDataService, uiRouter, assetClassificationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetClassificationList", angularDataService, navigationService, assetClassificationDomain, tipSharedService, router);
 
         this.assetClassificationListService = assetClassificationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;

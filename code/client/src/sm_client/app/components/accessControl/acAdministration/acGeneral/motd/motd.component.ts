@@ -1,4 +1,7 @@
 import { MotdService } from './motd.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -6,21 +9,28 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { MotdCommonController } from './motdCommon.controller';
 import { MotdDomain, ExtendedGMotd } from './motd.domain';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'motd',
     templateUrl: './motd.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceTabsComponent
+    ],
+
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     motdService: MotdService;
 
-    constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super('motd', motdDomain, tipSharedService);
+    constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+        super('motd', motdDomain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = motdDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -112,7 +122,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
         this.domain.hideCheckAllBtn = false;
         this.recordIsEdited();
-        this.uiRouter.stateService.go("app.motd.motddetail", {},{"reload": "app.motd.motddetail"});
+        this.navigate(['/app/motd/motddetail']);
     }
 
     canSaveOrCancel() {
@@ -163,8 +173,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
-        this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {},
-                     {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.navigate([this.tipSharedService.stateInfoService.getCurrentState()]);
     }
 
     saveChanges() {

@@ -1,8 +1,10 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import dxDataGrid from "devextreme/ui/data_grid";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -14,7 +16,13 @@ import { PlanningApprovalTypeListService } from "./planningApprovalTypeList.serv
 
 @Component({
 	selector: "planning-approval-list",
-	templateUrl: "./planningApprovalTypeList.html"
+	templateUrl: "./planningApprovalTypeList.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit  {
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -24,10 +32,9 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 	planningApprovalTypeGridDataSource: TipGridDataSource<GPlanningApprovalType>;
 	planningApprovalTypeGridConfig: TipGridConfig<GPlanningApprovalType>;
 
-    constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService,
-        planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("planningApprovalTypeList", uiRouter, planningApprovalTypeDomain, tipSharedService);
+    constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+        navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningApprovalTypeList", navigationService, planningApprovalTypeDomain, tipSharedService, router);
         this.planningApprovalTypeGridContainer =  this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
         this.planningApprovalTypeGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
         this.angularDataService = tipSharedService.angularDataService;
@@ -99,7 +106,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
                 this.updateFocusedRow(e.data);
 
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypeformview');
+                    this.navToFormViewTab();
                 }
             }
         };

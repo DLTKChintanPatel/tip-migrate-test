@@ -1,14 +1,14 @@
-// LINT_TAG 324AFFF3ADA69358B5AAB62511D47EE37799227962A1D5F9DAC9F05E4ED72D72
 'use strict';
 import { Injectable } from '@angular/core';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
-import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { CaTypeHist } from '../../../../../common/dataservice/domain/caTypeHist.model';
-import { CaType } from '../../../../../common/dataservice/domain/caType.model';
+import { CaTypeHist } from 'src/sm_client/app/common/dataservice/domain/caTypeHist.model';
+import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import DataSource from 'devextreme/data/data_source';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaTypeDomainEventTypes = 
     'CA_TYPE_RECORD_CHANGED' |
@@ -169,6 +169,5 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-
 
 }

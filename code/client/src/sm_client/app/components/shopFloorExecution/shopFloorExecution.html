@@ -177,8 +177,8 @@
                     <p class="col-sm-4">{{vari[0].DATE_COMPLETE_SCHED}}:
                         <span class="blue-text">{{dateCompletionScheduled}}</span>
                     </p>
-                    <p class="col-sm-4">{{vari[0].ROUTE_REVISION}}:
-                        <span class="blue-text">{{routeRevision}}</span>
+                    <p class="col-sm-4">{{vari[0].AUDIT_TRAIL_REVISION}}:
+                        <span class="blue-text">{{auditTrailRevision}}</span>
                     </p>
                     <p class="col-sm-4">{{vari[0].HIGHEST_CHANGE_EVENT}}:
                         <span class="blue-text">{{highestChangeEvent}}</span>
@@ -199,19 +199,20 @@
                     <p class="col-sm-4">{{vari[0].PART_NUM_DESC}}:
                         <span class="blue-text">{{partNumberDesc}}</span>
                     </p>
-                    <p class="col-sm-4">{{vari[0].MRP_REVISION}}:
-                        <span class="blue-text">{{mrpRevision}}</span>
+                    <!-- TFS-2434522 / TFS-2506384: Changed from mrpRevision to routingRevision -->
+                    <p class="col-sm-4">{{vari[0].ROUTING_REVISION}}:
+                        <span class="blue-text">{{routingRevision}}</span>
                     </p>
                 </div>
             </div>
             <div class="col-sm-3">
                 <div class="row">
                     <p class="col-sm-12">
-                        <button id='shopFloorExecutionButton9' 
-                            class="btn btn-primary btn-md pull-right" 
-                            [hidden]="isOrderCloseVerificationButtonHidden()" 
-                            [disabled]="checkWorkOrderStatusNotOpen(domain.selectedWorkOrderData.workOrderStatus)" 
-                            (click)="orderCloseValidation()" 
+                        <button id='shopFloorExecutionButton9'
+                            class="btn btn-primary btn-md pull-right"
+                            [hidden]="isOrderCloseVerificationButtonHidden()"
+                            [disabled]="checkWorkOrderStatusNotOpen(domain.selectedWorkOrderData.workOrderStatus)"
+                            (click)="orderCloseValidation()"
                             type="button" name="button" attr.title="{{vari[0].ORDER_CLOSE_VERIFICATION}}"
                         >{{vari[0].ORDER_CLOSE_VERIFICATION}}</button>
                     </p>
@@ -227,20 +228,20 @@
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="sfeListing" role="presentation" uiSrefActive="active" style="max-width:6em">
-                <a id="sfe_list" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfelist"
+            <li id="sfeListing" role="presentation" routerLinkActive="active" style="max-width:6em">
+                <a id="sfe_list" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfelist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="sfeOperations" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="operations" attr.title="{{vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeoperations"
+            <li id="sfeOperations" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="operations" attr.title="{{vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeoperations']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_OPERATIONS}}
                     </a>
             </li>
-            <li id="sfeInstructions" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="instructions" attr.title="{{vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeinstructions"
+            <li id="sfeInstructions" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="instructions" attr.title="{{vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeinstructions']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_INSTRUCTIONS}}
                     </a>
@@ -251,43 +252,43 @@
                         {{vari[0].SFE_OPERATION_NOTES}}
                     </a>
             </li> -->
-            <li id="sfeTestInspect" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess">
-                <span uiSref="app.shopfloorexecution.sfetestinspect" style="display: none"></span>
-                <a id="testInspect" attr.title="{{vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
+            <li id="sfeTestInspect" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess">
+                <span [routerLink]="['/app/shopfloorexecution/sfetestinspect']" style="display: none"></span>
+                <a id="testInspect" attr.title="{{vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetestinspect/sfetestinspectlist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_TEST_INSPECTION}}
                     </a>
             </li>
-            <li id="sfeIPInspect" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'I' && sfeIPAccess">
-                <span uiSref="app.shopfloorexecution.sfeipinspect" style="display: none"></span>
-                <a id="ipInspect" attr.title="{{vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
+            <li id="sfeIPInspect" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'I' && sfeIPAccess">
+                <span [routerLink]="['/app/shopfloorexecution/sfeipinspect']" style="display: none"></span>
+                <a id="ipInspect" attr.title="{{vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_IP_INSPECTION}}
                     </a>
             </li>
-            <li id="sfeNonconformance" role="presentation" uiSrefActive="active" style="max-width:19em"  *ngIf="sfeNCAccess && sfePwadmin?.allowViewNonconformTab === 'T'">
-                <span uiSref="app.shopfloorexecution.sfenonconformance" style="display: none"></span>
-                <a id="sfe_nonconformance" attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfenonconformance.sfenclist"
+            <li id="sfeNonconformance" role="presentation" routerLinkActive="active" style="max-width:19em"  *ngIf="sfeNCAccess && sfePwadmin?.allowViewNonconformTab === 'T'">
+                <span [routerLink]="['/app/shopfloorexecution/sfenonconformance']" style="display: none"></span>
+                <a id="sfe_nonconformance" attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfenonconformance/sfenclist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].NONCONFORMANCE}}
                     </a>
             </li>
-            <li id="sfetransactions" role="presentation" uiSrefActive="active" style="max-width:19em">
-                <span uiSref="app.shopfloorexecution.sfetransactions" style="display: none"></span>
-                <a id="sfe_transactions" (click)="showFirstPane()" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
+            <li id="sfetransactions" role="presentation" routerLinkActive="active" style="max-width:19em">
+                <span [routerLink]="['/app/shopfloorexecution/sfetransactions']" style="display: none"></span>
+                <a id="sfe_transactions" (click)="showFirstPane()" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].TRANSACTIONS}}
                     </a>
             </li>
-            <li id="sfeOrderStatus" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined">
-                <a id="orderStatus" attr.title="{{vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeorderstatus"
+            <li id="sfeOrderStatus" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined">
+                <a id="orderStatus" attr.title="{{vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeorderstatus']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].ORDER_STATUS}}
                     </a>
             </li>
-            <li id="sfeTraceableConfig" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess">
-                <span uiSref="app.shopfloorexecution.sfetraceableconfiguration" style="display: none"></span>
-                <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist" [uiParams]="{accessType: domain.sfeViewOnly ? 'V' : 'E'}"
+            <li id="sfeTraceableConfig" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess">
+                <span [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration']" style="display: none"></span>
+                <a id="traceableConfig" (click)="navigateToSfeTcListWithState()" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CONFIGURATION}}
                 </a>
@@ -302,13 +303,13 @@
         <!-- <div class="col-md-1 col-sm-1">
         </div> -->
         <div class="col-md-12 col-sm-12 col-xs-12">
-                <button id='shopFloorExecutionButton10' class="btn btn-md btn-sm btn-primary" (click)="sideBar()" [disabled]="domain.originalOperationGridData.length < 1 || tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfeoperations' || tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [hidden]=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+                <button id='shopFloorExecutionButton10' class="btn btn-md btn-sm btn-primary" (click)="sideBar()" [disabled]="domain.originalOperationGridData.length < 1 || tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfeoperations' || tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [hidden]=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
 
             <i class="tasks"></i>
-            <button id='shopFloorExecutionButton11' style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="First" (click)="moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='shopFloorExecutionButton12' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='shopFloorExecutionButton13' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Next" (click)="moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='shopFloorExecutionButton14' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Last" (click)="moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='shopFloorExecutionButton11' style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="First" (click)="moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='shopFloorExecutionButton12' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='shopFloorExecutionButton13' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Next" (click)="moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='shopFloorExecutionButton14' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Last" (click)="moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_ALL }}</button>
             <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated || domain.isMultipleOperationStepSelected" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_PARTIAL }}</button>
             <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="shopData()"> {{ vari[0].SHOP_DATA }}</button>
@@ -355,7 +356,7 @@
                 </div>
             </as-split-area>
             <as-split-area  minSize="10" [size]="domain.secondPaneSize" [order]="2"  [visible]="domain.secondPaneVisible">
-                <ui-view></ui-view>
+                <router-outlet></router-outlet>
             </as-split-area>
         </as-split>
     </div>
@@ -1473,9 +1474,9 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='shopFloorExecutionButton90' type="button" class="btn btn-sm btn-default" data-dismiss="modal" 
+                    <button id='shopFloorExecutionButton90' type="button" class="btn btn-sm btn-default" data-dismiss="modal"
                         (click)="!isFromPartialBatchComplete && serialNumberCompletionModalClickCancel()">{{vari[0].CANCEL}}</button>
-                    <button id='shopFloorExecutionButton91' type="button" [disabled]="!domain.assignedSerialNumbers || domain.assignedSerialNumbers.length < 1" 
+                    <button id='shopFloorExecutionButton91' type="button" [disabled]="!domain.assignedSerialNumbers || domain.assignedSerialNumbers.length < 1"
                         class="btn btn-sm btn-primary" data-dismiss="modal" (click)="!isFromPartialBatchComplete && callAllocateSerialNumbers()">{{vari[0].OK}}</button>
                 </div>
             </div>
@@ -2159,7 +2160,7 @@
                                 <div class="col-md-12 col-sm-12">
                                     <div class="equal-margin has-feedback">
                                         <label>{{vari[0].ROUTING_TEMPLATE_USED}}</label>
-                                        <input id='shopFloorExecution49' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.woRoutingTemplate" readonly/>
+                                        <input id='shopFloorExecution49' type="text" maxlength="20" class="form-control input-sm" [value]="domain.selectedWorkOrderData.workOrderTemplateUsed" readonly/>
                                     </div>
                                 </div>
                             </div>
@@ -2697,8 +2698,8 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate" 
-                                    class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" 
+                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate"
+                                    class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off"
                                     (ngModelChange)="updateTransactMaterialModalTransactionQuantity($event)"/>
                                 </div>
                             </div>
@@ -2752,7 +2753,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Inventory ItemNumber Prompt -->
     <div class="modal" id="inventoryItemNumberPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -2982,15 +2983,15 @@
                         <div class = "row">
                             <div class = "col-md-6">
                                 <div class="col-md-6">
-                                    <button id='shopFloorExecutionButton248' type="button" class="btn btn-primary" style="margin-top: 20px;" 
-                                        [disabled]="!domain.workOrderSerializable || !domain.currentSelectedBatch?.batchNumber" 
+                                    <button id='shopFloorExecutionButton248' type="button" class="btn btn-primary" style="margin-top: 20px;"
+                                        [disabled]="!domain.workOrderSerializable || !domain.currentSelectedBatch?.batchNumber"
                                         (click)="openSelectSerialModal(null, true, true)">
                                         {{vari[0].SERIAL_NUMBERS}}
                                     </button>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
-                                    <input type="text" id="label" class="form-control" name="none" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly 
+                                    <input type="text" id="label" class="form-control" name="none" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly
                                         (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
                                 </div>
                             </div>
@@ -3481,7 +3482,7 @@
                                 <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">
                                     {{vari[0].OPERATION_CODE}}
                                 </label>
-                                <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" maxlength="15" capitalize="true" name="none" autocomplete="off" 
+                                <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" maxlength="15" capitalize="true" name="none" autocomplete="off"
                                     [disabled]="disableOpCodeSerializedGroupCreateRow()" [(ngModel)]="domain.opCodeForGroup"
                                     (blur)="validateOpCodeForGroupManagementCreation(domain.opCodeForGroup)" (keydown)="serializedGroupCreateOpCodeBarCodeEvent($event)">
                                 <span (click)="openOperationFind(true)" [hidden]="disableOpCodeSerializedGroupCreateRow()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -3881,7 +3882,7 @@
 
     <!-- Work Order Find Form -->
     <tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)" (onOkClickedMultiple)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-    
+
     <tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
     <tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
     <!-- Part Number Find Form -->

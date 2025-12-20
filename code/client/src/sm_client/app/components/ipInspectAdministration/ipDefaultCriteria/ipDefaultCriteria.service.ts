@@ -6,9 +6,6 @@ import { GetDefaultCritRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { IpUpdateDefaultCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipUpdateDefaultCritRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
-
-
-
 @Injectable({
     providedIn: 'root'
 })
@@ -51,6 +48,5 @@ export class IpDefaultCriteriaService {
             map(response => response.body)
         );
     }
-
 
 }

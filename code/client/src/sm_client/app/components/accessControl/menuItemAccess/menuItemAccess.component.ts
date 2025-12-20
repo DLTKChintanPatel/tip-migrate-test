@@ -1,27 +1,30 @@
-// LINT_TAG BA9E343D44D0650C8B641AF02D28C04380FB0DD1A1AD0D0698CB040EB782A429
+import { Router, RouterModule } from '@angular/router';
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MenuItemAccessService } from './menuItemAccess.service';
 import { MenuItemAccessDomain } from './menuItemAccess.domain';
-import { UIRouter } from '@uirouter/core';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 
 @Component({
 	selector: 'menu-item-access',
-    templateUrl: './menuItemAccess.html'
+    templateUrl: './menuItemAccess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
-    uiRouter: UIRouter;
-    constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 
-        public tipSharedService: TipSharedService) {
-        super("menuItemAccess", domain, tipSharedService);
+    constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super("menuItemAccess", domain, tipSharedService, router);
         
         this.menuItemAccessService = menuItemAccessService;
-        this.uiRouter = tipSharedService.uiRouter;
         
     }
 
@@ -38,7 +41,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.accesscontrol.menuitemaccess")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/accesscontrol/menuitemaccess")) {
             this.domain.clear();
         }
         this.activate();
@@ -113,13 +116,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+                this.navigate(['/app/accesscontrol/menuitemaccess/securitygrouplist']);
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
+                this.navigate(['/app/accesscontrol/menuitemaccess/menuitemaccessdetails']);
             }
         }
     }
@@ -205,8 +208,20 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         }
     }
 
+    isFirstRecordDisabled(): boolean {
+        return !this.domain.currentSecurityGroupGridResults ||
+               this.domain.currentSecurityGroupGridResults.length <= 1 ||
+               this.domain.currentRecordIndex === 0;
+    }
+
+    isLastRecordDisabled(): boolean {
+        return !this.domain.currentSecurityGroupGridResults ||
+               this.domain.currentSecurityGroupGridResults.length <= 1 ||
+               this.domain.currentRecordIndex === this.domain.currentSecurityGroupGridResults.length - 1;
+    }
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             // case "messageHandler":
@@ -214,14 +229,14 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             //     doLogout = false;
             //     break;
             case "stateChange":
-                if (transitionInfo.goingToState.includes("menuitemaccessdetails") && !this.domain.currentSelectedModule) {
+                if (transitionInfo.goingToState.includes("/menuitemaccessdetails") && !this.domain.currentSelectedModule) {
                     return false;
                 }
-                if (transitionInfo.goingToState.includes("securitygrouplist") && this.domain.accessTypeChanged) {
+                if (transitionInfo.goingToState.includes("/securitygrouplist") && this.domain.accessTypeChanged) {
                     return false;
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 
                 break;
             case "unloadHandler": {
@@ -239,4 +254,4 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
     downloadReportClicked() {
         this.domain.dispatchEvent('DOWNLOAD_REPORT_CLICKED');
     }
-}
+}// Missing CommonModule export

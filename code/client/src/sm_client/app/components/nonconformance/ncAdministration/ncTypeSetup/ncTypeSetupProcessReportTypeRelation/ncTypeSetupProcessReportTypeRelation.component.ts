@@ -3,7 +3,10 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupProcessReportTypeRelationService } from './ncTypeSetupProcessReportTypeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -20,7 +23,13 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'nc-type-setup-process-report-type-relation',
-    templateUrl: './ncTypeSetupProcessReportTypeRelation.html'
+    templateUrl: './ncTypeSetupProcessReportTypeRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],
 })
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {
@@ -42,8 +51,8 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     @ViewChild("ncTypeSetupProcessReportTypeRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: NcTypeSetupProcessReportTypeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        public ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupProcessReportTypeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        public ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
+        super("ncTypeSetupProcessReportTypeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }

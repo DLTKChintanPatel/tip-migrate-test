@@ -1,23 +1,27 @@
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryToDefectRelationListService } from './factoryToDefectRelationList.service';
 import {FactoryToDefectRelationDomain, FactoryToDefectRelationDomainEventTypes} from '../factoryToDefectRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-
 @Component({
 	selector: 'factory-to-defect-relation-list',
-	templateUrl: './factoryToDefectRelationList.html'
-  })
+	templateUrl: './factoryToDefectRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     factoryToDefectRelationListService: FactoryToDefectRelationListService;
     domain: FactoryToDefectRelationDomain;
@@ -30,10 +34,9 @@ export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonCo
 
     constructor(factoryToDefectRelationListService: FactoryToDefectRelationListService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService, router: Router) {
         super("factoryToDefectRelationList", factoryToDefectRelationService, angularDataService, messageDialogBoxService,
-            uiRouter, factoryToDefectRelationDomain, tipSharedService);
-
+            navigationService, factoryToDefectRelationDomain, tipSharedService, router);
 
         this.factoryToDefectRelationListService = factoryToDefectRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -1,18 +1,30 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {GtLocationRequestDTO} from "../../../../common/dataservice/dto/gtLocationRequestDTO.model";
+import {GtLocationRequestDTO} from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {ToolTypeFindFormComponent} from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component";
+import {ToolTypeFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component";
 import {
     StockRoomFindFormComponent
-} from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
-import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLocationResponseDTO.model';
+} from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
+import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'imsetup-activation',
-    templateUrl: './activation.html'
+    templateUrl: './activation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        StockRoomFindFormComponent,
+        ToolTypeFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
     domain: ImSetupDomain;
@@ -29,9 +41,8 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
         this.stockRoomFindForm.componentSetter(e);
     }
 
-
-    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super("activation", imSetupDomain, tipSharedService);
+    constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("activation", imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
     }
 

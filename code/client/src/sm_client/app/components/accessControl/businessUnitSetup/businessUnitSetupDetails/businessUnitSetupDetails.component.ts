@@ -1,17 +1,20 @@
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from "devextreme-angular";
+import * as lodash from 'lodash';
 import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
-import $log from 'hlog';
 import { DomSanitizer } from "@angular/platform-browser";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
@@ -21,6 +24,14 @@ var inputElem = null;
 @Component({
     selector: 'business-unit-setup-details',
     templateUrl: './businessUnitSetupDetails.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -35,8 +46,8 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
 
     constructor(private businessUnitSetupDetailsService: BusinessUnitSetupDetailsService, public domain: 
         BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService,
-        public domSanitizer: DomSanitizer) {
-        super("businessUnitSetupDetails", domain, tipSharedService,businessUnitSetupService);
+        public domSanitizer: DomSanitizer, router: Router) {
+        super("businessUnitSetupDetails", domain, tipSharedService,businessUnitSetupService, router);
     }
 
     ngOnInit(): void {
@@ -81,7 +92,6 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         this.loadAllTimeZoneList();
       
     }
-
 
     initAttachmentBars (): void {
         this.homeScreenCommentsAttachSettings = {
@@ -294,11 +304,11 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -312,4 +322,4 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         }
         return true;
     }
-}
+}// Missing CommonModule export

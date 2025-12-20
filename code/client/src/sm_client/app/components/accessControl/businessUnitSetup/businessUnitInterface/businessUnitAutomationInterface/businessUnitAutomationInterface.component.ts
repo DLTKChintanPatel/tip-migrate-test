@@ -1,15 +1,23 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitAutomationInterfaceService } from "./businessUnitAutomationInterface.service";
 
-
-
 @Component({
     selector: 'business-unit-automation-interface',
     templateUrl: './businessUnitAutomationInterface.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    
@@ -17,9 +25,9 @@ export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupC
 
     constructor(private businessUnitAutomationInterfaceService: BusinessUnitAutomationInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitAutomationInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitAutomationInterface", domain, tipSharedService, businessUnitSetupService, router);
     }
     ngOnInit(): void {
        super.onInit();
@@ -34,7 +42,6 @@ export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupC
             this.loadData();
         } );
 
-       
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -64,4 +71,4 @@ export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupC
             this.domain.currentBuRecord.autoProcessSupplierApproved = "F";
         }
     }
-}
+}// Missing CommonModule export

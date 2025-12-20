@@ -1,26 +1,38 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { SnParamsCodeUsage } from "./snParamsCodeUsage.component";
-import { snParamsCodeUsageState } from "./snParamsCodeUsage.state";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
+// MIGRATION: SnParamsCodeUsage is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            snParamsCodeUsageState
-        ]
-      })
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+        // MIGRATION: SnParamsCodeUsage is now standalone and loaded via routes
+        // SnParamsCodeUsage removed from imports
     ],
-    declarations: [ SnParamsCodeUsage ],
-  })
-  class SnParamsCodeUsageModule { }
-  
-  export { SnParamsCodeUsageModule };
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
+})
+export class SnparamscodeusageModule {}

@@ -1,15 +1,16 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedChildDocumentService } from './dmAssociatedChildDocument.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { DmChildDocsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/DmChildDocsResponseDTO.model';
+import { DmChildDocsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/dmChildDocsResponseDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,11 +28,22 @@ import { copyProperties, isNullOrUndefined } from 'src/sm_client/app/utils/objec
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-associated-child-document',
-    templateUrl: './dmAssociatedChildDocument.html'
-})
+    templateUrl: './dmAssociatedChildDocument.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DmNumberFindFormComponent,
+        TipAuditTrailComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
+    ],})
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {
 
@@ -62,9 +74,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.auditTrailComponent.componentSetter(element);
     }
 
-    constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain,
-        DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService);
+    constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain, DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+        super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
     }
@@ -114,7 +125,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     selectedRecordChanged(): void {
-        this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         this.updateParentDocument();
     }
 
@@ -159,18 +170,18 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         };
         this.dmProcessService.documentProcessToNextStatus(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmapprovals");
+                        this.navigate(['/app/documentmanagement/dmprocess/dmapprovals'], {});
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigate(['/app/documentmanagement/dmprocess/dmrelease'], {});
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigate(['/app/documentmanagement/dmprocess/dmrelease'], {});
                     }
                 }
             });
@@ -197,7 +208,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
                 e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
                     e.key.childTitile = docTitle;
@@ -295,7 +306,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
             if (selectedRecord.childDmsn) {
                 this.tipSharedService.angularDataService.saveOrUpdateDmChildDocument(params).subscribe(data => {
-                    $log.info("saveOrUpdateDmChildDocument: ", data);
+                    // TODO: Fix hlog usage - $log.info("saveOrUpdateDmChildDocument: ", data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -353,7 +364,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -368,7 +379,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -376,8 +387,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 break;
@@ -441,7 +452,6 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         });
     }
 
-    
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {

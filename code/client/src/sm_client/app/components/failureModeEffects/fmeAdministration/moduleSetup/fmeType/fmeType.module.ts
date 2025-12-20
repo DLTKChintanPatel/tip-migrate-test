@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from '@uirouter/angular';
-import { fmeTypeState } from './fmeType.state';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FmeTypeListModule } from "./fmeTypeList/fmeTypeList.module";
 import { FmeTypeComponent } from './fmeType.component';
 import { FmeTypeActivationModule } from "./fmeTypeActivation/fmeTypeActivation.module";
@@ -11,16 +14,13 @@ import { FmeTypeValidationModule } from "./fmeTypeValidation/fmeTypeValidation.m
 import { FmeTypeVoidRevisionReassignmentModule } from "./fmeTypeVoidRevisionReassignment/fmeTypeVoidRevisionReassignment.module";
 import { FmeTypeNotificationsModule } from "./fmeTypeNotifications/fmeTypeNotifications.module";
 import { FmeTypeRelationsModule } from "./fmeTypeRelations/fmeTypeRelations.module";
-import { FmeTypeUiConfigModule } from "./fmeTypeUiConfig/fmeTypeUiConfig.module";
+import { FmeTypeUiConfigModule } from './fmeTypeUiConfig/fmeTypeUiConfig.module';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                fmeTypeState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         FmeTypeListModule,
         FmeTypeActivationModule,
         FmeTypeCommentsModule,
@@ -29,9 +29,9 @@ import { FmeTypeUiConfigModule } from "./fmeTypeUiConfig/fmeTypeUiConfig.module"
         FmeTypeVoidRevisionReassignmentModule,
         FmeTypeNotificationsModule,
         FmeTypeRelationsModule,
-        FmeTypeUiConfigModule
+        FmeTypeUiConfigModule,
+        FmeTypeComponent
     ],
-    declarations: [FmeTypeComponent]
 })
 class FmeTypeModule { }
 export { FmeTypeModule };

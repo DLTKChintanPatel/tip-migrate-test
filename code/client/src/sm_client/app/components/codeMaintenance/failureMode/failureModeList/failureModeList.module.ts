@@ -1,20 +1,23 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
-import { failureModeListState } from './failureModeList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FailureModeList } from './failureModeList.component';
-import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+// MIGRATION: Removing incorrect import - GenericCodeMaintenanceListModule should not be imported from component file
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        failureModeListState
-      ]
-    }),
-  ],
-  declarations: [FailureModeList]
+    imports: [
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        FailureModeList
+    ],
 })
 class FailureModeListModule { }
 

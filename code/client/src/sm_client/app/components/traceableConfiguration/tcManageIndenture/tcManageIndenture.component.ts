@@ -1,28 +1,29 @@
-
 'use strict';
-import lodash from 'lodash';
+
+import { Router, RouterModule } from '@angular/router';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
 import { TcManageIndentureCommmonController } from './tcManageIndentureCommmon.controller';
-import { TipTreeListHelper } from '../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
-import { TipTreeListColumn, TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ExtendedTcIndentureGrid, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import dxTreeList, { Column, ContentReadyEvent, RowClickEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import dxTreeList, { Column, ContentReadyEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { TraceableIndenturedListsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedListsRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { IconClickEvent, NodeClickEvent, TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
+import { IconClickEvent, NodeClickEvent, TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ToolbarItemComponent } from 'devextreme/common';
 import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
@@ -35,6 +36,10 @@ import { IpRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/ip
 import { RiRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/riRecMinimalInfoObj.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { TraceableConfigurationReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationReportRequestDTO.model';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 
 export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
@@ -44,7 +49,19 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
 
 @Component({
     selector: 'tc-manage-indenture',
-    templateUrl: './tcManageIndenture.html'
+    templateUrl: './tcManageIndenture.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent,
+        FormsModule,
+        CommonModule,
+        RouterModule,
+        RouterOutlet,
+        DxCheckBoxModule,
+        TipNodeViewComponent,
+        TipConditionFormatComponent,
+        TipDownloadFileComponent
+    ]
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -74,9 +91,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
-    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, 
-        tipSharedService: TipSharedService, public sfeDomain: ShopFloorExecutionDomain) {
-        super('tcManageIndenture', domain, tipSharedService);
+    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain,
+        tipSharedService: TipSharedService, public sfeDomain: ShopFloorExecutionDomain, protected router: Router) {
+        super('tcManageIndenture', domain, tipSharedService, router);
         this.tcManageIndentureTabUrlMap =  new Map();
         this.updateTcManageIndentureTabUrls();
     }
@@ -111,7 +128,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
         this.subscribeToEventQueueService(this.sfeDomain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+                this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']);
             }
         });
 
@@ -134,6 +151,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         }
     }
 
+
     getSnSetup(): void {
         this.tcManageIndentureService.getSnSetup().subscribe(data => {
             if (data.message) {
@@ -142,6 +160,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 this.snSetup = data.snSetup;
             }
         });
+    }
+
+    hasNonconformanceRows(): boolean {
+        return this.tcIndenturedGridList && this.tcIndenturedGridList.some(row => !isNullOrEmpty(row.ncnumber));
     }
 
     getIndenturedList(): void {
@@ -171,7 +193,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     clickOk(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.showEventIntervalSegments = false;
-            this.uiRouter.stateService.go('app.traceableconfiguration.tcdetail');
+            this.navigate(['/app/traceableconfiguration/tcdetail']);
         });
     }
 
@@ -229,7 +251,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getTreeListGridConfig(): TipTreeListConfig<TcIndentureGridDTO> {
         let gridConfig: TipTreeListConfig<TcIndentureGridDTO> = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments);
+        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments, this.hasNonconformanceRows());
         gridConfig.height = 550;
         gridConfig.columnChooser = {
             "enabled":        true,
@@ -251,9 +273,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 if (TipTreeListComponent.treeListDoubleClick(e)) {
                     let params: any = {
                         "ncsn":          e.selectedRowsData[0].ncsn,
-                        "stateToReturn": this.uiRouter.globals.current.name
+                        "stateToReturn": this.navigationService.getCurrentState().name
                     };
-                   this.uiRouter.stateService.go('app.nonconformance.ncidentification', params);
+                   this.navigate(['/app/nonconformance/ncidentification'], params);
                 }
             }
         };
@@ -444,13 +466,13 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     });
                 }
             });
-            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true);
+            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true, this.hasNonconformanceRows());
             this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...newTcIndenturedGridList);
             gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
             columns = columns.filter(column => column);
             treeList.option('columns', columns as Column[]);
         } else {
-            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false) as Column[]);
+            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false, this.hasNonconformanceRows()) as Column[]);
         }
         treeList.refresh();
         treeList.endUpdate();
@@ -620,7 +642,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "lowerLevelCustomElementIds":         this.domain.lowerLevelCustomElementIds,
             "upperLevelCustomElementIds":         this.domain.upperLevelCustomElementIds,
             "includeWoTravelerReport":            this.doesUserHaveSfeLicense(),
-            "printRelatedAttachments":            this.printRelatedAttachments,   
+            "printRelatedAttachments":            this.printRelatedAttachments,
             "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);
@@ -706,11 +728,22 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     updateTcManageIndentureTabUrls(fromSfe: boolean = false): void {
-        this.tcManageIndentureTabUrlMap.set("tcManageIndConfig", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndRouting", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturerouting" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndIp", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureip" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureip");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndNc", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturenc" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturenc");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndRi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureri" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureri");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndTi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureti");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndConfig", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureconfig" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureconfig");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndRouting", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindenturerouting" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindenturerouting");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndIp", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureip" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureip");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndNc", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindenturenc" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindenturenc");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndRi", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureri" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureri");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndTi", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureti" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureti");
+    }
+
+    navigateToTab(tabKey: string): void {
+        const stateUrl = this.tcManageIndentureTabUrlMap.get(tabKey);
+        if (stateUrl) {
+            this.navigate([stateUrl]);
+        }
+    }
+
+    navigateToEventHistory(): void {
+        this.navigate(['/app/traceableconfiguration/tcmanageindenture/tcmanageindentureeventhistory']);
     }
 }

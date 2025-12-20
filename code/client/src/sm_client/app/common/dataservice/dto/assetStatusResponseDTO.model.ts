@@ -1,6 +1,5 @@
 import { BaseDTO } from './baseDTO.model';
 
-
 export interface AssetStatusResponseDTO extends BaseDTO {
     gtStatusCode?: string;
     statusDesc?: string;

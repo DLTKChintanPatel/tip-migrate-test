@@ -1,31 +1,29 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { CaProcessReportTypeIntroductionModule } from './caProcessReportTypeIntroduction/caProcessReportTypeIntroduction.module';
-import { CaProcessReportTypeListModule } from './caProcessReportTypeList/caProcessReportTypeList.module';
-import { CaProcessReportTypeGeneralModule } from './caProcessReportTypeGeneral/caProcessReportTypeGeneral.module';
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+
+import { CaprocessreporttypelistModule } from './caProcessReportTypeList/caProcessReportTypeList.module';
+import { CaprocessreporttypegeneralModule } from './caProcessReportTypeGeneral/caProcessReportTypeGeneral.module';
 import { CaProcessReportType }  from './caProcessReportType.component';
-import { caProcessReportTypeState } from './caProcessReportType.state';
-import {CaProcessReportTypeBodyAndClosingModule} from "./caProcessReportTypeBodyAndClosing/caProcessReportTypeBodyAndClosing.module";
-import {FormsModule} from "@angular/forms";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+
+import { FormsModule } from '@angular/forms';
+
 @NgModule({
-  imports: [
+    imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caProcessReportTypeState
-      ]
-    }),
-    CaProcessReportTypeIntroductionModule,
-    CaProcessReportTypeListModule,
-    CaProcessReportTypeGeneralModule,
-    CaProcessReportTypeBodyAndClosingModule
-  ],
-  declarations: [ CaProcessReportType ],
-  
+    // MIGRATION: Angular Router will be configured separately
+    RouterModule,
+    CaprocessreporttypelistModule,
+    CaprocessreporttypegeneralModule,
+    CaProcessReportType
+],
 })
-class CaProcessReportTypeModule { }
-
-export { CaProcessReportTypeModule };
+export class CaProcessReportTypeModule { }

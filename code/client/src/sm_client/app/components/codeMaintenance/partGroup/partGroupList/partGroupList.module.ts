@@ -1,20 +1,21 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { partGroupListState } from './partGroupList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { PartGroupList } from './partGroupList.component';
-import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        partGroupListState
-      ]
-    }),
-  ],
-  declarations: [PartGroupList]
+    imports: [
+        GenericCodeMaintenanceListModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        PartGroupList
+    ],
 })
 class PartGroupListModule { }
 

@@ -1,11 +1,11 @@
-// LINT_TAG 69252A926D805E1FB2516004AA93125DE884403BC5FF463741E574EDA74A6E37
 'use strict';
 
 import { Component, Input } from '@angular/core';
-import $log from 'hlog';
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../enums-angular';
@@ -128,7 +128,13 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
 
 @Component({
     selector: 'non-conformance-module',
-    templateUrl: './nonConformanceModule.html'
+    templateUrl: './nonConformanceModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class NonConformanceModuleComponent {
     @Input() lang: any;
@@ -341,6 +347,4 @@ export class NonConformanceModuleComponent {
         this.initializeData();
     }
 }
-
-
 

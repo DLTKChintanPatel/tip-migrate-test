@@ -1,5 +1,8 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeService } from '../../rskType.svc';
@@ -7,10 +10,18 @@ import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { RskTypeEscalationService } from './rskTypeEscalation.svc';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'rsk-type-notifications-escalation',
-	templateUrl: './rskTypeEscalation.html'
+	templateUrl: './rskTypeEscalation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
+    ],
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;
@@ -19,8 +30,8 @@ export class RskTypeEscalationComponent extends RskTypeCommonController implemen
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(public rskTypeEscalationService: RskTypeEscalationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeEscalation", domain, rskTypeService, tipSharedService);
+    constructor(public rskTypeEscalationService: RskTypeEscalationService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeEscalation", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -44,4 +55,4 @@ export class RskTypeEscalationComponent extends RskTypeCommonController implemen
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

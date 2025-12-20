@@ -1,15 +1,16 @@
-import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { NavigationService } from '../../services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog'
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { NotificationService } from "../../common/notification/notification.service";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { showModal } from "../../utils/htmlComponentUtils";
@@ -18,24 +19,24 @@ import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementService } from "./changeManagement.svc";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
-import { ChangeManagementResponseDTO } from "../../common/dataservice/dto/changeManagementResponseDTO.model";
-import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
-import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
-import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { ChangeManagementResponseDTO } from "src/sm_client/app/common/dataservice/dto/changeManagementResponseDTO.model";
+import { ChangeManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeManagementRequestDTO.model";
+import { GenericCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model";
+import { CustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/customDataSaveRequestDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { listNullOrEmpty } from "../../utils/listUtils";
-import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
+import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { ChangeManagementDomain, CmDomainEvents, ExtendedCmRecord } from "./changeManagement.domain";
-import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { CmType } from "../../common/dataservice/domain/cmType.model";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../common/enums-angular";
+import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
+import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "src/sm_client/app/components/common/enums-angular";
 import { map } from "rxjs/operators";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 
@@ -44,7 +45,7 @@ type CmValidationError = {
 }
 export class ChangemanagementCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     isFromUIConfig: boolean;
     focusId: string;
@@ -62,11 +63,10 @@ export class ChangemanagementCommonController extends BaseComponentController {
     dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean;
 
-    constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
@@ -74,6 +74,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.activate();
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("cmsn")) {
             let cmsn = url.searchParams.get("cmsn");
@@ -81,16 +82,16 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.cmsn = Number.parseInt(cmsn);
             }
         } else {
-            this.cmsn = this.uiRouter.globals.params.cmsn;
+            this.cmsn = this.navigationService.getCurrentParams().cmsn;
         }
         this.recordLockIsProcessing = false;
         if(this.name !== 'cmApprovals' && this.name !== 'cmTaskPlan') {
             this.subscribeForRecordLockNotification();
         }
     }
-    
+
     isComingFromDifferentScreen(): boolean {
-        return !this.tipSharedService.stateInfoService.getPreviousState().includes('app.changemanagement');
+        return !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/changemanagement');
     }
 
     isHeaderScreen(): boolean {
@@ -113,25 +114,25 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage : CmDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('app.changemanagement.cmidentification')) {
+        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('/app/changemanagement/cmidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.uiRouter.stateService.go( 'app.changemanagement.cmidentification', stateParams );
+            this.navigate(['/app/changemanagement/cmidentification'], stateParams);
         }
     }
 
     navigateToProcessing(): void {
-        this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
+        this.navigate(['/app/changemanagement/cmprocessing']);
     }
 
     navigateToApproval(): void {
-        this.uiRouter.stateService.go('app.changemanagement.cmapprovals');
+        this.navigate(['/app/changemanagement/cmapprovals']);
     }
 
     navigateToClosure(): void {
-        this.uiRouter.stateService.go('app.changemanagement.cmclosure');
+        this.navigate(['/app/changemanagement/cmclosure']);
     }
 
     showCmTypeModal(): void {
@@ -554,7 +555,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                                 break;
                             default:
                                 break;
-                        } 
+                        }
                     } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
                         this.customElementData[value.elementId] = null;
                         if(value.attachmentSettings) {
@@ -1037,14 +1038,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.unsubscribeCmRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
             this.domain.subscribedRecords.push({
-                cmsn: this.getCurrentRecordSn(), 
+                cmsn: this.getCurrentRecordSn(),
                 scope: this
             });
         }
     }
 
     isGoingToIdentificationToCreate(goingToState: string): boolean {
-        return goingToState.includes( "app.changemanagement.cmidentification") && this.domain.isCmCreating;
+        return goingToState.includes( "/app/changemanagement/cmidentification") && this.domain.isCmCreating;
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
@@ -1067,8 +1068,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup(eventType, transitionInfo);
-                $log.info( "goingtostate=", goingToState );
-                if ( ( this.name == 'cmTaskPlan' || !goingToState.includes( "app.changemanagement" ) || goingToState.includes( "app.changemanagement.cmlist" ) )
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState );
+                if ( ( this.name == 'cmTaskPlan' || !goingToState.includes( "/app/changemanagement" ) || goingToState.includes( "/app/changemanagement/list" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockCm( this.getRecordLockedInCurrentSession() );
                 }
@@ -1096,7 +1097,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
     isEditingRecord(): boolean {
         return (this.domain.isCmCreating || this.domain.isCmUpdating);
     }
-
 
     getReassignInfoForProcess(): any {
         let cmRecord : CmRecord|ExtendedCmRecord = this.domain.getCmRecord();
@@ -1411,7 +1411,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1419,7 +1419,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "cmsn":         this.domain.cmData.cmRecord.cmsn,
         };
-              
+
         this.changeManagementService.getCmData(params)
             .subscribe(data => {
                 if (data.message) {
@@ -1430,5 +1430,25 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
             });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("CM hasUnsavedChanges called - isCmCreating:", this.domain.isCmCreating, "isCmUpdating:", this.domain.isCmUpdating);
+
+        // Check if user is currently creating or updating a CM record
+        if (this.domain.isCmCreating || this.domain.isCmUpdating) {
+            $log.info("CM has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking CM records on confirmed exit");
+        // Unlock the current record if it exists
+        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
+            this.unlockCm(this.getRecordLockedInCurrentSession(), true);
+        }
     }
 }

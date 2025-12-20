@@ -3,9 +3,9 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import { MfgPlanApplyRoutingStepsRequestDTO } from "../../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model";
-import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { MfgPlanApplyRoutingStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { positiveIntegerValidation } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable({
@@ -240,6 +240,42 @@ export class MdManufacturingPlanRoutingOpStepService {
             "dataField":    'goperationHistPk',
             "caption":      lang["PRIMARY_KEY_PK"],
             "allowEditing": false,
+            "dataType":     'number'
+        },
+        // TFS-2093935-JMW-0014.01, 0014.03: Start Date column with red asterisk
+        {
+            "alignment":    'center',
+            "dataField":    'startDate',
+            "dataType":     'date',
+            "caption":      lang["START_DATE"],
+            "format":       'MM/dd/yyyy',
+            "editorOptions": {
+                "type": 'date',
+                "displayFormat": 'MM/dd/yyyy'
+            },
+            "headerCellTemplate": (columnHeader, headerInfo) => {
+                columnHeader.append(`${lang["START_DATE"]} *`);
+                $(columnHeader).addClass("red-color");
+            }
+        },
+        // TFS-2093935-JMW-0014.02, 0014.09: End Date column
+        {
+            "alignment":    'center',
+            "dataField":    'endDate',
+            "dataType":     'date',
+            "caption":      lang["END_DATE"],
+            "format":       'MM/dd/yyyy',
+            "editorOptions": {
+                "type": 'date',
+                "displayFormat": 'MM/dd/yyyy'
+            }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'auditTrailRevision',
+            "caption":      lang["AUDIT_TRAIL_REVISION"],
+            "allowEditing": false,
+            "cssClass":     'readonly',
             "dataType":     'number'
         },
         ];

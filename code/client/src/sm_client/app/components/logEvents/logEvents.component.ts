@@ -1,32 +1,42 @@
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {UIRouter} from "@uirouter/core";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { Router } from '@angular/router';
+import { NavigationService } from '../../services/navigation.service';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
-import {
-    GenericCodeMaintenanceHeaderButtonRowComponent
-} from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import {LogEventsDomain} from "./logEvents.domain";
 import {LogEventsService} from "./logEvents.service";
 import {LogEventsCommonController} from "./logEventsCommon.controller";
-import {LogEventSummaryListRequestDTO} from "../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../common/enums-angular";
-import {TipGridConfig} from "../tipBasicComponents/grid/grid.types";
+import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {makeModalResizableAndDraggable, showModal} from "../../utils/htmlComponentUtils";
-import {EventUpdateRequestDTO} from "../../common/dataservice/dto/eventUpdateRequestDTO.model";
-import {EventListRequestDTO} from "../../common/dataservice/dto/eventListRequestDTO.model";
-import {SnEvent} from "../../common/dataservice/domain/snEvent.model";
-import {GridComponent} from "../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../tipBasicComponents/grid/gridHelper.util";
-import {GetIntervalControlRequestDTO} from "../../common/dataservice/dto/getIntervalControlRequestDTO.model";
-import {GItemMasterIntControl} from "../../common/dataservice/domain/gItemMasterIntControl.model";
-import {EventAuditAtRevisionRequestDTO} from "../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
+import {EventUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventUpdateRequestDTO.model";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
+import {GItemMasterIntControl} from "src/sm_client/app/common/dataservice/domain/gItemMasterIntControl.model";
+import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEvent.components";
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'log-events',
-    templateUrl: './logEvents.html'
+    templateUrl: './logEvents.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceTabsComponent,
+        GridComponent
+    ]
 })
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -35,7 +45,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     angularDataService: AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     intervalControlListGridContainer: string;
     intervalControlListGridGenericName: string;
@@ -56,18 +66,17 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     eventTypeGridHelper: GridHelper;
     eventTypeGridSetting: any;
 
-
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild("eventTypeDataGrid") eventTypeDataGrid: GridComponent;
     @ViewChild("intervalControlDataGrid") intervalControlDataGrid: GridComponent;
     @ViewChild('eventTypeModal', {static: false}) eventTypeModal: ElementRef;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
 
-    constructor(logEventsService: LogEventsService, logEventsDoamin: LogEventsDomain,tipSharedService: TipSharedService) {
-        super("logEvents", logEventsDoamin, tipSharedService);
+    constructor(logEventsService: LogEventsService, logEventsDoamin: LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("logEvents", logEventsDoamin, tipSharedService, router);
         this.logEventsService = logEventsService;
         this.domain = logEventsDoamin;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -122,12 +131,12 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     loadLogEventSummaries() : void {
         let snLogEventSummaryPk = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.snLogEventSummaryPk : null;
         let params : LogEventSummaryListRequestDTO = {
-            "partNumber": this.domain.queryData.partNumber,
-            "serialNumber": this.domain.queryData.serialNumber,
-            "workOrder": this.domain.queryData.workOrder,
-            "eventType": this.domain.queryData.eventType,
-            "segment": this.domain.queryData.segment,
-            "segmentResult": this.domain.queryData.segmentResult,
+            "partNumber": this.domain.userData.partNumber,
+            "serialNumber": this.domain.userData.serialNumber,
+            "workOrder": this.domain.userData.workOrder,
+            "eventType": this.domain.userData.eventType,
+            "segment": this.domain.userData.segment,
+            "segmentResult": this.domain.userData.segmentResult,
             "rStatus": this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };
@@ -446,5 +455,4 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
         });
     }
 }
-
 

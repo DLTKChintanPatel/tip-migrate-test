@@ -1,21 +1,22 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import {fracasListState} from "./fracasList.state";
-import {FracasList} from "./fracasList.component";
-
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State import disabled
+// import {fracasListState} from [state file];
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                fracasListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
-    declarations: [FracasList]
+    declarations: [
+    ],
 })
-class FracasListModule { }
-
-export { FracasListModule };
+export class FracaslistModule {}

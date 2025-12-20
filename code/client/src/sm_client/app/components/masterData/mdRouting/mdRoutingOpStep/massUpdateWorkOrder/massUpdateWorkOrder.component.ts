@@ -1,25 +1,38 @@
-// LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { $injector, UIRouter } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import { SFEInstructionDataResponseDTO } from "../../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SFEInstructionDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "../../../../../utils/htmlComponentUtils";
-import { Enums } from "../../../../common/enums-angular";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../../common/enums-angular";
-import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn, TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { Enums } from "src/sm_client/app/components/common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 let childScope = {};
 let parentScope = {};
 @Component({
     selector: 'sfe-routing-mass-update-work-order',
-    templateUrl: './massUpdateWorkOrder.html'
-  })
+    templateUrl: './massUpdateWorkOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        ValidateNumber
+    ]
+})
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;
     userData: any;
@@ -53,13 +66,13 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     stepOrderNoteText: string;
     newRouteCodeRev: any;
 
-
-    constructor(uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-    
+
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.enums = new Enums();
         this.upperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
         this.lowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
         childScope = this;
@@ -70,7 +83,6 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
     ngOnInit(): void {
     }
-
 
     ngAfterViewInit(): void {
       
@@ -219,7 +231,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     loadWorkOrder() {
         let params = {
             "routeCode":    this.routeCode.routeCode,
-            "routeRev":     this.routeCode.routeRev,
+            "auditTrailRevision":     this.routeCode.auditTrailRevision,
             "routeNumber":  this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
@@ -254,7 +266,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         } else {
             let params = {
                 "workOrder":         this.currentWorkOrder.workOrder,
-                "routeRev":          this.currentWorkOrder.routeRev,
+                "auditTrailRevision":          this.currentWorkOrder.auditTrailRevision,
                 "fromRoutingScreen": true,
                 "businessUnit":      this.userData.businessUnit
             };
@@ -419,19 +431,22 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         }, {
             "alignment":    'center',
             "dataField":    'templateRouteCodeUsed',
-            "caption":      lang["ROUTING_TEMPLATE_USED"],
+            "caption":      lang["TEMPLATE_ROUTE_CODE_USED"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'templateRouteRevUsed',
             "caption":      lang["ROUTE_TEMPLATE_REV"],
             "allowEditing": false
-        }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang["WO_TEMPLATE_REV"],
-            "allowEditing": false
-        }, {
+        },
+        // TFS-2506375: Removed WO_TEMPLATE_REV column from mass update grid per requirements. Field still exists in backend data but should not be displayed to users.
+        // {
+        //     "alignment":    'center',
+        //     "dataField":    'woRoutingTemplateRev',
+        //     "caption":      lang["WO_TEMPLATE_REV"],
+        //     "allowEditing": false
+        // },
+        {
             "alignment":    'center',
             "dataField":    'productGroup',
             "caption":      lang["PRODUCT_GROUP"],
@@ -441,8 +456,8 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "dataField":    'businessUnit',
             "caption":      lang["BUSINESS_UNIT"],
             "allowEditing": false
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -548,8 +563,8 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
             },
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -640,5 +655,4 @@ export function openMassUpdateWorkOrder(pageScope, routeCode, newRouteCodeRev, s
     this.initialize();
     this.refreshDataGrids();
 }
-
 

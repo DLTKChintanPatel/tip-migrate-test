@@ -1,24 +1,36 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChEscalationQueryService } from './chEscalationQuery.service';
 import {ChEscalationDomain} from '../chEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-import { ComplaintFindFormComponent } from '../../../common/findFormAngular/complaintFindForm/complaintFindForm.component';
+import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.component';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'ch-escalation-query',
-	templateUrl: './chEscalationQuery.html'
+	templateUrl: './chEscalationQuery.html',
+    standalone: true,
+    imports: [
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    ComplaintFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
+  ]
   })
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationQueryService: ChEscalationQueryService;
@@ -26,23 +38,22 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     chNumberMRUList: string[];
     toggleBtn: string;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ComplaintFindFormComponent) complaintFindFormComponent: ComplaintFindFormComponent;
 
-
     constructor(chEscalationQueryService: ChEscalationQueryService, angularDataService: AngularDataService, 
-        chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationQuery", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
+        chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chEscalationQuery", angularDataService, navigationService, chEscalationDomain, tipSharedService, router);
         
         this.chEscalationQueryService = chEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = chEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         // this.chNumberMRUList = this.angularDataService.getMRUList("chNumberMRU");
         this.chNumberMRUList = this.chEscalationQueryService.getMRUList("chNumberMRU", angularDataService);
@@ -88,7 +99,6 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
         }
     }
 
-
     dateChanged(dateField) {
         if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
@@ -118,7 +128,6 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
         return this.domain.showClear == true ? this.vari[0].CLEAR : this.vari[0].ALL_OPEN;
     }
 
-
     queryData(){
         if (this.domain.queryData.selectedStatus == null || this.domain.queryData.selectedStatus.length == 0) {
             let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING ? this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING : 'YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING';
@@ -137,7 +146,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
             };
             this.chEscalationQueryService.getChEscalationList(params)
                 .subscribe( data => {
-                    $log.info('chEscalationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('chEscalationList: ', data);
                     if ( data.message ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

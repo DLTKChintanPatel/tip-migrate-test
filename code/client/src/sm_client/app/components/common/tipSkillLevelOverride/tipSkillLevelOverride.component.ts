@@ -1,23 +1,31 @@
 'use strict';
-import $log from 'hlog';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSkillLevelOverrideService } from './tipSkillLevelOverride.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GSkillLevelOverride } from '../../../common/dataservice/domain/gSkillLevelOverride.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { Enums } from '../enums-angular';
 
 const USER = new WeakMap();
 
 @Component({
   selector: 'tip-skill-level-override',
-  templateUrl: './tipSkillLevelOverride.html'
+  templateUrl: './tipSkillLevelOverride.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
@@ -124,7 +132,7 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
 
             let selectedRows = e.component.getSelectedRowsData();
@@ -182,4 +190,4 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
         this.setup(moduleType, moduleType2, sn);
     }
 
-}
+}// Missing CommonModule export

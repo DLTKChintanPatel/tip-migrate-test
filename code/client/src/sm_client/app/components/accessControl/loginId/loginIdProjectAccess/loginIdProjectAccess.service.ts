@@ -4,8 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -173,11 +172,8 @@ export class LoginIdProjectAccessService {
         return Promise.all(promises);
     }
 
-    
     getCurrentDBTime() {
         return this.angularDataservice.getCurrentDBTime();
     }
 
-
-    
 }

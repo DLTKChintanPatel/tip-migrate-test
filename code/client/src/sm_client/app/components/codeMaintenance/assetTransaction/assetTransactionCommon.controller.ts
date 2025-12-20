@@ -2,27 +2,28 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {AssetTransactionDomain} from "./assetTransaction.domain";
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { UIRouter} from "@uirouter/core";
 import { map } from 'rxjs/operators';
+import { NavigationService } from "src/sm_client/app/services/navigation.service";
+import { Router } from "@angular/router";
 
 export class AssetTransactionCommonController extends BaseComponentController {
     domain: AssetTransactionDomain;    
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, assetTransactionDomain: AssetTransactionDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, assetTransactionDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, assetTransactionDomain: AssetTransactionDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, angularDataService, navigationService, assetTransactionDomain, tipSharedService, router);
         this.domain = assetTransactionDomain;
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactiongridview');
+        this.navigate(['/app/assettransaction/assettransactiongridview']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactionquery');
+        this.navigate(['/app/assettransaction/assettransactionquery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactionformview');
+        this.navigate(['/app/assettransaction/assettransactionformview']);
     }
 
     setRecord(record) {

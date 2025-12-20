@@ -1,9 +1,10 @@
 import { Directive, ElementRef, HostListener, Input } from "@angular/core";
 import { NgControl } from "@angular/forms";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Directive({
-    selector: '[capitalize]'
+    selector: '[capitalize]',
+    standalone: true
 })
 export class CapitalizeDirective {
     @Input() capitalize: boolean;
@@ -12,7 +13,7 @@ export class CapitalizeDirective {
 
     @HostListener('input', ['$event']) onInput($event) {
         if (this.capitalize) {
-            this.capitalizeInput()
+            this.capitalizeInput();
         }
     }
 

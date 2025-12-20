@@ -1,10 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
@@ -19,12 +22,31 @@ import { PartGroupFindFormComponent } from '../partGroupFindForm/partGroupFindFo
 import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.component';
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
-import { AuditFindFormRequestDTO } from '../../../../common/dataservice/dto/auditFindFormRequestDTO.model';
+import { AuditFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditFindFormRequestDTO.model';
 import { AuditFindFormDTO } from 'src/sm_client/app/common/dataservice/dto/auditFindFormDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-audit-find-form',
-  templateUrl: './auditFindForm.html'
+  templateUrl: './auditFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FindFormButtonRowComponent,
+        FindFormComponent,
+        FindFormGridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        FactoryFindFormComponent,
+        CustomerFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        PartGroupFindFormComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent
+    ]
 })
 
 export class AuditFindFormComponent implements OnInit {
@@ -351,4 +373,4 @@ type FindFormDataType = {
     partNumberMRUValues?: string[];
 }
 
-export type AuditFindFormEvent = AuditFindFormDTO[];
+export type AuditFindFormEvent = AuditFindFormDTO[];// Missing CommonModule export
