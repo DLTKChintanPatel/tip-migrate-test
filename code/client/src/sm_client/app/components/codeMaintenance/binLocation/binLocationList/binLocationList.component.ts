@@ -91,7 +91,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord() as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
@@ -131,7 +131,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
                 if (gridDoubleClick(e)) {
                     this.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecord.set(e.data);
                     this.setAccess();
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
                     this.changeSelectedRow();

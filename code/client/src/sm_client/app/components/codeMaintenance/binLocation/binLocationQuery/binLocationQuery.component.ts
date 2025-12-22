@@ -120,9 +120,9 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {
-                    this.domain.originalGridData = data.binRecordList;
+                    this.domain.originalGridData.set(data.binRecordList);
                     this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.currentSelectedRecord.set({});
                     this.domain.createMapSource();
                     this.navToListTab();
                 }

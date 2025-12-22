@@ -4,7 +4,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{lang().BIN_LOCATION_CODE}}</label>
-                <input id='binLocationFormView1' type="text" maxlength="60" [disabled]="domain.viewOnly || !domain.newRecord "
+                <input id='binLocationFormView1' type="text" maxlength="60" [disabled]="domain.viewOnly() || !domain.newRecord() "
                 class="form-control uppercase"  [ngModel]="record().binLocationCode"  (ngModelChange)="updateRecordProperty('binLocationCode', $event)" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().BIN_LOCATION_CODE, 'Bin_Location_Code', 'd089d70ee290ef553b3b4a9b3fdcbe3392f5d7bb474a4fd3c9536f7b3e46c440:0')" >
             </div>
@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{lang().DESCRIPTION}}</label>
-                <input id='binLocationFormView2' type="text" maxlength="60" [disabled]="domain.viewOnly || record().RStatus == 'I'"
+                <input id='binLocationFormView2' type="text" maxlength="60" [disabled]="domain.viewOnly() || record().RStatus == 'I'"
                 class="form-control"  [ngModel]="record().binLocationCodeDesc"  (ngModelChange)="updateRecordProperty('binLocationCodeDesc', $event)"  autocomplete="off" name="none"
                 (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'd089d70ee290ef553b3b4a9b3fdcbe3392f5d7bb474a4fd3c9536f7b3e46c440:1')" />
             </div>
