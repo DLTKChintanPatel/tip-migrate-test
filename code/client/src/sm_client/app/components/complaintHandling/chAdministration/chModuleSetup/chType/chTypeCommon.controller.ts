@@ -1,10 +1,11 @@
 import { Router } from '@angular/router';
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChTypeDomain } from "./chType.domain";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export class ChTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -35,8 +36,8 @@ export class ChTypeCommonController extends BaseComponentController {
         }
     }
 
-    navToActivationTab(): void {
-        this.navigate(['/app/chtype/chactivation']);
+    navToActivationTab(): Promise<boolean> {
+        return this.navigate(['/app/chtype/chactivation']);
     }
 
     activate(): void {
@@ -80,5 +81,57 @@ export class ChTypeCommonController extends BaseComponentController {
 
     showWarningMessage(msg: string): Promise<any> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
+    }
+
+    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
+        let shouldPreventStateChange: boolean = false;
+        let goingToState: string = transitionInfo.goingToState;
+        let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
+            'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
+        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
+            'chTypeEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
+        let allowedState = ['/app/chtype/chactivation', '/app/chtype/chcodeusage/chforcecodeusage',
+            '/app/chtype/chcodeusage/chgeneralcodeusage', '/app/chtype/chdefaults', '/app/chtype/chtypeescalation',
+            '/app/chtype/chintegration', '/app/chtype/chtypecomments', '/app/chtype/chvoidrevisionreassignment'];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.domain.recordEdited && (!goingToState.startsWith('/app/chtype/chtypeuiconfig') && !allowedState.includes(goingToState))) {
+            shouldPreventStateChange = true;
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                {
+                    super.cleanup();
+                    let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                    if (shouldPreventStateChange) {
+                        // event.preventDefault();
+                        // TODO: -> raihan : discussion with mahbub vai
+                        if (!this.domain.saveDataWarningModalActive) {
+                            this.domain.saveDataWarningModalActive = true;
+                            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK)
+                                .then(() => this.domain.saveDataWarningModalActive = false);
+                        }
+                        doLogout = false;
+                    }
+                }
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                doLogout = false;
+                break;
+            default: {
+                break;
+            }
+        }
+        return doLogout;
     }
 }

@@ -5200,8 +5200,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmNotificationTemplate1124'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
-                                        "url":        "app.rskNotificationTemplate",
-                                        "parentName": "app.rskNotificationTemplate",
+                                        "url":        "app.rsknotificationtemplate",
+                                        "parentName": "app.rsknotificationtemplate",
                                         "accessType": this.getMenuAccessMatch('RSKfrmNotificationTemplate1124')
                                     }
                                 ]

@@ -26,7 +26,7 @@ import { TipDownloadFileModule } from './components/tipBasicComponents/tip-downl
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
 import { AppStateModule } from './app-state/app-state.module';
-import { routes } from './app-routing.module';
+import { routes } from './app.routes';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { DxLoadPanelModule } from 'devextreme-angular';
 import { createCustomElement } from '@angular/elements';
