@@ -41,6 +41,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
+import { TaskPlanEmailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanEmailRequestDTO.model';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -96,6 +97,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     isRowFocusedAfterWarning: boolean;
     editableColumns: string[] = [];
     private isSaving: boolean = false;
+    assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {rskTaskPlans: []};
+    rskTaskPlanListBeforeSendingEmail: RskTaskPlanDTO[] = [];
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -269,7 +272,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isModified) {
                     this.lockRskRecord(this.rskRecord.rsksn);
-                    this.saveButtonClick();
+                    this.autoSave();
                 }
             };
         };
@@ -353,7 +356,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         gridConfig.onFocusedCellChanged = (e) => {
             if ( this.isModified && (e.column.dataField === 'assignTo' || e.column.dataField === 'owner'))  {
-                 this.saveButtonClick();
+                 this.autoSave();
             }
          };
 
@@ -361,7 +364,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter' || e.event.key == 'Tab') {
                 e.handled = true;
-                this.saveButtonClick();
+                this.autoSave();
             }
         };
 
@@ -979,13 +982,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         }
     }
 
-    saveTaskPlans(): Promise<boolean> {
+    saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<boolean> {
         if (this.isSaving) {
             // Prevent concurrent saveTaskPlans calls that cause unique index violations
             // when validation warnings trigger multiple grid events simultaneously
             return Promise.resolve(false);
         }
-        
+
         this.isSaving = true;
         return this.validateDateActionDue().then(success => {
             if (success) {
@@ -998,7 +1001,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                             "recordBusinessUnit": this.rskRecord.businessUnit,
                             "rskTaskPlans":       this.rskTaskPlanGridData,
                         };
-        
+
                         return firstValueFrom(this.rskTaskPlanService.saveRskTaskPlans(request)).then(data => {
                             if (data.message) {
                                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -1012,6 +1015,12 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                                 this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
                                 this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
                                 this.unlockRsk(this.rskRecord.rsksn);
+
+                                // Only send emails when user explicitly clicks Save button
+                                if (isSaveButtonClicked) {
+                                    this.sendRskTaskPlanAssigneeEmail();
+                                }
+
                                 return true;
                             }
                         });
@@ -1025,10 +1034,19 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         });
 }
 
+    // Auto-save without sending emails
+    autoSave(): void {
+        let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
+        dataGrid.saveEditData().then(() => {
+            this.saveTaskPlans(false);
+        });
+    }
+
+    // Explicit save button click - sends emails
     saveButtonClick(): void {
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveTaskPlans();
+            this.saveTaskPlans(true);
         });
     }
 
@@ -1158,6 +1176,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
                 this.rskTaskPlanGridData.forEach(row => this.updateRiskRatio(row));
                 this.rskTaskPlanGridData.forEach(row => this.updateReEvalRiskRatio(row));
+                this.rskTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.rskTaskPlanGridData);
             }
         });
     }
@@ -1231,7 +1250,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     clickOnRiskComment() {
         if (this.isModified) {
-            this.saveButtonClick();
+            this.autoSave();
         }
 
     }
@@ -1298,6 +1317,9 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        if (this.rskRecord) {
+            this.sendRskTaskPlanAssigneeEmail();
+        }
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
@@ -1337,5 +1359,25 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
   
     isTaskCompleted(row: RskTaskPlanDTO): boolean {
         return row?.taskComplete === 'T';
+    }
+
+    sendRskTaskPlanAssigneeEmail(): void {
+        const changedTaskPlans = this.rskTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.rskTaskPlanListBeforeSendingEmail.find(item2 => item1.rskTaskPlanPk === item2.rskTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        });
+
+        this.rskTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.rskTaskPlanGridData);
+
+        if(!isNullOrEmpty(changedTaskPlans)) {
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.rskTaskPlans = changedTaskPlans;
+
+            this.rskTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 }

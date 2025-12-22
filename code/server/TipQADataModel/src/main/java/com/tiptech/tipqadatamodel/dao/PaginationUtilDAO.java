@@ -573,7 +573,7 @@ public class PaginationUtilDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT " + aliasName + ".*, \n");
         sql.append(" COUNT(*) OVER () AS TotalCount \n");
-        sql.append(" FROM " + finalResultCte + " " + aliasName + getNolockString());
+        sql.append(" FROM " + finalResultCte + " " + aliasName + "\n");
         return sql.toString();
     }
 

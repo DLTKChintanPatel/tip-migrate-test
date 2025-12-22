@@ -124,11 +124,14 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateCustomerPartRelationRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateCustomerPartRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingReportService;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -179,7 +182,10 @@ public class ComplaintHandlingController {
 
     @Autowired
     private HttpSession httpSession;
-            
+
+    @Autowired
+    private ValidationService validationService;
+
     @RequestMapping(value = "/ch/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
     ChCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody ChCreateAndUpdateRequestDTO req) {
@@ -2155,5 +2161,46 @@ public class ComplaintHandlingController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+
+    /**
+     * Validates if a part number exists in the Customer Master Part Number Relationship
+     * for the specified customer. This is used when CH Type > "Use Customer Number to Part Number Relation" is enabled.
+     *
+     * @param request Contains partNumber, customerNumber, and businessUnit
+     * @param httpServletRequest HTTP request for session access
+     * @return Response containing isValid boolean and optional message
+     */
+    @RequestMapping(value = "/validateCustomerPartRelation", method = RequestMethod.PUT)
+    public ResponseEntity<ValidateCustomerPartRelationResponseDTO> validateCustomerPartRelation(
+            @RequestBody ValidateCustomerPartRelationRequestDTO request,
+            HttpServletRequest httpServletRequest) {
+
+        ValidateCustomerPartRelationResponseDTO response = new ValidateCustomerPartRelationResponseDTO();
+
+        try {
+            // Validate the customer-part number relationship
+            boolean isValid = validationService.validateCustomerPartNumberRelation(
+                request.getPartNumber(),
+                request.getCustomerNumber(),
+                request.getBusinessUnit()
+            );
+
+            response.setIsValid(isValid);
+
+            if (!isValid) {
+                response.setMessage("PART_NUMBER_NOT_IN_CUSTOMER_RELATION");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            }
+
+            return new ResponseEntity<>(response, HttpStatus.OK);
+
+        } catch (Exception e) {
+            logger.error("Error validating customer-part relation: " + e.getMessage(), e);
+            response.setIsValid(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 }
