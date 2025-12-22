@@ -232,7 +232,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     constructor(private auditResultService: AuditResultService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService, router);
-        
+
         this.name = 'auditResult';
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_RESULT_GRID_CONTAINER;
         this.auditResultGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_RESULT_GRID_GENERIC_NAME;
@@ -340,13 +340,13 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
+
     ngAfterViewInit(): void {
         this.auditCriteriaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditResultGenericName, this.auditCriteriaGridComponent.getGridInstance());
         this.auditToCaListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.auditToCaListGridComponent.getGridInstance());
         this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListGridGenericName, this.caTypeListGridComponent.getGridInstance());
         this.getAttachmentSettingsOfResultTab();
-        
+
         if (this.vari) {
             this.activate();
         } else {
@@ -595,7 +595,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (this.lookUpUIElementById) {
                 this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
-                this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly; 
+                this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
             }
         };
 
@@ -635,7 +635,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfigForAuditToCaList = GridComponent.getGridDefaultConfig(this.auditToCaListGridContainer);
         this.gridConfigForAuditToCaList.columns = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
         this.gridConfigForAuditToCaList.stateStoring = this.auditToCaListGridHelper.initGridStateStoring();
-        this.gridConfigForAuditToCaList.toolbar = this.auditToCaListGridHelper.getToolBarConfig(this.gridConfigForAuditToCaList.columns);        
+        this.gridConfigForAuditToCaList.toolbar = this.auditToCaListGridHelper.getToolBarConfig(this.gridConfigForAuditToCaList.columns);
         this.gridConfigForAuditToCaList.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let rowData = e.data;
@@ -868,6 +868,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         //If user do not have required skill to pass/fail criteria then allow row change without saving
         if (!this.domain.isAuditReadOnly  && this.hasRequiredSkill) {
             let params: UpdateCriteriaRequestDTO = {
+                "amResultPk":          rowData.amResultPk,
                 "amsn":                rowData.amsn,
                 "critSn":              rowData.critSn,
                 "critCode":            rowData.critCode,
@@ -1237,8 +1238,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }else{
                 setTimeout(() => {
                     this.setAuditInEditModeWhenUnapproved();
-                }, 0);  
-            } 
+                }, 0);
+            }
         }
     }
 
@@ -1343,7 +1344,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     this.setHeaderInfo(this.domain.amRecord);
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
-                    
+
                     this.setAuditToCaListGrid();
                     this.mapPfCodeToStatus();
                     if ((params && params.isAuditViewOnly) ) {
@@ -1538,8 +1539,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if(this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let offendingRecords = this.auditCriteriaGridData
             .filter(row => {
-                return (row.minScore != null && 
-                       row.maxScore != null && 
+                return (row.minScore != null &&
+                       row.maxScore != null &&
                        row.amResult.score == null) &&
                        this.getPfStatusFromCode(row.amResult.pfCode) != 'N';
             })
@@ -1714,7 +1715,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         amRecord.passFail = totalPassed === totalCalculateQty ? "P" : "F";
     }
 
-    createFutureAmRecord(amRecord: AmRecordAndDescriptionDTOModified, 
+    createFutureAmRecord(amRecord: AmRecordAndDescriptionDTOModified,
         amAuditToCommCodeTabDTO: AmAuditToCommCodeTabDTO[], amAuditToPartNumTabDTO: AmAuditToPartNumTabDTO[],
         amAuditToPgrpTabDTO: AmAuditToPgrpTabDTO[], amAuditToProcTabDTO: AmAuditToProcTabDTO[]) {
         let currentDate = new Date();
@@ -2884,9 +2885,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }else{
             setTimeout(() => {
                 this.setAuditInEditModeWhenUnapproved();
-            }, 0);  
+            }, 0);
         }
-        
+
     }
 
     updateApproved(req: AmApprovalRequestDTO) {
@@ -3231,7 +3232,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         return scheduledDate;
     }
-    
+
     mapPfCodeToStatus() {
         this.pfCodeToStatus = new Map<string, string>();
         this.auditCriteriaAndDetails.passFailCodesListDTO.forEach(item => {
@@ -3248,7 +3249,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (dmAttachmentBarComponent) {
             this.auditorsRemarksAttachSettings.prevAttachGrp = this.domain.amRecord.attachmentGrp;
             this.domain.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp;
-            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             null, "Auditor's Remarks", this.domain.amRecord.amsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
         }
@@ -3258,7 +3259,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "resultText");
         if (dmAttachmentBarComponent) {
             this.resultAttachSettings.prevAttachGrp = prevResultAttachmentGrp;
-            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             this.selRowData.amResult.critCode, "Results", this.domain.amRecord.amsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
         }
@@ -3306,7 +3307,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.lookUpUIElementById.get("resultText").isReadOnly = true;
         this.resultAttachSettings.isViewOnly = true;
         this.setGridConfigForCriteriaGrid();
-       
+
     }
 
     setAuditInEditModeWhenUnapproved(){
@@ -3344,7 +3345,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     canEditPopup(): boolean {
-        return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S" 
+        return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S"
                 || (this.domain.amRecord.auditStatus == "C" && this.domain.amPwadmin.alwCompleteAudit == "T"));
     }
 
