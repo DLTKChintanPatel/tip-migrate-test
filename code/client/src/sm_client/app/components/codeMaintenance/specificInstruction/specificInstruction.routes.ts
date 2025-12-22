@@ -1,0 +1,31 @@
+import { Routes } from '@angular/router';
+
+export const SpecificInstructionRoute: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./specificInstruction.component').then(m => m.SpecificInstructionComponent),
+    children: [
+      {
+        path: '',
+        redirectTo: 'specificinstructionquery',
+        pathMatch: 'full'
+      },
+      {
+        path: 'specificinstructiondetails',
+        loadComponent: () => import('./specificInstructionDetails/specificInstructionDetails.component').then(m => m.SpecificInstructionDetailsComponent)
+      },
+      {
+        path: 'specificinstructionquery',
+        loadComponent: () => import('./specificInstructionQuery/specificInstructionQuery.component').then(m => m.SpecificInstructionQueryComponent)
+      },
+      {
+        path: 'specificinstructionlist',
+        loadComponent: () => import('./specificInstructionList/specificInstructionList.component').then(m => m.SpecificInstructionListComponent)
+      },
+      {
+        path: 'specificinstructionapprovals',
+        loadComponent: () => import('./specificInstructionApprovals/specificInstructionApprovals.component').then(m => m.SpecificInstructionApprovalsComponent)
+      }
+    ]
+  }
+];

@@ -200,7 +200,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                                 this.setRecord({});
                             }
                             this.domain.saveCancel();
-                            this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], {} );
+                            this.navigate(['/app/tmcoursetemplate/tmcoursetemplatelist'], {} );
                         }
                     });
                 }
@@ -230,7 +230,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
             } else {
                 this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
                 this.domain.saveCancel();
-                this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
+                this.navigate(['/app/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
             }
         });
     }
@@ -255,7 +255,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
         this.domain.memoText = "";
-        this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatecourse'], { queryParams: {} });
+        this.navigate(['/app/tmcoursetemplate/tmcoursetemplatecourse'], { queryParams: {} });
     }
 
     updateDmWhereUsedList(): void {
