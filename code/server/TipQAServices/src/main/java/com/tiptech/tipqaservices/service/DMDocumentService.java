@@ -573,6 +573,11 @@ public class DMDocumentService {
             //Get a parent level dm document
             DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
                     req.isShowAll());
+            if (!isNull(upperLevelDm) && "T".equals(upperLevelDm.getAlwReleaseSecdOnly()) &&
+                    upperLevelDm.getFilenameSecondary() != null &&
+                    upperLevelDm.getDmrsnSecondary() != 0) {
+                upperLevelDm.setFilename(upperLevelDm.getFilenameSecondary());
+            }
             DmDocumentHist dmDocumentHistTemp = new DmDocumentHist();
             BeanUtils.copyProperties(dmDocumentHistTemp, upperLevelDm);
             upperLevelList.add(dmDocumentHistTemp);
