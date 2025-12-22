@@ -5038,7 +5038,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.navigate(['/app/correctiveaction/caidentification'], {});
+                this.navigate([this.goingToStateWithoutSaving]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {

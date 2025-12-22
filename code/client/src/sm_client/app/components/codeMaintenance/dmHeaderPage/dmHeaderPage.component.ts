@@ -1,9 +1,8 @@
 import { Router, RouterModule } from '@angular/router';
-'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import BaseComponentController from '../../baseComponent.controller';
+import { DmHeaderPageCommonController } from './dmHeaderPageCommon.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
@@ -12,7 +11,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
 import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmProcessReportRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
     selector: 'dm-header-page',
@@ -25,19 +23,17 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 
-export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
+export class DmHeaderPage extends DmHeaderPageCommonController implements OnInit, OnDestroy {
     dmHeaderPageService: DmHeaderPageService;
     angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    
+
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageService = dmHeaderPageService;
         this.angularDataService = angularDataService;
-        this.domain = dmHeaderPageDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -238,42 +234,5 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
         this.domain.clearFlags();
         this.domain.dispatchEvent('DM_HEADER_PAGE_RECORD_CHANGED');
-    }
-
-    checkShouldPreventStateChange(goingToState) {
-        let shouldPreventStateChange = false;
-        let dmHeaderPageTabList = [
-            'dmHeaderPageGeneral',
-            'dmHeaderPageBody'
-        ];
-        if (dmHeaderPageTabList.indexOf(this.name) != -1) {
-            let allowedState = [
-                '/app/dmheaderpage/dmheaderpagegeneral',
-                '/app/dmheaderpage/dmheaderpagebody'
-            ];
-            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        }
-        return shouldPreventStateChange;
-    }
-
-    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        console.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                console.info("goingtostate=", transitionInfo.goingToState);
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
-                if (shouldPreventStateChange) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }
