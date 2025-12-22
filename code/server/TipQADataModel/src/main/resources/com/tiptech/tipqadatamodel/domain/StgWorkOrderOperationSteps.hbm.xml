@@ -14,7 +14,7 @@
             <column name="WORK_ORDER_ROUTE_HEADER_ID" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="stepOrder" type="long">
-            <column name="STEP_ORDER" precision="10" scale="0"/>
+            <column name="STEP_ORDER" precision="10" scale="0" not-null="true" default = "0"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>

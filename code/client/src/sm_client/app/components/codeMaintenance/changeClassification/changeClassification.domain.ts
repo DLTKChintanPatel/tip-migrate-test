@@ -45,7 +45,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CMfrmChangeClassification1133';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.changeclassification", "CHANGE_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/changeclassification", "CHANGE_CLASSIFICATION");
         this.clear();
     }
 

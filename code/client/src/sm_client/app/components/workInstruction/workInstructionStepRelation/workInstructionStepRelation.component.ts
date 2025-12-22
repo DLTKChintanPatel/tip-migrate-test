@@ -74,7 +74,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             this.opListGridData = this.domain.workInstructions.opListGridData ?? [];
         }
         this.opListGridConfig = this.getOpListGridConfig(this);
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.workinstruction.workinstructionsteprelation")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/workinstruction/workinstructionsteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
