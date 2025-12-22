@@ -1,0 +1,34 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="col-sm-6">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" title="{{vari[0].REQUIRED_FIELDS}}">{{vari[0].REQUIRED_FIELDS}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{vari[0].REQ_APPR_REJECT_REASON}}">{{vari[0].REQ_APPR_REJECT_REASON}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='chValidationDropdown1' class="form-control pull-right" [(ngModel)]="domain.currentSelectedRecord.chTypeExt.reqApprRejectReason"
+                        (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;">
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{vari[0].REQ_APPR_REJECT_COMMENT}}">{{vari[0].REQ_APPR_REJECT_COMMENT}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='chValidationDropdown2' class="form-control pull-right" [(ngModel)]="domain.currentSelectedRecord.chTypeExt.reqApprRejectComment"
+                        (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;">
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
