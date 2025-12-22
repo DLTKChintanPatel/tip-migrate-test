@@ -9562,6 +9562,7 @@ SHOW_SUBJECT_LINE=Subject Line
 SHOW_SUB_TAB_FOR=Show Sub Tab For
 SHOW_SUPERSEDED_DOC=Show Superseded Documents
 SHOW_TASK_PLANNING_DETAIL=Show Task Planning Detail
+SHOW_FMEA_DETAIL=Show FMEA Detail
 SHOW_TITLE=Show Title
 SHOW_TODAYS_DATE=Today's Date
 SHOW_TRACE=Show Traceability

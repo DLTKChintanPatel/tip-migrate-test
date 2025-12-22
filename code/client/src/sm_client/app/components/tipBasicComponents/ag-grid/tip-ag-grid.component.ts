@@ -27,21 +27,12 @@ import {
     SideBarDef,
 } from "ag-grid-community";
 
-// import {
-//     CellSelectionModule,
-//     AllEnterpriseModule,
-//     LicenseManager,
-//     CellSpanModule,
-// } from "ag-grid-enterprise";
-
 // Register AG Grid modules
 ModuleRegistry.registerModules([
     AllCommunityModule,
-    // AllEnterpriseModule,
-    // CellSelectionModule,
-    // CellSpanModule,
     SelectEditorModule,
 ]);
+
 import {
     TipAgGridConfig,
     TipAgGridColumn,
@@ -50,10 +41,6 @@ import {
 } from "./tip-ag-grid.types";
 import { TipAgGridHelper } from "./tip-ag-grid-helper.util";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-
-// LicenseManager.setLicenseKey(
-//     "[TRIAL]_this_{AG_Charts_and_AG_Grid}_Enterprise_key_{AG-104897}_is_granted_for_evaluation_only___Use_in_production_is_not_permitted___Please_report_misuse_to_legal@ag-grid.com___For_help_with_purchasing_a_production_key_please_contact_info@ag-grid.com___You_are_granted_a_{Single_Application}_Developer_License_for_one_application_only___All_Front-End_JavaScript_developers_working_on_the_application_would_need_to_be_licensed___This_key_will_deactivate_on_{30 November 2025}____[v3]_[0102]_MTc2NDQ2MDgwMDAwMA==a97c0b249a2f0bd2a1ed2c10804b61b5"
-// );
 
 /**
  * TIP AG Grid Component
@@ -84,30 +71,20 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     defaultColDef: ColDef = {};
     rowSelection: "single" | "multiple" = "single";
     rowGroupPanelShow = 'always';
-    // sideBar: SideBarDef | string | string[] | boolean | null = "columns";
 
     // Pagination
     paginationPageSize = 20;
     cacheBlockSize = 20;
     pagination = false;
 
-    // Export
-    isExporting = false;
-    shouldCancelExporting = false;
-
     // Row click tracking for double-click detection
     rowClickTracker?: TipAgGridRowClickTrackerType;
 
     // Selection tracking
     shouldTriggerGridSelectionChange = true;
-    selectionOnGoing = false;
-    onHeaderSelectionChangedFunc?: Function;
-    performTaskAfterQueryFunc?: Function;
-    isListGrid = false;
 
     statusBar = {
     statusPanels: [
-      // { statusPanel: 'agTotalAndFilteredRowCountComponent' },
       { statusPanel: 'agTotalRowCountComponent' },
       { statusPanel: 'agFilteredRowCountComponent' },
       { statusPanel: 'agSelectedRowCountComponent' },
@@ -127,13 +104,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
           suppressValues: true,
         },
       },
-    //   {
-    //     id: 'filters',
-    //     labelDefault: 'Filters',
-    //     labelKey: 'filters',
-    //     iconKey: 'filter',
-    //     toolPanel: 'agNewFiltersToolPanel',
-    //   },
     ],
   };
 
@@ -257,24 +227,8 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             // Default column definition
             const defaultColDef: ColDef = {
                 sortable: true,
-                // filter: "agMultiColumnFilter",
-                // // filter: 'agTextColumnFilter',
-                // filterParams: {
-                //     // applyMiniFilterWhileTyping: true,
-                //     filters: [
-                //         {
-                //             filter: "agTextColumnFilter",
-                //         },
-                //         {
-                //             filter: "agSetColumnFilter",
-                //         },
-                //     ],
-                // } as ITextFilterParams,
                 resizable: this.gridConfig.allowColumnResizing !== false,
-                // floatingFilter:
-                //     this.gridConfig.filtering?.enableFloatingFilter !== false,
                 editable: true,
-                // rowGroup: true,
                 enableRowGroup: true,
                 singleClickEdit: true,
                 floatingFilter: true,
@@ -313,7 +267,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
         return columns.map((col) => {
             // Check if this is a column group (has children property)
             if ('children' in col && col.children) {
-                // This is a column group
                 const colGroupDef: ColGroupDef = {
                     headerName: col.headerName,
                     headerClass: col.headerClass,
@@ -323,7 +276,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             }
 
             // This is a regular column - cast to ColDef for type safety
-            // Create a new object and explicitly exclude the children property
             const column = col as any;
 
             const colDef: ColDef = {
@@ -354,12 +306,9 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 singleClickEdit: column.singleClickEdit,
                 suppressHeaderMenuButton: column.suppressHeaderMenuButton,
                 suppressHeaderFilterButton: column.suppressHeaderFilterButton,
-                // Checkbox selection properties
                 checkboxSelection: column.checkboxSelection,
                 headerCheckboxSelection: column.headerCheckboxSelection,
-                // Row drag properties
                 rowDrag: column.rowDrag,
-                // Column group show property
                 columnGroupShow: column.columnGroupShow,
                 wrapText: column.wrapText,
                 autoHeight: column.autoHeight
@@ -657,34 +606,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     getGridApi(): GridApi {
         return this.gridApi;
     }
-
-    /**
-     * Restore grid state from saved state object
-     */
-    private restoreGridState(state: any): void {
-        if (!state || !this.gridApi) {
-            return;
-        }
-
-        try {
-            if (state.columnState) {
-                this.gridApi.applyColumnState({
-                    state: state.columnState,
-                    applyOrder: true,
-                });
-            }
-            if (state.filterModel) {
-                this.gridApi.setFilterModel(state.filterModel);
-            }
-            // Sort model is restored via columnState in AG Grid v34
-            if (state.pageSize) {
-                this.paginationPageSize = state.pageSize;
-            }
-        } catch (error) {
-            console.error("Error restoring grid state:", error);
-        }
-    }
-
 
     /**
      * Clear grid settings (filters, sorting, grouping)
