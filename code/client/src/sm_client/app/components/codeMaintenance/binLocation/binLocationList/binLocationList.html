@@ -2,10 +2,10 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class='col-xs-12'>
-            <tip-grid 
+            <tip-grid
                 [gridContainer]="binLocationGridContainer"
-                [gridConfig]="binLocationGridConfig"
-                [results]="domain.originalGridData"
+                [gridConfig]="binLocationGridConfig()"
+                [results]="domain.originalGridData()"
                 [stateGenericName]="binLocationListGridGenericName"
                 [gridHelper]="binLocationGridHelper"
                 [lang]="lang()">

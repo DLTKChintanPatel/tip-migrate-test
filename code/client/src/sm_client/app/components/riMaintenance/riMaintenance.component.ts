@@ -283,47 +283,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             });
     }
 
-    checkNavigationValidity(transitionInfo?: StateTransitionInfo) {
-        let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
-        for (let tab of tabs) {
-
-         if (transitionInfo.goingToState.includes(tab)) {
-                 return true;
-            }
-        }
-        return !this.domain.recordIsEdited;
-    }
-
     openSaveCancelWarningModal() {
         this.warningMessage = this.lang().SAVE_DATA_WARNING;
         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
-        let doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup();
-                if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
-                    doLogout = false;
-                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
-                    this.openSaveCancelWarningModal();
-                }
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
-                break;
-            }
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 
     isSerialized() {

@@ -5,10 +5,12 @@
             <div class="equal-margin has-feedback">
                 <label>{{lang().WORK_CENTER}}</label>
                 <input id='workCenterFormView1' type="text" maxlength="30" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
-                class="form-control uppercase" list="workCenterMRUList" [(ngModel)]="record.workCenter" (click)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                class="form-control uppercase" list="workCenterMRUList" [ngModel]="record().workCenter" (ngModelChange)="onRecordPropertyChange('workCenter', $event)" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:0')" >
                 <datalist id="workCenterMRUList">
-                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
+                    @for (workCenterMRUData of workCenterMRUValues(); track workCenterMRUData) {
+                        <option [value]="workCenterMRUData"></option>
+                    }
                 </datalist>
             </div>
         </div>
@@ -17,8 +19,8 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
-                <input id='workCenterFormView2' type="text" maxlength="255" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
-                class="form-control" [(ngModel)]="record.wcDesc" (click)="domain.recordIsEdited()" name="none" autocomplete="off"
+                <input id='workCenterFormView2' type="text" maxlength="255" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || record().businessUnit != userData.businessUnit"
+                class="form-control" [ngModel]="record().wcDesc" (ngModelChange)="onRecordPropertyChange('wcDesc', $event)" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:1')" >
             </div>
         </div>
@@ -27,7 +29,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{lang().BUSINESS_UNIT}}</label>
-                <input id='workCenterFormView3' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                <input id='workCenterFormView3' type="text" class="form-control" [ngModel]="record().businessUnit" (ngModelChange)="onRecordPropertyChange('businessUnit', $event)" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '80148a3b387c606aa07dff14d078aa89664f66e8c0c860c865239eb86ce47e18:2')" >
             </div>
         </div>
