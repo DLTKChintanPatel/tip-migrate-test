@@ -5687,6 +5687,11 @@ export class AngularDataService {
     lockRecord(qryParams: RecordLockingRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>('lockRecord', qryParams, true);
     }
+
+    lockRecordWithValue(qryParams: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('lockRecordWithValue', qryParams, true);
+    }
+
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
@@ -6986,6 +6991,10 @@ export class AngularDataService {
         } else {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
         }
+    }
+
+    recordNotify(request: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('recordNotify', request);
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {

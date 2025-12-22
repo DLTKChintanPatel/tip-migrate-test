@@ -2865,7 +2865,8 @@ export enum MODULE_NAME {
   SN = 'SN',
   OP = 'OP',
   RO = 'RO',
-  MFG = 'MFG'
+  MFG = 'MFG',
+  WO = 'WO'
 }
 
 export enum LOCAL_STORAGE_KEYS {
