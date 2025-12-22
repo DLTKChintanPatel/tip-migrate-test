@@ -29,11 +29,12 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
         }
     }
 
-    navToTab(tabName: string) {
+    navToTab(tabName: string): Promise<boolean> {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigate([tab.url]);
+            return this.navigate([tab.url], { skipUnsavedChangesGuard: true });
         }
+        return Promise.resolve(false);
     }
 
     setRecord(record: any) {
