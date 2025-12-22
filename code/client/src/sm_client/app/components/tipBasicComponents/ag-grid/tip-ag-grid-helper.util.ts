@@ -1,9 +1,7 @@
-import { GridApi, IServerSideGetRowsParams } from "ag-grid-community";
+import { GridApi } from "ag-grid-community";
 import { TipAgGridComponent } from "./tip-ag-grid.component";
 import {
     TipAgGridColumn,
-    TipAgGridCustomStoreParams,
-    TipAgGridServerSideDatasource,
     TipAgGridExportParams,
 } from "./tip-ag-grid.types";
 import { Workbook } from "exceljs";
@@ -59,44 +57,6 @@ export class TipAgGridHelper {
         sessionStorage.setItem(this.genericConfigName, JSON.stringify(state));
     }
 
-    /**
-     * Restore grid state from session storage
-     */
-    restoreGridState(): void {
-        if (!this.gridApi || !this.genericConfigName) {
-            return;
-        }
-
-        const stateJson = sessionStorage.getItem(this.genericConfigName);
-        if (!stateJson) {
-            return;
-        }
-
-        try {
-            const state = JSON.parse(stateJson);
-            if (state.columnState) {
-                this.gridApi.applyColumnState({
-                    state: state.columnState,
-                    applyOrder: true,
-                });
-            }
-            if (state.filterModel) {
-                this.gridApi.setFilterModel(state.filterModel);
-            }
-            // Sort model is restored via columnState in AG Grid v34
-        } catch (error) {
-            console.error("Error restoring grid state:", error);
-        }
-    }
-
-    /**
-     * Clear grid state from session storage
-     */
-    clearGridState(): void {
-        if (this.genericConfigName) {
-            sessionStorage.removeItem(this.genericConfigName);
-        }
-    }
 
     /**
      * Initialize grid state storing for paginated grids
@@ -128,18 +88,6 @@ export class TipAgGridHelper {
         } catch (error) {
             console.error("Error parsing grid layout:", error);
             return null;
-        }
-    }
-
-    /**
-     * Flash (clear) selected grid configuration
-     */
-    flashSelectedGridConfig(): void {
-        this.clearGridState();
-        if (this.gridApi) {
-            this.gridApi.setFilterModel(null);
-            // Clear sorting by resetting column state
-            this.gridApi.applyColumnState({ defaultState: { sort: null } });
         }
     }
 
@@ -412,7 +360,10 @@ export class TipAgGridHelper {
             this.gridApi.setFilterModel(null);
             // Clear sorting by resetting column state
             this.gridApi.applyColumnState({ defaultState: { sort: null } });
-            this.flashSelectedGridConfig();
+            // Clear saved grid state from session storage
+            if (this.genericConfigName) {
+                sessionStorage.removeItem(this.genericConfigName);
+            }
         }
     }
 
@@ -442,100 +393,6 @@ export class TipAgGridHelper {
         });
     }
 
-    /**
-     * Process filter model for additional fields
-     */
-    static processFilterModel(filterModel: any): any {
-        if (!filterModel || typeof filterModel !== "object") {
-            return filterModel;
-        }
-
-        const processedFilter: any = {};
-        for (const key in filterModel) {
-            if (key.startsWith("additionalFields")) {
-                const mapping = ColumnMappingUtil.getMapping(key);
-                if (
-                    mapping &&
-                    mapping.name &&
-                    typeof mapping.name === "string"
-                ) {
-                    processedFilter[mapping.name] = filterModel[key];
-                } else {
-                    processedFilter[key] = filterModel[key];
-                }
-            } else {
-                processedFilter[key] = filterModel[key];
-            }
-        }
-
-        return processedFilter;
-    }
-
-    /**
-     * Create server-side datasource for AG Grid
-     */
-    static createServerSideDatasource(
-        params: TipAgGridCustomStoreParams
-    ): TipAgGridServerSideDatasource {
-        return {
-            getRows: async (gridParams: IServerSideGetRowsParams) => {
-                try {
-                    const { queryParams, queryFunc, onDataLoaded } = params;
-
-                    // Build load options from AG Grid params
-                    const loadOptions: any = {
-                        skip: gridParams.request.startRow,
-                        take:
-                            gridParams.request.endRow! -
-                            gridParams.request.startRow!,
-                        requireTotalCount: true,
-                    };
-
-                    // Add sorting
-                    if (
-                        gridParams.request.sortModel &&
-                        gridParams.request.sortModel.length > 0
-                    ) {
-                        loadOptions.sort = TipAgGridHelper.processSortSelectors(
-                            gridParams.request.sortModel
-                        );
-                    }
-
-                    // Add filtering
-                    if (gridParams.request.filterModel) {
-                        loadOptions.filter = TipAgGridHelper.processFilterModel(
-                            gridParams.request.filterModel
-                        );
-                    }
-
-                    // Update query params
-                    queryParams.loadOptions = loadOptions;
-                    queryParams.requireTotalCount = true;
-
-                    // Execute query
-                    const response = await queryFunc(queryParams);
-
-                    // Notify data loaded
-                    if (onDataLoaded) {
-                        const pageIndex = Math.floor(
-                            (gridParams.request.startRow || 0) /
-                                loadOptions.take
-                        );
-                        onDataLoaded(response, pageIndex);
-                    }
-
-                    // Return results to AG Grid
-                    gridParams.success({
-                        rowData: response.data || [],
-                        rowCount: response.totalCount || 0,
-                    });
-                } catch (error) {
-                    console.error("Error loading server-side data:", error);
-                    gridParams.fail();
-                }
-            },
-        };
-    }
 
     /**
      * Get selected rows data

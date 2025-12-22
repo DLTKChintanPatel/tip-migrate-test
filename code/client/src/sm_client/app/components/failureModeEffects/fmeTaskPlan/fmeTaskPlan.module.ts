@@ -40,8 +40,6 @@ import { TipAgGridModule } from "../../tipBasicComponents/ag-grid/tip-ag-grid.mo
         TipTaskPlanCommonModule,
         FmeTaskPlanComponent
     ],
-    // FmeTaskPlanComponent is standalone, so do not declare it here
-    // declarations: [FmeTaskPlanComponent],
     exports: [FmeTaskPlanComponent]
 })
 export class FmeTaskPlanModule {};

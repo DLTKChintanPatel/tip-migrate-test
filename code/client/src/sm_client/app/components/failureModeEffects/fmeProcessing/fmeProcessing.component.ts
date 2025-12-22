@@ -134,19 +134,13 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.setLanguageFromUiConfiguration();
         });
 
-        // Handle return from CA creation - reload FME record to refresh task plan grid with CA numbers
         this.routerSubscription = this.router.events.pipe(
             filter(event => event instanceof NavigationEnd)
         ).subscribe((event: NavigationEnd) => {
             const currentUrl = event.urlAfterRedirects;
-
-            // If navigating to FME Processing or Task Plan
-            if (currentUrl.includes('/failuremodeeffects/fmetaskplan') ||
-                currentUrl.includes('/failuremodeeffects/fmeprocessing')) {
-                // Check if we came from CA (stored in navigation history)
+            if (currentUrl.includes('/failuremodeeffects/fmeprocessing')) {
                 const previousUrl = this.tipSharedService.stateInfoService.getPreviousState();
                 if (previousUrl && previousUrl.includes('/correctiveaction')) {
-                    // Trigger FME_RECORD_CHANGED broadcast to reload all child components including task plan grid
                     this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
                 }
             }
