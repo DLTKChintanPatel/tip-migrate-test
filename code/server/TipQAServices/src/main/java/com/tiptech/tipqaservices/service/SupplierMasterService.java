@@ -1000,6 +1000,17 @@ public class SupplierMasterService {
             logger.log( Level.DEBUG, "addSubtierSupplier: validated subtier site code: " + req.getNewSubtierSiteCode() );
         }
 
+        // Prevent circular reference (supplier adding itself as subtier)
+        if (req.getSupplierNumber().equals(req.getNewSubtierNumber())) {
+            // Check if same site code or both null
+            if ((req.getSiteCode() == null && req.getNewSubtierSiteCode() == null) ||
+                (req.getSiteCode() != null && req.getSiteCode().equals(req.getNewSubtierSiteCode()))) {
+                logger.log(Level.DEBUG, "addSubtierSupplier: circular reference detected - cannot add supplier as its own subtier");
+                response.setMessage("CIRCULAR_REFERENCE_NOT_ALLOWED");
+                return response;
+            }
+        }
+
         // Check for existing link - same supplier and site code combination
         SubtierSupplierListResponseDTO currentList = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
         if ( req.getNewSubtierSiteCode() != null && !req.getNewSubtierSiteCode().isEmpty() ) {

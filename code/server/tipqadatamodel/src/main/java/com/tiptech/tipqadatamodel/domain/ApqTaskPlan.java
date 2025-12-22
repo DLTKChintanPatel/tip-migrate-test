@@ -1,6 +1,7 @@
 // LINT_TAG 61B392FF46E6D1D1ADD8660CB18DCD70A0442EC4488A9AC855DA46B1D8BBE1F0
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -13,6 +14,7 @@ import java.util.Date;
 
 import java.math.BigDecimal;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ApqTaskPlan extends DomainBase {
     private long tpsn;
     private long parentTpsn;
