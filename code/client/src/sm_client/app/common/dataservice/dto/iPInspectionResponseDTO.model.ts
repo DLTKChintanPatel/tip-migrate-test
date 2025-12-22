@@ -1,6 +1,6 @@
 import { BaseDTO } from '../dto/baseDTO.model';
 import { IPInspectRecord } from '../dto/iPInspectRecord.model';
-import { SerialDTO } from './serialDTO.model';
+import { SerialDTO } from '../dto/serialDTO.model';
 import { InspectionCriteriaDTO } from '../dto/inspectionCriteriaDTO.model';
 import { GOperationStatus } from '../domain/gOperationStatus.model';
 import { IpType } from '../domain/ipType.model';

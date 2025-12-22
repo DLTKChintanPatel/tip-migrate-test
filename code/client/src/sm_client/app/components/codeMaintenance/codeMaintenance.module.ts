@@ -12,7 +12,6 @@ import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
 import { FracasModule } from "./fracas/fracas.module";
-import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
@@ -89,7 +88,6 @@ import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
 import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
-import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
@@ -146,7 +144,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         FactoryCodeModule,
         FracasModule,
         WarehouseModule,
-        BinLocationModule,
         ProductGroupModule,
         WorkCenterModule,
         DefectLocationModule,
@@ -223,7 +220,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         SupplierStatusModule,
         KeyWordModule,
         AssetStatusModule,
-        ApqVoidModule,
         FmeVoidModule,
         AllocationStatusModule,
         InventoryStatusModule,
