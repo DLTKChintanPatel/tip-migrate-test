@@ -59,22 +59,22 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     stockRoom: string;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    gtProcessGridConfig = signal<TipGridConfig<GtProcessItemDTO>>(null);
-    gtProcessGridHelper = signal<GridHelper>(null);
-    gtProcessDataGrid = viewChild<GridComponent>(GridComponent);
     gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {[key: string]: number[]};
     gtStockRoomList: AcGtAccess[];
     pivotDataSource: PivotGridDataSource;
     clickTimer: any;
     lastRowCLickedId: number;
-    gtProcessListGridCustomStore = signal<CustomStore>(null);
     needRefreshForFormatting: boolean;
     isGridContentReadyExecuted: boolean;
     isExporting?: boolean;
 
     // Signal properties
     warningMessage = signal<string>('');
+    gtProcessGridConfig = signal<TipGridConfig<GtProcessItemDTO>>(null);
+    gtProcessGridHelper = signal<GridHelper>(null);
+    gtProcessDataGrid = viewChild<GridComponent>(GridComponent);
+    gtProcessListGridCustomStore = signal<CustomStore>(null);
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router) {

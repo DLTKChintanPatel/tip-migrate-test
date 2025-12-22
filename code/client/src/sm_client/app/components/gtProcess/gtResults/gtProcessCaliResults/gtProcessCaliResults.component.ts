@@ -1370,7 +1370,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     toolGridDataModified(): void {
-        this.gridDataModified = true;
+        this.gridDataModified.set(true);
         //Lock the record
         if (this.domain.gtSelectRow() && !lodash.isEmpty(this.domain.gtSelectRow().gtsn) && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
             super.lockRecord(this.domain.gtSelectRow().gtsn);
@@ -1379,7 +1379,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     cancelToolGridEdit(): void {
         this.stdToolNumGridData.set(lodash.cloneDeep( this.origStdToolNumGridData ));
-        this.gridDataModified = false;
+        this.gridDataModified.set(false);
         if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
             super.unlockRecord(this.domain.gtSelectRow().gtsn);
         }
