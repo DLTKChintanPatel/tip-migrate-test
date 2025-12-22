@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import $log from 'hlog';
@@ -20,7 +21,10 @@ import $log from 'hlog';
 @Component({
     selector: 'dela-assistant',
     templateUrl: './delaAssistant.component.html',
-    styleUrls: ['./delaAssistant.component.css']
+    styleUrls: ['./delaAssistant.component.css'],
+    standalone: true,  // Converted to standalone for use in standalone AppComponent
+    imports: [CommonModule],  // Required for *ngIf and other common directives
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]  // Required to use custom web components like <deltek-assistant>
 })
 export class DelaAssistantComponent implements OnInit, AfterViewInit, OnDestroy {
 

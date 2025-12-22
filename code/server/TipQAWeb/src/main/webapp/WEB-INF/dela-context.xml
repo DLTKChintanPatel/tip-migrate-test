@@ -77,6 +77,9 @@
 
     <bean id="delaSQLiteRepository" class="com.tiptech.dela.repository.DelaSQLiteRepository"
           lazy-init="true">
+        <!-- IMPORTANT: delaConfiguration must be set BEFORE dataSource -->
+        <!-- This initializes dimension mapping from dela.sqlite.vector.supported.dimensions -->
+        <property name="delaConfiguration" ref="delaConfiguration"/>
         <property name="dataSource" ref="delaSqliteDataSource"/>
     </bean>
 
@@ -140,6 +143,9 @@
         <property name="ragSimilarityThreshold" value="${dela.rag.similarity.threshold}"/>
         <property name="securityAuditEnabled" value="${dela.security.audit.enabled}"/>
         <property name="securityPermissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
+        <!-- Multi-Provider Configuration (v2.0.0) -->
+        <property name="aiProviderCompletion" value="${dela.ai.completion.provider:dgpt}"/>
+        <property name="aiProviderEmbedding" value="${dela.ai.embedding.provider:dgpt}"/>
         <!-- DGPT Configuration -->
         <property name="dgptAuthEndpoint" value="${dela.dgpt.auth.endpoint}"/>
         <property name="dgptCompletionEndpoint" value="${dela.dgpt.completion.endpoint}"/>
@@ -220,6 +226,53 @@
     </bean>
 
     <!-- ============================================ -->
+    <!-- Multi-Provider AI Integration (v2.0.0)       -->
+    <!-- ============================================ -->
+
+    <!-- DGPT Provider (wraps existing DGPTService) -->
+    <bean id="dgptProvider" class="com.tiptech.dela.provider.impl.DGPTProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="dgptService" ref="dgptService"/>
+    </bean>
+
+    <!-- OpenAI Provider -->
+    <bean id="openAIProvider" class="com.tiptech.dela.provider.impl.OpenAIProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+    </bean>
+
+    <!-- Azure OpenAI Provider -->
+    <bean id="azureOpenAIProvider" class="com.tiptech.dela.provider.impl.AzureOpenAIProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+    </bean>
+
+    <!-- Amazon Bedrock Provider -->
+    <bean id="bedrockProvider" class="com.tiptech.dela.provider.impl.BedrockProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+    </bean>
+
+    <!-- Anthropic Provider -->
+    <bean id="anthropicProvider" class="com.tiptech.dela.provider.impl.AnthropicProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+    </bean>
+
+    <!-- AI Provider Factory -->
+    <bean id="aiProviderFactory" class="com.tiptech.dela.provider.AIProviderFactory"
+          init-method="init"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="dgptProvider" ref="dgptProvider"/>
+        <property name="openAIProvider" ref="openAIProvider"/>
+        <property name="azureOpenAIProvider" ref="azureOpenAIProvider"/>
+        <property name="bedrockProvider" ref="bedrockProvider"/>
+        <property name="anthropicProvider" ref="anthropicProvider"/>
+    </bean>
+
+    <!-- ============================================ -->
     <!-- Dela Service Layer                           -->
     <!-- ============================================ -->
 
@@ -243,7 +296,7 @@
     <bean id="delaVectorSearchService"
           class="com.tiptech.dela.service.DelaVectorSearchService"
           lazy-init="true">
-        <property name="dgptService" ref="dgptService"/>
+        <property name="aiProviderFactory" ref="aiProviderFactory"/>
         <property name="sqliteRepository" ref="delaSQLiteRepository"/>
         <property name="topK" value="${dela.rag.top.k.results}"/>
         <property name="similarityThreshold" value="${dela.rag.similarity.threshold}"/>
@@ -264,7 +317,7 @@
     <bean id="delaDocumentIndexingService"
           class="com.tiptech.dela.service.DelaDocumentIndexingService"
           lazy-init="true">
-        <property name="dgptService" ref="dgptService"/>
+        <property name="aiProviderFactory" ref="aiProviderFactory"/>
         <property name="sqliteRepository" ref="delaSQLiteRepository"/>
         <property name="chunkSize" value="${dela.dgpt.chunk.size:1024}"/>
         <property name="chunkOverlap" value="${dela.dgpt.chunk.overlap:256}"/>

@@ -17,24 +17,30 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * DelaDocumentIndexingService - Document Indexing with DGPT Embeddings
+ * DelaDocumentIndexingService - Document Indexing with AI Embeddings
  *
- * Handles automatic document indexing with DGPT text-embedding-3-large:
+ * MIGRATION v2.0.0: Uses AIProviderFactory for multi-provider embedding support
+ *
+ * Handles automatic document indexing with configurable embedding provider:
  * - Document chunking (configurable size and overlap)
  * - Batch processing with rate limiting
- * - Embedding generation via DGPT
+ * - Embedding generation via configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
  * - Storage in Vectorlite HNSW index
  *
  * Phase 3A Week 2: Document Indexing Implementation
  *
  * @author Ramesh
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class DelaDocumentIndexingService {
 
     private static final Logger logger = LogManager.getLogger(DelaDocumentIndexingService.class);
 
-    private DGPTService dgptService;
+    // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
+    // Old: DGPTService dgptService (direct DGPT dependency - kept commented for reference)
+    // private DGPTService dgptService;
+
+    private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
     private DelaSQLiteRepository sqliteRepository;
 
     @Value("${dela.dgpt.chunk.size:1024}")
@@ -100,15 +106,35 @@ public class DelaDocumentIndexingService {
                 try {
                     String chunk = chunks.get(i);
 
-                    // Generate embedding via DGPT
-                    List<Double> embedding = dgptService.getEmbeddings(userEmail, chunk, "document-indexing");
+                    // MIGRATION v2.0.0: Generate embedding via configured provider
+                    // OLD: List<Double> embedding = dgptService.getEmbeddings(userEmail, chunk, "document-indexing");
+                    com.tiptech.dela.model.ai.AIEmbeddingRequest embeddingRequest =
+                        new com.tiptech.dela.model.ai.AIEmbeddingRequest(userEmail, chunk, "document-indexing");
 
-                    if (embedding == null || embedding.size() != 3072) {
-                        logger.error("Invalid embedding received for chunk {} of document {}", i, dmsn);
+                    com.tiptech.dela.provider.AIProviderService embeddingProvider =
+                        aiProviderFactory.getEmbeddingProvider();
+                    com.tiptech.dela.model.ai.AIEmbeddingResponse embeddingResponse =
+                        embeddingProvider.getEmbeddings(embeddingRequest);
+
+                    List<Double> embedding = embeddingResponse.getEmbedding();
+
+                    // MULTI-DIMENSION SUPPORT (v2.0.0): Validate embedding dimension
+                    if (embedding == null) {
+                        logger.error("Null embedding received for chunk {} of document {}", i, dmsn);
                         continue;
                     }
 
-                    // Insert embedding into Vectorlite HNSW index
+                    // Validate the embedding dimension is supported
+                    try {
+                        sqliteRepository.validateEmbeddingDimension(embedding);
+                        logger.debug("Chunk {} embedding validated: {}d dimensions", i, embedding.size());
+                    } catch (IllegalArgumentException e) {
+                        logger.error("Invalid embedding dimension for chunk {} of document {}: {}",
+                            i, dmsn, e.getMessage());
+                        continue;
+                    }
+
+                    // Insert embedding into dimension-specific Vectorlite HNSW table
                     long embeddingRowId = sqliteRepository.insertEmbedding(embedding);
 
                     // Save document chunk with link to embedding
@@ -341,16 +367,29 @@ public class DelaDocumentIndexingService {
     }
 
     /**
-     * Check if DGPT service is available
+     * Check if AI embedding provider is available
      *
-     * @param userEmail User email for DGPT authentication
-     * @return true if DGPT is available
+     * MIGRATION v2.0.0: Now checks configured embedding provider, not just DGPT
+     *
+     * @param userEmail User email for authentication
+     * @return true if embedding provider is available
      */
     public boolean isDGPTAvailable(String userEmail) {
         try {
-            return dgptService.getCapabilities(userEmail) != null;
+            // MIGRATION v2.0.0: Check if embedding provider is available
+            // OLD: return dgptService.getCapabilities(userEmail) != null;
+            com.tiptech.dela.provider.AIProviderService embeddingProvider =
+                aiProviderFactory.getEmbeddingProvider();
+
+            // Try a simple embedding request to verify availability
+            com.tiptech.dela.model.ai.AIEmbeddingRequest testRequest =
+                new com.tiptech.dela.model.ai.AIEmbeddingRequest(userEmail, "test", "availability-check");
+            com.tiptech.dela.model.ai.AIEmbeddingResponse response =
+                embeddingProvider.getEmbeddings(testRequest);
+
+            return response != null && response.getEmbedding() != null;
         } catch (Exception e) {
-            logger.warn("DGPT service not available: {}", e.getMessage());
+            logger.warn("AI embedding provider not available: {}", e.getMessage());
             return false;
         }
     }
@@ -366,9 +405,15 @@ public class DelaDocumentIndexingService {
 
     // Setters for Spring XML configuration
 
-    public void setDgptService(DGPTService dgptService) {
-        this.dgptService = dgptService;
+    // MIGRATION v2.0.0: New setter for AIProviderFactory
+    public void setAiProviderFactory(com.tiptech.dela.provider.AIProviderFactory aiProviderFactory) {
+        this.aiProviderFactory = aiProviderFactory;
     }
+
+    // OLD: Keep commented for Spring XML migration reference
+    // public void setDgptService(DGPTService dgptService) {
+    //     this.dgptService = dgptService;
+    // }
 
     public void setSqliteRepository(DelaSQLiteRepository sqliteRepository) {
         this.sqliteRepository = sqliteRepository;

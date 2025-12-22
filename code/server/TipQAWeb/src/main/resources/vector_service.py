@@ -29,44 +29,99 @@ def load_vectorlite(conn):
         return False
 
 
-def init_database(db_path):
-    """Initialize database with vector tables"""
+def init_database_with_dimension(db_path, table_name, dimension):
+    """
+    Initialize database with dimension-specific vector table
+
+    Args:
+        db_path: Path to SQLite database
+        table_name: Name of table to create (e.g., "dela_embeddings_1024d")
+        dimension: Embedding dimension (e.g., 1024, 1536, 3072)
+
+    Returns:
+        dict: {"success": True/False, "message": ...}
+    """
     try:
+        print(f"[INIT] Starting initialization for {table_name} with {dimension} dimensions", file=sys.stderr)
+        print(f"[INIT] Database path: {db_path}", file=sys.stderr)
+
+        # Create database directory if it doesn't exist
+        from pathlib import Path
+        db_path_obj = Path(db_path)
+        db_dir = db_path_obj.parent
+
+        print(f"[INIT] Database directory: {db_dir}", file=sys.stderr)
+        if not db_dir.exists():
+            print(f"[INIT] Creating database directory: {db_dir}", file=sys.stderr)
+            db_dir.mkdir(parents=True, exist_ok=True)
+
         conn = sqlite3.connect(db_path, timeout=30.0)
         conn.enable_load_extension(True)  # Enable extension loading
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA busy_timeout=30000")
         cursor = conn.cursor()
 
-        # Load vectorlite
+        # Load vectorlite with detailed error reporting
+        print(f"[INIT] Loading vectorlite extension...", file=sys.stderr)
         if not load_vectorlite(conn):
-            return {"success": False, "error": "Failed to load vectorlite"}
+            error_msg = "Failed to load vectorlite extension - check that vectorlite_py is installed"
+            print(f"[INIT ERROR] {error_msg}", file=sys.stderr)
+            return {"success": False, "error": error_msg}
+        print(f"[INIT] ✓ Vectorlite loaded successfully", file=sys.stderr)
 
         # Check if table exists
         cursor.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='dela_embeddings'"
+            f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
         )
         if cursor.fetchone():
-            return {"success": True, "message": "Table already exists"}
+            print(f"[INIT] Table {table_name} already exists, skipping creation", file=sys.stderr)
+            return {"success": True, "message": f"Table {table_name} already exists"}
 
         # Create HNSW index file path (same directory as database)
-        from pathlib import Path
-        db_dir = Path(db_path).parent
-        index_file_path = str(db_dir / "dela_embeddings.hnsw")
-
-        print(f"Creating persistent HNSW index at: {index_file_path}", file=sys.stderr)
+        index_file_path = str(db_dir / f"{table_name}.hnsw")
+        print(f"[INIT] Creating persistent HNSW index at: {index_file_path} ({dimension}d)", file=sys.stderr)
+        print(f"[INIT] Index file path length: {len(index_file_path)} characters", file=sys.stderr)
 
         # Create vector table with PERSISTENT HNSW index
-        # The third parameter is the index file path for persistence
-        cursor.execute(f"""
-            CREATE VIRTUAL TABLE dela_embeddings USING vectorlite(
-                embedding float32[3072] cosine,
-                hnsw(max_elements=100000, M=32, ef_construction=200),
-                '{index_file_path}'
-            )
-        """)
+        # DIMENSION-AWARE HNSW CONFIGURATION (Windows-optimized for 14TB scalability)
+        #
+        # Windows has stricter memory limits during table creation.
+        # Larger dimensions need smaller initial max_elements to avoid "Not enough memory".
+        #
+        # Strategy: Start with conservative initial capacity, scale via multi-table sharding
+        # For 14TB: Use sharding (multiple tables per dimension) - see DELA_PRODUCTION_SCALE_14TB_GUIDE.md
 
-        # Create sequence table for rowid generation
+        # Dimension-aware max_elements (optimized for Windows + 14TB scalability)
+        if dimension <= 1024:
+            max_elements = 10000000  # 10M vectors = 40GB storage, 1GB RAM
+        elif dimension <= 1536:
+            max_elements = 5000000   # 5M vectors = 30GB storage, 500MB RAM
+        else:  # 3072d and larger dimensions
+            max_elements = 2000000   # 2M vectors = 24GB storage, 200MB RAM
+            # For 14TB with 3072d: Need ~700 shards of 2M vectors each
+            # Sharding implementation in Phase 2 (Q1 2026)
+
+        print(f"[INIT] Executing CREATE VIRTUAL TABLE command...", file=sys.stderr)
+        print(f"[INIT] HNSW config for {dimension}d: max_elements={max_elements:,}, M=32, ef_construction=200", file=sys.stderr)
+        print(f"[INIT] Initial capacity: {max_elements:,} vectors ≈ {(max_elements * dimension * 4) / (1024**3):.1f}GB storage", file=sys.stderr)
+        try:
+            cursor.execute(f"""
+                CREATE VIRTUAL TABLE {table_name} USING vectorlite(
+                    embedding float32[{dimension}] cosine,
+                    hnsw(max_elements={max_elements}, M=32, ef_construction=200),
+                    '{index_file_path}'
+                )
+            """)
+            print(f"[INIT] ✓ Virtual table created successfully", file=sys.stderr)
+        except Exception as create_error:
+            error_detail = f"Failed to create virtual table: {str(create_error)}"
+            print(f"[INIT ERROR] {error_detail}", file=sys.stderr)
+            print(f"[INIT ERROR] Error type: {type(create_error).__name__}", file=sys.stderr)
+            conn.close()
+            return {"success": False, "error": error_detail}
+
+        # Create sequence table for rowid generation (shared across all dimension tables)
+        print(f"[INIT] Creating sequence table...", file=sys.stderr)
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS dela_embedding_sequence (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -76,23 +131,49 @@ def init_database(db_path):
         cursor.execute(
             "INSERT OR IGNORE INTO dela_embedding_sequence (id, next_rowid) VALUES (1, 1)"
         )
+        print(f"[INIT] ✓ Sequence table created", file=sys.stderr)
 
         conn.commit()
         conn.close()
 
-        return {"success": True, "message": "Vector tables created successfully"}
+        success_msg = f"Vector table {table_name} created successfully with {dimension} dimensions"
+        print(f"[INIT] ✓ {success_msg}", file=sys.stderr)
+        return {"success": True, "message": success_msg}
 
     except Exception as e:
-        return {"success": False, "error": str(e)}
+        error_msg = f"{str(e)} (type: {type(e).__name__})"
+        print(f"[INIT ERROR] Unexpected error: {error_msg}", file=sys.stderr)
+        import traceback
+        traceback.print_exc(file=sys.stderr)
+        return {"success": False, "error": error_msg}
 
 
-def insert_embedding(db_path, rowid, embedding_json):
-    """Insert vector embedding into database"""
+def insert_embedding_with_dimension(db_path, rowid, embedding_json, table_name, dimension):
+    """
+    Insert vector embedding into dimension-specific table
+
+    Args:
+        db_path: Path to SQLite database
+        rowid: Explicit rowid for HNSW
+        embedding_json: JSON string of embedding vector
+        table_name: Target table (e.g., "dela_embeddings_512d")
+        dimension: Expected dimension (e.g., 512)
+
+    Returns:
+        dict: {"success": True/False, "rowid": ...}
+    """
     try:
+        # Log request data for embedding API
+        print(f"[EMBEDDING API] INSERT REQUEST - rowid: {rowid}, table: {table_name}, expected_dim: {dimension}", file=sys.stderr)
+
         # Parse embedding JSON
         embedding = json.loads(embedding_json)
-        if len(embedding) != 3072:
-            return {"success": False, "error": f"Expected 3072 dimensions, got {len(embedding)}"}
+        print(f"[EMBEDDING API] INSERT REQUEST - parsed embedding dimensions: {len(embedding)}", file=sys.stderr)
+        print(f"[EMBEDDING API] INSERT REQUEST - first 5 values: {embedding[:5]}", file=sys.stderr)
+        print(f"[EMBEDDING API] INSERT REQUEST - last 5 values: {embedding[-5:]}", file=sys.stderr)
+
+        if len(embedding) != dimension:
+            return {"success": False, "error": f"Expected {dimension} dimensions, got {len(embedding)}"}
 
         # Convert to numpy float32 array
         vec = np.array(embedding, dtype=np.float32)
@@ -121,12 +202,12 @@ def insert_embedding(db_path, rowid, embedding_json):
         print(f"DEBUG INSERT: About to insert rowid={rowid}, vec_bytes_len={len(vec.tobytes())}", file=sys.stderr)
 
         try:
-            # Insert vector
+            # Insert vector into dimension-specific table
             cursor.execute(
-                "INSERT INTO dela_embeddings(rowid, embedding) VALUES (?, ?)",
+                f"INSERT INTO {table_name}(rowid, embedding) VALUES (?, ?)",
                 (int(rowid), vec.tobytes())
             )
-            print(f"DEBUG INSERT: Execute successful, rowid={rowid}", file=sys.stderr)
+            print(f"DEBUG INSERT: Execute successful, table={table_name}, rowid={rowid}", file=sys.stderr)
 
             # Update sequence
             cursor.execute(
@@ -143,26 +224,40 @@ def insert_embedding(db_path, rowid, embedding_json):
             # But we can trust that if INSERT and COMMIT succeeded without exception, it worked
             conn.close()
 
-            return {"success": True, "rowid": int(rowid)}
+            # Log response data for embedding API
+            response = {"success": True, "rowid": int(rowid)}
+            print(f"[EMBEDDING API] INSERT RESPONSE - {json.dumps(response)}", file=sys.stderr)
+            return response
 
         except Exception as insert_error:
             error_msg = f"Insert failed: {str(insert_error)}, Error type: {type(insert_error).__name__}"
             print(f"ERROR INSERT: {error_msg}", file=sys.stderr)
             conn.rollback()
             conn.close()
-            return {"success": False, "error": error_msg}
+            error_response = {"success": False, "error": error_msg}
+            print(f"[EMBEDDING API] INSERT ERROR - {json.dumps(error_response)}", file=sys.stderr)
+            return error_response
 
     except Exception as e:
-        return {"success": False, "error": str(e)}
+        error_response = {"success": False, "error": str(e)}
+        print(f"[EMBEDDING API] INSERT ERROR - {json.dumps(error_response)}", file=sys.stderr)
+        return error_response
 
 
-def search_vectors(db_path, query_embedding_json, limit=10, similarity_threshold=0.0):
+def search_vectors_with_dimension(db_path, query_embedding_json, limit, similarity_threshold, table_name, dimension):
     """
-    Search for similar vectors using persistent HNSW index
+    Search for similar vectors using dimension-specific persistent HNSW index
 
-    This function searches the dela_embeddings table which is backed by
-    a persistent HNSW index file (dela_embeddings.hnsw). The index file
-    provides fast approximate nearest neighbor search with persistence.
+    Args:
+        db_path: Path to SQLite database
+        query_embedding_json: JSON string of query vector
+        limit: Maximum number of results
+        similarity_threshold: Minimum similarity score (0.0 to 1.0)
+        table_name: Source table (e.g., "dela_embeddings_768d")
+        dimension: Expected dimension (e.g., 768)
+
+    Returns:
+        dict: {"success": True/False, "results": [...], "count": ...}
     """
     try:
         # Parse query embedding
@@ -178,8 +273,8 @@ def search_vectors(db_path, query_embedding_json, limit=10, similarity_threshold
         if not isinstance(query, list):
             return {"success": False, "error": f"Query must be a list, got {type(query).__name__}: {query}"}
 
-        if len(query) != 3072:
-            return {"success": False, "error": f"Expected 3072 dimensions, got {len(query)}"}
+        if len(query) != dimension:
+            return {"success": False, "error": f"Expected {dimension} dimensions, got {len(query)}"}
 
         # Convert to numpy float32 array
         query_vec = np.array(query, dtype=np.float32)
@@ -187,11 +282,11 @@ def search_vectors(db_path, query_embedding_json, limit=10, similarity_threshold
         # Verify HNSW index file exists
         from pathlib import Path
         db_dir = Path(db_path).parent
-        index_file_path = db_dir / "dela_embeddings.hnsw"
+        index_file_path = db_dir / f"{table_name}.hnsw"
 
         if index_file_path.exists():
             index_size = index_file_path.stat().st_size
-            print(f"DEBUG SEARCH: Using persistent HNSW index: {index_file_path}", file=sys.stderr)
+            print(f"DEBUG SEARCH: Using persistent HNSW index: {index_file_path} ({dimension}d)", file=sys.stderr)
             print(f"DEBUG SEARCH: Index file size: {index_size:,} bytes", file=sys.stderr)
         else:
             print(f"WARNING SEARCH: HNSW index file not found at {index_file_path}", file=sys.stderr)
@@ -227,13 +322,13 @@ def search_vectors(db_path, query_embedding_json, limit=10, similarity_threshold
             # The vectorlite extension automatically loads the index from disk
             # when the table is accessed, providing both speed and persistence.
             # ================================================================
-            results = cursor.execute("""
+            results = cursor.execute(f"""
                 SELECT rowid, distance
-                FROM dela_embeddings
+                FROM {table_name}
                 WHERE knn_search(embedding, knn_param(?, ?))
             """, (query_vec.tobytes(), int(limit))).fetchall()
 
-            print(f"DEBUG SEARCH: ✓ HNSW index search completed, found {len(results)} results", file=sys.stderr)
+            print(f"DEBUG SEARCH: ✓ HNSW index search completed on {table_name}, found {len(results)} results", file=sys.stderr)
             if results:
                 print(f"DEBUG SEARCH: Top result: rowid={results[0][0]}, distance={results[0][1]:.4f}", file=sys.stderr)
         except Exception as query_error:
@@ -298,40 +393,50 @@ def main():
         result = None
 
         if command == "init":
-            result = init_database(db_path)
+            # New: init <db_path> <table_name> <dimension>
+            if len(sys.argv) < 5:
+                result = {"success": False, "error": "Missing arguments: need <db_path> <table_name> <dimension>"}
+            else:
+                table_name = sys.argv[3]
+                dimension = int(sys.argv[4])
+                result = init_database_with_dimension(db_path, table_name, dimension)
 
         elif command == "insert":
-            if len(sys.argv) < 4:
-                result = {"success": False, "error": "Missing arguments: rowid required, embedding via STDIN"}
+            # New: insert <db_path> <rowid> <table_name> <dimension> (embedding via STDIN)
+            if len(sys.argv) < 6:
+                result = {"success": False, "error": "Missing arguments: need <db_path> <rowid> <table_name> <dimension>, embedding via STDIN"}
             else:
                 rowid = sys.argv[3]
+                table_name = sys.argv[4]
+                dimension = int(sys.argv[5])
                 # Read embedding from STDIN
                 embedding_json = sys.stdin.read().strip()
                 if not embedding_json:
                     result = {"success": False, "error": "No embedding data received via STDIN"}
                 else:
-                    result = insert_embedding(db_path, rowid, embedding_json)
+                    result = insert_embedding_with_dimension(db_path, rowid, embedding_json, table_name, dimension)
 
         elif command == "search":
-            if len(sys.argv) < 5:
-                result = {"success": False, "error": f"Missing arguments: need <db> <limit> <threshold>, got {len(sys.argv)} args"}
+            # New: search <db_path> <limit> <threshold> <table_name> <dimension> (query via STDIN)
+            if len(sys.argv) < 7:
+                result = {"success": False, "error": f"Missing arguments: need <db_path> <limit> <threshold> <table_name> <dimension>, got {len(sys.argv)} args"}
             else:
+                limit = int(sys.argv[3])
+                threshold = float(sys.argv[4])
+                table_name = sys.argv[5]
+                dimension = int(sys.argv[6])
+
                 # Read query embedding from STDIN (to avoid Windows command-line length limit)
                 query_json = sys.stdin.read().strip()
 
                 # Debug: log what we received from STDIN
                 print(f"DEBUG: Received {len(query_json)} chars from STDIN", file=sys.stderr)
-                if len(query_json) > 0:
-                    print(f"DEBUG: First 200 chars: {query_json[:min(200, len(query_json))]}", file=sys.stderr)
-                    if len(query_json) > 100:
-                        print(f"DEBUG: Last 100 chars: {query_json[-100:]}", file=sys.stderr)
+                print(f"DEBUG: Table: {table_name}, Dimension: {dimension}", file=sys.stderr)
 
                 if not query_json:
                     result = {"success": False, "error": "No query embedding received via STDIN"}
                 else:
-                    limit = int(sys.argv[3])
-                    threshold = float(sys.argv[4])
-                    result = search_vectors(db_path, query_json, limit, threshold)
+                    result = search_vectors_with_dimension(db_path, query_json, limit, threshold, table_name, dimension)
 
         elif command == "next_rowid":
             result = get_next_rowid(db_path)

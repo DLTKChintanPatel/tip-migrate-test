@@ -13,23 +13,27 @@ import java.util.Map;
  * DelaVectorSearchService
  *
  * Provides vector similarity search capabilities for RAG (Retrieval-Augmented Generation).
- * Uses DGPT embeddings and Vectorlite HNSW index for fast approximate nearest neighbor search.
+ * MIGRATION v2.0.0: Uses AIProviderFactory for multi-provider embedding support
  *
  * Key Features:
- * - Query embedding generation via DGPT
+ * - Query embedding generation via configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
  * - HNSW vector similarity search
  * - Business unit filtering for security
  * - Similarity threshold filtering
  * - Top-K retrieval
  *
  * @author Ramesh
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class DelaVectorSearchService {
 
     private static final Logger logger = LogManager.getLogger(DelaVectorSearchService.class);
 
-    private DGPTService dgptService;
+    // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
+    // Old: DGPTService dgptService (direct DGPT dependency - kept commented for reference)
+    // private DGPTService dgptService;
+
+    private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
     private DelaSQLiteRepository sqliteRepository;
 
     // Configuration (Phase 1: Improved for better recall with questions)
@@ -38,9 +42,14 @@ public class DelaVectorSearchService {
 
     // Setters for Spring injection
 
-    public void setDgptService(DGPTService dgptService) {
-        this.dgptService = dgptService;
+    public void setAiProviderFactory(com.tiptech.dela.provider.AIProviderFactory aiProviderFactory) {
+        this.aiProviderFactory = aiProviderFactory;
     }
+
+    // Keep old setter commented for Spring XML migration reference
+    // public void setDgptService(DGPTService dgptService) {
+    //     this.dgptService = dgptService;
+    // }
 
     public void setSqliteRepository(DelaSQLiteRepository sqliteRepository) {
         this.sqliteRepository = sqliteRepository;
@@ -67,17 +76,35 @@ public class DelaVectorSearchService {
         try {
             logger.info("Vector search: query='{}', topK={}, businessUnit={}", query, topK, businessUnit);
 
-            // Step 1: Generate query embedding via DGPT
+            // MIGRATION v2.0.0: Generate query embedding via configured provider
             long startTime = System.currentTimeMillis();
-            List<Double> queryEmbedding = dgptService.getEmbeddings(userEmail, query, "rag-search");
+            com.tiptech.dela.model.ai.AIEmbeddingRequest embeddingRequest =
+                new com.tiptech.dela.model.ai.AIEmbeddingRequest(userEmail, query, "rag-search");
+
+            com.tiptech.dela.provider.AIProviderService embeddingProvider =
+                aiProviderFactory.getEmbeddingProvider();
+            com.tiptech.dela.model.ai.AIEmbeddingResponse embeddingResponse =
+                embeddingProvider.getEmbeddings(embeddingRequest);
+
+            List<Double> queryEmbedding = embeddingResponse.getEmbedding();
             long embeddingTime = System.currentTimeMillis() - startTime;
 
-            if (queryEmbedding == null || queryEmbedding.size() != 3072) {
-                logger.error("Failed to generate query embedding or invalid dimensions");
+            // MULTI-DIMENSION SUPPORT (v2.0.0): Validate embedding dimension
+            if (queryEmbedding == null) {
+                logger.error("Failed to generate query embedding - embedding is null");
                 return new ArrayList<>();
             }
 
-            logger.debug("Query embedding generated in {}ms", embeddingTime);
+            // Validate the embedding dimension is supported
+            try {
+                sqliteRepository.validateEmbeddingDimension(queryEmbedding);
+                logger.debug("Query embedding validated: {}d dimensions", queryEmbedding.size());
+            } catch (IllegalArgumentException e) {
+                logger.error("Invalid query embedding dimension: {}", e.getMessage());
+                return new ArrayList<>();
+            }
+
+            logger.debug("Query embedding generated in {}ms ({}d)", embeddingTime, queryEmbedding.size());
 
             // Step 2: Perform vector search using Python (bypasses Windows JDBC/JNI crash)
             startTime = System.currentTimeMillis();
