@@ -43,6 +43,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     navigationService: NavigationService;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     gtPreviewCritGridComponent = viewChild<GridComponent>('gtPreviewCritGrid');
+    procedureListGridComponent = viewChild<GridComponent>('procedureListGrid')
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService, router: Router) {
         super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
