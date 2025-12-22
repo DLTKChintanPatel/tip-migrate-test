@@ -1163,7 +1163,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     toolGridDataModified(): void {
-        this.gridDataModified = true;
+        this.gridDataModified.set(true);
         if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
             super.lockRecord(this.domain.gtSelectRow().gtsn);
         }
@@ -1171,7 +1171,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     cancelToolGridEdit(): void {
         this.stdToolNumGridData.set(lodash.cloneDeep(this.origStdToolNumGridData));
-        this.gridDataModified = false;
+        this.gridDataModified.set(false);
         if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
             super.unlockRecord(this.domain.gtSelectRow().gtsn);
         }

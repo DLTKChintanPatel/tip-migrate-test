@@ -30,21 +30,24 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 // For handling the common functionality
 
 export class GtResultsCommonController extends GtProcessCommonController {
+    // Signals
     auditListGridConfig = signal<TipGridConfig<any>>(null);
+    stdToolNumGridData = signal<StandardToolUsedObj[]>([]);
+    gridDataModified = signal<boolean>(false);
+    stdToolNumGridHelper = signal<GridHelper>(null);
+    auditListGridHelper = signal<GridHelper>(null);
+    stdToolNumGridConfig = signal<TipGridConfig<any>>(null);
+    stdToolNumHistoryListGridConfig = signal<TipGridConfig<any>>(null);
+
+    // Non-signal properties
     currentPrevMaintRec: any;
     currentCalibRec: any;
-    stdToolNumGridData = signal<StandardToolUsedObj[]>([]);
     origStdToolNumGridData: StandardToolUsedObj[];
-    gridDataModified: boolean;
     gtCalResultList: GtCalResultExt[];
     stdToolNumGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
     stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES;
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGridHelper = signal<GridHelper>(null);
-    auditListGridHelper = signal<GridHelper>(null);
-    stdToolNumGridConfig = signal<TipGridConfig<any>>(null);
-    stdToolNumHistoryListGridConfig = signal<TipGridConfig<any>>(null);
     parentScope: any;
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, protected router: Router) {
@@ -246,7 +249,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
                 } else {
                     this.stdToolNumGridData.set(data.standardToolUsedList || []);
                     this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData());
-                    this.gridDataModified = false;
+                    this.gridDataModified.set(false);
                 }
             });
         }
@@ -275,7 +278,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     onAssetNumberValueChanged(e: ValueChangedEvent, options): void {
 		options.data.toolNum = lodash.toUpper(e.value);
-        this.gridDataModified = true;
+        this.gridDataModified.set(true);
 	}
     
     getResultsText(calResult: any): Promise<void> {
