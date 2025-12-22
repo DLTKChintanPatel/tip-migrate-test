@@ -45,6 +45,69 @@ public class DelaSQLiteRepository {
     // Python Vector Service - bypasses Java/JNI crash on Windows
     private com.tiptech.dela.service.PythonVectorService pythonVectorService;
 
+    // ============================================
+    // MULTI-DIMENSION HNSW SUPPORT (v2.0.0)
+    // ============================================
+    // Maps embedding dimensions to their corresponding HNSW table names
+    // Populated from dela.properties configuration during initialization
+    private final Map<Integer, String> dimensionTables = new HashMap<>();
+
+    // Configuration for supported dimensions (will be injected from DelaConfiguration)
+    private List<Integer> supportedDimensions = new ArrayList<>();
+
+    // DelaConfiguration reference (for reading dimension config)
+    private com.tiptech.dela.config.DelaConfiguration delaConfiguration;
+
+    /**
+     * Set DelaConfiguration (injected by Spring)
+     * This must be called before setDataSource()
+     */
+    public void setDelaConfiguration(com.tiptech.dela.config.DelaConfiguration delaConfiguration) {
+        this.delaConfiguration = delaConfiguration;
+        initializeDimensionMapping();
+    }
+
+    /**
+     * Initialize dimension mapping from configuration
+     * Parses dela.sqlite.vector.supported.dimensions property (comma-separated)
+     */
+    private void initializeDimensionMapping() {
+        if (delaConfiguration == null) {
+            System.out.println("⚠️ WARNING: DelaConfiguration not injected, using default dimensions: 1024,1536,3072");
+            // Default fallback
+            supportedDimensions.add(1024);
+            supportedDimensions.add(1536);
+            supportedDimensions.add(3072);
+        } else {
+            String dimensionsConfig = delaConfiguration.getSqliteVectorSupportedDimensions();
+            if (dimensionsConfig == null || dimensionsConfig.trim().isEmpty()) {
+                System.out.println("⚠️ WARNING: dela.sqlite.vector.supported.dimensions not configured, using defaults: 1024,1536,3072");
+                supportedDimensions.add(1024);
+                supportedDimensions.add(1536);
+                supportedDimensions.add(3072);
+            } else {
+                // Parse comma-separated dimensions
+                String[] dims = dimensionsConfig.split(",");
+                for (String dim : dims) {
+                    try {
+                        int dimension = Integer.parseInt(dim.trim());
+                        supportedDimensions.add(dimension);
+                    } catch (NumberFormatException e) {
+                        System.out.println("⚠️ WARNING: Invalid dimension value: " + dim);
+                    }
+                }
+                System.out.println("✓ Loaded supported dimensions from config: " + supportedDimensions);
+            }
+        }
+
+        // Build dimension-to-table mapping
+        for (Integer dimension : supportedDimensions) {
+            String tableName = "dela_embeddings_" + dimension + "d";
+            dimensionTables.put(dimension, tableName);
+            System.out.println("  - " + dimension + "d → " + tableName);
+        }
+    }
+
     /**
      * Initialize the repository with SQLite DataSource
      */
@@ -585,54 +648,72 @@ public class DelaSQLiteRepository {
                         rs.close();
                     }
 
-                    System.out.println("Now creating vector table...");
+                    System.out.println("Now creating dimension-specific vector tables...");
 
-                    // Check if dela_embeddings table already exists
+                    // ===================================================================
+                    // MULTI-DIMENSION HNSW TABLE CREATION (v2.0.0)
+                    // ===================================================================
+                    // Create separate HNSW table for each configured dimension
+                    // This allows supporting multiple embedding models with different dimensions
+                    // (e.g., 1024d for Bedrock, 1536d for ada-002, 3072d for text-embedding-3-large)
+                    // ===================================================================
+
                     Statement checkStmt = connection.createStatement();
-                    ResultSet tableCheck = checkStmt.executeQuery(
-                        "SELECT name FROM sqlite_master WHERE type='table' AND name='dela_embeddings'"
-                    );
-                    boolean tableExists = tableCheck.next();
-                    tableCheck.close();
-                    checkStmt.close();
 
-                    if (!tableExists) {
-                        System.out.println("dela_embeddings table does not exist, creating via Python...");
+                    for (Map.Entry<Integer, String> entry : dimensionTables.entrySet()) {
+                        int dimension = entry.getKey();
+                        String tableName = entry.getValue();
 
-                        // ===================================================================
-                        // PYTHON BRIDGE TABLE CREATION
-                        // ===================================================================
-                        // We use Python to create the table because:
-                        // 1. JDBC vectorlite has Windows crash bug (GitHub Issue #27)
-                        // 2. Python vectorlite works perfectly (tested and verified)
-                        // 3. Python can create table with full HNSW support safely
-                        // ===================================================================
+                        System.out.println("  Checking table: " + tableName + " (" + dimension + " dimensions)");
 
-                        // Use Python service to create table (avoids JDBC crash)
-                        boolean created = pythonVectorService.initializeDatabase();
+                        // Check if table already exists
+                        ResultSet tableCheck = checkStmt.executeQuery(
+                            "SELECT name FROM sqlite_master WHERE type='table' AND name='" + tableName + "'"
+                        );
+                        boolean tableExists = tableCheck.next();
+                        tableCheck.close();
 
-                        if (created) {
-                            System.out.println("✓ Vector table created successfully via Python (HNSW enabled)");
+                        if (!tableExists) {
+                            System.out.println("    Table does not exist, creating via Python...");
+
+                            // ===================================================================
+                            // PYTHON BRIDGE TABLE CREATION
+                            // ===================================================================
+                            // We use Python to create the table because:
+                            // 1. JDBC vectorlite has Windows crash bug (GitHub Issue #27)
+                            // 2. Python vectorlite works perfectly (tested and verified)
+                            // 3. Python can create table with full HNSW support safely
+                            // ===================================================================
+
+                            // Use Python service to create dimension-specific table (avoids JDBC crash)
+                            boolean created = pythonVectorService.initializeDatabaseWithDimension(tableName, dimension);
+
+                            if (created) {
+                                System.out.println("    ✓ Table " + tableName + " created successfully via Python (HNSW enabled)");
+                            } else {
+                                throw new RuntimeException("Failed to create table " + tableName + " via Python - check Python service logs");
+                            }
+
+                            // ===================================================================
+                            // OLD JDBC APPROACH (COMMENTED OUT - CAUSES JVM CRASH)
+                            // ===================================================================
+                            // Statement createTableStmt = connection.createStatement();
+                            // createTableStmt.execute(
+                            //     "CREATE VIRTUAL TABLE " + tableName + " USING vectorlite(" +
+                            //     "  embedding float32[" + dimension + "] cosine, " +
+                            //     "  hnsw(max_elements=100000, M=32, ef_construction=200)" +
+                            //     ")"
+                            // );
+                            // createTableStmt.close();
+                            // ===================================================================
+
                         } else {
-                            throw new RuntimeException("Failed to create vector table via Python - check Python service logs");
+                            System.out.println("    ✓ Table " + tableName + " already exists, skipping creation");
                         }
-
-                        // ===================================================================
-                        // OLD JDBC APPROACH (COMMENTED OUT - CAUSES JVM CRASH)
-                        // ===================================================================
-                        // Statement createTableStmt = connection.createStatement();
-                        // createTableStmt.execute(
-                        //     "CREATE VIRTUAL TABLE dela_embeddings USING vectorlite(" +
-                        //     "  embedding float32[3072] cosine, " +
-                        //     "  hnsw(max_elements=100000, M=32, ef_construction=200)" +
-                        //     ")"
-                        // );
-                        // createTableStmt.close();
-                        // ===================================================================
-
-                    } else {
-                        System.out.println("✓ dela_embeddings table already exists, skipping creation");
                     }
+
+                    checkStmt.close();
+                    System.out.println("✅ All dimension-specific vector tables created/verified");
 
                     // Update document chunks table to link with embeddings
                     // Note: embedding_rowid references dela_embeddings.rowid
@@ -689,38 +770,49 @@ public class DelaSQLiteRepository {
      *
      * IMPORTANT: Uses Python bridge to bypass Java/JNI crash on Windows
      *
-     * @param embedding List of 3072 double values from DGPT text-embedding-3-large
+     * MULTI-DIMENSION SUPPORT (v2.0.0):
+     * Automatically detects embedding dimension and inserts into the appropriate table:
+     * - 1024d → dela_embeddings_1024d (AWS Bedrock: Titan, Cohere)
+     * - 1536d → dela_embeddings_1536d (OpenAI: text-embedding-ada-002)
+     * - 3072d → dela_embeddings_3072d (OpenAI/Azure: text-embedding-3-large)
+     *
+     * @param embedding List of embedding values (dimension must be in supported list)
      * @return rowid of inserted embedding
+     * @throws IllegalArgumentException if embedding dimension is not supported
      */
     public long insertEmbedding(List<Double> embedding) {
-        if (embedding.size() != 3072) {
-            throw new IllegalArgumentException(
-                "Embedding must have exactly 3072 dimensions, got: " + embedding.size());
-        }
+        // ===================================================================
+        // MULTI-DIMENSION SUPPORT (v2.0.0)
+        // ===================================================================
+        // Validate dimension is supported and get the appropriate table
+        validateEmbeddingDimension(embedding);
+        int dimension = embedding.size();
+        String tableName = getVectorTableForDimension(dimension);
 
         try {
             System.out.println("INSERT: Using Python bridge to insert embedding (bypassing Java/JNI crash)");
-            System.out.println("INSERT: Embedding dimensions: " + embedding.size());
+            System.out.println("INSERT: Embedding dimensions: " + dimension);
+            System.out.println("INSERT: Target table: " + tableName);
             System.out.println("INSERT: First few values: " + embedding.subList(0, Math.min(5, embedding.size())));
 
             // Get next rowid via Python
             long nextRowid = pythonVectorService.getNextRowid();
             System.out.println("INSERT: Next available rowid: " + nextRowid);
 
-            // Insert via Python (NO JVM CRASH!)
-            long insertedRowid = pythonVectorService.insertEmbedding(nextRowid, embedding);
+            // Insert via Python into dimension-specific table (NO JVM CRASH!)
+            long insertedRowid = pythonVectorService.insertEmbeddingWithDimension(nextRowid, embedding, tableName, dimension);
 
             if (insertedRowid > 0) {
-                System.out.println("INSERT: ✓ Embedding inserted successfully via Python (rowid=" + insertedRowid + ")");
+                System.out.println("INSERT: ✓ Embedding inserted successfully via Python into " + tableName + " (rowid=" + insertedRowid + ")");
                 return insertedRowid;
             } else {
-                throw new RuntimeException("Python insertion failed");
+                throw new RuntimeException("Python insertion failed for table " + tableName);
             }
 
         } catch (Exception e) {
             System.out.println("Failed to insert embedding via Python: " + e.getMessage());
             e.printStackTrace(System.out);
-            throw new RuntimeException("Failed to insert embedding", e);
+            throw new RuntimeException("Failed to insert embedding into " + tableName, e);
         }
 
         /* OLD CRASHING JDBC CODE - COMMENTED OUT FOR FUTURE REFERENCE
@@ -823,29 +915,44 @@ public class DelaSQLiteRepository {
      *
      * IMPORTANT: Uses Python bridge to bypass Java/JNI crash on Windows
      *
-     * @param queryEmbedding Query vector (3072 dimensions)
+     * MULTI-DIMENSION SUPPORT (v2.0.0):
+     * Automatically detects query embedding dimension and searches the appropriate table
+     *
+     * @param queryEmbedding Query vector (dimension must match one of the supported dimensions)
      * @param limit Maximum number of results
      * @param similarityThreshold Minimum similarity score (0.0 to 1.0)
      * @return List of matching document chunks with similarity scores
+     * @throws IllegalArgumentException if query embedding dimension is not supported
      */
     public List<Map<String, Object>> vectorSearch(List<Double> queryEmbedding,
                                                    int limit,
                                                    double similarityThreshold) {
+        // ===================================================================
+        // MULTI-DIMENSION SUPPORT (v2.0.0)
+        // ===================================================================
+        // Validate dimension and get the appropriate table
+        validateEmbeddingDimension(queryEmbedding);
+        int dimension = queryEmbedding.size();
+        String tableName = getVectorTableForDimension(dimension);
+
         try {
             System.out.println("SEARCH: Using Python bridge for vector search (bypassing Java/JNI crash)");
-            System.out.println("SEARCH: Query dimensions: " + queryEmbedding.size() + ", limit: " + limit + ", threshold: " + similarityThreshold);
+            System.out.println("SEARCH: Query dimensions: " + dimension + ", limit: " + limit + ", threshold: " + similarityThreshold);
+            System.out.println("SEARCH: Target table: " + tableName);
 
-            // Search via Python (NO JVM CRASH!)
-            List<Map<String, Object>> pythonResults = pythonVectorService.searchVectors(queryEmbedding, limit, similarityThreshold);
+            // Search via Python in dimension-specific table (NO JVM CRASH!)
+            List<Map<String, Object>> pythonResults = pythonVectorService.searchVectorsWithDimension(
+                queryEmbedding, limit, similarityThreshold, tableName, dimension
+            );
 
-            System.out.println("SEARCH: ✓ Found " + pythonResults.size() + " results via Python");
+            System.out.println("SEARCH: ✓ Found " + pythonResults.size() + " results via Python from " + tableName);
 
             // Join with document metadata from SQL
             // For now, return python results directly (can enhance later with JOIN)
             return pythonResults;
 
         } catch (Exception e) {
-            System.out.println("Vector search via Python failed: " + e.getMessage());
+            System.out.println("Vector search via Python failed for table " + tableName + ": " + e.getMessage());
             e.printStackTrace(System.out);
             return List.of();
         }
@@ -1490,6 +1597,75 @@ public class DelaSQLiteRepository {
             logger.error("Python-based vector search failed: {}", e.getMessage(), e);
             throw new RuntimeException("Python-based vector search failed", e);
         }
+    }
+
+    // ============================================
+    // MULTI-DIMENSION HELPER METHODS (v2.0.0)
+    // ============================================
+
+    /**
+     * Get the table name for a given embedding dimension
+     *
+     * @param dimension Embedding dimension (e.g., 1024, 1536, 3072)
+     * @return Table name for this dimension
+     * @throws IllegalArgumentException if dimension is not supported
+     */
+    public String getVectorTableForDimension(int dimension) {
+        String tableName = dimensionTables.get(dimension);
+        if (tableName == null) {
+            throw new IllegalArgumentException(
+                "Unsupported embedding dimension: " + dimension + ". " +
+                "Supported dimensions: " + supportedDimensions + ". " +
+                "Check dela.sqlite.vector.supported.dimensions in dela.properties or TIP database configuration."
+            );
+        }
+        return tableName;
+    }
+
+    /**
+     * Check if a dimension is supported
+     *
+     * @param dimension Embedding dimension to check
+     * @return true if dimension is supported
+     */
+    public boolean isDimensionSupported(int dimension) {
+        return supportedDimensions.contains(dimension);
+    }
+
+    /**
+     * Get all supported dimensions
+     *
+     * @return List of supported dimensions
+     */
+    public List<Integer> getSupportedDimensions() {
+        return new ArrayList<>(supportedDimensions);
+    }
+
+    /**
+     * Validate embedding dimension and throw exception if not supported
+     *
+     * @param embedding Embedding vector to validate
+     * @throws IllegalArgumentException if dimension is not supported
+     */
+    public void validateEmbeddingDimension(List<Double> embedding) {
+        int dimension = embedding.size();
+        if (!isDimensionSupported(dimension)) {
+            throw new IllegalArgumentException(
+                "Embedding dimension " + dimension + " is not supported. " +
+                "Supported dimensions: " + supportedDimensions + ". " +
+                "Check your AI provider's embedding model configuration in dela.properties. " +
+                "Current provider may not be compatible with configured dimensions."
+            );
+        }
+    }
+
+    /**
+     * Get dimension mapping information for debugging
+     *
+     * @return Map of dimension to table name
+     */
+    public Map<Integer, String> getDimensionTableMapping() {
+        return new HashMap<>(dimensionTables);
     }
 
     /**

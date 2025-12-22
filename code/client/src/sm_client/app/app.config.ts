@@ -31,9 +31,10 @@ import { GtNotificationTemplateModule } from './components/gageAndTool/common/gt
 import { DxLoadPanelModule } from 'devextreme-angular';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
-import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
-import { DelaAssistantModule } from './components/common/delaAssistant/delaAssistant.module';
-import { AnotherModule } from './components/anotherModule/another.module';
+// Commented out unused module imports that were causing build errors
+// import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
+// import { DelaAssistantModule } from './components/common/delaAssistant/delaAssistant.module';
+// import { AnotherModule } from './components/anotherModule/another.module';
 
 export function initializeApp(restService: RestService, angularDataService: AngularDataService, userService: UserService) {
   return () => {

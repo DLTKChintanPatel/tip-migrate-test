@@ -160,17 +160,33 @@ public class PythonVectorService {
     }
 
     /**
-     * Initialize vector database and tables
+     * Initialize vector database and tables (legacy - for backward compatibility)
+     * @deprecated Use initializeDatabaseWithDimension() instead
      */
+    @Deprecated
     public boolean initializeDatabase() {
+        // Default to 3072d for backward compatibility
+        return initializeDatabaseWithDimension("dela_embeddings_3072d", 3072);
+    }
+
+    /**
+     * Initialize vector database with dimension-specific table
+     *
+     * @param tableName Name of the table (e.g., "dela_embeddings_1024d")
+     * @param dimension Embedding dimension (e.g., 1024, 1536, 3072)
+     * @return true if successful, false otherwise
+     */
+    public boolean initializeDatabaseWithDimension(String tableName, int dimension) {
         try {
-            logger.info("Initializing vector database via Python...");
+            logger.info("Initializing vector database via Python (table={}, dimension={})", tableName, dimension);
 
             ProcessBuilder pb = new ProcessBuilder(
                 pythonExecutable,
                 vectorServiceScript,
                 "init",
-                databasePath
+                databasePath,
+                tableName,
+                String.valueOf(dimension)
             );
 
             JsonNode result = executePythonCommand(pb);
@@ -190,18 +206,31 @@ public class PythonVectorService {
     }
 
     /**
-     * Insert embedding vector
+     * Insert embedding vector (legacy - for backward compatibility)
+     * @deprecated Use insertEmbeddingWithDimension() instead
+     */
+    @Deprecated
+    public long insertEmbedding(long rowid, List<Double> embedding) {
+        // Default to 3072d table for backward compatibility
+        return insertEmbeddingWithDimension(rowid, embedding, "dela_embeddings_3072d", 3072);
+    }
+
+    /**
+     * Insert embedding vector into dimension-specific table
      *
      * @param rowid The rowid for this embedding
-     * @param embedding List of 3072 double values
+     * @param embedding List of embedding values (dimension must match)
+     * @param tableName Target table (e.g., "dela_embeddings_1024d")
+     * @param dimension Expected dimension (e.g., 1024, 1536, 3072)
      * @return The rowid of inserted embedding, or -1 on failure
      */
-    public long insertEmbedding(long rowid, List<Double> embedding) {
+    public long insertEmbeddingWithDimension(long rowid, List<Double> embedding, String tableName, int dimension) {
         try {
             // Convert embedding to JSON string
             String embeddingJson = objectMapper.writeValueAsString(embedding);
 
-            logger.info("Inserting embedding via Python (rowid=" + rowid + ", dims=" + embedding.size() + ")");
+            logger.info("Inserting embedding via Python (rowid={}, dims={}, table={}, expected={})",
+                rowid, embedding.size(), tableName, dimension);
 
             // Use STDIN to pass large embedding data (avoids Windows command-line length limit)
             ProcessBuilder pb = new ProcessBuilder(
@@ -209,7 +238,9 @@ public class PythonVectorService {
                 vectorServiceScript,
                 "insert",
                 databasePath,
-                String.valueOf(rowid)
+                String.valueOf(rowid),
+                tableName,
+                String.valueOf(dimension)
                 // embedding data will be passed via STDIN
             );
 
@@ -217,44 +248,60 @@ public class PythonVectorService {
 
             if (result.get("success").asBoolean()) {
                 long insertedRowid = result.get("rowid").asLong();
-                logger.info("✓ Embedding inserted successfully (rowid=" + insertedRowid + ")");
+                logger.info("✓ Embedding inserted successfully into {} (rowid={})", tableName, insertedRowid);
                 return insertedRowid;
             } else {
-                logger.error("✗ Failed to insert embedding: " + result.get("error").asText());
+                logger.error("✗ Failed to insert embedding into {}: {}", tableName, result.get("error").asText());
                 return -1;
             }
 
         } catch (Exception e) {
-            logger.error("Failed to insert embedding", e);
+            logger.error("Failed to insert embedding into " + tableName, e);
             return -1;
         }
     }
 
     /**
-     * Search for similar vectors
+     * Search for similar vectors (legacy - for backward compatibility)
+     * @deprecated Use searchVectorsWithDimension() instead
+     */
+    @Deprecated
+    public List<Map<String, Object>> searchVectors(List<Double> queryEmbedding, int limit, double similarityThreshold) {
+        // Default to 3072d table for backward compatibility
+        return searchVectorsWithDimension(queryEmbedding, limit, similarityThreshold, "dela_embeddings_3072d", 3072);
+    }
+
+    /**
+     * Search for similar vectors in dimension-specific table
      *
-     * @param queryEmbedding Query vector (3072 dimensions)
+     * @param queryEmbedding Query vector (dimension must match table dimension)
      * @param limit Maximum number of results
      * @param similarityThreshold Minimum similarity score (0.0 to 1.0)
+     * @param tableName Source table (e.g., "dela_embeddings_1024d")
+     * @param dimension Expected dimension (e.g., 1024, 1536, 3072)
      * @return List of search results with rowid, distance, and similarity
      */
-    public List<Map<String, Object>> searchVectors(List<Double> queryEmbedding, int limit, double similarityThreshold) {
+    public List<Map<String, Object>> searchVectorsWithDimension(List<Double> queryEmbedding, int limit,
+                                                                  double similarityThreshold, String tableName,
+                                                                  int dimension) {
         try {
             // Validate input
             if (queryEmbedding == null) {
                 logger.error("Query embedding is null");
                 return new ArrayList<>();
             }
-            if (queryEmbedding.size() != 3072) {
-                logger.error("Query embedding has wrong dimensions: expected 3072, got " + queryEmbedding.size());
+            if (queryEmbedding.size() != dimension) {
+                logger.error("Query embedding has wrong dimensions: expected {}, got {}", dimension, queryEmbedding.size());
                 return new ArrayList<>();
             }
 
             // Convert query embedding to JSON string
             String queryJson = objectMapper.writeValueAsString(queryEmbedding);
 
-            logger.info("Searching vectors via Python (limit=" + limit + ", threshold=" + similarityThreshold + ")");
-            logger.debug("Query embedding JSON length: " + queryJson.length() + " chars, first 100 chars: " + queryJson.substring(0, Math.min(100, queryJson.length())));
+            logger.info("Searching vectors via Python (table={}, dimension={}, limit={}, threshold={})",
+                tableName, dimension, limit, similarityThreshold);
+            logger.debug("Query embedding JSON length: {} chars, first 100 chars: {}",
+                queryJson.length(), queryJson.substring(0, Math.min(100, queryJson.length())));
 
             // Use STDIN to pass large query data (avoids Windows command-line length limit)
             ProcessBuilder pb = new ProcessBuilder(
@@ -263,7 +310,9 @@ public class PythonVectorService {
                 "search",
                 databasePath,
                 String.valueOf(limit),
-                String.valueOf(similarityThreshold)
+                String.valueOf(similarityThreshold),
+                tableName,
+                String.valueOf(dimension)
                 // query embedding will be passed via STDIN
             );
 
@@ -271,7 +320,7 @@ public class PythonVectorService {
 
             if (result.get("success").asBoolean()) {
                 int count = result.get("count").asInt();
-                logger.info("✓ Search completed: found " + count + " results");
+                logger.info("✓ Search completed in {}: found {} results", tableName, count);
 
                 List<Map<String, Object>> results = new ArrayList<>();
                 JsonNode resultsArray = result.get("results");
@@ -286,12 +335,12 @@ public class PythonVectorService {
 
                 return results;
             } else {
-                logger.error("✗ Search failed: " + result.get("error").asText());
+                logger.error("✗ Search failed in {}: {}", tableName, result.get("error").asText());
                 return new ArrayList<>();
             }
 
         } catch (Exception e) {
-            logger.error("Failed to search vectors", e);
+            logger.error("Failed to search vectors in " + tableName, e);
             return new ArrayList<>();
         }
     }
@@ -327,7 +376,8 @@ public class PythonVectorService {
      * Execute Python command and parse JSON result
      */
     private JsonNode executePythonCommand(ProcessBuilder pb) throws Exception {
-        pb.redirectErrorStream(true);
+        // DON'T redirect error stream - we want to capture stderr separately
+        pb.redirectErrorStream(false);
 
         // Log full command for easier debugging
         try {
@@ -360,14 +410,34 @@ public class PythonVectorService {
 
         Process process = pb.start();
 
-        // Read output
-        StringBuilder output = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                output.append(line).append(System.lineSeparator());
+        // Start threads to capture stdout and stderr in parallel
+        StringBuilder stdoutBuilder = new StringBuilder();
+        StringBuilder stderrBuilder = new StringBuilder();
+
+        Thread stdoutThread = new Thread(() -> {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    stdoutBuilder.append(line).append(System.lineSeparator());
+                }
+            } catch (IOException e) {
+                logger.error("Error reading stdout", e);
             }
-        }
+        });
+
+        Thread stderrThread = new Thread(() -> {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getErrorStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    stderrBuilder.append(line).append(System.lineSeparator());
+                }
+            } catch (IOException e) {
+                logger.error("Error reading stderr", e);
+            }
+        });
+
+        stdoutThread.start();
+        stderrThread.start();
 
         // Wait for process to complete (30 second timeout)
         if (!process.waitFor(30, TimeUnit.SECONDS)) {
@@ -375,18 +445,34 @@ public class PythonVectorService {
             throw new RuntimeException("Python process timed out");
         }
 
-        int exitCode = process.exitValue();
-        String jsonOutput = output.toString().trim();
+        // Wait for output threads to complete
+        stdoutThread.join(1000);
+        stderrThread.join(1000);
 
-        if (exitCode != 0) {
-            // Include output in error message for diagnosis
-            throw new RuntimeException("Python process failed with exit code " + exitCode + ": " + jsonOutput);
+        int exitCode = process.exitValue();
+        String stdout = stdoutBuilder.toString().trim();
+        String stderr = stderrBuilder.toString().trim();
+
+        // Log stderr if present (debug messages from Python)
+        if (!stderr.isEmpty()) {
+            logger.info("Python stderr: " + stderr);
         }
 
-        // Parse JSON output
-        logger.debug("Python output: " + jsonOutput);
+        if (exitCode != 0) {
+            String errorMsg = "Python process failed with exit code " + exitCode;
+            if (!stdout.isEmpty()) errorMsg += "\nStdout: " + stdout;
+            if (!stderr.isEmpty()) errorMsg += "\nStderr: " + stderr;
+            throw new RuntimeException(errorMsg);
+        }
 
-        return objectMapper.readTree(jsonOutput);
+        if (stdout.isEmpty()) {
+            throw new RuntimeException("Python process produced no output. Stderr: " + stderr);
+        }
+
+        // Parse JSON output from stdout only
+        logger.debug("Python output: " + stdout);
+
+        return objectMapper.readTree(stdout);
     }
 
     /**

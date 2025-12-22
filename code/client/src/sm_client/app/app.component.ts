@@ -51,6 +51,7 @@ import { UserPreferenceComponent } from './common/html/admin/userpref/userPrefer
 import { LicenseVerificationComponent } from './common/html/global/licenseVerification.component';
 import { WarningMessageComponent } from './common/html/global/warningMessage.component';
 import { ClockONOFFhandlerComponent } from './common/html/sfe/clockONOFFhandler.component';
+import { DelaAssistantComponent } from './components/common/delaAssistant/delaAssistant.component';
 
  let context1: AppComponent;
 @Component({
@@ -80,7 +81,8 @@ import { ClockONOFFhandlerComponent } from './common/html/sfe/clockONOFFhandler.
         WarningMessageComponent,
         LicenseVerificationComponent,
         ClockONOFFhandlerComponent,
-        EnabledModulesComponent
+        EnabledModulesComponent,
+        DelaAssistantComponent
     ]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {

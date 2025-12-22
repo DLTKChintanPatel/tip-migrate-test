@@ -66,8 +66,13 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.service.DelaVectorSearchService vectorSearchService;
 
+    // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
+    // Old: DGPTService dgptService (direct DGPT dependency - kept commented for reference)
+    // @Autowired
+    // private com.tiptech.dela.service.DGPTService dgptService;
+
     @Autowired
-    private com.tiptech.dela.service.DGPTService dgptService;
+    private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
 
     @Autowired
     private com.tiptech.dela.service.DelaConversationService conversationService;
@@ -309,22 +314,25 @@ public class DelaController {
                             // Add current user prompt with RAG context
                             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
 
-                            // Get completion from DGPT with conversation context
-                            com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
-                                userInfo.getLoginId(),
-                                messages,
-                                conversationId,  // Use conversation ID as session UUID
-                                1,
-                                "dela-rag-chat"
-                            );
+                            // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
+                            // Get completion from configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
+                            com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
+                                new com.tiptech.dela.model.ai.AICompletionRequest();
+                            aiRequest.setUserEmail(userInfo.getLoginId());
+                            aiRequest.setMessages(convertToUnifiedMessages(messages));
+                            aiRequest.setSessionUuid(conversationId);
+                            aiRequest.setCompletionIndex(1);
+                            aiRequest.setFeatureTag("dela-rag-chat");
+
+                            com.tiptech.dela.provider.AIProviderService completionProvider =
+                                aiProviderFactory.getCompletionProvider();
+                            com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
+                                completionProvider.getCompletion(aiRequest);
 
                             // Step 5: Extract answer from completion
-                            if (completionResponse != null && completionResponse.getCompletion() != null &&
-                                completionResponse.getCompletion().getChoices() != null &&
-                                !completionResponse.getCompletion().getChoices().isEmpty()) {
+                            if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                String aiAnswer = completionResponse.getCompletion().getChoices().get(0)
-                                    .getMessage().getContent();
+                                String aiAnswer = completionResponse.getContent();
 
                                 responseText.append(aiAnswer);
 
@@ -503,22 +511,25 @@ public class DelaController {
                             // Add current user prompt with RAG context
                             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
 
-                            // Get completion from DGPT with conversation context
-                            com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
-                                userInfo.getLoginId(),
-                                messages,
-                                conversationId,  // Use conversation ID as session UUID
-                                1,
-                                "dela-rag-chat"
-                            );
+                            // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
+                            // Get completion from configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
+                            com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
+                                new com.tiptech.dela.model.ai.AICompletionRequest();
+                            aiRequest.setUserEmail(userInfo.getLoginId());
+                            aiRequest.setMessages(convertToUnifiedMessages(messages));
+                            aiRequest.setSessionUuid(conversationId);
+                            aiRequest.setCompletionIndex(1);
+                            aiRequest.setFeatureTag("dela-rag-chat");
+
+                            com.tiptech.dela.provider.AIProviderService completionProvider =
+                                aiProviderFactory.getCompletionProvider();
+                            com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
+                                completionProvider.getCompletion(aiRequest);
 
                             // Step 5: Extract answer from completion
-                            if (completionResponse != null && completionResponse.getCompletion() != null &&
-                                completionResponse.getCompletion().getChoices() != null &&
-                                !completionResponse.getCompletion().getChoices().isEmpty()) {
+                            if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                String aiAnswer = completionResponse.getCompletion().getChoices().get(0)
-                                    .getMessage().getContent();
+                                String aiAnswer = completionResponse.getContent();
 
                                 responseText.append(aiAnswer);
 
@@ -1262,19 +1273,23 @@ public class DelaController {
 
             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userMessage));
 
-            com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
-                userInfo.getLoginId(),
-                messages,
-                conversationId,
-                1,
-                intent == MessageIntent.SYSTEM_HELP ? "dela-system-help" : "dela-general-chat"
-            );
+            // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
+            com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
+                new com.tiptech.dela.model.ai.AICompletionRequest();
+            aiRequest.setUserEmail(userInfo.getLoginId());
+            aiRequest.setMessages(convertToUnifiedMessages(messages));
+            aiRequest.setSessionUuid(conversationId);
+            aiRequest.setCompletionIndex(1);
+            aiRequest.setFeatureTag(intent == MessageIntent.SYSTEM_HELP ? "dela-system-help" : "dela-general-chat");
 
-            if (completionResponse != null && completionResponse.getCompletion() != null &&
-                !completionResponse.getCompletion().getChoices().isEmpty()) {
+            com.tiptech.dela.provider.AIProviderService completionProvider =
+                aiProviderFactory.getCompletionProvider();
+            com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
+                completionProvider.getCompletion(aiRequest);
 
-                return completionResponse.getCompletion().getChoices().get(0)
-                    .getMessage().getContent();
+            if (completionResponse != null && completionResponse.getContent() != null) {
+
+                return completionResponse.getContent();
             } else {
                 return "Hello! I'm Dela. How can I help you today?";
             }
@@ -1380,5 +1395,30 @@ public class DelaController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Failed to delete conversation: " + e.getMessage()));
         }
+    }
+
+    // ============================================================
+    // MIGRATION v2.0.0: Helper Methods for Multi-Provider Support
+    // ============================================================
+
+    /**
+     * Convert DGPT message format to unified AICompletionRequest.Message format
+     * This allows seamless migration from DGPT to any provider (OpenAI, Azure, Bedrock, Anthropic)
+     */
+    private List<com.tiptech.dela.model.ai.AICompletionRequest.Message> convertToUnifiedMessages(
+            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> dgptMessages) {
+
+        List<com.tiptech.dela.model.ai.AICompletionRequest.Message> unifiedMessages = new ArrayList<>();
+
+        for (com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message dgptMsg : dgptMessages) {
+            com.tiptech.dela.model.ai.AICompletionRequest.Message unifiedMsg =
+                new com.tiptech.dela.model.ai.AICompletionRequest.Message(
+                    dgptMsg.getRole(),
+                    dgptMsg.getContent()
+                );
+            unifiedMessages.add(unifiedMsg);
+        }
+
+        return unifiedMessages;
     }
 }

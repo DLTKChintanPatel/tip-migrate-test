@@ -434,4 +434,221 @@ public class DelaConfiguration {
     public void setRedisConnectionTimeout(Integer redisConnectionTimeout) {
         this.redisConnectionTimeout = redisConnectionTimeout;
     }
+
+    // ============================================
+    // Multi-Provider Configuration (BYOK - v2.0.0)
+    // ============================================
+
+    // Provider Selection
+    private String aiProviderCompletion = "dgpt";  // dgpt|openai|azure|bedrock|anthropic
+    private String aiProviderEmbedding = "dgpt";   // dgpt|openai|azure (must be 3072d)
+    private Boolean aiProviderFallbackEnabled = false;  // Fallback disabled (test connection required)
+
+    // OpenAI BYOK Configuration
+    private Boolean openaiEnabled = false;
+    private String openaiEndpoint = "https://api.openai.com/v1";
+    private String openaiModelCompletion = "gpt-4o";
+    private String openaiModelEmbedding = "text-embedding-3-large";
+
+    // Azure OpenAI BYOK Configuration (additional properties)
+    private Boolean azureEnabled = false;
+    private String azureDeploymentCompletion;
+    private String azureDeploymentEmbedding;
+    private Integer azureMaxTokens = 4096;
+
+    // AWS Bedrock BYOK Configuration
+    private Boolean bedrockEnabled = false;
+    private String bedrockBearerToken;  // Bearer Token authentication (from Postman)
+    private String bedrockAccessKeyId;   // Alternative: IAM authentication
+    private String bedrockSecretAccessKey;
+    private String bedrockRegion = "us-east-1";
+    private String bedrockModelCompletion = "anthropic.claude-3-5-sonnet-20240620-v1:0";
+    private Double bedrockTemperature = 0.0;
+    private Integer bedrockMaxTokens = 4096;
+
+    // Anthropic BYOK Configuration
+    private Boolean anthropicEnabled = false;
+    private String anthropicApiKey;
+    private String anthropicApiVersion = "2023-06-01";
+    private String anthropicModelCompletion = "claude-3-5-haiku-20241022";
+    private Double anthropicTemperature = 0.0;
+    private Integer anthropicMaxTokens = 4096;
+
+    // SQLite Vector Configuration (additional properties)
+    private String sqliteVectorPath;
+    private Integer sqliteVectorDimension = 3072;
+    private Boolean sqliteHybridSearchEnabled = true;
+    private Integer sqliteVectorTopK = 30;
+
+    // ============================================
+    // Multi-Dimension HNSW Support (v2.0.0)
+    // ============================================
+    // Comma-separated list of supported embedding dimensions
+    // Example: "1024,1536,3072" for Bedrock (1024d), OpenAI ada-002 (1536d), OpenAI large (3072d)
+    private String sqliteVectorSupportedDimensions = "1024,1536,3072";
+
+    // Document Processing Configuration (additional properties)
+    private Integer dgptIndexingBatchSize = 50;
+    private Integer dgptChunkSize = 1024;
+    private Integer dgptChunkOverlap = 200;
+
+    // Vectorlite HNSW Configuration
+    private Integer vectorliteHnswMaxElements = 10000000;
+    private Integer vectorliteHnswM = 32;
+    private Integer vectorliteHnswEfConstruction = 200;
+    private Integer vectorliteHnswEfSearch = 100;
+    private String vectorliteHnswDistance = "cosine";
+    private Boolean vectorliteQuantizationEnabled = false;
+    private Integer vectorliteQuantizationBits = 8;
+
+    // Feature Flags (additional properties)
+    private Boolean delaEnabled = true;
+    private Boolean delaStreamingEnabled = false;
+    private Boolean conversationHistoryEnabled = true;
+    private Integer conversationHistoryMaxSize = 50;
+
+    // ============================================
+    // Multi-Provider Getters and Setters
+    // ============================================
+
+    // Provider Selection
+    public String getAiProviderCompletion() { return aiProviderCompletion; }
+    public void setAiProviderCompletion(String aiProviderCompletion) { this.aiProviderCompletion = aiProviderCompletion; }
+
+    public String getAiProviderEmbedding() { return aiProviderEmbedding; }
+    public void setAiProviderEmbedding(String aiProviderEmbedding) { this.aiProviderEmbedding = aiProviderEmbedding; }
+
+    public Boolean getAiProviderFallbackEnabled() { return aiProviderFallbackEnabled; }
+    public void setAiProviderFallbackEnabled(Boolean aiProviderFallbackEnabled) { this.aiProviderFallbackEnabled = aiProviderFallbackEnabled; }
+
+    // OpenAI BYOK
+    public Boolean getOpenaiEnabled() { return openaiEnabled; }
+    public void setOpenaiEnabled(Boolean openaiEnabled) { this.openaiEnabled = openaiEnabled; }
+
+    public String getOpenaiEndpoint() { return openaiEndpoint; }
+    public void setOpenaiEndpoint(String openaiEndpoint) { this.openaiEndpoint = openaiEndpoint; }
+
+    public String getOpenaiModelCompletion() { return openaiModelCompletion; }
+    public void setOpenaiModelCompletion(String openaiModelCompletion) { this.openaiModelCompletion = openaiModelCompletion; }
+
+    public String getOpenaiModelEmbedding() { return openaiModelEmbedding; }
+    public void setOpenaiModelEmbedding(String openaiModelEmbedding) { this.openaiModelEmbedding = openaiModelEmbedding; }
+
+    // Azure OpenAI BYOK (additional)
+    public Boolean getAzureEnabled() { return azureEnabled; }
+    public void setAzureEnabled(Boolean azureEnabled) { this.azureEnabled = azureEnabled; }
+
+    public String getAzureDeploymentCompletion() { return azureDeploymentCompletion; }
+    public void setAzureDeploymentCompletion(String azureDeploymentCompletion) { this.azureDeploymentCompletion = azureDeploymentCompletion; }
+
+    public String getAzureDeploymentEmbedding() { return azureDeploymentEmbedding; }
+    public void setAzureDeploymentEmbedding(String azureDeploymentEmbedding) { this.azureDeploymentEmbedding = azureDeploymentEmbedding; }
+
+    public Integer getAzureMaxTokens() { return azureMaxTokens; }
+    public void setAzureMaxTokens(Integer azureMaxTokens) { this.azureMaxTokens = azureMaxTokens; }
+
+    // AWS Bedrock BYOK
+    public Boolean getBedrockEnabled() { return bedrockEnabled; }
+    public void setBedrockEnabled(Boolean bedrockEnabled) { this.bedrockEnabled = bedrockEnabled; }
+
+    public String getBedrockBearerToken() { return bedrockBearerToken; }
+    public void setBedrockBearerToken(String bedrockBearerToken) { this.bedrockBearerToken = bedrockBearerToken; }
+
+    public String getBedrockAccessKeyId() { return bedrockAccessKeyId; }
+    public void setBedrockAccessKeyId(String bedrockAccessKeyId) { this.bedrockAccessKeyId = bedrockAccessKeyId; }
+
+    public String getBedrockSecretAccessKey() { return bedrockSecretAccessKey; }
+    public void setBedrockSecretAccessKey(String bedrockSecretAccessKey) { this.bedrockSecretAccessKey = bedrockSecretAccessKey; }
+
+    public String getBedrockRegion() { return bedrockRegion; }
+    public void setBedrockRegion(String bedrockRegion) { this.bedrockRegion = bedrockRegion; }
+
+    public String getBedrockModelCompletion() { return bedrockModelCompletion; }
+    public void setBedrockModelCompletion(String bedrockModelCompletion) { this.bedrockModelCompletion = bedrockModelCompletion; }
+
+    public Double getBedrockTemperature() { return bedrockTemperature; }
+    public void setBedrockTemperature(Double bedrockTemperature) { this.bedrockTemperature = bedrockTemperature; }
+
+    public Integer getBedrockMaxTokens() { return bedrockMaxTokens; }
+    public void setBedrockMaxTokens(Integer bedrockMaxTokens) { this.bedrockMaxTokens = bedrockMaxTokens; }
+
+    // Anthropic BYOK
+    public Boolean getAnthropicEnabled() { return anthropicEnabled; }
+    public void setAnthropicEnabled(Boolean anthropicEnabled) { this.anthropicEnabled = anthropicEnabled; }
+
+    public String getAnthropicApiKey() { return anthropicApiKey; }
+    public void setAnthropicApiKey(String anthropicApiKey) { this.anthropicApiKey = anthropicApiKey; }
+
+    public String getAnthropicApiVersion() { return anthropicApiVersion; }
+    public void setAnthropicApiVersion(String anthropicApiVersion) { this.anthropicApiVersion = anthropicApiVersion; }
+
+    public String getAnthropicModelCompletion() { return anthropicModelCompletion; }
+    public void setAnthropicModelCompletion(String anthropicModelCompletion) { this.anthropicModelCompletion = anthropicModelCompletion; }
+
+    public Double getAnthropicTemperature() { return anthropicTemperature; }
+    public void setAnthropicTemperature(Double anthropicTemperature) { this.anthropicTemperature = anthropicTemperature; }
+
+    public Integer getAnthropicMaxTokens() { return anthropicMaxTokens; }
+    public void setAnthropicMaxTokens(Integer anthropicMaxTokens) { this.anthropicMaxTokens = anthropicMaxTokens; }
+
+    // SQLite Vector (additional)
+    public String getSqliteVectorPath() { return sqliteVectorPath; }
+    public void setSqliteVectorPath(String sqliteVectorPath) { this.sqliteVectorPath = sqliteVectorPath; }
+
+    public Integer getSqliteVectorDimension() { return sqliteVectorDimension; }
+    public void setSqliteVectorDimension(Integer sqliteVectorDimension) { this.sqliteVectorDimension = sqliteVectorDimension; }
+
+    public Boolean getSqliteHybridSearchEnabled() { return sqliteHybridSearchEnabled; }
+    public void setSqliteHybridSearchEnabled(Boolean sqliteHybridSearchEnabled) { this.sqliteHybridSearchEnabled = sqliteHybridSearchEnabled; }
+
+    public Integer getSqliteVectorTopK() { return sqliteVectorTopK; }
+    public void setSqliteVectorTopK(Integer sqliteVectorTopK) { this.sqliteVectorTopK = sqliteVectorTopK; }
+
+    public String getSqliteVectorSupportedDimensions() { return sqliteVectorSupportedDimensions; }
+    public void setSqliteVectorSupportedDimensions(String sqliteVectorSupportedDimensions) { this.sqliteVectorSupportedDimensions = sqliteVectorSupportedDimensions; }
+
+    // Document Processing (additional)
+    public Integer getDgptIndexingBatchSize() { return dgptIndexingBatchSize; }
+    public void setDgptIndexingBatchSize(Integer dgptIndexingBatchSize) { this.dgptIndexingBatchSize = dgptIndexingBatchSize; }
+
+    public Integer getDgptChunkSize() { return dgptChunkSize; }
+    public void setDgptChunkSize(Integer dgptChunkSize) { this.dgptChunkSize = dgptChunkSize; }
+
+    public Integer getDgptChunkOverlap() { return dgptChunkOverlap; }
+    public void setDgptChunkOverlap(Integer dgptChunkOverlap) { this.dgptChunkOverlap = dgptChunkOverlap; }
+
+    // Vectorlite HNSW
+    public Integer getVectorliteHnswMaxElements() { return vectorliteHnswMaxElements; }
+    public void setVectorliteHnswMaxElements(Integer vectorliteHnswMaxElements) { this.vectorliteHnswMaxElements = vectorliteHnswMaxElements; }
+
+    public Integer getVectorliteHnswM() { return vectorliteHnswM; }
+    public void setVectorliteHnswM(Integer vectorliteHnswM) { this.vectorliteHnswM = vectorliteHnswM; }
+
+    public Integer getVectorliteHnswEfConstruction() { return vectorliteHnswEfConstruction; }
+    public void setVectorliteHnswEfConstruction(Integer vectorliteHnswEfConstruction) { this.vectorliteHnswEfConstruction = vectorliteHnswEfConstruction; }
+
+    public Integer getVectorliteHnswEfSearch() { return vectorliteHnswEfSearch; }
+    public void setVectorliteHnswEfSearch(Integer vectorliteHnswEfSearch) { this.vectorliteHnswEfSearch = vectorliteHnswEfSearch; }
+
+    public String getVectorliteHnswDistance() { return vectorliteHnswDistance; }
+    public void setVectorliteHnswDistance(String vectorliteHnswDistance) { this.vectorliteHnswDistance = vectorliteHnswDistance; }
+
+    public Boolean getVectorliteQuantizationEnabled() { return vectorliteQuantizationEnabled; }
+    public void setVectorliteQuantizationEnabled(Boolean vectorliteQuantizationEnabled) { this.vectorliteQuantizationEnabled = vectorliteQuantizationEnabled; }
+
+    public Integer getVectorliteQuantizationBits() { return vectorliteQuantizationBits; }
+    public void setVectorliteQuantizationBits(Integer vectorliteQuantizationBits) { this.vectorliteQuantizationBits = vectorliteQuantizationBits; }
+
+    // Feature Flags (additional)
+    public Boolean getDelaEnabled() { return delaEnabled; }
+    public void setDelaEnabled(Boolean delaEnabled) { this.delaEnabled = delaEnabled; }
+
+    public Boolean getDelaStreamingEnabled() { return delaStreamingEnabled; }
+    public void setDelaStreamingEnabled(Boolean delaStreamingEnabled) { this.delaStreamingEnabled = delaStreamingEnabled; }
+
+    public Boolean getConversationHistoryEnabled() { return conversationHistoryEnabled; }
+    public void setConversationHistoryEnabled(Boolean conversationHistoryEnabled) { this.conversationHistoryEnabled = conversationHistoryEnabled; }
+
+    public Integer getConversationHistoryMaxSize() { return conversationHistoryMaxSize; }
+    public void setConversationHistoryMaxSize(Integer conversationHistoryMaxSize) { this.conversationHistoryMaxSize = conversationHistoryMaxSize; }
 }
