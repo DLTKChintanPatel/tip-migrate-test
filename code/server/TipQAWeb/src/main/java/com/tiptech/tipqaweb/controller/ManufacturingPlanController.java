@@ -608,8 +608,9 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e) {
             response = new ApplyPriorManufacturingPlanResponseDTO();
-            response.setMessage(e.getMessage());
-            logger.error(e.getMessage(), e);
+            String errorMessage = e.getMessage() != null ? e.getMessage() : e.getClass().getName() + ": " + e.toString();
+            response.setMessage(errorMessage);
+            logger.error("Error in applyPriorReleasedManufacturingPlan: " + errorMessage, e);
         }
         return response;
     }

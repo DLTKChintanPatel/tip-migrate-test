@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -66,6 +67,8 @@ import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
@@ -275,6 +278,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
 
     @Autowired
     private GtToolFamilyDAO gtToolFamilyDAO;
@@ -853,6 +859,49 @@ public class CustomDataCaptureService {
                         operationDAO.updateOperationCode(session, operation, results);
                         response.setOperationRecord(operation);
                         response.setOperationUpdated(Boolean.TRUE);
+
+                        // Automatically create specific instructions for each data segment added
+                        // This allows data segments to appear in the Specific Instructions tab
+                        for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
+                            try {
+                                // Get the element details
+                                GUiElements element = customElementDao.getUiElementByElementId(specData.getElementId());
+                                if(element != null) {
+                                    // Create a new specific instruction for this data segment
+                                    SnSpecInstructions specInstruction = new SnSpecInstructions();
+                                    specInstruction.setSpecInstSn(0L); // 0 indicates new record
+                                    specInstruction.setOperationCode(operation.getOperationCode());
+                                    specInstruction.setBusinessUnit(operation.getBusinessUnit());
+                                    specInstruction.setPartNumber("N/A"); // Generic - not part-specific
+                                    specInstruction.setPartRevision("");
+                                    specInstruction.setRStatus("A");
+                                    specInstruction.setWhoModified(request.getLoginId());
+                                    specInstruction.setDateModified(currentDate);
+                                    specInstruction.setStepOrder(0L);
+                                    specInstruction.setStepOrderSub(0L);
+                                    specInstruction.setAttachmentGrp(0L);
+                                    specInstruction.setAttachmentGrpViewable(0L);
+                                    specInstruction.setSpecInstRev(1L);
+                                    specInstruction.setWorkOrder("");
+
+                                    // Set plan fields - the DAO will copy these to SnSpecInstructionsExt automatically
+                                    specInstruction.setPlanNumber(operation.getPlanNumber());
+                                    specInstruction.setPlanRevision(operation.getPlanRevision());
+                                    specInstruction.setPlanApprovalStatus("APPROVED");
+
+                                    // Save the specific instruction - the DAO handles creating the EXT record
+                                    snSpecInstDAO.saveOrUpdateSnSpecInstruction(session, specInstruction);
+
+                                    LOGGER.info("Automatically created specific instruction for data segment: " + element.getLabel() +
+                                               " on operation code: " + operation.getOperationCode() +
+                                               " (Plan " + operation.getPlanNumber() + " Rev " + operation.getPlanRevision() + ")");
+                                }
+                            } catch (Exception e) {
+                                LOGGER.warn("Failed to auto-create specific instruction for element " + specData.getElementId() +
+                                           " on operation " + operation.getOperationCode(), e);
+                                // Don't fail the entire transaction if one specific instruction fails
+                            }
+                        }
                     }
                 }
             }

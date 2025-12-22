@@ -2505,59 +2505,77 @@ public class ManufacturingPlanService {
         ApplyPriorManufacturingPlanResponseDTO response = new ApplyPriorManufacturingPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GManufacturingPlan currentPlan = request.getManufacturingPlan();
-        GManufacturingPlan priorPlan = manufacturingPlanDAO.getManufacturingPlan(currentPlan.getPlanNumber(),
-                currentPlan.getPlanRevision() - 1,
+
+        // Apply the current selected plan (which should be the last approved revision)
+        // Note: Despite the method name "applyPriorReleasedManufacturingPlan",
+        // the intent is to apply the current approved plan to work orders that have older revisions
+        GManufacturingPlan planToApply = manufacturingPlanDAO.getManufacturingPlan(currentPlan.getPlanNumber(),
+                currentPlan.getPlanRevision(),
                 businessUnitList,
                 "APPROVED");
 
-        if(priorPlan != null) {
+        if(planToApply != null) {
             List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(request.getWorkOrders(), "A", businessUnitList);
-            
-            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
-                    priorPlan.getPlanNumber(),
-                    priorPlan.getPlanRevision(),
-                    businessUnitList, "A");
-            
-            if(workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
-                List<Object> objectsToSaveOrUpdate = new ArrayList();
-                List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
-                        priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
-                        priorPlanRouteCode.getRoutingSequenceId(),
-                        businessUnitList,
-                        priorPlanRouteCode.getRouteNumber(),
-                        priorPlanRouteCode.getPlanNumber(),
-                        priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
-                        priorPlanRouteCode.getAlternate());
-                
-                for(GWorkOrders workOrder : workOrders) {
 
+            GRouteCode planRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
+                    planToApply.getPlanNumber(),
+                    planToApply.getPlanRevision(),
+                    businessUnitList, "A");
+
+            if(workOrders != null && workOrders.size() > 0 && planRouteCode != null) {
+                // Build GROUP_ID map for all work orders BEFORE deleting
+                // to preserve GROUP_IDs where possible
+                Map<String, Map<String, Long>> workOrderGroupIdMaps = new HashMap<>();
+                for(GWorkOrders workOrder : workOrders) {
                     Map<String, Long> opStepToGroupIdMap = new HashMap<>();
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
+                    workOrderGroupIdMaps.put(workOrder.getWorkOrder(), opStepToGroupIdMap);
+                }
 
-                    workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
-                    workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
-                    
+                // Delete existing work order operation steps for all work orders
+                // to avoid duplicate key constraint violations
+                for(GWorkOrders workOrder : workOrders) {
+                    workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnitList);
+                }
+
+                List<Object> objectsToSaveOrUpdate = new ArrayList();
+                List<GRouteOperationSteps> planRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
+                        planRouteCode.getRouteCode(),
+                        planRouteCode.getRouteRev(),
+                        planRouteCode.getRoutingSequenceId(),
+                        businessUnitList,
+                        planRouteCode.getRouteNumber(),
+                        planRouteCode.getPlanNumber(),
+                        planRouteCode.getPlanRevision(),
+                        planRouteCode.getMrpRouteRev(),
+                        planRouteCode.getAlternate());
+
+                for(GWorkOrders workOrder : workOrders) {
+
+                    Map<String, Long> opStepToGroupIdMap = workOrderGroupIdMaps.get(workOrder.getWorkOrder());
+
+                    workOrder.setTemplateRouteCodeUsed(planRouteCode.getRouteCode());
+                    workOrder.setTemplateRouteRevUsed(planRouteCode.getRouteRev());
+                    workOrder.setTemplateRouteNumberUsed(planRouteCode.getRouteNumber());
+
                     //WR-2019-MFG-PLAN-0022.32
                     //TODO: Need to get confirmation from badri for From Host
-                    workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
-                    workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
-                    workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
+                    workOrder.setHostLastImportDate(planRouteCode.getHostLastImportDate());
+                    workOrder.setHostMrpType(planRouteCode.getHostMrpType());
+                    workOrder.setHostOrganization(planRouteCode.getHostOrganization());
                     //TODO:From Host
-                    
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
-                    workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
-                    workOrder.setRouteType(priorPlanRouteCode.getRouteType());
-                    workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
-                    workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
-                    workOrder.setPlanNumber(priorPlan.getPlanNumber());
-                    workOrder.setPlanRevision(priorPlan.getPlanRevision());
+
+                    workOrder.setMrpRouteRev(planRouteCode.getMrpRouteRev());
+                    workOrder.setRouteReleased(planRouteCode.getRouteReleased());
+                    workOrder.setRouteType(planRouteCode.getRouteType());
+                    workOrder.setWhoModifiedRouting(planRouteCode.getWhoModified());
+                    workOrder.setDateModifiedRouting(planRouteCode.getDateModified());
+                    workOrder.setPlanNumber(planToApply.getPlanNumber());
+                    workOrder.setPlanRevision(planToApply.getPlanRevision());
                     
                     objectsToSaveOrUpdate.add(workOrder);
-                    
-                    for(GRouteOperationSteps operationStep : priorRouteSteps) {
+
+                    for(GRouteOperationSteps operationStep : planRouteSteps) {
                         GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(operationStep, workOrderOperationSteps);
                         workOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
@@ -4341,6 +4359,21 @@ public class ManufacturingPlanService {
                     priorPlan.getPlanRevision(), businessUnitList, "A");
 
             if(workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
+                // Build GROUP_ID map for all work orders BEFORE deleting
+                // to preserve GROUP_IDs where possible
+                Map<String, Map<String, Long>> workOrderGroupIdMaps = new HashMap<>();
+                for(GWorkOrders workOrder : workOrders) {
+                    Map<String, Long> opStepToGroupIdMap = new HashMap<>();
+                    populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
+                    workOrderGroupIdMaps.put(workOrder.getWorkOrder(), opStepToGroupIdMap);
+                }
+
+                // Delete existing work order operation steps for all work orders
+                // to avoid duplicate key constraint violations
+                for(GWorkOrders workOrder : workOrders) {
+                    workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnitList);
+                }
+
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
@@ -4355,8 +4388,7 @@ public class ManufacturingPlanService {
 
                 for(GWorkOrders workOrder : workOrders) {
 
-                    Map<String, Long> opStepToGroupIdMap = new HashMap<>();
-                    populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
+                    Map<String, Long> opStepToGroupIdMap = workOrderGroupIdMaps.get(workOrder.getWorkOrder());
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
