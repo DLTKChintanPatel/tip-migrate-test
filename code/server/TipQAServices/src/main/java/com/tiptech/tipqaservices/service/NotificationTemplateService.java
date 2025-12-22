@@ -6104,6 +6104,12 @@ public class NotificationTemplateService {
         Boolean response = false;
 
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(sfeWorkOrderDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getMaxRevBusinessUnit(sfeWorkOrderDTO.getBusinessUnit());
+        if (agentInfo == null || !"T".equals(agentInfo.getEnableAgent()) ||
+                businessUnitRecord == null || businessUnitRecord.getgBusinessUnitExt() == null ||
+                !"T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
+            return false;
+        }
         TEmailOptions emailOptions = new TEmailOptions();
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
             emailOptions = agentInfo.getAgentOptions().tEmailOptions;
@@ -6125,6 +6131,7 @@ public class NotificationTemplateService {
         if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+            emailMsg.setBusinessUnit(sfeWorkOrderDTO.getBusinessUnit());
             emailMsg.setMessageType(conditionalFormat.getModuleType());
             Future<Boolean> emailSendingFuture = sendEmailAndInsertLogEmail(emailMsg, today,
                     getEmailErrorTextHeader(templateDescription, "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),

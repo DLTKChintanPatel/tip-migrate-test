@@ -476,7 +476,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
     
     focusIdentificationField(id) {
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState == 'app.rimaintenance.rimaintenanceidentification') {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState == '/app/rimaintenance/rimaintenanceidentification') {
             setTimeout(() => {
                 $(`#${id}`).focus();
             }, 100);
@@ -486,7 +486,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     focusDateDetailField(id) {
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState == 'app.rimaintenance.rimaintenancedatedetail') {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState == '/app/rimaintenance/rimaintenancedatedetail') {
             setTimeout(() => {
                 $(`#${id}`).focus();
             }, 100);
@@ -668,7 +668,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     this.domain.previewCriteria = true;
                     this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData =lodash.cloneDeep(data.riCriteriaRecords);
-                    if (this.tipSharedService.stateInfoService.stateInfo.currentState == "app.rimaintenance.rimaintenancecriteria") {
+                    if (this.tipSharedService.stateInfoService.stateInfo.currentState == "/app/rimaintenance/rimaintenancecriteria") {
                         this.domain.dispatchEvent('RELOAD_CRITERIA_TAB');
                     } else {
                         this.navigate(['/app/rimaintenance/rimaintenancecriteria']);

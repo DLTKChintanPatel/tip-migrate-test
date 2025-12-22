@@ -1726,11 +1726,15 @@ public class InterfaceDAO extends BaseDAO {
 
     private List<StgBomLower> getOrphanStgBomLower(AgentMaintenanceGridDataQueryDTO<StgBomLower> agentMaintenanceGridDataQueryDTO) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT DISTINCT sbl.*\n");
+        sql.append("SELECT sbl.*\n");
         sql.append("FROM STG_BOM_LOWER sbl\n");
-        sql.append("LEFT JOIN STG_BOM_UPPER sbu ON sbl.BOM_UPPER_ID = sbu.BOM_UPPER_ID\n");
-        sql.append("WHERE sbu.BOM_UPPER_ID IS NULL\n");
-        sql.append("AND sbl.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("WHERE sbl.BUSINESS_UNIT = :businessUnit\n");
+        sql.append("  AND NOT EXISTS (\n");
+        sql.append("        SELECT 1\n");
+        sql.append("        FROM STG_BOM_UPPER sbu\n");
+        sql.append("        WHERE sbu.BOM_UPPER_ID = sbl.BOM_UPPER_ID\n");
+        sql.append("          AND sbu.BUSINESS_UNIT = sbl.BUSINESS_UNIT\n");
+        sql.append("      )\n");
 
         Session session = sessionFactory.getCurrentSession();
 

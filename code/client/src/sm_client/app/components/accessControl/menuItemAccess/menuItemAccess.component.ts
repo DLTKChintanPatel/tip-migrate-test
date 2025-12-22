@@ -116,13 +116,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.navigate([this.convertStateToRoute('app.accesscontrol.menuitemaccess.securitygrouplist')]);
+                this.navigate(['/app/accesscontrol/menuitemaccess/securitygrouplist']);
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.navigate([this.convertStateToRoute('app.accesscontrol.menuitemaccess.menuitemaccessdetails')]);
+                this.navigate(['/app/accesscontrol/menuitemaccess/menuitemaccessdetails']);
             }
         }
     }

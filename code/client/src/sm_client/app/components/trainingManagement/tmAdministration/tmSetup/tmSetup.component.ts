@@ -329,7 +329,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
             } else {
                 this.dataChanged();
             }
-            if (this.navigationService.getCurrentState().name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
+            if (this.navigationService.getCurrentState().name == '/app/trainingmanagement/tmsetup/tmsetuplist') {
                 this.navToValidationTab();
             }
         } else {
