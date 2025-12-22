@@ -348,8 +348,11 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     }
 
     createBusinessUnit() {
-        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']);
-        this.domain.createNewRecord(this.addBusinessUnit);
+        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']).then(success => {
+            if (success) {
+                this.domain.createNewRecord(this.addBusinessUnit);
+            }
+        });
     }
 
     getGtGridConfigs () {
