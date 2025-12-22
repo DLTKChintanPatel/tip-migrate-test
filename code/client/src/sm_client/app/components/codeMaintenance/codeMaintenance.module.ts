@@ -12,7 +12,6 @@ import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
 import { FracasModule } from "./fracas/fracas.module";
-import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
@@ -145,7 +144,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         FactoryCodeModule,
         FracasModule,
         WarehouseModule,
-        BinLocationModule,
         ProductGroupModule,
         WorkCenterModule,
         DefectLocationModule,
