@@ -44,14 +44,14 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         this.domain = binLocationDomain;
         this.messageDialogBoxService =  messageDialogBoxService;
 
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
-        } else if (this.domain.newRecord && objectIsEmpty(this.record())) {
+        if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord()));
+        } else if (this.domain.newRecord() && objectIsEmpty(this.record())) {
             this.record.set(lodash.cloneDeep(this.getNewBinLocationRecord()));
             this.isViewOnly();
         }
 
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited()) {
             this.record.update(r => {
                 r.businessUnit = this.userData.businessUnit;
                 return r;
@@ -63,7 +63,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.record.set(lodash.clone(this.domain.currentSelectedRecord));
+            this.record.set(lodash.clone(this.domain.currentSelectedRecord()));
             this.isViewOnly();
 
         });
@@ -77,7 +77,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.record.set(lodash.clone(this.domain.currentSelectedRecord));
+            this.record.set(lodash.clone(this.domain.currentSelectedRecord()));
             this.isViewOnly();
 
         });
@@ -88,7 +88,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         });
 
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-            this.record.set(lodash.clone(this.domain.currentSelectedRecord));
+            this.record.set(lodash.clone(this.domain.currentSelectedRecord()));
             this.isViewOnly();
       });
 
@@ -101,9 +101,9 @@ export class BinLocationFormView extends BinLocationCommonController implements 
 
     isViewOnly(): void {
         if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.record() && this.userData.businessUnit == this.record().businessUnit) {
-            this.domain.viewOnly = false;
+            this.domain.viewOnly.set(false);
         } else {
-            this.domain.viewOnly = true;
+            this.domain.viewOnly.set(true);
         }
     }
 
@@ -131,7 +131,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
 
     saveData(record) {
         let params = {
-            "isNew":          this.domain.newRecord,
+            "isNew":          this.domain.newRecord(),
             "binRecord":      record,
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
@@ -141,19 +141,23 @@ export class BinLocationFormView extends BinLocationCommonController implements 
             .subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.lang()[data.message];
-                    warningMessage = warningMessage.replace("%1%", this.lang().BIN_LOCATION);   
+                    warningMessage = warningMessage.replace("%1%", this.lang().BIN_LOCATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {
-                    this.domain.currentSelectedRecord = data.binRecord;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.binRecord );
+                    this.domain.currentSelectedRecord.set(data.binRecord);
+                    if ( this.domain.newRecord() == true ) {
+                        this.domain.originalGridData.update(gridData => [...gridData, data.binRecord]);
                         this.domain.originalGridDataResults.push(data.binRecord);
                         this.domain.currentRecordIndex = ( this.domain.originalGridDataResults.length - 1 );
                     } else {
                         this.domain.originalGridDataResults[this.domain.currentRecordIndex] = data.binRecord;
-                        this.domain.currentSelectedRecord = data.binRecord;
-                        let index = this.domain.originalGridData.findIndex(binRecord => binRecord.binLocationCode == this.domain.currentSelectedRecord.binLocationCode);
-                        this.domain.originalGridData[index] = data.binRecord;
+                        this.domain.currentSelectedRecord.set(data.binRecord);
+                        let index = this.domain.originalGridData().findIndex(binRecord => binRecord.binLocationCode == this.domain.currentSelectedRecord().binLocationCode);
+                        this.domain.originalGridData.update(gridData => {
+                            const updated = [...gridData];
+                            updated[index] = data.binRecord;
+                            return updated;
+                        });
                     }
                     this.domain.saveCancel();
                     this.domain.dispatchEvent('RECORD_CHANGED');
@@ -167,7 +171,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
