@@ -75,7 +75,7 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureCodeGridGenericName: string;
     procedureCodeGridGridHelper = signal<GridHelper>(null);
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    procedureListGridComponent = viewChild<GridComponent>('procedureListGrid');
+    procedureListGridComponent: any;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, public gtProcessService: GtProcessService, gtProcessDomain : GtProcessDomain, public notificationService: NotificationService, protected router: Router) {
         super(name, angularDataService, navigationService, null, tipSharedService, router);
