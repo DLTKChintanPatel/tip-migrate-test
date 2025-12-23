@@ -107,7 +107,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    remarkText: string;
+    remarkText = signal<string>(''); // Signal for DxHtmlEditor binding
     warningYesNoMessage: string;
     critCodeString: string;
     focusId: string;
@@ -369,6 +369,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
             this.currentPrevMaintRec.remarkText = data;
             this.orignalPrevMaintRec.remarkText = data;
+            // Update the signal bound to the editor
+            this.remarkText.set(data);
             // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
             setTimeout(() => {
                 this.isLoadingMemoData = false;
@@ -648,13 +650,18 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     standardTextFindFormGridClickOK(standardText: StandardTextFindFormOkClickEvent): void {
+        let newRemarkText: string;
         if (this.currentPrevMaintRec.remarkText) {
-            this.remarkText = this.currentPrevMaintRec.remarkText + "\n" + standardText.memoText;
-            this.currentPrevMaintRec.remarkText = this.remarkText;
+            newRemarkText = this.currentPrevMaintRec.remarkText + "\n" + standardText.memoText;
         } else {
-            this.remarkText = standardText.memoText;
-            this.currentPrevMaintRec.remarkText = this.remarkText;
+            newRemarkText = standardText.memoText;
         }
+
+        // Update the signal (bound to editor), currentPrevMaintRec, and orignalPrevMaintRec
+        this.remarkText.set(newRemarkText);
+        this.currentPrevMaintRec.remarkText = newRemarkText;
+        this.orignalPrevMaintRec.remarkText = newRemarkText;
+
         if (standardText.attachmentGrpUpdated) {
             this.inspectorsRemarksSettings.attachmentGrp = standardText.attachmentGrp;
             this.currentPrevMaintRec.attachmentGrp = standardText.attachmentGrp;
@@ -1309,11 +1316,31 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.loadPmSchedulingGridData();
     }
 
+    onInspectorRemarkTextChanged(event: any): void {
+        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
+        if (this.isLoadingMemoData) {
+            return;
+        }
+
+        // Update the signal with the new value from the editor
+        const newValue = event.value;
+        this.remarkText.set(newValue);
+
+        // Copy the updated value to currentPrevMaintRec and orignalPrevMaintRec
+        this.currentPrevMaintRec.remarkText = newValue;
+        this.orignalPrevMaintRec.remarkText = newValue;
+
+        this.currentPrevMaintRec.isRemarkRevised = 'T';
+        this.screenDataModified();
+    }
+
     remarkChanged(): void {
         // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
         if (this.isLoadingMemoData) {
             return;
         }
+        // Copy the updated value from remarkText signal (bound to editor) to currentPrevMaintRec
+        this.currentPrevMaintRec.remarkText = this.remarkText();
         this.currentPrevMaintRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1358,19 +1385,15 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     setEditorConfig(): void {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source: string) => {
-                if (source == 'user') {
-                    self.remarkChanged();
-                }
-            });
+            // Remove font styling on paste
             removeFontOnPasteFromHtml(quillInstane);
+            // Note: Value changes are now handled by onValueChanged event in the template
         };
         editorConfig.readOnly = this.isReadOnlyOrNoEditClsAccess();
         setHtmlConfigToComponent(this.inspRemarkContainerEditorComponent, editorConfig);
