@@ -100,16 +100,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     handlingSelection = signal<boolean>(false);
     currentColumnClicked = signal<string>(null);
 
-    // Backward-compatible getters and setters for TipAttachmentSettings
-    get instructionAttachSettings(): TipAttachmentSettings { return this.instructionAttachSettingsSignal(); }
-    set instructionAttachSettings(value: TipAttachmentSettings) { this.instructionAttachSettingsSignal.set(value); }
-
-    get resultRemarksAttachSettings(): TipAttachmentSettings { return this.resultRemarksAttachSettingsSignal(); }
-    set resultRemarksAttachSettings(value: TipAttachmentSettings) { this.resultRemarksAttachSettingsSignal.set(value); }
-
-    get instructionEditAttachSettings(): TipAttachmentSettings { return this.instructionEditAttachSettingsSignal(); }
-    set instructionEditAttachSettings(value: TipAttachmentSettings) { this.instructionEditAttachSettingsSignal.set(value); }
-
     // Non-reactive properties
     transparentImage: string;
     futureRowIndex: number;
@@ -350,8 +340,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.screenViewOnly.set(this.domain.viewOnlyUser());
         }
 
-        if (this.resultRemarksAttachSettings) {
-            this.resultRemarksAttachSettings.isViewOnly = this.screenViewOnly();
+        if (this.resultRemarksAttachSettingsSignal()) {
+            this.resultRemarksAttachSettingsSignal.update(settings => {
+                settings.isViewOnly = this.screenViewOnly();
+                return settings;
+            });
             this.cdr.detectChanges();
         }
         $('#resultRemarks').attr('contenteditable', ((!this.screenViewOnly()) ? 'true' : 'false'));
@@ -361,8 +354,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     setScreenViewOnly() {
         this.screenViewOnly.set(true);
-        if (this.resultRemarksAttachSettings) {
-            this.resultRemarksAttachSettings.isViewOnly = true;
+        if (this.resultRemarksAttachSettingsSignal()) {
+            this.resultRemarksAttachSettingsSignal.update(settings => {
+                settings.isViewOnly = true;
+                return settings;
+            });
             this.cdr.detectChanges();
         }
         let datagrid = this.gtToolCriteriaGrid().getGridInstance();
@@ -703,7 +699,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     attachmentBarSetup () {
-        this.instructionAttachSettings = {
+        this.instructionAttachSettingsSignal.set({
             "isViewOnly":          true,
             "moduleType":          "GT",
             "canInsertAttachment": false,
@@ -714,8 +710,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "attachmentGrp":       0,
             "viewingDoc":          false,
             //"helpdoc_key":         "INSTRUCTIONS"
-        };
-        this.resultRemarksAttachSettings = {
+        });
+        this.resultRemarksAttachSettingsSignal.set({
             "isViewOnly":          this.domain.viewOnlyUser(),
             "moduleType":          "GT",
             "canInsertAttachment": true,
@@ -726,8 +722,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "attachmentGrp":       0,
             "viewingDoc":          false,
            // "helpdoc_key":         "RESULTS"
-        };
-        this.instructionEditAttachSettings = {
+        });
+        this.instructionEditAttachSettingsSignal.set({
             "isViewOnly":          false,
             "moduleType":          "GT",
             "canInsertAttachment": true,
@@ -737,11 +733,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
+        });
 
-        this.setupAttachBars( this.instructionAttachSettings );
-        this.setupAttachBars( this.resultRemarksAttachSettings );
-        this.setupAttachBars( this.instructionEditAttachSettings );
+        this.setupAttachBars( this.instructionAttachSettingsSignal() );
+        this.setupAttachBars( this.resultRemarksAttachSettingsSignal() );
+        this.setupAttachBars( this.instructionEditAttachSettingsSignal() );
         this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachmentBar ];
         this.domain.allAttachmentBar = [this.instructionAttachmentBar,this.resultRemarksAttachmentBar,this.instructionEditAttachmentBar];
     }
@@ -827,12 +823,18 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     loadInspectionData () {
         if (this.selectedCriteria()) {
             this.zoom.set(1);
-            if (this.resultRemarksAttachSettings) {
-                this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria().resultAttachmentGrp;
+            if (this.resultRemarksAttachSettingsSignal()) {
+                this.resultRemarksAttachSettingsSignal.update(settings => {
+                    settings.attachmentGrp = this.selectedCriteria().resultAttachmentGrp;
+                    return settings;
+                });
                 this.cdr.detectChanges();
             }
-            if (this.instructionAttachSettings) {
-                this.instructionAttachSettings.attachmentGrp = this.selectedCriteria().instAttachmentGrp;
+            if (this.instructionAttachSettingsSignal()) {
+                this.instructionAttachSettingsSignal.update(settings => {
+                    settings.attachmentGrp = this.selectedCriteria().instAttachmentGrp;
+                    return settings;
+                });
                 this.cdr.detectChanges();
             }
             this.getAttachmentImage(this.selectedCriteria() ? this.selectedCriteria().attachmentGrpViewable : 0)
@@ -869,10 +871,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     openStandardRemarks(): void {
         this.standardTextFindForm.loadComponent().then(component => {
             const copyToAttachmentDTO: AttachmentRequestDTO = {
-                "moduleType":    this.resultRemarksAttachSettings.moduleType,
+                "moduleType":    this.resultRemarksAttachSettingsSignal().moduleType,
                 "rStatus":       "A",
-                "businessUnit":  this.resultRemarksAttachSettings.businessUnit,
-                "attachmentGrp": this.resultRemarksAttachSettings.attachmentGrp
+                "businessUnit":  this.resultRemarksAttachSettingsSignal().businessUnit,
+                "attachmentGrp": this.resultRemarksAttachSettingsSignal().attachmentGrp
             };
             component.showFindForm(false, copyToAttachmentDTO, 'appliesToGtCriteria');
         });
@@ -888,8 +890,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             return data;
         });
         if (standardText.attachmentGrpUpdated) {
-            if (this.resultRemarksAttachSettings) {
-                this.resultRemarksAttachSettings.attachmentGrp = standardText.attachmentGrp;
+            if (this.resultRemarksAttachSettingsSignal()) {
+                this.resultRemarksAttachSettingsSignal.update(settings => {
+                    settings.attachmentGrp = standardText.attachmentGrp;
+                    return settings;
+                });
                 this.cdr.detectChanges();
             }
             this.saveResultRemarksAttachments(standardText.attachmentGrp);
@@ -1316,8 +1321,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.insertCriteriaObj.set({});
         this.updateBlankCriteria.set(false);
         this.instructionsEditMemo.set(this.gtToolCriteriaGridData()[this.selectedRowIndex()] ? lodash.cloneDeep(this.gtToolCriteriaGridData()[this.selectedRowIndex()].instructionText) : "");
-        if (this.instructionEditAttachSettings) {
-            this.instructionEditAttachSettings.attachmentGrp = this.selectedCriteria() ? lodash.cloneDeep(this.selectedCriteria().instAttachmentGrp) : 0;
+        if (this.instructionEditAttachSettingsSignal()) {
+            this.instructionEditAttachSettingsSignal.update(settings => {
+                settings.attachmentGrp = this.selectedCriteria() ? lodash.cloneDeep(this.selectedCriteria().instAttachmentGrp) : 0;
+                return settings;
+            });
             this.cdr.detectChanges();
         }
         showModal("#gtInsertCriteria");
