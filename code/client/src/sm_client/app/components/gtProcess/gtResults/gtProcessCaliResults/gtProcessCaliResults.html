@@ -28,10 +28,10 @@
                             <button id='gtProcessCaliResultsButton4' class="btn" attr.title="{{lang().DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button id='gtProcessCaliResultsButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
+                            <button id='gtProcessCaliResultsButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified()" (click)="saveToolGridData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button id='gtProcessCaliResultsButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
+                            <button id='gtProcessCaliResultsButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified()" (mousedown)="cancelToolGridEdit()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
