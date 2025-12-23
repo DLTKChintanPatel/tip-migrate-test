@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import clone from 'clone';
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, signal, effect} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -40,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -57,7 +57,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent,
         ProgramFindFormComponent,
@@ -76,10 +76,9 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
     ]
 })
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
-    adminDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
+    criticalView = signal<TipQaUiElement[]>([]);
+    partView = signal<TipQaUiElement[]>([]);
+    standardView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     updating: boolean;
     goingToStateWithoutSaving:string;
@@ -88,8 +87,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     findFormLoaded:any;
-    isFromIpUiConfig: boolean;
-    customElementData:any;
     customDataDivArray: any;
     isFromAmUIConfig:boolean;
     hasCustomElement:boolean;
@@ -237,7 +234,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         });
 
         this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", (event) => {
-            this.dataModified();
+            this.valChanged();
         });
 
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "UI_CONFIG_LANGUAGE_CHANGED", (event) => {
@@ -365,13 +362,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateIpType.bind(this));
     }
 
@@ -379,6 +376,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.criticalView.set(this.criticalView());
+        this.adminDrawerView.set(this.adminDrawerView());
     }
 
     loadUiLayout () {
@@ -409,24 +408,26 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView ]);
-                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView,  this.adminDrawerView ]);
+                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(),  this.adminDrawerView() ]);
                             if (uiLayoutObj.criticalView) {
-                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                                this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                             }
                             if (uiLayoutObj.adminDrawerView) {
-                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                                this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                             }
                         }
                     }
 
                     this.initUISortingOptions();
-                    let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+                    let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     this.enableDisableShowHideFields( self );
-                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
+                    this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
                     if (!this.canEditIpUiConfig) {
-                        uiLayoutUtils.disableValidationIcons(this.criticalView);
-                        uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+                        uiLayoutUtils.disableValidationIcons(this.criticalView());
+                        uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
+                        this.criticalView.set(this.criticalView());
+                        this.adminDrawerView.set(this.adminDrawerView());
                     }
                     if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
@@ -468,7 +469,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -487,10 +488,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     assignViewDataSources ( criticalView, adminDrawerView ) {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( criticalView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( adminDrawerView );
+        this.criticalView.set(this.criticalView());
+        this.adminDrawerView.set(this.adminDrawerView());
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
             {
                 "id":                      "projectDesc",
                 "elementType":             "input",
@@ -524,9 +527,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "CUSTOMER_NAME"
             }
-    ];
+    ]);
 
-        this.criticalView = [
+        this.criticalView.set([
 
             {
                 "id":             "ipsn",
@@ -1211,12 +1214,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "REINSPECTION_CB"
             }
-    ];
+    ]);
 
-        this.viewlooker = this.criticalView;
+        this.viewlooker = this.criticalView();
 
         if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
-            [ ...this.criticalView
+            [ ...this.criticalView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -1255,10 +1258,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     enableDisableShowHideFields ( self ) {
 
         // set default readonly and change...
-        Object.keys( this.lookUpUIElementById ).forEach( function ( key ) {
+        Object.keys( this.lookUpUIElementById ).forEach( ( key ) => {
             let item = this.lookUpUIElementById.get(key);
             item.isReadOnly = false;
-            item.ngChangeEventName = "valChanged";
+            item.ngChangeEvent = this.valChanged.bind(this);
         } );
         // special readonly
         this.lookUpUIElementById.get("ipsn").isReadOnly = true;
@@ -1358,8 +1361,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for (let i = 0; i < this.adminDrawerView().length; i++) {
+                let hiddenElement = this.adminDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1371,10 +1374,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 let elmentToMove = clone.clonePrototype(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) {
+                this.criticalView.set(this.criticalView().filter(function (el) {
                     return el.id != element;
-                });
-                this.adminDrawerView.push(elmentToMove);
+                }));
+                this.adminDrawerView.update(arr => [...arr, elmentToMove]);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1396,7 +1399,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             },
             "update":  (ui) => {
                 if (this.receiving) {
-                    this.criticalView.map((i) => {
+                    this.criticalView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateIpType();
@@ -1428,8 +1431,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.updateRecordsToElementsRelation();
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = { "criticalView": criticalView,  "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1474,12 +1477,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     let uiLayoutObj = JSON.parse( result.layoutObject );
                     if ( uiLayoutObj ) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.adminDrawerView() ]);
                         if (uiLayoutObj.criticalView && uiLayoutObj.criticalView.length > 0) {
-                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView && uiLayoutObj.adminDrawerView.length > 0) {
-                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements);
                         }
                         this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                     }
@@ -1556,8 +1559,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     setScreenViewOnly () {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
+        // Update signals after mutation
+        this.criticalView.set(this.criticalView());
+        this.adminDrawerView.set(this.adminDrawerView());
     }
 
     auditTrail () {
@@ -1834,7 +1840,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
                     this.domain.inspectDetails.ipRec.eventScope = "ipInspectIdent";
                     this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
-                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
+                    this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
                     this.saveCustomElementsData(null).then(() => {
                         this.domain.setFlagChange( false );
                         this.unlockIP( false );
@@ -1994,7 +2000,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay( newElementToAdd, true );
-                    this.adminDrawerView.push( newElementToAdd );
+                    this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -2052,9 +2058,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
         elementToView.dataSourceName = "customElementData";
-        elementToView.dataSource = this.customElementData;
-        elementToView.ngChangeEventName = "dataModified"
-        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.dataSource = this.customElementData();
+        elementToView.ngChangeEvent = this.valChanged.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
@@ -2100,7 +2105,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             "screenName":   this.name
         };
         // this.customDataCaptureView = [];
-        this.customElementData = {};
+        this.customElementData.set({});
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipInspectIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
@@ -2115,7 +2120,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
+                            this.adminDrawerView.update(arr => [...arr, data.elements[i]]);
                             this.customDataDivArray.push(data.elements[i].elementId);
                         }
                     }
@@ -2125,10 +2130,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         } else {
             return Promise.resolve([]);
         }
-    }
-
-    dataModified() {
-        this.domain.setFlagChange(true);
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
