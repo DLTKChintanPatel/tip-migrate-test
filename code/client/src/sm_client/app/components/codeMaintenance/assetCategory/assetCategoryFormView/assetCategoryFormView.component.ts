@@ -28,12 +28,6 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     record = signal<GtCategoryResponseDTO>({});
 
-    readOnly = computed<boolean>(() => {
-        const record = this.record();
-        return this.domain.viewOnlySignal()
-            || (objectIsEmpty(record) && !this.domain.newRecordSignal());
-    });
-
     codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
 
     constructor(readonly assetCategoryFormViewService: AssetCategoryFormViewService, readonly angularDataService: AngularDataService,

@@ -13,15 +13,15 @@ export type AssetCategoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCategoryResponseDTO, AssetCategoryDomainEventTypes> {
-    readonly queryDataSignal = signal<AssetCategoryQueryData>({} as any);
+    queryData: AssetCategoryQueryData = {} as any;
     readonly originalGridDataSignal = signal<GtCategoryResponseDTO[]>([]);
-    readonly currentSelectedRecordSignal = signal<GtCategoryResponseDTO>(null);
-    readonly currentRecordIndexSignal = signal<number>(0);
-    readonly currentGridResultsSignal = signal<GtCategoryResponseDTO[]>([]);
-    readonly recordEditedSignal = signal<boolean>(false);
-    readonly viewOnlySignal = signal<boolean>(false);
-    readonly newRecordSignal = signal<boolean>(false);
-    readonly dataGridSignal = signal<GridComponent>(null);
+    readonly currentSelectedRecord = signal<GtCategoryResponseDTO>(null);
+    readonly currentRecordIndex = signal<number>(0);
+    readonly currentGridResults = signal<GtCategoryResponseDTO[]>([]);
+    readonly recordEdited = signal<boolean>(false);
+    readonly viewOnly = signal<boolean>(false);
+    readonly newRecord = signal<boolean>(false);
+    readonly dataGrid = signal<GridComponent>(null);
 
     businessUnit: string;
     gridSettings: any;
@@ -29,67 +29,11 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     menuAccessKey: string;
     tabInfoList: TabInfo[];
 
-    get queryData() {
-        return this.queryDataSignal();
-    }
-    set queryData(value: AssetCategoryQueryData) {
-        this.queryDataSignal.set(value);
-    }
-
     get originalGridData() {
         return this.originalGridDataSignal();
     }
     set originalGridData(value: GtCategoryResponseDTO[]) {
         this.originalGridDataSignal.set(value);
-    }
-
-    get currentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
-    }
-    set currentSelectedRecord(value: GtCategoryResponseDTO) {
-        this.currentSelectedRecordSignal.set(value);
-    }
-
-    get currentRecordIndex() {
-        return this.currentRecordIndexSignal();
-    }
-    set currentRecordIndex(value: number) {
-        this.currentRecordIndexSignal.set(value);
-    }
-
-    get currentGridResults() {
-        return this.currentGridResultsSignal();
-    }
-    set currentGridResults(value: GtCategoryResponseDTO[]) {
-        this.currentGridResultsSignal.set(value);
-    }
-
-    get recordEdited() {
-        return this.recordEditedSignal();
-    }
-    set recordEdited(value: boolean) {
-        this.recordEditedSignal.set(value);
-    }
-
-    get viewOnly() {
-        return this.viewOnlySignal();
-    }
-    set viewOnly(value: boolean) {
-        this.viewOnlySignal.set(value);
-    }
-
-    get newRecord() {
-        return this.newRecordSignal();
-    }
-    set newRecord(value: boolean) {
-        this.newRecordSignal.set(value);
-    }
-
-    get dataGrid() {
-        return this.dataGridSignal();
-    }
-    set dataGrid(value: GridComponent) {
-        this.dataGridSignal.set(value);
     }
 
     constructor () {
@@ -109,17 +53,17 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     clear() {
-        this.queryDataSignal.set({
+        this.queryData = {
             active: true
-        });
-        this.originalGridDataSignal.set([]);
-        this.currentSelectedRecordSignal.set(null);
-        this.currentRecordIndexSignal.set(0);
-        this.currentGridResultsSignal.set([]);
-        this.recordEditedSignal.set(false);
-        this.viewOnlySignal.set(false);
-        this.newRecordSignal.set(false);
-        this.dataGridSignal.set(null);
+        };
+        this.setOriginalGridData([]);
+        this.setCurrentSelectedRecord(null);
+        this.setCurrentRecordIndex(0);
+        this.setCurrentGridResults([]);
+        this.setRecordEdited(false);
+        this.setViewOnly(false);
+        this.setNewRecord(false);
+        this.setDataGrid(null);
     }
 
     getOriginalGridData() {
@@ -127,15 +71,15 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     getCurrentGridResults() {
-        return this.currentGridResultsSignal();
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndexSignal();
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -147,15 +91,15 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     setCurrentGridResults(currentGridResults: GtCategoryResponseDTO[]) {
-        this.currentGridResultsSignal.set(currentGridResults);
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: GtCategoryResponseDTO) {
-        this.currentSelectedRecordSignal.set(currentSelectedRecord);
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndexSignal.set(currentRecordIndex);
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -175,52 +119,52 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     clearFlags() {
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
     }
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit": userData.businessUnit,
+            "businessUnit":         userData.businessUnit,
         };
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGridSignal.set(dataGrid);
+        this.dataGrid.set(dataGrid);
     }
 
     getDataGrid() {
-        return this.dataGridSignal();
+        return this.dataGrid();
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnlySignal.set(viewOnly);
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnlySignal();
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEditedSignal.set(recordEdited);
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEditedSignal();
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecordSignal.set(newRecord);
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecordSignal();
+        return this.newRecord();
     }
 
     clearQueryData() {
-        this.queryDataSignal.set({
+        this.queryData = {
             active: true
-        });
+        };
     }
 
 }

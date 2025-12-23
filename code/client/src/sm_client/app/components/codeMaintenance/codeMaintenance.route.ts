@@ -86,7 +86,26 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'assetcategory',
-            loadChildren: () => import('./assetCategory/assetCategory.route').then(m => m.AssetCategoryRoute)
+            loadComponent: () => import('./assetCategory/assetCategory.component').then(m => m.AssetCategory),
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assetcategoryquery',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assetcategoryquery',
+                    loadComponent: () => import('./assetCategory/assetCategoryQuery/assetCategoryQuery.component').then(m => m.AssetCategoryQuery)
+                },
+                {
+                    path: 'assetcategorylist',
+                    loadComponent: () => import('./assetCategory/assetCategoryList/assetCategoryList.component').then(m => m.AssetCategoryList)
+                },
+                {
+                    path: 'assetcategoryformview',
+                    loadComponent: () => import('./assetCategory/assetCategoryFormView/assetCategoryFormView.component').then(m => m.AssetCategoryFormView)
+                }
+            ]
         },
         {
             path: 'assetclassification',

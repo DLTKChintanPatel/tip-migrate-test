@@ -30,7 +30,7 @@ export class AssetCategoryList extends BaseComponentController implements OnInit
         };
 
         const listComp = this.codeMaintenanceListComponent();
-        const dataGrid = this.domain.dataGridSignal();
+        const dataGrid = this.domain.dataGrid();
 
         if (!listComp || !dataGrid) {
             return baseGridConfig;

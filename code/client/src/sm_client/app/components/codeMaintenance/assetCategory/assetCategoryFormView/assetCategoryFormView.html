@@ -4,13 +4,13 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{lang().CATEGORY_CODE}}</label>
-                    @if (domain.newRecordSignal()) {
+                    @if (domain.newRecord()) {
                         <span class="required">*</span>
                     }
                     <input type="text" maxlength="5" id="category"
-                           [disabled]="domain.viewOnlySignal() || domain.currentSelectedRecordSignal()?.status == 'I' || !domain.newRecordSignal()"
+                           [disabled]="domain.viewOnly() || domain.currentSelectedRecord()?.status == 'I' || !domain.newRecord()"
                            class="form-control"
-                           [ngClass]="{'required-field': domain.newRecordSignal()}"
+                           [ngClass]="{'required-field': domain.newRecord()}"
                            [ngModel]="record().category"
                            (ngModelChange)="onRecordPropertyChange('category', $event)"
                            capitalize="true"
@@ -20,7 +20,7 @@
                 </div>
             </div>
         </div>
-        <fieldset [disabled]="domain.currentSelectedRecordSignal()?.status == 'I' || record().businessUnit != userData.businessUnit">
+        <fieldset [disabled]="domain.currentSelectedRecord()?.status == 'I' || record().businessUnit != userData.businessUnit">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
@@ -31,7 +31,7 @@
                                class="form-control"
                                [ngModel]="record().categoryDesc"
                                (ngModelChange)="onRecordPropertyChange('categoryDesc', $event)"
-                               [disabled]="domain.viewOnlySignal() || domain.currentSelectedRecordSignal()?.status == 'I'"
+                               [disabled]="domain.viewOnly() || domain.currentSelectedRecord()?.status == 'I'"
                                id="categoryDesc"
                                autocomplete="off"
                                name="categoryDesc"
