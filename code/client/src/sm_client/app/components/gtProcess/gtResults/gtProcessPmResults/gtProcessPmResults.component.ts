@@ -40,7 +40,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import dxHtmlEditor from 'devextreme/ui/html_editor';
+import dxHtmlEditor, { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -1316,7 +1316,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.loadPmSchedulingGridData();
     }
 
-    onInspectorRemarkTextChanged(event: any): void {
+    onInspectorRemarkTextChanged(event: ValueChangedEvent): void {
         // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
         if (this.isLoadingMemoData) {
             return;

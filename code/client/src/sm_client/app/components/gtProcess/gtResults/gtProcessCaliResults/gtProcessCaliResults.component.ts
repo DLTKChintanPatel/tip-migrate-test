@@ -50,7 +50,7 @@ import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { LabelGtCal } from 'src/sm_client/app/common/dataservice/domain/labelGtCal.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import dxHtmlEditor from 'devextreme/ui/html_editor';
+import dxHtmlEditor, { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -1459,7 +1459,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         }
     }
 
-    onInspectorRemarkTextChanged(event: any): void {
+    onInspectorRemarkTextChanged(event: ValueChangedEvent): void {
         // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
         if (this.isLoadingMemoData()) {
             return;
