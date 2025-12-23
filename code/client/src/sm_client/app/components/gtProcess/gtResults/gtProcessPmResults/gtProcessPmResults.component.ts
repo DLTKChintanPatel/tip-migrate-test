@@ -79,26 +79,55 @@ import { TipQaUiSignalComponent } from '../../../tipBasicComponents/tip-qa-ui-si
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    // Signal properties
     maintSchedulingGridData = signal<GtPreventMaintenance[]>([]);
     historyList = signal<StandardToolUsedHistoryObj[]>([]);
-    loadDataFlag: boolean;
     maintSchedulingGridConfig = signal<TipGridConfig<any> | undefined>(undefined);
-    savedDataWarningMsgs: string[];
+    generalFields = signal<TipQaUiElement[]>([]);
+    remarkText = signal<string>(''); // Signal for DxHtmlEditor binding
+    stdToolNumDataGrid = viewChild<GridComponent>('stdToolNum');
+    maintSchedulingDataGrid = viewChild<GridComponent>('maintScheduling');
+
+    // GRID_CONTAINERS_GENERIC_NAMES properties
+    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+
+    // Boolean flags
+    loadDataFlag: boolean;
     userAcceptedAllWarnings: boolean;
     skipPassFailValidation: boolean;
     toolValidWarningAccepted: boolean;
     pmResultDataModified: boolean;
     isLoadingMemoData: boolean = false; // Flag to prevent false change detection during data loading
+    validData: boolean;
+    isContentLoaded: boolean;
+
+    // Object properties
     orignalPrevMaintRec: GtUpdateCaliResultsRequestObj;
     gtMaster: GtMaster;
     inspectorsRemarksSettings: TipAttachmentSettings;
     lookUpUIElementById: any;
-    generalFields = signal<TipQaUiElement[]>([]);
+
+    // String array properties
+    savedDataWarningMsgs: string[];
+
+    // String properties
+    warningYesNoMessage: string;
+    critCodeString: string;
+    focusId: string;
+    warningYesNoMessage2: string;
+
+    // Number properties
+    gridKey: any;
+    selectedRelationIndex: number;
+    prevAttachGrp: number;
+
+    // ViewChild decorators
     @ViewChild("inspectorsRemarks") inspectorsRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('inspRemarkContainer') inspRemarkContainerEditorComponent: DxHtmlEditorComponent;
     @ViewChild('historyDataGrid') historyDataGrid: GridComponent;
+
+    // LazyLoadedChildHelper properties
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     standardTextFindFormComponent = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
@@ -107,18 +136,6 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    remarkText = signal<string>(''); // Signal for DxHtmlEditor binding
-    warningYesNoMessage: string;
-    critCodeString: string;
-    focusId: string;
-    warningYesNoMessage2: string;
-    validData: boolean;
-    stdToolNumDataGrid = viewChild<GridComponent>('stdToolNum');
-    maintSchedulingDataGrid = viewChild<GridComponent>('maintScheduling'); 
-    gridKey: any;
-    selectedRelationIndex: number;
-    isContentLoaded: boolean;
-    prevAttachGrp: number;
     
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindFormComponent.componentSetter(element);

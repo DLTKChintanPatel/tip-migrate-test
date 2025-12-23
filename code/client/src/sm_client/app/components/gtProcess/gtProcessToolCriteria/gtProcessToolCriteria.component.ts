@@ -99,6 +99,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     updateBlankCriteria = signal<boolean>(false);
     handlingSelection = signal<boolean>(false);
     currentColumnClicked = signal<string>(null);
+    instructionsEditMemo = signal<any>('');
+    gtToolCriteriaGridDataGridHelper = signal<GridHelper>(null);
+    gtToolCriteriaGrid = viewChild<GridComponent>('gtToolCriteriaGrid');
 
     // Non-reactive properties
     transparentImage: string;
@@ -120,11 +123,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     validatingSKillLevelValueSn: any;
     validatedCriteria: any;
     selectedGtToolCriteria: any;
-    instructionsEditMemo = signal<any>('');
     sanitizer: DomSanitizer;
 
-    gtToolCriteriaGridDataGridHelper = signal<GridHelper>(null);
-    gtToolCriteriaGrid = viewChild<GridComponent>('gtToolCriteriaGrid');
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("resultRemarksAttachment") resultRemarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("instructionEditAttachment") instructionEditAttachmentBar: TipAttachmentBarComponent;
