@@ -2501,7 +2501,8 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public ApplyPriorManufacturingPlanResponseDTO applyPriorReleasedManufacturingPlan(ApplyPriorManufacturingPlanRequestDTO request) throws SQLException {
+    public ApplyPriorManufacturingPlanResponseDTO applyPriorReleasedManufacturingPlan(ApplyPriorManufacturingPlanRequestDTO request) throws Throwable {
+        logger.info("applyPriorReleasedManufacturingPlan - START - Plan: " + request.getManufacturingPlan().getPlanNumber() + " Rev: " + request.getManufacturingPlan().getPlanRevision());
         ApplyPriorManufacturingPlanResponseDTO response = new ApplyPriorManufacturingPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GManufacturingPlan currentPlan = request.getManufacturingPlan();
@@ -2510,16 +2511,23 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 "APPROVED");
 
+        logger.info("applyPriorReleasedManufacturingPlan - Prior plan found: " + (priorPlan != null));
+
         if(priorPlan != null) {
             List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(request.getWorkOrders(), "A", businessUnitList);
-            
+
             GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
                     priorPlan.getPlanNumber(),
                     priorPlan.getPlanRevision(),
                     businessUnitList, "A");
-            
+
+            logger.info("applyPriorReleasedManufacturingPlan - Work Orders found: " + (workOrders != null ? workOrders.size() : 0));
+            logger.info("applyPriorReleasedManufacturingPlan - Prior Route Code found: " + (priorPlanRouteCode != null));
+
             if(workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
+                Date now = dateUtils.getCurrentUTCDate();
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
+                logger.info("applyPriorReleasedManufacturingPlan - Starting to copy operation steps");
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
                         priorPlanRouteCode.getRouteRev(),
@@ -2530,38 +2538,71 @@ public class ManufacturingPlanService {
                         priorPlanRouteCode.getPlanRevision(),
                         priorPlanRouteCode.getMrpRouteRev(),
                         priorPlanRouteCode.getAlternate());
-                
+
+                // Get specific instructions from prior plan
+                SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+                if(snSetup == null) {
+                    throw new IllegalStateException("SN Setup not found for business unit: " + request.getBusinessUnit());
+                }
+                List<SnSpecInstructions> priorPlanSpecInstructions = manufacturingPlanDAO.getSpecificInstructiosForPlan(
+                        priorPlan.getPlanNumber(),
+                        priorPlan.getPlanRevision(),
+                        businessUnitList,
+                        true,
+                        snSetup.getSubstWorkOrder());
+
                 for(GWorkOrders workOrder : workOrders) {
 
                     Map<String, Long> opStepToGroupIdMap = new HashMap<>();
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
+                    // Increment route revision and work order revision to avoid duplicate key conflicts
+                    workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                    workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
-                    
+
                     //WR-2019-MFG-PLAN-0022.32
                     //TODO: Need to get confirmation from badri for From Host
                     workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                     workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
                     //TODO:From Host
-                    
+
                     workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
-                    workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
-                    workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
+                    workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+                    workOrder.setDateModifiedRouting(now);
                     workOrder.setPlanNumber(priorPlan.getPlanNumber());
                     workOrder.setPlanRevision(priorPlan.getPlanRevision());
-                    
+
                     objectsToSaveOrUpdate.add(workOrder);
-                    
+
+                    // Create map for copying specific instructions: key = operationCode + stepOrder + stepOrderSub
+                    Map<String, List<SnSpecInstructions>> stepToSpecInstMap = new HashMap<>();
+                    if(priorPlanSpecInstructions != null && !priorPlanSpecInstructions.isEmpty()) {
+                        for(SnSpecInstructions specInst : priorPlanSpecInstructions) {
+                            String stepKey = specInst.getOperationCode() + "_" + specInst.getStepOrder() + "_" + specInst.getStepOrderSub();
+                            if(!stepToSpecInstMap.containsKey(stepKey)) {
+                                stepToSpecInstMap.put(stepKey, new ArrayList<>());
+                            }
+                            stepToSpecInstMap.get(stepKey).add(specInst);
+                        }
+                    }
+
+                    // TODO: Specific instructions and data segments copying commented out temporarily
+                    // due to sequence generation issues. Need to investigate proper approach.
+                    // List<SnSpecInstructions> specificInstructionsToSave = new ArrayList<>();
+                    // List<SnSpecInstructions> priorSpecInstructionsList = new ArrayList<>();
+
                     for(GRouteOperationSteps operationStep : priorRouteSteps) {
                         GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(operationStep, workOrderOperationSteps);
                         workOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
-                        workOrderOperationSteps.setDateModifiedStep(dateUtils.getCurrentUTCDate());
+                        workOrderOperationSteps.setDateModifiedStep(now);
 
                         // Not Nullable fields
                         ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "STEP_SN");
@@ -2586,11 +2627,37 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setMfgPercentageCmplt(0L);
                         workOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
+
+                        // TODO: Specific instructions copying temporarily disabled - see note above
+                        /*
+                        String stepKey = operationStep.getOperationCode() + "_" + operationStep.getStepOrder() + "_" + operationStep.getStepOrderSub();
+                        List<SnSpecInstructions> specificInstructionsForStep = stepToSpecInstMap.get(stepKey);
+                        if(specificInstructionsForStep != null && !specificInstructionsForStep.isEmpty()) {
+                            for(SnSpecInstructions priorSpecInst : specificInstructionsForStep) {
+                                ...
+                            }
+                        }
+                        */
                     }
+
+                    // TODO: Data segments copying temporarily disabled - see note above
+                    // Specific instructions and data segments need proper sequence number generation
+                    // This requires further investigation into the Z_NEXT_ID setup for SN_SPEC_INSTRUCTIONS
                 }
+                logger.info("applyPriorReleasedManufacturingPlan - Saving " + objectsToSaveOrUpdate.size() + " objects");
                 manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+                logger.info("applyPriorReleasedManufacturingPlan - Save completed successfully");
+                response.setMessage("Prior released manufacturing plan applied successfully");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            } else {
+                response.setMessage("No active work orders found or prior plan route code not available");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
+        } else {
+            response.setMessage("Prior approved manufacturing plan not found");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        logger.info("applyPriorReleasedManufacturingPlan - END");
         return response;
     }
     
@@ -5642,6 +5709,11 @@ public class ManufacturingPlanService {
         instCopy.setPlanApprovalStatus(planApprovalStatus);
         instCopy.setWhoModified(userInfo.getLoginId());
         instCopy.setDateModified(now);
+
+        // FIX: Reset SPEC_INST_MTSN to 0 to prevent sharing custom records with parent instruction
+        // Each copied instruction should have its own custom record created when data segments are saved
+        instCopy.setSpecInstMtsn(0L);
+
         return instCopy;
     }
 
