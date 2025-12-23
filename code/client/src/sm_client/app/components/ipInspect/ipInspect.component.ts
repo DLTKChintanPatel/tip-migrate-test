@@ -526,10 +526,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
-    dataModified() {
-        //create update
-    }
-
     getAllHistory(self) {
         this.showLimitedRecord = false;
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
@@ -982,7 +978,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             uiLoadPromise = this.loadHeaderAndLayout();
         } else {
             this.createUiFields();
-            let combinedArrayOfAllSection = [ this.createView ];
+            let combinedArrayOfAllSection = [ this.createView() ];
             this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
             this.allCreateAttachmentBars = [];
         }
@@ -1842,19 +1838,20 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     /**Creat custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
-        if ( this.customElementData ) {
+        const customElementData = this.customElementData();
+        if ( customElementData ) {
             //TODO: Time duration element for IP
-            for ( let key in this.customElementData ) {
-                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+            for ( let key in customElementData ) {
+                if ( key.includes('ev2') && !customElementData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
-                    this.customElementData[newKey] = "";
+                    customElementData[newKey] = "";
                 }
-                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if ( key.includes('ev3') && !customElementData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
-                    this.customElementData[newKey] = "";
+                    customElementData[newKey] = "";
                 }
             }
-            for ( let key in this.customElementData ) {
+            for ( let key in customElementData ) {
                 if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(+key)) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = +key;
@@ -1863,14 +1860,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[+key];
+                            data.textValue = customElementData[+key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[+key] == "T") ? "T" : "F";
+                            data.textValue = (customElementData[+key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[+key];
+                            data.memoText = customElementData[+key];
                             if (data.memoText != this.lookUpUIElementById.get(+key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -1879,17 +1876,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[+key] );
+                            data.numberValue = Number( customElementData[+key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[+key], true )) : null;
+                            data.dateValue = customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(customElementData[+key], true )) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.startTime = customElementData[key + 'ev2']? this.frmtDateDetailedToDate( customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = customElementData[key + 'ev3']? this.frmtDateDetailedToDate( customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = customElementData[key]? this.frmtDateDetailedToDate( customElementData[key], true ) : null;
                             break;
                         default:
                             break;

@@ -5,7 +5,7 @@
 
             <tip-admin-ui-drawer
                 connectWith="#ipInspectCreateParentId .tipitem"
-                [elementsArray]="adminDrawerView"
+                [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 *ngIf="userData.isWebAdmin"
@@ -17,10 +17,11 @@
                     <tip-ui-sortable
                         connectWith="#ipInspectCreateParentId .tipitem"
                         className="row tipitem margin-betn-divs"
-                        [(list)]="criticalView"
+                        [list]="criticalView()"
+                        (listChange)="criticalView.set($event)"
                         [options]="sortableOptionsCriticalView"
-                        *ngIf="isFromIpUiConfig || (criticalView && criticalView.length > 0)">
-                        <div *ngFor="let element of criticalView"
+                        *ngIf="isFromIpUiConfig || (criticalView() && criticalView().length > 0)">
+                        <div *ngFor="let element of criticalView()"
                              class="tip-ui-sortable-item"
                              [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
                         >

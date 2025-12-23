@@ -199,7 +199,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     configurationPartRev: string;
     splitCount: number;
     warnDispatch: string;
-    isFromIpUiConfig: boolean;
     combinedArrayofAllSection: any;
     traceableViewList: any[];
     nonTraceableViewList: any[];
@@ -761,7 +760,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( this.combinedArrayofAllSection );
-        super.setScreenViewOnly( this.combinedArrayofAllSection );
+        uiLayoutUtils.setScreenViewOnly( this.combinedArrayofAllSection );
     }
 
     assignViewList () {
@@ -4227,7 +4226,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     setScreenViewOnly() {
         let combinedArrayOfAllSection = [ this.traceableView1, this.traceableView2, this.nonTraceableView1, this.nonTraceableView2, this.nonTraceableView3 ];
-        super.setScreenViewOnly( combinedArrayOfAllSection );
+        uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     isCreateNcDisabled() {
