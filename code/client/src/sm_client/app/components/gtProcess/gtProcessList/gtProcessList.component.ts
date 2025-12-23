@@ -83,7 +83,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     // Helper functions for updating domain properties
     updateProcessChoice(value: string): void {
-        this.domain.processChoice.set(value);
+        this.domain.processChoice = value;
     }
 
     updateCalStatus(value: string): void {
@@ -287,8 +287,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 entry.id = gtProcessChoice[i].key;
                 entry.name = lang[gtProcessChoice[i].display];
                 this.domain.processChoices.push(entry);
-                if (!this.domain.processChoice()) {
-                    this.domain.processChoice.set('C');
+                if (!this.domain.processChoice) {
+                    this.domain.processChoice = 'C';
                 }
             }
             if (gtProcessChoice[i].key == 'P' && this.domain.gtData().gtPwadmin?.allowPreventMaint == 'T') {
@@ -296,8 +296,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 entry.id = gtProcessChoice[i].key;
                 entry.name = lang[gtProcessChoice[i].display];
                 this.domain.processChoices.push(entry);
-                if (!this.domain.processChoice()) {
-                    this.domain.processChoice.set('P');
+                if (!this.domain.processChoice) {
+                    this.domain.processChoice = 'P';
                 }
             }
         }
@@ -355,12 +355,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     changeProcessChoice(): void {
-        if (this.domain.processChoice() == 'C') {
+        if (this.domain.processChoice == 'C') {
             if (lodash.isEmpty(this.domain.calStatus)) {
                 this.domain.calStatus = "W";
             }
         }
-        if (this.domain.processChoice() == 'P') {
+        if (this.domain.processChoice == 'P') {
             if (lodash.isEmpty(this.domain.pmStatus)) {
                 this.domain.pmStatus = 'W';
             }
@@ -423,12 +423,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
             params.radioChoice = null;
         } else {
-            params.radioChoice = this.domain.processChoice();
+            params.radioChoice = this.domain.processChoice;
         }
-        if (this.domain.processChoice() == 'C') {
+        if (this.domain.processChoice == 'C') {
             params.status = this.domain.calStatus;
         }
-        if (this.domain.processChoice() == 'P') {
+        if (this.domain.processChoice == 'P') {
             params.status = this.domain.pmStatus;
             params.strList = this.domain.pmTypes;
         }
@@ -463,7 +463,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     // Simplified domain updates for CustomStore compatibility
                     this.domain.setCurrentGtGridResults(gtProcessList);
                     this.domain.gtProcessListGridData = gtProcessList;
-                    this.domain.currentProcessChoice = this.domain.processChoice();
+                    this.domain.currentProcessChoice = this.domain.processChoice;
                 } else {
                     // For pivot grid or export queries, only format dates
                     for (let item of gtProcessList) {
@@ -543,12 +543,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         // Default query parameters
         let params: QueryBuilderQueryType = {};
         if (this.domain.processChoices && this.domain.processChoices.length > 0) {
-            params.radioChoice = this.domain.processChoice();
+            params.radioChoice = this.domain.processChoice;
         }
-        if (this.domain.processChoice() == 'C') {
+        if (this.domain.processChoice == 'C') {
             params.status = this.domain.calStatus;
         }
-        if (this.domain.processChoice() == 'P') {
+        if (this.domain.processChoice == 'P') {
             params.status = this.domain.pmStatus;
         }
         return params;
@@ -589,12 +589,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
             params.radioChoice = null;
         } else {
-            params.radioChoice = this.domain.processChoice();
+            params.radioChoice = this.domain.processChoice;
         }
-        if (this.domain.processChoice() == 'C') {
+        if (this.domain.processChoice == 'C') {
             params.status = this.domain.calStatus;
         }
-        if (this.domain.processChoice() == 'P') {
+        if (this.domain.processChoice == 'P') {
             params.status = this.domain.pmStatus;
             params.strList = this.domain.pmTypes;
         }
@@ -1059,8 +1059,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             })));
         console.log('CLIENT-SIDE RECONCILIATION: Starting simple filtering');
 
-        const currentStatus = this.domain.processChoice() === 'C' ? this.domain.calStatus : this.domain.pmStatus;
-        const processChoice = this.domain.processChoice();
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        const processChoice = this.domain.processChoice;
 
         // Handle multi-selection case
         if (this.domain.gridStateInfo.allSelectedRows && this.domain.gridStateInfo.allSelectedRows.length > 1) {
