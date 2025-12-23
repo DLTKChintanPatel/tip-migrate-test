@@ -95,8 +95,11 @@ export class GtProcessCommonController extends BaseComponentController {
         this.humidity.set(value);
     }
 
-    updateDynamicPrefixTypeName(value: string): void {
-        this.dynamicPrefixType.update(d => ({ ...d, name: value }));
+    updateDynamicPrefixTypeId(id: string): void {
+        const selected = this.calibrationTypeList().find(x => x.id === id);
+        if (selected) {
+            this.dynamicPrefixType.set(selected);
+        }
     }
 
     updateProcessReportProperty(property: string, value: any): void {

@@ -110,7 +110,7 @@
                                 <label attr.title="{{typeLabel()}}">{{typeLabel()}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <select id='gtProcessDropdown1' name="dynamicPrefixType" [ngModel]="dynamicPrefixType().name" (ngModelChange)="updateDynamicPrefixTypeName($event)" class="form-control input-width">
+                                <select id='gtProcessDropdown1' name="dynamicPrefixType" [ngModel]="dynamicPrefixType().id" (ngModelChange)="updateDynamicPrefixTypeId($event)" class="form-control input-width">
                                     <option *ngFor="let option of calibrationTypeList(); trackBy: trackByFn;" [value]="option.id">{{option.name}}</option>
                                 </select>
                             </div>
