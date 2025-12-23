@@ -38,15 +38,15 @@
 
     <div class = "row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button id='complaintHandlingButton1' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="reassignChPrompt()" [disabled]="!isReassignEnabled()" *ngIf="domain.userHasEditAccess">{{lang().REASSIGN}}</button>
-            <button id='complaintHandlingButton2' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedChTypeAllowsEdit" (click)="reverseCh()" *ngIf="domain.userHasEditAccess">{{lang().REVERSE}}</button>
+            <button id='complaintHandlingButton1' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="reassignChPrompt()" [disabled]="!isReassignEnabled()" *ngIf="domain.userHasEditAccess()">{{lang().REASSIGN}}</button>
+            <button id='complaintHandlingButton2' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedChTypeAllowsEdit()" (click)="reverseCh()" *ngIf="domain.userHasEditAccess()">{{lang().REVERSE}}</button>
             <button id='complaintHandlingButton3' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!allowSubscription()" (click)="showChSubscription()">{{lang().SUBSCRIPTION}}</button>
             <button id='complaintHandlingButton4' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().CREATE_NC}}" [disabled]="!allowNcCreate()" (click)="ncCreateClick()">{{lang().CREATE_NC}}</button>
             <button id='complaintHandlingButton5' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{lang().CREATE_CA}}</button>
-            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess">{{lang().PROCESS}}</button>
-            <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{lang().DONE}}</button>
-            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button id='complaintHandlingButton9' class="btn" [attr.title]="lang().RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
+            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess()">{{lang().PROCESS}}</button>
+            <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating()" *ngIf="canClickDone()">{{lang().DONE}}</button>
+            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn() == 0 && !domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='complaintHandlingButton9' class="btn" [attr.title]="lang().RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>    
             <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
                 [lang]="lang()"
                 [currentGridState]="domain.gridStateInfo"
@@ -54,10 +54,10 @@
                 [allowNext]="!isEditingRecord()"
                 (onNavigation)="setDataOnNavigation($event)">
             </tip-nav-bar>
-            <button id='complaintHandlingButton14' class="btn" title="New" [disabled]="!canCreate()" (click)="createCh()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!-- <button id='complaintHandlingButton15' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
-            <button id='complaintHandlingButton16' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='complaintHandlingButton17' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (click)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='complaintHandlingButton14' class="btn" title="New" [disabled]="!canCreate()" (click)="createCh()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!-- <button id='complaintHandlingButton15' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
+            <button id='complaintHandlingButton16' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='complaintHandlingButton17' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (click)="cancelChanges()" *ngIf="domain.userHasEditAccess()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button id='complaintHandlingButton18' class="btn" [attr.title]="lang().AUDIT_TRAIL" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
             <!-- future report button -->
             <button id='complaintHandlingButton19' class="btn" title="Report" (click)="processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -80,31 +80,31 @@
                         {{lang().IDENTIFICATION}}
                     </a>
             </li>
-            <li id="chProductComplaint" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.userCanViewProduct || domain.userCanViewComplaint">
+            <li id="chProductComplaint" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.userCanViewProduct() || domain.userCanViewComplaint()">
                 <a id="tab_3" [attr.title]="lang().PRODUCT_COMPLAINT" class="inner_tab wrap-lablel" [routerLink]="['/app/complainthandling/chproductcomplaint']"
                     aria-controls="tab_disposition" role="tab">
                         {{lang().PRODUCT_COMPLAINT}}
                     </a>
             </li>
-            <li id="chEvaluation" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.userCanViewEvaluation">
+            <li id="chEvaluation" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.userCanViewEvaluation()">
                 <a id="tab_4" [attr.title]="lang().WATING_EVALUATION" class="inner_tab wrap-lablel" [routerLink]="['/app/complainthandling/chevaluation']"
                     aria-controls="tab_disposition" role="tab"  [class]="{strike:domain.isTabDisabled('chEvaluation')}">
                         {{lang().EVALUATION}}
                     </a>
             </li>
-            <li id="chCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.userCanViewCCA">
+            <li id="chCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.userCanViewCCA()">
                 <a id="tab_4" [attr.title]="lang().CAUSE_CORRECTIVE_ACTION" class="inner_tab wrap-lablel" [routerLink]="['/app/complainthandling/chcausecorrectiveaction']"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('chCauseCorrectiveAction')}">
                         {{lang().CAUSE_CORRECTIVE_ACTION}}
                     </a>
             </li>
-            <li id="chApprovals" role="presentation" routerLinkActive="active"  style="max-width:19em" *ngIf="domain.userCanViewApprovals">
+            <li id="chApprovals" role="presentation" routerLinkActive="active"  style="max-width:19em" *ngIf="domain.userCanViewApprovals()">
                     <a id="tab_6" [attr.title]="lang().APPROVALS" class="inner_tab wrap-lablel" [routerLink]="['/app/complainthandling/chapprovals']"
                         aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('chApprovals')}">
                             {{lang().APPROVALS}}
                         </a>
             </li>
-            <li id="chClosure" role="presentation" routerLinkActive="active" style="max-width:8em" *ngIf="domain.userCanViewClosure">
+            <li id="chClosure" role="presentation" routerLinkActive="active" style="max-width:8em" *ngIf="domain.userCanViewClosure()">
                 <a id="tab_7" [attr.title]="lang().CLOSURE" class="inner_tab wrap-lablel" [routerLink]="['/app/complainthandling/chclosure']"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('chClosure')}">
                         {{lang().CLOSURE}}
