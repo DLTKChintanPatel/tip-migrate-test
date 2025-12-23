@@ -117,9 +117,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	applyMenuItemAccess() {
-		this.domain.userHasEditAccess = false;
+		this.domain.userHasEditAccess.set(false);
 		if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
-			this.domain.userHasEditAccess = true;
+			this.domain.userHasEditAccess.set(true);
 		}
 	}
 
@@ -137,9 +137,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	loadData(): void {
-		if (this.domain.caData?.caResults) {
+		if (this.domain.caData()?.caResults) {
 			let params = {
-				"casn": this.domain.caData.caResults.casn,
+				"casn": this.domain.caData().caResults.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caActionHistoryService.getActionHistoryList(params).subscribe(data => {
@@ -257,7 +257,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.canEditActionHistory = (this.domain.userHasEditAccess
 			&& this.selectedActionHistory
 			&& this.latestActionHistoryRecord
-			&& this.domain.caData?.caResults?.caStatus != 'CLS'
+			&& this.domain.caData()?.caResults?.caStatus != 'CLS'
 			&& this.latestActionHistoryRecord.afterResp == this.userData.loginId
 			&& this.latestActionHistoryRecord.caAgingPk == this.selectedActionHistory.caAgingPk);
 	}
@@ -293,8 +293,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				// this.saveData();
 				if ((!transitionInfo.goingToState.includes("/app/correctiveaction")
 					|| transitionInfo.goingToState.includes("/app/correctiveaction/calist"))
-					&& this.domain.caData?.caResults?.casn) {
-					super.unlockCa(this.domain.caData.caResults.casn);
+					&& this.domain.caData()?.caResults?.casn) {
+					super.unlockCa(this.domain.caData()?.caResults?.casn);
 					this.domain.setCaReturnState(null);
 				}
 				break;
@@ -303,8 +303,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				break;
 			case "tip:logout":
 				super.cleanup();
-				if (this.domain.caData?.caResults?.casn) {
-					super.unlockCa(this.domain.caData.caResults.casn, true);
+				if (this.domain.caData()?.caResults?.casn) {
+					super.unlockCa(this.domain.caData().caResults.casn, true);
 				}
 				break;
 		}

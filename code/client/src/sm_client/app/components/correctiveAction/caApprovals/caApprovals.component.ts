@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -47,6 +47,7 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
 @Component({
 	selector: 'ca-approvals',
 	templateUrl: './caApprovals.html',
+	changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -64,15 +65,15 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
 	caApprovalsGridContainer: string = "caApprovalsGridContainer";
-	caApprovalsGridData: CaAppr[] = [];
-	caApprovalsGridResult: CaAppr[] = [];
+	caApprovalsGridData = signal<CaAppr[]>([]);
+	caApprovalsGridResult = signal<CaAppr[]>([]);
 	currentRevision: string = "";
-	caApprovalsgridCanEdit: boolean = false;
-	correctHistList: CorrectHist[];
+	caApprovalsgridCanEdit = signal<boolean>(false);
+	correctHistList = signal<CorrectHist[]>([]);
 	caApprovalsGridConfig: TipGridConfig<CaAppr>;
 	forceLoginChange: () => void;
 	ApprUserName: string;
-	addApprovalGrp: boolean;
+	addApprovalGrp = signal<boolean>(false);
 	isStatusViewOnly: boolean;
 	selectedRowData: CaAppr;
 	ncRowData: CaAppr;
@@ -81,27 +82,27 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	nextStatusAssignee: string;
 	assignToTemp: string;
 	approveStatus: string;
-	doProcessToNextStatus: boolean;
+	doProcessToNextStatus = signal<boolean>(false);
 	forceLoginIdApprContainer: string = 'forceLoginIdApprContainer';
 	forceLoginIdApprGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-	forceLoginIdApprGridData: GApprGroupsToLoginRel[];
+	forceLoginIdApprGridData = signal<GApprGroupsToLoginRel[]>([]);
 	nextOrder: number;
 	ApprPassword: string;
 	thisContext: any;
 	apprRejectReasons: any[];
-	commentsReadOnly: boolean;
+	commentsReadOnly = signal<boolean>(false);
 	caRowData: CaAppr;
 	assignToNext: any;
 	forceLoginIdApprAction: Function;
 	changeApprovalType: string;
 	apprRejectReason: any;
 	apprRejectComment: string;
-	apprRejectReasonConfirmed: boolean;
-	reqApprRejectReason: boolean;
-	reqApprRejectComment: boolean;
-	apprRejectCommentConfirmed: boolean;
+	apprRejectReasonConfirmed = signal<boolean>(false);
+	reqApprRejectReason = signal<boolean>(false);
+	reqApprRejectComment = signal<boolean>(false);
+	apprRejectCommentConfirmed = signal<boolean>(false);
 	mapSource: DataSource;
-	isReverse: boolean = false;
+	isReverse = signal<boolean>(false);
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
@@ -125,7 +126,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.reassignFindForm.componentSetter(element);
 	}
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caApprovalsService: CaApprovalsService, router: Router) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caApprovalsService: CaApprovalsService, router: Router, private cdr: ChangeDetectorRef) {
         super('caApprovals', domain, tipSharedService, notificationService, correctiveActionService, router);
 		this.caData = {};
 		this.caRecord = {};
@@ -172,7 +173,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 		this.subscribeToEventQueueService(this.domain, "OPEN_FORCE_LOGIN_MODAL", (queryArg) => {
 			this.forceLoginIdOpen(queryArg.payload);
-			this.isReverse = true;
+			this.isReverse.set(true);
 		});
 
 		this.activate();
@@ -203,7 +204,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	 refreshMapSource() {
 			this.mapSource = new DataSource({
-				"store"     : this.caApprovalsGridData? this.caApprovalsGridData.slice() : [],
+				"store"     : this.caApprovalsGridData()? this.caApprovalsGridData().slice() : [],
 				"paginate"  : false
 			});
 		}
@@ -261,7 +262,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		} else {
 			this.domain.setProcessEnabled(false);
 		}
-		this.addApprovalGrp = false;
+		this.addApprovalGrp.set(false);
 		if (this.caRecord && this.caRecord.casn > 0) {
 			this.applyMenuItemAccess();
 			this.loadCommentMemoText();
@@ -301,11 +302,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	applyMenuItemAccess() {
-		this.domain.userHasEditAccess = false;
+		this.domain.userHasEditAccess.set(false);
 		if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsApprovals336)) {
 			if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsApprovals336)) {
 				this.setIsStatusViewOnly(!this.caRecord || this.caRecord.caStatus != "WA");
-				this.domain.userHasEditAccess = true;
+				this.domain.userHasEditAccess.set(true);
 			} else {
 				this.setIsStatusViewOnly(true);
 			}
@@ -329,12 +330,12 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		gridConfig.onSelectionChanged = (e) => {
 			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 			let selectedRow = e.component.getSelectedRowsData()[0];
-			this.commentsReadOnly = selectedRow.revision != this.currentRevision;
-			if (!this.commentsReadOnly) {
+			this.commentsReadOnly.set(selectedRow.revision != this.currentRevision);
+			if (!this.commentsReadOnly()) {
 				this.caData.currentDescriptionText = this.caData.descriptionText;
 				this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
 			} else {
-				for (let item of this.correctHistList) {
+				for (let item of this.correctHistList()) {
 					if (selectedRow.revision == item.caRev) {
 						this.commentsAttachSettings.attachmentGrp = item.attachGrpAppr;
 						let descriptionMemoReqDto = {
@@ -359,7 +360,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		};
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			if (this.caApprovalsGridData && this.caApprovalsGridData.length > 0) {
+			if (this.caApprovalsGridData() && this.caApprovalsGridData().length > 0) {
 				// TODO: Fix hlog usage - $log.info('onContentReady');
 				superOnContentReady(e);
 				let dataGrid = this.caApprovalsGrid.getGridInstance();
@@ -374,8 +375,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						}
 					}
 				}
-				if (this.caApprovalsGridData) {
-					if (this.caApprovalsGridData.length > 0 && this.caRecord.caStatus == "WA") {
+				if (this.caApprovalsGridData()) {
+					if (this.caApprovalsGridData().length > 0 && this.caRecord.caStatus == "WA") {
 						this.process(null, this.stateParams.canAutoProcess);
 					}
 				}
@@ -383,11 +384,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.caApprovalsGridResult = (this.mapSource.store() as any)._array.slice();
+				this.caApprovalsGridResult.set((this.mapSource.store() as any)._array.slice());
 				if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
                         // TODO: Fix hlog usage - $log.info('filtered datasource', items);
-                        this.caApprovalsGridResult = items;
+                        this.caApprovalsGridResult.set(items);
                     });
                 }
 			}
@@ -440,7 +441,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.caApprovalsGridData = data.approvalsResponseDTO;
+					this.caApprovalsGridData.set(data.approvalsResponseDTO);
 					this.domain.setProcessEnabled(this.caRecord.caStatus == "WA" && this.checkAllApproved());
 					let dataGrid = this.caApprovalsGrid.getGridInstance();
 					this.refreshMapSource();
@@ -450,9 +451,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	checkAllApproved() {
-		for (let i = 0; i < this.caApprovalsGridData.length; i++) {
-			if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
-				if (isNullOrEmpty(this.caApprovalsGridData[i].datetimeAppr)) {
+		for (let i = 0; i < this.caApprovalsGridData().length; i++) {
+			if (this.caApprovalsGridData()[i].revision == this.caRecord.caRev) {
+				if (isNullOrEmpty(this.caApprovalsGridData()[i].datetimeAppr)) {
 					return false;
 				}
 			}
@@ -497,8 +498,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	incrementOrd(): void {
 		let orders = [];
-		for (var i = 0; i < this.caApprovalsGridData.length; i++) {
-			orders.push(this.caApprovalsGridData[i].asmntOrder);
+		for (var i = 0; i < this.caApprovalsGridData().length; i++) {
+			orders.push(this.caApprovalsGridData()[i].asmntOrder);
 		}
 		orders.sort();
 		let lastOrder = orders.slice(-1).pop();
@@ -625,7 +626,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.lockCaRecord(this.caRecord.casn);
 		this.reassignFindForm.loadComponent()
 			.then(element => {
-				this.addApprovalGrp = true;
+				this.addApprovalGrp.set(true);
 				element.showPersonApprovalFindForm(false);
 			});
 	}
@@ -684,7 +685,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.caData.caResults = data.caRecord;
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
-					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
+					this.domain.nextRowIndex = (this.caApprovalsGridResult().indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult().length;
 					this.navigateWithReload('/app/correctiveaction/caapprovals', { 'canAutoProcess': true, "reload": '/app/correctiveaction/caapprovals' });
 				}
 			});
@@ -834,10 +835,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	requestApprReject() {
 		this.apprRejectReason = null;
 		this.apprRejectComment = "";
-		this.apprRejectReasonConfirmed = false;
-		this.apprRejectCommentConfirmed = false;
-		this.reqApprRejectReason = this.caType.caTypeExt.reqApprRejectReason == 'P';
-		this.reqApprRejectComment = this.caType.caTypeExt.reqApprRejectComment == 'P';
+		this.apprRejectReasonConfirmed.set(false);
+		this.apprRejectCommentConfirmed.set(false);
+		this.reqApprRejectReason.set(this.caType.caTypeExt.reqApprRejectReason == 'P');
+		this.reqApprRejectComment.set(this.caType.caTypeExt.reqApprRejectComment == 'P');
 		showModal('#apprRejectReason');
 	}
 
@@ -881,7 +882,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.apprModelClear();
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
-					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
+					this.domain.nextRowIndex = (this.caApprovalsGridResult().indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult().length;
 					this.navigateWithReload('/app/correctiveaction/caapprovals', { 'canAutoProcess': true, "reload": '/app/correctiveaction/caapprovals' });
 				}
 			});
@@ -927,7 +928,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.apprModelClear();
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
-					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
+					this.domain.nextRowIndex = (this.caApprovalsGridResult().indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult().length;
 					this.navigateWithReload('/app/correctiveaction/caapprovals', {});
 				}
 			});
@@ -936,8 +937,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	apprReject () {
         if (this.caType.caTypeExt.reqApprRejectReason == 'P' && !this.apprRejectReason) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.apprRejectReasonConfirmed = false;
-            this.apprRejectCommentConfirmed = false;
+            this.apprRejectReasonConfirmed.set(false);
+            this.apprRejectCommentConfirmed.set(false);
             setTimeout(() => {
                 $('#apprRejectReasonField').focus();
             }, 100);
@@ -946,24 +947,24 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         }
         if (this.caType.caTypeExt.reqApprRejectComment == 'P' && !stripTagsAndWhitespaceFromHTML(this.apprRejectComment)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_COMMENT_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.apprRejectReasonConfirmed = false;
-            this.apprRejectCommentConfirmed = false;
+            this.apprRejectReasonConfirmed.set(false);
+            this.apprRejectCommentConfirmed.set(false);
             setTimeout(() => {
                 $('#apprRejectCommentField').focus();
             }, 100);
             this.unlockRecord();
             return;
         }
-        if (!this.apprRejectReasonConfirmed) {
+        if (!this.apprRejectReasonConfirmed()) {
             if (this.caType.caTypeExt.reqApprRejectReason == 'M' && !this.apprRejectReason) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_REASON_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.apprRejectReasonConfirmed = true;
+                        this.apprRejectReasonConfirmed.set(true);
                         this.apprReject();
                         return;
                     } else {
-                        this.apprRejectReasonConfirmed = false;
-                        this.apprRejectCommentConfirmed = false;
+                        this.apprRejectReasonConfirmed.set(false);
+                        this.apprRejectCommentConfirmed.set(false);
                         setTimeout(() => {
                             $('#apprRejectReasonField').focus();
                         }, 100);
@@ -973,16 +974,16 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 return;
             }
         }
-        if (!this.apprRejectCommentConfirmed) {
+        if (!this.apprRejectCommentConfirmed()) {
             if (this.caType.caTypeExt.reqApprRejectComment == 'M' && !stripTagsAndWhitespaceFromHTML(this.apprRejectComment)) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_COMMENT_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.apprRejectCommentConfirmed = true;
+                        this.apprRejectCommentConfirmed.set(true);
                         this.apprReject();
                         return;
                     } else {
-                        this.apprRejectReasonConfirmed = false;
-                        this.apprRejectCommentConfirmed = false;
+                        this.apprRejectReasonConfirmed.set(false);
+                        this.apprRejectCommentConfirmed.set(false);
                         setTimeout(() => {
                             $('#apprRejectCommentField').focus();
                         }, 100);
@@ -1026,7 +1027,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		gridConfig.wordWrapEnabled = true;
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			if (this.forceLoginIdApprGridData && this.forceLoginIdApprGridData.length > 0) {
+			if (this.forceLoginIdApprGridData() && this.forceLoginIdApprGridData().length > 0) {
 				// TODO: Fix hlog usage - $log.info('onContentReady', e);
 				superOnContentReady(e);
 				let keys = e.component.getSelectedRowKeys();
@@ -1063,7 +1064,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	forceLoginIdAppr(loginList) {
-		this.forceLoginIdApprGridData = loginList;
+		this.forceLoginIdApprGridData.set(loginList);
 		showModal('#forceLoginIdApprModal');
 	}
 
@@ -1159,9 +1160,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	getHistory() {
-		if (this.domain.caData?.caResults) {
+		if (this.domain.caData()?.caResults) {
 			let params = {
-				"casn": this.domain.caData.caResults.casn,
+				"casn": this.domain.caData().caResults.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caApprovalsService.getCorrectHistList(params).subscribe(data => {
@@ -1170,37 +1171,43 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					if (data.correctHistList) {
-						this.correctHistList = data.correctHistList;
+						this.correctHistList.set(data.correctHistList);
 					} else {
-						this.correctHistList = [];
+						this.correctHistList.set([]);
 					}
 				}
 			});
 		} else {
-			this.correctHistList = [];
+			this.correctHistList.set([]);
 		}
 	}
 
 	handleApprovalReorder(e: RowDraggingReorderEvent) {
 		const visibleRows = e.component.getVisibleRows();
-		const targetIndex = this.caApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
-		const draggingIndex = this.caApprovalsGridData.indexOf(e.itemData);
-		const draggingRowKey = this.caApprovalsGridData[draggingIndex];
-		const targetRowKey = this.caApprovalsGridData[targetIndex];
+		const targetIndex = this.caApprovalsGridData().indexOf(visibleRows[e.toIndex].data);
+		const draggingIndex = this.caApprovalsGridData().indexOf(e.itemData);
+		const draggingRowKey = this.caApprovalsGridData()[draggingIndex];
+		const targetRowKey = this.caApprovalsGridData()[targetIndex];
 		if (draggingRowKey.revision == this.currentRevision && targetRowKey.revision == this.currentRevision) {
 			let draggingSequence = draggingRowKey.asmntOrder;
 			let targetSequence = targetRowKey.asmntOrder;
 			let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
 			let moveTo = lodash.cloneDeep(targetRowKey);
-			this.caApprovalsGridData.forEach(row => {
-				if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
-					row.asmntOrder += draggingDirection;
-				}
+
+			this.caApprovalsGridData.update(data => {
+				const newData = [...data];
+				newData.forEach(row => {
+					if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
+						row.asmntOrder += draggingDirection;
+					}
+				});
+				newData[targetIndex].asmntOrder += draggingDirection;
+				newData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+				newData.splice(draggingIndex, 1);
+				newData.splice(targetIndex, 0, draggingRowKey);
+				return newData;
 			});
-			this.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-			this.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-			this.caApprovalsGridData.splice(draggingIndex, 1);
-			this.caApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+
 			this.caApprovalsGrid.getGridInstance().refresh();
 			this.caApprovalsGrid.getGridInstance().repaint();
 			this.sortApprovals();
@@ -1211,7 +1218,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		let sortApprovalsReqDto = {
 			"casn": this.caRecord.casn,
 			"businessUnit": this.userData.businessUnit,
-			"caApprList": this.caApprovalsGridData
+			"caApprList": this.caApprovalsGridData()
 		};
 		this.caApprovalsService.sortApprovals(sortApprovalsReqDto)
 			.subscribe(() => {
@@ -1237,13 +1244,13 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.assignToTemp = selectedRows[0].loginid;
 		hideModal('#forceLoginIdModal');
 		console.log("parent", this.assignToTemp);
-		if (this.isReverse) {
+		if (this.isReverse()) {
 			this.domain.dispatchEvent("REVERSE_CA", {"comments": this.domain.reverseComments, "assignTo": this.assignToTemp});
 		} else {
 			this.domain.dispatchEvent('CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
 
 		}
-		
+
 	}
 
 	getDefaultContacts(): void {
