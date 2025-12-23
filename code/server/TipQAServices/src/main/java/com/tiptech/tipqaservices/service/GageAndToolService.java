@@ -994,6 +994,13 @@ public class GageAndToolService {
         if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
         }
+        // Filter by specific tool number if provided in loadOptions
+        if(req.getLoadOptions() != null && req.getLoadOptions().containsKey("toolNum")) {
+            String toolNum = req.getLoadOptions().get("toolNum");
+            if(StringUtils.isNotEmpty(toolNum)) {
+                sb.append("AND (GT_MASTER.TOOL_NUM = ").append(StringHelper.stringToSQLString(toolNum)).append(") \n");
+            }
+        }
         String temp = buildGtTypeRoomLimits(pairs);
         sb.append(temp);
 
