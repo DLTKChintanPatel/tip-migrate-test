@@ -7,7 +7,7 @@
                 <button id='caApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev) || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{lang().MARK_NOT_APPLICABLE}}</button>
                 <button id='caApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev)" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
                 <button id='caApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev)" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
-                <button id='caApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || commentsReadOnly" (click)="addMemoText()">{{lang().COMMENTS}}</button>
+                <button id='caApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || commentsReadOnly()" (click)="addMemoText()">{{lang().COMMENTS}}</button>
             </div>
         </div>
         <br/>
@@ -18,7 +18,7 @@
                 [gridContainer]="caApprovalsGridContainer"
                 [gridConfig]="caApprovalsGridConfig"
                 [lang]="lang()"
-                [results]="caApprovalsGridData"
+                [results]="caApprovalsGridData()"
                 [templates]="[
                     {
                         templateName: 'approvedbyDrillDown',
@@ -101,16 +101,24 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{lang().APPROVAL_REJECTION_REASON}}">{{lang().APPROVAL_REJECTION_REASON}}</label><span *ngIf="caType?.caTypeExt?.reqApprRejectReason == 'P'" class="required">*</span>
+                        <label attr.title="{{lang().APPROVAL_REJECTION_REASON}}">{{lang().APPROVAL_REJECTION_REASON}}</label>
+                        @if (caType?.caTypeExt?.reqApprRejectReason == 'P') {
+                        <span class="required">*</span>
+                        }
                         <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
-                        [ngClass]="{'required-field': reqApprRejectReason}">
-                        <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
+                        [ngClass]="{'required-field': reqApprRejectReason()}">
+                        @for (item of apprRejectReasons; track item) {
+                        <option [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
+                        }
                       </select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</label><span *ngIf="caType?.caTypeExt?.reqApprRejectComment == 'P'" class="required">*</span>
+                        <label attr.title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</label>
+                        @if (caType?.caTypeExt?.reqApprRejectComment == 'P') {
+                        <span class="required">*</span>
+                        }
                         <dx-html-editor id='caApprovalsHTMLEditor2' #apprRejectComments
                             [(value)]="apprRejectComment"
                             [readOnly]="false"
@@ -204,7 +212,7 @@
                         [gridContainer]="forceLoginIdApprContainer"
                         [gridConfig]="forceLoginIdApprGridConfig"
                         [lang]="lang()"
-                        [results]="forceLoginIdApprGridData"
+                        [results]="forceLoginIdApprGridData()"
                         [templates]="[
                             {
                                 templateName: 'approvedbyDrillDown',
@@ -226,20 +234,26 @@
     </div>
 </div>
 
-<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="CA_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
-<tip-info-drill-down *ngIf="infoDrillDownComponent.componentLoaded" [lang]="lang()"></tip-info-drill-down>
+@if (reassignFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()" fromModuleScreen="CA_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
+}
+@if (infoDrillDownComponent.componentLoaded) {
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}
-        <i *ngIf="options.data.approvedby" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+        @if (options.data.approvedby) {
+        <i class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #prespDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.presp}}
-        <i *ngIf="options.data.presp" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+        @if (options.data.presp) {
+        <i class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>

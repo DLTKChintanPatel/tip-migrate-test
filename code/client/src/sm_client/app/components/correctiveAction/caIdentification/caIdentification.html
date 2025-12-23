@@ -18,86 +18,103 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-admin-ui-drawer
             connectWith="#CAIdentificationParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromCaUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
+        }
         <div>
+            @if (isFromCaUIConfig || (criticalView() && criticalView().length > 0)) {
             <tip-ui-sortable
-                connectWith="#CAIdentificationParentId .tipitem" 
+                connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="criticalView"
-                [options]="sortableOptionsCriticalView"
-                *ngIf="isFromCaUIConfig || (criticalView && criticalView.length > 0)">
-                <div *ngFor="let element of criticalView"
+                [list]="criticalView()"
+                [options]="sortableOptionsCriticalView">
+                @for (element of criticalView(); track element) {
+                <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
+            }
 
+            @if (isFromCaUIConfig || (quantityView() && quantityView().length > 0)) {
             <tip-ui-sortable
-                connectWith="#CAIdentificationParentId .tipitem" 
+                connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="quantityView"
-                [options]="sortableOptionsQuantityView"
-                *ngIf="isFromCaUIConfig || (quantityView && quantityView.length > 0)">
-                <div *ngFor="let element of quantityView"
+                [list]="quantityView()"
+                [options]="sortableOptionsQuantityView">
+                @for (element of quantityView(); track element) {
+                <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
+            }
 
+            @if (isFromCaUIConfig || (partView() && partView().length > 0)) {
             <tip-ui-sortable
-                connectWith="#CAIdentificationParentId .tipitem" 
+                connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="partView"
-                [options]="sortableOptionsPartView"
-                *ngIf="isFromCaUIConfig || (partView && partView.length > 0)">
-                <div *ngFor="let element of partView"
+                [list]="partView()"
+                [options]="sortableOptionsPartView">
+                @for (element of partView(); track element) {
+                <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
+            }
 
+            @if (isFromCaUIConfig || (standardView() && standardView().length > 0)) {
             <tip-ui-sortable
-                connectWith="#CAIdentificationParentId .tipitem" 
+                connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="isFromCaUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
+                [list]="standardView()"
+                [options]="sortableOptionsStandardView">
+                @for (element of standardView(); track element) {
+                <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
+            }
 
+            @if (popupView && popupView.length > 0) {
             <tip-ui-sortable
-                connectWith="#CAIdentificationParentId .tipitem" 
+                connectWith="#CAIdentificationParentId .tipitem"
                 className="row tipitem margin-betn-divs"
                 [(list)]="popupView"
-                [options]="sortableOptionsPopupView"
-                *ngIf="(popupView && popupView.length > 0)">
-                <div *ngFor="let element of popupView"
+                [options]="sortableOptionsPopupView">
+                @for (element of popupView; track element) {
+                <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
+            }
 
-            <div *ngIf="!isFromCaUIConfig" class="margin-betn-divs row">
+            @if (!isFromCaUIConfig) {
+            <div class="margin-betn-divs row">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{lang().ASSOCIATED_DOCUMENTS}}">{{lang().ASSOCIATED_DOCUMENTS}}</legend>
                     <div class="col-md-4">
@@ -115,7 +132,7 @@
                             <tip-grid #caLinkedDocumentGrid
                                 [gridContainer]="caLinkedDocumentGridContainer"
                                 [gridConfig]="caLinkedDocumentGridConfig"
-                                [results]="caLinkedDocumentGridData"
+                                [results]="caLinkedDocumentGridData()"
                                 [stateGenericName]="caLinkedDocumentGridGenericName" 
                                 [gridHelper]="caLinkedDocumentGridHelper"
                                 [lang]="lang()"
@@ -128,8 +145,11 @@
                     </div>
                 </fieldset>
             </div>
+            }
         </div>
-        <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 
@@ -172,7 +192,7 @@
                                     <tip-grid #caTypeUpdateListGrid
                                         [gridContainer]="caTypeListGridContainer"
                                         [gridConfig]="caTypeListGridConfig"
-                                        [results]="caTypeListGridData"
+                                        [results]="caTypeListGridData()"
                                         [stateGenericName]="caTypeListConfigGenericName" 
                                         [gridHelper]="caTypeListGridHelper"
                                         [lang]="lang()">
@@ -209,7 +229,7 @@
                                     [lang]="lang()"
                                     [stateGenericName]="associatedNcLetterListConfigGenericName" 
                                     [gridHelper]="associatedNcLetterListGridHelper"
-                                    [results]="associatedNcLetterListGridData">
+                                    [results]="associatedNcLetterListGridData()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -259,7 +279,7 @@
                         [gridContainer]="associatedPartNumbersListContainer"
                         [gridConfig]="associatedPartNumbersGridConfig"
                         [lang]="lang()"
-                        [results]="associatedPartNumbersList"
+                        [results]="associatedPartNumbersList()"
                         [gridHelper]="associatedPartNumbersGridHelper"
                         [stateGenericName]= "associatedPartNumbersListConfigGenericName"
                         [templates]="[
@@ -287,10 +307,14 @@
 <ng-template #linkedDocumentViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.modLinkSn > 0 ? options.data.modLinkSn : null}}
-        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0 0.5px 0 0.5px; margin-right: 5px;"
+        @if (!options.data.modLinkSn || caLinkedDocumentModified()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0 0.5px 0 0.5px; margin-right: 5px;"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
+        }
+        @if (options.data.modLinkSn) {
+        <i class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -299,18 +323,23 @@
         <dx-text-box [value]="options.value" [maxLength]="8" [disabled]="isLinkedDocRowEditDisabled(options.data)"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLinkedDocumentNumberChanged($event, options)" >
         </dx-text-box>
-        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0  0.5px 0 0.5px; margin-right: 5px;"
+        @if (!options.data.modLinkSn || caLinkedDocumentModified()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0  0.5px 0 0.5px; margin-right: 5px;"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
+        }
+        @if (options.data.modLinkSn) {
+        <i class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #associatedPartNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.caAssociatedParts.partNumber}}
-        <i *ngIf="isAssociatedPartFindFormEnable()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>
+        @if (isAssociatedPartFindFormEnable()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -318,30 +347,73 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validatePartNumber($event, options)">
         </dx-text-box>
-        <i *ngIf="isAssociatedPartFindFormEnable()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>
+        @if (isAssociatedPartFindFormEnable()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPartNumberFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-part-number-find-form #partNumberFindFormIdent [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
-<tip-program-find-form [lang]="lang()" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-project-find-form [lang]="lang()" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-factory-find-form [lang]="lang()" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-location-find-form [lang]="lang()" *ngIf="locationFindForm.componentLoaded" moduleType="CA" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-product-group-find-form [lang]="lang()" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form [lang]="lang()" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-alternate-part-find-form [lang]="lang()" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-corrective-action-find-form [lang]="lang()" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormclickOK($event)"></tip-corrective-action-find-form>
-<tip-nonconformance-find-form [lang]="lang()" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
-<tip-complaint-find-form [lang]="lang()" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
-<tip-audit-find-form [lang]="lang()" *ngIf="auditFindForm.componentLoaded" (onOkClicked)="auditFindFormGridClickOK($event)"></tip-audit-find-form>
-<tip-change-management-find-form [lang]="lang()" *ngIf="changeManagementFindForm.componentLoaded" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
+@if (supplierFindForm.componentLoaded) {
+<tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
+@if (partNumberFindForm.componentLoaded) {
+<tip-part-number-find-form #partNumberFindFormIdent [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (poNumberFindForm.componentLoaded) {
+<tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+}
+@if (programFindForm.componentLoaded) {
+<tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+}
+@if (projectFindFormComponent.componentLoaded) {
+<tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}
+@if (factoryFindForm.componentLoaded) {
+<tip-factory-find-form [lang]="lang()" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+}
+@if (locationFindForm.componentLoaded) {
+<tip-location-find-form [lang]="lang()" moduleType="CA" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+}
+@if (productGroupFindForm.componentLoaded) {
+<tip-product-group-find-form [lang]="lang()" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+}
+@if (productSubGroupFindForm.componentLoaded) {
+<tip-product-sub-group-find-form [lang]="lang()" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+}
+@if (contractFindForm.componentLoaded) {
+<tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+<tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (workCenterFindForm.componentLoaded) {
+<tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}
+@if (workOrderFindForm.componentLoaded) {
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
+@if (alternateFindForm.componentLoaded) {
+<tip-alternate-part-find-form [lang]="lang()" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+}
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (loginIdFindForm.componentLoaded) {
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (correctiveActionFindForm.componentLoaded) {
+<tip-corrective-action-find-form [lang]="lang()" (onOkClicked)="correctiveActionFindFormclickOK($event)"></tip-corrective-action-find-form>
+}
+@if (nonconformanceFindForm.componentLoaded) {
+<tip-nonconformance-find-form [lang]="lang()" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+}
+@if (complaintFindForm.componentLoaded) {
+<tip-complaint-find-form [lang]="lang()" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
+}
+@if (auditFindForm.componentLoaded) {
+<tip-audit-find-form [lang]="lang()" (onOkClicked)="auditFindFormGridClickOK($event)"></tip-audit-find-form>
+}
+@if (changeManagementFindForm.componentLoaded) {
+<tip-change-management-find-form [lang]="lang()" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
+}

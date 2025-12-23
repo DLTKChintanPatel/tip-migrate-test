@@ -21,20 +21,23 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    <button id='caCauseCorrectiveActionButton6' class="btn btn-primary btn-md has-feedback" type="button" name="button" 
-                        (click)="showCAPopUp()" 
-                        [ngClass]="{'required-field': caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup > 0 && caData?.caTypes?.frcCmpltCaPop == 'T' && caRecord?.caStatus == 'WCA'}" 
+                    @if (!isFromCaUIConfig) {
+                    <button id='caCauseCorrectiveActionButton6' class="btn btn-primary btn-md has-feedback" type="button" name="button"
+                        (click)="showCAPopUp()"
+                        [ngClass]="{'required-field': caData?.caTypes?.typeCaPopup != null && caData?.caTypes?.typeCaPopup > 0 && caData?.caTypes?.frcCmpltCaPop == 'T' && caRecord?.caStatus == 'WCA'}"
                         [disabled]="shouldDisablePopUpDetailsButton()"
-                        *ngIf="!isFromCaUIConfig"
                     >{{lang().POP_UP}}</button>
-                    <button id='caCauseCorrectiveActionButton7' class="btn btn-primary btn-md" type="button" name="button" 
-                        (click)="showStandardText()" 
-                        *ngIf="!shouldHideRootCauseTextButton()" 
+                    }
+                    @if (!shouldHideRootCauseTextButton()) {
+                    <button id='caCauseCorrectiveActionButton7' class="btn btn-primary btn-md" type="button" name="button"
+                        (click)="showStandardText()"
                         [disabled]="shouldDisableRootCauseTextButton()">{{lang().ROOT_CAUSE_TEXT}}</button>
-                    <button id='caCauseCorrectiveActionButton8' class="btn btn-primary btn-md" type="button" name="button" 
-                        (click)="openTaskPlanning()" 
-                        *ngIf="!shouldHideTaskPlanningButton()" 
+                    }
+                    @if (!shouldHideTaskPlanningButton()) {
+                    <button id='caCauseCorrectiveActionButton8' class="btn btn-primary btn-md" type="button" name="button"
+                        (click)="openTaskPlanning()"
                         [disabled]="shouldDisableTaskPlanningButton()">{{lang().TASK_PLANNING}}</button>
+                    }
                     <button id='caCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="shouldHideAddDataSegmentButton()" 
                         (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
@@ -42,173 +45,225 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-admin-ui-drawer
             connectWith="#CACauseParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromCaUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
+        }
 
+        @if (isFromCaUIConfig || (generalView() && generalView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="generalView"
-            [options]="sortableOptionsGeneralView"
-            *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
-            <div *ngFor="let element of generalView"
+            [list]="generalView()"
+            [options]="sortableOptionsGeneralView">
+            @for (element of generalView(); track element) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (isFromCaUIConfig || (subTierSupplierView() && subTierSupplierView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="subTierSupplierView"
-            [options]="sortableOptionsSubTierSupplierView"
-            *ngIf="isFromCaUIConfig || (subTierSupplierView && subTierSupplierView.length > 0)">
-            <div *ngFor="let element of subTierSupplierView"
+            [list]="subTierSupplierView()"
+            [options]="sortableOptionsSubTierSupplierView">
+            @for (element of subTierSupplierView(); track element) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (isFromCaUIConfig || (causeDescriptionView() && causeDescriptionView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="causeDescriptionView"
-            [options]="sortableOptionsCauseDescriptionView"
-            *ngIf="isFromCaUIConfig || (causeDescriptionView && causeDescriptionView.length > 0)">
-            <div *ngFor="let element of causeDescriptionView"
+            [list]="causeDescriptionView()"
+            [options]="sortableOptionsCauseDescriptionView">
+            @for (element of causeDescriptionView(); track element) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (isFromCaUIConfig || (correctiveActionDescView() && correctiveActionDescView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="correctiveActionDescView"
-            [options]="sortableOptionsCorrectiveActionDescView"
-            *ngIf="isFromCaUIConfig || (correctiveActionDescView && correctiveActionDescView.length > 0)">
-        <div *ngFor="let element of correctiveActionDescView"
+            [options]="sortableOptionsCorrectiveActionDescView">
+        @for (element of correctiveActionDescView(); track element) {
+        <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (isFromCaUIConfig || (preventiveActionDescView() && preventiveActionDescView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="preventiveActionDescView"
-            [options]="sortableOptionsPreventiveActionDescView"
-            *ngIf="isFromCaUIConfig || (preventiveActionDescView && preventiveActionDescView.length > 0)">
-        <div *ngFor="let element of preventiveActionDescView"
+            [options]="sortableOptionsPreventiveActionDescView">
+        @for (element of preventiveActionDescView(); track element) {
+        <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caData?.caPwadmin?.allowFirstPassYield === 'T' && (isFromCaUIConfig || (firstPassYieldView() && firstPassYieldView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="firstPassYieldView"
-            [options]="sortableOptionsFirstPassYieldView"
-            *ngIf="caData?.caPwadmin?.allowFirstPassYield === 'T' && (isFromCaUIConfig || (firstPassYieldView && firstPassYieldView.length > 0))">
-        <div *ngFor="let element of firstPassYieldView"
+            [options]="sortableOptionsFirstPassYieldView">
+        @for (element of firstPassYieldView(); track element) {
+        <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'C' && (isFromCaUIConfig || ( containmentActionView() && containmentActionView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="containmentActionView"
-            [options]="sortableOptionsContainmentActionView"
-            *ngIf="caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'C' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{lang().CONTAINMENT_ACTION}}</b><br/><br/>
-            <div *ngFor="let element of containmentActionView"
+            [options]="sortableOptionsContainmentActionView">
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D3 </span>
+            }
+            {{lang().CONTAINMENT_ACTION}}</b><br/><br/>
+            @for (element of containmentActionView(); track element) {
+            <div
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (rootCauseView() && rootCauseView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="rootCauseView"
-            [options]="sortableOptionsRootCauseView"
-            *ngIf="caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (rootCauseView && rootCauseView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D4 </span>{{lang().ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
-            <div *ngFor="let element of rootCauseView"
+            [options]="sortableOptionsRootCauseView">
+            <b>
+            @if (caData?.caTypes?.typeStyle === 'T') {
+            <span>D4 </span>
+            }
+            {{lang().ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
+            @for (element of rootCauseView(); track element) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caData?.caTypes?.activateHumanFactor === 'T' && (isFromCaUIConfig || (humanFactorView() && humanFactorView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="humanFactorView"
-            [options]="sortableOptionsHumanFactorView"
-            *ngIf="caData?.caTypes?.activateHumanFactor === 'T' && (isFromCaUIConfig || (humanFactorView && humanFactorView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.activateHumanFactor === 'T'">{{lang().HUMAN_FACTOR}}</span></b><br/><br/>
-            <div *ngFor="let element of humanFactorView"
+            [options]="sortableOptionsHumanFactorView">
+            <b>
+            @if (caData?.caTypes?.activateHumanFactor === 'T') {
+            <span>{{lang().HUMAN_FACTOR}}</span>
+            }
+            </b><br/><br/>
+            @for (element of humanFactorView(); track element) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (permanentView() && permanentView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="permanentView"
-            [options]="sortableOptionsPermanentView"
-            *ngIf="caData?.caTypes?.typeStyle === 'T' && (isFromCaUIConfig || (permanentView && permanentView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D5 </span>{{lang().CORRECTIVE_ACTION}}</b><br/><br/>
-            <div *ngFor="let element of permanentView"
+            [options]="sortableOptionsPermanentView">
+            <b>
+            @if (caData?.caTypes?.typeStyle === 'T') {
+            <span>D5 </span>
+            }
+            {{lang().CORRECTIVE_ACTION}}</b><br/><br/>
+            @for (element of permanentView(); track element) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (popupView && popupView.length > 0) {
         <tip-ui-sortable
-            connectWith="#CACauseParentId .tipitem" 
+            connectWith="#CACauseParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="popupView"
-            [options]="sortableOptionsPopupView"
-            *ngIf="(popupView && popupView.length > 0)">
-        <div *ngFor="let element of popupView"
+            [options]="sortableOptionsPopupView">
+        @for (element of popupView; track element) {
+        <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
-        <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        }
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 
@@ -225,7 +280,7 @@
                         <div style="float: right">
                             <button id='caCauseCorrectiveActionButton11' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
                             <button id='caCauseCorrectiveActionButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal" 
-                                [disabled]="!standardTextGridData?.length" (click)="appendStandardText()">OK</button>
+                                [disabled]="!standardTextGridData()?.length" (click)="appendStandardText()">OK</button>
                         </div>
                     </div>
                 </div>
@@ -238,7 +293,7 @@
                                     [gridContainer]="standardTextGridContainer"
                                     [gridConfig]="standardTextGridConfig"
                                     [lang]="lang()"
-                                    [results]="standardTextGridData"
+                                    [results]="standardTextGridData()"
                                 ></tip-grid>
                             </div>
                         </div>
@@ -339,8 +394,11 @@
 </div>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (reassignFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -348,6 +406,9 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
+}
 
-<tip-ca6m-popup [lang]="lang()" (onOkClicked)="popupDataOkclicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
+@if (ca6mPopUpFindForm.componentLoaded) {
+<tip-ca6m-popup [lang]="lang()" (onOkClicked)="popupDataOkclicked()"></tip-ca6m-popup>
+}
 <ca-supplier-recovery-popUp (onOkClicked)="popupDataOkclicked()"></ca-supplier-recovery-popUp>

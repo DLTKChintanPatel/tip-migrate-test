@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -66,8 +66,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
 	caRecord: ExtendedCaRecord;
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
+	canEditWithoutReverse = signal<boolean>(false);
+	canEditThisStatus = signal<boolean>(false);
 	mapSource: DataSource;
 
 	caTaskPlanGridContainer: string = 'caTaskPlanGridContainer';
@@ -75,10 +75,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer';
 	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
 	caTaskPlanGridGenericName: string = 'cataskplan';
-	gridCanEdit: boolean;
-	recordIsViewOnly: boolean;
-	screenReadOnly: boolean;
-	selectTask: boolean = false;
+	gridCanEdit = signal<boolean>(false);
+	recordIsViewOnly = signal<boolean>(false);
+	screenReadOnly = signal<boolean>(false);
+	selectTask = signal<boolean>(false);
 	taskPlanTemplates: CaTaskPlanTemplateResponseDTO[];
 	taskPlanTemplateLower: CaTaskPlanTemplateLower[];
 	taskPlanTemplateUpperGridConfig: TipGridConfig<CaTaskPlanTemplateResponseDTO>;
@@ -103,38 +103,38 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	taskPlanText: string;
 	caTaskPlanGridData: CaTaskPlanDTO[];
 	currentGridResults: CaTaskPlanDTO[];
-	validFail: boolean;
+	validFail = signal<boolean>(false);
 
-	canAddFollowupComments: boolean = true;
-	canCompleteReopen: boolean = true;
-	deleteTaskplanData: boolean = false;
-	isDataValid: boolean = false;
-	isModified?: boolean = false;
-	caTaskPlanSaved?: boolean = false;
+	canAddFollowupComments = signal<boolean>(true);
+	canCompleteReopen = signal<boolean>(true);
+	deleteTaskplanData = signal<boolean>(false);
+	isDataValid = signal<boolean>(false);
+	isModified = signal<boolean>(false);
+	caTaskPlanSaved = signal<boolean>(false);
 	savedDataWarningMsgs: any[];
 	thisContext: any;
 	lookUp: {};
 	caRecordOrig: ExtendedCaRecord;
 	standardTextModalValue: string;
 	changeDetectorRef: ChangeDetectorRef;
-	continueWithoutSaving: boolean;
+	continueWithoutSaving = signal<boolean>(false);
 	caLineItemOrig: CaLineItem;
 	caData: CaData;
-	updateHeader: boolean = true;
+	updateHeader = signal<boolean>(true);
 	targetRow: null;
 	caRowData: any;
 	selectedRowIndex: number;
-	taskPlanTextChanged: boolean = false;
-	followUpTextChanged: boolean = false;
-	canEditTextBox: boolean;
+	taskPlanTextChanged = signal<boolean>(false);
+	followUpTextChanged = signal<boolean>(false);
+	canEditTextBox = signal<boolean>(false);
     taskPlanGridDataCopy: CaTaskPlanDTO[];
 	reasonDateExtended: string;
 	dateExtendedRecordIndex: number;
-    hideLoadPanel: boolean;
-    cleanUp: boolean;
-    isSaveButtonClicked: boolean;
-	isSelectionForceChanged: boolean;
-	islastSelectedTypeOpen: boolean;
+    hideLoadPanel = signal<boolean>(false);
+    cleanUp = signal<boolean>(false);
+    isSaveButtonClicked = signal<boolean>(false);
+	isSelectionForceChanged = signal<boolean>(false);
+	islastSelectedTypeOpen = signal<boolean>(false);
 	editableColumns: string[] = [];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
@@ -149,7 +149,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	@ViewChild("followUpComments") followUpComments: DxHtmlEditorComponent;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-	firstLoad: boolean;
+	firstLoad = signal<boolean>(false);
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
     this.loginIdFindForm.componentSetter(element);
     }
@@ -188,18 +188,18 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	ngOnInit(): void {
 		super.onInit();
-		this.isSelectionForceChanged = false;
+		this.isSelectionForceChanged.set(false);
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.isFromCaUIConfig = false;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.recordIsViewOnly = this.stateParams.screenReadOnly != null ? this.stateParams.screenReadOnly : true;//fromState Params
-		this.gridCanEdit = !this.recordIsViewOnly;
+		this.recordIsViewOnly.set(this.stateParams.screenReadOnly != null ? this.stateParams.screenReadOnly : true);//fromState Params
+		this.gridCanEdit.set(!this.recordIsViewOnly());
 		this.currentLetter = this.stateParams.currentLetter;
 		this.domain.setProcessEnabled(false);
-		this.screenReadOnly = this.stateParams.screenReadOnly;
-		this.canEditTextBox = true;
+		this.screenReadOnly.set(this.stateParams.screenReadOnly);
+		this.canEditTextBox.set(true);
 
 		this.taskElement = {
 			"id": "taTask",
@@ -217,9 +217,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"ngChangeEvent": this.updateFollowupText.bind(this)
 		};
 		this.subscribeToEventQueueService( this.domain, "CA_RECORD_CHANGED", () => {
-            if (this.isModified) {
+            if (this.isModified()) {
                 this.saveTaskPlans().then( () => {
-                    this.isModified = false;
+                    this.isModified.set(false);
 					this.activate();
                 });
             } else {
@@ -246,17 +246,17 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	activate() {
 		super.activate();
-		if (this.recordIsViewOnly == false &&
+		if (this.recordIsViewOnly() == false &&
 			((this.caRecord.caStatus == 'CLS' || this.caRecord.caStatus == 'VD' || this.caRecord.caStatus == 'WA')
 				|| (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL")
 				|| (this.caPwadmin.allowTaskPlanWca === "F" && this.caRecord.caStatus === "WCA")
 			)) {
-			this.recordIsViewOnly = true;
+			this.recordIsViewOnly.set(true);
 			if(this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL"){
-				this.canCompleteReopen = true;
-				this.gridCanEdit = false;
+				this.canCompleteReopen.set(true);
+				this.gridCanEdit.set(false);
 			}else{
-				this.canCompleteReopen = false;
+				this.canCompleteReopen.set(false);
 			}
 		}
 
@@ -277,16 +277,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.caTaskPlanGridConfig = this.getTaskPlanGridConfig();
 		this.initAttachmentBars();
 		if(this.caRecord.caStatus === "WFL"){
-			this.canAddFollowupComments = true;
+			this.canAddFollowupComments.set(true);
 			this.followUpAttachSettings.isViewOnly = false;
 		}else{
-			this.canAddFollowupComments = false;
+			this.canAddFollowupComments.set(false);
 			if(this.followUpAttachSettings)	{
 				this.followUpAttachSettings.isViewOnly = true;
-			}	
+			}
 		}
 		this.loadTaskPlanGrid();
-		if (!this.screenReadOnly) {
+		if (!this.screenReadOnly()) {
 			this.applyEditCapabilities();
 		}
 
@@ -312,12 +312,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 
 		this.refreshMapsource();
-		this.firstLoad = true;
+		this.firstLoad.set(true);
 	}
 
 	initAttachmentBars() {
 		this.capaAttachSettings = {
-			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false,
+			"isViewOnly": (this.screenReadOnly() || this.caRecord.caStatus !== 'WCA') ? true : false,
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -328,7 +328,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"viewingDoc": false
 		};
 		this.followUpAttachSettings = {
-			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false,
+			"isViewOnly": (this.screenReadOnly() || this.caRecord.caStatus !== 'WFL') ? true : false,
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -348,8 +348,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			parentComponent: this,
 			module: "CA",
 			container: this.caTaskPlanGridContainer,
-			gridCanEdit: this.gridCanEdit,
-			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.lang(), this.caData, 
+			gridCanEdit: this.gridCanEdit(),
+			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.lang(), this.caData,
 				this.caPwadmin, this.caRecord),
 			taskPlanGridDataName: "caTaskPlanGridData",
 			taskPlanGridName: "caTaskPlanGrid",
@@ -401,10 +401,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				this.caRowData = e.component.getSelectedRowsData()[0];
 			} else {
                 let row: CaTaskPlanDTO = this.caTaskPlanGridData.find(x => x.tpsn == keys[0].tpsn);
-                if (row != keys[0] || this.taskPlanTextChanged || this.followUpTextChanged) {
+                if (row != keys[0] || this.taskPlanTextChanged() || this.followUpTextChanged()) {
                     e.component.selectRows([row], false);
-                    this.taskPlanTextChanged = false;
-                    this.followUpTextChanged = false;
+                    this.taskPlanTextChanged.set(false);
+                    this.followUpTextChanged.set(false);
                 }
             }
 			
@@ -427,12 +427,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								currentRowIndex = this.currentGridResults.findIndex(rec => rec.tpsn == this.caRowData.tpsn && rec.businessUnit == this.caRowData.businessUnit);
 							}
 							this.selectedRowIndex = currentRowIndex == -1 ? 0 : currentRowIndex;
-                            if (!this.firstLoad) {
+                            if (!this.firstLoad()) {
 								this.caRowData = lodash.cloneDeep(this.currentGridResults[this.selectedRowIndex]);
                                 dataGrid.selectRows([this.caRowData], false);
 								this.updateViews();
                             } else {
-                                this.firstLoad = false;
+                                this.firstLoad.set(false);
                             }
                         });
                 }
@@ -457,7 +457,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						e.row.data[e.dataField] = args.value;
 						e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
 						e.setValue(args.value);
-						this.isModified = true;
+						this.isModified.set(true);
 						this.lockCaRecord(this.caRecord.casn);
 					}
 				}
@@ -518,31 +518,31 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onSelectionChanged = (e) => {
 			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
-			this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+			this.islastSelectedTypeOpen.set(GridHelper.handleMutualExclusiveSelection(
 				e,
 				(row) => this.isTaskCompleted(row),
-				this.islastSelectedTypeOpen,
-			);
+				this.islastSelectedTypeOpen(),
+			));
 			if (e.selectedRowsData.length > 0) {
-				this.capaAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false;
-				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false;
-				this.canEditTextBox = true;
+				this.capaAttachSettings.isViewOnly = (this.screenReadOnly() || this.caRecord.caStatus !== 'WCA') ? true : false;
+				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly() || this.caRecord.caStatus !== 'WFL') ? true : false;
+				this.canEditTextBox.set(true);
 				let currentRow = e.component.getRowIndexByKey(e.selectedRowsData[0]);
 				if ((this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
 					e.component.saveEditData().then(() => {
-						if (this.isModified && !this.isSelectionForceChanged) {
+						if (this.isModified() && !this.isSelectionForceChanged()) {
 							this.saveTaskPlans(false, false).then(() => {
 								e.component.selectRowsByIndexes([currentRow]);
 								this.updateViews();
 							});
 						} else {
-							this.isSelectionForceChanged = false;
+							this.isSelectionForceChanged.set(false);
 							this.updateViews();
 						}
 					});
 				}
 			} else {
-				this.canEditTextBox = false;
+				this.canEditTextBox.set(false);
 				this.capaAttachSettings.isViewOnly = true;
 				this.followUpAttachSettings.isViewOnly = true;
 				this.taskPlanText = "";
@@ -553,7 +553,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onRowRemoved = (e) => {
 			// TODO: Fix hlog usage - $log.info('onRowRemoved', e);
 			e.component.saveEditData();
-			this.isModified = true;
+			this.isModified.set(true);
 			this.saveTaskPlans(true);
 		};
 		gridConfig.onRowPrepared = (e) => {
@@ -569,7 +569,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		};
 		gridConfig.onRowUpdating = (e) => {
 			// TODO: Fix hlog usage - $log.info('onRowUpdating', e);
-			this.isModified = true;
+			this.isModified.set(true);
 			if ((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo) {
 				let params = {
 					"loginId": e.newData.assignTo,
@@ -585,7 +585,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						}
 					} else {
 						e.key.assignTo = e.newData.assignTo;
-						this.isModified = true;
+						this.isModified.set(true);
 						return Promise.resolve(false);
 					}
 				}).catch(() => Promise.resolve(true));
@@ -690,7 +690,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
 				message = message.replace("%1%", this.caTaskPlanGridData[i].correctCode);
 				this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-				this.validFail = true;
+				this.validFail.set(true);
 				return;
 			}
 			if (this.caTaskPlanGridData[i].dateExtended && this.caTaskPlanGridData[i].dateActionDue) {
@@ -699,7 +699,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				if (dateExtended < dateActionDue) {
 					let message = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE") + " " + this.caTaskPlanGridData[i].correctCode + " " + this.getVariMessage("W_TASKSEQ") + " " + this.caTaskPlanGridData[i].taskSequence;
 					this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-					this.validFail = true;
+					this.validFail.set(true);
 					return;
 				}
 			}
@@ -746,11 +746,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         if (okClicked) {
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
-			this.isSelectionForceChanged = false;
-            
-            this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
+			this.isSelectionForceChanged.set(false);
+
+            this.saveTaskPlans(this.hideLoadPanel(), this.cleanUp(), this.isSaveButtonClicked(), true);
         } else {
-			this.isSelectionForceChanged = true;			
+			this.isSelectionForceChanged.set(true);
 			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
 		}
     }
@@ -758,16 +758,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, isButtonClicked: boolean = false, isFromDateExtension: boolean = false): Promise<void> {
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
-		this.validFail = false;
+		this.validFail.set(false);
 		// TODO: Fix hlog usage - $log.info('saveTaskPlans');
-		if (this.isModified) {
-			this.hideLoadPanel = hideLoadPanel;
-			this.cleanUp = cleanup;
-			this.isSaveButtonClicked = isButtonClicked;
+		if (this.isModified()) {
+			this.hideLoadPanel.set(hideLoadPanel);
+			this.cleanUp.set(cleanup);
+			this.isSaveButtonClicked.set(isButtonClicked);
 			if (!isFromDateExtension) {
 				this.validateTaskPlans();
 			}
-			if (this.validFail) {
+			if (this.validFail()) {
 				return Promise.resolve();
 			} else if (this.caType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
 			 	return Promise.resolve();
@@ -819,9 +819,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 									self.updateViews();
 									self.fillMemoText();
 								}, 400);
-								this.isModified = false;
+								this.isModified.set(false);
 
-								this.caTaskPlanSaved = true;
+								this.caTaskPlanSaved.set(true);
 								if (this.caRecord && this.caRecord.casn > 0 ) {
 									super.unlockCa( this.caRecord.casn );
 								}
@@ -845,8 +845,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	/**Set screen in view only mode */
 	setScreenViewOnly() {
 		setTimeout(() => {
-			this.screenReadOnly = true;
-			this.gridCanEdit = false;
+			this.screenReadOnly.set(true);
+			this.gridCanEdit.set(false);
 			this.capaAttachSettings.isViewOnly = true;
 			this.followUpAttachSettings.isViewOnly = true;
 		});
@@ -867,18 +867,18 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	applyEditCapabilities() {
 		if (this.caPwadmin.allowTaskPlanWca === 'F' && this.caRecord.caStatus === 'WCA') {
-			this.canCompleteReopen = false;
-			this.canAddFollowupComments = false;
+			this.canCompleteReopen.set(false);
+			this.canAddFollowupComments.set(false);
 			this.followUpAttachSettings.isViewOnly = true;
 		}
 		if (this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL") {
-			this.gridCanEdit = false;
+			this.gridCanEdit.set(false);
 		}
 		if (this.caRecord.caStatus !== "WFL" && this.caRecord.caStatus !== "WCA") { // Badri sent email to fix in NC and CA on WA status
-			this.canCompleteReopen = false;
-			this.canAddFollowupComments = false;
+			this.canCompleteReopen.set(false);
+			this.canAddFollowupComments.set(false);
 			this.followUpAttachSettings.isViewOnly = true;
-			this.gridCanEdit = false;
+			this.gridCanEdit.set(false);
 		}
 
 		// if (this.gridCanEdit) {
@@ -899,7 +899,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	closeAndNavBack() {
-		if (this.isModified) {
+		if (this.isModified()) {
 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 		} else {
 			this.changeStateOnCloseOrCancel();
@@ -908,14 +908,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	cancelAndNavBack() {
 		TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
-			this.isModified = false;
-			this.changeStateOnCloseOrCancel(); 
+			this.isModified.set(false);
+			this.changeStateOnCloseOrCancel();
 		});
 	}
 
 	changeStateOnCloseOrCancel() {
 		if (this.fromState == "/app/correctiveaction/cacausecorrectiveaction") {
-			this.navigate(['/app/correctiveaction/cacausecorrectiveaction'], { "caTaskPlanSaved": this.caTaskPlanSaved });
+			this.navigate(['/app/correctiveaction/cacausecorrectiveaction'], { "caTaskPlanSaved": this.caTaskPlanSaved() });
 		} else if (this.fromState == "/app/correctiveaction/cafollowup") {
 			this.navigate(['/app/correctiveaction/cafollowup'], {});
 		}
@@ -923,7 +923,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	validateRequiredFields() {
 		// TODO: Fix hlog usage - $log.info("validateRequiredFields");
-		if (!this.isDataValid) {
+		if (!this.isDataValid()) {
 			if (!this.followElement.isReadOnly && this.caRecord.caStatus === 'WFL' && this.isNullOrEmpty(this.followupText) && this.caData.caTypes.reqFollowupCommentTask != 'N') {
 				if (this.caData?.caTypes?.reqFollowupCommentTask === 'M') {
 					this.warningMessage = this.lang().YES_NO_VARIABLE;
@@ -931,7 +931,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-								this.isDataValid = true;
+								this.isDataValid.set(true);
 							}
 						});
 				}
@@ -940,11 +940,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				}
 			} else {
-				this.isDataValid = true;
+				this.isDataValid.set(true);
 			}
 		}
 
-		return (this.isDataValid);
+		return (this.isDataValid());
 	}
 
 	clickComplete() {
@@ -956,7 +956,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.lockCaRecord(this.caRecord.casn);
 			row.isTaskCompleting = !row.dateVerified ? true : false;
 			row.isTaskReopening = row.dateVerified ? true : false;
-			this.isModified = true;
+			this.isModified.set(true);
 			this.saveTaskPlans();
 		}
 	}
@@ -969,7 +969,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             let selectedRowIndex = this.caTaskPlanGridData.indexOf( selectedRows[dataIndex] );
             this.caTaskPlanGridData.splice( selectedRowIndex, 1 );
         }
-        this.isModified = true;
+        this.isModified.set(true);
         this.saveTaskPlans();
     }
 
@@ -1034,9 +1034,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             };
 			this.caTaskPlanGridData.push(taskObject);
         }
-        this.isModified = true;
+        this.isModified.set(true);
         this.saveTaskPlans( true, false);
-        this.isModified = false;
+        this.isModified.set(false);
     }
 
     insertTasksUsingTemplate(): void {
@@ -1186,8 +1186,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		// TODO: Fix hlog usage - $log.info('updateTaskPlanText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
-			this.taskPlanTextChanged = true;
-			this.isModified = true;
+			this.taskPlanTextChanged.set(true);
+			this.isModified.set(true);
 			row.isTaskPlanTextRevised = 'T';
 			row.taskPlanText = this.taskPlanText;
 		}
@@ -1198,8 +1198,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		// TODO: Fix hlog usage - $log.info('updateFollowupText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
-			this.followUpTextChanged = true;
-			this.isModified = true;
+			this.followUpTextChanged.set(true);
+			this.isModified.set(true);
 			row.isFollowupTextRevised = 'T';
 			row.followupText = this.followupText;
 		}
@@ -1228,7 +1228,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         }
         if ( row != null ) {
 			this.lockCaRecord(this.caRecord.casn);
-            this.isModified = true;
+            this.isModified.set(true);
             row.attachGrpTaskPlan = attachmentGrp;
         }
     }
@@ -1240,7 +1240,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         }
         if ( row != null ) {
 			this.lockCaRecord(this.caRecord.casn);
-            this.isModified = true;
+            this.isModified.set(true);
             row.attachGrpFollowup = attachmentGrp;
         }
     }
@@ -1261,7 +1261,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
     approvalGroupFindFormGridClickOK(selectedRow: AssigneeRecordDataDTO[]): void {
 		let index = this.loginIdFindFormClickIndex;
-        this.isModified = true;
+        this.isModified.set(true);
 		let datagrid = this.caTaskPlanGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
         if (selectedRow && selectedRow[0]) {
@@ -1322,7 +1322,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		let datagrid = this.caTaskPlanGrid.getGridInstance();
 		let key = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
         if (selectedRow && selectedRow[0]) {
-            this.isModified = true;
+            this.isModified.set(true);
             datagrid.byKey(key).then(data => {
                 data.verifiedBy = selectedRow[0].loginId;
                 this.lockCaRecord(this.caRecord.casn);
@@ -1363,7 +1363,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	canEditCompleteBy(data) {
 		return this.caPwadmin.alwEditTaskPlanFlw === 'T'
 			&& this.caData?.caTypes?.editTaskPlanDateComplete === 'T'
-			&& this.caRecord.caStatus === 'WFL' && !this.screenReadOnly
+			&& this.caRecord.caStatus === 'WFL' && !this.screenReadOnly()
 	}
 
 	updateDmWhereUsedList(): void {
@@ -1404,7 +1404,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
-				if (this.isModified) {
+				if (this.isModified()) {
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 					return false;
 				}
@@ -1435,7 +1435,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
-                    if ( this.isModified ) {
+                    if ( this.isModified() ) {
                         this.saveTaskPlans( true, true ).then( () => {
                             super.unlockCa( this.caRecord.casn );
                             if (this.caRecord) {
@@ -1464,11 +1464,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	onKeyPressValueChanged(options: ColumnEditCellTemplateData<CaTaskPlanDTO, CaTaskPlanDTO>, event: ValueChangedEvent): void {
 		options.setValue(event.value);
 		this.lockCaRecord(this.caRecord.casn);
-        this.isModified = true;
+        this.isModified.set(true);
 	}
 
 	completeDisabled(): boolean {
-        if (!this.canCompleteReopen || this.screenReadOnly) {
+        if (!this.canCompleteReopen() || this.screenReadOnly()) {
             return true;
         }
         let dataGrid = this.caTaskPlanGrid?.getGridInstance();
@@ -1489,12 +1489,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	deleteDisabled(): boolean {
-		let existingCondition: boolean = this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit || this.screenReadOnly;
+		let existingCondition: boolean = this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit() || this.screenReadOnly();
 		return TaskPlanUtil.isDeleteDisabledForMultiple(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
 	}
 
 	shouldTaskPlanCommentsBeViewOnly(): boolean {
-		let existingCondition: boolean = this.caRecord?.caStatus !== 'WCA' || this.screenReadOnly || !this.canEditTextBox;
+		let existingCondition: boolean = this.caRecord?.caStatus !== 'WCA' || this.screenReadOnly() || !this.canEditTextBox();
 		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
 		if(this.capaAttachSettings) {
 			this.capaAttachSettings.isViewOnly = isViewOnly;
@@ -1503,7 +1503,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	shouldFollowUpCommentsBeViewOnly(): boolean {
-		let existingCondition: boolean =  this.caRecord?.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly || !this.canEditTextBox;
+		let existingCondition: boolean =  this.caRecord?.caStatus !== 'WFL' || !this.canAddFollowupComments() || this.screenReadOnly() || !this.canEditTextBox();
 		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
 		if(this.followUpAttachSettings) {
 			this.followUpAttachSettings.isViewOnly = isViewOnly;
