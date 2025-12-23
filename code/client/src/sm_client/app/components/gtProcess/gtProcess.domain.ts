@@ -1,7 +1,7 @@
 // LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
-import { Injectable, signal, WritableSignal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
@@ -44,78 +44,85 @@ export type GtCalResultExt = GtCalResult & {
   providedIn: 'root',
 })
 export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
+    // Signal properties
+    processChoice = signal<string>('');
+    viewOnlyUser = signal<boolean>(false);
+    recordEdited = signal<boolean>(false);
+    gtData = signal<any>({});
+    gtSelectRow = signal<any>({});
+    gtPreviewCriteria = signal<any>([]);
+
+    // Map and collection properties
     memoMap: Map<any, any>;
-    isStateFromGtUIConfig: boolean;
-    gtSelectRow: WritableSignal<any>;
+    validationMap: Map<any, any>;
+    topicSubscribers: any[] = [];
     gtProcessListGridData: GtProcessItemDTO[];
-    flagChange: boolean;
-    gtMapSource: any;
-    recordEdited: WritableSignal<boolean>;
-    newRecord: boolean;
-    selectedGtProcessData: GtProcessResponseDTO;
+    currentGtGridResults: GtProcessItemDTO[];
     toolCriteria: gtToolCriteriaDTO[];
-    lockedSn: number;
+    toolCriteriaOrg: gtToolCriteriaDTO[];
     gtCritRequiredTools: GtCritRequiredTools[];
     gtToolUsageData: GtResultToolUsage[];
     allSelectedListRows: any[];
     listOfPreventStatusCode: string[];
-    statusList:  GtStatus[];
-    currentGtGridResults: GtProcessItemDTO[];
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
-    validationMap: Map<any, any>;
-    commentUpdated: boolean;
-    attachmentUpdated: boolean;
-    toolCriteriaOrg: gtToolCriteriaDTO[];
+    statusList: GtStatus[];
     operationStatusList: GOperationStatus[];
-    stateToReturn: any;
-    viewOnlyUser: WritableSignal<boolean>;
-    gtType: GtType;
-    criteriaTabName: string;
-    resultTabName: string;
-    processChoice: WritableSignal<string>;
-    gtCalRecord: GtCalRecordExtended;
-    gtProcessIdent: GtCalRecordExtended;
-    currentGtRecordIndex: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
-    currentProcessChoice: string;
-    ncPwadmin: NcPwadmin;
-    tipDownloadFileComponent: TipDownloadFileComponent;
-    locus: string;
-    gtPreviewCriteria = signal<any>([]);
-    gtProcessOrig: any;
-    tipEmailReportComponent: TipEmailReportComponent;
-    ipInspectMessage: string;
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    allAttachmentBar: TipAttachmentBarComponent[];
+    gtListForReportDownload: any[];
     processChoices: {id: string, name: string}[];
     calStatusChoices: {id: string, name: string}[];
-    calStatus: string;
     pmStatusChoices: {id: string, name: string}[];
-    pmStatus: string;
     pmTypeChoices: {id: string, name: string}[];
     pmTypes: string[];
-    gtProcessDataGrid: GridComponent;
+
+    // Object properties
+    selectedGtProcessData: GtProcessResponseDTO;
+    gtType: GtType;
+    gtCalRecord: GtCalRecordExtended;
+    gtProcessIdent: GtCalRecordExtended;
+    ncPwadmin: NcPwadmin;
+    gtMapSource: any;
+    gtProcessOrig: any;
+    stateToReturn: any;
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
-    gtListForReportDownload: any[];
-    allAttachmentBar: TipAttachmentBarComponent[];
 
-    gtData: WritableSignal<any>;
-    topicSubscribers: any[] = [];
-    accessType: string;
+    // Component references
+    tipDownloadFileComponent: TipDownloadFileComponent;
+    tipEmailReportComponent: TipEmailReportComponent;
+    gtProcessDataGrid: GridComponent;
+
+    // Boolean flags
+    isStateFromGtUIConfig: boolean;
+    flagChange: boolean;
+    newRecord: boolean;
+    commentUpdated: boolean;
+    attachmentUpdated: boolean;
+    lockedByOther: boolean;
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;
     previousQueryScheduleAssetOnly: boolean = true;
     isPivotGridUpdated: boolean = false;
+
+    // String properties
+    criteriaTabName: string;
+    resultTabName: string;
+    currentProcessChoice: string;
+    locus: string;
+    ipInspectMessage: string;
+    calStatus: string;
+    pmStatus: string;
+    recordLockStatusMessage: string;
+    accessType: string;
     listGridLoadModule: string;
+
+    // Number properties
+    lockedSn: number;
+    currentGtRecordIndex: number;
 
     constructor () {
         super();
-        this.processChoice = signal<string>('');
-        this.viewOnlyUser = signal<boolean>(false);
-        this.recordEdited = signal<boolean>(false);
-        this.gtData = signal<any>({});
-        this.gtSelectRow = signal<any>({});
         this.clear();
     }
 
