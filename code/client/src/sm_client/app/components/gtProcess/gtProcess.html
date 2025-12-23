@@ -18,7 +18,7 @@
             <button id='gtProcessButton1' type="button" class="btn btn-md btn-primary" attr.title="{{lang().INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{lang().INITIATE }}
             </button>
-            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{lang().REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice() == 'C' && domain.gtData().gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice() == 'P' && domain.gtData().gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{lang().REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && domain.gtData().gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && domain.gtData().gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
             {{ lang().REVERSE }}
             </button>
             <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited() || !canInitiate()" attr.title="{{lang().PREVIEW_CRITERIA}}" style="width: 140px;">{{lang().PREVIEW_CRITERIA}}</button>
@@ -61,13 +61,13 @@
                         {{domain.criteriaTabName}}
                     </a>
             </li>
-            <li id="gtCaliResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice() == 'C'">
+            <li id="gtCaliResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'C'">
                 <a id="caliResults" attr.title="{{lang().CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesscaliresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{domain.resultTabName}}
                 </a>
             </li>
-            <li id="gtPmResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice() == 'P'">
+            <li id="gtPmResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'P'">
                 <a id="pmResults" attr.title="{{lang().PM_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesspmresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{lang().PM_RESULTS}}

@@ -224,7 +224,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.init();
         this.isInit = true;
         this.assetNumber.set(this.domain.gtSelectRow().toolNum);
-        if (this.domain.processChoice() == 'C') { //Calibration
+        if (this.domain.processChoice == 'C') { //Calibration
             if (this.checkIfCalibrationAllowed()) {
                 this.dynamicPrefixType.set(this.calibrationTypeList().find(x => x.id === 'I'));
                 this.initModalLabel.set(this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" ));
@@ -266,12 +266,12 @@ export class GtProcessCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "assetNumber":  this.assetNumber(),
             "processInit":  {
-                "calType":     this.domain.processChoice(),
+                "calType":     this.domain.processChoice,
                 "temperature": this.temperature(),
                 "humidity":    this.humidity(),
             }
         };
-        if (this.domain.processChoice() == 'C') { //Calibration
+        if (this.domain.processChoice == 'C') { //Calibration
             hideModal('#initCalModal');
             params.processInit.toolsType = this.dynamicPrefixType().id;
             if (!this.isInit) {
@@ -312,7 +312,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.domain.gtSelectRow.update(row => ({ ...row, gtsn: data.gtCalRecord.gtsn }));
 
                 // Set PM-specific fields for PM records
-                if (this.domain.processChoice() === 'P') {
+                if (this.domain.processChoice === 'P') {
                     this.domain.gtSelectRow.update(row => ({ ...row, pmStatus: "S" }));
                 }
 
@@ -575,7 +575,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     getPreviewCrit() {
         if (!this.objectIsEmpty(this.domain.gtSelectRow())) {
-            if (this.domain.processChoice() == 'C') { //Calibration
+            if (this.domain.processChoice == 'C') { //Calibration
                 this.isInit = false;
                 this.assetNumber.set(this.domain.gtSelectRow().toolNum);
                 this.dynamicPrefixType.set(this.calibrationTypeList().find(x => x.id === 'I'));
@@ -598,7 +598,7 @@ export class GtProcessCommonController extends BaseComponentController {
             'printRelatedAttachments':                false,
             'showSqlQueryOnReport':                   false,
             'printResGrpBoxBeforeInspectionCriteria': false,
-            'calType':                                this.domain.processChoice(),
+            'calType':                                this.domain.processChoice,
             'previewCriteria':                        true,
             'toolsType':                              iobj ? iobj.processInit.toolsType : null
         });
@@ -907,7 +907,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         const revertedRecord = { ...this.domain.gtSelectRow(), inspStatus: "W", gtsn: null };
 
                         // Clear PM-specific fields for PM records
-                        if (this.domain.processChoice() === 'P') {
+                        if (this.domain.processChoice === 'P') {
                             revertedRecord.pmStatus = "W";
                         }
 

@@ -45,7 +45,6 @@ export type GtCalResultExt = GtCalResult & {
 })
 export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
     // Signal properties
-    processChoice = signal<string>('');
     viewOnlyUser = signal<boolean>(false);
     recordEdited = signal<boolean>(false);
     gtData = signal<any>({});
@@ -106,6 +105,7 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     isPivotGridUpdated: boolean = false;
 
     // String properties
+    processChoice: string;
     criteriaTabName: string;
     resultTabName: string;
     currentProcessChoice: string;
