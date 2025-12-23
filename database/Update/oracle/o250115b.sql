@@ -160,14 +160,12 @@ BEGIN
                     INSERT INTO Z_NEXT_ID (BUSINESS_UNIT, FIELD_NAME, TABLE_NAME, NEXT_ID)
                     VALUES (bu_rec.BUSINESS_UNIT, 'GT_USAGE_SN', 'SFE_TOOL_USAGE', max_id);
                 END LOOP;
-            END;
-
-            COMMIT;
+                COMMIT;
             EXCEPTION
                 WHEN OTHERS THEN
                     ROLLBACK;
                     DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
-        END;
+            END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
