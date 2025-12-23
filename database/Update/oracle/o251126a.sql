@@ -9,13 +9,13 @@
 */
 
 DECLARE
-   sqlStmt  VARCHAR2(1000);
    v_filename VARCHAR2(10);
-   v_res  INTEGER;
-   v_ex  INTEGER;
+   v_res NUMBER;
+   column_exists EXCEPTION;
+   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
    v_filename := 'o251126a';
-   update_begin_step(v_filename, '10.20', v_res);
+   v_res := update_begin_step(v_filename, '10.20');
    IF v_res = 1 THEN
       DBMS_OUTPUT.PUT_LINE('skipped ' || v_filename);
       RETURN;
@@ -27,18 +27,19 @@ BEGIN
       ----------------------------------------------------------------------
 
       -- CM_TYPE_HIST --
-      v_ex := columnExists('CM_TYPE_HIST', 'NOTIFI_TEMPLT_ASSIGNED');
-      IF v_ex < 1 THEN
+      BEGIN
          EXECUTE IMMEDIATE 'ALTER TABLE CM_TYPE_HIST ADD NOTIFI_TEMPLT_ASSIGNED VARCHAR2(100)';
          DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED added to CM_TYPE_HIST');
-      ELSE
-         DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED already exists in CM_TYPE_HIST');
-      END IF;
+      EXCEPTION
+         WHEN column_exists THEN
+            DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED already exists in CM_TYPE_HIST');
+      END;
 
       ----------------------------------------------------------------------
       --              Log the mod - do not modify this procedure call
       ----------------------------------------------------------------------
-      update_end_step(v_filename, '10.20');
+      update_end_step(v_filename);
+      COMMIT;
    END IF;
 END;
 /
