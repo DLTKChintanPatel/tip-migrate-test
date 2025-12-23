@@ -61,7 +61,8 @@
             <label>{{ lang().INSPECTORS_REMARKS }}</label>
             
             <dx-html-editor id='gtProcessCaliResultsHTMLEditor1' #inspRemarkContainer
-                [(value)]="currentCalibRec.remarkText"
+                [value]="remarkText()"
+                (onValueChanged)="onInspectorRemarkTextChanged($event)"
                 [readOnly]="isReadOnlyOrNoEditClsAccess()"
                 [disabled]="false"
                 (focus)="helpModalListener(lang().INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:0')">

@@ -116,6 +116,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     lookUpUIElementById = signal<any[]>([]);
     downloadOptions = signal<DropDownType[]>([]);
     reportType = signal<DropDownType>({});
+    remarkText = signal<string>(''); // Signal for DxHtmlEditor binding
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     generalFields = signal<TipQaUiElement[]>([]);
 
@@ -126,7 +127,6 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    remarkText: string;
     stdToolNumHistoryDataGrid = viewChild<GridComponent>('stdToolNumHistory');
     warningYesNoMessage: string;
     critCodeString: string;
@@ -377,6 +377,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 rec.remarkText = data;
                 return rec;
             });
+            // Update the signal bound to the editor
+            self.remarkText.set(data);
             // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
             setTimeout(() => {
                 self.isLoadingMemoData.set(false);
@@ -749,13 +751,21 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     standardTextFindFormGridClickOK (standardText: StandardTextFindFormOkClickEvent): void {
+        let newRemarkText: string;
         if ( this.currentCalibRec.remarkText ) {
-            this.remarkText = this.currentCalibRec.remarkText + "\n" + standardText.memoText;
-            this.currentCalibRec.remarkText = this.remarkText;
+            newRemarkText = this.currentCalibRec.remarkText + "\n" + standardText.memoText;
         } else {
-            this.remarkText = standardText.memoText;
-            this.currentCalibRec.remarkText = this.remarkText;
+            newRemarkText = standardText.memoText;
         }
+
+        // Update the signal (bound to editor), currentCalibRec, and orignalCalibRec
+        this.remarkText.set(newRemarkText);
+        this.currentCalibRec.remarkText = newRemarkText;
+        this.orignalCalibRec.update(rec => {
+            rec.remarkText = newRemarkText;
+            return rec;
+        });
+
         if (standardText.attachmentGrpUpdated && standardText.attachmentGrpUpdated) {
             this.inspectorsRemarksSettingsSignal.update(settings => {
                 settings.attachmentGrp = standardText.attachmentGrp;
@@ -1449,11 +1459,34 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         }
     }
 
+    onInspectorRemarkTextChanged(event: any): void {
+        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
+        if (this.isLoadingMemoData()) {
+            return;
+        }
+
+        // Update the signal with the new value from the editor
+        const newValue = event.value;
+        this.remarkText.set(newValue);
+
+        // Copy the updated value to currentCalibRec and orignalCalibRec
+        this.currentCalibRec.remarkText = newValue;
+        this.orignalCalibRec.update(rec => {
+            rec.remarkText = newValue;
+            return rec;
+        });
+
+        this.currentCalibRec.isRemarkRevised = 'T';
+        this.screenDataModified();
+    }
+
     remarkChanged(): void {
         // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
         if (this.isLoadingMemoData()) {
             return;
         }
+        // Copy the updated value from remarkText signal (bound to editor) to currentCalibRec
+        this.currentCalibRec.remarkText = this.remarkText();
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1712,19 +1745,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     setEditorConfig(): void {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source: string) => {
-                if (source == 'user') {
-                    self.remarkChanged();
-                }
-            });
+            // Remove font styling on paste
             removeFontOnPasteFromHtml(quillInstane);
+            // Note: Value changes are now handled by onValueChanged event in the template
         };
         editorConfig.readOnly = this.isReadOnlyOrNoEditClsAccess();
         setHtmlConfigToComponent(this.inspRemarkContainerEditorComponent, editorConfig);

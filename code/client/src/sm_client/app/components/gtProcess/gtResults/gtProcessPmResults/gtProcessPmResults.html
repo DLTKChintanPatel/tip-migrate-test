@@ -82,7 +82,8 @@
         <div class="col-md-12">
             <label>{{ lang().INSPECTORS_REMARKS }}</label>
             <dx-html-editor id='gtProcessPmResultsHTMLEditor1' #inspRemarkContainer
-                [(value)]="currentPrevMaintRec.remarkText"
+                [value]="remarkText()"
+                (onValueChanged)="onInspectorRemarkTextChanged($event)"
                 [readOnly]="isReadOnlyOrNoEditClsAccess()"
                 [disabled]="false">
             </dx-html-editor>
