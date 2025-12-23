@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, viewChild, viewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -42,6 +42,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     selector: 'ch-identification',
     templateUrl: './chClosure.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -72,11 +73,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     isFromChUIConfig: boolean;
     hasClosureTabEditAccess: boolean;
     chLineItemOrig: ChClosure;
-    sortableOptionsCHDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView : TipUiSortableOptions;
+    sortableOptionsCHDrawer = signal<TipUiSortableOptions>({});
+    sortableOptionsGeneralView = signal<TipUiSortableOptions>({});
     generalView = signal<TipQaUiElement[]>([]);
-    sortableOptionsStandardView : TipUiSortableOptions;
+    sortableOptionsStandardView = signal<TipUiSortableOptions>({});
     standardView = signal<TipQaUiElement[]>([]);
+    refreshDataSource = signal<number>(0);
     clsAttachSettings: TipAttachmentSettings;
     standardClosureAttachSettings: TipAttachmentSettings;
     creatingCH: boolean;
@@ -92,27 +94,38 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild("loginIdModal") loginIdModal: ElementRef;
-    @ViewChild("letterList") letterList: ElementRef;
-    @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
-    
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindFormComponent.componentSetter(element);
-    }
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
+    loginIdModal = viewChild<ElementRef>("loginIdModal");
+    letterList = viewChild<ElementRef>("letterList");
+    loginIdDataGrid = viewChild<GridComponent>("loginIdDataGrid");
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
 
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
-        this.zoomMemoFormComponent.componentSetter(element);
-    }
+    dataSegmentFindFormComponentRef = viewChild(DataSegmentFindFormComponent);
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDownComponent.componentSetter(element);
-    }
+    zoomMemoFormComponentRef = viewChild(TipZoomMemoFormComponent);
 
-    constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
+    infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
+
+    constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router, private cdr: ChangeDetectorRef) {
         super("chClosure", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
-            
+
+        effect(() => {
+            const dataSegment = this.dataSegmentFindFormComponentRef();
+            if (dataSegment) {
+                this.dataSegmentFindFormComponent.componentSetter(dataSegment);
+            }
+
+            const zoomMemo = this.zoomMemoFormComponentRef();
+            if (zoomMemo) {
+                this.zoomMemoFormComponent.componentSetter(zoomMemo);
+            }
+
+            const infoDrill = this.infoDrillDownComponentRef();
+            if (infoDrill) {
+                this.domain.infoDrillDownComponent.componentSetter(infoDrill);
+            }
+        });
+
             // Removed UI-Router reference - replaced with NavigationService
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -232,7 +245,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     ngAfterViewInit(): void {
         if (this.isFromChUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("CHClosureId", false);
+            const adminDrawer = this.adminUiDrawer();
+            if (adminDrawer) {
+                adminDrawer.handleAdminUIPaneOpenClose("CHClosureId", false);
+            }
         }
     }
 
@@ -274,27 +290,27 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
-        this.sortableOptionsCHDrawer = {
+        this.sortableOptionsCHDrawer.set({
             "receive":     () => {
                 this.receiving = true;
             },
             "stop": () => {
                 this.chTypeDomain.recordEdited = true;
             },
-        };
-        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateChType.bind(this));
+        });
+        this.sortableOptionsGeneralView.set(this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this)));
+        this.sortableOptionsStandardView.set(this.getSortableOptionsProperties(this.standardView(), this.updateChType.bind(this)));
 
         if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
-            this.sortableOptionsCHDrawer = {
+            this.sortableOptionsCHDrawer.set({
                 "disabled": true
-            };
-            this.sortableOptionsGeneralView = {
+            });
+            this.sortableOptionsGeneralView.set({
                 "disabled": true
-            };
-            this.sortableOptionsStandardView = {
+            });
+            this.sortableOptionsStandardView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -609,6 +625,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chTypeObject.mustEnterClosureComment == "P" || this.chTypeObject.mustEnterClosureComment == "M" ) {
             this.lookUpUIElementById.get("clsCommentsText").isRequired = true;
         }
+        // ✨ Trigger refresh to notify tip-qa-ui components of property changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     isNullOrEmpty ( field ) {
@@ -731,7 +749,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.loginIdGridData = data.loginIdList;
                         if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
                             this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            showModal(this.loginIdModal.nativeElement);
+                            const loginModal = this.loginIdModal();
+                            if (loginModal) {
+                                showModal(loginModal.nativeElement);
+                            }
                         } else {
                             this.chRecord.chWhoResp = data.approvalGroup;
                             this.processToNextStatus();
@@ -746,7 +767,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     viewLetterList() {
         this.letterListGridConfig = this.getLetterListGridConfig();
         this.letterListGridData = [];
-        showModal(this.letterList.nativeElement);
+        const letterListModal = this.letterList();
+        if (letterListModal) {
+            showModal(letterListModal.nativeElement);
+        }
         this.loadLetterList();
     }
 
@@ -780,18 +804,27 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     loginIdModalClickOk () {
         this.chRecord.chWhoResp = this.assignToTemp;
-        hideModal(this.loginIdModal.nativeElement);
+        const loginModal = this.loginIdModal();
+        if (loginModal) {
+            hideModal(loginModal.nativeElement);
+        }
         this.processToNextStatus();
     }
 
     loginIdModalClickCancel () {
         this.assignToTemp = null;
-        hideModal(this.loginIdModal.nativeElement);
+        const loginModal = this.loginIdModal();
+        if (loginModal) {
+            hideModal(loginModal.nativeElement);
+        }
     }
 
     clickWarningYes () {
         this.userAcceptedAllWarnings = true;
-        hideModal(this.loginIdModal.nativeElement);
+        const loginModal = this.loginIdModal();
+        if (loginModal) {
+            hideModal(loginModal.nativeElement);
+        }
         this.processToNextStatus();
     }
 
@@ -943,6 +976,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     updateUiElementDataSource(): void {
         let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+        // ✨ Trigger refresh to notify all tip-qa-ui components that data has changed
+        // This replaces the ngDoCheck behavior we removed from TipQaUiSignalComponent
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -973,6 +1009,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             if ( clMemoText ) {
                 this.chLineItem.clsCommentsText = clMemoText;
                 // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
                 return Promise.resolve([]);
             } else {
                 return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ))
@@ -980,12 +1018,16 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.chLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
                         // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+                        // ✨ Trigger change detection for HTML editor
+                        this.cdr.markForCheck();
                         return Promise.resolve([]);
                     } );
             }
         } else {
             this.chLineItem.clsCommentsText = "";
             // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+            // ✨ Trigger change detection for HTML editor
+            this.cdr.markForCheck();
             return Promise.resolve([]);
         }
     }
@@ -1016,6 +1058,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
+        // ✨ Trigger refresh to notify tip-qa-ui components of read-only state changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setIsStatusViewOnly ( disabled ) {
@@ -1225,6 +1269,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         }
         this.chLineItem.isTextRevised = 'T';
         this.dataModified();
+        // ✨ Trigger refresh to update UI immediately
+        this.refreshDataSource.update(v => v + 1);
     }
 
     getLoginIdGridConfig () {
@@ -1236,13 +1282,16 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            let dataGrid = this.loginIdDataGrid.getGridInstance( );
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes([0] );
-                this.setData( e.component.getSelectedRowsData()[0] );
-            } else {
-                this.setData( e.component.getSelectedRowsData() );
+            const loginIdGrid = this.loginIdDataGrid();
+            if (loginIdGrid) {
+                let dataGrid = loginIdGrid.getGridInstance( );
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes([0] );
+                    this.setData( e.component.getSelectedRowsData()[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData() );
+                }
             }
         };
         gridConfig.paging = {
@@ -1343,7 +1392,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     updateDmWhereUsedList(): void {
-        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "clsCommentsText");
         if (commentAttachment) {
 			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
             commentAttachment.settings.dmWhereUsedDTOList = [];

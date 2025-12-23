@@ -3,11 +3,13 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='workCenterQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
-                </span>
+                @if (showChildBUCheckBox()) {
+                    <span>
+                        <dx-check-box id='workCenterQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" [value]="domain.queryData.usingChildren" (onValueChanged)="updateUsingChildren($event.value)"></dx-check-box>
+                    </span>
+                }
                 <label>
-                    <dx-check-box id='workCenterQueryCheckbox2' [(value)]="domain.active" text="{{ lang().ACTIVE }}"
+                    <dx-check-box id='workCenterQueryCheckbox2' [value]="domain.active" (onValueChanged)="updateActiveStatus($event.value)" text="{{ lang().ACTIVE }}"
                         (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:0')" >
                     </dx-check-box>
                 </label>
@@ -20,10 +22,12 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{lang().WORK_CENTER}}</label>
-                <input id='workCenterQuery1' type="text" maxlength="30" class="form-control uppercase" list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" name="none" autocomplete="off"
+                <input id='workCenterQuery1' type="text" maxlength="30" class="form-control uppercase" list="workCenterMRUList" [ngModel]="domain.queryData.workCenter" (ngModelChange)="onQueryDataChange('workCenter', $event)" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:1')" >
                 <datalist id="workCenterMRUList">
-                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
+                    @for (workCenterMRUData of workCenterMRUValues(); track workCenterMRUData) {
+                        <option [value]="workCenterMRUData"></option>
+                    }
                 </datalist>
             </div>
         </div>
@@ -32,7 +36,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{lang().DESCRIPTION}}</label>
-                <input id='workCenterQuery2' type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.wcDesc" name="none" autocomplete="off"
+                <input id='workCenterQuery2' type="text" maxlength="255" class="form-control" [ngModel]="domain.queryData.wcDesc" (ngModelChange)="onQueryDataChange('wcDesc', $event)" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:2')" >
             </div>
         </div>

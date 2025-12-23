@@ -354,4 +354,8 @@ export class ApqTaskPlanService {
     getApqTypeTaskPlanTempRelList(request: ApqTypeRequestDTO) {
         return this.angularDataService.getApqTypeTaskPlanTempRelList(request).pipe( map(result => result.body));
     }
+
+    sendTaskPlanAssignEmails ( request ) {
+        return this.angularDataService.sendTaskPlanAssignEmails( request ).pipe(map(result => result.body));
+    }
 }

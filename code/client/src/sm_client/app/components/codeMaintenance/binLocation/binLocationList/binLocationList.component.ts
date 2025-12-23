@@ -1,6 +1,6 @@
 'use strict';
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
-import {  Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {  Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -25,28 +25,31 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         CommonModule,
         FormsModule,
         GridComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class BinLocationList extends BinLocationCommonController implements OnInit, OnDestroy {
     binLocationListService: BinLocationListService;
     binLocationGridContainer: string;
     binLocationListGridGenericName: string;
-    binLocationListGridData: GBinLocationCodes[];
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    binLocationGridConfig: TipGridConfig<any>;
     binLocationGridHelper: GridHelper;
     domain: BinLocationDomain;
     binLocationGridDataSource: any;
+    dataGrid = viewChild<GridComponent>(GridComponent);
+    
+
+    // Signal properties
+    binLocationListGridData = signal<GBinLocationCodes[]>([]);
+    binLocationGridConfig = signal<TipGridConfig<any> | null>(null);
 
     constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("binLocationList", angularDataService, navigationService, binLocationDomain, tipSharedService, router);
-        
+
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;
         this.binLocationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.BIN_LOCATION_LIST_GRID_CONTAINER;
         this.binLocationListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.BIN_LOCATION_LIST_GRID_GENERIC_NAME;
-        this.binLocationListGridData = [];
         this.domain.createMapSource();
     }
 
@@ -64,8 +67,8 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     }
 
     ngAfterViewInit() {
-        this.domain.dataGrid = this.dataGrid;
-        this.binLocationGridHelper = new GridHelper(this.angularDataService, this.binLocationGridContainer, this.binLocationListGridGenericName, this.dataGrid.getGridInstance());
+        this.domain.dataGrid = this.dataGrid();
+        this.binLocationGridHelper = new GridHelper(this.angularDataService, this.binLocationGridContainer, this.binLocationListGridGenericName, this.dataGrid().getGridInstance());
         this.binLocationGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),
@@ -83,12 +86,12 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     }
 
     loadData() {
-        this.binLocationGridConfig = this.getListGridConfig(this);
+        this.binLocationGridConfig.set(this.getListGridConfig(this));
     }
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord() as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
@@ -128,7 +131,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
                 if (gridDoubleClick(e)) {
                     this.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentSelectedRecord.set(e.data);
                     this.setAccess();
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
                     this.changeSelectedRow();
