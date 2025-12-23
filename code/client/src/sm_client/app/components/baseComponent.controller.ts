@@ -78,7 +78,6 @@ class BaseComponentController {
     config: any;
     tempLayoutArray: any;
     warningMessage: any;
-    deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
@@ -195,7 +194,6 @@ class BaseComponentController {
     }
 
     onInit(): void {
-        this.registerDefaultTransitionStart();
         this.initModal();
         this.addLogoutEventListener();
     }
@@ -204,34 +202,7 @@ class BaseComponentController {
         this.deregisterAllEvents();
     }
 
-    registerDefaultTransitionStart() {
-        // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
-        //     return this.beforeTransitionStart(transition)
-        // });
-    }
-
-    // beforeTransitionStart(transition: Transition) {
-    //     // Update StateInfoService before cleanup to ensure component constructors see correct state
-    //     let stateInfo = {
-    //         currentState: transition.to().name,
-    //         previousState: transition.from().name,
-    //         currentStateParams: transition.targetState().params()
-    //     };
-    //     this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
-
-    //     let stateTransitionInfo: StateTransitionInfo = {
-    //         goingToState: transition.to().name,
-    //         leavingState: transition.from().name,
-    //         goingToStateParams: transition.targetState().params(),
-    //     }
-    //     return this.cleanup("stateChange", stateTransitionInfo);
-    // }
-
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart]
-        deregisterFunctions
-            .filter(func => Boolean(func))
-            .forEach(func => func());
         this.eventQueueServiceSubscriptions
             .filter(subscription => !subscription.closed)
             .forEach(subscription => subscription.unsubscribe());

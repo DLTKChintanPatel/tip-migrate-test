@@ -55,7 +55,7 @@
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsCHDrawer">
+            [sortableOptions]="sortableOptionsCHDrawer()">
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
@@ -63,12 +63,12 @@
                 className="row tipitem margin-betn-divs"
                 [list]="generalView()"
                 (listChange)="generalView.set($event)"
-                [options]="sortableOptionsGeneralView"
+                [options]="sortableOptionsGeneralView()"
                 *ngIf="domain.isFromChUIConfig || (generalView() && generalView().length > 0)">
                 <div *ngFor="let element of generalView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -104,12 +104,12 @@
                             className="row tipitem margin-betn-divs"
                             [list]="productInfoView()"
                             (listChange)="productInfoView.set($event)"
-                            [options]="sortableOptionsProductInfoView"
+                            [options]="sortableOptionsProductInfoView()"
                             *ngIf="domain.isFromChUIConfig || (productInfoView() && productInfoView().length > 0)">
                             <div *ngFor="let element of productInfoView()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -118,12 +118,12 @@
                             className="row tipitem margin-betn-divs"
                             [list]="productCommentView()"
                             (listChange)="productCommentView.set($event)"
-                            [options]="sortableOptionsProductCommentView"
+                            [options]="sortableOptionsProductCommentView()"
                             *ngIf="domain.isFromChUIConfig || (productCommentView() && productCommentView().length > 0)">
                             <div *ngFor="let element of productCommentView()"
                                 class="tip-ui-sortable-item {{element.width}} form-group"
                                 [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'{{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui> 
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -134,12 +134,12 @@
                             className="row tipitem margin-betn-divs"
                             [list]="complaintView()"
                             (listChange)="complaintView.set($event)"
-                            [options]="sortableOptionsComplaintView"
+                            [options]="sortableOptionsComplaintView()"
                             *ngIf="domain.isFromChUIConfig || (complaintView() && complaintView().length > 0)">
                             <div *ngFor="let element of complaintView()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -148,12 +148,12 @@
                             className="row tipitem margin-betn-divs"
                             [list]="problemDescriptionView()"
                             (listChange)="problemDescriptionView.set($event)"
-                            [options]="sortableOptionsProblemDescriptionView"
+                            [options]="sortableOptionsProblemDescriptionView()"
                             *ngIf="domain.isFromChUIConfig || (problemDescriptionView() && problemDescriptionView().length > 0)">
                             <div *ngFor="let element of problemDescriptionView()"
                                 class="tip-ui-sortable-item {{element.width}}"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>

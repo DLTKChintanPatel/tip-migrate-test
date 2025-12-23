@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BinLocationCommonController } from './BinLocationCommon.controller'
@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { BinLocationService} from './binLocation.service'
 import  { BinLocationDomain } from './binLocation.domain'
+import { GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model';
 import * as lodash from 'lodash';
 
 @Component({
@@ -20,7 +21,8 @@ import * as lodash from 'lodash';
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     domain: BinLocationDomain;
@@ -58,8 +60,8 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
+        if (this.domain.newRecord()) {
+            if (this.domain.currentSelectedRecord()) {
                 this.domain.saveCancel();
                 this.domain.dispatchEvent('CANCEL_DATA');
             } else {
@@ -70,6 +72,23 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
             this.domain.saveCancel();
             this.domain.dispatchEvent('CANCEL_DATA');
         }
+    }
+
+    // Helper methods for template to access signals
+    get recordEdited(): boolean {
+        return this.domain.recordEdited();
+    }
+
+    get newRecord(): boolean {
+        return this.domain.newRecord();
+    }
+
+    get viewOnly(): boolean {
+        return this.domain.viewOnly();
+    }
+
+    get currentSelectedRecord(): GBinLocationCodes {
+        return this.domain.currentSelectedRecord();
     }
 
     createNewSegment() {
@@ -87,13 +106,13 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
     isRecordInactive() {
-        return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I');
+        return (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().RStatus == 'I');
     }
 
     deleteSegment() {
         let params = {
             "isNew":          false,
-            "binRecord":      this.domain.currentSelectedRecord,
+            "binRecord":      this.domain.currentSelectedRecord(),
             "businessUnit":   this.userData.businessUnit,
             "isReactivating": false
         };
@@ -107,18 +126,18 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {
                     this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-                    this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord));
+                    this.domain.originalGridData.set(this.domain.originalGridData().filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord())));
                     if (this.domain.originalGridDataResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord.set(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord.set(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
                         }
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = {};
+                        this.domain.currentSelectedRecord.set({} as GBinLocationCodes);
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -134,7 +153,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "isNew":          false,
-                        "binRecord":      this.domain.currentSelectedRecord,
+                        "binRecord":      this.domain.currentSelectedRecord(),
                         "businessUnit":   this.userData.businessUnit,
                         "isReactivating": true
                     };
@@ -149,18 +168,18 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                             } else {
                                 this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-                                this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord));  
-                                   if (this.domain.originalGridData.length > 0) {
+                                this.domain.originalGridData.set(this.domain.originalGridData().filter(item => !lodash.isEqual(item, this.domain.currentSelectedRecord())));
+                                   if (this.domain.originalGridData().length > 0) {
                                     if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord.set(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
                                     } else {
                                         this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.originalGridDataResults[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord.set(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
                                     }
                                     this.domain.saveCancel();
                                     this.domain.dispatchEvent('DELETE_DATA');
                                 } else {
-                                    this.domain.currentSelectedRecord = {};
+                                    this.domain.currentSelectedRecord.set({} as GBinLocationCodes);
                                     this.domain.saveCancel();
                                     this.navToListTab();
                                 }
