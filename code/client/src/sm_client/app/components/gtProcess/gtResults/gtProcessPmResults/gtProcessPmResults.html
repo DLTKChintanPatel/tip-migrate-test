@@ -50,10 +50,10 @@
                             <button id='gtProcessPmResultsButton8' class="btn" attr.title="{{lang().DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
+                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified()" (click)="saveToolGridData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
+                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified()" (mousedown)="cancelToolGridEdit()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
