@@ -3,7 +3,7 @@
     <div id="CHIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-4">
-                <button id='chIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!canViewSerial() || !domain.relatedChTypeAllowsEdit" *ngIf="domain.userHasEditAccess" (click)="getSerialCreate()">{{lang().ADD_SERIAL_NUMBERS}}</button>
+                <button id='chIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!canViewSerial() || !domain.relatedChTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()" (click)="getSerialCreate()">{{lang().ADD_SERIAL_NUMBERS}}</button>
                 <!-- <button id='chIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="true">{{lang().TRACEABILITY}}</button> -->
             </div>
             <div class="col-sm-8">
@@ -467,11 +467,11 @@
             </div>
             <div class="modal-footer">
                 <button id='chIdentificationButton23' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="lang().NO "
-                    (click)="isTraceBySerial = false; clickOkOnTraceModal()">
+                    (click)="isTraceBySerial.set(false); clickOkOnTraceModal()">
                     <div class="fixed-length" style="width: 50px;">{{ lang().NO }}</div>
                 </button>
                 <button id='chIdentificationButton24' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().YES "
-                    (click)="isTraceBySerial = true; clickOkOnTraceModal()">
+                    (click)="isTraceBySerial.set(true); clickOkOnTraceModal()">
                     <div class="fixed-length" style="width: 50px;">{{ lang().YES }}</div>
                 </button>
             </div>
@@ -509,9 +509,9 @@
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button id='chIdentificationButton26' class="btn" title="New" [disabled]="!domain.relatedChTypeAllowsEdit" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
+                        <button id='chIdentificationButton26' class="btn" title="New" [disabled]="!domain.relatedChTypeAllowsEdit()" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess() && !isTraceBySerial()"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='chIdentificationButton27' class="btn" title="Delete" [disabled]="!domain.relatedChTypeAllowsEdit" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
+                        <button id='chIdentificationButton27' class="btn" title="Delete" [disabled]="!domain.relatedChTypeAllowsEdit()" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess() && !isTraceBySerial()"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
@@ -556,7 +556,7 @@
                                 <label [attr.title]="lang().PART_NUMBER">{{lang().PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input id='chIdentification18' type="text" class="form-control input-width" [(ngModel)]="chPn" readonly name="none" autocomplete="off"
+                                <input id='chIdentification18' type="text" class="form-control input-width" [ngModel]="chPn()" (ngModelChange)="chPn.set($event)" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:23')" >
                             </div>
                         </div>
@@ -572,7 +572,7 @@
                                 <label [attr.title]="lang().TOTAL_SNS">{{lang().TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id='chIdentification20' type="text" class="form-control input-width" readonly [(ngModel)]="numberOfSn" name="none" autocomplete="off"
+                                <input id='chIdentification20' type="text" class="form-control input-width" readonly [ngModel]="numberOfSn()" (ngModelChange)="numberOfSn.set($event)" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().TOTAL_SNS, 'TOTAL_SNS', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:25')" >
                             </div>
                         </div>
@@ -581,7 +581,7 @@
                                 <label [attr.title]="lang().SN_PATTERN_FORMAT">{{lang().SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input id='chIdentification21' type="text" class="form-control input-width" [(ngModel)]="serialPattern"
+                                <input id='chIdentification21' type="text" class="form-control input-width" [ngModel]="serialPattern()" (ngModelChange)="serialPattern.set($event)"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().SN_PATTERN_FORMAT, 'SN_Pattern_Format', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:26')" >
                             </div>
@@ -591,7 +591,7 @@
                                 <label [attr.title]="lang().STARTING_SERIAL_NUMBER">{{lang().STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input id='chIdentification22' type="text" class="form-control input-width" [(ngModel)]="startSerialNum"
+                                <input id='chIdentification22' type="text" class="form-control input-width" [ngModel]="startSerialNum()" (ngModelChange)="startSerialNum.set($event)"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:27')" >
                             </div>
@@ -601,12 +601,12 @@
                                 <label [attr.title]="lang().ENDING_SERIAL_NUMBER">{{lang().ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input id='chIdentification23' type="text" class="form-control input-width" [(ngModel)]="endSerialNum"
+                                <input id='chIdentification23' type="text" class="form-control input-width" [ngModel]="endSerialNum()" (ngModelChange)="endSerialNum.set($event)"
                                     capitalize="true" name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:28')" >
                             </div>
                         </div>
-                        <div [hidden]="!invalidSerialRange" class="alert alert-danger">
+                        <div [hidden]="!invalidSerialRange()" class="alert alert-danger">
                             <strong>{{invalidSerialRangeMessage}}</strong>
                         </div>
 
@@ -624,7 +624,7 @@
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button id='chIdentificationButton32' type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
+                                <button id='chIdentificationButton32' type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn()"
                                     [attr.title]="lang().REMOVE " (click)="removeSerialNum()">{{ lang().REMOVE }} </button>
                             </div>
                         </div>
@@ -639,10 +639,10 @@
                     </div>
                     <div class="col-md-5 col-sm-5">
                         <tip-grid #traceBySerialGrid
-                            [gridContainer]="traceBySerialGridContainer" 
+                            [gridContainer]="traceBySerialGridContainer"
                             [gridConfig]="traceBySerialGridConfig"
-                            [results]="traceBySerialGridData" 
-                            [stateGenericName]="traceBySerialGridGenericName" 
+                            [results]="traceBySerialGridData()"
+                            [stateGenericName]="traceBySerialGridGenericName"
                             [gridHelper]="traceBySerialGridHelper"
                             [lang]="lang()">
                         </tip-grid>

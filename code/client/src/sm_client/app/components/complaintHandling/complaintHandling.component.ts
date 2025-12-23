@@ -204,7 +204,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.resetEditFlags()
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
-            this.createCa(this.domain.currentNumber);
+            this.createCa(this.domain.currentNumber());
         });
 
         this.subscribeToEventQueueService(this.domain, "REASSIGN_FIND_FORM_RETURNED", (payload) => {
@@ -431,7 +431,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     isEditingRecord(): boolean {
-        return this.domain.isChUpdating || this.domain.isChCreating;
+        return this.domain.isChUpdating() || this.domain.isChCreating();
     }
 
     // allowModifyKeyData(): boolean {
@@ -454,7 +454,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         } else {
             allowChCreation = true;
         }
-        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowChCreation);
+        return (this.domain.userHasEditAccess() && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowChCreation);
     }
 
     saveOrCancelData(): boolean {
@@ -508,7 +508,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.chTypeListGridData = data.chTypeList;
-                        this.domain.isChCreating = true;
+                        this.domain.isChCreating.set(true);
                         showModal("#ChTypeSelect");
                     }
                 });
@@ -665,7 +665,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let pass: boolean = true;
 
         if (selectedRows.length > 0) {
-            this.domain.isChCreating = true;
+            this.domain.isChCreating.set(true);
             if (this.domain.getChData().chRecord && this.domain.getChData().chRecord.chsn) {
                 this.unlockCh(this.domain.getChData().chRecord.chsn);
             }
@@ -680,7 +680,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             if (this.domain.isShopFloorCh) {
                 if (chType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
-                    this.domain.isChCreating = false;
+                    this.domain.isChCreating.set(false);
                     this.messageDialogBoxService.show(this.getVariMessage("CH_REQUIRES_SERIAL_NUMBERS"), MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -693,14 +693,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     chTypeSelectCancelClick(): void {
-        this.domain.isChCreating = false;
+        this.domain.isChCreating.set(false);
     }
 
     isProcessEnabled(): boolean {
-        if (this.domain.isChUpdating) {
+        if (this.domain.isChUpdating()) {
             return false;
         }
-        if (this.domain.lockedByOther) {
+        if (this.domain.lockedByOther()) {
             return false;
         }
         this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
@@ -731,7 +731,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let chsn: number = lodash.get(this, "chRecord.chsn", null);
         if (chsn) {
             this.lockChRecord(this.chRecord.chsn).then(data => {
-                if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
+                if (this.chRecord.chsn == this.domain.lockedChsn() && !this.domain.lockedByOther()) {
                     let supplierRestObj = null;
                     if (this.userData.restrictSupplier) {
                         if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T") {
@@ -791,7 +791,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.chTypeListGridData = data.chTypeList;
-                    this.domain.isChCreating = true;
+                    this.domain.isChCreating.set(true);
                     showModal("#ChTypeSelect");
                 }
             });
@@ -1621,7 +1621,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     caCreateClick(): void {
         if (this.chRecord && this.chRecord.chsn) {
             this.lockChRecord(this.chRecord.chsn).then(data => {
-                if (!this.domain.lockedByOther) {
+                if (!this.domain.lockedByOther()) {
                     this.domain.dispatchEvent("CREATE_LINKED_CA");
                 }
             });
@@ -1631,7 +1631,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     ncCreateClick(): void {
         if (this.chRecord && this.chRecord.chsn) {
             this.lockChRecord(this.chRecord.chsn).then(data => {
-                if (!this.domain.lockedByOther) {
+                if (!this.domain.lockedByOther()) {
                     this.domain.dispatchEvent("CREATE_LINKED_NC");
                 }
             });
@@ -1639,7 +1639,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     cancelCreationUnlock(): void {
-        this.unlockCh(this.domain.lockedChsn, false);
+        this.unlockCh(this.domain.lockedChsn(), false);
     }
 
     canClickDone(): boolean {
