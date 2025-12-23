@@ -1468,25 +1468,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         // Update the signal with the new value from the editor
         const newValue = event.value;
         this.remarkText.set(newValue);
-
-        // Copy the updated value to currentCalibRec and orignalCalibRec
         this.currentCalibRec.remarkText = newValue;
-        this.orignalCalibRec.update(rec => {
-            rec.remarkText = newValue;
-            return rec;
-        });
-
-        this.currentCalibRec.isRemarkRevised = 'T';
-        this.screenDataModified();
-    }
-
-    remarkChanged(): void {
-        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
-        if (this.isLoadingMemoData()) {
-            return;
-        }
-        // Copy the updated value from remarkText signal (bound to editor) to currentCalibRec
-        this.currentCalibRec.remarkText = this.remarkText();
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
