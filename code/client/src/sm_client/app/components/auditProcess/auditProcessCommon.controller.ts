@@ -48,9 +48,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
-            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
+            this.domain.userHasViewAccessAmType.set(this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false);
         } else {
-            this.domain.userHasViewAccessAmType = true;
+            this.domain.userHasViewAccessAmType.set(true);
         }
         this.recordLockIsProcessing = false;
     }
@@ -108,7 +108,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {
-        if (this.domain.lockedSn != this.domain.amRecord.amsn && !this.recordLockIsProcessing) {
+        if (this.domain.lockedSn() != this.domain.amRecord.amsn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockAudit(amsn).then((result)=>{
                 this.recordLockIsProcessing = false;
@@ -193,7 +193,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
+            this.domain.lockedByOther.set(true);
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
@@ -207,12 +207,12 @@ export class AuditProcessCommonController extends BaseComponentController {
                 "onClickOkInPrompt": () => this.clearRecordChanged()
             });
         } else {
-            this.domain.lockedByOther = false;
+            this.domain.lockedByOther.set(false);
         }
     }
 
     clearRecordChanged() {
-        this.domain.recordChanged = false;
+        this.domain.recordChanged.set(false);
     }
 
     addDataSegment(): void {
@@ -579,8 +579,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number) {
-        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
-        this.domain.lockedByOther = false;
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
+        this.domain.lockedByOther.set(false);
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -611,7 +611,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     }
                 } else {
                     if(previouslock) {
-                        this.domain.isRecordRefreshing = true;
+                        this.domain.isRecordRefreshing.set(true);
                         this.domain.dispatchEvent("RECORD_REFRESHED");
                     }
                     this.updateLockStatus(0, false)
@@ -642,12 +642,12 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     updateLockStatus(lockSn: number, lockByOther: boolean) {
-        this.domain.lockedSn = lockSn;
-        this.domain.lockedByOther = lockByOther;
+        this.domain.lockedSn.set(lockSn);
+        this.domain.lockedByOther.set(lockByOther);
     }
 
     markRecordChanged() {
-        this.domain.recordChanged = true;
+        this.domain.recordChanged.set(true);
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
@@ -689,11 +689,11 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     setCaRequired(val) {
-        this.domain.caRequired = val;
+        this.domain.caRequired.set(val);
     }
 
     isReocredReadOnly(): boolean {
-        if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
+        if ( this.domain.lockedByOther() || this.domain.isAuditReadOnly()
             || ( this.domain?.getSelectedListRow()?.RStatus == "I")
             || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
             || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
@@ -722,7 +722,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     unlockAudit(cleanup?: boolean): void {
-        if (!this.domain.lockedByOther && this.domain.amRecord?.amsn) {
+        if (!this.domain.lockedByOther() && this.domain.amRecord?.amsn) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -731,15 +731,15 @@ export class AuditProcessCommonController extends BaseComponentController {
             };
             $log.info('Unlocking audit record - params:', params);
             this.auditProcessService.unlockAudit(params, cleanup || false).subscribe();
-            this.domain.lockedSn = 0;
+            this.domain.lockedSn.set(0);
         }
     }
 
     override hasUnsavedChanges(): boolean {
-        $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged);
+        $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged());
 
         // Check if record has been modified
-        if (this.domain.recordChanged) {
+        if (this.domain.recordChanged()) {
             $log.info("Audit has unsaved changes - recordChanged flag is true");
             return true;
         }
@@ -749,7 +749,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking Audit records on confirmed exit");
-        if (this.domain.amRecord?.amsn && this.domain.lockedSn !== 0) {
+        if (this.domain.amRecord?.amsn && this.domain.lockedSn() !== 0) {
             this.unlockAudit(true);
         }
     }
