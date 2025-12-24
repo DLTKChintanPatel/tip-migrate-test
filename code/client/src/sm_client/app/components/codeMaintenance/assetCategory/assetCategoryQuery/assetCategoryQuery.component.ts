@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, viewChild, ChangeDetectionStrategy} from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
@@ -20,8 +20,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CapitalizeDirective
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class AssetCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
