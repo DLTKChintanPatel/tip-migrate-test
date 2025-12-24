@@ -540,16 +540,20 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     buildAdditionalGridColumns(): TipGridColumn[] {
-        let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
+        // TFS-2528864: Commented out allSelectedRowsKey logic - causes unwanted row auto-selection
+        // When user manually selects a row, after 5 seconds this setTimeout re-selects all previously
+        // selected rows (including the first row), causing multiple rows to be selected unexpectedly.
+        // NC module doesn't have this logic and works correctly without it.
+        // let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
         const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(), 
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(),
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
-        if (!listNullOrEmpty(additionalColumns)) {
-            setTimeout(()=> {
-                this.getGridInstance().selectRows(allSelectedRowsKey, true);
-            }, 5000);
-        }
+        // if (!listNullOrEmpty(additionalColumns)) {
+        //     setTimeout(()=> {
+        //         this.getGridInstance().selectRows(allSelectedRowsKey, true);
+        //     }, 5000);
+        // }
         return additionalColumns;
     }
     
