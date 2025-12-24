@@ -569,11 +569,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    // updateScrollPos(e) {
-    //     // $('html').css('cursor', 'row-resize');
-    //     $(window).scrollTop($(window).scrollTop() + (this.clickY - e.clientY));
-    // }
-
     activate(): void {
         super.activate();
         this.isWorkflowEnabled = false;
@@ -604,53 +599,30 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.ncRecord = {};
         this.serialMasterList = [];
-        this.ncData = this.domain.getNcData();
-        this.ncsn ||= this.ncData?.ncsn;
 
-        if (this.ncsn) {
-            setTimeout(() => {
-                //TDOO Migration Check after migrating sfe non conformance
-                $("#sfeNonconformance").addClass("active");
-            }, 20);
+        this.ensureDomainNcDataLoaded().then(() => {
+            // if user came here directly via record URL, then domain and header will not have NC info.
+            // so the promise above will be resolved without fetching data.
+            // the if block below will handle the data fetching then.
+            this.ncData = this.domain.getNcData();
+            this.ncsn ||= this.ncData?.ncsn;
 
-            // Performance optimization (TFS-2528864): Check if record is already loaded
-            const currentNcData = this.domain.getNcData();
-            const isAlreadyLoaded = currentNcData &&
-                                   currentNcData.ncRecord &&
-                                   currentNcData.ncRecord.ncsn === this.ncsn &&
-                                   currentNcData.ncRecord.businessUnit === this.userData.businessUnit;
+            if (this.ncsn) {
+                setTimeout(() => {
+                    //TDOO Migration Check after migrating sfe non conformance
+                    $("#sfeNonconformance").addClass("active");
+                }, 20);
 
-            if (isAlreadyLoaded) {
-                // Use cached data instead of making API call
-                this.ncData = currentNcData;
-                this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-                this.domain.setNcType(this.ncType);
-                this.domain.ncTypeObject = this.ncType;
-                this.ncRecord = this.ncData.ncRecord;
-                this.setHoldRelData();
-                super.setHeaderInfo(this.ncRecord);
-                this.updateWithNcRecord(this.ncRecord);
-                this.stepQty = currentNcData.stepQty;
-                this.setAccess();
-                this.initUISortingOptions();
-                this.loadNcIdentificationData();
-                this.getWorkOrder();
-                this.getAssociatedWo();
-                this.serialMasterList = this.ncData.serialMaster;
-                return;
-            }
+                // Performance optimization (TFS-2528864): Check if record is already loaded
+                const currentNcData = this.domain.getNcData();
+                const isAlreadyLoaded = currentNcData &&
+                                       currentNcData.ncRecord &&
+                                       currentNcData.ncRecord.ncsn === this.ncsn &&
+                                       currentNcData.ncRecord.businessUnit === this.userData.businessUnit;
 
-            let request: NonconformanceGetRequestDTO = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "ncsn":           this.ncsn,
-                "isNcViewOnly":   false,
-                "securityGroups": this.userData.securityGroups,
-            };
-            this.ncIdentificationService.getNcRecord(request).subscribe(data => {
-                if (!data.message || data.messageType === 'INFO') {
-                    this.domain.setNcData(data);
-                    this.ncData = this.domain.getNcData();
+                if (isAlreadyLoaded) {
+                    // Use cached data instead of making API call
+                    this.ncData = currentNcData;
                     this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                     this.domain.setNcType(this.ncType);
                     this.domain.ncTypeObject = this.ncType;
@@ -658,115 +630,144 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.setHoldRelData();
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
-                    if (this.goToApprovals) {
-                        this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
-                    } else {
-                        this.stepQty = data.stepQty;
-                        this.setAccess();
-                        this.initUISortingOptions();
-                        this.loadNcIdentificationData();
-                        this.getWorkOrder();
-                        this.getAssociatedWo();
-                        this.serialMasterList = this.ncData.serialMaster;
-                    }
-                    if(this.showPartSerialCombModal || this.stateParams.ncCreatingFromCH) {
-                        this.stateParams.ncCreatingFromCH = false;
-                        this.checkDuplicateSerialsInOtherNC();
-                       
-                    }
+                    this.stepQty = currentNcData.stepQty;
+                    this.setAccess();
+                    this.initUISortingOptions();
+                    this.loadNcIdentificationData();
+                    this.getWorkOrder();
+                    this.getAssociatedWo();
+                    this.serialMasterList = this.ncData.serialMaster;
+                    return;
                 }
-            });
-            this.domain.isNcCreating = false;
-        } else {
-            this.serialMasterList = this.ncData.serialMaster;
-            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-            this.setHoldRelData();
-            this.serialsAlreadyAssigned = false;
-            if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
-                // Creating new Child NC from Disposition and Discrepancy
-                this.ncRecord = this.ncData.ncRecord;
-                this.serialMasterList = [];
 
                 let request: NonconformanceGetRequestDTO = {
                     "loginId":        this.userData.loginId,
                     "businessUnit":   this.userData.businessUnit,
-                    "ncsn":           0,
+                    "ncsn":           this.ncsn,
                     "isNcViewOnly":   false,
                     "securityGroups": this.userData.securityGroups,
-                    "ncType":         this.ncRecord.ncType
                 };
                 this.ncIdentificationService.getNcRecord(request).subscribe(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.ncData = data;
-                        this.populateNewChildNcRecord();
-                        this.ncData.ncRecord = this.ncRecord;
-                        this.domain.ncData = this.ncData;
+                    if (!data.message || data.messageType === 'INFO') {
+                        this.domain.setNcData(data);
+                        this.ncData = this.domain.getNcData();
+                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
+                        this.domain.ncTypeObject = this.ncType;
+                        this.ncRecord = this.ncData.ncRecord;
+                        this.setHoldRelData();
+                        super.setHeaderInfo(this.ncRecord);
+                        this.updateWithNcRecord(this.ncRecord);
+                        if (this.goToApprovals) {
+                            this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
+                        } else {
+                            this.stepQty = data.stepQty;
+                            this.setAccess();
+                            this.initUISortingOptions();
+                            this.loadNcIdentificationData();
+                            this.getWorkOrder();
+                            this.getAssociatedWo();
+                            this.serialMasterList = this.ncData.serialMaster;
+                        }
+                        if(this.showPartSerialCombModal || this.stateParams.ncCreatingFromCH) {
+                            this.stateParams.ncCreatingFromCH = false;
+                            this.checkDuplicateSerialsInOtherNC();
+
+                        }
                     }
                 });
-                super.setHeaderInfo(this.ncRecord);
-                this.domain.isNcCreating = true;
-                if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum) {
-                    this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum, null, null, null, null, 0);
-                    this.serialsAlreadyAssigned = true;
-                }
-            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder && !objectIsEmpty(this.domain.sfeWorkOrder) && this.stateParams.fromModule != "IP") {
-                // Creating new NC from ShopFloor
-                this.ncRecord.ncnumber = '';
-                this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
-                this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
-                this.setNcPn(this.domain.sfeWorkOrder.partNumber);
-                this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
-                this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
-                this.ncRecord.modLinkFrom = 'SFE';
-                this.ncRecord.modLinkTransactSn = 0;
-                this.ncRecord.ncLotQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
-                this.ncRecord.ncQtyInsp = this.domain.sfeOperation.woOperationStepRecord.stepQty; 
-                this.ncRecord.ncQtyNc = this.domain.sfeOperation.woOperationStepRecord.stepQty; 
+                this.domain.isNcCreating = false;
+            } else {
+                this.serialMasterList = this.ncData.serialMaster;
+                this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                this.setHoldRelData();
+                this.serialsAlreadyAssigned = false;
+                if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+                    // Creating new Child NC from Disposition and Discrepancy
+                    this.ncRecord = this.ncData.ncRecord;
+                    this.serialMasterList = [];
 
-                this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
-                this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
-                this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
-                this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
-                this.ncRecord.ncProject = this.domain.sfeWorkOrder.project;
-                this.ncRecord.planner = this.domain.sfeWorkOrder.planner;
-                this.ncRecord.productGroup = this.domain.sfeWorkOrder.productGroup;
-                this.ncRecord.productSubgroup = this.domain.sfeWorkOrder.productSubgroup;
-                this.ncRecord.fracasIdentifier = this.domain.sfeWorkOrder.fracasIdentifier;
-                this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
-                this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
-                this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
-                this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
-                this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
-                this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
-                this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
-                this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
-                this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    let request: NonconformanceGetRequestDTO = {
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "ncsn":           0,
+                        "isNcViewOnly":   false,
+                        "securityGroups": this.userData.securityGroups,
+                        "ncType":         this.ncRecord.ncType
+                    };
+                    this.ncIdentificationService.getNcRecord(request).subscribe(data => {
+                        if (data.message) {
+                            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.ncData = data;
+                            this.populateNewChildNcRecord();
+                            this.ncData.ncRecord = this.ncRecord;
+                            this.domain.ncData = this.ncData;
+                        }
+                    });
+                    super.setHeaderInfo(this.ncRecord);
+                    this.domain.isNcCreating = true;
+                    if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum) {
+                        this.isTraceBySerial = true;
+                        this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum, null, null, null, null, 0);
+                        this.serialsAlreadyAssigned = true;
+                    }
+                } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder && !objectIsEmpty(this.domain.sfeWorkOrder) && this.stateParams.fromModule != "IP") {
+                    // Creating new NC from ShopFloor
+                    this.ncRecord.ncnumber = '';
+                    this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                    this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
+                    this.setNcPn(this.domain.sfeWorkOrder.partNumber);
+                    this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
+                    this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
+                    this.ncRecord.modLinkFrom = 'SFE';
+                    this.ncRecord.modLinkTransactSn = 0;
+                    this.ncRecord.ncLotQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    this.ncRecord.ncQtyInsp = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    this.ncRecord.ncQtyNc = this.domain.sfeOperation.woOperationStepRecord.stepQty;
 
-                if (this.stateParams.isCreateFromOtherMod) {
+                    this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
+                    this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
+                    this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
+                    this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                    this.ncRecord.ncProject = this.domain.sfeWorkOrder.project;
+                    this.ncRecord.planner = this.domain.sfeWorkOrder.planner;
+                    this.ncRecord.productGroup = this.domain.sfeWorkOrder.productGroup;
+                    this.ncRecord.productSubgroup = this.domain.sfeWorkOrder.productSubgroup;
+                    this.ncRecord.fracasIdentifier = this.domain.sfeWorkOrder.fracasIdentifier;
+                    this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
+                    this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
+                    this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
+                    this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
+                    this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
+                    this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
+                    this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
+                    this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
+                    this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+
+                    if (this.stateParams.isCreateFromOtherMod) {
+                        this.assignDataFromOtherModToNc();
+                    }
+
+                    this.setPartExtendedCost();
+                    this.locationFactoryWorkCenterChanged();
+                    this.getWorkOrder();
+                } else if (this.stateParams.isCreateFromOtherMod) {
                     this.assignDataFromOtherModToNc();
+                } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
+                    // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
+                    this.ncRecord.ncQtyNc = 1;
+                    this.setPartExtendedCost();
+                    this.isTraceByMandatory = true;
+                    this.isTraceByNone = !this.isTraceByMandatory;
                 }
-
-                this.setPartExtendedCost();
-                this.locationFactoryWorkCenterChanged();
-                this.getWorkOrder();
-            } else if (this.stateParams.isCreateFromOtherMod) {
-                this.assignDataFromOtherModToNc();
-            } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
-                // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
-                this.ncRecord.ncQtyNc = 1; 
-                this.setPartExtendedCost();
-                this.isTraceByMandatory = true;
-                this.isTraceByNone = !this.isTraceByMandatory;
-            }   
-            this.initUISortingOptions();
-            this.loadNcIdentificationData();
-            this.getAssociatedWo();
-        }
-        this.loadTraceBySerialGridData();
-        this.loadTraceByLotGrid();
+                this.initUISortingOptions();
+                this.loadNcIdentificationData();
+                this.getAssociatedWo();
+            }
+            this.loadTraceBySerialGridData();
+            this.loadTraceByLotGrid();
+        });
        
     }
 

@@ -488,7 +488,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
 		
         this.setIsStatusViewOnly(false);
-        this.loadData();
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.loadData();
+        });
 
         this.updateProcessEnabled();
 

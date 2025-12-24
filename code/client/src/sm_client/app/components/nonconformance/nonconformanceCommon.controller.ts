@@ -2546,4 +2546,41 @@ export class NonconformanceCommonController extends BaseComponentController {
     isPopupRequiredIdn(): boolean{
         return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
     }
+
+    protected ensureDomainNcDataLoaded(): Promise<void> {
+        // Check if data already loaded
+        const ncData = this.domain.getNcData();
+        if (ncData && ncData.ncRecord && ncData.ncRecord.ncsn) {
+            // Data already exists
+            return Promise.resolve();
+        }
+
+        // Check if we have an ncsn to load
+        if (!this.domain.headerInfo.ncsn || this.domain.headerInfo.ncsn <= 0) {
+            // No ncsn to load
+            return Promise.resolve();
+        }
+
+        // Need to load data from server
+        return new Promise<void>((resolve, reject) => {
+            const request: NonconformanceGetRequestDTO = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                ncsn: this.domain.headerInfo.ncsn,
+                securityGroups: this.userData.securityGroups,
+            };
+
+            this.nonconformanceService.getNcRecord(request).subscribe({
+                next: (data) => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        this.domain.setNcData(data);
+                    }
+                    resolve();
+                },
+                error: (err) => {
+                    reject(err);
+                }
+            });
+        });
+    }
 }
