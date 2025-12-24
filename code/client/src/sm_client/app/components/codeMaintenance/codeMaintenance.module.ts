@@ -61,7 +61,6 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
-import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
@@ -194,7 +193,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         TmRoomSetupModule,
         TmTrainingTypeModule,
         ChangeDispositionModule,
-        AssetCategoryModule,
         AssetClassificationModule,
         FederalSupplyCodeModule,
         IntervalTypeModule,
