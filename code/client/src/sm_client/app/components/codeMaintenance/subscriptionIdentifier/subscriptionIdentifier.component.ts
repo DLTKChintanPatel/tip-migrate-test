@@ -1,8 +1,10 @@
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -12,23 +14,28 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
 
 @Component({
     selector: 'subscription-identifier',
-    templateUrl: './subscriptionIdentifier.html'
-  })
+    templateUrl: './subscriptionIdentifier.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierService: SubscriptionIdentifierService;
     dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
-    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifier', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('subscriptionIdentifier', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService, router);
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.ACfrmGSubscriptionIdent330.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;
@@ -164,7 +171,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
 
     createNewSubscriptionIdentifier() {
         this.domain.newRecord = true;
-        this.uiRouter.stateService.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+        this.navigate(['/app/codemaintenance/subscriptionidentifier/subscriptionidentifierformview'], {});
         this.domain.dispatchEvent('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD');
     }
 
@@ -201,4 +208,4 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
     allowNext() {
         return this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
     }
-}
+}// Missing CommonModule export

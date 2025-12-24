@@ -1,17 +1,26 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { Router } from '@angular/router';import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service";
 
-
 @Component({
     selector: 'ip-global-params-comments',
-    templateUrl: './ipGlobalParamsComments.html'
+    templateUrl: './ipGlobalParamsComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],    
 })
 export class IpGlobalParamsComments extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -23,9 +32,8 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
     @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild("ipGlobalParamsCommentsHtmlEditor") ipSetupHtmlEditorComponent: DxHtmlEditorComponent;
 
-
-    constructor(ipGlobalParamsCommentsService: IpGlobalParamsCommentsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-        super("ipGlobalParamsComments", domain, tipSharedService, ipGlobalParamsService);
+    constructor(ipGlobalParamsCommentsService: IpGlobalParamsCommentsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+        super("ipGlobalParamsComments", domain, tipSharedService, ipGlobalParamsService, router);
 
         this.domain = domain;
         this.ipGlobalParamsCommentsService = ipGlobalParamsCommentsService;
@@ -41,7 +49,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
             this.loadIpSetupCommentsData();
         })
 
-      
     }
 
     ngAfterViewInit() {
@@ -53,7 +60,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     initAttachmentBars () {
         this.ipSetupAttachmentSettings = {
@@ -111,8 +117,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
         this.dataChanged();
     }
 
-  
-
     getEditorConfig() {
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -137,4 +141,4 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
         setHtmlConfigToComponent(this.ipSetupHtmlEditorComponent, editorConfig);
 
     }
-}
+}// Missing CommonModule export

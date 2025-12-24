@@ -1,20 +1,27 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "../../approvalGroup.domain";
 import { ApprovalGroupService } from "../../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../../approvalGroupCommon.controller";
 import { ApprGrpRelationOverviewService } from "./apprGrpRelationOverview.service";
-import $log from 'hlog';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ApprGroupsOverviewDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsOverviewDTO.model";
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
-
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'appr-grp-relation-overview',
-    templateUrl: './apprGrpRelationOverview.html'
+    templateUrl: './apprGrpRelationOverview.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -26,8 +33,8 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
-    constructor(private apprGrpRelationOverviewService: ApprGrpRelationOverviewService,public  domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService  ) {
-        super("apprgrprelationoverview", approvalGroupService, domain, tipSharedService);
+    constructor(private apprGrpRelationOverviewService: ApprGrpRelationOverviewService,public  domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("apprgrprelationoverview", approvalGroupService, domain, tipSharedService, router);
         
     }
     ngOnInit(): void {
@@ -62,9 +69,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
             this.loadApprGrpRelationOverviewGridData();
         }
 
-     
     }
-
 
     loadApprGrpRelationOverviewGridData() {
         let params: ApprGroupsRequestDTO = {
@@ -74,7 +79,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
         };
         this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params)
             .subscribe(data => {
-                $log.info('apprGrpRelationOverviewGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('apprGrpRelationOverviewGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -94,5 +99,4 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
         return gridConfig;
     }
 
-
-}
+}// Missing CommonModule export

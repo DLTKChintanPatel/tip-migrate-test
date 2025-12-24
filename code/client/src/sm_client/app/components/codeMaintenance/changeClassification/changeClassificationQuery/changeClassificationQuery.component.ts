@@ -1,72 +1,64 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChangeClassificationQueryService } from './changeClassificationQuery.service';
 import {ChangeClassificationDomain} from '../changeClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import {ChangeClassificationListRequestDTO} from "../../../../common/dataservice/dto/changeClassificationListRequestDTO.model";
-
+import {ChangeClassificationListRequestDTO} from "src/sm_client/app/common/dataservice/dto/changeClassificationListRequestDTO.model";
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'change-classification-query',
-	templateUrl: './changeClassificationQuery.html'
-  })
-export class ChangeClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './changeClassificationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class ChangeClassificationQuery extends BaseComponentController {
     changeClassificationQueryService: ChangeClassificationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(changeClassificationQueryService: ChangeClassificationQueryService, angularDataService: AngularDataService, 
-        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationQuery", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeClassificationQuery", angularDataService, navigationService, changeClassificationDomain, tipSharedService, router);
         
         this.changeClassificationQueryService = changeClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = changeClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        let params : ChangeClassificationListRequestDTO = {
-            "changeClassification":     this.domain.queryData.changeClassification,
-            "changeClassificationDesc": this.domain.queryData.changeClassificationDesc,
-            "rStatus":                  this.domain.queryData.active ? "A" : "I",
-            "businessUnit":             this.userData.businessUnit,
-            "queryLbu":                 this.domain.queryData.usingChildren
+    queryData() {
+        let params: ChangeClassificationListRequestDTO = {
+            changeClassification: this.domain.userData.changeClassification,
+            changeClassificationDesc: this.domain.userData.changeClassificationDesc,
+            businessUnit: this.userData.businessUnit
         };
-        this.changeClassificationQueryService.getChangeClassificationList( params )
-            .subscribe( data => {
-                if ( data.message ) {
+
+        this.changeClassificationQueryService.getChangeClassificationList(params)
+            .subscribe(data => {
+                if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.changeClassificationRecordList;
-                    this.domain.currentRecordIndex = -1;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain.originalGridData = data.changeClassificationList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            } );
+            });
     }
-
 }

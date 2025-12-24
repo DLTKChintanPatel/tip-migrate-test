@@ -44,7 +44,7 @@ public final class PropertyUtil {
         if (languageProperties == null) {
             String languageFilesDir = getSystemLanguageDirectory(contextPath);
             String languageFilesUserDir = getUserLanguageDirectory(contextPath);
-            logger.error("languageFilesUserDir" + languageFilesUserDir);
+            logger.debug("Language files user directory: {}", languageFilesUserDir);
             if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
                 extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
             }

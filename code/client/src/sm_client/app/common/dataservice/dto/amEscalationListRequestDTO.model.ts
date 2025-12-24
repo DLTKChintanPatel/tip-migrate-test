@@ -1,6 +1,5 @@
 
 
-
 export interface AmEscalationListRequestDTO  {
     businessUnit?: string;
     auditType?: string;

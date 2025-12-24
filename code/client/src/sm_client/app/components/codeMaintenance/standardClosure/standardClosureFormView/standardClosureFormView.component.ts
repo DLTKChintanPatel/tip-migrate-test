@@ -1,31 +1,41 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StandardClosureFormViewService } from './standardClosureFormView.service';
 import { StandardClosureDomain } from '../standardClosure.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'standard-closure-form-view',
-    templateUrl: './standardClosureFormView.html'
+    templateUrl: './standardClosureFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule
+    ]
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: StandardClosureDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GStandardClosure;
     vari: any[];
     readOnly: boolean;
@@ -43,8 +53,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
     constructor(private standardClosureFormViewService: StandardClosureFormViewService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureFormView", angularDataService, uiRouter, standardClosureDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardClosureFormView", angularDataService, navigationService, standardClosureDomain, tipSharedService, router);
 
         this.domain = standardClosureDomain;
         this.angularDataService = angularDataService;
@@ -198,7 +208,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
         this.standardClosureFormViewService.saveUpdateStandardClosure(params)
             .subscribe(data => {
-                $log.info('saveUpdateStandardClosure: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateStandardClosure: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_CLOSURE);
@@ -249,11 +259,11 @@ export class StandardClosureFormView extends BaseComponentController implements 
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

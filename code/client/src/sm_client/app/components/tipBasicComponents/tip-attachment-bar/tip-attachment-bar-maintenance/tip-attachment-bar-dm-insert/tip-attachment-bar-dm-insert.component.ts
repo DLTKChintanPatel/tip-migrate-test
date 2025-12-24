@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
-import $log from 'hlog';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -11,11 +10,15 @@ import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'tip-attachment-bar-dm-insert',
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
-    styleUrls: ['./tip-attachment-bar-dm-insert.component.scss']
+    styleUrls: ['./tip-attachment-bar-dm-insert.component.scss'],
+  standalone: true,
+  imports: [CommonModule, FormsModule, DmDocumentFindFormComponent]
 })
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
@@ -78,7 +81,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     }
 
     selectDmDocumentFind(rows: DMDocumentDTO[]) {
-        $log.info('selectDmDocumentFind', rows);
+        // TODO: Fix hlog usage - $log.info('selectDmDocumentFind', rows);
         const row = rows[0];
         if (row) {
             this.currentSelectedDm = row;
@@ -119,7 +122,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     applyDm(params: ApplyDMTemplateRequestDTO) {
         this.closePageInput();
-        $log.info('applyDm', params);
+        // TODO: Fix hlog usage - $log.info('applyDm', params);
         this.attachmentService.applyDmTemplate(params).subscribe(data => {
             if (data.attachmentGrp != null && data.attachmentGrp > 0) {
                 let extendedAttachment: ExtendedTipAttachment = {

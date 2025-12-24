@@ -1,14 +1,31 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { DxChartComponent, DxPivotGridComponent } from 'devextreme-angular';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipPivotGridHelper } from './tip-pivot-grid-helper';
 import { TipPivotGridConfig } from './tip-pivot-grid.types';
+import { TipListCommonConfigComponent } from '../tip-list-common-config/tip-list-common-config.component';
+import { CommonModule } from '@angular/common';
+import { DxChartModule } from 'devextreme-angular';
+import { DxButtonModule } from 'devextreme-angular/ui/button';
+import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
+import { DxPivotGridModule } from 'devextreme-angular/ui/pivot-grid';
+import { DxPivotGridFieldChooserModule } from 'devextreme-angular/ui/pivot-grid-field-chooser';
 
 @Component({
   selector: 'tip-pivot-grid',
   templateUrl: './tip-pivot-grid.component.html',
-  styleUrls: ['./tip-pivot-grid.component.scss']
+  styleUrls: ['./tip-pivot-grid.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxButtonModule,
+    DxSelectBoxModule,
+    DxPivotGridModule,
+    DxPivotGridFieldChooserModule,
+    DxChartModule,
+    TipListCommonConfigComponent
+  ]
 })
 export class TipPivotGridComponent implements OnInit, AfterViewInit {
 
@@ -69,7 +86,6 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
       store: data
     });
   }
-
 
   showPivotGrid() {
     showModal(this.pivotGridModal.nativeElement)

@@ -1,30 +1,36 @@
-// LINT_TAG 35EF68DED0CF285752C1C1403BC869F7314FBF9BF374965053FE2EE44969F687
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-
-import lodash from 'lodash';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DayOfWeekService } from './dayOfWeek.service';
 import { DayOfWeekDomain } from './dayOfWeek.domain';
 import { DayOfWeekCommonController } from './dayOfWeekCommon.controller';
-import { GAgeHours } from '../../../../../common/dataservice/domain/gAgeHours.model';
+import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'day-of-week',
     templateUrl: 'dayOfWeek.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
-
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
     dayOfWeekService: DayOfWeekService;
     angularDataService: AngularDataService;
     domain: DayOfWeekDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
 
@@ -49,16 +55,17 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     copyListOfDays: any;
     listOfDays: any;
     availableDays: any;
+
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('dayOfWeek', angularDataService, uiRouter, dayOfWeekDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('dayOfWeek', angularDataService, navigationService, dayOfWeekDomain, tipSharedService, router);
 
             this.dayOfWeekService = dayOfWeekService;
             this.angularDataService = angularDataService;
             this.domain = dayOfWeekDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");
@@ -114,7 +121,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         this.dayOfWeekService.getDayOfWeekData(params)
             .subscribe(data => {
-                $log.info('dayOfWeekData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -182,7 +188,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             };
             this.dayOfWeekService.saveDayData(params)
                 .subscribe(data => {
-                    $log.info('deleteDayData: ', data);
                     if (data?.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -205,7 +210,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         this.dayOfWeekService.deleteDayData(params)
             .subscribe(data => {
-                $log.info('deleteDayData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,5 +1,9 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
@@ -14,15 +18,22 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
 
 @Component({
     selector: 'rsk-type-comments',
-	templateUrl: './rskTypeComments.html'
+	templateUrl: './rskTypeComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],    
 })
 export class RskTypeCommentsComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskTypeAttachmentSettings: TipAttachmentSettings;
     @ViewChild("rskTypeCommentsEditor") rskTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("rskTypeCommentsAttachments") rskTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(public rskTypeCommentsService: RskTypeCommentsService, rskTypeDomain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeComments", rskTypeDomain, rskTypeService, tipSharedService);
+    constructor(public rskTypeCommentsService: RskTypeCommentsService, rskTypeDomain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeComments", rskTypeDomain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -109,4 +120,4 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
         };
         setHtmlConfigToComponent(this.rskTypeCommentsEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

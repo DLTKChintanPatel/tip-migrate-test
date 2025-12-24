@@ -1,23 +1,30 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {TmTrainingTypeService} from './tmTrainingType.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {TmTrainingTypeService} from './tmTrainingType.service';
 import {TmTrainingTypeDomain} from './tmTrainingType.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
-import lodash from 'lodash';
-
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import * as lodash from 'lodash';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'tm-training-type',
-    templateUrl: './tmTrainingType.html'
+    templateUrl: './tmTrainingType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class TmTrainingType extends BaseComponentController implements OnInit, OnDestroy{
     tmTrainingTypeService: TmTrainingTypeService;
@@ -25,13 +32,13 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmTrainingTypeService: TmTrainingTypeService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingType", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmTrainingType", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService, router);
 
         this.domain = tmTrainingTypeDomain;
         this.angularDataService = angularDataService;
@@ -39,7 +46,7 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmTrainingTypeService = tmTrainingTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -69,7 +76,6 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -82,7 +88,7 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
 
         this.tmTrainingTypeService.deleteOrReactivateSelectedRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmTrainingType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.message ) {
                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -1,14 +1,18 @@
 import $log from 'hlog'
-import { GtCalCriteriahstResponseDTO } from './../../../../common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
-import { DefaultListsForCriteriaRequestDTO } from './../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from './../../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { GtCalCriteriahstRequestDTO } from './../../../../common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from './../../../common/enums-angular';
+import { GtCalCriteriahstResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriahstRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DefaultCalibrationService } from './../defaultCalibration.service';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { DefaultCalibrationCommonController } from '../defaultCalibrationCommon.controller';
 import { DefaultCalibrationDomain, GtCalCriteriaExtendedType } from '../defaultCalibration.domain';
@@ -18,19 +22,21 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SelectionViewType } from '../../../accessControl/acAdministration/acGeneral/motd/motddetail/motdDetail.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 
 type selectType = {
     label?: string,
@@ -39,8 +45,17 @@ type selectType = {
 
 @Component({
 	selector: 'default-calibration-detail',
-    templateUrl: './defaultCalibrationDetail.html'
-})
+    templateUrl: './defaultCalibrationDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -97,8 +112,8 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     @ViewChild("viewTemplateToolbar") visibleAttachmentBar: TipAttachmentBarComponent;
     specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[];
     
-    constructor(private defaultCalibrationDetailService: DefaultCalibrationDetailService, public domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, public defaultCalibrationService: DefaultCalibrationService) {
-        super("defaultCalibrationDetail", domain, tipSharedService, defaultCalibrationService);
+    constructor(private defaultCalibrationDetailService: DefaultCalibrationDetailService, public domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, public defaultCalibrationService: DefaultCalibrationService, router: Router) {
+        super("defaultCalibrationDetail", domain, tipSharedService, defaultCalibrationService, router);
         
         this.defaultCalibrationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_CALIBRATION_LIST_GRID_CONTAINER;
         this.defaultCalibrationHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_CALIBRATION_HISTORY_LIST_GENERIC_NAME;
@@ -186,8 +201,8 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.domain.allAttachmentBarSettings = [
             this.dmTemplateAttachmentBar,
-            this.visibleAttachmentBar,
-        ];
+            this.visibleAttachmentBar
+    ];
         this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
 
@@ -612,12 +627,12 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.checkGoingToStateToSaveModifiedData(transitionInfo) && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -685,4 +700,4 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.measurementReqDisable = this.critRecord.measurementType != 'V';
         this.dataChanged();
     }
-}
+}// Missing CommonModule export

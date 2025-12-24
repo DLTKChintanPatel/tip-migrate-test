@@ -1,23 +1,34 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationQueryService } from './procedureToCommonRelationQuery.service';
 import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeRequestDTO.model';
-import lodash from 'lodash';
-import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import * as lodash from 'lodash';
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'procedure-to-common-relation-query',
-	templateUrl: './procedureToCommonRelationQuery.html'
+	templateUrl: './procedureToCommonRelationQuery.html',
+    standalone: true,
+    imports: [
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProcedureCodeFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective
+  ]
   })
 export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
@@ -30,8 +41,8 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
         this.procedureCodeFindForm.componentSetter(element);
     }
     constructor(procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService, procedureToCommonRelationService : ProcedureToCommonRelationService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("procedureToCommonRelationQuery", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("procedureToCommonRelationQuery", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService, router);
         
         this.procedureToCommonRelationQueryService = procedureToCommonRelationQueryService;
         this.domain = procedureToCommonRelationDomain;

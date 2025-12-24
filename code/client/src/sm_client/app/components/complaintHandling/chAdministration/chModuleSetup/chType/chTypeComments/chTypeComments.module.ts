@@ -1,25 +1,27 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { ChTypeCommentsComponent } from "./chTypeComments.component";
-import { chTypeCommentsState } from "./chTypeComments.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
-        UIRouterModule.forChild({
-            states: [
-                chTypeCommentsState
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ChTypeCommentsComponent]
 })
-
-class ChTypeCommentsModule {  }
-
-export { ChTypeCommentsModule };
+export class ChTypeCommentsModule {  }

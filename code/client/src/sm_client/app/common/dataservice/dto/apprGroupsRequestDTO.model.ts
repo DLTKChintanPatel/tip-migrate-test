@@ -1,6 +1,5 @@
 import { BaseRequestDTO } from './baseRequestDTO.model';
 
-
 export interface ApprGroupsRequestDTO extends BaseRequestDTO {
     approvalGroup?: string;
     businessUnit?: string;

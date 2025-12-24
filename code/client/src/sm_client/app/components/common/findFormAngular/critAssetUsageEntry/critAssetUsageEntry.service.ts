@@ -10,7 +10,7 @@ import { IpResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/datase
 import { RiAssetUsageListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riAssetUsageListSaveRequestDTO.model';
 import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
 import { RiResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riResultToolUsageHistRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
 import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
 
@@ -212,7 +212,6 @@ export class CritAssetUsageEntryService {
         }];
       return column;
   }
-
 
   getInspectionCriteriaGridColumns(lang) {
       let columns: Array<TipGridColumn> = [

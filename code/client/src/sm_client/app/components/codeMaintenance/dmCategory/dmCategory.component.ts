@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmCategoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -9,10 +10,18 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { DmCategoryDomain } from "./dmCategory.domain";
 import { DmCategoryService } from "./dmCategory.service";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-category',
-    templateUrl: './dmCategory.html'
+    templateUrl: './dmCategory.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
@@ -20,9 +29,9 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
     domain: DmCategoryDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, dmCategoryDomain: DmCategoryDomain, uiRouter : UIRouter,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService) {
-        super("dmCategory", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
+    constructor(angularDataService: AngularDataService, dmCategoryDomain: DmCategoryDomain, navigationService: NavigationService,
+        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService, router: Router) {
+        super("dmCategory", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
 
         this.domain = dmCategoryDomain;
         this.angularDataService = angularDataService;

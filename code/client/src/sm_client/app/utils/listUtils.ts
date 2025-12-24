@@ -1,4 +1,4 @@
-export function listNullOrEmpty(list: any[]) {
+export function listNullOrEmpty(list: any[]): boolean {
     return list == null || list.length == 0;
 }
 

@@ -1,9 +1,10 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChangeDispositionListService } from './changeDispositionList.service';
 import {ChangeDispositionDomain, ChangeDispositionDomainEventTypes} from '../changeDisposition.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -11,11 +12,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain/cmChangeDisposition.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
 @Component({
 	selector: 'change-disposition-list',
-	templateUrl: './changeDispositionList.html'
-  })
+	templateUrl: './changeDispositionList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ChangeDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeDispositionListService: ChangeDispositionListService;
     domain: ChangeDispositionDomain;
@@ -26,8 +30,8 @@ export class ChangeDispositionList extends BaseComponentController implements On
 
     constructor(changeDispositionListService: ChangeDispositionListService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionList", angularDataService, uiRouter, changeDispositionDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeDispositionList", angularDataService, navigationService, changeDispositionDomain, tipSharedService, router);
 
         this.changeDispositionListService = changeDispositionListService;
 

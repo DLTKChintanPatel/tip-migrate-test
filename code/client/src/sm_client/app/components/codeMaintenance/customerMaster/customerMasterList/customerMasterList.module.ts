@@ -1,21 +1,25 @@
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {CustomerMasterListState} from "./customerMasterList.state";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterListState} from [state file];
 import {CustomerMasterList} from "./customerMasterList.component";
-import {GenericCodeMaintenanceListModule} from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         GenericCodeMaintenanceListModule,
+        CustomerMasterList
     ],
-    declarations: [CustomerMasterList]
 })
 class CustomerMasterListModule {
 }

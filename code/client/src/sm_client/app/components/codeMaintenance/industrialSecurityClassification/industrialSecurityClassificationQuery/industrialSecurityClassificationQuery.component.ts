@@ -1,8 +1,8 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { IndustrialSecurityClassificationQueryService } from './industrialSecurityClassificationQuery.service';
 import {IndustrialSecurityClassificationDomain} from '../industrialSecurityClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -10,38 +10,45 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'industrial-security-classification-query',
-	templateUrl: './industrialSecurityClassificationQuery.html'
-  })
+	templateUrl: './industrialSecurityClassificationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
     domain: IndustrialSecurityClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, angularDataService: AngularDataService, 
-        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationQuery", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("industrialSecurityClassificationQuery", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = industrialSecurityClassificationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
     ngOnInit(): void {
         super.onInit();
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "industrialSecClass":     this.domain.queryData.industrialSecClass,
             "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
@@ -51,7 +58,7 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
         };
         this.industrialSecurityClassificationQueryService.listIndustrialSecurityClassification(params)
             .subscribe( data => {
-                $log.info( 'industrialSecurityClassificationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'industrialSecurityClassificationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

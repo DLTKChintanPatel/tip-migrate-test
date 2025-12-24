@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelCauseCodeService } from './ChTypeRelCauseCode.service';
 import { ChTypeService } from '../../chType.service';
@@ -11,7 +12,7 @@ import { ChTypeDomain } from '../../chType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ChTypeToCauseDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeToCauseDTO.model';
+import { ChTypeToCauseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCauseDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -29,7 +30,14 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ch-type-rel-cause-code',
-    templateUrl: './ChTypeRelCauseCode.html'
+    templateUrl: './ChTypeRelCauseCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        CauseCodeFindFormComponent
+    ],    
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {
@@ -56,8 +64,8 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
     };
 
     constructor(public relationService: ChTypeRelCauseCodeService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelCauseCode", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelCauseCode", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -153,13 +161,13 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if(e.parentType != 'filterRow') {
                 if (e.dataField == 'causeCode') {
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.maxLength = 8;
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         e.row.data["causeCode"] = args.value;
                         e.row.data.isEdited = "T";
                         this.domain.relationDataEdited = true;
@@ -240,7 +248,7 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
     }
 
     onCauseCodeValueChanged(e: ValueChangedEvent): void {
-        $log.info('onCauseCodeValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onCauseCodeValueChanged: ', e);
         this.selectedRelation.causeCode = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

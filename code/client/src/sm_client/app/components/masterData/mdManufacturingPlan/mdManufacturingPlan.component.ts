@@ -1,37 +1,46 @@
-// LINT_TAG AB51A8D8DB2EE881FBE56BC6A06841FB293BB3933E90D39081887C70B901F5A5
 'use strict';
 
-import BaseComponentController from '../../baseComponent.controller';
+import { RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
-
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
+import * as lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import { ApplyPriorManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { ApplyPriorManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { map } from 'rxjs/operators';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
-import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/findForm.component';
-// import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { RoutingDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataResponseDTO.model';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { SaveUpdateManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
+import { FindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.component';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
-import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
+import { RoutingStepRelationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingStepRelationResponseDTO.model';
 import { MdManufacturingPlanCommonController } from './mdManufacturingPlanCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'md-manufacturing-plan',
-    templateUrl: './mdManufacturingPlan.html'
-  })
+    templateUrl: './mdManufacturingPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        WorkOrderFindFormComponent
+    ]
+})
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;
@@ -57,8 +66,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
-       super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
+       super("mdmanufacturingplan", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
         this.domain = mdManufacturingPlanDomain;
        
         this.angularDataService = angularDataService;
@@ -78,8 +87,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     ngOnInit(): void {
-        super.onInit(); 
-        if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan") {
+        super.onInit();
+        if (this.tipSharedService.stateInfoService.getPreviousState() != "/app/masterdata/mdmanufacturingplan") {
             this.domain.clear();
             this.domain.clearFlags();
             console.log("Inside the stateInfoService condition Here is the recordEdited", this.domain.recordEdited);
@@ -243,14 +252,16 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         }
     }
 
-
     addNewRecord() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        this.domain.summeryChanges = [];
-        this.getNewManufacturingPlanRecord();
-        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']).then(success => {
+            if (success) {
+                this.domain.recordEdited = true;
+                this.domain.newRecord = true;
+                this.domain.summeryChanges = [];
+                this.getNewManufacturingPlanRecord();
+                this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
+            }
+        });
     }
 
     getNewManufacturingPlanRecord() {
@@ -426,7 +437,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isMfgPlanFormView() {
-        return this.uiRouter.globals.current.name == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
+        return this.router.url === '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -453,7 +464,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 return;
             }
             this.updatePlanRevision().then(()=>{
-                this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
             });
         }
     }
@@ -582,7 +593,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isRecordChanged() {
-        return this.domain.recordEdited && !this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+        return this.domain.recordEdited && !this.router.url.includes('/mdmanufacturingplanroutingopstep');
     }
 
     openAuditHistory() {
@@ -669,7 +680,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isPlanTabActive() {
-        return this.uiRouter.globals.current.name === "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview";
+        return this.router.url === "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview";
     }
 
     createOperationListForFilter() {
@@ -751,7 +762,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             }
         ];
         mfgPlanReportGridConfig['height'] = 400;
-        
 
         mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
             if (this.isWasReport) {

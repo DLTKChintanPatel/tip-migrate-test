@@ -1,23 +1,32 @@
-// LINT_TAG 4FCD4945C87DFB58070AB0392526F1B20A42404D71D92D0BE7E2BCB73A0B3351
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CauseCodeFormViewService } from './causeCodeFormView.service';
 import { CauseCodeService } from '../causeCode.service';
 import { CauseCodeDomain } from '../causeCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './causeCodeFormView.html'
+    templateUrl: './causeCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+    ]
 })
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeFormViewService: CauseCodeFormViewService;
@@ -25,16 +34,16 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCauseCodeRecord: any;
     record: GCauseCodes;
     vari: any[];
 
     constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, causeCodeService: CauseCodeService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("causeCodeFormView", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeFormView", angularDataService, navigationService, causeCodeDomain, tipSharedService, router);
         
         this.causeCodeFormViewService = causeCodeFormViewService;
         this.causeCodeService = causeCodeService;
@@ -106,7 +115,6 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
         this.record = record ? lodash.cloneDeep(record) : {};
     }
 
-
     skipLotEdit(box) {
         if (box == "wca") {
             this.record.updateSkipLotWca = 'T';
@@ -127,11 +135,11 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

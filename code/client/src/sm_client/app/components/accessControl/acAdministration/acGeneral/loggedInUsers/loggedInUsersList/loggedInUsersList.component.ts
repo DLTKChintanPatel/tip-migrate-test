@@ -1,8 +1,7 @@
-// LINT_TAG DEC3DD27AD463822A1543873732AA8188B3607533B708F54938366988F787AD1
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LoggedInUsersList } from "src/sm_client/app/common/dataservice/domain/loggedInUsersList.model";
 import { LoggedInUsersRequestDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model";
 import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
@@ -10,16 +9,26 @@ import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
 import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
 import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
     selector: 'logged-in-users-list',
-    templateUrl: './loggedInUsersList.html'
+    templateUrl: './loggedInUsersList.html',
+    standalone: true,
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceListComponent,
+    FormsModule,
+    DxCheckBoxModule
+  ],
+    
 })
 
 export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -43,9 +52,9 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
 
     constructor(loggedInUsersListService: LoggedInUsersListService,
         loggedInUsersDomain: LoggedInUsersDomain,
-        tipSharedService: TipSharedService) {
+        tipSharedService: TipSharedService, router: Router) {
 
-        super("loggedInUsersList",  loggedInUsersDomain, tipSharedService);
+        super("loggedInUsersList",  loggedInUsersDomain, tipSharedService, router);
         
         this.loggedInUsersListService = loggedInUsersListService;
         this.domain = loggedInUsersDomain;
@@ -88,8 +97,8 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
             {
                 fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
                 userCntObj: {}
-            },
-        ];
+            }
+    ];
     }
 
     loadData(): void {

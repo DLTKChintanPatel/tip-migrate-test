@@ -1,17 +1,28 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NcTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameDeleteRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTaskPlanTemplateDomain } from "./ncTaskPlanTemplate.domain";
 import { NcTaskPlanTemplateService } from "./ncTaskPlanTemplate.service";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-task-plan-template',
-    templateUrl: './ncTaskPlanTemplate.html'
+    templateUrl: './ncTaskPlanTemplate.html',
+    standalone: true,
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ],
+    
   })
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
@@ -19,9 +30,9 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
     domain: NcTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, uiRouter : UIRouter,
-        tipSharedService: TipSharedService, private ncTaskPlanTemplateService: NcTaskPlanTemplateService) {
-        super("ncTaskPlanTemplate", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+    constructor(angularDataService: AngularDataService, ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, private ncTaskPlanTemplateService: NcTaskPlanTemplateService, router: Router) {
+        super("ncTaskPlanTemplate", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService, router);
 
         this.domain = ncTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;

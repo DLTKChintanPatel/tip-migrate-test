@@ -2,14 +2,18 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import {  MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
 import lodash from 'lodash';
@@ -25,8 +29,14 @@ import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 @Component({
 	selector: 'gt-process-list',
-	templateUrl: './gtProcessIdent.html'
-  })
+	templateUrl: './gtProcessIdent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent
+    ],  })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     gtProcessIdentService: GtProcessIdentService;
@@ -40,9 +50,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     commentsView: TipQaUiElement[] = [];
     zoomElement: TipQaUiElement;
 
-    constructor(gtProcessIdentService: GtProcessIdentService, 
-            gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService,public notificationService: NotificationService) {
-        super("gtProcessIdent", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+    constructor(gtProcessIdentService: GtProcessIdentService, gtProcessDomain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, gtProcessService: GtProcessService, public notificationService: NotificationService, protected router: Router) {
+        super("gtProcessIdent", angularDataService, navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
 
         this.gtProcessIdentService = gtProcessIdentService;
 
@@ -51,7 +60,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         this.vari = this.angularDataService.languageObject;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         let self = this;
@@ -82,13 +91,13 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.sro = true;
-        
-        // Initialize gtProcessIdent to prevent undefined errors   
+
+        // Initialize gtProcessIdent to prevent undefined errors
         if(isNullOrUndefined(this.domain.gtProcessIdent)){
              this.domain.gtProcessIdent = {};
         }
 
-        
+
         // Data loading is now handled by the main container component
         // Just update the views if we have data
         if (this.domain.gtSelectRow) {
@@ -102,16 +111,16 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
     ngAfterViewInit(): void {
         this.defaultUiFields();
-        
+
         // Ensure gtProcessIdent is initialized before calling updateViews
         if (!this.domain.gtProcessIdent) {
             this.domain.gtProcessIdent = {};
         }
-        
+
         this.updateViews(this);
     }
 
-    
+
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -131,7 +140,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         };
         this.setupAttachBars( this.commentAttachSettings );
     }
-    
+
     defaultUiFields() {
         this.criticalView = [
             {
@@ -432,8 +441,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PRIORITY"
-            },
-        ];
+            }
+    ];
 
         this.commentsView = [
             {
@@ -553,7 +562,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             }
         }
     }
-    
+
     getAllAttachmentBar(): TipAttachmentBarComponent[] {
         let attachmentBarArray : TipAttachmentBarComponent[] = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         return attachmentBarArray;
@@ -581,7 +590,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 }
                 //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("GT" + this.domain.gtProcessIdent.gtsn + this.userData.businessUnit, this);
-                if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                     this.clearStatusList();
                 }
                 break;

@@ -1,32 +1,35 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { ProcedureCodeQueryModule } from './procedureCodeQuery/procedureCodeQuery.module';
-import { ProcedureCodeListModule } from './procedureCodeList/procedureCodeList.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+import { ProcedurecodequeryModule } from './procedureCodeQuery/procedureCodeQuery.module';
+import { ProcedurecodelistModule } from './procedureCodeList/procedureCodeList.module';
 import { ProcedureCodeFormViewModule } from './procedureCodeFormView/procedureCodeFormView.module';
 import { ProcedureCode }  from './procedureCode.component';
-import { procedureCodeState } from './procedureCode.state';
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        procedureCodeState
-      ]
-    }),
-    ProcedureCodeQueryModule,
-    ProcedureCodeListModule,
-    ProcedureCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ProcedureCode ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ProcedurecodequeryModule, ProcedurecodelistModule,
+        ProcedureCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: ProcedureCode removed - now standalone component
+    ],
 })
 class ProcedureCodeModule { }
 

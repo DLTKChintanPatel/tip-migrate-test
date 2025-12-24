@@ -47,6 +47,7 @@ public class FmeTypeHist extends DomainBase {
     private String notifiTempltEscalation;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
+    private String notiTempltAssigned;
     private String sendTaskEmailPrior;
     private String notifiTempltTaskCompleted;
     private Long commentsMtsn;
@@ -561,6 +562,14 @@ public class FmeTypeHist extends DomainBase {
 
     public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
     }
 
     public String getSendTaskEmailPrior() {

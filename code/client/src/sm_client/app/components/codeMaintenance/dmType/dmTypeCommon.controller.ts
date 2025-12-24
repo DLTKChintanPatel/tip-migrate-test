@@ -1,11 +1,12 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
 import { DmTypeService } from "./dmType.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { DmTypeDomain } from "./dmType.domain";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
@@ -14,9 +15,8 @@ export class DmTypeCommonController extends BaseComponentController {
     domain: DmTypeDomain;
     dmTypeService: DmTypeService;
 
-    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
-            dmTypeService: DmTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
         this.dmTypeService = dmTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -51,18 +51,10 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.uiRouter.stateService.go('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
+                    this.navigateWithReload('/app/dmtype/dmtypelist', {"reload": '/app/dmtype/dmtypelist'});
                 }
             }
         });
-    }
-
-    checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
-        let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.dmtype")) {
-            return true;
-        }
-        return false;
     }
 
     validateNotificationTemplate(field: string): Promise<void> {
@@ -124,5 +116,38 @@ export class DmTypeCommonController extends BaseComponentController {
 
     formatDate(): void {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? frmtDateToDate( this.domain.dmType.revisionDate ) : null;
+    }
+    
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
+                if (shouldPreventStateChange) {
+                    this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            }
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+
+    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
+        let leavingState = transitionInfo.leavingState;
+        let goingToState = transitionInfo.goingToState;
+        let allowedState = [ '/app/dmtype/dmtypeactivation', '/app/dmtype/dmtypecodeusage', 
+            '/app/dmtype/dmtypecomments', '/app/dmtype/dmtypeescalation', '/app/dmtype/dmtypeintegration', 
+            '/app/dmtype/dmtypevalidation', '/app/dmtype/dmtypevoidrevreassign' ];
+        return (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) 
+            && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/dmtype/dmtypeuiconfig'));
+    }
+
+    isLanguageEdited(): boolean {
+        return this.domain.localizationService?.edited;
     }
 }

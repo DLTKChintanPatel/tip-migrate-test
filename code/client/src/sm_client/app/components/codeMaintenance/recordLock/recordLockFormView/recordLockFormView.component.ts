@@ -1,23 +1,32 @@
-// LINT_TAG 24ACF5808A4D3D4DD86FA954BBC3C9EC953C89F5404EA01C223AF50DE2EEC40F
 'use strict';
-import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {RecordLockDomain} from "../recordLock.domain";
 import { RecordLockCommonController } from "../recordLockCommon.controller";
 import { RecordLockFormViewService } from "./recordLockFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { GLockFile } from '../../../../common/dataservice/domain/gLockFile.model';
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { GLockFile } from 'src/sm_client/app/common/dataservice/domain/gLockFile.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'record-lock-form-view',
     templateUrl: './recordLockFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
 })
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
@@ -26,21 +35,21 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: GLockFile;
     focusId: string;
     warningMessOkClickAction = null;
     constructor(recordLockFormViewService: RecordLockFormViewService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("recordLockFormViewService", angularDataService, uiRouter, recordLockDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("recordLockFormViewService", angularDataService, navigationService, recordLockDomain, tipSharedService, router);
     
         this.recordLockFormViewService = recordLockFormViewService;
         this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -111,11 +120,11 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -128,7 +137,7 @@ export class RecordLockFormView extends RecordLockCommonController implements On
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 return false;
         }
         return true;

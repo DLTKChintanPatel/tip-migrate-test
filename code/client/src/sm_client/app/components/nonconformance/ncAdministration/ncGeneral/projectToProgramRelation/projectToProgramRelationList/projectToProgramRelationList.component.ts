@@ -1,28 +1,28 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProjectToProgramRelationListService } from './projectToProgramRelationList.service';
 import {ProjectToProgramRelationDomain, ProjectToProgramRelationDomainEventTypes} from '../projectToProgramRelation.domain';
-import {UIRouter} from '@uirouter/angular';
-import {GenericCodeMaintenanceListComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
-import BaseComponentController from "../../../../../baseComponent.controller";
-import {GenericCodeMaintenanceUtils} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {CodeMaintenanceGridInfo} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {TempEmptyModel} from "../../../../../../common/dataservice/domain/tempEmptyModel.model";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import {GenericCodeMaintenanceListComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {CodeMaintenanceGridInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-
-
 @Component({
 	selector: 'project-to-program-relation-list',
-	templateUrl: './projectToProgramRelationList.html'
-  })
+	templateUrl: './projectToProgramRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     projectToProgramRelationListService: ProjectToProgramRelationListService;
     domain: ProjectToProgramRelationDomain;
@@ -33,8 +33,8 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
 
     constructor(projectToProgramRelationListService: ProjectToProgramRelationListService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, projectToProgramRelationService : ProjectToProgramRelationService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super("projectToProgramRelationList", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("projectToProgramRelationList", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService, router);
 
         this.projectToProgramRelationListService = projectToProgramRelationListService;
 

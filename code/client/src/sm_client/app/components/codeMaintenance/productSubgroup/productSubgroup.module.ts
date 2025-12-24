@@ -1,26 +1,21 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
 import {ProductSubgroup} from "./productSubgroup.component";
-import {productSubgroupState} from "./productSubgroup.state";
+// MIGRATION: State import disabled
+// import {productSubgroupState} from [state file];
 import {ProductSubgroupQueryModule} from "./productSubgroupQuery/productSubgroupQuery.module";
 import {ProductSubgroupListModule} from "./productSubgroupList/productSubgroupList.module";
-import {ProductSubgroupFormViewModule} from "./productSubgroupFormView/productSubgroupFormView.module";
+import {ProductSubgroupFormViewModule} from './productSubgroupFormView/productSubgroupFormView.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                productSubgroupState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
         ProductSubgroupQueryModule,
         ProductSubgroupListModule,
-        ProductSubgroupFormViewModule
+        ProductSubgroupFormViewModule,
+        ProductSubgroup
     ],
-    declarations: [ProductSubgroup],
-    
 })
 
 class ProductSubgroupModule { }

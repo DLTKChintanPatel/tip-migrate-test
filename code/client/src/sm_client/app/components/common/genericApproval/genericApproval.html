@@ -13,12 +13,12 @@
             <div class="col-md-3">
                 <div class="row">
                     <button id='genericApprovalButton1' class="btn btn-md btn-primary ng-binding" (click)="readyForApproval()"
-                        [disabled]="sfeSetup.alwAssocMfgPlan != 'T' || isViewOnly() || planApprovalStatus != 'NEW'"
+                        [disabled]="sfeSetup.alwAssocMfgPlan != 'T' || isViewOnly() || planApprovalStatus != 'NEW' || hasUnsavedChanges()"
                         attr.title="{{vari[0].READY_FOR_APPROVAL}}">{{vari[0].READY_FOR_APPROVAL}}</button>
                 </div>
                 <div class="row" *ngIf="planItem == 'WORK ORDER'">
                     <button id='genericApprovalButton2' class="btn btn-md btn-primary ng-binding" (mousedown)="cancelApproval()"
-                        [disabled]="sfeSetup.alwAssocMfgPlan != 'T' || isViewOnly() || planApprovalStatus != 'WAITING'"
+                        [disabled]="sfeSetup.alwAssocMfgPlan != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || hasUnsavedChanges()"
                         attr.title="{{vari[0].CANCEL_APPROVAL}}">{{vari[0].CANCEL_APPROVAL}}</button>
                 </div>
             </div>
@@ -32,11 +32,11 @@
 
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='genericApprovalButton3' class="btn btn-primary" type="button" name="button" [disabled]=" sfeSetup.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' " (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button id='genericApprovalButton4' class="btn btn-primary" type="button" name="button" [disabled]=" !!selectedRowData.planApprovalStatus || sfeSetup.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' " (click)="markApprovalAs('N/A')">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button id='genericApprovalButton5' class="btn btn-primary" type="button" name="button" [disabled]=" !!selectedRowData.planApprovalStatus || isViewOnly() || planApprovalStatus != 'WAITING'" (click)="validateApproval('ACC')">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button id='genericApprovalButton6' class="btn btn-primary" type="button" name="button" [disabled]=" !!selectedRowData.planApprovalStatus || isViewOnly() || planApprovalStatus != 'WAITING'" (click)="validateApproval('REJ')">{{vari[0].MARK_AS_REJECT}}</button>
-                <button id='genericApprovalButton7' class="btn btn-primary" type="button" name="button" [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+                <button id='genericApprovalButton3' class="btn btn-primary" type="button" name="button" [disabled]="sfeSetup.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || hasUnsavedChanges()" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='genericApprovalButton4' class="btn btn-primary" type="button" name="button" [disabled]="!!selectedRowData.planApprovalStatus || sfeSetup.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || hasUnsavedChanges()" (click)="markApprovalAs('N/A')">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='genericApprovalButton5' class="btn btn-primary" type="button" name="button" [disabled]="!!selectedRowData.planApprovalStatus || isViewOnly() || planApprovalStatus != 'WAITING' || hasUnsavedChanges()" (click)="validateApproval('ACC')">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='genericApprovalButton6' class="btn btn-primary" type="button" name="button" [disabled]="!!selectedRowData.planApprovalStatus || isViewOnly() || planApprovalStatus != 'WAITING' || hasUnsavedChanges()" (click)="validateApproval('REJ')">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='genericApprovalButton7' class="btn btn-primary" type="button" name="button" [disabled]="isViewOnly() || planApprovalStatus != 'WAITING' || hasUnsavedChanges()" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>

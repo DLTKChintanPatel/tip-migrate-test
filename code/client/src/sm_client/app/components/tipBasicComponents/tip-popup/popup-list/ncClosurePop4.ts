@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular";
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component";
 
@@ -219,8 +219,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssStyle":             {'text-align': 'left'},
             "cssClassParent":       "col-sm-2",
             "cssStyleParent":       {'height': '44px', 'padding-left': '0'}
-        },
-    ];
+        }];
 
         this.elements = elementList;
     },

@@ -1,35 +1,46 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import $log from "hlog";
 import {ItemMasterRelatedSegmentsService} from "./itemMasterRelatedSegments.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import lodash from 'lodash';
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import * as lodash from 'lodash';
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     DataSegmentFindFormComponent
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     SaveUpdateRelatedSegmentRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
 import {
     GetRelatedSegmentListRequestDTO
-} from "../../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
-import {ItemMasterRelSegmentDTO} from "../../../../common/dataservice/dto/itemMasterRelSegmentDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
+import {ItemMasterRelSegmentDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRelSegmentDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'item-master-related-segments',
-    templateUrl: './itemMasterRelatedSegments.html'
+    templateUrl: './itemMasterRelatedSegments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -61,8 +72,8 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(itemMasterRelatedSegmentsService: ItemMasterRelatedSegmentsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super("itemMasterRelatedSegments", itemMasterDomain, tipSharedService);
+    constructor(itemMasterRelatedSegmentsService: ItemMasterRelatedSegmentsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("itemMasterRelatedSegments", itemMasterDomain, tipSharedService, router);
         this.itemMasterRelatedSegmentsService = itemMasterRelatedSegmentsService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -78,7 +89,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
         this.relatedSegmentListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RELATED_SEGMENTS_LIST_GRID_CONTAINER;
         this.relatedSegmentListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RELATED_SEGMENTS_LIST_GENERIC_NAME;
-
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RELATED_SEGMENTS", (event: AppEvent<string, number>) => {
             this.isSavingRelatedSegments = true;
@@ -259,7 +269,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -369,11 +378,11 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

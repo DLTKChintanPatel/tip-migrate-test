@@ -1,4 +1,5 @@
-// LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
@@ -6,16 +7,21 @@ import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { PartFamilyFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -25,8 +31,26 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 @Component({
 	selector: 'ri-maintenance',
-	templateUrl: './riMaintenance.html'
-  })
+	templateUrl: './riMaintenance.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent,
+        CustomerFindFormComponent,
+        PartFamilyFindFormComponent,
+        SourceCreateComponent
+    ],  })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
     riMaintenanceService: ReceivingMaintenanceService;
@@ -40,41 +64,35 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     documentReversalWarning: string;
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
-  
+
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
         this.domain.warehouseFindForm.componentSetter(e);
     }
-
 
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(e);
     }
 
-
     @ViewChild(CommodityFindFormComponent) set CommodityFindFormInit(e: CommodityFindFormComponent) {
         this.domain.commodityFindForm.componentSetter(e);
     }
 
-   
     @ViewChild(SupplierFindFormComponent) set SupplierFindFormInit(e: SupplierFindFormComponent) {
         this.domain.supplierFindForm.componentSetter(e);
     }
-
 
     @ViewChild(ManufacturerFindFormComponent) set ManufacturerFindFormInit(e: ManufacturerFindFormComponent) {
         this.domain.manufacturerFindForm.componentSetter(e);
     }
 
-     
     @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e: CustomerFindFormComponent) {
         this.domain.customerFindForm.componentSetter(e);
     }
 
-
     @ViewChild(PartFamilyFindFormComponent) set PartFamilyFindFormInit(e: PartFamilyFindFormComponent) {
         this.domain.partFamilyFindForm.componentSetter(e);
     }
-   
+
     @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e: PartGroupFindFormComponent) {
         this.domain.partGroupFindForm.componentSetter(e);
     }
@@ -100,12 +118,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.sourceCreateModal.componentSetter(e);
     }
 
-    
-    constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
-        super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
+    constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService, router: Router  ) {
+        super("riMaintenance", receivingMaintenanceService, domain, tipSharedService, router);
         this.riMaintenanceService = receivingMaintenanceService;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         this.findFormLoaded = {};
@@ -128,11 +145,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         if (!this.tipSharedService.stateInfoService.stateInfo?.previousState.includes('rimaintenance')) {
             this.clearSourceInspQueryCheckBox();
         }
-        if (this.tipSharedService.uiRouter.globals.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
 
-        if (this.tipSharedService.uiRouter.globals.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
@@ -142,17 +159,15 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             this.vari = this.angularDataService.returnLanguage();
         });
 
-
-
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
         this.validateUnAuthorizedMBUAccess("RIfrmRiRecord70","");
-    
+
     }
     ngOnDestroy(): void {
         super.onDestroy();
-        
+
     }
 
     ngAfterViewInit(): void {
@@ -214,7 +229,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         }
     }
 
-   
+
 
     allowFirst() {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentRiMaintenanceGridResults.length;
@@ -240,7 +255,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
     }
 
-
     riSetupData() {
         let params = {
             "businessUnit": this.userData.businessUnit
@@ -248,7 +262,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.riMaintenanceService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
+                    this.navigate(['error'], {
                         "data": result.message
                     });
                 } else {
@@ -267,7 +281,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
+                    this.navigate(['error'], {
                         "data": data.message
                     });
                 } else {
@@ -277,52 +291,10 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             });
     }
 
-    checkNavigationValidity(transitionInfo?: StateTransitionInfo) {
-        let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
-        for (let tab of tabs) {
-            
-         if (transitionInfo.goingToState.includes(tab)) {
-                 return true;
-            }
-        }
-        return !this.domain.recordIsEdited;
-    }
-
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
-        let doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup();
-                if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
-                    doLogout = false;
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.openSaveCancelWarningModal();
-                }
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
-                break;
-            }
-            case "tip:logout":
-                $log.info("unloadHandler");
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
-    
-
-   
 
     isSerialized() {
         return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
@@ -351,7 +323,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createInspOrigin": this.createInspOrigin
             };
             this.domain.recordNew = true;
-            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', params, { "reload": 'app.rimaintenance.rimaintenanceidentification' });
+            this.navigateWithReload('/app/rimaintenance/rimaintenanceidentification', params);
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -367,7 +339,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded.tipsourcecreate = false;
         this.domain.currentSelectedRI = { "risn": data.risn };
         this.initializeRiRecord().then(() => {
-            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', {});
+            this.navigate(['/app/rimaintenance/rimaintenanceidentification']);
         });
     }
 
@@ -394,8 +366,8 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
-    } 
-    
+    }
+
     clickReverseButton() {
         if (this.getInspStatus() == 'C') {
             this.documentReversalWarning = this.getVariMessage('REVERSE_STARTED_WARN');
@@ -411,13 +383,13 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             }
         }
     }
-    
+
     showReversalCommentModalAndReverseInspection() {
         this.documentReversalCommentModel = "";
         this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T';
         showModal('#riMaintDocumentReversalMess');
     }
-    
+
     documentReversalClickOk() {
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {

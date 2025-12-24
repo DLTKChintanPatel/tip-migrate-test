@@ -1,31 +1,44 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
 import {RiPriorityByPoLineNumberDomain} from '../riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { RiPriorityListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityListRequestDTO.model';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
 	selector: 'ri-priority-by-po-line-number-query',
-	templateUrl: './riPriorityByPoLineNumberQuery.html'
-  })
+	templateUrl: './riPriorityByPoLineNumberQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        PoNumberFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
@@ -33,14 +46,14 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     poNumberMRUValues?: string[];
     priorityComboList?: string[];
     constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, angularDataService: AngularDataService, 
-        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberQuery", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByPoLineNumberQuery", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService, router);
         
         this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;
         this.angularDataService = angularDataService;
         this.domain = riPriorityByPoLineNumberDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');

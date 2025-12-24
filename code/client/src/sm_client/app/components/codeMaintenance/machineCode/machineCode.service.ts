@@ -1,10 +1,9 @@
-// LINT_TAG 4E3BA654F2729C025085DC426690BCD8C720FBD2BCD4B9CA05F7B133D032FF2F
 'use strict';
 
 import { Injectable } from '@angular/core'
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from 'rxjs/operators';
-import { SpcMachineDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/spcMachineDeleteOrReactivateRequestDTO.model';
+import { SpcMachineDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

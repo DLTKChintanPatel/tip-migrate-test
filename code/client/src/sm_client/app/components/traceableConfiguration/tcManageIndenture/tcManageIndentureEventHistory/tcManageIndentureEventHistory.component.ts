@@ -1,12 +1,15 @@
 
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TcManageIndentureCommmonController } from '../tcManageIndentureCommmon.controller';
 import { TcManageIndentureEventHistoryService } from './tcManageIndentureEventHistory.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -15,6 +18,7 @@ import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservic
 import { ContentReadyEvent, RowClickEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { SnLogEventDTO } from 'src/sm_client/app/common/dataservice/dto/snLogEventDTO.model';
 import { LogEventsViewEventComponent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.components';
+import { LogEventsLogEvent } from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.component';
 import { EventAuditAtRevisionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
 import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
 import { TraceableConfigurationDomain } from '../../traceableConfiguration.domain';
@@ -29,8 +33,15 @@ export type TcEventHistoryDTO = {
 
 @Component({
     selector: 'tc-manage-indenture-event-history',
-    templateUrl: './tcManageIndentureEventHistory.html'
-})
+    templateUrl: './tcManageIndentureEventHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        LogEventsViewEventComponent,
+        LogEventsLogEvent
+    ],})
 export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     eventTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     eventTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -43,8 +54,8 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     @ViewChild(GridComponent) eventTypeListGrid: GridComponent;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
 
-    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, public logEventsDomain : LogEventsDomain) {
-        super('tcManageIndentureEventHistory', domain, tipSharedService);
+    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, public logEventsDomain : LogEventsDomain, protected router: Router) {
+        super('tcManageIndentureEventHistory', domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -166,7 +177,6 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.logEventsViewModal.openViewLogEvent(arg, true);
         }
     }
-
 
     getEventTypeListGridConfig(): TipGridConfig<SnEvent> {
         let gridConfig: TipGridConfig<SnEvent> = GridComponent.getGridDefaultConfig();

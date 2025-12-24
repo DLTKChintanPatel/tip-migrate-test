@@ -1,19 +1,13 @@
-import {NgModule} from "@angular/core";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {UIRouterModule} from "@uirouter/angular";
-import {workOrderTypeListState} from "./workOrderTypeList.state";
-import {WorkOrderTypeList} from "./workOrderTypeList.component";
+import { NgModule } from "@angular/core";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State import disabled
+// import {workOrderTypeListState} from [state file];
+import {WorkOrderTypeList} from './workOrderTypeList.component';
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                workOrderTypeListState
-            ]
-        }),
-    ],
-    declarations: [WorkOrderTypeList]
+        WorkOrderTypeList],
 })
 class WorkOrderTypeListModule { }
 

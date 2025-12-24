@@ -1,32 +1,32 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DocumentViewerListService } from './documentViewerList.service';
 import {DocumentViewerDomain, DocumentViewerDomainEventTypes} from '../documentViewer.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { frmtDateToDate } from '../../../utils/dateUtils';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyTreeView } from "src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model";
-import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
-import { TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
+import { TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { FormsModule } from '@angular/forms';
 type DmDocumentDownloadRequestDTO = {
     dmsn: number,
     docRev: string,
@@ -35,8 +35,18 @@ type DmDocumentDownloadRequestDTO = {
 }
 @Component({
 	selector: 'document-viewer-list',
-	templateUrl: './documentViewerList.html'
-  })
+	templateUrl: './documentViewerList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent,
+        TipTreeListComponent,
+        FormsModule,
+        RouterModule,
+        TipNodeViewComponent,
+        TipDownloadFileComponent
+    ]
+})
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     documentViewerListService: DocumentViewerListService;
     domain: DocumentViewerDomain;
@@ -62,8 +72,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
     constructor(documentViewerListService: DocumentViewerListService, 
-            documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+            documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, router: Router) {
+        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService, router);
 
         this.documentViewerListService = documentViewerListService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -106,7 +116,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             this.validationBeforeDownload.bind(this));
 
             this.gridInfo.gridConfig['onCellPrepared'] = (e) => {
-                $log.info('onCellPrepared', e);
+                // TODO: Fix hlog usage - $log.info('onCellPrepared', e);
                 if (e.rowType == "data" && e.column.dataField == "documentRevision") {
                     if (e.data.docSuperseded == 'T') {
                         e.cellElement.classList.add('tip-yellow-background');
@@ -279,13 +289,13 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         gridConfig['parentIdExpr'] = "parentId";
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig['onCellPrepared'] = (e) => {
-            $log.info('onCellPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onCellPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "docRev") {
                 if (e.data.docSuperseded == 'T') {
                     e.cellElement.classList.add('tip-yellow-background');

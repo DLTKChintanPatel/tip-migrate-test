@@ -1,26 +1,28 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { TmCourseTemplate } from "./tmCourseTemplate.component";
-import { tmCourseTemplateState } from "./tmCourseTemplate.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
 import { TmCourseTemplateListModule } from "./tmCourseTemplateList/tmCourseTemplateList.module";
 import { TmCourseTemplateCourseModule } from "./tmCourseTemplateCourse/tmCourseTemplateCourse.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [
         CommonModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-            states: [
-                tmCourseTemplateState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TmCourseTemplateListModule,
         TmCourseTemplateCourseModule,
+        TmCourseTemplate
     ],
-    declarations: [TmCourseTemplate],
-    
 })
 class TmCourseTemplateModule{}
 export {TmCourseTemplateModule};

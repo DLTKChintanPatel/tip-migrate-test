@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface AcIds extends BaseInterface {
       acIdsPk?: number;
       loginid?: string;

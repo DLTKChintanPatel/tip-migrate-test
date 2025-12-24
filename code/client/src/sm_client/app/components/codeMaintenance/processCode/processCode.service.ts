@@ -1,9 +1,8 @@
-// LINT_TAG 3AD2510A6DEE811EA244CB14849DD81556D086BC5402DBCCC6F2ACB985C65071
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { ProcessCodeUpdateRequestDTO } from '../../../common/dataservice/dto/processCodeUpdateRequestDTO.model';
+import { ProcessCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

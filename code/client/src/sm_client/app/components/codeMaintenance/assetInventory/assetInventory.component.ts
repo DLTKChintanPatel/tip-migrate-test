@@ -1,18 +1,28 @@
-// LINT_TAG 8FB0CC792D6CA54859CC6ED9E7272D75D0F8D075CC4BDAAEF2A01E17EDEC5DA
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetInventoryService} from './assetInventory.service';
 import {AssetInventoryDomain} from './assetInventory.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 
 @Component({
 	selector: 'asset-inventory',
-    templateUrl: './assetInventory.html'
+    templateUrl: './assetInventory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        AssetNumberFindFormComponent
+    ]
 })
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{
@@ -21,20 +31,20 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(assetInventoryService: AssetInventoryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('assetInventory', angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('assetInventory', angularDataService, navigationService, assetInventoryDomain, tipSharedService, router);
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetInventoryService = assetInventoryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;     
+        this.navigationService = navigationService;     
         super.activate();
     }
 
@@ -45,6 +55,10 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    getCurrentStateName(): string {
+        return this.tipSharedService.stateInfoService.getCurrentState();
     }
 
     inputToolOption() {

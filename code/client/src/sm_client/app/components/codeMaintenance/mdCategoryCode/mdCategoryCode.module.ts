@@ -1,26 +1,28 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { MDCategoryCodeQueryModule } from './mdCategoryCodeQuery/mdCategoryCodeQuery.module';
-import { MDCategoryCodeListModule } from './mdCategoryCodeList/mdCategoryCodeList.module';
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+import { MdcategorycodequeryModule } from './mdCategoryCodeQuery/mdCategoryCodeQuery.module';
+import { MdcategorycodelistModule } from './mdCategoryCodeList/mdCategoryCodeList.module';
 import { MDCategoryCodeFormViewModule } from './mdCategoryCodeFormView/mdCategoryCodeFormView.module';
 import { MDCategoryCode }  from './mdCategoryCode.component';
-import { mdCategoryCodeState } from './mdCategoryCode.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        mdCategoryCodeState
-      ]
-    }),
-    MDCategoryCodeQueryModule,
-    MDCategoryCodeListModule,
-    MDCategoryCodeFormViewModule
-  ],
-  declarations: [ MDCategoryCode ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        MdcategorycodequeryModule, MdcategorycodelistModule,
+        MDCategoryCodeFormViewModule,
+        MDCategoryCode
+    ],
 })
 class MDCategoryCodeModule { }
 

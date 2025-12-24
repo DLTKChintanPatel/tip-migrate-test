@@ -1,11 +1,10 @@
-// LINT_TAG C896E61256600FA793F780F7B5BDEA9D438E8A131D784EAFF08DD8D97B62AF24
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { SpcPointDTO } from '../../../../common/dataservice/dto/spcPointDTO.model';
-import { SpcSubgroupDTO } from '../../../../common/dataservice/dto/spcSubgroupDTO.model';
+import { SpcPointDTO } from 'src/sm_client/app/common/dataservice/dto/spcPointDTO.model';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SpcPastResultsGroupEventTypes= "LANGUAGE_READY" | "UPDATE_LANG" | "SPC_PAST_RESULTS_RECORD_CHANGED";
 const AP = new WeakMap();
@@ -62,7 +61,7 @@ export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupE
     }
 
     dumpToLog () {
-        $log.info( 'spcPastResultsDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'spcPastResultsDomain ', AP.get( this ) );
     }   
 
     onBusinessUnitUpdated(userData: any) {

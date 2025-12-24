@@ -1,12 +1,12 @@
-// LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
+import { RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { DepartmentFindFormComponent } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { DepartmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { WorkOrderStepRelationService } from "./workOrderStepRelation.service"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
@@ -14,18 +14,23 @@ import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { Router, ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularSplitModule } from 'angular-split';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../../utils/objectUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
@@ -35,11 +40,25 @@ import NonconformanceService from '../../nonconformance/nonconformance.service';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
-
-
 @Component({
     selector: 'work-order-step-relation',
-    templateUrl: './workOrderStepRelation.html'
+    templateUrl: './workOrderStepRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,        GridComponent,
+        FormsModule,
+        GridModule,
+        AngularSplitModule,
+        RouterOutlet,
+        RouterLink,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent,
+        RouteCodeFindFormComponent,
+        WorkOrderFindFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
@@ -107,8 +126,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     stepsToCopy: any;
 
-
-
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
 
     @ViewChild('selectCopyStepsGrid') selectCopyStepsGridComponent: GridComponent;
@@ -142,9 +159,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService, 
-                  public nonconformanceService: NonconformanceService) {
-        super( 'workInstructionStepRelation', domain, tipSharedService );
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService,
+                  public nonconformanceService: NonconformanceService, protected router: Router, private activatedRoute: ActivatedRoute) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, router );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.deletedStepRelationList = [];
@@ -167,7 +184,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.setOpStepListGridData(this.domain.workInstructions.opListGridData, false);
             }
         } );
-
 
         // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.recordEdited || self.opRecordedEdited) {
@@ -193,7 +209,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         this.activate();
         this.domain.assignedSerialNumbers = [];
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
+        if (!this.router.url.includes("/workordersteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
@@ -560,7 +576,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.opStepListGridData = [];
         this.initOpStepListGridData = [];
         this.loadData(isFromNavigation);
-        
+
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -582,7 +598,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.screenIsViewOnly = true;
             }
         }
-       
+
         this.serialNumbersGridData = [];
         this.assignedSerialNumbersGridData = [];
         this.stepQuantity = this.domain.workInstructions.selectedWo.orderQty;
@@ -703,7 +719,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             // checkWordOrder will be replaced by serialize and non serialize condition
             response = false;
             this.setStepQuantityWarningMessage();
-        
+
             let row = this.workOrderStepGridComponent.getGridInstance().getSelectedRowsData();
             let fieldName = "stepQty";
             this.showWarningMessage(this.getVariMessage(this.warningMessage)).then(() => {
@@ -879,7 +895,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         dataGrid.selectRows([this.selectedStep], false);
                     }
                 }
-            });     
+            });
     }
 
     applyRequest() {
@@ -916,7 +932,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.workOrderRecord.workOrderRevision = -1;
             this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
                 .subscribe(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
@@ -1072,7 +1088,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
             if (self.opRecordedEdited) {
                 self.isAutoSaving = true;
-                self.saveStepRelation(e.selectedRowsData[0]);   
+                self.saveStepRelation(e.selectedRowsData[0]);
             } else {
                 self.updateSelectedData(e.selectedRowsData[0], self);
                 self.loadAssignedSerialNumbersForOperationStep();
@@ -1406,7 +1422,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
-    
     showFindFormEllipses(options: any): boolean {
         return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
     }
@@ -1631,7 +1646,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             element.showFindForm();
         });
     }
-    
 
     departmentFindFormGridClickOK(rows) {
         if (rows != null && rows.length > 0) {
@@ -1903,7 +1917,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
-        
 
         if (copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost != "T") {
             params.gSerialAssignPkList = this.assignSerialPkList;
@@ -1921,7 +1934,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.initWoStepsToCopy = this.originalSelectCopySteps;
         }
         params.workOrder.workOrderRevision = -1;
-
 
         this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {
             if (data.message) {
@@ -2314,8 +2326,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         showModal("#serialNumbersModal");
     }
 
-
-
     loadAssignedSerialNumbersForOperationStep() {
         this.hasDestroyedSerial = false;
         if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
@@ -2357,7 +2367,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
-       
+
         return gridConfig;
     }
 
@@ -2445,7 +2455,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         ];
         return columns;
     }
-
 
     /// Serial Number Completion modal functions
     showSerialNumberCompletionModal() {
@@ -2576,8 +2585,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     isCopyStepsDisabled() {
-        return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true 
-            || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus 
+        return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true
+            || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus
             && this.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || this.hasChangeEventParent();
     }
 

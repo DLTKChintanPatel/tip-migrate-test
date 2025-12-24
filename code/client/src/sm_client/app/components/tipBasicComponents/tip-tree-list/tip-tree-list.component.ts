@@ -9,10 +9,19 @@ import { Workbook } from 'exceljs';
 import { exportTreeList } from './tip-tree-list-excelExporter';
 import { saveAs } from 'file-saver';
 import { off, on } from 'devextreme/events';
+import { TipListCommonConfigComponent } from '../tip-list-common-config/tip-list-common-config.component';
+import { CommonModule } from '@angular/common';
+import { DxTreeListModule } from 'devextreme-angular/ui/tree-list';
 @Component({
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',
-  styleUrls: ['./tip-tree-list.component.scss']
+  styleUrls: ['./tip-tree-list.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxTreeListModule,
+    TipListCommonConfigComponent
+  ]
 })
 export class TipTreeListComponent implements OnInit {
 
@@ -157,8 +166,6 @@ export class TipTreeListComponent implements OnInit {
     }
     return false;
 }
-
-
 
 }
 

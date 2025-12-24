@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CmEngChngReqRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmEngChngReqRelListRequestDTO.model';
 import { CmEngChngReqRelSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmEngChngReqRelSaveDeleteRequestDTO.model';
 import { CmTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanListRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

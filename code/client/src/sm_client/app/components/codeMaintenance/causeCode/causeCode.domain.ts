@@ -1,9 +1,9 @@
-// LINT_TAG 7065A1D8C2BE7B44A65E99DCDDCC395BA708C6133062A7D38C846A2999AC4421
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type CauseCodeDomainEventTypes = 'RECORD_CHANGED' 
     | 'DELETE_DATA' 
@@ -22,7 +22,7 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
         usingChildren : boolean;
         preventClosureIfUsed: string;
         [key: string]: any;
-    }
+    };
     recordEdited : boolean;
     newRecord : boolean;
     saveDataDisable : boolean;

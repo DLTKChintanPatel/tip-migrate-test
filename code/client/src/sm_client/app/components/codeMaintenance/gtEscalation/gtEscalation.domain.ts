@@ -6,6 +6,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GtEscalationDomainEventTypes = DomainEventTypes;
 
@@ -33,7 +34,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtEscalation476';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.gtescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/gtescalation", "RESULT");
         this.dateFields = ['escCalibDate', 'escTransDate'];
         this.clear();
     }

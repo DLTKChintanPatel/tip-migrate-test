@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtEscalationDomain} from './gtEscalation.domain';
 import { GtEscalationService } from './gtEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,10 +9,17 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'gt-escalation',
-    templateUrl: './gtEscalation.html'
+    templateUrl: './gtEscalation.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class GtEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
@@ -20,8 +28,8 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor( angularDataService: AngularDataService, gtEscalationDomain: GtEscalationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalation", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtEscalation", angularDataService, navigationService, gtEscalationDomain, tipSharedService, router);
         this.domain = gtEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -36,4 +44,4 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

@@ -1,12 +1,13 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
 import { OpenWOWaitingOperationRoutingRecordResponseDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordResponseDTO.model';
 import { RouteCodeTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateResponseDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipOperationUpdateFormService } from './tipOperationUpdateForm.service';
-import $log from 'hlog';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
@@ -14,7 +15,13 @@ import {Enums} from '../enums-angular';
 
 @Component({
   selector: 'tip-operation-update-form',
-  templateUrl: './tipOperationUpdateForm.html'
+  templateUrl: './tipOperationUpdateForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
@@ -127,14 +134,14 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       };
       gridConfig.height = 300;
       gridConfig.onEditingStart = ( e ) => {
-          $log.info( 'onEditingStart', e );
+          // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
           e.cancel = true;
           if ( e.data.updated == "F" || e.data.updated == false ) {
               e.cancel = false;
           }
       };
       gridConfig.onRowClick = ( e ) => {
-          $log.info( 'onRowClick', e );
+          // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
       };
       gridConfig.stateStoring = this.openWorkOrderGridHelper.initGridStateStoring();
       gridConfig.toolbar = this.openWorkOrderGridHelper.getToolBarConfig(gridConfig.columns);
@@ -295,14 +302,14 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
     };
     gridConfig.height = 300;
     gridConfig.onEditingStart = ( e ) => {
-        $log.info( 'onEditingStart', e );
+        // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
         e.cancel = true;
         if ( e.data.updated == "F" || e.data.updated == false ) {
             e.cancel = false;
         }
     };
     gridConfig.onRowClick = ( e ) => {
-        $log.info( 'onRowClick', e );
+        // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
     };
     gridConfig.stateStoring = this.routeCodeTemplateGridHelper.initGridStateStoring();
     gridConfig.toolbar = this.routeCodeTemplateGridHelper.getToolBarConfig(gridConfig.columns);

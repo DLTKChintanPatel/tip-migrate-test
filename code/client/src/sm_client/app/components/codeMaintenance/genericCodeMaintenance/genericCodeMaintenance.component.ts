@@ -1,5 +1,8 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
@@ -7,7 +10,12 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 
 @Component({
 	selector: 'tip-code-maintenance',
-	templateUrl: './genericCodeMaintenance.html'
+	templateUrl: './genericCodeMaintenance.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() titleLabel: string;
@@ -16,8 +24,8 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
 	@Input() lang: Map<string, string>;
     @Input() ignoreAccessCheck: boolean = false;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, public tipSharedService: TipSharedService) {
-        super("genericFormView", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, router: Router) {
+        super("genericFormView", angularDataService, navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

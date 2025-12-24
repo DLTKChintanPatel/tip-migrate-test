@@ -1,15 +1,17 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import { UIRouter } from '@uirouter/angular';
 import { RecordLockDomain } from './recordLock.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class RecordLockCommonController extends BaseComponentController {
     domain: RecordLockDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
-        recordLockDomain: RecordLockDomain, tipSharedService: TipSharedService) {
-            super(name, angularDataService, uiRouter, recordLockDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
+        recordLockDomain: RecordLockDomain, tipSharedService: TipSharedService, router: Router) {
+            super(name, angularDataService, navigationService, recordLockDomain, tipSharedService, router);
             this.domain = recordLockDomain;
     }
 

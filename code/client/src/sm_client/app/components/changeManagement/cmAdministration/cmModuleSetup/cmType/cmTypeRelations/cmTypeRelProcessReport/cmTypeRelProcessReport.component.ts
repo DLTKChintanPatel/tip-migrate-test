@@ -1,8 +1,8 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeRelProcessReportService } from './cmTypeRelProcessReport.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -20,10 +20,17 @@ import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTyp
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmProcessReportListResponseDTO.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'cm-type-rel-process-report',
-    templateUrl: './cmTypeRelProcessReport.html'
+    templateUrl: './cmTypeRelProcessReport.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeRptTypeRel, CmTypeDomain, CmTypeRelProcessReportService> {
@@ -43,8 +50,8 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
     processReportList: string[];
     @ViewChild("cmTypeRelProcessReportGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: CmTypeRelProcessReportService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelProcessReport", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public relationService: CmTypeRelProcessReportService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeRelProcessReport", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -158,10 +165,10 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'cmRptType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.cmRptType = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -275,11 +282,11 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

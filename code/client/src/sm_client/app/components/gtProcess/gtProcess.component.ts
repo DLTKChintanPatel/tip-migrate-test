@@ -1,8 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../services/navigation.service';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
@@ -16,23 +18,34 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { NotificationService } from '../../common/notification/notification.service';
 import { objectIsEmpty } from '../../utils/objectUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-process',
-    templateUrl: './gtProcess.html'
-  })
+    templateUrl: './gtProcess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        TipEmailReportComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcess", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+    constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService, router: Router) {
+        super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
         this.domain = gtProcessDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
@@ -50,7 +63,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
         this.domain.tipEmailReportComponent = this.tipEmailReportComponent;
     }
 
-    // Navigation handler (REQUIRED for tip-nav-bar onNavigation event) 
+    // Navigation handler (REQUIRED for tip-nav-bar onNavigation event)
     navigateGtRecord(event: TipNavigationEvent): void {
         this.selectGtGridRow(event);
     }
@@ -69,9 +82,9 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
         }
     }
 
-    // Navigation button visibility (REQUIRED for tip-nav-bar *ngIf) 
+    // Navigation button visibility (REQUIRED for tip-nav-bar *ngIf)
     areNavigationButtonsHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtprocess.gtprocesslist';
+        return this.tipSharedService.stateInfoService.getCurrentState() == '/app/gtprocess/gtprocesslist';
     }
 
     // Update existing method or add if missing
@@ -98,7 +111,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
         return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow.inspStatus != 'W' && !this.domain.viewOnlyUser;
     }
 
-   
+
     isEditingRecord(): boolean {
         return this.domain.recordEdited || false;
     }

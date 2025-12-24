@@ -1,25 +1,27 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 
-import { ipTypeParamsCodeUsageState } from './ipTypeParamsCodeUsage.state';
-import { IpTypeParamsCodeUsage } from './iptypeParamsCodeUsage.component';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        ipTypeParamsCodeUsageState
-      ]
-    }),
-  ],
-  declarations: [IpTypeParamsCodeUsage]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class IpTypeParamsCodeUsageModule { }
-
-export { IpTypeParamsCodeUsageModule };
+export class IptypeparamscodeusageModule {}

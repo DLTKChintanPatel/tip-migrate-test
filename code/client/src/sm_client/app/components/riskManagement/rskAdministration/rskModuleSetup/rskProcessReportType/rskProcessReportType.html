@@ -33,31 +33,31 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_list" class="inner_tab wrap-label" uiSref="app.rskprocessreporttype.rskprocessreporttypelist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_list" class="inner_tab wrap-label" [routerLink]="['/app/rskprocessreporttype/rskprocessreporttypelist']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_general" class="inner_tab wrap-label" uiSref="app.rskprocessreporttype.rskprocessreporttypegeneral" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_general" class="inner_tab wrap-label" [routerLink]="['/app/rskprocessreporttype/rskprocessreporttypegeneral']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].GENERAL}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_introduction" class="inner_tab wrap-label" uiSref="app.rskprocessreporttype.rskprocessreporttypeintroduction" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_introduction" class="inner_tab wrap-label" [routerLink]="['/app/rskprocessreporttype/rskprocessreporttypeintroduction']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].INTRODUCTION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" uiSref="app.rskprocessreporttype.rskprocessreporttypebodyandclosing" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" [routerLink]="['/app/rskprocessreporttype/rskprocessreporttypebodyandclosing']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].BODY_AND_CLOSING}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

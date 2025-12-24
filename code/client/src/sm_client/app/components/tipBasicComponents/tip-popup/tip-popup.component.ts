@@ -1,9 +1,11 @@
 import { Component, OnInit, Input, AfterViewInit, ViewChild, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPopupService } from './tip-popup.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, TIP_POPUP_IDS} from 'src/sm_client/app/components/common/enums-angular';
 import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
@@ -22,7 +24,7 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/fin
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
 import { JobCodeFindFormComponent } from '../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
@@ -30,16 +32,36 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
 import { WorkCenterListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model';
 import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
-import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
-import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 import { ExtendedNonconform, NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipPopupUiElements } from '../tip-popup-ui-elements/tip-popup-ui-elements.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'tip-popup',
-    templateUrl: './tip-popup.html'
-})
+    templateUrl: './tip-popup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        WorkCenterFindFormComponent,
+        FactoryFindFormComponent,
+        DefectCodeFindFormComponent,
+        CauseCodeFindFormComponent,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipPopupUiElements,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule
+    ],})
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() moduleType: any;
@@ -649,7 +671,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     validatePopupDataBeforeSaving(): Promise<boolean> {
-        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.nctypesetup.nctypesetuppopup") {
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "/app/nctypesetup/nctypesetuppopup") {
             return Promise.resolve(true);
         }
 

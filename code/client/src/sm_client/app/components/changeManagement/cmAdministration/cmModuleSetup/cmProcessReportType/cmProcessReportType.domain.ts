@@ -1,9 +1,10 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
-import {CmProcessReport} from "../../../../../common/dataservice/domain/cmProcessReport.model";
+import {CmProcessReport} from "src/sm_client/app/common/dataservice/domain/cmProcessReport.model";
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 export type CmProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;

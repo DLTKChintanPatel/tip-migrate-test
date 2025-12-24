@@ -1,27 +1,35 @@
-// LINT_TAG 3FC9ABCDFA4C40C5F3F4DBA1BA1C268DDC5D72A4CF9E9E9173817A1C268E046F
 'use strict';
-import $log from 'hlog';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupIntegrationTypeService } from './ncTypeSetupIntegrationType.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-integration-type',
-	templateUrl: './ncTypeSetupIntegrationType.html'
+	templateUrl: './ncTypeSetupIntegrationType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],    
   })
 export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupIntegrationType", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
+        super("ncTypeSetupIntegrationType", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -59,12 +67,12 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -77,7 +85,7 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

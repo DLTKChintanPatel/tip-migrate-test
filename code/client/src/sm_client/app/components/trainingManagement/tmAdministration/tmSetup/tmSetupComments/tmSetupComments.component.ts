@@ -1,6 +1,9 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
@@ -12,6 +15,13 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 @Component({
     selector: 'tm-setup-comments',
     templateUrl: './tmSetupComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule
+    ],    
 })
 
 export class TmSetupComments extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -23,8 +33,8 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     @ViewChild("setupMemoContainer") setupMemoContainerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForTmParams") attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;
 
-    constructor(tmSetupCommentsService: TmSetupCommentsService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super('tmSetupComments', tmSetupDomain, tipSharedService);
+    constructor(tmSetupCommentsService: TmSetupCommentsService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmSetupComments', tmSetupDomain, tipSharedService, router);
     
         this.tmSetupCommentsService = tmSetupCommentsService;
         this.domain = tmSetupDomain;
@@ -133,12 +143,12 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                //, TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged && this.checkGoingIsTotallyNewState(transitionInfo) ) {
                         this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -150,7 +160,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                             let goingToStateParams = transitionInfo.goingToStateParams;
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                                this.navigate([goingToState],  goingToStateParams);
                             });
                             return false;
                         }
@@ -158,14 +168,14 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 }
 
                 break;
-            case "tip:download":
+            case "tip: download":
                 doLogout = false;
                 break;
             case "unloadHandler":
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                //, TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 super.cleanup();
                 break;
         }

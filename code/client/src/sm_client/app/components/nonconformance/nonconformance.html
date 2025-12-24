@@ -3,11 +3,11 @@
     <div class="page-bar" *ngIf="!domain.isShopFloorNc">
         <ul class="page-breadcrumb">
             <li>
-                <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+                <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
                 <i class="fa fa-circle"></i>
             </li>
             <li>
-                <a uiSref="app.nonconformance.ncidentification">{{vari[0].NONCONFORMANCE}}</a>
+                <a [routerLink]="['/app/nonconformance/ncidentification']">{{vari[0].NONCONFORMANCE}}</a>
             </li>
         </ul>
     </div>
@@ -123,67 +123,67 @@
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ncList" role="presentation" uiSrefActive="active" style="max-width:6em">
-                <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncList')"
+            <li id="ncList" routerLinkActive="active" role="presentation" style="max-width:6em">
+                <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncList')]"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="ncIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="tab_2" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncIdentification')"
+            <li id="ncIdentification" routerLinkActive="active" role="presentation" style="max-width:12em">
+                <a id="tab_2" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncIdentification')]"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
-            <li id="ncDiscrepancy" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="canViewDiscrepancy()">
-                <a id="tab_3" attr.title="{{vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncDiscrepancy')"
+            <li id="ncDiscrepancy" routerLinkActive="active" role="presentation" style="max-width:12em" *ngIf="canViewDiscrepancy()">
+                <a id="tab_3" attr.title="{{vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDiscrepancy')]"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].DISCREPANCY}}
                 </a>
             </li>
-            <li id="ncCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em" 
+            <li id="ncCauseCorrectiveAction" routerLinkActive="active" role="presentation" routerLinkActive="active" style="max-width:19em" 
                 *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && !isMoveWcaToCls()">
-                <a id="tab_4" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncCauseCorrectiveAction')"
+                <a id="tab_4" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncCauseCorrectiveAction')]"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
                     {{vari[0].CAUSE_CORRECTIVE_ACTION}}
                 </a>
             </li>
-            <li id="ncDisposition" role="presentation" uiSrefActive="active" [hidden]="domain.ncDispositionHidden" style="max-width:11em" 
+            <li id="ncDisposition" routerLinkActive="active" role="presentation" [hidden]="domain.ncDispositionHidden" style="max-width:11em" 
                 *ngIf="getMenuAccessMatch('NCtsDisposition349') != 'N'">
-                <a id="tab_5" attr.title="{{vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncDisposition')"
+                <a id="tab_5" attr.title="{{vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDisposition')]"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncDisposition')}">
                     {{vari[0].DISPOSITION}}
                 </a>
             </li>
-            <li id="ncApprovals" role="presentation" uiSrefActive="active"  style="max-width:19em" 
+            <li id="ncApprovals" routerLinkActive="active" role="presentation" style="max-width:19em" 
                 *ngIf="getMenuAccessMatch('NCtsApprovals349') != 'N'">
-                <a id="tab_6" attr.title="{{vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncApprovals')"
+                <a id="tab_6" attr.title="{{vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncApprovals')]"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncApprovals')}">
                     {{vari[0].NC_APPROVALS}}
                 </a>
             </li>
-            <li id="ncCauseCorrectiveAction_" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && isMoveWcaToCls()">
-                <a id="tab_9" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncCauseCorrectiveAction')"
+            <li id="ncCauseCorrectiveAction_" routerLinkActive="active" role="presentation" style="max-width:19em" *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && isMoveWcaToCls()">
+                <a id="tab_9" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncCauseCorrectiveAction')]"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
                     {{vari[0].CAUSE_CORRECTIVE_ACTION}}
                 </a>
             </li>
-            <li id="ncClosure" role="presentation" uiSrefActive="active" style="max-width:8em" 
+            <li id="ncClosure" routerLinkActive="active" role="presentation" style="max-width:8em" 
                 *ngIf="getMenuAccessMatch('NCtsClosure349') != 'N'">
-                <a id="tab_7" attr.title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncClosure')"
+                <a id="tab_7" attr.title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncClosure')]"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncClosure')}">
                     {{vari[0].CLOSURE}}
                 </a>
             </li>
-            <li id="ncActionHistory" role="presentation" uiSrefActive="active" style="max-width:12em" 
+            <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em" 
                 [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'" [hidden]="(userData.suppliers.length > 0)">
-                <a id="tab_8" attr.title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncActionHistory')"
+                <a id="tab_8" attr.title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncActionHistory')]"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 
     <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">

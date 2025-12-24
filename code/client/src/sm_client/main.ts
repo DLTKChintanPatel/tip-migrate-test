@@ -1,11 +1,13 @@
 'use strict';
 
-import {platformBrowserDynamic} from '@angular/platform-browser-dynamic';
-import {AppNgModule} from './app/app.module';
-import config from 'devextreme/core/config'; 
-import { licenseKey } from './devextreme-license'; 
+import { bootstrapApplication } from '@angular/platform-browser';
+import AppComponent from './app/app.component';
+import { appConfig } from './app/app.config';
+import config from 'devextreme/core/config';
+import { licenseKey } from './devextreme-license';
  
 config({ licenseKey });
 
-platformBrowserDynamic().bootstrapModule(AppNgModule);
+bootstrapApplication(AppComponent, appConfig)
+  .catch(err => console.error('Application bootstrap failed:', err));
 

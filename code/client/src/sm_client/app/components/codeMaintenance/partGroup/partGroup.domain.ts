@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupDomainEventTypes = DomainEventTypes | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA';
 
@@ -44,22 +44,22 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmPartGroup953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.partgroup", "PART_GROUP");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/partgroup", "PART_GROUP");
         let additionalTab = {
             "name":   "clauseIdRelation",
-            "url":    "app.codemaintenance.partgroup.partgroupclausecoderelation",
+            "url":    "/app/codemaintenance/partgroup/partgroupclausecoderelation",
             "title":  "CLAUSE_ID_RELATION"
         };
         this.tabInfoList.push(additionalTab);
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+    onBusinessUnitUpdated(queryData: any) {
+        this.businessUnit = queryData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    shouldClear(queryData: any): boolean {
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -138,10 +138,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId,
-            "businessUnit": userData.businessUnit
+            "whoModified": queryData.loginId,
+            "businessUnit": queryData.businessUnit
         };
     }
 

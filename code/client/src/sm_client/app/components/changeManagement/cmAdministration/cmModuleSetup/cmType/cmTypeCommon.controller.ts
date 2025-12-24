@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,8 +15,8 @@ export class CmTypeCommonController extends BaseComponentController {
     cmTypeService: CmTypeService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, cmTypeDomain, tipSharedService);
+    constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, cmTypeDomain, tipSharedService, router);
         this.domain = cmTypeDomain;
         this.cmTypeService = cmTypeService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -66,11 +66,11 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypeactivation');
+        this.navigate(['/app/cmtype/cmtypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypelist');
+        this.navigate(['/app/cmtype/cmtypelist']);
     }
     
     focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string): void {
@@ -91,18 +91,18 @@ export class CmTypeCommonController extends BaseComponentController {
         if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "cmTypeUiConfig") {
             shouldPreventStateChange = this.domain.recordEdited;
         } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmtypeintegration.cmtypeintegrationintegration', 'app.cmtype.cmtypeintegration.cmtypemoduleintegration', 'app.cmtype.cmtypevalidation', 'app.cmtype.cmtypevoidrevisionreassign', 'app.cmtype.cmtypecomments' ];
+            let allowedState = [ '/app/cmtype/cmtypeactivation', '/app/cmtype/cmtypeintegration/cmtypeintegrationintegration', '/app/cmtype/cmtypeintegration/cmtypemoduleintegration', '/app/cmtype/cmtypevalidation', '/app/cmtype/cmtypevoidrevisionreassign', '/app/cmtype/cmtypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
         }
         return shouldPreventStateChange;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

@@ -1,14 +1,14 @@
-// LINT_TAG 42EAC7F6CA8952C6558DABFEC74736C1AE50A0E29A2D1E2A3C107E3E11AFFAE5
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProgramToNotificationRelationDomainEventTypes = DomainEventTypes | 'PROGRAM_CODE_CHANGED';
 
@@ -36,7 +36,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmGtProgramToLogin476';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.programtonotificationrelation", "PROGRAMME_TO_NOTIFICATION_GROUP_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/programtonotificationrelation", "PROGRAMME_TO_NOTIFICATION_GROUP_RELATION");
         this.clear();
     }
 

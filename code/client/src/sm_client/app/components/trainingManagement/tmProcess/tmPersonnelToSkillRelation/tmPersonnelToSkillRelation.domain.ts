@@ -1,10 +1,11 @@
 import { Injectable } from "@angular/core";
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
 import { PaginatedGridDomain } from '../../../tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
 
@@ -56,7 +57,7 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     setUserData(userData: any) {
         this.userData = userData;
     }
-        
+
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }

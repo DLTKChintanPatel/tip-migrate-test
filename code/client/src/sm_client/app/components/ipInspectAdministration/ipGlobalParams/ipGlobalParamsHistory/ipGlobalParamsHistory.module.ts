@@ -1,26 +1,27 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
-import { ipGlobalParamsHistoryState } from "./ipGlobalParamsHistory.state";
+// MIGRATION: UI-Router removed
 
+import { NgModule  } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       GridModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsHistoryState    
-        ]
-    })
+        CommonModule,
+        FormsModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [IpGlobalParamsHistory]
-   
 })
-class IpGlobalParamsHistoryModule {};
-
-export { IpGlobalParamsHistoryModule };
+export class IpglobalparamshistoryModule {}

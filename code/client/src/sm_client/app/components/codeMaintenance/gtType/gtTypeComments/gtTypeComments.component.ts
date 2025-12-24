@@ -1,10 +1,12 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeCommentsService } from './gtTypeComments.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -12,8 +14,14 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-comments',
-    templateUrl: './gtTypeComments.html'
-  })
+    templateUrl: './gtTypeComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],  })
 export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
@@ -24,10 +32,8 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
     @ViewChild("gtTypeCommentsAttachment") gtTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeCommentsService: GtTypeCommentsService, gtTypeService: GtTypeService) {
-		super("gtTypeComments", domain, tipSharedService, gtTypeService);
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, private gtTypeCommentsService: GtTypeCommentsService, gtTypeService: GtTypeService, router: Router) {
+		super("gtTypeComments", domain, tipSharedService, gtTypeService, router);
 			this.angularDataService = tipSharedService.angularDataService;
 			this.hasSavedAttachmentBars = false;
 		}
@@ -125,7 +131,6 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
         this.dataModified();
     }
 
-
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
@@ -143,11 +148,11 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -157,7 +162,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         return false;
                     }
@@ -167,4 +172,4 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
         }
         return true;
     }
-}
+}// Missing CommonModule export

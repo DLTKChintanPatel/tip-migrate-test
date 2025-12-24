@@ -1,25 +1,35 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { SfeTestInspectListService } from './sfeTestInspectList.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-list',
-    templateUrl: './sfeTestInspectList.html'
+    templateUrl: './sfeTestInspectList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipInfoDrilldownComponent
+    ]
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	sfeTestInspectionGridContainer: string;
@@ -47,10 +57,9 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-		tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService ) {
+    constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService, router: Router) {
 
-	super("sfeTestInspectList", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService);
+	super("sfeTestInspectList", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopFloorExecutiondomain;
     }
 	ngOnInit(): void {
@@ -65,7 +74,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.results = null;
         this.disabledMessage = null;
         this.operationSetup();
-
 
 		if (!this.vari) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
@@ -129,7 +137,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
+                this.navigate(['/app/shopfloorexecution/sfeinstructions'], {});
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
@@ -180,7 +188,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     return (data.testInspectList.length > 1);
                 });
         } else {
-            this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
+            this.navigate(['/app/shopfloorexecution/sfeinstructions'], {});
             return Promise.resolve();
         }
     }
@@ -203,7 +211,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     createTestInspect(): void {
         let parms = {};
-        this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
+        this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate'], { "data": parms });
     }
 
     checkClockOn(): Promise<void> {

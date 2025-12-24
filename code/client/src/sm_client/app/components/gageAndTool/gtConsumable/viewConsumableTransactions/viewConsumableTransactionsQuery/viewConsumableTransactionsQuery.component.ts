@@ -1,32 +1,48 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
 import {ViewConsumableTransactionsDomain} from '../viewConsumableTransactions.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtInventoryTransListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryTransListRequestDTO.model';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { ConsumableInventoryFindFormComponent } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ConsumableInventoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'view-consumable-transactions-query',
-	templateUrl: './viewConsumableTransactionsQuery.html'
-  })
+	templateUrl: './viewConsumableTransactionsQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDateFieldModule,
+        GenericCodeMaintenanceQueryComponent,
+        TipDateFieldComponent,
+        WorkOrderFindFormComponent,
+        ConsumableInventoryFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindForm : WorkOrderFindFormComponent;
@@ -34,14 +50,14 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
 
     workOrderMRUValues: string[];
     constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, angularDataService: AngularDataService, 
-        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsQuery", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewConsumableTransactionsQuery", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService, router);
         
         this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;
         this.angularDataService = angularDataService;
         this.domain = viewConsumableTransactionsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

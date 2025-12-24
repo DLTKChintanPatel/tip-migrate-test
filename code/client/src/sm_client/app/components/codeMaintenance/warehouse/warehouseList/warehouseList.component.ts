@@ -1,30 +1,37 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseListService } from "./warehouseList.service";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
 
 @Component({
     selector: 'warehouse-list',
     templateUrl: './warehouseList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
-
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {
     warehouseListService: WarehouseListService;
     angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridData: GWarehouse[];
@@ -36,13 +43,13 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(warehouseListService: WarehouseListService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouseList", angularDataService, uiRouter, warehouseDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("warehouseList", angularDataService, navigationService, warehouseDomain, tipSharedService, router);
         this.warehouseListService = warehouseListService;
         this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_LIST_GRID_CONTAINER;
@@ -111,7 +118,6 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {

@@ -1,7 +1,5 @@
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
-
-
 export interface FindFormSerialAssignRequestDTO extends BaseRequestDTO {
      internalSn?: string;
      partNumber?: string;

@@ -1,10 +1,9 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-import { GtConsumablesSaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { GtConsumablesSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

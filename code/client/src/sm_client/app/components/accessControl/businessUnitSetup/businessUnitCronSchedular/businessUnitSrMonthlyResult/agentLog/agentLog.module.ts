@@ -1,26 +1,30 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { AgentLogComponent } from "./agentLog.component";
-import { agentLogState } from "./agentLog.state";
-
-
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                agentLogState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
-    declarations: [ AgentLogComponent ],
-
+    declarations: [
+    ],
 })
 
 export class AgentLogModule {};

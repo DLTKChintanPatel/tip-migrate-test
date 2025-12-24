@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
@@ -262,8 +262,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                         "cssStyleParent":       {'margin-top': '10px'},
                         "maxlength":            30,
                         "isCapitalized":        true,
-                    },
-                ]
+                    }]
             },
             {
                 "id":                   "discrepantCharacteristic",
@@ -298,8 +297,7 @@ export const caDiscrepancyPopup1: TipPopupUiElement = {
                 "cssStyleLabel":        {'text-align': 'left'},
                 "cssStyle":             {'width': '100%'},
                 "height":               "150px",
-            },
-        ];
+            }];
 
         this.elements = elementList;
     }

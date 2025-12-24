@@ -1,8 +1,8 @@
 import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import DataSource from "devextreme/data/data_source";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GtCategoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model";
 import { GtMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model";
@@ -14,7 +14,7 @@ import { GtToolClass } from "src/sm_client/app/common/dataservice/domain/gtToolC
 import { GtToolClassResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolClassResponseDTO.model";
 import { GtStatus } from "src/sm_client/app/common/dataservice/domain/gtStatus.model";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { GtTransRecordDTO } from "src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model";
 import { GtTstStationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model";
@@ -23,10 +23,11 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
 import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED" | "RECORD_REFRESHED";
 
-type modifiedProperties = "dateModified" | "lastActivityDate" | "lastCalDate" | "calDueDate" | "purchaseDate" | "contractAuthDate" | "contractPostDate" 
+type modifiedProperties = "dateModified" | "lastActivityDate" | "lastCalDate" | "calDueDate" | "purchaseDate" | "contractAuthDate" | "contractPostDate"
     | "invDate" | "invRefDocDate" | "invPostDate" | "dateService" | "dueDate" | "freqChangeDate" | "recalcCalStatusDate" | "pmDueDate"
     | "statusCodeDate" | "delinqNoticeDate" | "escCalibDate" | "escTransDate" | "dateConfirmed";
 
@@ -147,14 +148,14 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     initiateQuery: boolean = false;
 
     constructor() {
-        super();   
-        this.initialize(); 
+        super();
+        this.initialize();
     }
 
     getKeyName(): string {
         return this.KEY_NAME;
     }
-    
+
     onBusinessUnitUpdated(userData: any) {
         this.setUserData(userData)
     }
@@ -162,7 +163,7 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     setUserData(userData: any) {
         this.userData = userData;
     }
-        
+
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }

@@ -1,24 +1,29 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from '@uirouter/angular';
-import { DataSegmentQuery } from "./dataSegmentQuery.component";
-import { dataSegmentQueryState } from "./dataSegmentQuery.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
-import { FormsModule } from "@angular/forms";
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [ dataSegmentQueryState ]
-        }),
+        TipTrimSpaceModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ DataSegmentQuery ],
-    
 })
-
-export class DataSegmentQueryModule { };
+export class DatasegmentqueryModule {}

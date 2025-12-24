@@ -1,17 +1,29 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import {Component, OnDestroy, OnInit} from '@angular/core';
+import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminService} from './supplierCommAdmin.service';
 import {SupplierCommAdminDomain} from './supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.controller";
-import {SupplierCommunicationSaveRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
-import {SupplierCommunicationDuplicateCheckRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
+import {SupplierCommunicationSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
+import {SupplierCommunicationDuplicateCheckRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'supplier-comm-admin',
-    templateUrl: './supplierCommAdmin.html'
+    templateUrl: './supplierCommAdmin.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        RouterModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;
@@ -19,8 +31,8 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
     tipSharedService: TipSharedService;
 
     constructor(supplierCommAdminService: SupplierCommAdminService, supplierCommAdminDomain: SupplierCommAdminDomain,
-                tipSharedService: TipSharedService) {
-        super("supplierCommAdmin", supplierCommAdminDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("supplierCommAdmin", supplierCommAdminDomain, tipSharedService, router);
 
         this.domain = supplierCommAdminDomain;
         this.userData = this.angularDataService.getUser().getUserData();

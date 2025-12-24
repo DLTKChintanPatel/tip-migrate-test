@@ -1,15 +1,21 @@
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupValidationService } from './tmSetupValidation.service';
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'tm-setup-validation',
     templateUrl: './tmSetupValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmSetupValidation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupValidationService: TmSetupValidationService;
@@ -18,8 +24,8 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     testInfoTypes: string[];
     vari: any;
     warningMessage: any;
-    constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-    super('tmSetupValidation', tmSetupDomain, tipSharedService);
+    constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+    super('tmSetupValidation', tmSetupDomain, tipSharedService, router);
 
         this.tmSetupValidationService = tmSetupValidationService;
         this.domain = tmSetupDomain;
@@ -38,7 +44,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
         
         // Subscribe to record change events to ensure UI updates
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
-            $log.info("Validation tab received RECORD_CHANGED_OR_SAVED_OR_CANCELED event");
+            // TODO: Fix hlog usage - $log.info("Validation tab received RECORD_CHANGED_OR_SAVED_OR_CANCELED event");
             // No need to do anything special, just ensure the component renders with current data
         });
     }
@@ -47,11 +53,11 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     }
 
     cleanup(eventType, transitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

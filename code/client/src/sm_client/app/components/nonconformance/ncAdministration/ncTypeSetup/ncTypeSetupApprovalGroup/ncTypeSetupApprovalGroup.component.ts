@@ -1,10 +1,11 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { Router } from '@angular/router';import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcTypeSetupApprovalGroupService } from './ncTypeSetupApprovalGroup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
@@ -19,13 +20,24 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import DataSource from "devextreme/data/data_source";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'nc-type-setup-approval',
-    templateUrl: './ncTypeSetupApprovalGroup.html'
+    templateUrl: './ncTypeSetupApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        DxTextBoxModule,
+        TipTrueFalseValueDirective
+    ]
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcApprovals, NcTypeSetupDomain, NcTypeSetupApprovalGroupService> {
@@ -59,8 +71,8 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     mapSource: DataSource;
 
     constructor(relationService: NcTypeSetupApprovalGroupService, nctypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupApprovalGroup", ncTypeSetupService, nctypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupApprovalGroup", ncTypeSetupService, nctypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = nctypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -231,7 +243,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType != 'filterRow' ) {
                 if ( e.dataField == 'disposition' ) {
                     e.editorElement.classList.add("uppercase");
@@ -280,7 +292,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
     columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
+            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isEdited = "T";
             this.selectedRelation = e.row.data;
@@ -384,7 +396,6 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         setTimeout(()=> {
             this.domain.relationDataEdited = false;
         }, 1000);
-        
 
     }
 
@@ -532,7 +543,6 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
             }
         }
     }
-    
 
     approvalGroupClickOk(apprGroup) {
         if (apprGroup) {
@@ -559,12 +569,12 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -577,7 +587,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

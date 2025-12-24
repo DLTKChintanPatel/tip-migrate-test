@@ -1,6 +1,9 @@
 import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { DxDataGridComponent } from 'devextreme-angular';
@@ -9,40 +12,73 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
+import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
 
+/**
+ * BUG FIX: Part Number Quick Find - Numeric validation error on first character entry
+ *
+ * ISSUE: When changing from "Sequence Number" (numeric field) to "Part Number" (text field)
+ * in Quick Find, typing the first character (e.g., 'f') would trigger error:
+ * "Numeric field has an invalid numeric format"
+
+ * FIX: Added elementType to TipQaUiState interface so ngDoCheck properly detects when
+ * elementType changes and triggers DOM re-rendering via markForCheck().
+ */
 interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
+    elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
 }
 
 @Component({
   selector: 'tip-qa-ui',
   templateUrl: './tip-qa-ui.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipQaUiCheckBoxComponent
+    ]
 })
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
     name: string;
-    uniqueGroups: string[]; 
-    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    uniqueGroups: string[];
+    groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
     vari: Array<Map<string, string>>
-    
+
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
     private changeTimeout: any;
+    // BUG FIX: Initialize elementType in previousState to enable change detection
     private previousState: TipQaUiState = {
         elementValue: null,
         readOnlyState: null,
-        attachmentLen: null
+        attachmentLen: null,
+        elementType: null  // BUG FIX: Track elementType changes
     };
-    
+
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
         this.vari = angularDataService.returnLanguage();
@@ -85,12 +121,12 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     private getElementCurrentValue(): any {
         if (!this.element) return null;
-        
+
         // Check the actual bound value in dataSource
         if (this.element.dataSource && this.element.bindValue) {
             return this.element.dataSource[this.element.bindValue];
         }
-        
+
         // Fallback to other possible value properties
         return this.element.defaultValue || this.element.inputBindValue || null;
     }
@@ -125,7 +161,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     getElementTypesWithTextArea(): string[] {
@@ -141,19 +177,19 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             if (quillInstane.options && quillInstane.options.modules && quillInstane.options.modules.keyboard) {
                 quillInstane.options.modules.keyboard.delay = 0;
             }
-            
-            // Reduce history overhead during typing  
+
+            // Reduce history overhead during typing
             if (quillInstane.history) {
                 quillInstane.history.delay = 1000;
                 quillInstane.history.maxStack = 50;
             }
-            
+
             // Disable spell checking to reduce overhead
             const container = quillInstane.container;
             if (container) {
                 container.setAttribute('spellcheck', 'false');
             }
-            
+
             // Use debounced change detection to reduce excessive calls
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
@@ -172,11 +208,13 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return isNullOrUndefined(field);
     }
 
+    // BUG FIX: Include elementType in current state snapshot for change detection
     private getCurrentState(): TipQaUiState {
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            elementType: this.element?.elementType  // BUG FIX: Capture elementType for comparison
         };
     }
 
@@ -184,9 +222,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         this.previousState = this.getCurrentState();
     }
 
+    // BUG FIX: Compare elementType to detect when field type changes (e.g., QBinputNumber -> QBinputUpper)
     private hasStateChanged(currentState: TipQaUiState): boolean {
         return currentState.elementValue !== this.previousState.elementValue ||
                currentState.readOnlyState !== this.previousState.readOnlyState ||
-               currentState.attachmentLen !== this.previousState.attachmentLen;
+               currentState.attachmentLen !== this.previousState.attachmentLen ||
+               currentState.elementType !== this.previousState.elementType;  // BUG FIX: Detect elementType changes
     }
 }

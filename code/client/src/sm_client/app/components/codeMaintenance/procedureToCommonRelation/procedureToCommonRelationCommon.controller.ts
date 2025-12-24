@@ -1,27 +1,27 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import { Router } from '@angular/router';import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ProcedureToCommonRelationService } from './procedureToCommonRelation.service';
-import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
+import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     domain: ProcedureToCommonRelationDomain;
 
-    constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, procedureToCommonRelationDomain, tipSharedService);
+    constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, procedureToCommonRelationDomain, tipSharedService, router);
         this.domain = procedureToCommonRelationDomain;
         this.procedureToCommonRelationService = procedureToCommonRelationService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }

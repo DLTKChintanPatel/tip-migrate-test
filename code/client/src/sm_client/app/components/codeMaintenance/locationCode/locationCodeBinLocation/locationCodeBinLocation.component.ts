@@ -1,36 +1,50 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LocationCodeBinLocationService } from './locationCodeBinLocation.service';
 import { LocationCodeDomain } from '../locationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import lodash from 'lodash';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { BinLocationFindFormComponent, BinLocationFindFormEvent } from '../../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import * as lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { BinLocationFindFormComponent, BinLocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/binLocationFindForm/binLocationFindForm.component';
 import { LocCodeBinRelDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LocCodeBinRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelSaveRequestDTO.model';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LocCodeBinRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelListRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'location-code-bin-location',
-    templateUrl: './locationCodeBinLocation.html'
+    templateUrl: './locationCodeBinLocation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridComponent,
+        BinLocationFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeBinLocationService: LocationCodeBinLocationService;
     angularDataService: AngularDataService;
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     gridListContainer: string;
@@ -50,8 +64,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
     constructor(locationCodeBinLocationService: LocationCodeBinLocationService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeBinLocation", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("locationCodeBinLocation", angularDataService, navigationService, locationCodeDomain, tipSharedService, router);
 
         this.locationCodeBinLocationService = locationCodeBinLocationService;
         this.domain = locationCodeDomain;
@@ -112,7 +126,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -156,7 +169,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
             let index = this.locationCodeBinLocationListData.indexOf( e.data );
             if (this.relationDataEdited == true && index != this.locationCodeBinLocationListData.indexOf( this.selectedRelation )) {
                 e.cancel = true;
@@ -164,7 +176,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (!this.relationDataEdited) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelation = key;
@@ -342,11 +353,11 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

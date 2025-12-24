@@ -1,23 +1,25 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaListService } from './specificCriteriaList.service';
 import {SpecificCriteriaDomain, SpecificCriteriaDomainEventTypes} from '../specificCriteria.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/IpCriteria.model';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
 @Component({
 	selector: 'specific-criteria-list',
-	templateUrl: './specificCriteriaList.html'
+	templateUrl: './specificCriteriaList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCriteriaListService: SpecificCriteriaListService;
@@ -28,8 +30,8 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(specificCriteriaListService: SpecificCriteriaListService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, 
-            private workInstructionDomain: WorkInstructionDomain) {
-        super("specificCriteriaList", specificCriteriaDomain, tipSharedService, specificCriteriaListService);
+            private workInstructionDomain: WorkInstructionDomain, protected router: Router) {
+        super("specificCriteriaList", specificCriteriaDomain, tipSharedService, specificCriteriaListService, router);
 
         this.specificCriteriaListService = specificCriteriaListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;
@@ -57,7 +59,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         
         if (this.domain.fromWorkInstruction) {
-            if (this.uiRouter.globals.params && this.uiRouter.globals.params.accessType && this.uiRouter.globals.params.accessType != 'E') {
+            if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType && this.navigationService.getCurrentParams().accessType != 'E') {
                 this.domain.setViewOnly(true);
             }
             if (!this.tipSharedService.stateInfoService.getPreviousState().includes("workinstructionspecificcriteria")) {

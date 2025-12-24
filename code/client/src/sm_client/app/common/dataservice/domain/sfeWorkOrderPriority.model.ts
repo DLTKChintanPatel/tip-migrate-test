@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface SfeWorkOrderPriority extends BaseInterface {
      sfeWorkOrderPriorityPk?: number;
       priority?: string;

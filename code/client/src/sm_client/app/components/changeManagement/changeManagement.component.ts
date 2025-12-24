@@ -1,51 +1,53 @@
+import { RouterModule, Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
-import { CmType } from "../../common/dataservice/domain/cmType.model";
-import { NotificationService } from "../../common/notification/notification.service";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
+import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ChangeManagementDomain, ExtendedCmRecord } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { ChangemanagementCommonController } from "./changeManagementCommon.controller";
-import $log from 'hlog';
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
-import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
-import { DmDocumentFindFormComponent } from "../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
+import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { DmDocumentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { MfgPlanFindFormComponent } from "../common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { MfgPlanFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
-import { FIND_FORM_USE_CASES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { CmDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmDeleteRequestDTO.model";
+import { FIND_FORM_USE_CASES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { CmProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmProcessStatusRequestDTO.model";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { CmReportRequestDTO } from "../../common/dataservice/dto/cmReportRequestDTO.model";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { CmProcessReport } from "../../common/dataservice/domain/cmProcessReport.model";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { CmReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmReportRequestDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CmProcessReport } from "src/sm_client/app/common/dataservice/domain/cmProcessReport.model";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { CmTypeRptTypeRel } from "../../common/dataservice/domain/cmTypeRptTypeRel.model";
-import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
+import { CmTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/cmTypeRptTypeRel.model";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { CmTypeHist } from "../../common/dataservice/domain/cmTypeHist.model";
-import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
+import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
+import { CmReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmReverseRequestDTO.model";
 import { CmSubscriptionComponent } from "./cmSubscription/cm-subscription.component";
-import { GManufacturingPlan } from "../../common/dataservice/domain/gManufacturingPlan.model";
-import { CmTaskPlanListRequestDTO } from "../../common/dataservice/dto/cmTaskPlanListRequestDTO.model";
+import { GManufacturingPlan } from "src/sm_client/app/common/dataservice/domain/gManufacturingPlan.model";
+import { CmTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTaskPlanListRequestDTO.model";
 import { map } from "rxjs/operators";
-import { CmTaskPlan } from "../../common/dataservice/domain/cmTaskPlan.model";
+import { CmTaskPlan } from "src/sm_client/app/common/dataservice/domain/cmTaskPlan.model";
 import { FlowOverParams, FlowOverService } from "../../sharedTools/flowOverService";
 import { ExtendedCaRecord } from "../correctiveAction/correctiveAction.domain";
 import { ModelTypes } from "../../types/tipBasicTypes";
-import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
-import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
-import { GApprGroupsToLoginRel } from "../../common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { CmProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
+import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { getCustomerName } from "../../utils/customerUtils";
 
 type ProcessReportOption = {
@@ -58,7 +60,23 @@ type ProcessReportOption = {
 }
 @Component({
     selector: 'change-management',
-    templateUrl: './changeManagement.html'
+    templateUrl: './changeManagement.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        CmSubscriptionComponent,
+        DmDocumentFindFormComponent,
+        MfgPlanFindFormComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        TipLinkedCaCreationPromptComponent
+    ],    
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTypeListGridContainer: string;
@@ -133,9 +151,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
-    constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService) {
-            super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
+    constructor(public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService, router: Router) {
+            super('changemanagement', domain, tipSharedService, notificationService, changeManagementService, router);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
         }
@@ -258,7 +275,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -269,7 +286,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.cmTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -282,7 +299,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             }
         };
         gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.event.key );
+            // TODO: Fix hlog usage - $log.info( 'onKeyDown', e.event.key );
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.cmTypeSelectOKClick();
@@ -432,7 +449,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.changemanagement.cmlist");
+                    this.navigate(['/app/changemanagement/cmlist']);
                 }
             }
         });
@@ -468,7 +485,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 "cmsn":         this.domain.cmData.cmRecord.cmsn
             };
             this.angularDataService.getCmTaskPlanList(params).pipe(map(response => response.body)).subscribe(data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -592,7 +609,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = this.loginIdDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -607,13 +624,13 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "pageSize": 10
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick getLoginIdGridConfig', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData( e.data );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.export = {
             "enabled": false
@@ -717,7 +734,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.uiRouter.stateService.go('app.changemanagement.cmlist');
+                this.navigate(['/app/changemanagement/cmlist']);
             }
         });
     }
@@ -846,7 +863,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             'headerImage':             true
         };
         this.cmReportOptionChanged();
-        showModal("#processReport")
+        showModal("#processReport");
     }
 
     reassignCmPrompt(): void {
@@ -1032,7 +1049,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     checkCurrentPage(list: string[]): boolean {
         let response: boolean = false;
         list.forEach(pageName => {
-            if (this.uiRouter.globals.current.name.includes(pageName)) {
+            if (this.navigationService.getCurrentState().name.includes(pageName)) {
                 response = true;
             }
         });

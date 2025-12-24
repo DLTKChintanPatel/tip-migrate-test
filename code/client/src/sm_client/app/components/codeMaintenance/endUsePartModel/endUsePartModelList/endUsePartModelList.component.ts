@@ -1,26 +1,34 @@
 'use strict';
-import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { EndUsePartModelListService } from './endUsePartModelList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
 	selector: 'end-use-part-model-list',
-	templateUrl: './endUsePartModelList.html'
+	templateUrl: './endUsePartModelList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelListService: EndUsePartModelListService;
@@ -40,9 +48,8 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(endUsePartModelListService: EndUsePartModelListService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelList", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+    constructor(endUsePartModelListService: EndUsePartModelListService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelList", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
         
         this.endUsePartModelListService = endUsePartModelListService;
 
@@ -78,7 +85,6 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         super.onDestroy();
     }
 
-
     loadData() {
         this.endUsePartModelGridConfig = this.getListGridConfig();
     }
@@ -99,7 +105,6 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.endUsePartModelGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -115,7 +120,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.endUsePartModel.endUsePartModelformview');
+                    this.navigate(['/app/codemaintenance/endusepartmodel/endusepartmodelformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

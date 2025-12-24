@@ -1,28 +1,31 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeListService } from "./sfeList.service";
 import lodash from 'lodash';
-import { StateParams } from "@uirouter/core";
-import { ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
+import { ConditionFormatEvent, ConditionalFormatItem } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
-import { SfeQueryBuilderComponent } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
-import { QueryConditionType, QueryDetailsType, SfeDefaultQueryType } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipConditionFormatComponent } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { SfeQueryBuilderComponent } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
+import { QueryConditionType, QueryDetailsType, SfeDefaultQueryType } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipConditionFormatComponent } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import moment from 'moment';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import dxDataGrid, { DataType, RowPreparedEvent } from "devextreme/ui/data_grid";
 import { ShopFloorWorkOrderItem } from "../shopFloorExecution.types";
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { map } from "rxjs/operators";
 import { HttpResponse } from "@angular/common/http";
 import { interval, Observable } from "rxjs";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { calculateTimeDifferenceInMinute, dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { SnCustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/snCustomElementDataDTO.model";
 import { SfeMaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/sfeMaterialAllocationDTO.model";
@@ -42,7 +45,16 @@ import { sfeInstructionsState } from "../sfeInstructions/sfeInstructions.state";
 
 @Component({
     selector: "sfe-list",
-    templateUrl: "./sfeList.html"
+    templateUrl: "./sfeList.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        SfeQueryBuilderComponent,
+        TipConditionFormatComponent
+    ]
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -64,12 +76,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     @ViewChild('infoWoRouteGrid') infoWoRouteGrid: GridComponent;
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
-    
-    constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeList", domain, tipSharedService, shopFloorExecutionService);
-    }
 
+    constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
+        super("sfeList", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
+    }
 
     ngOnInit(): void {
         super.onInit();
@@ -90,7 +100,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.stepsToColorGroups = [];
         this.domain.gridStateInfo.listQueryInitiated  = false;
 
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.vari = this.angularDataService.returnLanguage();
 
         super.subMenuDisableAll();
@@ -148,13 +158,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     initializeGridHelper(): void {
-        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
+        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName,
                 this.infoWoDataGrid.getGridInstance());
-        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
+        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName,
                 this.infoTiDataGrid.getGridInstance());
-        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
+        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName,
                 this.infoWoRouteGrid.getGridInstance());
-        
+
     }
 
     setGridConfig(): void {
@@ -177,7 +187,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         });
     }
-    
+
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
             "businessUnit":  this.userData.businessUnit,

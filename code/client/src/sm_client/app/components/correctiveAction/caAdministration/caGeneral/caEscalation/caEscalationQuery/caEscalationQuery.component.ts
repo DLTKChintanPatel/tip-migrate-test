@@ -1,25 +1,37 @@
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
 import {CaEscalationDomain} from '../caEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
-import { CaType } from './../../../../../../common/dataservice/domain/caType.model';
+import * as lodash from 'lodash';
+import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'ca-escalation-query',
-	templateUrl: './caEscalationQuery.html'
-  })
-export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './caEscalationQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        CorrectiveActionFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class CaEscalationQuery extends BaseComponentController {
     vari: any[];
     domain: CaEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -27,8 +39,8 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
     caNumberMRUValues: any;
 
     constructor(private caEscalationQueryService: CaEscalationQueryService, 
-        caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationQuery",  tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caEscalationQuery",  tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caEscalationDomain;
@@ -57,7 +69,7 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
             };
             this.caEscalationQueryService.getCaTypeCurrentList(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -87,12 +99,13 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
         };
         this.caEscalationQueryService.getCaListForEsca(params)
             .subscribe( data => {
-                $log.info( 'caEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'caEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.caList;
+                    this.domain.currentGridResults = data.caList;
                     this.prepareDateFieldsForUi();
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
@@ -123,7 +136,6 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
         this.correctiveActionFindFormComponent.showFindForm();
      }
 
-     
      findFormOkClicked(rows) {
         this.domain.queryData.canumber = rows[0].canumber;
      }

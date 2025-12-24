@@ -22,25 +22,25 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.defectcode.defectcodequery" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/defectcode/defectcodequery']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.defectcode.defectcodelist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/defectcode/defectcodelist']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.defectcode.defectcodeformview" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/defectcode/defectcodeformview']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].DEFECT_CODE}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

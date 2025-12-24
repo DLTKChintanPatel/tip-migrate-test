@@ -1,29 +1,37 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FailureModeFormViewService } from './failureModeFormView.service';
 import { FailureModeDomain } from '../failureMode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailureMode.model';
-
+import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'failure-mode-form-view',
-    templateUrl: './failureModeFormView.html'
+    templateUrl: './failureModeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        CapitalizeDirective
+    ]
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
     failureModeFormViewService: FailureModeFormViewService;
     angularDataService: AngularDataService;
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFailureModeRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +41,8 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
 
     constructor(failureModeFormViewService: FailureModeFormViewService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("failureModeFormView", angularDataService, uiRouter, failureModeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("failureModeFormView", angularDataService, navigationService, failureModeDomain, tipSharedService, router);
 
         this.failureModeFormViewService = failureModeFormViewService;
         this.domain = failureModeDomain;
@@ -80,7 +88,7 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     
             this.failureModeFormViewService.saveUpdateFailureMode( params )
                 .subscribe( data => {
-                    $log.info( 'failureMode: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'failureMode: ', data );
                     if ( data?.message ) {
                         if ( data.message.includes("DUPLICATE") ) {
                             let warningMessage = this.getVariMessage(data.message);
@@ -113,11 +121,11 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

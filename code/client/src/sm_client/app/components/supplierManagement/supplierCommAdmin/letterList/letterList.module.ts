@@ -1,19 +1,22 @@
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {letterListState} from './letterList.state';
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {letterListState} from [state file];
 import {LetterList} from './letterList.component';
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
-        UIRouterModule.forChild({
-            states: [
-                letterListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         GridModule,
+        LetterList
     ],
-    declarations: [LetterList]
 })
 class LetterListModule {
 }

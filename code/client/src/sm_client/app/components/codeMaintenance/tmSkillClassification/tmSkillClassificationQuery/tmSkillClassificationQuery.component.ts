@@ -1,54 +1,49 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild} from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TmSkillClassificationQueryService } from './tmSkillClassificationQuery.service';
 import {TmSkillClassificationDomain} from '../tmSkillClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'tm-skill-classification-query',
-	templateUrl: './tmSkillClassificationQuery.html'
-  })
-export class TmSkillClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './tmSkillClassificationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CommonModule
+    ]
+})
+export class TmSkillClassificationQuery extends BaseComponentController {
     tmSkillClassificationQueryService: TmSkillClassificationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, angularDataService: AngularDataService, 
-        tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("tmSkillClassificationQuery", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("tmSkillClassificationQuery", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService, router);
         
         this.tmSkillClassificationQueryService = tmSkillClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmSkillClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        
+    queryData(): void {
         let params = {
             "skillClass":     this.domain.queryData.skillClassification,
             "skillClassDesc": this.domain.queryData.skillClassificationDesc,
@@ -69,7 +64,5 @@ export class TmSkillClassificationQuery extends BaseComponentController implemen
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             } );
-     
     }
-
 }

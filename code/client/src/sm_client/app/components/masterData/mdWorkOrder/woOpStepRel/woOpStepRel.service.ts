@@ -1,15 +1,13 @@
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { SFEOperationNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEOperationNotesRequestDTO.model";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { positiveIntegerValidation } from "src/sm_client/app/utils/numberUtils";
-
-
 
 @Injectable({
     providedIn: 'root'
@@ -104,8 +102,7 @@ export class WOOpStepRelService {
                         { "key": 'N', "value": 'N' },
                         { "key": 'I', "value": 'I' },
                         { "key": 'S', "value": 'S' },
-                        { "key": 'P', "value": 'P' },
-                    ],
+                        { "key": 'P', "value": 'P' }],
                     "valueExpr":   "value",
                     "displayExpr": "key"
                 },  
@@ -212,8 +209,7 @@ export class WOOpStepRelService {
                 "lookup":    {
                     "dataSource": [
                         { "key": 'Y', "value": 'Y' },
-                        { "key": 'N', "value": 'N' },
-                    ],
+                        { "key": 'N', "value": 'N' }],
                     "valueExpr":   "key",
                     "displayExpr": "value"
                 },  
@@ -391,8 +387,7 @@ export class WOOpStepRelService {
                 "allowEditing": false,
                 "dataType":     'number',
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 }

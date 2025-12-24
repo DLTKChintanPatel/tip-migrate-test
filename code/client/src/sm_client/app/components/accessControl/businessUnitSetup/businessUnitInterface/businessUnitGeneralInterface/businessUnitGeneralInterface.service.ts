@@ -15,11 +15,6 @@ import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 
-
-
-
-
-
 @Injectable({
     providedIn: 'root'
 })
@@ -141,5 +136,4 @@ export class BusinessUnitGeneralInterfaceService {
         )
     }
 
-    
 }

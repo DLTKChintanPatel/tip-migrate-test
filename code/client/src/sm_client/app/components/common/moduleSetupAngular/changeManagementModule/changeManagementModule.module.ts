@@ -1,24 +1,19 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ChangeManagementModuleComponent } from "./changeManagementModule.component";
+import { ChangeManagementModuleComponent  } from './changeManagementModule.component';
 
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         ChangeManagementModuleComponent
     ],
     exports: [
         ChangeManagementModuleComponent
-    ]
+    ],
 })
-
 class ChangeManagementModuleModule { }
 export {ChangeManagementModuleModule }

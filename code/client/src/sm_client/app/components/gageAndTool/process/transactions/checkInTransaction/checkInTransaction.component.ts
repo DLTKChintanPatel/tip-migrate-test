@@ -1,7 +1,9 @@
-// LINT_TAG 2FE204B118260DCDECF3FFAC59C43BEA4FC8FF14AB7309CC3846176B710CB56
 'use strict';
-import $log from 'hlog';
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -9,7 +11,7 @@ import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -40,11 +42,26 @@ import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/commo
 import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
 import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { MaintenanceDetailsComponent } from '../../../common/maintenanceDetails-angular/maintenanceDetails.component';
+import { MaintenanceDetailsComponent } from 'src/sm_client/app/components/gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-in-trnasaction',
-    templateUrl: './checkInTransaction.html'
+    templateUrl: './checkInTransaction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        AssetNumberFindFormComponent,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent,
+        MaintenanceDetailsComponent
+    ]
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -68,7 +85,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
 
-
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
     }
@@ -81,8 +97,8 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         this.maintenanceDetailsComponent.componentSetter(element);
     }
 
-    constructor(public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super('checkInTransaction', checkInTransactionService, domain, tipSharedService);
+    constructor(public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('checkInTransaction', checkInTransactionService, domain, tipSharedService, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {
@@ -172,11 +188,11 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 200;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (lodash.size(this.domain.preventDefaultGridData) > 0) {
                 let keys: any = e.component.getSelectedRowKeys();
                 if (lodash.size(keys) == 0) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                 }
             }
@@ -375,12 +391,12 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -824,8 +840,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     maintenanceDetailCallback(newInterval): void {
     }
-
-    
 
     keypressOnAssetNumber(keyEvent): void {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {

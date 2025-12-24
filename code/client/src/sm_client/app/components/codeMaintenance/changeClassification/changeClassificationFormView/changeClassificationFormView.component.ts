@@ -1,29 +1,33 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChangeClassificationFormViewService } from './changeClassificationFormView.service';
 import { ChangeClassificationDomain } from '../changeClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import {ChangeClassificationUpdateRequestDTO} from "../../../../common/dataservice/dto/changeClassificationUpdateRequestDTO.model";
+import {ChangeClassificationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/changeClassificationUpdateRequestDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'change-classification-form-view',
-    templateUrl: './changeClassificationFormView.html'
+    templateUrl: './changeClassificationFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
 export class ChangeClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationFormViewService: ChangeClassificationFormViewService;
     angularDataService: AngularDataService;
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newChangeClassificationRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +37,8 @@ export class ChangeClassificationFormView extends BaseComponentController implem
 
     constructor(changeClassificationFormViewService: ChangeClassificationFormViewService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationFormView", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeClassificationFormView", angularDataService, navigationService, changeClassificationDomain, tipSharedService, router);
 
         this.changeClassificationFormViewService = changeClassificationFormViewService;
         this.domain = changeClassificationDomain;
@@ -94,7 +98,6 @@ export class ChangeClassificationFormView extends BaseComponentController implem
 
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -110,11 +113,11 @@ export class ChangeClassificationFormView extends BaseComponentController implem
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

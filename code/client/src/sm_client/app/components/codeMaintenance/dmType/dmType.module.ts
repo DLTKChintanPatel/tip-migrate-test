@@ -1,48 +1,48 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 
 import { DmType }  from './dmType.component';
-import { dmTypeState } from './dmType.state';
-import { DmTypeActivationModule } from "./dmTypeActivation/dmTypeActivation.module";
-import { DmTypeApprovalGroupModule } from "./dmTypeApprovalGroup/dmTypeApprovalGroup.module";
-import { DmTypeCategoryRelationModule } from "./dmTypeCategoryRelation/dmTypeCategoryRelation.module";
-import { DmTypeCodeUsageModule } from "./dmTypeCodeUsage/dmTypeCodeUsage.module";
-import { DmTypeCommentsModule } from "./dmTypeComments/dmTypeComments.module";
-import { DmTypeEscalationModule } from "./dmTypeEscalation/dmTypeEscalation.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DmtypeactivationModule } from "./dmTypeActivation/dmTypeActivation.module";
+import { DmtypeapprovalgroupModule } from "./dmTypeApprovalGroup/dmTypeApprovalGroup.module";
+import { DmtypecategoryrelationModule } from "./dmTypeCategoryRelation/dmTypeCategoryRelation.module";
+import { DmtypecodeusageModule } from "./dmTypeCodeUsage/dmTypeCodeUsage.module";
+import { DmtypecommentsModule } from "./dmTypeComments/dmTypeComments.module";
+import { DmtypeescalationModule } from "./dmTypeEscalation/dmTypeEscalation.module";
 import { DmTypeHistoryModule } from "./dmTypeHistory/dmTypeHistory.module";
-import { DmTypeIntegrationModule } from "./dmTypeIntegration/dmTypeIntegration.module";
+import { DmtypeintegrationModule } from "./dmTypeIntegration/dmTypeIntegration.module";
 import { DmTypeListModule } from "./dmTypeList/dmTypeList.module";
-import { DmTypeValidationModule } from "./dmTypeValidation/dmTypeValidation.module";
-import { DmTypeVoidRevReassignModule } from "./dmTypeVoidRevReassign/dmTypeVoidRevReassign.module";
-import { DmTypeUiConfigModule } from "./dmTypeUiConfig/dmTypeUiConfig.module";
+import { DmtypevalidationModule } from "./dmTypeValidation/dmTypeValidation.module";
+import { DmtypevoidrevreassignModule } from "./dmTypeVoidRevReassign/dmTypeVoidRevReassign.module";
+import { DmTypeUiConfigModule } from './dmTypeUiConfig/dmTypeUiConfig.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        dmTypeState
-      ]
-    }),
-    DmTypeVoidRevReassignModule,
-    DmTypeValidationModule,
-    DmTypeListModule,
-    DmTypeIntegrationModule,
-    DmTypeHistoryModule,
-    DmTypeEscalationModule,
-    DmTypeCommentsModule,
-    DmTypeCodeUsageModule,
-    DmTypeCategoryRelationModule,
-    DmTypeApprovalGroupModule,
-    DmTypeActivationModule,
-    DmTypeUiConfigModule
-  ],
-  declarations: [ DmType ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        DmtypevoidrevreassignModule, DmtypevalidationModule,
+        DmTypeListModule,
+        DmtypeintegrationModule,
+        DmTypeHistoryModule,
+        DmtypeescalationModule,
+        DmtypecommentsModule,
+        DmtypecodeusageModule,
+        DmtypecategoryrelationModule,
+        DmtypeapprovalgroupModule,
+        DmtypeactivationModule,
+        DmTypeUiConfigModule,
+        DmType
+    ],
 })
-class DmTypeModule { }
-
-export { DmTypeModule };
+export class DmTypeModule {}

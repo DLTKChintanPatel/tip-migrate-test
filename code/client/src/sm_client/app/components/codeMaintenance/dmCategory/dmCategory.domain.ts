@@ -2,11 +2,12 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmCatToAprovals.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DmCategoryDomainEventTypes = DomainEventTypes;
 
@@ -36,7 +37,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
         this.buIndependent = false;
         
         this.menuAccessKey = 'DMfrmDmCategoryCode649';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmcategory", "DM_CATEGORY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/dmcategory", "DM_CATEGORY");
         this.clear();
     }
 

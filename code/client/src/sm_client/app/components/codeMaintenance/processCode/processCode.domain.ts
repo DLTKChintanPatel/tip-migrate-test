@@ -1,19 +1,15 @@
-// LINT_TAG F2A367EFFBC0B4F8F3F7A0592A017B6B5E4A44521467D18D73EBE74473488FED
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GProcessCode } from '../../../common/dataservice/domain/gProcessCode.model';
-
-const AP = new WeakMap();
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProcessCodeDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' |'CANCEL_DATA'| 'CREATE_DATA' |'DELETE_DATA';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventTypes, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
@@ -46,6 +42,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
     businessUnit: string;
     viewOnly: boolean;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
@@ -58,6 +55,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
     shouldClear(userData: any): boolean {
         return false;
     }
+
     createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
@@ -76,7 +74,6 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
     }
 
     clear () {
-        AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
         this.queryData ={

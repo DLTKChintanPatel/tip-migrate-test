@@ -1,23 +1,38 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
 import {ChPersonOrApprovalGroupDomain} from '../chPersonOrApprovalGroup.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ChPersonListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListRequestDTO.model';
 import { ChApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListRequestDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'ch-person-or-approval-group-query',
-	templateUrl: './chPersonOrApprovalGroupQuery.html'
+	templateUrl: './chPersonOrApprovalGroupQuery.html',
+    standalone: true,
+    imports: [
+        LoginIdFindFormModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        LoginIdFindFormComponent,
+        DepartmentFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ],
+    
   })
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService;
@@ -26,7 +41,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     loginIdFindForm: LoginIdFindFormComponent;
     departmentFindForm: DepartmentFindFormComponent;
     findFormLoaded: { loginId: boolean, department: boolean } = { loginId: false, department: false }
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -43,8 +57,8 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, angularDataService: AngularDataService, 
-        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupQuery", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chPersonOrApprovalGroupQuery", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService, router);
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
         this.domain = chPersonOrApprovalGroupDomain;
@@ -58,16 +72,15 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         super.onDestroy();
     }
 
-
     getChPersonList() {
         const params : ChPersonListRequestDTO = {
-            "loginid":      this.domain.queryData.person.loginId,
-            "deptNum":      this.domain.queryData.person.deptNum,
-            "firstname":    this.domain.queryData.person.firstName,
-            "lastname":     this.domain.queryData.person.lastName,
-            "orderBy":      this.domain.queryData.person.orderBy,
+            "loginid":      this.domain.userData.person.loginId,
+            "deptNum":      this.domain.userData.person.deptNum,
+            "firstname":    this.domain.userData.person.firstName,
+            "lastname":     this.domain.userData.person.lastName,
+            "orderBy":      this.domain.userData.person.orderBy,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.chPersonOrApprovalGroupQueryService.getChPersonList(params).subscribe(data => {
             if (data.message) {
@@ -86,10 +99,10 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
 
     getChApprovalGroupList() {
         const params : ChApprovalGroupListRequestDTO = {
-            "approvalGroup": this.domain.queryData.approvalGroup.approvalGroup,
-            "description":   this.domain.queryData.approvalGroup.description,
+            "approvalGroup": this.domain.userData.approvalGroup.approvalGroup,
+            "description":   this.domain.userData.approvalGroup.description,
             "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.queryData.usingChildren
+            "queryLbu":      this.domain.userData.usingChildren
         };
         this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).subscribe(data => {
             if (data.message) {
@@ -124,7 +137,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        this.domain.queryData.person.loginId = rows[0].loginId;
+        this.domain.userData.person.loginId = rows[0].loginId;
     }
 
     openDepartmentFindForm() {
@@ -136,6 +149,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     departmentFindFormGridClickOK(selectedRows: DepartmentFindFormEvent) {
-        this.domain.queryData.person.deptNum = selectedRows[0].deptNumber;
+        this.domain.userData.person.deptNum = selectedRows[0].deptNumber;
     }
 }

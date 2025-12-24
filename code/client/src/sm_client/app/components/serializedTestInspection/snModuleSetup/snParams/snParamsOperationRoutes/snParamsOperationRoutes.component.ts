@@ -1,5 +1,7 @@
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
@@ -8,12 +10,21 @@ import { SnParamsOperationRoutesService } from './snParamsOperationRoutes.servic
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-operation-routes',
-    templateUrl: './snParamsOperationRoutes.html'
-  })
+    templateUrl: './snParamsOperationRoutes.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        OperationFindFormComponent
+    ]
+})
 export class SnParamsOperationRoutes extends SnParamsCommonController implements OnInit, OnDestroy  {
     nmpOptions: { id: string; name: string; }[];
     opCodeFfFrom: string;
@@ -23,8 +34,8 @@ export class SnParamsOperationRoutes extends SnParamsCommonController implements
     }
 
    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-    private snParamsOperationRoutesService: SnParamsOperationRoutesService, snParamsService: SnParamsService) {
-        super("snParamsOperationRoutesModule", domain, tipSharedService, snParamsService);
+    private snParamsOperationRoutesService: SnParamsOperationRoutesService, snParamsService: SnParamsService, router: Router) {
+        super("snParamsOperationRoutesModule", domain, tipSharedService, snParamsService, router);
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE
@@ -74,11 +85,11 @@ export class SnParamsOperationRoutes extends SnParamsCommonController implements
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

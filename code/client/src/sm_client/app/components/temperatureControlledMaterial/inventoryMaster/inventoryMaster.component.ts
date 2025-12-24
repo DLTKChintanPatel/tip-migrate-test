@@ -2,12 +2,17 @@
 import lodash, { max } from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { InventoryMasterCommonController } from "./inventoryMasterCommon.controller";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -17,10 +22,10 @@ import { InventoryMasterListService } from './inventoryMasterList/inventoryMaste
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 import { TcmInventoryRequalification } from 'src/sm_client/app/common/dataservice/domain/tcmInventoryRequalification.model';
 import { TCMInventoryDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryDeleteOrReactivateRequestDTO.model';
@@ -28,11 +33,13 @@ import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-tra
 import { CopyInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { TCMInventoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryReportRequestDTO.model';
 import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -44,7 +51,20 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
 @Component({
     selector: 'inventory-master',
     templateUrl: './inventoryMaster.html',
-    styleUrls: ['./inventoryMasterList/revised-modal.css']
+    styleUrls: ['./inventoryMasterList/revised-modal.css'],
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDownloadFileComponent,
+        TipDateFieldComponent,
+        TipAttachmentBarComponent,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAuditTrailComponent,
+        LoginIdFindFormComponent
+    ],
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     requalificationCommentText: string;
@@ -69,7 +89,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     containerQtyActionType: string = 'decrease';
     mechanicalLifeActionType: string = 'decrease';
     handlingLifeActionType: string = 'decrease';
-    
+
 
     // Update amount properties for toggle functionality
     mechanicalLifeUpdateAmount: number = 0;
@@ -92,8 +112,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     constructor(public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain,
-        public tipSharedService: TipSharedService, public inventoryMasterListService: InventoryMasterListService) {
-        super('inventorymaster', inventoryMasterService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, public inventoryMasterListService: InventoryMasterListService, router: Router) {
+        super('inventorymaster', inventoryMasterService, domain, tipSharedService, router);
 
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.isImUpdating = false;
@@ -171,14 +191,14 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     prepareWarningMessageList() {
         this.yesNoModalMessageList = [
             "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
-        ];
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE"
+    ];
 
         this.receiveNumberWarnMessages = [
             ...this.yesNoModalMessageList,
             "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
-        ];
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED"
+    ];
     }
 
     disableChangeStatus() {
@@ -631,7 +651,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     disableCopyRecordBtn() {
-        return this.tipSharedService.stateInfoService.getCurrentState() != "app.inventorymaster.inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
+        return this.tipSharedService.stateInfoService.getCurrentState() != "/app/inventorymaster/inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
     }
     saveChanges() {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettingsComponent).then(() => {

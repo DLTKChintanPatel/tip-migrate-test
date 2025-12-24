@@ -1,20 +1,22 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { SecurityGroupListService } from "./securityGroupList.service";
-import $log from 'hlog';
-import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
+import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
 import { SecurityGroupAllBusinessUnitsDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsDTO.model";
 import { SecurityGroupAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAuditTrailDTO.model";
@@ -24,7 +26,14 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
 
 @Component({
     selector: 'security-group-list',
-    templateUrl: './securityGroupList.html'
+    templateUrl: './securityGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        SecurityGroupFindFormComponent
+    ],
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -54,22 +63,17 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     currentSecurityGroupListResults: LoginIdSecurityGroupDTO[];
     firstLoad: boolean;
 
-
     @ViewChild(GridComponent) securityGroupListDataGrid: GridComponent;
     @ViewChild(GridComponent) auditTrailDataGrid: GridComponent;
     @ViewChild(GridComponent) allBusinessUnitsDataGrid: GridComponent;
 
-
-
-    
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     @ViewChild(SecurityGroupFindFormComponent) set securityGroupFindFormInit(element: SecurityGroupFindFormComponent) {
     this.securityGroupFindForm.componentSetter(element);
     }
 
-
-    constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("securitGroupList", loginIdService, domain, tipSharedService);
+    constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("securitGroupList", loginIdService, domain, tipSharedService, router);
         this.initiate();
 
     }
@@ -128,7 +132,6 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         this.securityGroupListGridCanEdit = !(this.domain.isScreenReadOnly);
         this.loadData();
 
-     
         this.mapSource = new DataSource({
             "store":    this.domain.securityGroupGridData ? this.domain.securityGroupGridData.slice() : [],
             "paginate": false
@@ -244,7 +247,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
             if (this.domain.securityGroupGridData && this.domain.securityGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.currentSelectedSecurityGroupRecord;
@@ -265,11 +268,10 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
                 this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
-
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.currentSecurityGroupListResults = items;
                             if (!this.firstLoad) {
                                 this.currentRecordIndex = 0;
@@ -315,11 +317,11 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
                     if (e.dataField == "primarySecGroup") {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         for (let row of this.domain.securityGroupGridData) {
                             row.primarySecGroup = 'F';
                         }
@@ -480,4 +482,4 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     canAddDeleteSecurityGroup() {
         return this.domain.currentSelectedLoginIdRecord.loginid || this.domain.currentSelectedLoginIdDetail.loginid;
     }
-}
+}// Missing CommonModule export

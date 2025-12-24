@@ -1,36 +1,44 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {FmeProcessReportTypeService} from './fmeProcessReportType.service';
 import {FmeProcessReportTypeDomain} from './fmeProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
 import {FmeProcessReportTypeCommonController} from "./fmeProcessReportTypeCommon.controller";
-import {FmeProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/fmeProcessReportDeleteRequestDTO.model";
-import {FmeProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/fmeProcessReportUpdateSaveRequestDTO.model";
+import {FmeProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/fmeProcessReportDeleteRequestDTO.model";
+import {FmeProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/fmeProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
 	selector: 'fme-process-report-type',
-    templateUrl: './fmeProcessReportType.html'
-  })
+    templateUrl: './fmeProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
     fmeProcessReportTypeService: FmeProcessReportTypeService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
     constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = fmeProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +46,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeProcessReportTypeService = fmeProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -157,7 +165,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
         this.fmeProcessReportTypeService.deleteFmeProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

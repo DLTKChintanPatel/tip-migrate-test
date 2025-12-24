@@ -1,16 +1,24 @@
 import { Component, Input, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
-import  { Enums } from "../../common/enums-angular";;
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { ExtendedCmRecord } from "../changeManagement.domain";
 import { CmSubscriptionDataSource, CmSubscriptionParentInfo } from "./cm-subscription-data-source";
 
 @Component({
+    selector: "tip-cm-subscription",
     templateUrl: './cm-subscription.component.html',
-    selector: "tip-cm-subscription"
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipProcessSubscriptionComponent
+    ]
 })
 export class CmSubscriptionComponent {
     enums = new Enums();
@@ -39,4 +47,4 @@ export class CmSubscriptionComponent {
         this.parentInfo = params;
         this.processSubscriptionComponent.openSubscriptionPrompt(params);
     }
-}
+}// Missing CommonModule export

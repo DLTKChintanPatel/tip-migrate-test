@@ -1,9 +1,8 @@
-// LINT_TAG A623C5F450C8FBA39339BA55113E1C9D5F169A85A40B41CA8D51CA35F6A69DB3
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
 import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
@@ -74,11 +73,8 @@ export class ReceivingInspectionIdentificationService {
                 "alignment": 'center',
                 "dataField": 'shipmentNum',
                 "caption":   lang["SHIPMENT_NUMBER"]
-            },
-        ];
+            }];
         return columns;
     }
-
-   
 
 }

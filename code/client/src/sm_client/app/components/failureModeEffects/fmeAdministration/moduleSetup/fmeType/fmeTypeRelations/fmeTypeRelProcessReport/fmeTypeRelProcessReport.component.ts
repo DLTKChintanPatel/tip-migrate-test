@@ -1,9 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeRelProcessReportService } from './fmeTypeRelProcessReport.service';
+import { Router } from '@angular/router';import { FmeTypeRelProcessReportService } from './fmeTypeRelProcessReport.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -12,15 +13,23 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FmeTypeCommonController } from '../../fmeTypeCommon.controller';
-import { FmeTypeRptTypeRel } from './../../../../../../../common/dataservice/domain/fmeTypeRptTypeRel.model';
-import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
-import { FmeProcessReportTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
+import { FmeTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/fmeTypeRptTypeRel.model';
+import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
+import { FmeProcessReportTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fmeProcessReport.model';
+import { DevExtremeModule } from 'devextreme-angular';
 
 @Component({
     selector: 'fme-type-rel-process-report',
-    templateUrl: './fmeTypeRelProcessReport.html'
+    templateUrl: './fmeTypeRelProcessReport.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DevExtremeModule
+    ]
 })
 export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeRptTypeRel, FmeTypeDomain, FmeTypeRelProcessReportService> {
@@ -42,8 +51,8 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
     processReportList: FmeProcessReport[];
 
     constructor(relationService: FmeTypeRelProcessReportService, FmeTypeDomain: FmeTypeDomain,
-        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService) {
-        super("fmeTypeRelCaType", FmeTypeDomain, tipSharedService, FmeTypeService);
+        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeTypeRelProcessReport", FmeTypeDomain, tipSharedService, FmeTypeService, router);
         this.relationService = relationService;
         this.domain = FmeTypeDomain;
     }
@@ -150,7 +159,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'fmeRptType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.fmeRptType = args.value;
                     this.domain.relationDataEdited = true;
                 };

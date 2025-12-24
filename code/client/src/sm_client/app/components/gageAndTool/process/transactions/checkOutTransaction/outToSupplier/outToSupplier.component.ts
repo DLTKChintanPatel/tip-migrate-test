@@ -1,9 +1,9 @@
-// LINT_TAG 86CCFBAAFF8C20B80F937748DF03BC4E52E9A3C72660FCECF559A58ACC28069B
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
 import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
@@ -16,7 +16,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -25,10 +25,28 @@ import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
 import { OutToSupplierService } from "./outToSupplier.service";
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'out-to-supplier',
-    templateUrl: './outToSupplier.html'
+    templateUrl: './outToSupplier.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        TipDateFieldComponent,
+        TipAttributeDirectivesModule,
+        TipInfoDrilldownComponent,
+        SupplierFindFormComponent,
+        PoNumberFindFormComponent
+    ],
 })
 
 export class OutToSupplierComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -54,8 +72,8 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
     }
 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outToSupplierService: OutToSupplierService,
-        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super("OutToSupplier", checkOutTransactionService, domain, tipSharedService);
+        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("OutToSupplier", checkOutTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

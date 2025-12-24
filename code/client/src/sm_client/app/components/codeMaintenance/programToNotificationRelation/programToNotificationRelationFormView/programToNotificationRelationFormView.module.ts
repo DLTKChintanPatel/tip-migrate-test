@@ -1,27 +1,30 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { DxTextBoxModule } from "devextreme-angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { programToNotificationRelationFormViewState } from "./programToNotificationRelationFormView.state";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ProgramToNotificationRelationFormViewComponent } from "./programToNotificationRelationFormView.component";
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-          states: [
-            programToNotificationRelationFormViewState
-          ]
-        }),
-        GridModule,
-        DxTextBoxModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GridModule, DxTextBoxModule,
         LoginIdFindFormModule,
+        ProgramToNotificationRelationFormViewComponent
     ],
-    declarations: [ ProgramToNotificationRelationFormViewComponent],
 })
 
 class ProgramToNotificationRelationFormViewModule { }

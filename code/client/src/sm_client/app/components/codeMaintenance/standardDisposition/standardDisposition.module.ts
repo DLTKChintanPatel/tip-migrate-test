@@ -1,31 +1,33 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { StandardDispositionQueryModule } from './standardDispositionQuery/standardDispositionQuery.module';
-import { StandardDispositionListModule } from './standardDispositionList/standardDispositionList.module';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { StandarddispositionqueryModule } from './standardDispositionQuery/standardDispositionQuery.module';
+import { StandarddispositionlistModule } from './standardDispositionList/standardDispositionList.module';
 import { StandardDispositionFormViewModule } from './standardDispositionFormView/standardDispositionFormView.module';
 import { StandardDisposition }  from './standardDisposition.component';
 import { GenericCodeMaintenanceModule } from "../genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { standardDispositionState } from "./standardDisposition.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        standardDispositionState
-      ]
-    }),
-    StandardDispositionQueryModule,
-    StandardDispositionListModule,
-    StandardDispositionFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ StandardDisposition ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        StandarddispositionqueryModule, StandarddispositionlistModule,
+        StandardDispositionFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        StandardDisposition
+    ],
 })
 class StandardDispositionModule { }
 

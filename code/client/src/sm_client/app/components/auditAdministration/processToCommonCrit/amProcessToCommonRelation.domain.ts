@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GProcessCode } from '../../../common/dataservice/domain/GProcessCode.model';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import {CODE_MAINTENANCE_TABS} from "../../common/enums-angular";
+import {CODE_MAINTENANCE_TABS} from "src/sm_client/app/components/common/enums-angular";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes | "PROCESS_CHANGED";
 
@@ -167,17 +167,17 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.amprocesstocommonrelation.amprocessquery",
+                "url":      "/app/amprocesstocommonrelation/amprocessquery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.amprocesstocommonrelation.amprocesscodelist",
+                "url":      "/app/amprocesstocommonrelation/amprocesscodelist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.amprocesstocommonrelation.amprocesstocommoncrit",
+                "url":      "/app/amprocesstocommonrelation/amprocesstocommoncrit",
                 "title":    formViewTitle
             }
         ]

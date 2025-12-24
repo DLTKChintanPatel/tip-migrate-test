@@ -43,32 +43,32 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesslist"
+            <li id="ipListing" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesslist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocessident"
+            <li id="ipIdentification" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocessident']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="ipToolCriteria" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{vari[0].TOOL_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesstoolcriteria"
+            <li id="ipToolCriteria" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].TOOL_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesstoolcriteria']"
                     aria-controls="tab_disposition" role="tab">
                         {{domain.criteriaTabName}}
                     </a>
             </li>
-            <li id="gtCaliResult" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'C'">
-                <a id="caliResults" attr.title="{{vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesscaliresults"
+            <li id="gtCaliResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'C'">
+                <a id="caliResults" attr.title="{{vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesscaliresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{domain.resultTabName}}
                 </a>
             </li>
-            <li id="gtPmResult" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'P'">
-                <a id="pmResults" attr.title="{{vari[0].PM_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesspmresults"
+            <li id="gtPmResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'P'">
+                <a id="pmResults" attr.title="{{vari[0].PM_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesspmresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].PM_RESULTS}}
                 </a>
@@ -78,7 +78,7 @@
             </li>
         </ul>
     </div>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
     <div class="white-bk">
         <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{domain.gtData.gtype}} : &nbsp; {{domain.gtType?.gtypeDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>

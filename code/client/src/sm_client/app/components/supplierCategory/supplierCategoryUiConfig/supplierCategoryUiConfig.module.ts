@@ -1,11 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { LanguageOptionsModule } from "../../common/languageOptionsAngular/languageOptions.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
 import { SupplierCategoryUiConfigComponent } from "./supplierCategoryUiConfig.component";
-import { supplierCategoryUiConfigState } from "./supplierCategoryUiConfig.state";
-import { SupplierCategoryUiConfigAddressModule } from "./supplierCategoryUiConfigAddress/supplierCategoryUiConfigAddress.moule";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { SupplierCategoryUiConfigAddressModule } from "./supplierCategoryUiConfigAddress/supplierCategoryUiConfigAddress.module";
 import { SupplierCategoryUiConfigCurrentRatingModule } from "./supplierCategoryUiConfigCurrentRating/supplierCategoryUiConfigCurrentRating.module";
 import { SupplierCategoryUiConfigGeneralModule } from "./supplierCategoryUiConfigGeneral/supplierCategoryUiConfigGeneral.module";
 import { SupplierCategoryUiConfigReportSetupModule } from "./supplierCategoryUiConfigReportSetup/supplierCategoryUiConfigReportSetup.module";
@@ -13,24 +19,19 @@ import { SupplierCategoryUiConfigSurveyResultsModule } from "./supplierCategoryU
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      LanguageOptionsModule,
-      SupplierCategoryUiConfigAddressModule,
-      SupplierCategoryUiConfigGeneralModule,
-      SupplierCategoryUiConfigCurrentRatingModule,
-      SupplierCategoryUiConfigReportSetupModule,
-      SupplierCategoryUiConfigSurveyResultsModule,
-      UIRouterModule.forChild({
-        states: [
-            supplierCategoryUiConfigState
-        ]
-      }),
-      
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        SupplierCategoryUiConfigAddressModule,
+        SupplierCategoryUiConfigGeneralModule,
+        SupplierCategoryUiConfigCurrentRatingModule,
+        SupplierCategoryUiConfigReportSetupModule,
+        SupplierCategoryUiConfigSurveyResultsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        SupplierCategoryUiConfigComponent
     ],
-    declarations: [ SupplierCategoryUiConfigComponent ],
-    
-  })
+})
   class SupplierCategoryUiConfigModule { }
-  
-  export { SupplierCategoryUiConfigModule };
+
+export { SupplierCategoryUiConfigModule };

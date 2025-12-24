@@ -1,20 +1,28 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureRoutingService} from "./tcManageIndentureRouting.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
-import {WorkOrderOperationsResponseDTO} from "../../../../common/dataservice/dto/workOrderOperationsResponseDTO.model";
+import {WorkOrderOperationsResponseDTO} from "src/sm_client/app/common/dataservice/dto/workOrderOperationsResponseDTO.model";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tc-manage-indenture-routing',
-    templateUrl: './tcManageIndentureRouting.html'
-})
+    templateUrl: './tcManageIndentureRouting.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 
 export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureRoutingService : TcManageIndentureRoutingService;
@@ -28,8 +36,8 @@ export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonC
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureRoutingService : TcManageIndentureRoutingService, angularDataService: AngularDataService,
-                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
-        super("tcManageIndentureRouting", traceableConfigurationDomain, tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
+        super("tcManageIndentureRouting", traceableConfigurationDomain, tipSharedService, router )
 
         this.tcManageIndentureRoutingService = tcManageIndentureRoutingService;
         this.domain = traceableConfigurationDomain;

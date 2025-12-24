@@ -1,24 +1,36 @@
 'use strict';
-import $log from 'hlog';
-import { MemoRequestDTO } from './../../../../common/dataservice/dto/memoRequestDTO.model';
-import { TipAttachmentSettings, TipAttachmentBarComponent } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCommentsService } from './amTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.controller';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-comments',
-    templateUrl: './amTypeComments.html' 
+    templateUrl: './amTypeComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ]
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     suppressSave: boolean;
-    hasSavedAttachmentBars: boolean;
     isScreenReadOnly: boolean;
     dataLoading: boolean;
     
@@ -26,12 +38,10 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(private amTypeCommentsService: AmTypeCommentsService, public domain: AmTypeDomain, 
-        public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypeComments", domain, tipSharedService, amTypeService);
+    constructor(private amTypeCommentsService: AmTypeCommentsService, public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypeComments", domain, tipSharedService, amTypeService, navigationService, router);
 
         this.suppressSave = false;
-        this.hasSavedAttachmentBars = false;
     }
     
     ngOnInit(): void {
@@ -144,41 +154,5 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info( "cleanup eventType =" + eventType );
-        let doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (!this.hasSavedAttachmentBars) {
-                    this.suppressSave = true;
-                    let goingToState = transitionInfo.goingToState;
-                    let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                        this.hasSavedAttachmentBars = true;
-                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
-                    });
-                    doLogout = false;
-                } else {
-                    this.suppressSave = false;
-                    this.hasSavedAttachmentBars = false;
-                }
-                
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 }

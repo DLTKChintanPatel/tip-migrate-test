@@ -13,5 +13,4 @@ export interface TLaborDataSyncOptions {
     NoOfDaysToPurgeSuccRec?: number;
     autoCleanupThreshold?: number;
 
-
 }

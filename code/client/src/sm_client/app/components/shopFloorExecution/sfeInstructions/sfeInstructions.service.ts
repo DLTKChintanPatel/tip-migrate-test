@@ -12,7 +12,7 @@ import { SpcSetupListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TimeLapseOperationDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
 import { TimeLapseWarningDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseWarningDataRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"
@@ -87,8 +87,7 @@ export class SfeInstructionsService {
                 "alignment": 'center',
                 "dataField": 'comments',
                 "caption":   lang["COMMENTS"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -132,8 +131,7 @@ export class SfeInstructionsService {
                 "dataType":     'date',
                 "caption":      lang["DATE_REVISED"],
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

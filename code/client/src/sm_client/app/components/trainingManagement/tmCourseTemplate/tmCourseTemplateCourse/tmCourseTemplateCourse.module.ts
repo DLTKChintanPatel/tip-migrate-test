@@ -1,36 +1,34 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { tmCourseTemplateCourseState } from "./tmCourseTemplateCourse.state";
-import { TmCourseTemplateCourse } from "./tmCourseTemplateCourse.component";
-import { FormsModule } from "@angular/forms";
-import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
-import { PersonnelIdFindFormModule } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { FormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
+import { DxHtmlEditorModule } from "devextreme-angular";
 
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 @NgModule({
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
-        BrowserModule,
+        TipTrimSpaceModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipAttributeDirectivesModule,
         SkillLevelFindFormModule,
         PersonnelIdFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                tmCourseTemplateCourseState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+            {
+                path: '',
+                loadComponent: () => import('./tmCourseTemplateCourse.component').then(c => c.TmCourseTemplateCourse)
+            }
+]),
     ],
-    declarations: [TmCourseTemplateCourse],
-    
 })
-class TmCourseTemplateCourseModule{};
-export { TmCourseTemplateCourseModule };
+export class TmCourseTemplateCourseModule {}

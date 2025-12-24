@@ -1,34 +1,34 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { ProgramToProjectRelationQueryModule } from './programToProjectRelationQuery/programToProjectRelationQuery.module';
-import { ProgramToProjectRelationListModule } from './programToProjectRelationList/programToProjectRelationList.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+
+import { ProgramtoprojectrelationqueryModule } from './programToProjectRelationQuery/programToProjectRelationQuery.module';
+import { ProgramtoprojectrelationlistModule } from './programToProjectRelationList/programToProjectRelationList.module';
 
 import { ProgramToProjectRelation }  from './programToProjectRelation.component';
-import { programToProjectRelationState } from './programToProjectRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { ProgramToProjectRelationProjectCodeModule } from "./programToProjectRelationProjectCode/programToProjectRelationProjectCode.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        programToProjectRelationState
-      ]
-    }),
-    ProgramToProjectRelationQueryModule,
-    ProgramToProjectRelationListModule,
-    ProgramToProjectRelationProjectCodeModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ProgramToProjectRelation ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ProgramtoprojectrelationqueryModule,
+        ProgramtoprojectrelationlistModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProgramToProjectRelation
+    ],
 })
 class ProgramToProjectRelationModule { }
 

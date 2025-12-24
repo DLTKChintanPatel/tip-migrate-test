@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import { NotificationService } from '../../common/notification/notification.service';
@@ -8,22 +9,22 @@ import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
-import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { ExtendedRiTransctDTO, RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
-import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusResponseDTO.model';
-import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
-import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
-import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
+import { RiClauseDTO } from 'src/sm_client/app/common/dataservice/dto/riClauseDTO.model';
+import { RiPoLineItem } from 'src/sm_client/app/common/dataservice/domain/riPoLineItem.model';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
-import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { RIIdentificationRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRecordDTO.model';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { prepareSingularMessage } from '../../utils/tipUtils';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { listNullOrEmpty } from '../../utils/listUtils';
@@ -82,9 +83,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     isInitiatingRI: boolean;
     perFormNextStepOnSkipLotCancel: (isFromSkipLot: boolean) => void;
 
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
-        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
-        super(name,  tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true, router: Router) {
+        super(name,  tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         if (!this.domain.startMs) {
             this.domain.startMs = this.angularDataService.getStartMs();
@@ -103,7 +103,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
         if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -637,9 +637,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         this.receivingInspectionService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
-                        "data": result.message
-                    });
+                    this.navigate(['error'], { "data": result.message });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                     this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
@@ -656,9 +654,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
             .then(data => {
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
-                        "data": this.getVariMessage(data.message)
-                    });
+                    this.navigate(['error'], { "data": this.getVariMessage(data.message) });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
@@ -1127,8 +1123,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         isTracebleRI = isNullOrUndefined(isTracebleRI)? false: isTracebleRI;
         return isTracebleRI;
     }
-
-
 
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {

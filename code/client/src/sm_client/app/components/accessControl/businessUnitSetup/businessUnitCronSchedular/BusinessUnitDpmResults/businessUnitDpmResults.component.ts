@@ -1,15 +1,16 @@
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 
-import $log from 'hlog';
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { BusinessUnitDpmResultsCommonController } from "./businessUnitDpmResultsCommon.controller";
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'DPM';
@@ -20,15 +21,21 @@ const AGENT_STATUS_OPTIONS = {
 @Component({
     selector: 'business-unit-auto-sampling',
     templateUrl: './businessUnitDpmResults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitDpmResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     screenIsViewOnly: boolean;
 
     constructor(private businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
-        public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("businessUnitDpmResults", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, 
-            tipSharedService);
+        public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("businessUnitDpmResults", tipSharedService.angularDataService, tipSharedService.navigationService, domain, 
+            tipSharedService, router);
         }
 
     ngOnInit(): void {
@@ -50,15 +57,13 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
         super.onDestroy();
     }
 
-
     onConstructor(): void {
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitDpmResults") && this.name == 'businessUnitDpmResultsController') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitDpmResults") && this.name == 'businessUnitDpmResultsController') {
             this.domain.clear();
         }
         this.initializeComponent();
     }
-
 
     initializeComponent(): void {
         if (this.businessSetupDomain) {
@@ -134,11 +139,11 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -153,5 +158,4 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
         return true;
     }
 
-   
-}
+}// Missing CommonModule export

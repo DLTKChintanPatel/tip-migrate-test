@@ -108,7 +108,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input id='factoryCodeFormView10' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                    <input id='factoryCodeFormView10' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
                         autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:10')" >
                 </div>
             </div>

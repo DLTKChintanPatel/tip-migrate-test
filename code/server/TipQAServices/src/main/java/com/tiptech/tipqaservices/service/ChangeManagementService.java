@@ -1452,7 +1452,10 @@ public class ChangeManagementService {
                 taskPlanToSave.setDateModified(currentDate);
                 planListToSave.add(taskPlanToSave);
 
-                sendEmailOnAssignToChange(taskPlanToSave, cmRecord, cmType, isAssignToUpdated);
+                // OLD EMAIL CODE - Disabled to prevent individual emails per task
+                // Now using bulk email via TaskPlanService.sendTaskPlanAssigneeEmailForCm()
+                // which groups tasks by assignee and sends one email per person
+                // sendEmailOnAssignToChange(taskPlanToSave, cmRecord, cmType, isAssignToUpdated);
             }
 
             priorTaskCompleted = "T".equals(taskPlanFromReq.getTaskCompleting());

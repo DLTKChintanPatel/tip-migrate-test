@@ -1,7 +1,7 @@
 // LINT_TAG A8134E30DB1874ECF43728F23CECEB655F57572EEA27463765F02D76B778B257
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams, UIRouter } from '@uirouter/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,6 +19,9 @@ import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CustomStore, LoadResultObject } from 'devextreme/common/data';
 import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
@@ -29,10 +32,12 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
-    templateUrl: './assetTransactionGridview.html'
+    templateUrl: './assetTransactionGridview.html',
+    standalone: true,
+    imports: [QueryBuilderComponent, GridComponent]
 })
 export class AssetTransactionGridviewComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
-    fromState: StateParams;
+    fromState: any;
     assetTransactionGridViewService: AssetTransactionGridviewService;
     assetTransactionservice: AssetTransactionService;
     domain: AssetTransactionDomain;
@@ -46,10 +51,10 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
     routingListGridCustomStore: CustomStore;
     shouldNavigateToFormViewTab: boolean = false;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
-   
-    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactiongridview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
-        this.fromState = this.uiRouter.globals.params.fromState;
+
+    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute, router: Router){
+        super("assetTransactiongridview", angularDataService, navigationService, assetTransactionDomain, tipSharedService, router);
+        this.fromState = this.activatedRoute.snapshot.queryParams;
         this.assetTransactionGridViewService = assetTransactionGridviewService;
         this.assetTransactionservice = assetTransactionService;
         this.domain = assetTransactionDomain;
@@ -58,7 +63,6 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GENERIC_NAME;
-        
 
         this.queryArg = {
             "queryType":    'GT_AT',
@@ -84,12 +88,12 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
 		}
         super.onDestroy();
     }
-  
+
     ngOnInit(): void {
         super.onInit();
         this.domain.gridStateInfo.listQueryInitiated = false;
     }
-  
+
     ngAfterViewInit(): void{
         this.routingListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.routingListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
@@ -451,7 +455,7 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
             this.navToFormViewTab();
         }
     }
-    
+
     refreshData(): void {
         if (this.domain.qfQuery) {
             this.queryArg.autoLoad = false;
@@ -461,8 +465,8 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
         this.routingListGridCustomStore = this.routingListGridComponent.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
+            this.domain.getKeyName(),
+            params,
             (params) => this.performAssetTransactionListQuery(params)
         );
     }
@@ -506,5 +510,4 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
         return this.routingListGridComponent?.getGridInstance();
     }
 }
-
 

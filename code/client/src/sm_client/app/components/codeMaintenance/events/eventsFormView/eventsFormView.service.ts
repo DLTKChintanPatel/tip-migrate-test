@@ -1,13 +1,12 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
     GetEventPartNumberRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
 import {map} from "rxjs/operators";
-import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -163,8 +162,7 @@ export class EventsFormViewService {
                 "dataField": 'dateModified',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang['DATE_REVISED']
-            },
-        ];
+            }];
         return columns;
     }
 }

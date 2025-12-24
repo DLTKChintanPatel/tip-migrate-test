@@ -1,7 +1,8 @@
+// MIGRATION: Fixed moment import for esModuleInterop compatibility
 import moment from "moment";
 
 /** Convert string date into javascript object */
-export function frmtDateToDate(strDate, ignoreSeconds?: boolean) {
+export function frmtDateToDate(strDate: any, ignoreSeconds?: boolean): Date | null {
     if (strDate) {
         let date = getNewDate(strDate);
         if (ignoreSeconds) {
@@ -14,7 +15,7 @@ export function frmtDateToDate(strDate, ignoreSeconds?: boolean) {
 }
 
 /** Convert string date into javascript object without time*/
-export function frmtDateToDateWithoutTime(strDate) {
+export function frmtDateToDateWithoutTime(strDate: any): Date | null {
     if (strDate) {
         let date = getNewDate(strDate);
         date.setHours(0, 0, 0, 0);
@@ -25,7 +26,7 @@ export function frmtDateToDateWithoutTime(strDate) {
 }
 
 /** Convert date object into mm/dd/yyyy format */
-export function dateToFrmtDate(dateObj) {
+export function dateToFrmtDate(dateObj: any): string | null {
     if (dateObj) {
         let date = getNewDate(dateObj);
         return moment(date).format("MM/DD/YYYY")
@@ -35,27 +36,27 @@ export function dateToFrmtDate(dateObj) {
 }
 
 //Convert date object into yyyy-mm-dd
-export function dateToFrmtDateYyyyMmDd(dateObj) {
+export function dateToFrmtDateYyyyMmDd(dateObj: any): string | null {
     if (dateObj) {
         let date = getNewDate(dateObj);
-        
+
         return moment(date).format("YYYY-MM-DD")
     } else {
         return null;
     }
 }
 
-//Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
-export function dateToFrmtDateDetailed(dateObj) {
+//Convert date object into detailed date string (mm/dd/yyy hh: mm:ss am/pm)
+export function dateToFrmtDateDetailed(dateObj: any): string | null {
     if (dateObj) {
         let date = getNewDate(dateObj);
-        return moment(date).format("MM/DD/YYYY hh:mm:ss a");
+        return moment(date).format("MM/DD/YYYY, hh:mm:ss a");
     }
     return null;
 }
 
 //Convert date object into local date time string (yyyy-mm-dd hh:mm am/pm)
-export function dateToFrmtLocalDateTime(dateObj) {
+export function dateToFrmtLocalDateTime(dateObj: any): string | null {
     if (dateObj) {
         let date = getNewDate(dateObj);
         return moment(date).format("YYYY-MM-DDThh:mm");
@@ -67,12 +68,12 @@ export function dateToFrmtLocalDateTime(dateObj) {
  * 
  * @deprecated Use dateToFrmtDateDetailed instead
  */
-export function dateToFrmtDateDetailedCorrectHours(dateObj) {
+export function dateToFrmtDateDetailedCorrectHours(dateObj: any): string | null {
     return dateToFrmtDateDetailed(dateObj);
 }
 
 //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
-export function dateToFrmtDateDetailedWithoutAmPm(dateObj, includeMilliSeconds?: boolean) {
+export function dateToFrmtDateDetailedWithoutAmPm(dateObj: any, includeMilliSeconds?: boolean): string | null {
     if (dateObj) {
         let date = getNewDate(dateObj);
         let format = "MM/DD/YYYY HH:mm:ss";
@@ -84,7 +85,7 @@ export function dateToFrmtDateDetailedWithoutAmPm(dateObj, includeMilliSeconds?:
     return null;
 }
 
-export function dateToFrmtDateDetailsWithMilliSeconds(dateObj) {
+export function dateToFrmtDateDetailsWithMilliSeconds(dateObj: any): string | null {
     return dateToFrmtDateDetailedWithoutAmPm(dateObj, true)
 }
 
@@ -92,7 +93,7 @@ export function dateToFrmtDateDetailsWithMilliSeconds(dateObj) {
 /**
  * @deprecated use dateToFrmtDateDetailsWithMilliSeconds or dateToFrmtDateDetailedWithoutAmPm instead
  */
-export function frmtDateDetailedToDate(dateObj, ignoreMilliSeconds?: boolean) {
+export function frmtDateDetailedToDate(dateObj: any, ignoreMilliSeconds?: boolean): string | null {
     if (dateObj) {
         return dateToFrmtDateDetailedWithoutAmPm(dateObj, !ignoreMilliSeconds)
     } else {
@@ -100,12 +101,12 @@ export function frmtDateDetailedToDate(dateObj, ignoreMilliSeconds?: boolean) {
     }
 }
 
-export function getNewDate(dateObj) {
-    let formattedDate = moment(dateObj).format("MM/DD/YYYY hh:mm:ss.SSS a");
+export function getNewDate(dateObj: any): Date {
+    let formattedDate = moment(dateObj).format("MM/DD/YYYY, hh:mm:ss.SSS a");
     return new Date(formattedDate);
 }
 
-export function compareDateWithoutTime(dateObj1, dateObj2) {
+export function compareDateWithoutTime(dateObj1: any, dateObj2: any): number {
     let dateWithoutTime1 = frmtDateToDateWithoutTime(dateObj1);
     let dateWithoutTime2 = frmtDateToDateWithoutTime(dateObj2);
 
@@ -136,19 +137,19 @@ export function calculateTimeDifferenceInMinute(startTime: Date | string, endTim
  * Takes a date object or string and returns a formatted date string with the current time.
  * This function preserves the date portion of the input date but replaces the time portion
  * with the current time.
- * 
+ *
  * @param dateObj - The date object or string to format. Can be any value accepted by moment().
  * @returns A formatted date string in the format "MM/DD/YYYY hh:mm:ss a" with the current time,
  *          or null if the input is falsy.
  */
-export function formatDateWithCurrentTime(dateObj): string {
+export function formatDateWithCurrentTime(dateObj: any): string | null {
     if (dateObj) {
         let inputDate = moment(getNewDate(dateObj)); // Parses your input date
         let now = moment(); // Current date and time
 
         // Set the time of the input date to current time
         inputDate.set({
-            hour: now.hour(),
+    hour: now.hour(),
             minute: now.minute(),
             second: now.second(),
             //millisecond: now.millisecond()

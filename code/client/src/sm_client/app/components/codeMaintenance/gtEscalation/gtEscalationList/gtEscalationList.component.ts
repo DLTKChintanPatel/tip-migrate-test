@@ -1,8 +1,9 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { GtEscalationListService } from './gtEscalationList.service';
 import {GtEscalationDomain, GtEscalationDomainEventTypes} from '../gtEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -11,11 +12,14 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
-
 @Component({
 	selector: 'gt-escalation-list',
-	templateUrl: './gtEscalationList.html'
-  })
+	templateUrl: './gtEscalationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class GtEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     gtEscalationListService: GtEscalationListService;
     domain: GtEscalationDomain;
@@ -26,8 +30,8 @@ export class GtEscalationList extends BaseComponentController implements OnInit,
 
     constructor(gtEscalationListService: GtEscalationListService, angularDataService: AngularDataService,
         gtEscalationDomain: GtEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationList", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService, router);
 
         this.gtEscalationListService = gtEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ESCALATION_GRID_CONTAINER;

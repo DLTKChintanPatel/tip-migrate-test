@@ -1,6 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model';
@@ -8,15 +11,24 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { IpFaiService } from './ipFai.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'ip-fai',
-  templateUrl: './ipFai.html'
-})
+  templateUrl: './ipFai.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDateFieldModule,
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent
+    ],})
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];
   partNumberMRUValues: string[];
@@ -26,8 +38,8 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
   @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
-  constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("ipfai", angularDataService, uiRouter, null, tipSharedService);
+  constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+    super("ipfai", angularDataService, navigationService, null, tipSharedService, router);
   }
 
   ngOnInit(): void {

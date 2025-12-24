@@ -1,4 +1,3 @@
-// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -260,8 +259,7 @@ export class TraceElementStatusListService {
             "alignment": 'center',
             "dataField": 'nextWorkCenter',
             "caption":   lang.NEXT_WORK_CENTER
-        },
-        ]
+        }]
         return columns;
     }
 }

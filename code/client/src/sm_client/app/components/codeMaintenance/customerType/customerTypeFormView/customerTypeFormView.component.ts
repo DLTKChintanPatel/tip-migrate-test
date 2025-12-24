@@ -1,23 +1,29 @@
-// LINT_TAG 878C4040F605D615DA926F7B6B5E1AACE59B7907A9DE35D241948B0B8FCF13D0
 'use strict';
-import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CustomerTypeDomain } from "../customerType.domain";
 import { CustomerTypeCommonController } from "../customerTypeCommon.controller";
 import { CustomerTypeFormViewService } from "./customerTypeFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ChCustomerType } from '../../../../common/dataservice/domain/chCustomerType.model';
-import { CustomerTypeUpdateRequestDTO } from '../../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { ChCustomerType } from 'src/sm_client/app/common/dataservice/domain/chCustomerType.model';
+import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeUpdateRequestDTO.model';
 
 @Component({
     selector: "customer-type-form-view",
     templateUrl: "./customerTypeFormView.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 
 export class CustomerTypeFormView extends CustomerTypeCommonController implements OnInit, OnDestroy {
@@ -25,21 +31,21 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: ChCustomerType;
     focusId: string;
     warningMessOkClickAction = null;
     constructor(customerTypeFormViewService: CustomerTypeFormViewService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("customerTypeFormViewService", angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("customerTypeFormViewService", angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
     
         this.customerTypeFormViewService = customerTypeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         if (this.domain.newRecord) {
@@ -143,11 +149,11 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.recordEdited && !transitionInfo.goingToState.includes("customertypeformview")) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -160,7 +166,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 return false;
         }
         return true;

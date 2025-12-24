@@ -1,26 +1,33 @@
-// LINT_TAG 20EFD5D8DD493A7C400E5C1C2632D8D925916880A3B964B3DEDE8024DA1DB5D6
 'use strict';
-import $log from 'hlog';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIAssociatedSubTierSuppliersListingService } from './riAssociatedSubTierSuppliersListing.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
-
 @Component({
     selector: 'ri-associated-subtier-suppliers-listing-modal',
     templateUrl: './riAssociatedSubTierSuppliersListing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        SupplierFindFormComponent
+    ]
 })
 
 export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -44,8 +51,8 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
     @ViewChild('selectassociatedsubtiersupplier', { static: false }) selectassociatedsubtiersupplier: ElementRef;
 
-    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService) {
-        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService, router: Router) {
+        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         
     } 
 
@@ -124,25 +131,25 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'supplierName') {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.supplierName = args.value;
                 };
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -163,7 +170,6 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         return gridConfig;
     }
 
-   
     supplierValueChanged(e, options){
         options.setValue(e.value ? e.value.toUpperCase() : '');
         let element = this.getValidSupplierName(options.row.data.supplierNumber);
@@ -359,6 +365,4 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         this.id = 0;
     }
 }
-
-
 

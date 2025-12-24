@@ -1,6 +1,7 @@
 package com.tiptech.migratesrattachment;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
+import com.tiptech.dbupdaterapplication.DatabaseConnection;
 import com.tiptech.dbupdaterapplication.Log;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
@@ -57,6 +58,8 @@ public class MigrateSrAttachmentUtil {
     private Map<Pair<Long, String>, List<GVendorSurveyHist>> gSurveyHistMap = new HashMap<>();
     private List<GVendorSurvey> gSurveyUpdateList = new ArrayList<>();
     private List<GVendorSurveyHist> gSurveyHistUpdateList = new ArrayList<>();
+    // NEW TRACKING APPROACH - Active for resumable migration
+    private List<SrAttachments> currentBatchForTracking = new ArrayList<>();
 
     public boolean isAttachmentExistsInSrCritBeforeMigration (ConnectionSettings connectionSettings) throws Exception{
         try {
@@ -160,9 +163,19 @@ public class MigrateSrAttachmentUtil {
     }
 
     public void transferAttachmentsAfterMigration(ConnectionSettings connectionSettings) throws Exception{
+        // START TIMER - Track total transfer time
+        long startTime = System.currentTimeMillis();
+        Log.appendLog("=============================================================");
+        Log.appendLog("SR_ATTACHMENTS TRANSFER (AFTER MIGRATION) STARTED");
+        Log.appendLog("Start time: " + new Date());
+        Log.appendLog("=============================================================");
+
         AttachmentGroupState state = new AttachmentGroupState("", 0l, 0l, 0l, 0l, 0l);
         int batchSize = 1000;  // Process 1000 records at a time
-        int offset = 0;
+        int batchCount = 0;
+        int totalRecordsTransferred = 0;
+        // OLD APPROACH - Commented out, using tracking table instead
+        //int offset = 0;
         //get SR_ATTACHMENT migration script completion datetime
         Date srAttachmentScriptCompletionDate = getScriptCompletionDate(connectionSettings, "_200327b");
         //get G_VENDOR_HIST migration script completion datetime
@@ -175,11 +188,12 @@ public class MigrateSrAttachmentUtil {
         while (true) {
             //load/reload ZNext map
             createZNextIdHashMap(connectionSettings);
-            List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
+            // NEW TRACKING APPROACH - Using LEFT JOIN to exclude already-migrated records
+            List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize);
             if (attachments == null || attachments.isEmpty()){
                 break;
             }
-            offset += batchSize;
+            //offset += batchSize;
             transferAttachments(connectionSettings, attachments, state, srAttachmentScriptCompletionDate, gVendorScriptCompletionDate);
             //clear ZNext map
             zNextIdHashMap.clear();
@@ -192,6 +206,8 @@ public class MigrateSrAttachmentUtil {
             ConnectionSettings connectionSettings, List<SrAttachments> srAttachmentsList, AttachmentGroupState state,
             Date srAttachmentScriptCompletionDate, Date gVendorScriptCompletionDate
     ) throws Exception {
+        // Store current batch for atomic tracking
+        currentBatchForTracking = new ArrayList<>(srAttachmentsList);
         for (SrAttachments srAttachment : srAttachmentsList) {
             if (state.getLastGroup() == srAttachment.getAttachmentGrp() && state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
                 state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
@@ -328,9 +344,12 @@ public class MigrateSrAttachmentUtil {
 
 
     public void executeSRAttachmentMigration(ConnectionSettings connectionSettings) throws Exception {
+        // Create tracking table for crash recovery (only created when migration runs)
+        createMigrationTrackingTableIfNeeded(connectionSettings);
+
         AttachmentGroupState state = new AttachmentGroupState("", 0l, 0l, 0l, 0l, 0l);
         int batchSize = 1000;  // Process 1000 records at a time
-        int offset = 0;
+        //int offset = 0;
 
         boolean isTableEmpty = isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings);
         boolean isTablesExistsInZNext = isSrCritAttachAndSrGrpExistsInZNext(connectionSettings);
@@ -338,18 +357,154 @@ public class MigrateSrAttachmentUtil {
             createDataMapsForMigration(connectionSettings, false);
         }
         while (true) {
-            //load/reload ZNext map
+          //load/reload ZNext map
             createZNextIdHashMap(connectionSettings);
-            List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
+            // NEW TRACKING APPROACH - Using LEFT JOIN to exclude already-migrated records
+            List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize);
             if (attachments == null || attachments.isEmpty()){
                 break;
             }
-            offset += batchSize;
+            //offset += batchSize;
             migrateSRAttachments(connectionSettings, attachments, state, (isTableEmpty && isTablesExistsInZNext));
             //clear ZNext map
             zNextIdHashMap.clear();
             // Clear processed data to Free Memory
             clearProcessedBatchCollection();
+        }
+        // Drop tracking table now that migration is complete
+        dropMigrationTrackingTable(connectionSettings);
+    }
+
+    private void createMigrationTrackingTableIfNeeded(ConnectionSettings connectionSettings) {
+        SessionFactory createSessionFactory = null;
+        Session createSession = null;
+
+        try {
+            // Create session to get JDBC connection (same pattern used at lines 708, 778)
+            createSessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            createSession = createSessionFactory.openSession();
+
+            // Detect database type
+            final String databaseType = connectionSettings.getDatabaseType();
+            final String trackingTableCheck = "mssql".equalsIgnoreCase(databaseType) ? "dbo.SR_ATTACH_MIGRATION_TRACK" : "SR_ATTACH_MIGRATION_TRACK";
+
+            // Check if table already exists using raw JDBC via session.doReturningWork()
+            boolean tableExists = createSession.doReturningWork(connection -> {
+                try {
+                    String checkSql = "SELECT COUNT(*) FROM " + trackingTableCheck + " WHERE 1=0";
+                    DatabaseConnection.executeSql(connection, checkSql);
+                    return true;  // Table exists
+                } catch (Exception checkEx) {
+                    return false; // Table doesn't exist
+                }
+            });
+
+            if (!tableExists) {
+                String createTableSql;
+                String createIndexSql;
+
+                if ("oracle".equalsIgnoreCase(databaseType)) {
+                    // Oracle syntax (no schema qualification needed - uses current user schema)
+                    createTableSql = "CREATE TABLE SR_ATTACH_MIGRATION_TRACK (" +
+                            "SR_ATTACHMENTS_PK NUMBER(10,0) NOT NULL, " +
+                            "BUSINESS_UNIT VARCHAR2(3) NOT NULL, " +
+                            "MIGRATION_DATE DATE DEFAULT SYSDATE NOT NULL, " +
+                            "CONSTRAINT pk_sr_attach_mig_track PRIMARY KEY (SR_ATTACHMENTS_PK, BUSINESS_UNIT))";
+                    createIndexSql = "CREATE INDEX idx_sr_attach_mig_pk ON SR_ATTACH_MIGRATION_TRACK(SR_ATTACHMENTS_PK)";
+                } else if ("mssql".equalsIgnoreCase(databaseType)) {
+                    // SQL Server syntax with explicit dbo schema
+                    createTableSql = "CREATE TABLE dbo.SR_ATTACH_MIGRATION_TRACK (" +
+                            "SR_ATTACHMENTS_PK NUMERIC(10, 0) NOT NULL, " +
+                            "BUSINESS_UNIT NVARCHAR(3) NOT NULL, " +
+                            "MIGRATION_DATE DATETIME NOT NULL DEFAULT GETDATE(), " +
+                            "CONSTRAINT pk_sr_attach_mig_track PRIMARY KEY (SR_ATTACHMENTS_PK, BUSINESS_UNIT))";
+                    createIndexSql = "CREATE INDEX idx_sr_attach_mig_pk ON dbo.SR_ATTACH_MIGRATION_TRACK(SR_ATTACHMENTS_PK)";
+                } else {
+                    throw new RuntimeException("Unsupported database type: " + databaseType + ". Expected 'oracle' or 'mssql'.");
+                }
+                // Create table using raw JDBC via session.doWork() (same pattern as SQL scripts)
+                final String finalCreateTableSql = createTableSql;
+                final String finalCreateIndexSql = createIndexSql;
+
+                createSession.doWork(connection -> {
+                    DatabaseConnection.runSql(connection, finalCreateTableSql);
+                    DatabaseConnection.runSql(connection, finalCreateIndexSql);
+                });
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to create tracking table for crash recovery", e);
+        } finally {
+            if (createSession != null) {
+                try {
+                    createSession.close();
+                } catch (Exception closeEx) {
+                    // Ignore close errors
+                }
+            }
+            if (createSessionFactory != null) {
+                try {
+                    createSessionFactory.close();
+                } catch (Exception closeEx) {
+                    // Ignore close errors
+                }
+            }
+        }
+    }
+
+    private void dropMigrationTrackingTable(ConnectionSettings connectionSettings) {
+        SessionFactory dropSessionFactory = null;
+        Session dropSession = null;
+        Transaction tx = null;
+
+        try {
+            // Create new session for drop operation (separate transaction from migration)
+            dropSessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            dropSession = dropSessionFactory.openSession();
+            tx = dropSession.beginTransaction();
+            // Use schema-qualified name for SQL Server
+            String databaseType = connectionSettings.getDatabaseType();
+            String trackingTableName = "mssql".equalsIgnoreCase(databaseType) ? "dbo.SR_ATTACH_MIGRATION_TRACK" : "SR_ATTACH_MIGRATION_TRACK";
+            // Check if table exists before attempting drop
+            boolean tableExists = true;
+            try {
+                String checkSql = "SELECT COUNT(*) FROM " + trackingTableName + " WHERE 1=0";
+                dropSession.createNativeQuery(checkSql).getResultList();
+            } catch (Exception checkEx) {
+                tableExists = false;
+            }
+            if (tableExists) {
+                // Drop the tracking table (index idx_sr_attach_mig_pk is automatically dropped)
+                String dropSql = "DROP TABLE " + trackingTableName;
+                dropSession.createNativeQuery(dropSql).executeUpdate();
+            }
+            tx.commit();
+
+        } catch (Exception e) {
+            // Rollback transaction if drop failed
+            if (tx != null) {
+                try {
+                    tx.rollback();
+                } catch (Exception rollbackEx) {
+                    // Ignore rollback errors
+                }
+            }
+            // Don't throw exception - migration is complete, drop is just cleanup
+        } finally {
+            if (dropSession != null) {
+                try {
+                    dropSession.close();
+                } catch (Exception closeEx) {
+                    // Ignore close errors
+                }
+            }
+            if (dropSessionFactory != null) {
+                try {
+                    dropSessionFactory.close();
+                } catch (Exception closeEx) {
+                    // Ignore close errors
+                }
+            }
         }
     }
 
@@ -357,6 +512,8 @@ public class MigrateSrAttachmentUtil {
             ConnectionSettings connectionSettings, List<SrAttachments> srAttachmentsList, AttachmentGroupState state,
             boolean isTableEmpty
     ) throws Exception {
+        // Store current batch for atomic tracking insert (must happen in same transaction as migration)
+        currentBatchForTracking = new ArrayList<>(srAttachmentsList);
         if (isTableEmpty) {
             for (SrAttachments srAttachment : srAttachmentsList) {
                 if (!state.getOldBusinessUnit().isEmpty() && !state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
@@ -457,6 +614,33 @@ public class MigrateSrAttachmentUtil {
                 if (++count % batchSize == 0) {
                     session.flush();
                     session.clear();
+                }
+            }
+            // INSERT TRACKING RECORDS - Must commit atomically with migration
+            if (currentBatchForTracking != null && !currentBatchForTracking.isEmpty()) {
+                // Check if tracking table exists (graceful degradation for backward compatibility)
+                // Use dbo schema qualification for SQL Server
+                String databaseType = connectionSettings.getDatabaseType();
+                String trackingTableName = "mssql".equalsIgnoreCase(databaseType) ? "dbo.SR_ATTACH_MIGRATION_TRACK" : "SR_ATTACH_MIGRATION_TRACK";
+                boolean trackingTableExists = true;
+
+                try {
+                    String checkSql = "SELECT COUNT(*) FROM " + trackingTableName + " WHERE 1=0";
+                    session.createNativeQuery(checkSql).getResultList();
+                } catch (Exception tableCheckEx) {
+                    trackingTableExists = false;
+                   }
+
+                if (trackingTableExists) {
+                    for (SrAttachments attachment : currentBatchForTracking) {
+                        String trackSql = "INSERT INTO " + trackingTableName + " " +
+                                "(SR_ATTACHMENTS_PK, BUSINESS_UNIT, MIGRATION_DATE) " +
+                                "VALUES (:pk, :bu, CURRENT_TIMESTAMP)";
+                        NativeQuery trackQuery = session.createNativeQuery(trackSql);
+                        trackQuery.setParameter("pk", attachment.getSrAttachmentsPk());
+                        trackQuery.setParameter("bu", attachment.getBusinessUnit());
+                        trackQuery.executeUpdate();
+                    }
                 }
             }
             tx.commit();
@@ -650,12 +834,28 @@ public class MigrateSrAttachmentUtil {
     }
 
 
-    private List<SrAttachments> getSrAttachmentsInBatch(ConnectionSettings connectionSettings, int batchSize, int offset) throws Exception {
+    // NEW TRACKING APPROACH - No offset needed, LEFT JOIN excludes migrated records
+    private List<SrAttachments> getSrAttachmentsInBatch(ConnectionSettings connectionSettings, int batchSize) throws Exception {
+        // NEW TRACKING APPROACH - Query excludes already-migrated records using LEFT JOIN with tracking table
+        // Use dbo schema qualification for SQL Server to bypass Hibernate metadata cache issues
+        String databaseType = connectionSettings.getDatabaseType();
+        String trackingTableName = "mssql".equalsIgnoreCase(databaseType) ? "dbo.SR_ATTACH_MIGRATION_TRACK" : "SR_ATTACH_MIGRATION_TRACK";
+
         StringBuilder sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM SR_ATTACHMENTS \n");
+        sql.append(" SELECT sa.* \n");
+        sql.append(" FROM SR_ATTACHMENTS sa \n");
+        sql.append(" LEFT JOIN ").append(trackingTableName).append(" mt \n");
+        sql.append("   ON sa.SR_ATTACHMENTS_PK = mt.SR_ATTACHMENTS_PK \n");
+        sql.append("   AND sa.BUSINESS_UNIT = mt.BUSINESS_UNIT \n");
+        sql.append(" WHERE sa.R_STATUS = 'A' \n");
+        sql.append("   AND mt.SR_ATTACHMENTS_PK IS NULL \n");  // Exclude already-migrated records
+        sql.append(" ORDER BY sa.BUSINESS_UNIT, sa.ATTACHMENT_GRP, sa.AT_SN \n");
+
+        // OLD APPROACH - Commented out, caused offset performance degradation
+        /*StringBuilder sql  = new StringBuilder();
+        sql.append(" SELECT SR_ATTACHMENTS_PK, AT_SN, ATTACHMENT_GRP, R_STATUS, FILENAME, STORE_FILE, ATTACHMENT, BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED FROM SR_ATTACHMENTS \n");
         sql.append(" WHERE R_STATUS = 'A' \n");
-        sql.append(" ORDER BY BUSINESS_UNIT, ATTACHMENT_GRP, AT_SN  \n");
+        sql.append(" ORDER BY BUSINESS_UNIT, ATTACHMENT_GRP, AT_SN \n");*/
 
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
@@ -665,7 +865,8 @@ public class MigrateSrAttachmentUtil {
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.addEntity(SrAttachments.class);
-            query.setFirstResult(offset);
+            // NEW TRACKING APPROACH - No offset needed, LEFT JOIN filters unmigrated records
+            //query.setFirstResult(offset);  // OLD APPROACH - Commented out
             query.setMaxResults(batchSize);
             List<SrAttachments> srAttachmentsList = query.list();
             for(SrAttachments srAttachment: srAttachmentsList) {
@@ -675,10 +876,22 @@ public class MigrateSrAttachmentUtil {
             }
             return srAttachmentsList;
         } catch (Exception e) {
-            return new ArrayList<>();
+            throw new RuntimeException("Failed to query SR_ATTACHMENTS for migration", e);
         } finally {
-            session.close();
-            sessionFactory.close();
+            if (session != null) {
+                try {
+                    session.close();
+                } catch (Exception closeEx) {
+                    // Ignore close errors
+                }
+            }
+            if (sessionFactory != null) {
+                try {
+                    sessionFactory.close();
+                } catch (Exception closeEx) {
+                    // Ignore close errors
+                }
+            }
         }
     }
 
@@ -1021,5 +1234,7 @@ public class MigrateSrAttachmentUtil {
         srPnCertAuditUpdateList.clear();
         gSurveyUpdateList.clear();
         gSurveyHistUpdateList.clear();
+        // NEW TRACKING APPROACH - Clear tracking list after each batch
+        currentBatchForTracking.clear();
     }
 }

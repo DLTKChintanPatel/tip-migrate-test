@@ -1,25 +1,43 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { ComplaintFindFormRequestDTO } from '../../../../common/dataservice/dto/complaintFindFormRequestDTO.model';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { ComplaintFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/complaintFindFormRequestDTO.model';
 
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
 import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-complaint-find-form',
-  templateUrl: './complaintFindForm.html'
+  templateUrl: './complaintFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent
+    ]
 })
 
 export class ComplaintFindFormComponent implements OnInit {
@@ -282,4 +300,4 @@ type FindFormDataType = {
     chDateCreatTo?: string;
     dateModifiedFrom?: string;
     dateModifiedTo?: string;
-}
+}// Missing CommonModule export

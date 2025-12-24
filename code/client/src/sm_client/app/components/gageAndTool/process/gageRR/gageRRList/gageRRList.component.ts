@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain, GageRRDomainEventTypes } from "../gageRR.domain";
 import { GageRRListService } from "./gageRRList.service";
@@ -11,10 +11,12 @@ import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
 import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
-
 @Component({
     selector: 'gage-rr-list',
     templateUrl: './gageRRList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent],
+
 })
 
 export class GageRRList extends GageRRCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -22,20 +24,20 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
     angularDataService: AngularDataService;
     domain: GageRRDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GageRRAnalysisObjDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(gageRRListService: GageRRListService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRRList", angularDataService, uiRouter, gageRRDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRRList", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRListService = gageRRListService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.GAGE_R_R_LIST_GRID_CONTAINER;
@@ -56,4 +58,4 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

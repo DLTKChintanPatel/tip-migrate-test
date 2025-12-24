@@ -1,6 +1,7 @@
-import { OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import { OnInit } from '@angular/core';
-import $log from 'hlog';
+import { OnDestroy, AfterViewInit, ViewChild, Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedTmSetup, TmSetupDomain } from '../tmSetup.domain';
@@ -8,13 +9,18 @@ import { TmSetupListService } from './tmSetupList.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { StateParams } from '@uirouter/core/lib/params/stateParams';
-
+// MIGRATION: UI-Router removed - StateParams functionality replaced by ActivatedRoute
 @Component({
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -23,15 +29,14 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     gridListContainer: string;
     gridListGenericName: string;
     listGridData: ExtendedTmSetup[];
-    stateParams: StateParams;
+    stateParams: any;
     gridListConfig: TipGridConfig<any>;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-
-    constructor(tmSetupListService: TmSetupListService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super('tmSetupList', tmSetupDomain, tipSharedService);
+    constructor(tmSetupListService: TmSetupListService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmSetupList', tmSetupDomain, tipSharedService, router);
 
         this.tmSetupListService = tmSetupListService;
         this.domain = tmSetupDomain;
@@ -43,7 +48,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TM_SETUP_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TM_SETUP_LIST_GRID_GENERIC_NAME;
         this.listGridData = [];
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
@@ -63,22 +68,8 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         });
         
         // Subscribe to state changes to handle tab navigation back to revision history
-        this.tipSharedService.uiRouter.transitionService.onSuccess({ 
-            to: 'app.trainingmanagement.tmsetup.tmsetuplist'
-        }, (transition) => {
-            // When navigating back to the revision history tab, maintain the user's selected row
-            let fromState = transition.from().name;
-            let isFromTmTab = fromState && (fromState.includes('tmsetupvalidation') || 
-                                          fromState.includes('tmsetupescalation') || 
-                                          fromState.includes('tmsetupcomments'));
-            
-            if (isFromTmTab && this.domain.currentSelectedRecord && this.domain.dataGrid) {
-                setTimeout(() => {
-                    // Ensure the grid shows the user's previously selected record
-                    this.updateGridRow();
-                }, 200);
-            }
-        });
+        // TODO: Replace with Angular Router guard when implementing full Angular routing
+        // Previous UI-Router implementation removed during Angular 20 upgrade
     }
 
     ngOnDestroy(): void {
@@ -114,7 +105,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
 
         this.tmSetupListService.getTmParametersList( params )
             .subscribe( data => {
-                $log.info( 'getTmParametersList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -130,7 +121,6 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             } );
     }
 
-    
     getLatestRevisionSn() {
         let latestTmsetup = this.domain.originalGridData.reduce(this.getMax, null);
         this.domain.latestTmSetupSn = latestTmsetup && latestTmsetup.tmsetupSn ? latestTmsetup.tmsetupSn : -1;
@@ -185,7 +175,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         gridConfig.allowColumnReordering = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             e.component.beginUpdate();
             
@@ -225,7 +215,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             this.detailedRevisionDate();
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     // Update the current selection to the clicked record
@@ -268,11 +258,11 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     }
 
     cleanup(eventType, transitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

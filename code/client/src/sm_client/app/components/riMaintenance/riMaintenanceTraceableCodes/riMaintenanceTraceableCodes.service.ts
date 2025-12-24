@@ -1,4 +1,3 @@
-// LINT_TAG 866F1BEFAA79CD39B82032E9623E1937331AED33B3908F3D27F0FB0F77B39AB9
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -8,7 +7,7 @@ import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
 import { RiTransactUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/riTransactUpdateRequestDTO.model";
 import { SaveRiCommentRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveRiCommentRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
@@ -161,11 +160,9 @@ export class ReceivingInspectionTraceableCodesService {
                 "dataField":    "custom3",
                 "allowEditing": true,
                 "caption":      domain.riSetup.custom3Label || lang["CUSTOM3_LABEL"]
-            },
-        ];
+            }];
         return columns;
     }
    
 }
-
 

@@ -1,11 +1,10 @@
-// LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { OutByEmployeeService } from './outByEmployee.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -19,7 +18,7 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/ap
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GetToolsForLabelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getToolsForLabelRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -33,10 +32,36 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipDateFieldComponent,
+        TipAttributeDirectivesModule,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        WorkOrderFindFormComponent,
+        ProgramFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipDownloadFileComponent
+    ],
+    
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     workOrderMRUValues: string[];
@@ -84,8 +109,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     constructor(public checkOutTransactionService: CheckOutTransactionService, public outByEmployeeService: OutByEmployeeService,
-        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super("OutByEmployee", checkOutTransactionService, domain, tipSharedService);
+        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("OutByEmployee", checkOutTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

@@ -1,24 +1,38 @@
-// LINT_TAG 8943A3AF656C8733B40C23203E0156D8DFF45A6086010C607BDBD001618CE050
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { IpSkipLotQueryService } from './ipSkipLotQuery.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'ip-skip-lot-query',
-    templateUrl: './ipSkipLotQuery.html'
+    templateUrl: './ipSkipLotQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        PartGroupFindFormComponent
+    ],
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;
@@ -42,8 +56,8 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         this.partGroupFindFormComponent.componentSetter(e);
     }
 
-    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService) {
-        super("ipSkipLotQuery", ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotQueryService: IpSkipLotQueryService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("ipSkipLotQuery", ipSkipLotDomain, tipSharedService, router);
         this.domain = ipSkipLotDomain;
         this.ipSkipLotQueryService = ipSkipLotQueryService;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,20 +1,19 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
 import { BusinessUnitSetupService } from "./businessUnitSetup.service";
-import $log from 'hlog';
 import { BusinessUnitDTOExt, BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
-
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
 
@@ -28,8 +27,8 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     gridGtConfig: TipGridConfig<any>;
     interfaceTabEnabled: boolean;
 
-    constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,public businessUnitSetupService: BusinessUnitSetupService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, public businessUnitSetupService: BusinessUnitSetupService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -41,9 +40,6 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
         this.domain.sfeActionItemEmailTemplate = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
     }
-
-    
-
 
     prevRecord() {
         if (this.domain.showBuHistory && this.domain.businessUnitList &&
@@ -177,7 +173,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.currentBuRecord = {};
                 }
-                this.tipSharedService.uiRouter.stateService.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist');
             }
         });
     }
@@ -352,11 +348,12 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         });
     }
 
-    createBusinessUnit() {  
-        this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.businessunitsetup.businessunitactivation').then(()=>{
-            this.domain.createNewRecord(this.addBusinessUnit);  
+    createBusinessUnit() {
+        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']).then(success => {
+            if (success) {
+                this.domain.createNewRecord(this.addBusinessUnit);
+            }
         });
-       
     }
 
     getGtGridConfigs () {
@@ -369,31 +366,29 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             //var keys = e.component.getSelectedRowKeys();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.addBusinessUnit.gtType = e.selectedRowsData[0].gtype;
             this.addBusinessUnit.gtTypeBusUnit = e.selectedRowsData[0].businessUnit;
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
         return gridConfig;
     }
 
-   
-
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         if (memoText) {
             let htmlText = memoText;
-            $log.info( 'Original text :' + htmlText );
+            // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
             wrapped.find( "meta" ).remove();
             wrapped.find( "title" ).remove();
             memoText = wrapped.html();
-            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
         } else {
             return memoText;
@@ -416,7 +411,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.businessUnitList = [];
                 }
-                this.tipSharedService.uiRouter.stateService.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist');
             }
         });
     }
@@ -433,7 +428,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                     this.domain.businessUnitList = [];
 
                 }
-                this.tipSharedService.uiRouter.stateService.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist');
             }
         });
     }

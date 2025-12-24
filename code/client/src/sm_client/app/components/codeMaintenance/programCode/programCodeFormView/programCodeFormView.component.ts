@@ -1,33 +1,42 @@
-// LINT_TAG E6D2B1CAF721EC93027B9EC2988F2EAE4E19EFEC032A9E44B7739254F1E04EBF
 'use strict';
 
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeFormViewService} from "./programCodeFormView.service";
-import lodash from "lodash";
-import $log from "hlog";
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'program-code-form-view',
     templateUrl: './programCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeFormViewService: ProgramCodeFormViewService;
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeFormView", angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+
+    constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("programCodeFormView", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.programCodeFormViewService = programCodeFormViewService;
         this.domain = programCodeDomain;
         this.angularDataService = angularDataService;
@@ -89,11 +98,11 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

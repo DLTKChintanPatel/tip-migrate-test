@@ -1,27 +1,23 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {FormsModule} from "@angular/forms";
-import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {FmeProcessReportTypeBodyAndClosing} from "./fmeProcessReportTypeBodyAndClosing.component";
-import {fmeProcessReportTypeBodyAndClosingState} from "./fmeProcessReportTypeBodyAndClosing.state";
+// MIGRATION: State import disabled
+// import {fmeProcessReportTypeBodyAndClosingState} from [state file];
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                fmeProcessReportTypeBodyAndClosingState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
+        FmeProcessReportTypeBodyAndClosing
     ],
-    declarations: [FmeProcessReportTypeBodyAndClosing]
 })
 class FmeProcessReportTypeBodyAndClosingModule { }
 

@@ -1,49 +1,61 @@
-// LINT_TAG 917621ED8B8AAAD89BDFDEE97BAE730929830F310053FEB36FA4B7E43A154C9
 'use strict';
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter} from '@uirouter/angular';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
-import $log from 'hlog';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
 	selector: 'apq-void-query',
-	templateUrl: './apqVoidQuery.html'
-  })
-  export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
+	templateUrl: './apqVoidQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent
+    ]
+})
+export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     query: any;
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
     constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoidQuery",apqVoidQueryService, angularDataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
+        super("apqVoidQuery", apqVoidQueryService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
         this.apqVoidQueryService = apqVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
-        this.vari = this.angularDataService.languageObject;
+        this.navigationService = navigationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);
         this.setAccess();
     }
 
     ngOnInit(): void {
-        this.initialize();
         super.onInit();
+        this.initialize();
+        // Initialize language variables - this ensures vari[0] is available for UI elements
+        this.vari = this.angularDataService.returnLanguage();
+        // Trigger change detection to update UI elements with language data
+        this.cdr.detectChanges();
     }
 
     ngOnDestroy(): void {
@@ -150,7 +162,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
         var self = this;
         this.apqVoidQueryService.runQuery(params).subscribe(data => {
-            $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -184,5 +195,4 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.query.apqStatus = [];
     }
 }
-
 

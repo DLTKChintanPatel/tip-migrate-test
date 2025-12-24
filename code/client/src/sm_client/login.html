@@ -67,7 +67,7 @@ License: You must have a valid license purchased only from themeforest(the above
     <!-- DOC: Apply "page-sidebar-reversed" class to put the sidebar on the right side -->
     <!-- DOC: Apply "page-full-width" class to the body element to have full width page without the sidebar menu -->
 
-    <body ng-app="MetronicLoginApp" class="page-header-fixed page-sidebar-closed-hide-logo page-on-load" style="overflow:hidden">
+    <body ng-app="MetronicLoginApp" class="page-header-fixed page-sidebar-closed-hide-logo page-on-load">
         <!-- BEGIN PAGE SPINNER -->
         <div id="loader" class="page-spinner-bar">
             <div class="bounce1"></div>
@@ -77,90 +77,118 @@ License: You must have a valid license purchased only from themeforest(the above
         <!-- END PAGE SPINNER -->
         <!--div class="clearfix"> </div-->
         <!-- BEGIN CONTAINER -->
-		<div class="container-fluid login-style" style="height: 100%">
+		<div class="container-fluid login-style">
 			<img src="assets/login/images/background_1.png" class="background-one">
 			<img src="assets/login/images/background_2.png" class="background-two">
 
-			<div class="row" style="margin-top: 30px; margin-right: 60px;">
-				<div class="col pull-right">
-					<button id="deltek" name="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('deltek')">Deltek.com</button>
-					<button id="blog" type="button" class="btn header-button" onclick ="clickHeaderButton('blog')"> Blog</button>
-					<button id="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('contact')">Contact Us</button>
-					<button id="customer" type="button" class="btn header-button" onclick="clickHeaderButton('customer')">Customer Care</button>	
+			<div class="login-page-wrapper">
+				<div class="header-section">
+					<div class="row" style="margin-top: 30px; margin-right: 4%; margin-bottom: 100px;">
+						<div class="col pull-right">
+							<button id="deltek" name="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('deltek')">Deltek.com</button>
+							<button id="blog" type="button" class="btn header-button" onclick ="clickHeaderButton('blog')"> Blog</button>
+							<button id="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('contact')">Contact Us</button>
+							<button id="customer" type="button" class="btn header-button" onclick="clickHeaderButton('customer')">Customer Care</button>
+						</div>
+					</div>
 				</div>
-			</div>
+				<div class="logo-section">
+					<div class="row" style="font-family: 'Roboto Slab';">
+						<div class="col-sm-12" style="padding-left: 5%;">
+							<div><img src="assets/login/images/deltek_logomark.png" style="width: clamp(100px, 8vw, 145px);"></div>
+							<div class="workflow-title">TIPQA</div>
+							<div class="title-border"></div>
+						</div>
+					</div>
+				</div>
+				<div class="login-section">
+					<div class="row">
+						<div class="col-sm-12">
+							<div id="loginForm" class="container">
+								<div class="col-sm-3" style="padding: 0; color: red; position: absolute;">
+									<div class="modal" id="login_error_modal" tabindex="-1" role="dialog" aria-labelledby="login Error" style="display: none; position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: 350px;">
+										<div class="modal-dialog" role="document" style="margin: 0; width: 100%;">
+											<div class="modal-content">
+												<div class="modal-body" style="white-space:pre-line;">
 
-			<div class="row" style="margin-top: 100px">
-				<div class="col-sm-12" style="padding-left: 100px; font-family: 'Roboto Slab';">
-					<img src="assets/login/images/deltek_logomark.png">
-					<p class="workflow-title">TIPQA</p>
-					<div style="border-bottom: 7.69px solid #2C90BA; width: 30%;"></div>
-				</div>
-			</div>
-		
-			<div class="row" style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);">
-				<div class="col-sm-12">
-					<div id="loginForm" class="container">
-						<div class="row">
-							<div class="col-sm-3" style="padding: 0; color: red;">
-								<div class="modal" id="login_error_modal" tabindex="-1" role="dialog" aria-labelledby="login Error" style="display: none; position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: 350px;">
-									<div class="modal-dialog" role="document" style="margin: 0; width: 100%;">
-										<div class="modal-content">
-											<div class="modal-body" style="white-space:pre-line;">
-												
+												</div>
+												<div class="modal-footer" style="padding: 10px;">
+													<button id="inlineYesBtn" type="button" onclick="loginErrorModalOkClicked()" class="btn btn-primary btn-sm rounded-lg" >OK</button>
+												</div>
 											</div>
-											<div class="modal-footer" style="padding: 10px;">
-												<button id="inlineYesBtn" type="button" onclick="loginErrorModalOkClicked()" class="btn btn-primary btn-sm rounded-lg" >OK</button>
+										</div>
+									</div>
+
+									<div class="modal" id="multiple_login_user" tabindex="-1" role="dialog" aria-labelledby="login Error" style="display: none; position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: 350px;">
+										<div class="modal-dialog" role="document" style="margin: 0; width: 100%;">
+											<div class="modal-content">
+												<div class="modal-body" style="white-space:pre-line;">
+
+												</div>
+												<div class="modal-footer" style="padding: 10px;">
+													<button id="continueBtn" type="button" onclick="signoutFromOtherDevice()" class="btn btn-primary btn-sm rounded-lg" >Continue</button>
+													<button id="confirmBtn" type="button" onclick="multipleLoginUserError()" class="btn btn-primary btn-sm rounded-lg" >Cancel</button>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-offset-2 col-sm-5 login-form">
+										<div class="login-form-content">
+											<label style="color: white;">USER ID</label>
+											<input type="text" class="form-control" ng-model="login" placeholder="User Id" name="name"
+											id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');"/>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-offset-2 col-sm-5 login-form" style="margin-top: 10px;">
+										<div class="login-form-content">
+											<label style="color: white;">PASSWORD</label>
+											<input type="password" class="form-control" type="password" ng-model="password" placeholder="Password" name="word" id="pwd"
+											 autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" />
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="col-sm-offset-2 col-sm-5 login-form">
+										<div class="login-form-content">
+											<div class="button-container">
+												<button class="btn login-button" type="button" id="login" name="login">Login</button>
+												<a href="#" class="dmViewer-style" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DM Viewer</a>
 											</div>
 										</div>
 									</div>
 								</div>
 
-								<div class="modal" id="multiple_login_user" tabindex="-1" role="dialog" aria-labelledby="login Error" style="display: none; position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: 350px;">
-									<div class="modal-dialog" role="document" style="margin: 0; width: 100%;">
-										<div class="modal-content">
-											<div class="modal-body" style="white-space:pre-line;">
-												
+								<div class="row" id="samlLoginSection" style="display: none;">
+									<div class="col-sm-offset-2 col-sm-5 login-form saml-section">
+										<div class="saml-content">
+											<div class="saml-divider">
+												<div class="saml-divider-line"></div>
+												<span class="saml-divider-text">Or sign in with</span>
+												<div class="saml-divider-line"></div>
 											</div>
-											<div class="modal-footer" style="padding: 10px;">
-												<button id="continueBtn" type="button" onclick="signoutFromOtherDevice()" class="btn btn-primary btn-sm rounded-lg" >Continue</button>
-												<button id="confirmBtn" type="button" onclick="multipleLoginUserError()" class="btn btn-primary btn-sm rounded-lg" >Cancel</button>
+											<div class="saml-button-container">
+												<button class="btn saml-button" type="button" id="samlLogin" name="samlLogin">Sign in with SAML</button>
 											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-							<div class="col-sm-5 login-form" >
-								<label style="color: white;">USER ID</label>
-								<input type="text" class="form-control" ng-model="login" placeholder="User Id" name="name" 
-								id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');"/>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-sm-5 login-form" style="margin-top: 10px; border-radius: 5px;">
-								<label style="color: white;">PASSWORD</label>
-								<input type="password" class="form-control" type="password" ng-model="password" placeholder="Password" name="word" id="pwd"
-								 autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" />
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="col-sm-5 login-form">
-								<button class="btn login-button" type="button" id="login" name="login">Login</button>
-							</div>
-						</div>
-		
-						<div class="row"></div>
-							<div class="col-sm-5 login-form">
-								<a href="#" class="dmViewer-style" onclick="dmViewerClick()" id="DMViewer" name="DMViewer" 
-								>DM Viewer</a>
 							</div>
 						</div>
 					</div>
 				</div>
-				<footer class="footer">
-					<p >&copy; Deltek. All rights reserved.</p>
-				</footer>
+
+				
+				<div class="footer-section">
+					<footer class="footer">
+						<p >&copy; Deltek. All rights reserved.</p>
+					</footer>
+				</div>
 			</div>
 		</div>
         <!-- END CONTAINER -->
@@ -210,6 +238,28 @@ License: You must have a valid license purchased only from themeforest(the above
 			};
 			$(document).ready(function(){
 			var $loading = $('#loader').hide();
+			$.ajax('http://localhost:8080/TipQAWeb/authorize', {
+				method: 'PUT',
+				contentType: 'application/json',
+				processData: false,
+				data: JSON.stringify({
+					client: 'SFS'
+				})
+			})
+			.then(function(propertyInfo) {
+				if(propertyInfo && propertyInfo[0] && propertyInfo[0].SAML_AUTHENTICATION == 'TRUE') {
+					$('#samlLoginSection').show();
+					$('#samlLoginSection').css('display', 'block');
+					$('#samlLoginSection').css('visibility', 'visible');
+				}
+			})
+			.catch(function(error) {
+				console.log('Error checking auth settings:', error);
+			});
+
+			$("#samlLogin").click(function() {
+				window.location.replace("../saml/login");
+			});
 
 			$("#loginid").trigger("focus");
 			$("#loginForm").keyup(function(event){
@@ -284,11 +334,11 @@ License: You must have a valid license purchased only from themeforest(the above
 						  if (result.messageType == 'INFO') {
 								console.log('forcePasswordChange: ' + result.forcePasswordChange);
 								console.log('showDashboard: ' + result.showDashboard);
-								// window.location.replace("index.spa.html#!/app/transfer");
+								// window.location.replace("index.spa.html#/app/transfer");
 								let url = new URL(window.location.href);
 								let pathName = url.pathname.replace("login", "index.spa");
 								url.pathname = pathName;
-								url.hash = "#!/app/transfer";
+								url.hash = "#/app/transfer";
 								sessionStorage.removeItem("overageCountExceededParams");
 								if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 									sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));

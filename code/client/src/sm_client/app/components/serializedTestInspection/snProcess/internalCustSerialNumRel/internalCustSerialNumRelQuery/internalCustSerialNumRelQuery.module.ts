@@ -1,34 +1,36 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {internalCustSerialNumRelQueryState} from "./internalCustSerialNumRelQuery.state";
-import {TipAttributeDirectivesModule} from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State import disabled
+// import {internalCustSerialNumRelQueryState} from [state file];
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {InternalCustSerialNumRelQuery} from "./internalCustSerialNumRelQuery.component";
-import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import {OperationFindFormModule} from "../../../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import {WorkOrderFindFormModule} from "../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import {LocationFindFormModule} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import {ModelNumberFindFormModule} from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module";
-import {SerialAssignFindFormModule} from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
-import {ProjectFindFormModule} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.module";
-import {ContractFindFormModule} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
-import {CustomerFindFormModule} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {OperationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import {WorkOrderFindFormModule} from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import {LocationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import {ModelNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module";
+import {SerialAssignFindFormModule} from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
+import {ProjectFindFormModule} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import {ContractFindFormModule} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
+import {CustomerFindFormModule} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                internalCustSerialNumRelQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         PartNumberFindFormModule,
         OperationFindFormModule,
         WorkOrderFindFormModule,
@@ -38,9 +40,8 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
         ProjectFindFormModule,
         ContractFindFormModule,
         CustomerFindFormModule,
-
+        InternalCustSerialNumRelQuery
     ],
-    declarations: [InternalCustSerialNumRelQuery]
 })
 class InternalCustSerialNumRelQueryModule { }
 

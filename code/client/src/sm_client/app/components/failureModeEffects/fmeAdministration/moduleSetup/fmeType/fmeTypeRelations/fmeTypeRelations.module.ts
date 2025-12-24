@@ -1,25 +1,25 @@
 import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from '@uirouter/angular';
-import { fmeTypeRelationsState } from './fmeTypeRelations.state';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FmeTypeRelationsComponent } from './fmeTypeRelations.component';
 import { FmeTypeRelApprovalGroupModule } from "./fmeTypeRelApprovalGroup/fmeTypeRelApprovalGroup.module";
 import { FmeTypeRelCaTypeModule } from "./fmeTypeRelCaType/fmeTypeRelCaType.module";
-import { FmeTypeRelProcessReportModule } from "./fmeTypeRelProcessReport/fmeTypeRelProcessReport.module";
+import { FmeTypeRelProcessReportModule } from './fmeTypeRelProcessReport/fmeTypeRelProcessReport.module';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                fmeTypeRelationsState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         FmeTypeRelApprovalGroupModule,
         FmeTypeRelCaTypeModule,
-        FmeTypeRelProcessReportModule
+        FmeTypeRelProcessReportModule,
+        FmeTypeRelationsComponent
     ],
-    declarations: [FmeTypeRelationsComponent]
 })
 class FmeTypeRelationsModule { }
 export { FmeTypeRelationsModule };

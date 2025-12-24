@@ -1,30 +1,36 @@
-// LINT_TAG F263C15C51EE38DB431095E584AE77633354EEAA3E4E523EB1DD735969E3DAEF
 'use strict';
 
-
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
+import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
-import $log from 'hlog';
-import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { TmJobTypeListService } from './tmJobTypeList.sevice';
-import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
-import lodash from 'lodash';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-job-type-list',
-	templateUrl: './tmJobTypeList.html'
+	templateUrl: './tmJobTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
   })
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeListService: TmJobTypeListService;
@@ -35,19 +41,19 @@ import lodash from 'lodash';
     domain: TmJobTypeDomain;
     tmJobTypeListGridConfig: TipGridConfig<any>;
     tmJobTypeGridHelper: GridHelper;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService, router);
             this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
             this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME;
             this.tmJobTypeListService = tmJobTypeListService;
             this.originalGridData = [];
             this.domain = tmJobTypeDomain;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.angularDataService = tipSharedService.angularDataService;
             this.vari = this.angularDataService.languageObject;
             this.setAccess();
@@ -104,7 +110,7 @@ import lodash from 'lodash';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -121,7 +127,7 @@ import lodash from 'lodash';
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();

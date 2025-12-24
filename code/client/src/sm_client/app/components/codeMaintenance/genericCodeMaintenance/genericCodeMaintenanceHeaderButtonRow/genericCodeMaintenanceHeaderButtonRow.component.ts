@@ -1,20 +1,26 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
-	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html'
-  })
+	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
@@ -29,15 +35,15 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() disableNewButton: boolean = false;
     @Input() disableDeleteButton: boolean = false;
     @Input() disalbeSaveCancelButton: boolean = false;
+    @Input() externalLockedByOther?: boolean;
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("codeMaintenanceHeaderButtonRow", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super("codeMaintenanceHeaderButtonRow", angularDataService, navigationService, tipSharedService, router);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -50,24 +56,30 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.disableNewButton || this.domain.isViewOnly() || this.isDisabledForSampling();
+        return this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disableNewButton || this.domain.isViewOnly() || this.isDisabledForSampling();
     }
 
     isDeleteDisable() {
-        return this.domain.isRecordEdited() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+        return this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
             || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
 
     isSaveDisable() {
-        return !this.domain.isRecordEdited() || this.domain.isViewOnly() || this.disalbeSaveCancelButton;
+        return !this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.domain.isViewOnly() || this.disalbeSaveCancelButton;
     }
 
     isCancelDisable() {
-        return !this.domain.isRecordEdited() || this.disalbeSaveCancelButton;
+        return !this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disalbeSaveCancelButton;
     }
 
     isReactiveDisable() {
         return this.domain.isViewOnly() || this.checkBusinessUnit();
+    }
+
+    hasUnsavedChangesInParent(): boolean {
+        // For Module 4, only check if record is locked by another user
+        // Same user should be able to use buttons even with unsaved changes
+        return this.externalLockedByOther === true;
     }
 
 	prevRecord() {
@@ -129,10 +141,13 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     createNewRecord() {
-        this.domain.setRecordEdited(true);
-        this.domain.setNewRecord(true);
-        this.navToTab(this.tabMoveTo);
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+        this.navToTab(this.tabMoveTo).then(success => {
+            if (success) {
+                this.domain.setRecordEdited(true);
+                this.domain.setNewRecord(true);
+                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+            }
+        });
     }
 
     cancelChanges() {

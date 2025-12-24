@@ -1,45 +1,50 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AssetCategoryDomain} from './assetCategory.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { AssetCategoryService } from './assetCategory.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'asset-category',
-    templateUrl: './assetCategory.html'
+    templateUrl: './assetCategory.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class AssetCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCategoryDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-
     constructor(private assetCategoryService: AssetCategoryService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategory", angularDataService, uiRouter, assetCategoryDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetCategory", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
         this.domain = assetCategoryDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
-
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
@@ -50,11 +55,9 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
                 }
             });
     }
-
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-    
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
             "isNew":        false,
@@ -63,7 +66,6 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
             "categoryDesc": this.domain.getCurrentSelectedRecord().categoryDesc,
             "status":       isReactivating ? "A" : "I",
         };
-
         this.assetCategoryService.deleteAssetCategory(params)
             .subscribe(data => {
                 if (data.message) {
@@ -74,4 +76,4 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
                 }
             });
     }
-}
+}// Missing CommonModule export

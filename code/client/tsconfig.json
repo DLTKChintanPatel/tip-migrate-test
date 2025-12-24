@@ -2,7 +2,6 @@
   "compilerOptions": {
     "allowJs": true,
     "target": "ES2022",
-    "rootDir": "./src",
     "outDir": "./dist",
     "noImplicitAny": false,
     "declaration": true,
@@ -10,6 +9,9 @@
     "sourceMap": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "incremental": false,
+    "tsBuildInfoFile": null,
+    "composite": false,
     "strict": false,
     "strictNullChecks": false,
     "strictFunctionTypes": false,
@@ -21,6 +23,7 @@
     "noFallthroughCasesInSwitch": false,
     "module": "ESNext",
     "paths": {
+      "src/*": ["./src/*"],
       "hlog": ["src/sm_client/scripts/hiram-logger.js"],
       "jquery/globalize": ["src/sm_client/scripts/globalize.js"],
       "angular-ui-bootstrap": ["src/sm_client/scripts/ui-bootstrap-tpls.min.js"]
@@ -45,23 +48,24 @@
       "dom"
     ],
     "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": false,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "useDefineForClassFields": false
   },
   "compileOnSave": true,
-  "angularCompilerOptions": { 
-    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": false,
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
-    "fullTemplateTypeCheck": false,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "compilationMode": "full"
   },
   "include": [
-    "./src/**/*.ts",
+    "src/**/*.ts",
     "./node_modules/devextreme/**/*.ts"
-, "src/sm_client/app/components/codeMaintenance/taskCode1/taskCode.domain.js", "src/sm_client/app/components/codeMaintenance/apprReject/apprReject.domain.js", "src/sm_client/app/components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.js", "src/sm_client/app/components/codeMaintenance/dmType/dmTypeHistory/dmTypeHistory.component.ts"  ],
+  ],
   "exclude": [
     "node_modules",
     "product",

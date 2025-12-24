@@ -1,24 +1,23 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeIntegrationState } from "./integration.state";
-import { CaTypeIntegration } from "./integration.component";
-
-
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// 
+// MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeIntegrationState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeIntegration ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class CaTypeIntegrationModule { }
-
-export { CaTypeIntegrationModule };
+export class IntegrationModule {}

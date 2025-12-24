@@ -2,21 +2,33 @@
 
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
-import {PartGroupToCommonRelationService} from './partGroupToCommonRelation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+import { Router } from '@angular/router';import {PartGroupToCommonRelationService} from './partGroupToCommonRelation.service';
 import {PartGroupToCommonRelationDomain} from './partGroupToCommonRelation.domain';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
-
-
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 @Component({
 	selector: 'part-group-to-common-relation',
-    templateUrl: './partGroupToCommonRelation.html'
+    templateUrl: './partGroupToCommonRelation.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    RouterModule
+  ],
+    
   })
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
@@ -26,13 +38,13 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
     vari: any[];
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(partGroupToCommonRelationService: PartGroupToCommonRelationService, angularDataService: AngularDataService,
         partGroupToCommonRelationDomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonRelation", angularDataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupToCommonRelation", angularDataService, navigationService, partGroupToCommonRelationDomain, tipSharedService, router);
 
         this.domain = partGroupToCommonRelationDomain;
         this.angularDataService = angularDataService;
@@ -40,7 +52,7 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupToCommonRelationService = partGroupToCommonRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -57,4 +69,4 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         this.validateUnAuthorizedAccess("IPfrmIpPgrpToCrit121");
     }
 
-}
+}// Missing CommonModule export

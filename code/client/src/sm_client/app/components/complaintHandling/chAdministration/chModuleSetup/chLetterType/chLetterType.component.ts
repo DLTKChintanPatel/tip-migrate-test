@@ -1,39 +1,44 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Component } from "@angular/core";
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { ChLetterTypeCommonController } from "./chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "./chLetterType.domain";
 import { ChLetterTypeService } from "./chLetterType.service";
 import { GenericCodeMaintenanceTabsComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SaveOrUpdateChLetterTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'ch-letter-type',
     templateUrl: './chLetterType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
-
-export class ChLetterType extends ChLetterTypeCommonController implements OnInit, OnDestroy{
+export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     chLetterTypeService: ChLetterTypeService;
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(chLetterTypeService: ChLetterTypeService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterType", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chLetterType", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         
         this.chLetterTypeService = chLetterTypeService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.domain.screenReadOnly = true;
@@ -43,12 +48,8 @@ export class ChLetterType extends ChLetterTypeCommonController implements OnInit
 
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     allowPrev() {
@@ -192,12 +193,15 @@ export class ChLetterType extends ChLetterTypeCommonController implements OnInit
     }
 
     createNewChLetterType() {
-        this.navToTab('general');
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.modifiedIntroductionText = "";
-        this.domain.modifiedClosingText = "";
-        this.domain.modifiedRecord = this.defaultValues();
+        this.navToTab('general').then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.modifiedIntroductionText = "";
+                this.domain.modifiedClosingText = "";
+                this.domain.modifiedRecord = this.defaultValues();
+            }
+        });
     }
 
     defaultValues() {
@@ -259,25 +263,6 @@ export class ChLetterType extends ChLetterTypeCommonController implements OnInit
         }
         this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                // if(!transitionInfo.goingToState.includes('app.chlettertype')) this.domain.clear();
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
 }
+
+export { ChLetterTypeComponent as ChLetterType };

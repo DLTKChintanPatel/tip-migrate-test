@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface GAppClass extends BaseInterface {
      GAppClassPk?: number;
      appClass?: string;

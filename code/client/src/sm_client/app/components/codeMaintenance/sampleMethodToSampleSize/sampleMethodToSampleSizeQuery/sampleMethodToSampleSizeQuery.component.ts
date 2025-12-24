@@ -1,15 +1,17 @@
-// LINT_TAG B6EFE20AA5E672EFF23F26586FF3B54F09187C67BA71E0A94198129CE6A7500F
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { ToolTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
@@ -17,7 +19,13 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
 
 @Component({
     selector: 'sample-method-to-sample-size-query',
-    templateUrl: './sampleMethodToSampleSizeQuery.html'
+    templateUrl: './sampleMethodToSampleSizeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
@@ -37,8 +45,8 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         this.toolTypeFindFormComponent.componentSetter(element);
     }
 
-    constructor(sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super('sampleMethodToSampleSizeQuery', sampleMethodToSampleSizeDomain, tipSharedService);
+    constructor(sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService, router: Router) {
+        super('sampleMethodToSampleSizeQuery', sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeQueryService = sampleMethodToSampleSizeQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -82,6 +90,5 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         this.appliesToIp = undefined;
         this.appliesToRi = undefined;
     }
-
 
 }

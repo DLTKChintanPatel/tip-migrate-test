@@ -1,9 +1,10 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
@@ -26,14 +27,32 @@ import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../locationFindForm/locationFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import dxTreeList, { Row } from 'devextreme/ui/tree_list';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
-  templateUrl: './assetNumberFindForm.html'
+  templateUrl: './assetNumberFindForm.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent,
+        FormsModule,
+        CommonModule,
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
+        GridComponent,
+        FindFormComponent,
+        AssetCategoryFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        StockRoomLocFindFormComponent
+    ]
 })
-
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
@@ -72,7 +91,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild(GridComponent) assetStatusDataGrid: GridComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -111,7 +130,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.selectedRows = [];
         this.getMRUItems();
     }
-    
+
     ngAfterViewInit() {
         this.clearFields();
         this.statusCodeList = [];
@@ -119,7 +138,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.getAssetStatusList();
         this.assetNumberTreeListConfig = this.getAssetNumberTreeListConfig();
     }
-    
+
     getMRUItems() {
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -353,8 +372,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'statusDesc',
                 "caption":   this.lang.DESCRIPTION
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -456,7 +475,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     onListTabOpen() {
-        /* 
+        /*
         * This method will be called when the List tab is opened and will clear the previous selection
         * then will select the first record if data exists.
         */
@@ -466,7 +485,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             if (treeInstance) {
                 // Clear all previous selections
                 treeInstance.clearSelection();
-                
+
                 // Select the first record if data exists
                 const visibleRows: Row<any, any>[] = treeInstance.getVisibleRows();
                 if (visibleRows && visibleRows.length > 0) {
@@ -563,7 +582,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             if(this.isQueryClicked && !listNullOrEmpty(this.assetNumberListGridData)) {
                 let keys = treeList.getSelectedRowKeys();
                 if (keys.length == 0) {
-                    treeList.selectRowsByIndexes([0]);        
+                    treeList.selectRowsByIndexes([0]);
                     this.selectedRows = treeList.getSelectedRowsData();
                     if (this.multiSelect) {
                         this.processSelection();
@@ -571,7 +590,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 }
                 this.isQueryClicked = false;
             }
-            
+
         };
         treeListConfig.onSelectionChanged = (event) => {
             this.selectedRows = event.selectedRowsData;
@@ -599,7 +618,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         allTools = this.selectedRows.map((row: GtMaster) => row.toolNum);
         while (parentList.length) {
             let assetNumberListTmp = this.assetNumberListGridData as GtMaster[];
-            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum)) 
+            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum))
                 && (parentList.includes(row.testStationNum)));
             parentList = [];
             newList.forEach(row=>{
@@ -848,7 +867,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     openLocationFindForm() {
         this.locationFindFormComponent.showFindForm({moduleType: 'GT'});
     }
-     
+
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {
         if (rows && rows.length > 0) {
             this.findFormData.locationCode = rows[0].locateCode;
@@ -859,7 +878,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.findFormLoaded.stockRoomLocFindForm = true;
         setTimeout(() => {
             this.stockRoomLocFindFormComponent.showFindForm();
-        }); 
+        });
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
@@ -882,7 +901,7 @@ type FindFormDataType = {
     toolFamily?: string;
     owningOrganization?: string;
     isForTransfer?: boolean;
-    
+
 }
 
 type ClearObjectDataType = {
@@ -906,5 +925,4 @@ export type AssetNumberFindFormResponseType = {
     selectedRows: GtMaster[] | GtTransUseInfoObj[],
     multiSelect: boolean,
 }
-
 

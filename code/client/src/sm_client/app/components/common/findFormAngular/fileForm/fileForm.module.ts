@@ -6,12 +6,12 @@ import { NgxDropzoneModule } from 'ngx-dropzone';
 @NgModule({
     imports: [
         CommonModule,
-        NgxDropzoneModule
+        NgxDropzoneModule,
+        FileFormComponent
     ],
-    declarations: [FileFormComponent],
     exports: [
         FileFormComponent
-    ]
+    ],
 })
 class FileFormModule { }
 

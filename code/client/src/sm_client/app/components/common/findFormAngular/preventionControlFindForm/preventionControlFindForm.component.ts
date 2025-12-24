@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -11,7 +14,15 @@ import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domai
 
 @Component({
   selector: 'tip-prevention-control-find-form',
-  templateUrl: './preventionControlFindForm.html'
+  templateUrl: './preventionControlFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;
@@ -59,8 +70,8 @@ export class PreventionControlFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -114,4 +125,4 @@ export class PreventionControlFindFormComponent implements OnInit {
 
 type PreventionControlFindFormType = {
     preventionControl?: string;
-}
+}// Missing CommonModule export

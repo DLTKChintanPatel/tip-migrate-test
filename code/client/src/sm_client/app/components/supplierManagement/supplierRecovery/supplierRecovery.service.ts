@@ -1,11 +1,9 @@
-// LINT_TAG D675D75B18F0743827EAE8C053BBE1F13E2320E16D47408E8492078C70C59070
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -158,8 +156,6 @@ export class SupplierRecoveryService {
         ];
         return columns;
     }
-
-
 
     getSpecificRemarks(params) {
         //Needs

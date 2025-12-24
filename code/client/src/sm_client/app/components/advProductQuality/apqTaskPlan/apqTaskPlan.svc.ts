@@ -10,7 +10,7 @@ import { GTaskPLanTemplateListRequestDTO } from "src/sm_client/app/common/datase
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
 import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 @Injectable({
@@ -323,8 +323,7 @@ export class ApqTaskPlanService {
                 "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -354,5 +353,9 @@ export class ApqTaskPlanService {
 
     getApqTypeTaskPlanTempRelList(request: ApqTypeRequestDTO) {
         return this.angularDataService.getApqTypeTaskPlanTempRelList(request).pipe( map(result => result.body));
+    }
+
+    sendTaskPlanAssignEmails ( request ) {
+        return this.angularDataService.sendTaskPlanAssignEmails( request ).pipe(map(result => result.body));
     }
 }

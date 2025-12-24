@@ -1,34 +1,39 @@
-// LINT_TAG 194AF569F787C44AAD421FECC1943A5256496FF38E65CC302F25726F0BB2024
 'use strict';
-import $log from 'hlog';
 import {WorkShiftFormViewService} from './workShiftFormView.service';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {WorkShiftUpdateRequestDTO} from "../../../../common/dataservice/dto/workShiftUpdateRequestDTO.model";
+import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/workShiftUpdateRequestDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'work-shift-form-view',
     templateUrl: './workShiftFormView.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{
     workShiftFormViewService: WorkShiftFormViewService;
     angularDataService: AngularDataService;
     domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
-    constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
-            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftFormView", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+    constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
+            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+        super("workShiftFormView", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService, router);
         this.workShiftFormViewService = workShiftFormViewService;
         this.domain = workShiftDomain;
         this.angularDataService = angularDataService;
@@ -161,11 +166,11 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

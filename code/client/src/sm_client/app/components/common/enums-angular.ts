@@ -3,8 +3,6 @@
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 
-
-
 export class Enums {
 
   GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES;
@@ -43,7 +41,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // AC > Country Code
     COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
     COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
-
 
     // AC-> Logged In Users
     LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer',
@@ -135,7 +132,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PART_GROUP_CLAUSE_CODE_RELATION_GRID_CONTAINER = 'partGroupClauseCodeRelationGridContainer',
     PART_GROUP_CLAUSE_CODE_RELATION_GRID_GENERIC_NAME = 'partGroupClauseCodeRelationGridGenericName',
 
-
     // MD Planning Type
     PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer",
     PLANNING_TYPE_GRID_GENERIC_NAME = "planningTypeGridGenericName",
@@ -193,7 +189,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // MD > Personnel Class
     TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer",
     TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName",
-
 
   //AC > TM Personnel Type
   TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = 'tmPersonnelTypeListGridContainer',
@@ -340,11 +335,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     INTERVAL_TYPE_GRID_CONTAINER = "intervalTypeGridContainer",
     INTERVAL_TYPE_GRID_GENERIC_NAME = "intervalTypeListGenericName",
 
-
     // procedure Code action
     PROCEDURE_CODE_GRID_CONTAINER = "procedureCodeGridContainer",
     PROCEDURE_CODE_GRID_GENERIC_NAME = "procedureCodeListGenericName",
-
 
     //TM > Escalation
     TM_ESCALATION_GRID_CONTAINER = 'tmEscalationGridContainer',
@@ -530,7 +523,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //AM > Escalation
     AM_ESCALATION_GRID_CONTAINER = "amEscalationListContainer",
     AM_ESCALATION_GRID_GENERIC_NAME = "amEscalationListGenericName",
-
 
    //APQ Escalation Grid
     APQ_ESCALATION_GRID_CONTAINER =  "apqEscalationListGenericName",
@@ -828,7 +820,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_CONTAINER = 'procedureToCommonRelCommonRelationGridContainer',
   PROCEDURE_TO_COMMON_REL_COMMON_RELATION_GRID_GENERIC_NAME = 'procedureToCommonRelCommonRelationGridGenericName',
 
-
 //RI > Part Group To Common Relation
     RI_PART_GROUP_GRID_CONTAINER     = 'riPartGroupListGridContainer',
     RI_PART_GROUP_GENERIC_NAME  = 'riPartGroupListGenericName',
@@ -878,7 +869,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     IP_MASTER_SAMPLING_LIST_HIST_GRID_CONTAINER = "ipMasterRelationSamplingListHistGridContainer",
     IP_MASTER_SAMPLING_LIST_HIST_GRID_GENERIC_NAME = "ipMasterRelationSamplingListHistGeneraicName",
 
-
     // IP > Part Group to Common Criteria
     IP_PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER = 'partGroupToCommonCriteriaGridContainer',
     IP_PART_GROUP_TO_COMMON_CRIT_GRID_GENERIC_NAME = 'partGroupToCommonCriteria',
@@ -907,7 +897,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROGRAM_TO_NOTIFICATION_GROUP_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_CONTAINER = "programToNotificationRelationGridContainer",
   PROGRAM_TO_NOTIFICATION_GROUP_RELATION_GRID_GENERIC_NAME = "programToNotificationGridGenericName",
-
 
   TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER = "traceableBOMUpperHistoryGridContainer",
   TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName",
@@ -1021,7 +1010,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   APPROVAL_GROUP_DM_TYPE_LIST_GRID_CONTAINER = "approvalGroupDMTypeListGridContainer",
   APPROVAL_GROUP_DM_TYPE_LIST_GRID_GENERIC_NAME = "approvalGroupDMTypeListGeneraicName",
-
 
   CATEGORY_DM_TYPE_LIST_GRID_CONTAINER = "dmcategoryTypeListGridContainer",
   CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME = "dmcategoryTypeListGridGenericName",
@@ -1404,7 +1392,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
 
-
   // RSK Process
   RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
   RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "rskListGridGenericName",
@@ -1439,7 +1426,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Consumable Transaction In Grid
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
-
 
   //GT Asset Transaction Grid
   GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
@@ -1482,8 +1468,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_OUT_TRANSFER_OUT_TREE_LIST_GENERIC_NAME = "gtOutTransferOutTreeListGenericName",
   GT_OUT_TO_SUPPLIER_TREE_LIST_GENERIC_NAME = "gtOutFromSupplierTreeListGenericName",
 
-
-
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
@@ -1491,7 +1475,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // SFE traceability Bom Grid
     SFE_TRACEABILITY_BOM_GRID_CONTAINER = "sfeTraceabilityBomGridContainer",
     SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME = "sfeTraceabilityBomGridGenericName",
-
 
     // SFE Action Items History List
     ACTION_ITEMS_HISTORY_GRID_CONTAINER = "actionItemHistoryListGridContainer",
@@ -1595,7 +1578,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateWoWorkInstructionGridGenericName",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
-
   // procedure Code action
   PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName",
   PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
@@ -1616,7 +1598,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName",
   MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
   MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
-
 
  //Ip inspection maintenance
  IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
@@ -1680,7 +1661,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRACE_ELEMENT_STATUS_GRID_CONTAINER = "traceElementStatusGridContainer",
   TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME = "traceElementStatusGenericName",
 
-
   SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer',
   SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName',
 
@@ -1703,7 +1683,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SN_PARAMS_LIST_GRID_GENERIC_NAME = "snParametersListGridGenericName",
   SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
   SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
-
 
   NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer',
   NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
@@ -1789,9 +1768,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DV_LIST_GRID_CONTAINER = "dvListGridContainer",
   DV_LIST_GENERIC_NAME = "dvListGenericName",
 
-
   DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
-
 
   //Tcm Host Inventory
   TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
@@ -1813,7 +1790,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // AC > SErver Log Maintenance
   SERVER_LOG_MAINTENANCE_GRID_CONTAINER = "serverLogMaintenaceGridContainer",
-
 
    /**auditProcess*/
    AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer',
@@ -1861,7 +1837,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    DM_LIST_PIVOT_CONTAINER = 'dmListPivotContainer',
    DM_LIST_PIVOT_GENERIC_NAME = 'dmListPivotGenericName',
 
-
    SUPPLIER_PURCHASE_GRID_GENERIC_NAME = 'suppurchasegrid',
    SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME = 'suppurchaseclause',
    SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME = 'suppurchasereceipts',
@@ -1871,7 +1846,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME = 'supviewmonthbysupplier',
    SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart',
    SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity',
-
 
    //IP Grids
    IP_LIST_GRID_CONTAINER = 'ipGridContainer',
@@ -1897,7 +1871,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     TC_UPPER_LEVEL_GRID_CONTAINER = 'tcUpperLevelGridContainer',
     TC_UPPER_LEVEL_GRID_GENERIC_NAME = 'tcUpperLevel',
 
-
    //SN
    SN_RANGE_GRID_CONTAINER = 'snRangeGridContainer',
    SN_RANGE_GENERIC_NAME = 'snRangeGenericName',
@@ -1921,8 +1894,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME = "serialNumberAssignmentsListGenericName",
    SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER = "serialNumberAssignmentsHistListGridContainer",
    SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME = "serialNumberAssignmentsHistListGenericName",
-
-
 
    GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer",
    GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName",
@@ -1975,7 +1946,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   APPROVAL_GROUP_RELATION_GRID_CONTAINER = "approvalGroupRelationGridContainer",
   APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME = "approvalGroupRelationGridGenericName",
 
-
  //PROJECT_TO_PLAN_APPROVAL
  PROJECT_TO_PLAN_APPROVAL_GRID_CONTAINER = "projectToPlanApprovalGridContainer",
  PROJECT_TO_PLAN_APPROVAL_GRID_GENERIC_NAME = "projectToPlanApprovalGridGenericName",
@@ -1994,7 +1964,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  PROCESS_TO_COMMON_LIST_GRID_CONTAINER = "processToCommonListGridContainer",
  PROCESS_TO_COMMON_LIST_GENERIC_NAME = "processToCommonList",
 
-
  // nonconformance
  NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer",
  NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName",
@@ -2002,7 +1971,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  // title occupation
  TITLE_OCCUPATION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer",
  TITLE_OCCUPATION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails",
-
 
  //Security Group List
  SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer",
@@ -2112,7 +2080,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
    CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_CONTAINER = "caTypeRelStandardTextGridContainer",
    CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_GENERIC_NAME = "caTypeRelStandardTextGridGenericName",
 
-
   //Am Type List
   AM_TYPE_LIST_GRID_CONTAINER = "amTypeListGridContainer",
   AM_TYPE_LIST_GRID_GENERIC_NAME = "amTypeListGridGenericName",
@@ -2143,7 +2110,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_INSPECT_LIST_PIVOT_CONTAINER = 'riInspectListPivotContainer',
   RI_INSPECT_LIST_PIVOT_GENERIC_NAME = 'riInspectListPivotGenericName',
 
-
   // RI Maintenance
   RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer",
   RI_MAINTENANCE_LIST_GENERIC_NAME = "riMaintenanceGridGenericName",
@@ -2151,8 +2117,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RI Paramaters
   RI_PARAMS_REVISION_HISTORY_GRID_CONTAINER = "RIParamasRevisionHistoryGridContainer",
   RI_PARAMS_REVISION_HISTORY_GENERIC_NAME = "RIParamasRevisionHistoryGridGenericName",
-
-
 
   // Corrective Action
   CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER = "caActionHistoryGridContainer",
@@ -2166,36 +2130,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ASSET_STATUS_LIST_GENERIC_NAME = "assetStatusListGenericName",
   ASSET_STATUS_LIST_GRID_CONTAINER = "assetStatusGridContainer",
 
-
-
   // asset repair action
   SAMPLE_ADJUST_GENERIC_NAME = "sampleAdjustListGenericName",
   SAMPLE_ADJUST_LIST_GRID_CONTAINER = "sampleAdjustGridContainer",
-
-
-
 
   // asset limitation action
   ASSET_LIMITATION_LIST_GENERIC_NAME = "assetLimitationListGenericName",
   ASSET_LIMITATION_LIST_GRID_CONTAINER = "assetLimitationGridContainer",
 
-
-
   //RI Code Maint RI Clause
   RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer",
   RI_CLAUSE_LIST_GRID_GENERIC_NAME = "riClauseListGridGenericName",
-
 
   // federal Supply Classification action
   FEDERAL_SUPPLY_CLASSIFICATION_LIST_GENERIC_NAME = "federalSupplyClassificationListGenericName",
   FEDERAL_SUPPY_CLASSIFICATION_LIST_GRID_CONTAINER = "federalSupplyClassificationGridContainer",
 
-
   // interval type action
   INTERVAL_TYPE_LIST_GENERIC_NAME = "intervalTypeListGenericName",
   INTERVAL_TYPE_LIST_GRID_CONTAINER = "intervalTypeGridContainer",
-
-
 
   // DM TYPE
 
@@ -2229,13 +2182,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MANUFACTURER_LIST_GRID_CONTAINER = "manufacturerCodeMaintenanceGridContainer",
   MANUFACTURER_LIST_GENERIC_NAME = "manufacturerCodeMaintenanceGridGenericName",
 
-
   //CRITERIA STATUS
   CRITERIA_STATUS_GRID_CONTAINER = 'riCriteriaStatusGridContainer',
   CRITERIA_STATUS_GRID_GENERIC_NAME = 'riCriteriaStatusGridGenericName',
   CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER = 'criteriaStatusAuditTrailGridContainer',
   CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME = 'criteriaStatusAuditTrailGridGenericName',
-
 
   // Inspection Level Codemaintenance
   INSPECTION_LEVEL_LIST_GRID_CONTAINER = 'inspectionLevelCodeMaintenanceGridContainer',
@@ -2253,7 +2204,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER = "riMaintenanceDateDetailListGridContainer",
   RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME = "riMaintenanceDateDetailListGenericName",
 
-
   // Environment
   ENVIRONMENT_LIST_GRID_CONTAINER = 'environmentCodeMaintenanceListGridContainer',
   ENVIRONMENT_LIST_GENERIC_NAME = 'environmentCodeMaintenanceListGridGenericName',
@@ -2269,8 +2219,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Manufacturer Site
   MANUFACTURER_SITE_LIST_GRID_CONTAINER = 'manufacturerSiteCodeMaintenanceListGridContainer',
   MANUFACTURER_SITE_LIST_GENERIC_NAME = 'manufacturerSiteCodeMaintenanceListGridGenericName',
-
-
 
   // Ch Void Complaint
   CH_VOID_COMPLAINT_LIST_GRID_CONTAINER = 'chVoidComplaintListGridContainer',
@@ -2291,7 +2239,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = "caTaskPlanTemplateResultListGenericName",
   MD_CONTRACT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER = 'mdContractCodeToProgramRelationGridListContainer',
 
-
   DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer",
   DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName",
 
@@ -2301,7 +2248,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // DM Category
   FROM_MODE_NEW = "FROM_MODE_NEW",
   FROM_MODE_EDIT = "FROM_MODE_EDIT",
-
 
   DM_VOID_DOCUMENT_LIST_GRID_CONTAINER = "dmVoidDocumentListGridContainer",
   DM_VOID_DOCUMENT_LIST_GRID_GENERIC_NAME = "dmVoidDocumentListGenericName",
@@ -2319,7 +2265,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GENERIC_NAME = "massUpdateRouteOperationStepsWorkInstructionGridGenericName",
   MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateRouteWorkInstructionGridGenericName",
 
-
     //Inventory Master
     INVENTORY_MASTER_LIST_GRID_CONTAINER = 'inventoryMasterListGridContainer',
     INVENTORY_MASTER_LIST_GRID_GENERIC_NAME = 'inventoryMasterListGenericName',
@@ -2333,7 +2278,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //TCM Transaction IN
     TCM_TRANSACTION_IN_GRID_CONTAINER = 'tcmTransactionInGridContainer',
     TCM_TRANSACTION_IN_GRID_GENERIC_NAME = 'tcmTransactionInGenericName',
-
 
     // Work Order Relation
     WORK_ORDER_RELATION_GRID_CONTAINER = "tcmWorkOrderGridContainer",
@@ -2356,16 +2300,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     FRACAS_LIST_GRID_CONTAINER = "fracasListGridContainer",
     FRACAS_LIST_GRID_GENERIC_NAME = "fracasListGridGenericName",
 
-
-
     // RI Criteria constants
     FAILED_CRITERIA_LIST_GRID_CONTAINER = "failedCriteriaListGridContainer",
     FAILED_CRITERIA_GENERIC_NAME = "failedCriteriaGenericName",
 
     // RI Identification Delivery Date Detail
     RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER = "RIIdentDeliveryDateDetailGridContainer",
-
-
 
        // PO Audit constants
        PO_AUDIT_GRID_CONTAINER = "poAuditGridContainer",
@@ -2397,15 +2337,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName',
        FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER = 'failedRiCompleteInventoryGridContainer',
 
-
-
        // Popup 75
        POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer",
        POP_UP_75_PN_CONTAINER = "popUp75PnContainer",
 
        POP_UP_75_PN_GENERIC_NAME = "popUp75PnGenericName",
-
-
 
        // Puchasing details for NC
        PURCHASING_DETAILS_FOR_NC_GENERIC_NAME = "purchasingDetailGenericName",
@@ -2413,12 +2349,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2 = "purchasingDetailGenericName2",
        PURCHASING_DETAILS_FOR_NC_CONTAINER_2 = "purchasingDetailGridContainer2",
 
-
-
        // TCM Filtered Work Order Grid Container
        TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER = "tcmFilteredWordOrderBomGridContainer",
        AVAILABLE_MATERIAL_GRID_CONTAINER = "availableMaterialGridContainer",
-
 
        // CA Type Relation Report Type
        CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME = "caTypeRelReportTypeListGenericName",
@@ -2437,21 +2370,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        //CA Type Relation Process Code Grid
        CA_TYPE_REL_PROC_CODE_GENERIC_NAME =  "caTypeRelProcessCodeGenericName",
 
-
-
        // CA Pivot Grid
        CA_LIST_PIVOT_CONTAINER = 'caListPivotContainer',
        CA_LIST_PIVOT_GENERIC_NAME = 'caListPivotGenericName',
-
-
 
        //Export License Audit Grids
        AUDIT_LOGIN_ID_REL_GRID_GENERIC_NAME = "auditLoginIdRelationGridGenericName",
        AUDIT_COUNTRY_CODE_REL_GRID_GENERIC_NAME = "auditCountryCodeRelationGridGenericName",
        AUDIT_UPPER_LEVEL_PART_GRID_GENERIC_NAME = "auditUpperLevelPartNumberGridGenericName",
        AUDIT_LOWER_LEVEL_PART_GRID_GENERIC_NAME = "auditLowerLevelPartNumberGridGenericName",
-
-
 
        SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectCopyStepsForWoCopyGridContainer",
        SELECT_COPY_STEPS_FOR_WO_COPY_GRID_GENERIC_NAME = "selectCopyStepsForWoCopyGridGenericName",
@@ -2469,14 +2396,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        ASSET_TYPE_STOCK_ROOM_LIST_GRID_CONTAINER = 'assetTypeStockRoomListGridContainer',
        ASSET_TYPE_STOCK_ROOM_LIST_GENERIC_NAME = 'assetTypeStockRoomListGenericName',
 
-
        IP_MASTER_SAMPLING_HISTORY_LIST_GRID_CONTAINER = "ipSamplingHistoryListContainer",
        IP_MASTER_SAMPLING_HISTORY_LIST_GENERIC_NAME = "ipSamplingHistoryListGenericName",
 
        // Specific Calibration Copy Wizard Grids
        END_USE_PART_MODEL_LIST_GENERIC_NAME = "CodemaintenanceEndUsePartModel",
-
-
 
        TM_SKILL_CLASSIFICATION_LIST_GRID_CONTAINER = "tmSkillClassificationListGridContainer",
        TM_SKILL_CLASSIFICATION_LIST_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName",
@@ -2486,7 +2410,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        TM_TRAINING_METHOD_LIST_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName",
        TM_ROOM_SETUP_LIST_GRID_CONTAINER = "tmRoomSetupListGridContainer",
        TM_ROOM_SETUP_LIST_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName",
-
 
        // APQ Type List
        APQ_TYPE_LIST_GRID_CONTAINER = "apqTypeListGridContainer",
@@ -2507,8 +2430,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        //APQ Process List
        ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER = "advProductQualityGridContainer",
        ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = "advProductQualityGridGenericName",
-
-
 
        //APQ Process Report Type
        APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer",
@@ -2545,7 +2466,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer",
        APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName",
 
-
        // CA Associated Part Numbers
        ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer",
        ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME = "associatedPartNumbersListGenericName",
@@ -2578,11 +2498,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER = "failureModeEffectsGridContainer",
        FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME = "failureModeEffectsGridGenericName",
 
-
        //FME Escalation Grid
        FME_ESCALATION_LIST_GENERIC_NAME =  "fmeEscalationListGenericName",
        FME_ESCALATION_LIST_GRID_CONTAINER =  "fmeEscalationListContainer",
-
 
        //FME Task Plan Template Upper List Grid
        FME_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER = "fmeTaskTemplateUpperListGridContainer",
@@ -2591,9 +2509,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        //FME Task Plan Template Lower List Grid
        FME_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER = "fmeTaskTemplateLowerListGridContainer",
        FME_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME = "fmeTaskTemplateLowerListGenericName",
-
-
-
 
        // FME_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = 'fmeTaskPlanTemplateUpperGridContainer',
        // FME_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = 'fmeTaskPlanTemplateLowerGridContainer',
@@ -2606,7 +2521,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        SFE_WORK_INST_WO_GRID_CONTAINER = "sfeWorkInstWoGridContainer",
        SFE_WORK_INST_WO_GRID_GENERIC_NAME = "sfeWorkInstWoGridGenericName",
 
-
        //RSK Escalation Grid
        RSK_ESCALATION_LIST_GENERIC_NAME =  "rskEscalationListGenericName",
        RSK_ESCALATION_LIST_GRID_CONTAINER =  "rskEscalationListContainer",
@@ -2616,10 +2530,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        RSK_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "rskTaskPlanTemplateUpperGridContainer",
        RSK_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "rskTaskPlanTemplateLowerGridContainer",
 
-
        //RSK Type Relation potentialAreasOfImpact
        POTENTIAL_AREAS_OF_IMPACT_GENERIC_NAME = "potentialAreasOfImpactGenericName",
-
 
        // MD Corrective Action
        MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER = "mdCorrectiveActionGridContainer",
@@ -2631,8 +2543,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
        // MD Defect Location
        MD_DEFECT_LOCATION_LIST_GENERIC_NAME = "mdDefectLocationGridGenericName",
-
-
 
        // MD Location Code
        MD_LOCATION_CODE_GENERIC_NAME = "mdLocationCodeGridGenericName",
@@ -2661,8 +2571,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer",
        RSK_TYPE_REL_PROCESS_REPORT_GENERIC_NAME = "rskTypeRelProcessReportGenericName",
 
-
-
        //TM Parameter Grid
        TM_SETUP_LIST_GRID_CONTAINER = "tmSetupListGridContainer",
        TM_SETUP_LIST_GRID_GENERIC_NAME = "tmSetupListGenericName",
@@ -2675,8 +2583,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        CM_PROCESS_LIST_GRID_GENERIC_NAME = 'cmProcessListGridGenericName',
        CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer',
        CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName',
-
-
 
        //RSK LIST
        RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer',
@@ -2694,7 +2600,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
        CM_CHANGE_PRIORITY_LIST_GRID_CONTAINER = 'cmChangePriorityListGridContainer',
        CM_CHANGE_PRIORITY_LIST_GENERIC_NAME = 'cmChangePriorityListGenericName',
 
-
          //RI Traceable Element Select Grid
          RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer',
          RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName',
@@ -2706,7 +2611,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
          // Item Master Interval Control List Grid
          INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer',
          INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName',
-
 
          DEFUALT_FROM_EMAIL = "donotreply@tipqa.com",
 
@@ -2723,12 +2627,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
          ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER = "assetsRecordedHistoryListGridContainer",
          ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME = "assetsRecordedHistoryListGenericName",
 
-
         //CM Escalation Grid
         CM_ESCALATION_LIST_GENERIC_NAME =  "cmEscalationListGenericName",
         CM_ESCALATION_LIST_GRID_CONTAINER =  "cmEscalationListContainer",
         UI_CONFIG_LANGUAGE_CHANGED_BROADCAST = "UI_CONFIG_LANGUAGE_CHANGED",
-
 
         // Consumable Item Grid
         CONSUMABLE_ITEM_LIST_GRID_CONTAINER = "consumableItemListGridContainer",
@@ -2749,7 +2651,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
         // SFE Action Items List
 
         SFE_ACTION_ITEM_EMAIL_TEMPLATE = "SFE Action Item Notification",
-
 
         // AC Ttile Occupation List
         TITLE_OCCUPATION_GRID_CONTAINER = "titleOccupationGridContainer",
@@ -2829,7 +2730,6 @@ export enum CHANAGE_MANAGEMENT_ENUMS {
   MODULE_SHORT_NAME = "CM"
 }
 
-
 export enum MESSAGE_DIALOG_BOX {
   YES = "Yes",
   NO = "No",
@@ -2852,7 +2752,6 @@ export enum CODE_MAINTENANCE_TABS {
   RESULT = "result",
   CHART = "chart",
 }
-
 
 export enum DOMAIN_EVENT_TYPES {
     RECORD_CHANGED = "RECORD_CHANGED",
@@ -2966,14 +2865,14 @@ export enum MODULE_NAME {
   SN = 'SN',
   OP = 'OP',
   RO = 'RO',
-  MFG = 'MFG'
+  MFG = 'MFG',
+  WO = 'WO'
 }
 
 export enum LOCAL_STORAGE_KEYS {
   MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS = "",
   MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE = "",
 }
-
 
 export enum ITEM_MASTER_HOLD {
   CLOSEWORKORDER =        0,

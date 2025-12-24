@@ -4,10 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
 import { SaveLoginIdSecurityGroupRequest } from "src/sm_client/app/common/dataservice/dto/saveLoginIdSecurityGroupRequest.model";
 import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-
-
-
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -65,8 +62,7 @@ export class SecurityGroupListService {
             "alignment": 'center',
             "dataField": 'licForViewOnlyAccess',
             "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS
-        },
-        ];
+        }];
         return columns;
     }
 

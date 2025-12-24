@@ -1,29 +1,33 @@
-// LINT_TAG 55F7811CAFBF087435A170D8AAC955D05C1CB2A2689176979BE79D98922018A7
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
-import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
-import { acSecurityGroupListState } from "./acSecurityGroupList.state";
-import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DownloadModuleTypeSettingsModule } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      DownloadModuleTypeSettingsModule,
-      UIRouterModule.forChild({
-        states: [
-            acSecurityGroupListState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        DownloadModuleTypeSettingsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [AcSecurityGroupListComponent]
-  })
+})
 
 class AcSecurityGroupListModule { }
 

@@ -6,7 +6,6 @@ import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservic
 
 import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateOrSaveSfePriorityRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })

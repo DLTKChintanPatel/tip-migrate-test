@@ -1,8 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcWorkOrderSpecificRouterService} from './ncWorkOrderSpecificRouter.service';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,7 +20,13 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 
 @Component({
 	selector: 'nc-work-order-specific-router',
-    templateUrl: './ncWorkOrderSpecificRouter.html'
+    templateUrl: './ncWorkOrderSpecificRouter.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        WorkOrderFindFormComponent
+    ],    
   })
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
@@ -28,7 +36,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
         workOrder?: boolean,
     } = {};
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
    // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -41,8 +49,8 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     domain: NcReportsDomain;
     constructor(ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncWorkOrderSpecificRouter",ncWorkOrderSpecificRouterService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncWorkOrderSpecificRouter",ncWorkOrderSpecificRouterService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;
@@ -50,7 +58,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncWorkOrderSpecificRouterService = ncWorkOrderSpecificRouterService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
     }
 

@@ -1,4 +1,8 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -7,14 +11,21 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SpcParametersCommentsService} from "./spcParametersComments.service";
-import {MemoRequestDTO} from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
-import lodash from "lodash";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'spc-parameters-comments',
-    templateUrl: './spcParametersComments.html'
+    templateUrl: './spcParametersComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],    
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SpcParametersDomain;
@@ -26,8 +37,8 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(spcParametersCommentsService: SpcParametersCommentsService, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super("spcParametersComments", spcParametersDomain, tipSharedService);
+    constructor(spcParametersCommentsService: SpcParametersCommentsService, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("spcParametersComments", spcParametersDomain, tipSharedService, router);
 
         this.spcParametersCommentsService = spcParametersCommentsService;
         this.domain = spcParametersDomain;

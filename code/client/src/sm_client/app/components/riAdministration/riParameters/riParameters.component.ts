@@ -1,44 +1,54 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiParametersService} from './riParameters.service';
 import {RiParametersDomain} from './riParameters.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from './riParametersCommon.controller';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'ri-parameters',
-    templateUrl: './riParameters.html'
-  })
+    templateUrl: './riParameters.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ]
+})
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
     riParametersService: RiParametersService;
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;	
 
     constructor(riParametersService: RiParametersService,
-        riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super("riParameters", riParametersService, riParametersDomain, tipSharedService);
+        riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riParameters", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.domain = riParametersDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riParametersService = riParametersService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain.stateController = this;
     }
@@ -53,7 +63,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     }
 
     activate() {
-        if (!this.tipSharedService.stateInfoService || !this.tipSharedService.stateInfoService.getCurrentState().includes('app.riparameters.uiconfiguration')) {
+        if (!this.tipSharedService.stateInfoService || !this.tipSharedService.stateInfoService.getCurrentState().includes('/app/riparameters/uiconfiguration')) {
             this.domain.localizationService = this.createLocalizationService(this.tipSharedService);
             this.domain.localizationService.initialize(true);
         }

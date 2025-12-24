@@ -1,4 +1,6 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
@@ -8,24 +10,37 @@ import {CustomerMasterPartNumberService} from "./customerMasterPartNumber.servic
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import lodash, {isEqual} from 'lodash';
 import {hideModal, showModal} from "../../../../utils/htmlComponentUtils";
-import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {CustomerMasterSavePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
-import {CustomerMasterDeletePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {SerialNumberRangeRequestDTO} from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {CustomerMasterSavePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
+import {CustomerMasterDeletePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {SerialNumberRangeRequestDTO} from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
-import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {PartFamilyFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
+import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/customerPartNumberRelDTO.model";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {ItemMasterDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-part-number-relation',
-    templateUrl: './customerMasterPartNumber.html'
+    templateUrl: './customerMasterPartNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        PartFamilyFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class CustomerMasterPartNumber extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;
@@ -43,7 +58,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     currentScreenViewOnly: boolean;
     cancelling: boolean;
     relationNewRecord: boolean;
-
     gridListContainer: string;
     gridListGenericName: string;
     gridHelper: GridHelper;
@@ -61,8 +75,9 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     @ViewChild('custPartSerialForm', { static: false }) custPartInfoElement: ElementRef;
-    constructor(customerMasterPartNumberService: CustomerMasterPartNumberService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterPartNumber", customerMasterDomain, tipSharedService);
+
+    constructor(customerMasterPartNumberService: CustomerMasterPartNumberService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterPartNumber", customerMasterDomain, tipSharedService, router);
         this.customerMasterPartNumberService = customerMasterPartNumberService;
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -538,7 +553,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
             let lastSelectedRow = this.selectedPartNumber;
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {
@@ -556,7 +570,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             this.changeSelectedRow();
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.dispCustPartInfo(e.data);

@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FracasIdentifierListRequestDTO } from "../../../../common/dataservice/dto/fracasIdentifierListRequestDTO.model";
-import {GFracasIdentifier} from "../../../../common/dataservice/domain/gFracasIdentifier.model";
+import { FracasIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListRequestDTO.model";
+import {GFracasIdentifier} from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
 
 @Component({
   selector: 'tip-fracas-identifier-find-form',
-  templateUrl: './fracasIdentifierFindForm.html'
+  templateUrl: './fracasIdentifierFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class FracasIdentifierFindFormComponent implements OnInit {
@@ -60,8 +71,8 @@ export class FracasIdentifierFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'description',
                 "caption":   this.lang.DESCRIPTION,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -117,4 +128,4 @@ type FindFormDataType = {
     description?: string;
 }
 
-export type fracasIdentifierFindFormEvent = GFracasIdentifier[];
+export type fracasIdentifierFindFormEvent = GFracasIdentifier[];// Missing CommonModule export

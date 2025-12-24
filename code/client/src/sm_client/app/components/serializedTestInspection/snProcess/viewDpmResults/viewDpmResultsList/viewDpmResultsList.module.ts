@@ -1,20 +1,22 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
-import { viewDpmResultsListState } from './viewDpmResultsList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ViewDpmResultsList } from './viewDpmResultsList.component';
-import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
+// MIGRATION: ViewDpmResultsList component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        viewDpmResultsListState
-      ]
-    }),
-  ],
-  declarations: [ViewDpmResultsList]
+    imports: [
+        GenericCodeMaintenanceListModule,
+        // MIGRATION: ViewDpmResultsList is now standalone and loaded via routes
+        // ViewDpmResultsList removed from imports
+    ],
 })
 class ViewDpmResultsListModule { }
 

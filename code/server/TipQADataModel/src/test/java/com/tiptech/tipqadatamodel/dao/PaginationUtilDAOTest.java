@@ -436,8 +436,10 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(result).contains("COUNT(*) OVER () AS TotalCount");
             assertThat(result).contains("FROM " + finalResultCte + " " + aliasName);
 
-            // Database-specific assertion - test setup configures MSSQL, so expect WITH (NOLOCK)
-            assertThat(result).contains("FROM " + finalResultCte + " " + aliasName + " WITH (NOLOCK)");
+            // CTEs (Common Table Expressions) should NOT have WITH (NOLOCK) hint
+            // because they are derived tables, not physical tables.
+            // Table hints like WITH (NOLOCK) only apply to base tables.
+            assertThat(result).doesNotContain("WITH (NOLOCK)");
         }
 
         @Test
@@ -454,8 +456,10 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(result).contains("COUNT(*) OVER () AS TotalCount");
             assertThat(result).contains("FROM " + finalResultCte + " null");
 
-            // Database-specific assertion - test setup configures MSSQL, so expect WITH (NOLOCK)
-            assertThat(result).contains("FROM " + finalResultCte + " null WITH (NOLOCK)");
+            // CTEs (Common Table Expressions) should NOT have WITH (NOLOCK) hint
+            // because they are derived tables, not physical tables.
+            // Table hints like WITH (NOLOCK) only apply to base tables.
+            assertThat(result).doesNotContain("WITH (NOLOCK)");
         }
     }
 

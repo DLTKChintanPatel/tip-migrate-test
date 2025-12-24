@@ -2,26 +2,31 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GtMasterCommonController } from '../gtMasterCommon.controller';
 import { GtMasterStandardToolNumberRelationService } from './gtMasterStandardToolNumberRelation.service';
 import { GtMasterDomain } from '../gtMaster.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtMasterService } from '../gtMaster.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtStdUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedRequestDTO.model';
 import { GtStdUsedRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedRequestListDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { GtStdUsedResponeDTO } from './../../../../common/dataservice/dto/gtStdUsedResponeDTO.model';
+import { GtStdUsedResponeDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;
@@ -33,7 +38,16 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
 
 @Component({
     selector: 'gt-master-standard-tool-number-relation',
-    templateUrl: './gtMasterStandardToolNumberRelation.html'
+    templateUrl: './gtMasterStandardToolNumberRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        AssetNumberFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -41,12 +55,12 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     tabViewOnly: boolean;
     gridStandardListConfig: TipGridConfig<GtStdUsedResponeDTO>;
     gridCanEdit: boolean;
-    oldRecord: GtStdUsedResponeDTOExtendedType;    
+    oldRecord: GtStdUsedResponeDTOExtendedType;
     useAsStandardToolNum: boolean;
     relationDataEdited: boolean;
     multiSelectProgramFindForm: boolean;
     goingToStateWithoutSaving: string;
-    LocationGridkey: GtStdUsedResponeDTOExtendedType;     
+    LocationGridkey: GtStdUsedResponeDTOExtendedType;
     currentRecordIndex: number;
     disableDeleteButton: boolean;
     gridStandardListGridHelper: GridHelper;
@@ -64,12 +78,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.assetNumberFindForm.componentSetter(e);
     }
 
-    constructor(private gtMasterStandardToolNumberRelationService: GtMasterStandardToolNumberRelationService, public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
+    constructor(private gtMasterStandardToolNumberRelationService: GtMasterStandardToolNumberRelationService, public gtMasterService: GtMasterService,
+        public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterStandardToolNumberRelation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain,
+        router: Router) {
+        super("gtMasterStandardToolNumberRelation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -78,7 +93,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsStandardToolNumber232");
         this.gridStandardListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_STANDARD_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_MASTER_STANDARD_GENERIC_NAME;
-        
+
         this.gridDataCopyBeforeInserting = [];
         this.gridCanEdit = !this.tabViewOnly;
         this.oldRecord = {};
@@ -113,7 +128,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.getStandardToolNumberData();
         });
@@ -398,7 +413,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
-
 
         if (!isNullOrEmpty(this.duplicateWarningMessage)||!isNullOrEmpty(this.warningForAssetStandard)) {
             let warningMessage = isNullOrEmpty(this.duplicateWarningMessage) ? this.warningForAssetStandard : this.duplicateWarningMessage;

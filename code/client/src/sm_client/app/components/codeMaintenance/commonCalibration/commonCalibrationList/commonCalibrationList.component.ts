@@ -1,20 +1,24 @@
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
-import { CommonCalibrationDomain, CommonCalibrationDomainEventTypes } from '../commonCalibration.domain';
-import { CommonCalibrationService } from '../commonCalibration.svc';
+import { CommonCalibrationCommonController } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibrationCommon.controller';
+import { CommonCalibrationDomain, CommonCalibrationDomainEventTypes } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.domain';
+import { CommonCalibrationService } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.svc';
 import { CommonCalibrationListService } from './commonCalibrationList.svc';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
-
+import { Router } from '@angular/router';
 @Component({
     selector: 'common-calibration-list',
-    templateUrl: './commonCalibrationList.html'
+    templateUrl: './commonCalibrationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class CommonCalibrationListComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridInfo: CodeMaintenanceGridInfo<GtCommCrit> = {};
@@ -22,8 +26,8 @@ export class CommonCalibrationListComponent extends CommonCalibrationCommonContr
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     
     constructor(public commonCalibrationListService: CommonCalibrationListService, domain: CommonCalibrationDomain, 
-        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService) {
-        super("commonCalibrationList", domain, commonCalibrationService, tipSharedService);
+        commonCalibrationService: CommonCalibrationService, tipSharedService: TipSharedService, router: Router) {
+        super("commonCalibrationList", domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

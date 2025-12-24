@@ -1,41 +1,53 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
-import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { GVendorSitesExt, SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmAddressService } from "./smAddress.svc";
-import $log from 'hlog';
 import { SiteDetailsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
 import { GVendorSites } from "src/sm_client/app/common/dataservice/domain/gVendorSites.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SiteDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsRequestDTO.model";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsReactivateRequestDTO.model";
 import { SiteDetailsResultDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsResultDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
 
-
 @Component({
     templateUrl: './smAddress.html',
-    selector: 'sm-address'
+    standalone: true,
+    selector: 'sm-address',
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipQaUiComponent
+    ]
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     receiving: boolean;
@@ -69,15 +81,13 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService) {
-		super('smAddress', domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService, router: Router) {
+        super('smAddress', domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
@@ -94,7 +104,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsAddress7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -122,7 +132,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             }
             this.gotoAddress();
@@ -154,7 +164,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             }
             this.gotoAddress();
@@ -755,8 +765,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView,
-            ]
+            [ ...this.criticalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -797,7 +807,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     deleteAddress(): void {
-        $log.info("deleteAddress");
         if (this.smRecord.useForReports == 'T') {
             // shouldn't ever get here.
             this.showMessageBox("CANNOT_DELETE_USE_FOR_REPORTS", MESSAGE_DIALOG_BOX.OK);
@@ -809,7 +818,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             params.isSmUpdating = "T";
             params.vnumber = this.domain.currentSupplier.supplier;
             this.smAddressService.saveSmAddress(params).subscribe(data => {
-                $log.info('deleteAddress received: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -837,7 +845,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     saveData(): void {
-        $log.info("saveData");
         if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
@@ -852,7 +859,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 smRecordParams.isReportsUpdating = "F";
             }
             this.smAddressService.saveSmAddress(smRecordParams).subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == 'REACTIVATE_SITE_CODE') {
                         this.askReactivate();
@@ -934,7 +940,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     validateSiteCode(): boolean {
-        $log.info("validateSiteCode");
         let site: SiteDetailsResultDTO = this.addressList.find((item) => {
             return item.siteCode == this.smRecord.siteCode;
         });
@@ -958,7 +963,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        $log.info("isValid: ", isValid);
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }
@@ -967,7 +971,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     /**Draw red borders around required fields. */
     drawRedBorders(): void {
-        $log.info("drawRedBorders");
         if (!this.smRecord.siteCode) {
             this.lookUpUIElementById.get("siteCode").drawRedBorder = true;
         } else {
@@ -1034,7 +1037,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -1045,9 +1048,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.adminDrawerView);
@@ -1104,7 +1107,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1178,7 +1180,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             "supplierCategory": this.domain.currentSupplier.srCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
-            $log.info("getSrSetup result", data);
             this.smRecord.defaultInternalContact1 = data.supplierCategory.defaultInternalContact1;
             this.smRecord.defaultInternalContact2 = data.supplierCategory.defaultInternalContact2;
         });
@@ -1288,7 +1289,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     getSiteDetails(): void {
-        $log.info("getSiteDetails");
         let params: SiteDetailsRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "siteCode":       this.domain.currentSiteCode,
@@ -1307,13 +1307,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     getSiteDetailsList(): void {
-        $log.info("getSiteDetailsList");
         let params: BaseSupplierRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber
         };
         this.smAddressService.getSiteDetailsList(params).subscribe(data => {
-            $log.info("getSiteDetailsList: ", data);
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1353,7 +1351,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     validateInternalContact(id: string): void {
-        $log.info("validateInternalContact: ", this.smRecord[id]);
         if (this.smRecord[id]) {
             // Check for mixed case
             this.warningMessage = this.isSingleCase(this.smRecord[id]);
@@ -1365,7 +1362,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     "loginId": this.smRecord[id]
                 };
                 this.smAddressService.validateInternalContact(params).subscribe(data => {
-                    $log.info('validateInternalContact', data);
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         this.smRecord[id] = "";
@@ -1455,11 +1451,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -1467,7 +1463,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
                                 this.cancelAddress();
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

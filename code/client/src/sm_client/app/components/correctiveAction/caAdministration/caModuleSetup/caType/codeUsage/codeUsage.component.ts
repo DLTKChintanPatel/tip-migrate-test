@@ -1,38 +1,50 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCodeUsageService } from './codeUsage.service';
-import { ProcessFindFormComponent } from '../../../../../common/findFormAngular/processFindForm/processFindForm.component';
-import { isNullOrEmpty } from '../../../../../../utils/objectUtils';
+import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
-import { StandardTextListRequestDTO } from '../../../../../../common/dataservice/dto/standardTextListRequestDTO.model';
-import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { GStandardText } from '../../../../../../common/dataservice/domain/gStandardText.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { UserData } from 'src/sm_client/app/common/user/user';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'code-usage',
-	templateUrl: './codeusage.html'
+	templateUrl: './codeusage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        ProcessFindFormComponent
+    ],    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCodeUsageService: CaTypeCodeUsageService;
 	caTypeService: CaTypeService;
 	domain: CaTypeDomain;
 	angularDataService: AngularDataService;
-	uiRouter: UIRouter;
+	navigationService: NavigationService;
 	standardTextGridContainer: string;
 	standardTextGenericName: string;
 	standardTextGridData: GStandardText[];
@@ -52,8 +64,8 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoFormComponent: TipZoomMemoFormComponent;
 
 	constructor(caTypeCodeUsageService: CaTypeCodeUsageService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-		super("codeUsage", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("codeUsage", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
 		this.caTypeCodeUsageService = caTypeCodeUsageService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
@@ -186,7 +198,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"rStatus": 'A'
 		};
 		const data = await firstValueFrom(this.caTypeCodeUsageService.getStandardTextList(params));
-		$log.info('Received: ', data);
+		// TODO: Fix hlog usage - $log.info('Received: ', data);
 		if (data?.message) {
 			this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
@@ -216,7 +228,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 		gridConfig.columns = this.getStandardTextGridColumns(this.vari[0]);
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			$log.info('onContentReady');
+			// TODO: Fix hlog usage - $log.info('onContentReady');
 			superOnContentReady(e);
 			e.component.selectRowsByIndexes([0]);
 			let keys = e.component.getSelectedRowKeys();
@@ -231,13 +243,13 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"pageSize": 3
 		};
 		gridConfig.onSelectionChanged = (e) => {
-			$log.info('onSelectionChanged', e);
+			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 			if (e && e.selectedRowsData[0]) {
 				this.getStandardTextMemo(e.selectedRowsData[0]);
 			}
 		};
 		gridConfig.onRowClick = (e) => {
-			$log.info('onRowClick', e);
+			// TODO: Fix hlog usage - $log.info('onRowClick', e);
 			if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
 				this.standardTextRowData = e.data;
 				this.currentRowIndex = e.rowIndex;

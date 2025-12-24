@@ -1,29 +1,43 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCriteriaMod, IpDefaultCriteriaDomain } from "./ipDefaultCriteria.domain";
 import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
-import $log from 'hlog';
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
-import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
+import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
+import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
+import { DefectLocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'ip-default-criteria',
-    templateUrl: './ipDefaultCriteria.html'
+    templateUrl: './ipDefaultCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        FormsModule,
+        DefectLocationFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 
@@ -86,9 +100,9 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.defectLocationFindForm.componentSetter(element);
     }
 
-    constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
 
-        super("ipDefaultCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, ipDefaultCriteriaDomain, tipSharedService);
+        super("ipDefaultCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, ipDefaultCriteriaDomain, tipSharedService, router);
 
         this.ipDefaultCriteriaDomain = ipDefaultCriteriaDomain;
         this.ipDefaultCriteriaService = ipDefaultCriteriaService;
@@ -132,8 +146,6 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     ngOnDestroy() {
         super.onDestroy();
     }
-
-
 
     getGdtPrimaryList() {
         return [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -295,7 +307,6 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             this.critDate = frmtDateToDate(this.critRecord.critDate);
             this.dateExpires = this.critRecord.dateExpires ? frmtDateToDate(this.critRecord.dateExpires) : null;
 
-
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
@@ -392,18 +403,18 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     removeHeadAndBodyTagsFromHTML(memoText) {
         let htmlText = memoText;
-        $log.info('Original text :' + htmlText);
+        // TODO: Fix hlog usage - $log.info('Original text :' + htmlText);
         let wrapped = $("<div>" + htmlText + "</div>");
         wrapped.find("meta").remove();
         wrapped.find("title").remove();
         memoText = wrapped.html();
-        $log.info('Modified text with Head and Body removed :' + memoText);
+        // TODO: Fix hlog usage - $log.info('Modified text with Head and Body removed :' + memoText);
         return memoText;
     }
 
     saveDataToDb() {
         TipAttachmentBarComponent.saveAttachmentBars(this.ipDefaultCriteriaDomain.allAttachmentBarComponents).then(() => {
-            $log.info("saveDataToDb");
+            // TODO: Fix hlog usage - $log.info("saveDataToDb");
             this.critRecord.dateApproved = dateToFrmtDateDetailedWithoutAmPm(this.critRecord.dateApproved, false);
             this.critRecord.dateCompleted = dateToFrmtDateDetailedWithoutAmPm(this.critRecord.dateCompleted, false);
             this.critRecord.dateNextLoad = dateToFrmtDate(this.critRecord.dateNextLoad);
@@ -417,7 +428,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             };
             this.ipDefaultCriteriaService.updateIpDefaultCriteriaRecord(params).subscribe(data => {
                 this.updateDmWhereUsedList();
-                $log.info("saveDataToDb result: ", data);
+                // TODO: Fix hlog usage - $log.info("saveDataToDb result: ", data);
                 console.log(data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -523,8 +534,6 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.dataChanged();
     }
 
-
-
     getAqlSampleListByPlanCode() {
 
         if (this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit) {
@@ -604,7 +613,6 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             this.critRecord.percentQty = null;
         }
     }
-
 
     dependentListPopulateDefault() {
         // dependent on planCode and classification
@@ -749,7 +757,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 val = row[fieldName];
             }
         }
-        $log.info("getFieldValue: ", val);
+        // TODO: Fix hlog usage - $log.info("getFieldValue: ", val);
         return val;
     }
 
@@ -920,11 +928,11 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

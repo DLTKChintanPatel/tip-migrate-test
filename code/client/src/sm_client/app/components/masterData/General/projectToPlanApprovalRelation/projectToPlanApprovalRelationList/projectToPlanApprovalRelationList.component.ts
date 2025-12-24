@@ -1,23 +1,25 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProjectToPlanApprovalRelationListService } from './projectToPlanApprovalRelationList.service';
 import {ProjectToPlanApprovalRelationDomain, ProjectToPlanApprovalRelationDomainEventTypes} from '../projectToPlanApprovalRelation.domain';
-import {UIRouter} from '@uirouter/angular';
-import {GenericCodeMaintenanceListComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import {GenericCodeMaintenanceListComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import BaseComponentController from "../../../../baseComponent.controller";
-import {GenericCodeMaintenanceUtils} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {CodeMaintenanceGridInfo} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {CodeMaintenanceGridInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
-
 @Component({
 	selector: 'project-to-plan-approval-relation-list',
-	templateUrl: './projectToPlanApprovalRelationList.html'
-  })
+	templateUrl: './projectToPlanApprovalRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;
     domain: ProjectToPlanApprovalRelationDomain;
@@ -27,8 +29,8 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
 
     constructor(projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationList", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("projectToPlanApprovalRelationList", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.projectToPlanApprovalRelationListService = projectToPlanApprovalRelationListService;
 
