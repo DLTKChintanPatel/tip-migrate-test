@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -84,6 +84,7 @@ type SetParamsType = {
     selector: 'audit-identification',
     templateUrl: './auditIdentification.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -115,10 +116,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     showRecordLinkData: boolean;
     auditIdentificationData: AuditIdentificationResponseDTOModified;
     params: AuditListResultDTO;
-    processCodeListData: AmAuditToProc[];
-    partGroupListData: AmAuditToPgrp[];
-    commodityCodeListData: AmAuditToComm[];
-    partNumberListData: AmAuditToPn[];
+    processCodeListData = signal<AmAuditToProc[]>([]);
+    partGroupListData = signal<AmAuditToPgrp[]>([]);
+    commodityCodeListData = signal<AmAuditToComm[]>([]);
+    partNumberListData = signal<AmAuditToPn[]>([]);
+    criticalView = signal<TipQaUiElement[]>([]);
+    standardView = signal<TipQaUiElement[]>([]);
+    amRecord = signal<AmRecordAndDescriptionDTOModified>({});
     isRecordLocked: boolean;
     isFromPreview: boolean;
     isFromInitiate: boolean;
@@ -135,14 +139,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     receiving: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
     sortableOptionsStandardView: TipUiSortableOptions;
-    standardView: TipQaUiElement[];
     setParams: SetParamsType = {};
     previewSiteCodeList: string[];
     dataChanged: boolean;
     goingToStateWithoutSaving: string;
-    amRecord: AmRecordAndDescriptionDTOModified;
     amTypeData: AmType;
     gridContainerForProcessCodeList: string;
     processCodeListGenericName: string;
@@ -263,6 +264,21 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.angularDataService = angularDataService;
         this.name = 'auditIdentification';
+
+        effect(() => {
+            const record = this.amRecord();
+            this.criticalView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+            this.standardView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+            if (this.adminDrawerView && this.adminDrawerView.length > 0) {
+                this.adminDrawerView = this.adminDrawerView.map(el =>
+                    el.isCustomElement ? el : {...el, dataSource: record}
+                );
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -292,10 +308,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.params = this.domain.getAuditIdentificationParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         this.domain.defaultContacts = [];
-        this.processCodeListData = [];
-        this.partGroupListData = [];
-        this.commodityCodeListData = [];
-        this.partNumberListData = [];
+        this.processCodeListData.set([]);
+        this.partGroupListData.set([]);
+        this.commodityCodeListData.set([]);
+        this.partNumberListData.set([]);
         this.isRecordLocked = false;  
         this.isFromPreview = false;
         this.isFromInitiate = false;
@@ -303,7 +319,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.isFromAmUIConfig = false;        
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
             this.isFromAmUIConfig = true;
-            this.domain.isFromUIConfiguration = true;
+            this.domain.isFromUIConfiguration.set(true);
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
             this.auditIdentificationData = this.amTypeDomain.currentSelectedRecord;
@@ -424,10 +440,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     assignVariables() {
         this.fromAssignedTo = false;
         this.fromToBeAudited = true;
-        this.domain.isAuditReadOnly = true;
+        this.domain.isAuditReadOnly.set(true);
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
-                this.domain.isAuditReadOnly = false;
+                this.domain.isAuditReadOnly.set(false);
             }
         }
         this.isAmSchedulingDisabled = true;
@@ -465,7 +481,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 super.cleanup();
                 return false;
             case "stateChange":
-                if (this.domain.recordChanged) {
+                if (this.domain.recordChanged()) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -535,7 +551,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
         };
         //Disable drag and drop when user not webAdmin
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration() || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -568,12 +584,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (uiLayoutObj) {
                         // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.standardView, this.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.standardView(), this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.standardView) {
-                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                            this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
@@ -586,7 +602,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
-                let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView ];
+                let combinedArrayOfAllSection = [ this.criticalView(), this.standardView(), this.adminDrawerView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.lookUpUIElementById.get("supplier").elementType = this.userData.restrictSupplier ? "dropdown" : "searchableinput"; //for Supplier
                 this.applyMenuItemAccess();
@@ -608,7 +624,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                            } else if ( data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
                                     let warningMessage = this.generateRecordLockInfoMessage(data);
@@ -640,11 +656,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
         $("#2").attr('contenteditable', `${false}`);
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView ) {
-            combinedArrayOfAllSection.push(this.criticalView);
+        if ( this.criticalView() ) {
+            combinedArrayOfAllSection.push(this.criticalView());
         }
-        if ( this.standardView ) {
-            combinedArrayOfAllSection.push(this.standardView);
+        if ( this.standardView() ) {
+            combinedArrayOfAllSection.push(this.standardView());
         }
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -657,14 +673,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
     updateIsAmSchedulingDisabled () {
         this.isAmSchedulingDisabled = true;
-        if ( this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
+        if ( this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly() == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
             this.isAmSchedulingDisabled = false;
         }
     }
@@ -691,7 +707,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     updateSiteCode() {
-        if (!this.domain.isAuditReadOnly) {
+        if (!this.domain.isAuditReadOnly()) {
             if (!this.isFromPreview && !this.isFromInitiate) {
                 this.markRecordChanged();
             }
@@ -750,15 +766,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     setEmptyDataSourceIfNullAndDefaultValues(): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView());
     }
 
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
     saveUIConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
@@ -1018,7 +1034,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "helpdoc_key":             "PROJECT_DESC"
             }
         ];
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "summary",
                 "elementType":             "textareaForTextSummary",
@@ -1184,8 +1200,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "maxlength":               8,
                 "helpdoc_key":             "ASSIGNED_TO"
             }
-        ];
-        this.standardView = [
+        ]);
+        this.standardView.set([
             {
                 "id":                      "location",
                 "elementType":             "searchableinput",
@@ -1451,17 +1467,17 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "SEQUENCE_NUMBER"
             }
-    ];
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
+    ]);
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration() || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-            uiLayoutUtils.disableValidationIcons(this.criticalView);
-            uiLayoutUtils.disableValidationIcons(this.standardView);
+            uiLayoutUtils.disableValidationIcons(this.criticalView());
+            uiLayoutUtils.disableValidationIcons(this.standardView());
         }
 
         if (this.isFromAmUIConfig && this.amTypeDomain) {
             [ ...this.adminDrawerView,
-                ...this.criticalView,
-                ...this.standardView
+                ...this.criticalView(),
+                ...this.standardView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -1473,14 +1489,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     loadAuditIdentificationData(auditParams) {
-        this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly);
+        this.domain.isAuditReadOnly.set((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly());
         let request: AuditIdentificationRequestDTO = {
             "amSn":          auditParams?.amsn,
             "auditTypeRev":  auditParams?.auditTypeRev,
             "loginId":       this.userData.loginId,
             "businessUnit":  auditParams?.businessUnit,
             "auditTypeCode": auditParams?.auditType,
-            "lockRecord":    !this.domain.isAuditReadOnly
+            "lockRecord":    !this.domain.isAuditReadOnly()
         };
         if (request.amSn && request.loginId && request.businessUnit) {
             this.auditIdentificationService.getAuditIdentificationData(request)
@@ -1543,11 +1559,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     dataUpdated() {
-        if (!this.domain.isAuditReadOnly) {
+        if (!this.domain.isAuditReadOnly()) {
             this.dataChanged = true;
             this.markRecordChanged();
             //Lock the record
-            if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
+            if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.domain.lockedSn() != this.auditIdentificationData.amRecord.amsn) {
                 super.lockAuditRecord(this.auditIdentificationData.amRecord.amsn);
             }
         }
@@ -1562,7 +1578,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     loadAuditIdentificationDataFromAmsn(auditParams) {
-        this.domain.isAuditReadOnly = true;
+        this.domain.isAuditReadOnly.set(true);
         this.isAmSchedulingDisabled = true;
         this.auditIdentificationService.getAuditIdentificationData(auditParams)
             .subscribe(data => {
@@ -1580,11 +1596,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.domain.auditResults = [];
                     this.domain.currentGridResults = [];
                     this.domain.amType = [];
-                    this.domain.currentAuditRecordIndex = null;
-                    this.amRecord = data.amRecord;
-                    this.amRecord.isAuditViewOnly = true;
-                    this.domain.selectedListRow = this.amRecord;
-                    this.domain.setAuditIdentificationParams(this.amRecord);
+                    this.domain.currentAuditRecordIndex.set(null);
+                    this.amRecord.set(data.amRecord);
+                    this.amRecord.update(record => ({...record, isAuditViewOnly: true}));
+                    this.domain.selectedListRow = this.amRecord();
+                    this.domain.setAuditIdentificationParams(this.amRecord());
                     super.setHeaderInfo(data.amRecord);
                     let passData = data;
                     passData.amRecord.isAuditViewOnly = true;
@@ -1598,7 +1614,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let characterLimit = '255';
             let warningMessage = this.lang().FIELD_EXCEEDS_CHARACTER_LIMIT.replace('%1%', this.lang().AUDIT_SUMMARY).replace('%2%', characterLimit);
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
-                $( '#' + this.criticalView[0].id ).focus();
+                $( '#' + this.criticalView()[0].id ).focus();
             });
             return false;
         } else {
@@ -1634,13 +1650,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.partNumTabVisible =  (('T' == this.amTypeData.showTabPartNumber) ? true : false);
         this.procCodeTabVisible = (('T' == this.amTypeData.showTabProcessCode) ? true : false);
 
-        this.amRecord = data.amRecord;
+        this.amRecord.set(data.amRecord);
         this.amsn = data.amRecord.amsn;
         this.domain.fracasIdentifierList = this.auditIdentificationData.fracasIdentifierList;
-        this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
-        this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
-        this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
-        this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
+        this.processCodeListData.set(this.auditIdentificationData.amAuditToProcTabDTO);
+        this.partGroupListData.set(this.auditIdentificationData.amAuditToPgrpTabDTO);
+        this.commodityCodeListData.set(this.auditIdentificationData.amAuditToCommCodeTabDTO);
+        this.partNumberListData.set(this.auditIdentificationData.amAuditToPartNumTabDTO);
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
         this.auditIdentificationData.amRecord.isTextRevised = "F";
         this.auditIdentificationData.amRecord.isObjCommentModified = "F";
@@ -1705,7 +1721,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         // TODO: Fix hlog usage - $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ( this.isRecordLocked || this.domain.isAuditReadOnly
+        if ( this.isRecordLocked || this.domain.isAuditReadOnly()
             || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I")
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
@@ -1717,17 +1733,17 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     /**Set screen in view only mode */
     setScreenViewOnly() {
-        this.domain.isAuditReadOnly = true;
+        this.domain.isAuditReadOnly.set(true);
         if (this.standardAuditObjectiveAttachSettings) {
             this.standardAuditObjectiveAttachSettings.isViewOnly = true;
         }
         $("#2").attr('contenteditable', `${false}`);
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView ) {
-            combinedArrayOfAllSection.push(this.criticalView);
+        if ( this.criticalView() ) {
+            combinedArrayOfAllSection.push(this.criticalView());
         }
-        if ( this.standardView ) {
-            combinedArrayOfAllSection.push(this.standardView);
+        if ( this.standardView() ) {
+            combinedArrayOfAllSection.push(this.standardView());
         }
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -1793,7 +1809,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.lookUpUIElementById.get("scheduleComments").isVisible = true;
             }
 
-            if (!this.domain.isAuditReadOnly) {
+            if (!this.domain.isAuditReadOnly()) {
                 this.lookUpUIElementById.get("siteCode").isReadOnly = !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") || this.domain.supplierRestrictionObj.supplierRestricted;
                 if (this.amTypeData.lockSiteCode == "T") {
                     this.lookUpUIElementById.get("siteCode").isReadOnly = true;
@@ -1891,10 +1907,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             if (isAuditCreating) {
                 this.auditIdentificationData.amRecord.objCommentMtsn = 0;
                 this.auditIdentificationData.amRecord.revision = 0;
-                amAuditToCommList = this.commodityCodeListData;
-                amAuditToPnList = this.partNumberListData;
-                amAuditToPartGrp = this.partGroupListData;
-                amAuditToProcessCode = this.processCodeListData;
+                amAuditToCommList = this.commodityCodeListData();
+                amAuditToPnList = this.partNumberListData();
+                amAuditToPartGrp = this.partGroupListData();
+                amAuditToProcessCode = this.processCodeListData();
             }
             this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText;
             if (this.auditIdentificationData.amRecord.scheduledDate) {
@@ -1954,7 +1970,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         let currentGridResults = this.domain.getCurrentGridResults();
                         currentGridResults.push(data.auditIdentificationData.amRecord);
                         this.domain.setCurrentGridResults(currentGridResults);
-                        this.domain.currentAuditRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                        this.domain.currentAuditRecordIndex.set(this.domain.getCurrentGridResults().length - 1);
 
 						if (isAuditCreating) {
 							this.domain.isGridUninitializedAfterRecordCreation = true;
@@ -1994,7 +2010,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let isValid = true;
         let validatingFieldObjectList = this.getValidationFieldWithCorrespondingAmRecordField();
         let availableFieldMap: Map<TipQaUiElementId, TipQaUiElement> = new Map<string, TipQaUiElement>();
-        [...this.criticalView, ...this.standardView].forEach(fieldObj => {
+        [...this.criticalView(), ...this.standardView()].forEach(fieldObj => {
             availableFieldMap.set(fieldObj.id, fieldObj);
         });
         validatingFieldObjectList.forEach(fieldObj => {
@@ -2046,12 +2062,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
-                    this.commodityCodeListData.push(element);
+                    this.commodityCodeListData.update(list => [...list, element]);
                 }
 
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToCommSaveOrDeleteRequestDTO = {
-                        "amAuditToCommList": this.commodityCodeListData,
+                        "amAuditToCommList": this.commodityCodeListData(),
                         "amsn":              this.auditIdentificationData.amRecord.amsn
                     };
 
@@ -2121,8 +2137,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let isPartNumberExist = false;
             let duplicatePn = "";
             parentLoop: for (let j = 0;j < selectedRows.length ;j++) {
-                for (let i = 0;i < this.partNumberListData.length; i++) {
-                    if (selectedRows[j].partNumber == this.partNumberListData[i].partNumber) {
+                for (let i = 0;i < this.partNumberListData().length; i++) {
+                    if (selectedRows[j].partNumber == this.partNumberListData()[i].partNumber) {
                         isPartNumberExist = true;
                         duplicatePn = selectedRows[j].partNumber;
                         break parentLoop;
@@ -2146,18 +2162,18 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
-                    this.partNumberListData.push(element);
+                    this.partNumberListData.update(list => [...list, element]);
                 }
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToPartNumberSaveOrDeleteRequestDTO = {
-                        "amAuditToPnList": this.partNumberListData,
+                        "amAuditToPnList": this.partNumberListData(),
                         "amsn":            this.auditIdentificationData.amRecord.amsn
                     };
                     this.auditIdentificationService.saveAmAuditToPartNumber(params).subscribe(data =>{
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.partNumberListData = data.amAuditToPnList;
+                            this.partNumberListData.set(data.amAuditToPnList);
                         }
                     });
                 }
@@ -2187,7 +2203,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.partNumberListData = data.amAuditToPnList;
+                        this.partNumberListData.set(data.amAuditToPnList);
                     }
                 });
             }
@@ -2195,7 +2211,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     unlockAudit(cleanup?: boolean) {
-        if ( !this.domain.lockedByOther ) {
+        if ( !this.domain.lockedByOther() ) {
             let params: AuditIdentificationRequestDTO | SaveAuditRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -2203,7 +2219,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             };
             // TODO: Fix hlog usage - $log.info('params: ' + params);
             this.auditProcessService.unlockAudit(params, cleanup).subscribe();
-            this.domain.lockedSn = 0;
+            this.domain.lockedSn.set(0);
         }
     }
 
@@ -2242,11 +2258,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         "dateModified":     null,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
-                    this.partGroupListData.push(element);
+                    this.partGroupListData.update(list => [...list, element]);
                 }
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToPartGroupSaveOrDeleteRequestDTO = {
-                        "amAuditToPartGrp": this.partGroupListData,
+                        "amAuditToPartGrp": this.partGroupListData(),
                         "amsn":             this.auditIdentificationData.amRecord.amsn
                     };
                     this.auditIdentificationService.savePartGroupList(params).subscribe(data =>{
@@ -2302,8 +2318,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let isProcessCodeExist = false;
             let duplicateGroup = "";
             parentLoop: for (let j = 0;j < selectedRows.length;j++) {
-                for (let i = 0;i < this.processCodeListData.length; i++) {
-                    if (selectedRows[j].processCode == this.processCodeListData[i].processCode) {
+                for (let i = 0;i < this.processCodeListData().length; i++) {
+                    if (selectedRows[j].processCode == this.processCodeListData()[i].processCode) {
                         isProcessCodeExist = true;
                         duplicateGroup = selectedRows[j].processCode;
                         break parentLoop;
@@ -2326,18 +2342,18 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         "dateModified":     null,
                         "origBusinessUnit": selectedRows[i].businessUnit
                     };
-                    this.processCodeListData.push(element);
+                    this.processCodeListData.update(list => [...list, element]);
                 }
                 if (this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn > 0) {
                     let params: AmAuditToProcessCodeSaveOrDeleteRequestDTO = {
-                        "amAuditToProcessCode": this.processCodeListData,
+                        "amAuditToProcessCode": this.processCodeListData(),
                         "amsn":                 this.auditIdentificationData.amRecord.amsn
                     };
                     this.auditIdentificationService.saveProcessCodeList(params).subscribe(data =>{
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.processCodeListData = data.amAuditToProcessCode;
+                            this.processCodeListData.set(data.amAuditToProcessCode);
                         }
                     });
                 }
@@ -2366,7 +2382,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.processCodeListData = data.amAuditToProcessCode;
+                        this.processCodeListData.set(data.amAuditToProcessCode);
                     }
                 });
             }
@@ -2392,9 +2408,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     openAssignedToFindForm() {
-        if (!this.domain.isAuditReadOnly) {
+        if (!this.domain.isAuditReadOnly()) {
             this.fromAssignedTo = true;
-            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
+            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord().supplier, this.amRecord().siteCode, true, true, true);
             this.reassignFindFormSettings = {
                 fromModule: "AM_IDENTIFICATION_ASSIGN_TO",
                 approvalOnly: false,
@@ -2407,9 +2423,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     openToBeAuditedFindForm() {
-        if (!this.domain.isAuditReadOnly) {
+        if (!this.domain.isAuditReadOnly()) {
             this.fromToBeAudited = true;
-            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
+            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord().supplier, this.amRecord().siteCode, true, true, true);
             this.reassignFindFormSettings = {
                 fromModule: "AM_IDENTIFICATION",
                 approvalOnly: false,
@@ -2423,11 +2439,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     setValueFromAssigneeFindForm(newValue: any) {
         if (this.fromAssignedTo) {
-            if (this.amRecord.supplier) {
+            if (this.amRecord().supplier) {
                 let params = {
                     "loginId":  newValue,
-                    "supplier": this.amRecord.supplier,
-                    "siteCode": this.amRecord.siteCode
+                    "supplier": this.amRecord().supplier,
+                    "siteCode": this.amRecord().siteCode
                 };
                 this.angularDataService.validateAssignToData(params, true).subscribe(data => {
                     if (data.message) {
@@ -2483,7 +2499,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     updatedObjComment() {
-        if (!this.domain.isAuditReadOnly) {
+        if (!this.domain.isAuditReadOnly()) {
             this.auditIdentificationData.amRecord.isTextRevised = "T";
             this.dataUpdated();
         }
@@ -2495,11 +2511,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     getDefaultContacts() {
-        if (this.amRecord && this.amRecord.supplier) {
+        if (this.amRecord() && this.amRecord().supplier) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.amRecord.supplier,
-                "siteCode":     this.isNullOrEmpty(this.amRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord.siteCode,
-                "businessUnit": this.amRecord.businessUnit
+                "supplier":     this.amRecord().supplier,
+                "siteCode":     this.isNullOrEmpty(this.amRecord().siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.amRecord().siteCode,
+                "businessUnit": this.amRecord().businessUnit
             };
             this.auditIdentificationService.getSupplierDefaultContacts(params).subscribe(data =>{
                 if (data.message) {
@@ -2518,20 +2534,20 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     reassignAmPrompt() {
-        if ( this.isNullOrEmpty(this.amRecord.amsn) || this.amRecord.amsn == 0 ) {
+        if ( this.isNullOrEmpty(this.amRecord().amsn) || this.amRecord().amsn == 0 ) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.lockAuditRecord(this.amRecord.amsn).then(data => {
-            if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
-                this.reassignmentSupplier = this.amRecord.supplier;
-                this.reassignmentSiteCode = this.amRecord.siteCode;
-                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
+        this.lockAuditRecord(this.amRecord().amsn).then(data => {
+            if (this.domain.selectedListRow.amsn == this.domain.lockedSn() ) {
+                this.reassignmentSupplier = this.amRecord().supplier;
+                this.reassignmentSiteCode = this.amRecord().siteCode;
+                let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord().supplier, this.amRecord().siteCode, true, true, true);
                 this.reassignFindFormSettings = {
                     fromModule: "AM",
                     approvalOnly: false,
                     supplierRestObj,
-                    parentType: this.amRecord.auditType,
+                    parentType: this.amRecord().auditType,
                     showCCLoginFld: false
                 }
                 this.reassigneeFindForm.loadComponent().then(component => {
@@ -2549,15 +2565,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     reassignAm(event: ReassignFindFormReassignEvent) {
         let toWho = event.newWhoResp;
-        if (!this.isNullOrEmpty(this.amRecord.assignedTo) && this.amRecord.assignedTo == toWho) {
+        if (!this.isNullOrEmpty(this.amRecord().assignedTo) && this.amRecord().assignedTo == toWho) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
-        } else if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
-            if (!this.isNullOrEmpty(this.amRecord.supplier)) {
+        } else if (!this.isNullOrEmpty(this.amRecord().amsn) && this.amRecord().amsn != 0) {
+            if (!this.isNullOrEmpty(this.amRecord().supplier)) {
                 let params = {
                     "loginId":  toWho,
-                    "supplier": this.amRecord.supplier,
-                    "siteCode": this.amRecord.siteCode
+                    "supplier": this.amRecord().supplier,
+                    "siteCode": this.amRecord().siteCode
                 };
                 this.angularDataService.validateAssignToData(params, true).subscribe(data => {
                     if (data.message) {
@@ -2579,8 +2595,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let validationParams = {
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    toWho,
-            "supplier":                   this.amRecord.supplier,
-            "siteCode":                   this.amRecord.siteCode,
+            "supplier":                   this.amRecord().supplier,
+            "siteCode":                   this.amRecord().siteCode,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
         };
         this.angularDataService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
@@ -2594,7 +2610,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.unlockAudit();
             } else {
                 let params = {
-                    "amsn":     this.amRecord.amsn,
+                    "amsn":     this.amRecord().amsn,
                     "assignTo": toWho
                 };
                 this.angularDataService.reassignAudit(params).pipe(map(response => response.body)).subscribe(data =>{
@@ -2616,12 +2632,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     updateRecordFieldAfterReassign(rec: ReassignAuditResponseDTO) {
-        this.amRecord.whoModified = rec.whoModified;
-        this.amRecord.dateModified = rec.dateModified;
-        this.amRecord.revision = rec.revision;
-        this.amRecord.assignedTo = rec.assignedTo;
-        this.amRecord.assignedToName = rec.assignedToName;
-        this.setHeaderInfo(this.amRecord);
+        this.amRecord.update(record => ({
+            ...record,
+            whoModified: rec.whoModified,
+            dateModified: rec.dateModified,
+            revision: rec.revision,
+            assignedTo: rec.assignedTo,
+            assignedToName: rec.assignedToName
+        }));
+        this.setHeaderInfo(this.amRecord());
     }
 
     isNullOrEmpty(field) {
@@ -2676,7 +2695,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             showModal('#setAuditParams');
         } else {
             this.lockAuditRecord(this.domain.selectedListRow.amsn).then(data => {
-                if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                if (this.domain.selectedListRow.amsn == this.domain.lockedSn() ) {
                     showModal('#setAuditParams');
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2734,9 +2753,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.isFromPreview = false;
                 } else {
                     this.auditIdentificationData.amRecord = data.amRecord;
-                    this.amRecord = data.amRecord;
+                    this.amRecord.set(data.amRecord);
                     this.domain.amRecord = data.amRecord;
-                    this.domain.selectedListRow = this.amRecord;
+                    this.domain.selectedListRow = this.amRecord();
                     let auditList = this.domain.getAuditList();
                     auditList.forEach((row) => {
                         if (row.amsn == this.auditIdentificationData.amRecord.amsn) {
@@ -2745,7 +2764,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     });
                     this.loadUILayoutIdentification(data.amRecord.auditType, data.amRecord.auditTypeRev);
                     this.updateViews();
-                    this.setHeaderInfo(this.amRecord);
+                    this.setHeaderInfo(this.amRecord());
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
@@ -2943,7 +2962,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     hideReassign() {
-        return (!this.auditIdentificationData.amRecord || this.domain.isAuditReadOnly);
+        return (!this.auditIdentificationData.amRecord || this.domain.isAuditReadOnly());
     }
 
     /** Disable and enable field based on Am type */
@@ -2951,7 +2970,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById.get(element).isReadOnly = !( this.domain.isAuditReadOnly ||
+            this.lookUpUIElementById.get(element).isReadOnly = !( this.domain.isAuditReadOnly() ||
                 ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById.get(element).validationType = validateValue;
@@ -2959,7 +2978,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById.get(element).isViewOnlyUser = !this.domain.userHasViewAccessAmType;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = !this.domain.userHasViewAccessAmType();
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
@@ -2973,15 +2992,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));                
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) {
-                    return el.id != element;
-                });
-                this.standardView = this.standardView.filter(function (el) {
-                    return el.id != element;
-                });
+                this.criticalView.update(view => view.filter(el => el.id != element));
+                this.standardView.update(view => view.filter(el => el.id != element));
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
@@ -3053,18 +3068,18 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.amTypeDomain.recordEdited = true;
             this.amTypeDomain.saveDataDisable = false;
 
-            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.criticalView, this.standardView]);
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.criticalView(), this.standardView()]);
         }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView ) {
-            combinedArrayOfAllSection.push(this.criticalView);
+        if ( this.criticalView() ) {
+            combinedArrayOfAllSection.push(this.criticalView());
         }
-        if ( this.standardView ) {
-            combinedArrayOfAllSection.push(this.standardView);
+        if ( this.standardView() ) {
+            combinedArrayOfAllSection.push(this.standardView());
         }
         combinedArrayOfAllSection.push(this.adminDrawerView);
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
@@ -3073,11 +3088,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView ) {
-            combinedArrayOfAllSection.push(this.criticalView);
+        if ( this.criticalView() ) {
+            combinedArrayOfAllSection.push(this.criticalView());
         }
-        if ( this.standardView ) {
-            combinedArrayOfAllSection.push(this.standardView);
+        if ( this.standardView() ) {
+            combinedArrayOfAllSection.push(this.standardView());
         }
         combinedArrayOfAllSection.push(this.adminDrawerView);
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateAmType.bind(this));
