@@ -4,8 +4,8 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="generalFields">
-                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
+                    <div class="tipitem margin-betn-divs" style="border:0px">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields()">
                             <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                     </div>
@@ -15,9 +15,9 @@
     </div>
     <div class="row margin-btn-rows" >
         <div class="col-md-12">
-            <button id='gtProcessPmResultsButton1' type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow || !isIntervalRowSelected() || domain.recordEdited || domain.gtSelectRow.inspStatus == 'C'"> {{lang().MAINTENANCE_DETAILS}} </button>
-            <button id='gtProcessPmResultsButton2' type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{lang().PM_COMPLETE}} </button>
-            <button id='gtProcessPmResultsButton3' type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="generateNc()"> {{lang().GENERATE_NC}} </button>
+            <button id='gtProcessPmResultsButton1' type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow() || !isIntervalRowSelected() || domain.recordEdited() || domain.gtSelectRow().inspStatus == 'C'"> {{lang().MAINTENANCE_DETAILS}} </button>
+            <button id='gtProcessPmResultsButton2' type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow().inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{lang().PM_COMPLETE}} </button>
+            <button id='gtProcessPmResultsButton3' type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow().inspStatus == 'C'" (click)="generateNc()"> {{lang().GENERATE_NC}} </button>
             <button id='gtProcessPmResultsButton4' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{lang().STANDARD_COMMENT}} </button>
         </div>
     </div>
@@ -27,8 +27,8 @@
                 <legend class="scheduler-border" attr.title="{{lang().MAINTENANCE_SCHEDULING}}">{{lang().MAINTENANCE_SCHEDULING}}</legend>
                 <tip-grid #maintScheduling
                     [gridContainer]="maintSchedulingContainer"
-                    [gridConfig]="maintSchedulingGridConfig"
-                    [results]="maintSchedulingGridData"
+                    [gridConfig]="maintSchedulingGridConfig()"
+                    [results]="maintSchedulingGridData()"
                     [stateGenericName]="maintSchedulingGenericName"
                     [lang]="lang()">
                 </tip-grid>       
@@ -41,7 +41,7 @@
                 <legend class="scheduler-border" attr.title="{{lang().STANDARD_TOOL_NUMBERS}}">{{lang().STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button id='gtProcessPmResultsButton5' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow.businessUnit">{{lang().AUDIT_TRAIL}}</button>
+                        <button id='gtProcessPmResultsButton5' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow().businessUnit">{{lang().AUDIT_TRAIL}}</button>
                         <button id='gtProcessPmResultsButton6' class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{lang().INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
                             <button id='gtProcessPmResultsButton7' class="btn" attr.title="{{lang().NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
@@ -50,10 +50,10 @@
                             <button id='gtProcessPmResultsButton8' class="btn" attr.title="{{lang().DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
+                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified()" (click)="saveToolGridData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
+                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified()" (mousedown)="cancelToolGridEdit()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
@@ -63,11 +63,11 @@
                     <div class="col-md-12">
                         <tip-grid #stdToolNum
                             [gridContainer]="stdToolNumGridContainer"
-                            [gridConfig]="stdToolNumGridConfig"
-                            [results]="stdToolNumGridData"
+                            [gridConfig]="stdToolNumGridConfig()"
+                            [results]="stdToolNumGridData()"
                             [stateGenericName]="stdToolNumGenericName"
                             [lang]="lang()"
-                            [gridHelper]="stdToolNumGridHelper"
+                            [gridHelper]="stdToolNumGridHelper()"
                             [templates]="[
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
                                 {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
@@ -82,7 +82,8 @@
         <div class="col-md-12">
             <label>{{ lang().INSPECTORS_REMARKS }}</label>
             <dx-html-editor id='gtProcessPmResultsHTMLEditor1' #inspRemarkContainer
-                [(value)]="currentPrevMaintRec.remarkText"
+                [value]="remarkText()"
+                (onValueChanged)="onInspectorRemarkTextChanged($event)"
                 [readOnly]="isReadOnlyOrNoEditClsAccess()"
                 [disabled]="false">
             </dx-html-editor>
@@ -185,21 +186,21 @@
                             <label>{{lang().ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input id='gtProcessPmResults1' type="text" name="toolNum" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off">
+                            <input id='gtProcessPmResults1' type="text" name="toolNum" class="form-control" [(ngModel)]="domain.gtSelectRow().toolNum" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
                             <label>{{lang().DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input id='gtProcessPmResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off">
+                            <input id='gtProcessPmResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow().toolNumDesc" readonly name="none" autocomplete="off">
                         </div>
                     </div>  
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid #historyDataGrid
                             [gridContainer]= "historyListGridContainer"
-                            [gridConfig]= "stdToolNumHistoryListGridConfig"
-                            [results]= "historyList"
+                            [gridConfig]= "stdToolNumHistoryListGridConfig()"
+                            [results]= "historyList()"
                             [stateGenericName]= "historyListGenericName"
                             [lang]= "lang()">
                         </tip-grid>
