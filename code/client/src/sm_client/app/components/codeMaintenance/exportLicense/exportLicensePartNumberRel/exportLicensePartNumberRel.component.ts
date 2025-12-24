@@ -1,18 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ExportLicensePartNumberRelService } from './exportLicensePartNumberRel.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { showModal } from './../../../../utils/htmlComponentUtils';
 import { TcBOMUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model';
 import { SnBomLowerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snBomLowerRequestDTO.model';
@@ -22,16 +20,29 @@ import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/d
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'export-license-part-number-rel',
-    templateUrl: './exportLicensePartNumberRel.html'
+    templateUrl: './exportLicensePartNumberRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        DxTextBoxModule,
+        GridComponent,
+        PartNumberFindFormComponent
+    ]
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectPartNumberFindForm: boolean;
     partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
@@ -75,8 +86,8 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     disableDeleteButtonLower: boolean;
 
     constructor(private exportLicensePartNumberRelService: ExportLicensePartNumberRelService, exportLicensePartNumberRelDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicensePartNumberRel", exportLicensePartNumberRelDomain, tipSharedService, exportLicensePartNumberRelService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicensePartNumberRel", exportLicensePartNumberRelDomain, tipSharedService, exportLicensePartNumberRelService, router);
 
         this.domain = exportLicensePartNumberRelDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -179,7 +190,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
@@ -207,7 +218,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.recordEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -219,7 +230,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             this.setParamOnError();
             if (e.data.partNumber || e.data.partNumber === "" && e.data.partNumber !== "") {
                 e.data.partNumber = lodash.toUpper(e.data.partNumber);
@@ -272,7 +283,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelationLower = e.data;
@@ -299,7 +310,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.recordEdited && e.data != this.selectedRelationLower) {
                 e.cancel = true;
             } else {
@@ -310,7 +321,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             this.setParamOnError();
             if (e.data.partNumber || e.data.partNumber === "" && e.data.partNumber !== "") {
                 e.data.partNumber = lodash.toUpper(e.data.partNumber);
@@ -340,7 +351,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -348,7 +359,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.BOMPartRevRowSelectedData = e.data;
             }
@@ -489,7 +500,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             "partNumber":   partNumberRecord.partNumber
         };
         this.exportLicensePartNumberRelService.getTraceableBOMUpper( params ).subscribe ( ( data ) => {
-            $log.info( "getTraceableBOMUpper: ", data );
+            // TODO: Fix hlog usage - $log.info( "getTraceableBOMUpper: ", data );
             if ( data.message ) {
                 let warningMessage = this.getVariMessage( data.message );
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -506,7 +517,6 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             }
         } );
     }
-
 
     updateDomainRelationRecords() {
         if (this.domain.exportLicenseRelations) {
@@ -598,7 +608,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 "ulRev":        this.BOMPartRevRowSelectedData.ulRev
             };
             this.exportLicensePartNumberRelService.getAllLowerLevelPartList( params ).subscribe ( ( data ) => {
-                $log.info( "getTraceableBOMUpper: ", data );
+                // TODO: Fix hlog usage - $log.info( "getTraceableBOMUpper: ", data );
                 if ( data.message ) {
                     // this.pnElRelWarningClickOk = null;
                     let warningMessage = this.getVariMessage( data.message );

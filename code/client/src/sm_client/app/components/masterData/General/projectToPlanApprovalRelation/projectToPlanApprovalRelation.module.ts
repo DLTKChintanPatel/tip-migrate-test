@@ -1,33 +1,35 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { ProjectToPlanApprovalRelationQueryModule } from './projectToPlanApprovalRelationQuery/projectToPlanApprovalRelationQuery.module';
-import { ProjectToPlanApprovalRelationListModule } from './projectToPlanApprovalRelationList/projectToPlanApprovalRelationList.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+import { ProjecttoplanapprovalrelationqueryModule } from './projectToPlanApprovalRelationQuery/projectToPlanApprovalRelationQuery.module';
+import { ProjecttoplanapprovalrelationlistModule } from './projectToPlanApprovalRelationList/projectToPlanApprovalRelationList.module';
 import { ProjectToPlanApprovalRelationFormViewModule } from './projectToPlanApprovalRelationFormView/projectToPlanApprovalRelationFormView.module';
 import { ProjectToPlanApprovalRelation }  from './projectToPlanApprovalRelation.component';
-import { projectToPlanApprovalRelationState } from './projectToPlanApprovalRelation.state';
-import {GenericCodeMaintenanceModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import {GenericCodeMaintenanceHeaderButtonRowModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import {GenericCodeMaintenanceTabsModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import {GenericCodeMaintenanceModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import {GenericCodeMaintenanceHeaderButtonRowModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import {GenericCodeMaintenanceTabsModule} from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        projectToPlanApprovalRelationState
-      ]
-    }),
-    ProjectToPlanApprovalRelationQueryModule,
-    ProjectToPlanApprovalRelationListModule,
-    ProjectToPlanApprovalRelationFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ProjectToPlanApprovalRelation ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ProjecttoplanapprovalrelationqueryModule, ProjecttoplanapprovalrelationlistModule,
+        ProjectToPlanApprovalRelationFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProjectToPlanApprovalRelation
+    ],
 })
 class ProjectToPlanApprovalRelationModule { }
 

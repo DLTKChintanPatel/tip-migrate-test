@@ -1,15 +1,14 @@
-// LINT_TAG 96B57E8C9C7730CC1E98CC49266B319BF10BA37D7F29EA428EC293B6885D755A
 'use strict';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import $log from 'hlog';
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { ChCustomerType } from "src/sm_client/app/common/dataservice/domain/chCustomerType.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChTypeDomainEventTypes =
     'UPDATE_LANG' |
@@ -70,7 +69,6 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
     shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
-    
 
     clear(): void {
         AP.set(this, {});
@@ -326,6 +324,6 @@ export class ChTypeDomain extends EventQueueService<ChTypeDomainEventTypes, any>
     }
 
     dumpToLog(): void {
-        $log.info( 'chTypeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'chTypeDomain ', AP.get( this ) );
     }
 }

@@ -29,13 +29,33 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+		-- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+		DECLARE
+		  v_use_new_names NUMBER := 0;
 		BEGIN
-		Execute Immediate
-		'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS6 ON G_WORK_ORDER_OPERATION_STEPS
-		(BUSINESS_UNIT, WORK_ORDER, STEP_ORDER, STEP_ORDER_SUB, STEP_ORDER_DESC, ROUTE_REV)';
-	    EXCEPTION
-		WHEN object_exists THEN
-			NULL;
+		  SELECT COUNT(*) INTO v_use_new_names
+		  FROM user_tab_columns
+		  WHERE table_name = 'G_WORK_ORDER_OPERATION_STEPS' AND column_name = 'AUDIT_TRAIL_REVISION';
+
+		  IF v_use_new_names > 0 THEN
+		    BEGIN
+		      Execute Immediate
+		      'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS6 ON G_WORK_ORDER_OPERATION_STEPS
+		      (BUSINESS_UNIT, WORK_ORDER, STEP_ORDER, STEP_ORDER_SUB, STEP_ORDER_DESC, AUDIT_TRAIL_REVISION)';
+		    EXCEPTION
+		      WHEN object_exists THEN
+		        NULL;
+		    END;
+		  ELSE
+		    BEGIN
+		      Execute Immediate
+		      'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS6 ON G_WORK_ORDER_OPERATION_STEPS
+		      (BUSINESS_UNIT, WORK_ORDER, STEP_ORDER, STEP_ORDER_SUB, STEP_ORDER_DESC, ROUTE_REV)';
+		    EXCEPTION
+		      WHEN object_exists THEN
+		        NULL;
+		    END;
+		  END IF;
 		END;
 
         BEGIN

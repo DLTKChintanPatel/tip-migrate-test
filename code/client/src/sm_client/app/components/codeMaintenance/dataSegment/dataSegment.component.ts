@@ -1,6 +1,9 @@
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
@@ -15,24 +18,31 @@ import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/
 
 @Component({
     selector: 'data-segment',
-    templateUrl: './dataSegment.html'
+    templateUrl: './dataSegment.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;
     domain: DataSegmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    
+
     constructor(
         domain: DataSegmentDomain,
         tipSharedService: TipSharedService,
-        dataSegmentService: DataSegmentService
+        dataSegmentService: DataSegmentService,
+        router: Router
     ) {
-        super('dataSegment', tipSharedService, domain);
+        super('dataSegment', tipSharedService, domain, router);
         this.domain = domain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.dataSegmentService = dataSegmentService;
-    
-        let params = tipSharedService.uiRouter.globals.params;
+
+        let params = tipSharedService.navigationService.getCurrentParams();
         if(params && params['accessType']){
             this.domain.accessType = params['accessType'];
             if (this.domain.accessType != "E") {
@@ -171,7 +181,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     }
 
     hidden(): boolean {
-       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.datasegment.datasegmentlist';
+       return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/datasegment/datasegmentlist';
 	}
 
     navigateDsRecord(data): void {
@@ -188,6 +198,6 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
 
     deleteOrReactivatePerformed() {
         this.domain.dispatchEvent('DELETE_OR_REACTIVATE_SEGMENT');
-        this.uiRouter.stateService.go("app.datasegment.datasegmentlist", {}, {"reload": true});
+        this.navigateWithReload("/app/datasegment/datasegmentlist");
     }
 }

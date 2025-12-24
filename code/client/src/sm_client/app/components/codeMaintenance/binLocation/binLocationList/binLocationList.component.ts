@@ -1,25 +1,31 @@
 'use strict';
-import $log from 'hlog';
-import { BinLocationCommonController } from '../binLocationCommon.controller';
-import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { BinLocationCommonController } from '../BinLocationCommon.controller';
+import {  Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { BinLocationListService } from './binLocationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { GBinLocationCodes } from '../../../../common/dataservice/domain/gBinLocationCodes.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-
-
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'bin-location-list',
-	templateUrl: './binLocationList.html'
+	templateUrl: './binLocationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 
 export class BinLocationList extends BinLocationCommonController implements OnInit, OnDestroy {
@@ -29,25 +35,18 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     binLocationListGridData: GBinLocationCodes[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     binLocationGridConfig: TipGridConfig<any>;
-    $state: any;
     binLocationGridHelper: GridHelper;
     domain: BinLocationDomain;
     binLocationGridDataSource: any;
-    
-    
 
-    constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, 
-        binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("binLocationList", angularDataService, uiRouter, binLocationDomain, tipSharedService);
+    constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("binLocationList", angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;
-
         this.binLocationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.BIN_LOCATION_LIST_GRID_CONTAINER;
         this.binLocationListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.BIN_LOCATION_LIST_GRID_GENERIC_NAME;
-
         this.binLocationListGridData = [];
-        
         this.domain.createMapSource();
     }
 
@@ -83,7 +82,6 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         super.onDestroy();
     }
 
-
     loadData() {
         this.binLocationGridConfig = this.getListGridConfig(this);
     }
@@ -93,7 +91,6 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
-   
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.binLocationGridContainer);
@@ -113,7 +110,6 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.binLocationGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -130,7 +126,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.binlocation.binlocationformview');
+                    this.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
@@ -146,7 +142,5 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         return gridConfig;
     }
 
-    
-   
 }
 

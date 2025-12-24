@@ -1,14 +1,15 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "./tmSetup.domain";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 export class TmSetupCommonController extends BaseComponentController {
     domain: TmSetupDomain;
 
-    constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tmSetupDomain, tipSharedService);
+    constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tmSetupDomain, tipSharedService, router);
         this.domain = tmSetupDomain;
         
         // Subscribe to record change/cancel/save events to ensure all tabs update properly
@@ -37,7 +38,7 @@ export class TmSetupCommonController extends BaseComponentController {
     }
 
     navToValidationTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmsetup.tmsetupvalidation');
+        this.navigate(['/app/trainingmanagement/tmsetup/tmsetupvalidation']);
     }
 
     dataChanged() {

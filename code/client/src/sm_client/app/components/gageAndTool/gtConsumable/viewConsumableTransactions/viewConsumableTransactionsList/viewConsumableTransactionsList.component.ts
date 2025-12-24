@@ -1,25 +1,27 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ViewConsumableTransactionsListService } from './viewConsumableTransactionsList.service';
 import {ViewConsumableTransactionsDomain, ViewConsumableTransactionsDomainEventTypes} from '../viewConsumableTransactions.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gtInventoryTrans.model';
-
 @Component({
 	selector: 'view-consumable-transactions-list',
-	templateUrl: './viewConsumableTransactionsList.html'
-  })
+	templateUrl: './viewConsumableTransactionsList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsListService: ViewConsumableTransactionsListService;
     domain: ViewConsumableTransactionsDomain;
@@ -30,8 +32,8 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
 
     constructor(viewConsumableTransactionsListService: ViewConsumableTransactionsListService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsList", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewConsumableTransactionsList", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService, router);
 
         this.viewConsumableTransactionsListService = viewConsumableTransactionsListService;
 

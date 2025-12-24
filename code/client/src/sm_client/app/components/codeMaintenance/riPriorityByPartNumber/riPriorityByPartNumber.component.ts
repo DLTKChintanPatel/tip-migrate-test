@@ -1,34 +1,42 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {RiPriorityByPartNumberService} from './riPriorityByPartNumber.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {RiPriorityByPartNumberService} from './riPriorityByPartNumber.service';
 import {RiPriorityByPartNumberDomain} from './riPriorityByPartNumber.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 
 @Component({
-	selector: 'ri-priority-by-part-number',
-    templateUrl: './riPriorityByPartNumber.html'
-  })
+    selector: 'ri-priority-by-part-number',
+    templateUrl: './riPriorityByPartNumber.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class RiPriorityByPartNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPartNumberService: RiPriorityByPartNumberService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByPartNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riPriorityByPartNumberService: RiPriorityByPartNumberService, angularDataService: AngularDataService,
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumber", angularDataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByPartNumber", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService, router);
 
         this.domain = riPriorityByPartNumberDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +44,7 @@ export class RiPriorityByPartNumber extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByPartNumberService = riPriorityByPartNumberService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -55,7 +63,6 @@ export class RiPriorityByPartNumber extends BaseComponentController implements O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

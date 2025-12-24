@@ -1,16 +1,24 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInterface.service";
 
-
-
 @Component({
     selector: 'business-unit-outbound-interface',
     templateUrl: './businessUnitOutboundInterface.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    
@@ -19,9 +27,9 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
 
     constructor(private businessUnitOutboundInterfaceService: BusinessUnitOutboundInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitOutboundInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitOutboundInterface", domain, tipSharedService, businessUnitSetupService, router);
     }
     ngOnInit(): void {
        super.onInit();
@@ -38,7 +46,6 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
            self.loadData();
        } );
 
-       
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -86,4 +93,4 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
     }
 
-}
+}// Missing CommonModule export

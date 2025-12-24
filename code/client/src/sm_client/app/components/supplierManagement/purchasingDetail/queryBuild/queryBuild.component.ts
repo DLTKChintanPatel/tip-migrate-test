@@ -1,6 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
@@ -17,19 +21,37 @@ import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dat
 import { PartCriticalityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'query-build',
     templateUrl: './queryBuild.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CommodityFindFormComponent,
+        PartFamilyFindFormComponent,
+        PartGroupFindFormComponent,
+        PartCriticalityFindFormComponent,
+        RouteCodeFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
 })
-
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{
     queryBuildService: QueryBuildService;
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     purchasingDetailService: PurchasingDetailService
     siteCodeArray: string[];
@@ -78,14 +100,14 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     constructor(queryBuildService: QueryBuildService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
-        super("queryBuild", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
+                purchasingDetailService: PurchasingDetailService, router: Router) {
+        super("queryBuild", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.queryBuildService = queryBuildService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
         this.siteCodeArray = [];
@@ -112,7 +134,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         //     }
         // }
         this.supplierChanged();
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.suppliermanagement.purchasingdetail")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/suppliermanagement/purchasingdetail")) {
             this.purchasingDetailService.routeCodeList = [];
             this.purchasingDetailService.clauseList = [];
         }

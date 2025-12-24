@@ -1,30 +1,32 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { correctiveActionCodeQueryState } from './correctiveActionCodeQuery.state';
-import { CorrectiveActionCodeQuery } from './correctiveActionCodeQuery.component';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DxCheckBoxModule } from "devextreme-angular";
 import { FormsModule } from "@angular/forms";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { BrowserModule } from '@angular/platform-browser';
-import { CommonModule } from "@angular/common";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    DxCheckBoxModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    BrowserModule,
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        correctiveActionCodeQueryState
-      ]
-    }),
-  ],
-  declarations: [CorrectiveActionCodeQuery]
+    imports: [
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class CorrectiveActionCodeQueryModule { }
- 
-export { CorrectiveActionCodeQueryModule };
+export class CorrectiveactioncodequeryModule {}

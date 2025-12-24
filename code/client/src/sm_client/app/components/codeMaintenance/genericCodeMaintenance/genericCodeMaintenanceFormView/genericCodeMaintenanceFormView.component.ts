@@ -1,20 +1,25 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
-import $log from 'hlog';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',
-    templateUrl: './genericCodeMaintenanceFormView.html'
+    templateUrl: './genericCodeMaintenanceFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
@@ -27,16 +32,16 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRecord: any;
     readOnly: boolean;
 
-    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("genericCodeMaintenanceFormView", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("genericCodeMaintenanceFormView", angularDataService, navigationService, tipSharedService, router);
 
         this.angularDataService = angularDataService;
 
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
 
     }

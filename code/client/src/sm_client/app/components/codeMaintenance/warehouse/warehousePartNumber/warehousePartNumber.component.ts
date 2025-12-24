@@ -1,35 +1,46 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import $log from 'hlog';
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehousePartNumberService } from "./warehousePartNumber.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import DataSource from "devextreme/data/data_source";
 import { map } from "rxjs/operators";
 import { WarehouseMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/warehouseMassUpdateRequestDTO.model";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'warehouse-part-number',
     templateUrl: './warehousePartNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipTrimSpaceModule
+    ]
 })
-
 export class WarehousePartNumber extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit{
     warehousePartNumberService: WarehousePartNumberService;
     angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     warehouseGridContainer: string;
@@ -46,13 +57,13 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     currentSelectedRecord: any;
 
     constructor(warehousePartNumberService: WarehousePartNumberService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehousePartNumber", angularDataService, uiRouter, warehouseDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("warehousePartNumber", angularDataService, navigationService, warehouseDomain, tipSharedService, router);
         this.warehousePartNumberService = warehousePartNumberService;
         this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -160,15 +171,12 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.warehousePartNumberData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
@@ -189,7 +197,6 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
                             self.domain.currentWarehouseRelationGridResults = items;
                             if (!self.firstLoad) {
                                 self.domain.currentPartRelationRecordIndex = 0;

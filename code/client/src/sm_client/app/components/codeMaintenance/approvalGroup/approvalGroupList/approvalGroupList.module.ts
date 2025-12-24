@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { ApprovalGroupListComponent } from "./approvalGroupList.component";
-import { approvalGroupListState } from "./approvalGroupList.state";
-import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
-
-
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
     imports: [
@@ -15,15 +19,13 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
         CommonModule,
         GridModule,
         DownloadModuleTypeSettingsModule,
-        UIRouterModule.forChild({
-            states: [
-              approvalGroupListState
-            ]
-          }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ ApprovalGroupListComponent ],
-    
 })
-class ApprovalGroupListModule {};
+export class ApprovalGroupListModule {}
 
-export { ApprovalGroupListModule };

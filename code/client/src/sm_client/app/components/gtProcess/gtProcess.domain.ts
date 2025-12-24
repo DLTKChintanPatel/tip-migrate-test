@@ -80,7 +80,7 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     lockedByOther: boolean;
     currentProcessChoice: string;
     ncPwadmin: NcPwadmin;
-    tipDownloadFileComponent: TipDownloadFileComponent; 
+    tipDownloadFileComponent: TipDownloadFileComponent;
     locus: string;
     gtPreviewCriteria: any;
     gtProcessOrig: any;
@@ -112,7 +112,6 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         super();
         this.clear();
     }
-
 
     clear () {
         this.gtData = {};

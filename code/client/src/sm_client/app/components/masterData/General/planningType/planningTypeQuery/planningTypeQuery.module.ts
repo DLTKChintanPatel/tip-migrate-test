@@ -1,28 +1,32 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { planningTypeQueryState } from './planningTypeQuery.state';
-import { PlanningTypeQuery } from './planningTypeQuery.component';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
-import { CommonModule } from '@angular/common'; 
+import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        planningTypeQueryState
-      ]
-    }),
-  ],
-  declarations: [PlanningTypeQuery]
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class PlanningTypeQueryModule { }
-
-export { PlanningTypeQueryModule };
+export class PlanningtypequeryModule {}

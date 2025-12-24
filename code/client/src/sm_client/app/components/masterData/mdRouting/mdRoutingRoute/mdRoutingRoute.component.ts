@@ -1,11 +1,14 @@
-// LINT_TAG C640CB21153C86815C41F0E127C3D88FE5AEBDAC96C905F7206FBD1864F9ECA8
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../../../utils/dateUtils";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
@@ -17,10 +20,20 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AgentsInfoRequestDTO } from "../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'md-routing-route',
     templateUrl: './mdRoutingRoute.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        MassUpdateWorkOrderComponent,
+        ValidateNumber,
+        CapitalizeDirective
+    ]
 })
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;
@@ -35,8 +48,8 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     messageDialogBoxService: MessageDialogBoxService;
     hostOrganizationList: any[];
 
-    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService){
-        super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router){
+        super("mdRoutingRoute", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -163,7 +176,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.appyMenuAccess();
@@ -186,7 +199,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         //     // this.domain.deleteDisable = true;
         //     if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //         this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
         //     } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
         //         // this.domain.createNewDisable = true;
         //     }
@@ -347,7 +360,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.19: If already on Operation Step Relation tab, skip validation
         // The OpStep tab's ROUTING_SAVE listener will handle the operation steps check and show PREVENT-UM-0001 warning
         const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-        if (currentState === 'app.masterdata.mdrouting.mdroutingopstep') {
+        if (currentState === '/app/masterdata/mdrouting/mdroutingopstep') {
             $log.info('TFS-2093935-JMW-0005.19: Already on OpStep tab, skipping validateRecord() to let OpStep listener handle save');
             return; // Let OpStep tab's ROUTING_SAVE listener handle the save and validation
         }
@@ -401,7 +414,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         // Navigate to Operation Step Relation tab
         $log.info('TFS-2093935-JMW-0005.24: Routing header validated and marked as modified. Navigating to Operation Step Relation tab.');
-        this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingopstep');
+        this.navigate(['/app/masterdata/mdrouting/mdroutingopstep']);
     }
 
     doFocus () {
@@ -432,7 +445,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         let routingPrevSn = this.routeCode.grouteCodePk;
         this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
@@ -468,7 +481,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         };
         this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#generalRoutingRouteWarningModal");
@@ -482,25 +495,22 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
                   // TFS-2093935-JMW-0005.18: Allow navigation with unsaved changes when Save button clicked
                 if (this.domain['allowNavigationWithUnsavedChanges']) {
                     this.domain['allowNavigationWithUnsavedChanges'] = false;
-                    $log.info('TFS-2093935-JMW-0005.18: Navigation allowed via Save button with unsaved changes');
                     // Continue with navigation - don't block
                 } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     // Allow navigation to Operation Step Relation tab even with unsaved changes
                     // User needs to add operation steps before they can save
-                    if (transitionInfo.goingToState === 'app.masterdata.mdrouting.mdroutingopstep') {
-                        $log.info('Allowing navigation to Operation Step Relation tab with unsaved routing header changes');
+                    if (transitionInfo.goingToState === '/app/masterdata/mdrouting/mdroutingopstep') {
                         // Continue with navigation - don't block
                     } else {
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -526,5 +536,4 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         return true;
     }
 }
-
 

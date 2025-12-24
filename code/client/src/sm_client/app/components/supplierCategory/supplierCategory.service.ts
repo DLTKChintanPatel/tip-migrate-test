@@ -2,18 +2,18 @@ import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { DuplicateSrCategoryResponseDTO } from "../../common/dataservice/dto/duplicateSrCategoryResponseDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
-import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
-import { SrCategoryListRequestDTO } from "../../common/dataservice/dto/srCategoryListRequestDTO.model";
-import { SrCategoryListResponseDTO } from "../../common/dataservice/dto/srCategoryListResponseDTO.model";
-import { SrCategoryRequestDTO } from "../../common/dataservice/dto/srCategoryRequestDTO.model";
-import { SrCategoryResponseDTO } from "../../common/dataservice/dto/srCategoryResponseDTO.model";
-import { SrCategoryUpdateRequestDTO } from "../../common/dataservice/dto/srCategoryUpdateRequestDTO.model";
-import { SrCategoryUpdateResponseDTO } from "../../common/dataservice/dto/srCategoryUpdateResponseDTO.model";
-import { ValidationAssignToDataResponseDTO } from "../../common/dataservice/dto/validationAssignToDataResponseDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { DuplicateSrCategoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/duplicateSrCategoryResponseDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
+import { SrCategoryListResponseDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListResponseDTO.model";
+import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
+import { SrCategoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryResponseDTO.model";
+import { SrCategoryUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryUpdateRequestDTO.model";
+import { SrCategoryUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryUpdateResponseDTO.model";
+import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

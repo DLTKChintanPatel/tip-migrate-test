@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmJobToSkillListService } from './tmJobToSkillList.service';
 import {TmJobToSkillDomain, TmJobToSkillDomainEventTypes} from '../tmJobToSkill.domain';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -13,10 +13,15 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'tm-job-to-skill-list',
-	templateUrl: './tmJobToSkillList.html'
+	templateUrl: './tmJobToSkillList.html',
+	standalone: true,
+	imports: [
+		GenericCodeMaintenanceListComponent
+	]
   })
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmJobToSkillListService: TmJobToSkillListService;
@@ -26,9 +31,10 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmJobToSkillListService: TmJobToSkillListService,
-        tmJobToSkillDomain: TmJobToSkillDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillList", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        tmJobToSkillDomain: TmJobToSkillDomain,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService, router : Router) {
+        super("tmJobToSkillList", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService, router);
 
         this.tmJobToSkillListService = tmJobToSkillListService;
 

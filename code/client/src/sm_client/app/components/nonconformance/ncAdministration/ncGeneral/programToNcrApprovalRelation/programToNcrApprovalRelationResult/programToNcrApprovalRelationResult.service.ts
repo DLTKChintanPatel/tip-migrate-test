@@ -1,4 +1,3 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
@@ -44,13 +43,12 @@ export class ProgramToNcrApprovalRelationResultService {
                 {
                     "type": "required",
                     "message": lang["ENTER_VALID_LOGIN_ID"]
-                },
-            ]
+                }]
         },
         {
 				"id":	'programToNcrApprovalRelationResultGrid2',
             "alignment":    'center',
-            "dataField":    'firstname' ? 'firstname' : null,
+            "dataField":    'firstname',
             "caption":      lang["FIRST_NAME"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -58,7 +56,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid3',
             "alignment":    'center',
-            "dataField":    'lastname' ? 'lastname' : null,
+            "dataField":    'lastname',
             "caption":      lang["LAST_NAME"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -66,7 +64,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid4',
             "alignment":    'center',
-            "dataField":    'whoModified' ? 'whoModified' : null,
+            "dataField":    'whoModified',
             "caption":      lang["REVISED_BY"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -74,7 +72,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid5',
             "alignment":    'center',
-            "dataField":    'dateModified' ? 'dateModified' : null,
+            "dataField":    'dateModified',
             "caption":      lang["DATE_REVISED"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -94,8 +92,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "caption":      lang["BUSINESS_UNIT"],
             "allowEditing": false,
             "cssClass":     'readonly'
-        },
-    ]
+        }]
     return columns;
 }
 }

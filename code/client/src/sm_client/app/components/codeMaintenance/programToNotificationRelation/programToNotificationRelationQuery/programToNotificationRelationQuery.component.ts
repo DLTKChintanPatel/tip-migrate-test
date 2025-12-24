@@ -1,22 +1,32 @@
-// LINT_TAG 8F59621253AB2C1F7844837DC1AEE39671C46524645731AC03B505CBE2987C61
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProgramFindFormComponent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { Router } from '@angular/router';import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from '../programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationQueryService } from './programToNotificationRelationQuery.svc';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector:    'program-to-notification-relation-query',
-	templateUrl: './programToNotificationRelationQuery.html'
+	templateUrl: './programToNotificationRelationQuery.html',
+    standalone: true,
+    imports: [
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProgramFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective
+  ]
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();
@@ -26,8 +36,8 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     programToNotificationRelationQueryService: ProgramToNotificationRelationQueryService;
     
-    constructor(programToNotificationRelationQueryService: ProgramToNotificationRelationQueryService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super('programToNotificationRelationQuery', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService);
+    constructor(programToNotificationRelationQueryService: ProgramToNotificationRelationQueryService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('programToNotificationRelationQuery', programToNotificationRelationDomain, programToNotificationRelationService, tipSharedService, router);
         this.programToNotificationRelationQueryService = programToNotificationRelationQueryService;
     }
 
@@ -47,7 +57,7 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
         };
         this.programToNotificationRelationQueryService.getProgramCodeList(params)
             .subscribe(data => {
-                $log.info('ProgramList: ', data);
+                // TODO: Fix hlog usage - $log.info('ProgramList: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -69,4 +79,4 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
     programFindFormGridClickOK (selectedRow: GProgramCode[]) {
         this.domain.queryData.programCode = selectedRow[0].programCode;
     }
-}
+}// Missing CommonModule export

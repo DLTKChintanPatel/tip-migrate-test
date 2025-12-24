@@ -1,39 +1,46 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { WarehouseCommonController } from "./warehouseCommon.controller";
 import { WarehouseDomain } from "./warehouse.domain";
 import { WarehouseService } from "./warehouse.service";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
 import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
 
 @Component({
     selector: 'warehouse',
     templateUrl: './warehouse.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{
     warehouseService: WarehouseService;
     angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     showPartNumberRelation: boolean;
 
     constructor(warehouseService: WarehouseService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouse", angularDataService, uiRouter, warehouseDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("warehouse", angularDataService, navigationService, warehouseDomain, tipSharedService, router);
         
         this.warehouseService = warehouseService;
         this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.validateUnAuthorizedAccess("MDfrmWarehouse953", "NOT_AUTHORIZED");
@@ -84,9 +91,12 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     }
 
     createNewWarehouse() {
-        this.domain.newRecord = true;
-        this.navToTab('formview');
-        this.domain.dispatchEvent("RECORD_CREATED");
+        this.navToTab('formview').then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.dispatchEvent("RECORD_CREATED");
+            }
+        });
     }
 
     openDeleteConfirmModal() {
@@ -175,23 +185,4 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
 		return item.url;
 	}
 
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
 }

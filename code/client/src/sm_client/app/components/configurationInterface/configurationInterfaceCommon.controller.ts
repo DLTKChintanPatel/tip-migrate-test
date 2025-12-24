@@ -1,25 +1,22 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
-import $log from 'hlog';
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
-import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
-import lodash from "lodash";
-import { ChangeAgentStatusRequestDTO } from "../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
-import { InterfaceOptions } from "../../common/dataservice/domain/interfaceOptions.model";
-
-
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import * as lodash from 'lodash';
+import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { InterfaceOptions } from "src/sm_client/app/common/dataservice/domain/interfaceOptions.model";
 
 export class ConfigurationInterfaceCommonController extends BaseComponentController {
 
     screenIsViewOnly: boolean;
     SapECCAgents: string[] = ['VendorApproval'];
 
-    constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
-        public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, protected router: Router) {
 
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.domain.currentScreenName = this.name;
         this.domain.runOnceEnabled = this.name == 'agentLog';
@@ -29,7 +26,6 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         })
-
 
     }
 
@@ -121,33 +117,32 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
             this.domain.disableAgent = (lodash.get(this.domain.currentSelectedAgent, "enableAgent") == 'F') ? true : false;
             let nameToUrl = {
-                "agentLog":          'app.configurationinterface.agentlog',
-                "schedule":          'app.configurationinterface.schedule',
-                "options":           'app.configurationinterface.options',
-                "maintainence":      'app.configurationinterface.maintainence',
-                "overwriteSettings": 'app.configurationinterface.overwritesettings',
-                "hostMapping":       'app.configurationinterface.hostmapping',
+                "agentLog":          '/app/configurationinterface/agentlog',
+                "schedule":          '/app/configurationinterface/schedule',
+                "options":           '/app/configurationinterface/options',
+                "maintainence":      '/app/configurationinterface/maintainence',
+                "overwriteSettings": '/app/configurationinterface/overwritesettings',
+                "hostMapping":       '/app/configurationinterface/hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.tipSharedService.uiRouter.stateService.go(url, {
-                'listData':  this.domain.originalGridDataFromInterface,
-                'agentData': params
-            });
-
-    
+            this.navigateWithReload(url, 
+                {
+                    'listData':  this.domain.originalGridDataFromInterface,
+                    'agentData': params 
+                }
+            );
         } else {
             this.showWarningMessage('SAVE_DATA_WARNING');
         }
     }
 
-
     goBackToBusinessScreen() {
         if (!this.domain.recordEdited) {
-            if (this.tipSharedService.stateInfoService.getCurrentState().includes("configurationinterface.hostmapping")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/configurationinterface/hostmapping")) {
                 this.domain.hostOrganizationMapOpen = false;
-                this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.agentlog');
+                this.navigate(['/app/configurationinterface/agentlog']);
             } else {
-                this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+                this.navigate(['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']);
             }
         }
     }
@@ -155,7 +150,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     openHostOrganizationMapping() {
         if (!this.domain.recordEdited) {
             this.domain.hostOrganizationMapOpen = true;
-            this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.hostmapping');
+            this.navigate(['/app/configurationinterface/hostmapping']);
         }
     }
 
@@ -185,7 +180,6 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             });
     }
 
-  
     setActiveAgentSliders() {
         if (!isNullOrEmpty(this.domain.originalGridData)) {
             for (let i = 0; i < this.domain.originalGridData.length; ++i) {
@@ -202,9 +196,5 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
              this.domain.currentSelectedAgent.interfaceType &&
              this.domain.currentSelectedAgent.interfaceType.includes('TOQA');
     }
-
-
-
-
 
 }

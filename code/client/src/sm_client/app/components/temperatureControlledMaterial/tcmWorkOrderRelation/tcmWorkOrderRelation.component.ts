@@ -1,19 +1,23 @@
 'use restrict';
-import lodash from 'lodash';
-import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmWorkOrderRelationCommonController } from './tcmWorkOrderRelationCommon.controller';
 import { TcmWorkOrderRelationService } from './tcmWorkOrderRelation.service';
 import { TcmWorkOrderRelationDomain } from './tcmWorkOrderRelation.domain';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TCMWORelationDTO } from './../../../common/dataservice/dto/tCMWORelationDTO.model';
+import { TCMWORelationDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { KeyDownEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
-import { TCMWOPatchRelationsRequestDTO } from './../../../common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { TCMWOValidateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWOValidateRequestDTO.model';
+import { TCMWOPatchRelationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
 
 type currentMetaType = {
     intent?: string;
@@ -21,7 +25,16 @@ type currentMetaType = {
 }
 @Component({
     selector: 'tcm-work-order-relation',
-    templateUrl: './tcmWorkOrderRelation.html'
+    templateUrl: './tcmWorkOrderRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        WorkOrderFindFormComponent,
+        RouterModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        WorkOrderFindFormComponent
+    ],    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {
     isCreatingNew: boolean;
@@ -36,8 +49,8 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
     constructor(public domain: TcmWorkOrderRelationDomain,
         public tipSharedService: TipSharedService,
-        public tcmWorkOrderRelationService: TcmWorkOrderRelationService) {
-        super("tcmWorkOrderRelation", domain, tipSharedService, tcmWorkOrderRelationService);
+        public tcmWorkOrderRelationService: TcmWorkOrderRelationService, router: Router) {
+        super("tcmWorkOrderRelation", domain, tipSharedService, tcmWorkOrderRelationService, router);
     }
 
     ngOnInit(): void {

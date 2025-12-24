@@ -1,15 +1,24 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.service";
 
-
 @Component({
     selector: 'ip-global-params-auto-sampling',
-    templateUrl: './ipGlobalParamsAutoSampling.html'
+    templateUrl: './ipGlobalParamsAutoSampling.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class IpGlobalParamsAutoSampling extends IpGlobalParamsController implements OnInit, OnDestroy {
 
@@ -19,9 +28,8 @@ export class IpGlobalParamsAutoSampling extends IpGlobalParamsController impleme
     initSampleLevelArray: string[];
     autoSampRunDate: string;
 
-
-    constructor(ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-        super("ipGlobalParamsAutoSampling", domain, tipSharedService, ipGlobalParamsService);
+    constructor(ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+        super("ipGlobalParamsAutoSampling", domain, tipSharedService, ipGlobalParamsService, router);
 
         this.domain = domain;
         this.ipGlobalParamsAutoSamplingService = ipGlobalParamsAutoSamplingService;
@@ -53,4 +61,4 @@ export class IpGlobalParamsAutoSampling extends IpGlobalParamsController impleme
         })
     }
     
-}
+}// Missing CommonModule export

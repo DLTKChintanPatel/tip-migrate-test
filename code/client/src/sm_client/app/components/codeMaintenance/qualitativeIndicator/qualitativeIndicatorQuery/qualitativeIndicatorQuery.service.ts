@@ -1,9 +1,10 @@
-// LINT_TAG FCFE6BD9803867D1A422DB63C5D6ABD625C64BE9C2B6DFE66BD473F83378A8BA
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { Observable } from 'rxjs';
+import { SrQICCodeListingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICCodeListingResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,8 +17,7 @@ export class QualitativeIndicatorQueryService {
     this.angularDataService = angularDataService;
   }
 
-  getQICCodesList(params: CodeRequestDTO) {
-    return this.angularDataService.getQICCodesList(params)
-        .pipe(map(response => response.body));
+  getQICCodesList(params: CodeRequestDTO): Observable<SrQICCodeListingResponseDTO> {
+    return this.angularDataService.getQICCodesList(params).pipe(map(response => response.body));
   }
 }

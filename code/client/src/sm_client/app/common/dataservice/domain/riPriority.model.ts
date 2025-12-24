@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface RiPriority extends BaseInterface {
      riPriorityPk?: number;
      partNumber?: string;

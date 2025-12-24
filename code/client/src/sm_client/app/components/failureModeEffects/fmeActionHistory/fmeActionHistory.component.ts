@@ -1,8 +1,12 @@
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FmeActionHistoryService } from './fmeActionHistory.service';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { FmeAging } from "src/sm_client/app/common/dataservice/domain/fmeAging.model";
 import { FmeActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeActionHistoryListRequestDTO.model";
@@ -12,17 +16,26 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { Router } from '@angular/router';import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 @Component({
+    selector: 'fme-action-history',
     templateUrl: './fmeActionHistory.html',
-    selector: 'fme-action-history'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -44,8 +57,8 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
     constructor(public domain: FailureModeEffectsDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public failureModeEffectsService: FailureModeEffectsService,
-        private fmeActionHistoryService: FmeActionHistoryService) {
-        super( 'fmeActionHistory', failureModeEffectsService, domain, tipSharedService, notificationService);
+        private fmeActionHistoryService: FmeActionHistoryService, router: Router) {
+        super('fmeActionHistory', failureModeEffectsService, domain, tipSharedService, notificationService, router);
         this.fmeActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_ACTION_HISTORY_GRID_CONTAINER;
         this.fmeActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_ACTION_HISTORY_GENERIC_NAME;
         this.fmeActionHistoryData = [];
@@ -197,4 +210,4 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
         };
         setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);
     }
-}
+}// Missing CommonModule export

@@ -1,34 +1,41 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {FederalSupplyClassificationService} from './federalSupplyClassification.service';
 import {FederalSupplyClassificationDomain} from './federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'federal-supply-classification',
-    templateUrl: './federalSupplyClassification.html'
-  })
+    templateUrl: './federalSupplyClassification.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class FederalSupplyClassification extends BaseComponentController implements OnInit, OnDestroy{
     federalSupplyClassificationService: FederalSupplyClassificationService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(federalSupplyClassificationService: FederalSupplyClassificationService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter,tipSharedService: TipSharedService) {
-        super("federalSupplyClassification", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        navigationService : NavigationService,tipSharedService: TipSharedService, router: Router) {
+        super("federalSupplyClassification", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService, router);
 
         this.domain = federalSupplyClassificationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +43,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
         this.userData = this.angularDataService.getUser().getUserData();
         this.federalSupplyClassificationService = federalSupplyClassificationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
@@ -62,7 +68,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -72,7 +77,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
             "businessUnit":       this.userData.businessUnit,
             "rstatus":             isReactivating ? "A" : "I"
         };
-
 
         this.federalSupplyClassificationService.saveUpdateFederalSupplyClassification(params).subscribe(data => {
             if (data.message) {

@@ -1,7 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChangeManagementDomain, ExtendedCmRecord } from '../changeManagement.domain';
@@ -10,22 +13,22 @@ import { ChangemanagementCommonController } from '../changeManagementCommon.cont
 import { CmTaskPlanService } from './cmTaskPlan.svc';
 import { CmTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanSaveRequestDTO.model';
 import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
-import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE, GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { CmTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanListRequestDTO.model';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { GTaskPLanTemplateListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CmTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GTaskPlanTemplateDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateDTO.model';
 import { CmTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeTaskPlanTempRelDTO.model';
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -33,10 +36,10 @@ import { ColumnEditCellTemplateData, SelectionChangedEvent } from 'devextreme/ui
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { compareDateWithoutTime, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
@@ -45,7 +48,7 @@ import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/n
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
 import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { isNullOrUndefined } from '../../../utils/objectUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
 import { TipTaskPlanCommonComponent, ReasonDateExtendedModalClosedEvent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
@@ -53,7 +56,20 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'cm-task-plan',
-    templateUrl: './cmTaskPlan.html'
+    templateUrl: './cmTaskPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipZoomMemoFormComponent,
+        TipTaskPlanCommonComponent,
+        DmTaskCodeFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent
+    ],    
 })
 export class CmTaskPlanComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTaskPlanGridContainer: string;
@@ -98,6 +114,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 	isGridRowForceSelected: boolean;
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
+    assignToChangedTaskPlanList: any = {cmTaskPlans: []};
+    cmTaskPlanListBeforeSendingEmail: CmTaskPlanDTO[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -127,9 +145,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskPlanCommonComponent.componentSetter(element);
     }
 
-    constructor(public cmTaskPlanService: CmTaskPlanService, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("cmTaskPlan", domain, tipSharedService, notificationService, changeManagementService);
+    constructor(public cmTaskPlanService: CmTaskPlanService, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super("cmTaskPlan", domain, tipSharedService, notificationService, changeManagementService, router);
     }
 
     ngOnInit(): void {
@@ -176,7 +193,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskPlanTemplateLower = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.cmRecord.cmStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
-        
 
         if (this.gridCanEdit && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
             if (!this.navigatingBackToProcessing && loadGridData) {
@@ -240,7 +256,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady(e);
             let keys: CmTaskPlanDTO[] = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
@@ -266,7 +282,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
                 return;
@@ -296,7 +312,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
@@ -328,14 +344,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoved', e );
             e.component.saveEditData();
             this.isModified = true;
             this.triggerTaskPlanSave();
         };
 
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'rowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
                 return;
             }
@@ -363,7 +379,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         gridConfig.onCellClick = (e) => {
             if (e.data) {
-                $log.info( 'onCellClick', e );
+                // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes([e.rowIndex]);
@@ -372,7 +388,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             this.lockCmRecord(this.cmRecord.cmsn);
             let rowNeedsToBeUpdate: CmTaskPlanDTO = this.cmTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data));
             if (rowNeedsToBeUpdate) {
@@ -387,7 +403,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             this.isModified = true;
             let d = $.Deferred();
             e.cancel = d.promise();
@@ -544,7 +560,13 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.isModified = false;
                     this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                     this.updateDmWhereUsedList();
+
+                    if(isSaveButtonClick) {
+                        this.sendCmTaskPlanAssigneeEmail();
+                    }
+
                     this.prepareCmTaskPlanGridData(isSaveButtonClick);
+
                     if (data.message){
                         let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1023,7 +1045,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
+            this.navigate(['/app/changemanagement/cmprocessing']);
         });
     }
 
@@ -1033,7 +1055,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             "cmsn":         this.cmRecord.cmsn
         };
         this.cmTaskPlanService.getCmTaskPlanList(params).subscribe(data => {
-            $log.info( 'Received: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received: ', data );
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1157,7 +1179,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        $log.info('taskSequenceChanged', e, options);
+        // TODO: Fix hlog usage - $log.info('taskSequenceChanged', e, options);
         if(this.validateTaskSequence(e, options)) {
             options.setValue(e.value);
             this.isModified = true;
@@ -1188,6 +1210,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             row.isResultTextRevised = "F";
         });
         this.taskPlanGridDataCopy = lodash.cloneDeep(this.cmTaskPlanGridData);
+        this.cmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.cmTaskPlanGridData);
     }
 
     getCmTypeTaskPlanTempRelList(): void {
@@ -1288,14 +1311,17 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        if (this.cmRecord) {
+            this.sendCmTaskPlanAssigneeEmail();
+        }
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 //add validation here
                 let failedRowData = null;
-                
+
                 if(!isNullOrUndefined(failedRowData)){
                     return false;
                 }
@@ -1311,6 +1337,36 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 break;
         }
         return true;
+    }
+
+    sendCmTaskPlanAssigneeEmail(): void {
+        console.log('🔔 sendCmTaskPlanAssigneeEmail CALLED', new Date().toISOString());
+        console.log('📊 Current grid data count:', this.cmTaskPlanGridData?.length);
+        console.log('📋 Tracking list count:', this.cmTaskPlanListBeforeSendingEmail?.length);
+
+        const changedTaskPlans = this.cmTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.cmTaskPlanListBeforeSendingEmail.find(item2 => item1.cmTaskPlanPk === item2.cmTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        });
+
+        console.log('🔄 Changed task plans count:', changedTaskPlans.length);
+        console.log('📝 Changed tasks:', changedTaskPlans.map(t => ({pk: t.cmTaskPlanPk, assignTo: t.assignTo, taskCode: t.taskCode})));
+
+        this.cmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.cmTaskPlanGridData);
+
+        if(!isNullOrEmpty(changedTaskPlans)) {
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.cmTaskPlans = changedTaskPlans;
+
+            this.cmTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                console.log('✅ Email API call completed');
+            }, (error) => {
+                console.error('❌ Email API call failed:', error);
+            });
+        }
     }
 
     clickComplete(): void {

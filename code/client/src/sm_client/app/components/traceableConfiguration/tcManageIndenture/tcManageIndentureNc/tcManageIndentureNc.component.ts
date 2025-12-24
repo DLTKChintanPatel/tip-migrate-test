@@ -1,20 +1,28 @@
 
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureNcService} from "./tcManageIndentureNc.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
-import {Nonconform} from "../../../../common/dataservice/domain/nonconform.model";
+import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 
 @Component({
     selector: 'tc-manage-indenture-nc',
-    templateUrl: './tcManageIndentureNc.html'
-})
+    templateUrl: './tcManageIndentureNc.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureNcService : TcManageIndentureNcService;
@@ -28,8 +36,8 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureNcService : TcManageIndentureNcService,
-                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
-        super("tcManageIndentureNc", traceableConfigurationDomain, tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
+        super("tcManageIndentureNc", traceableConfigurationDomain, tipSharedService, router )
 
         this.tcManageIndentureNcService = tcManageIndentureNcService;
         this.domain = traceableConfigurationDomain;

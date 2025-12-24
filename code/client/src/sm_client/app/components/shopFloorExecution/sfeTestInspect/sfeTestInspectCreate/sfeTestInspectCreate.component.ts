@@ -1,16 +1,19 @@
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import lodash from 'lodash';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { SfeTestInspectCreateService } from './sfeTestInspectCreate.service';
-import { StateParams } from '@uirouter/core';
 import { TestInspectCreateSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectCreateSetupRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CellPreparedEvent } from 'devextreme/ui/data_grid';
 import { TestInspectValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model';
 import { TestInspectValidationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model';
@@ -36,9 +39,9 @@ import { TestInspectionCSVGenerateRequestDTO } from 'src/sm_client/app/common/da
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { NcWorkFlowHoldStatusPromptComponent } from '../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { SnToolUsageListDTO } from 'src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
@@ -47,10 +50,21 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 
 @Component({
     selector: 'sfe-test-inspect-create',
-    templateUrl: './sfeTestInspectCreate.html'
+    templateUrl: './sfeTestInspectCreate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        NcWorkFlowHoldStatusPromptComponent
+    ]
 })
 export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    entryStateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    entryStateParams: any;
     previousState: any;
     multiDefectGridContainer: string;
     standardTextGridContainer: string;
@@ -118,7 +132,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     forceCompDetail: string;
     hideDateCodeEntry: boolean;
     readOnlyPasswordField: boolean;
-    $state: any;
     ncCreationDone: boolean;
     selectedRowPartNumber: any;
     lastPartNumber: any;
@@ -165,12 +178,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
     @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
+
+     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService, router: Router) {
     
-    
-     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-            tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService ) {
-    
-        super("sfeTestinspectcreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService);
+        super("sfeTestinspectcreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopFloorExecutiondomain;
 
     }
@@ -178,7 +189,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     ngOnInit(): void {
         super.onInit();
         
-        this.entryStateParams = this.uiRouter.globals.params;
+        this.entryStateParams = this.navigationService.getCurrentParams();
         this.previousState = this.tipSharedService.stateInfoService.getPreviousState();
         this.multiDefectGridContainer = 'multiDefectGridContainer';
         this.shopToolsGridContainer = "shopToolsGridContainer";
@@ -211,7 +222,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.initAttachSettingsObjects();
         this.activate();
     }
-
 
     initShowHideFlags(): void {
         //Show/Hide flags
@@ -448,7 +458,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.hideWorkOrderPartRev = true;
             }
         }
-        if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance") && this.entryStateParams.ncsn) {
+        if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/shopfloorexecution/sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
             this.isMultiple = this.dataObject.isSingleOrMultipleDefect !== 'single';
@@ -745,10 +755,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
         let params = {
-            "fromState": 'app.testinspect.testinspectcreate',
+            "fromState": '/app/testinspect/testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.uiRouter.stateService.go('app.traceableconfiguration.tclist', { "data": params });
+        this.navigate(['/app/traceableconfiguration/tclist'], { "data": params });
     }
 
     navToTCDetail(): void {
@@ -779,7 +789,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
-        this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate', { "data": params });
+        this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate'], { "data": params });
     }
 
     saveCurrentState(): void {
@@ -866,7 +876,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         };
 
         setTimeout(() => {
-            this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate');
+            this.navigateToCreateNC(null, nonconformanceListDto, null, null, '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate');
             this.skipRetestValidation = false;
         }, 250);
     }
@@ -1341,7 +1351,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+        this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectlist'], {});
     }
     
     selectDefectCode(): void {
@@ -2170,7 +2180,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         return this.tiBOMGrid.getGridInstance(); 
     }
 
-
     addTool(): void { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.validateAndSaveToolNumberEntry();
@@ -2452,7 +2461,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.disOkButton = false;
         }
     }
-    
 
     clickSubmitSNBeforeValidation(): Promise<any> {
         return this.checkSerialsForNcHoldStatusWorkflow().then(() => {
@@ -2656,7 +2664,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 doLogout = false;
                 TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
                     this.hasCanceledAttachmentBars = true;
-                    this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                    this.navigate([goingToState], goingToStateParams);
                 });
             } else {
                 setTimeout(() => {

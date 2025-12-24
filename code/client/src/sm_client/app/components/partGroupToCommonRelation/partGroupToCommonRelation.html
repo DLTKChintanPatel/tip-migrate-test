@@ -2,11 +2,11 @@
 <!-- <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.partgrouptocommonrelation.partgrouptocommonquery">{{vari[0].PART_GROUP_TO_COMMON_RELATION}}</a>
+            <a [routerLink]="['/app/partgrouptocommonrelation/partgrouptocommonquery']">{{vari[0].PART_GROUP_TO_COMMON_RELATION}}</a>
         </li>
     </ul>
 </div> -->
@@ -43,6 +43,6 @@
     </div>
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
-   
+
 
 </tip-code-maintenance>

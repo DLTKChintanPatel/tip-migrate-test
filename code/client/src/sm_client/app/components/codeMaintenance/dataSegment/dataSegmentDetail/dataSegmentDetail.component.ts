@@ -1,23 +1,25 @@
 'use strict'
 
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { DataSegmentDetailService } from './dataSegmentDetail.service';
 import { CustomElementDTOExtendedType, DataSegmentDomain, SfeSpcDataEntryUpdateRequestDTOExtendedType } from '../dataSegment.domain';
 import { CleanUpEvents } from '../../../baseComponent.controller';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentService } from '../dataSegment.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { TCMInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryRecordDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
@@ -28,15 +30,33 @@ import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice
 import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'data-segment-detail',
-    templateUrl: './dataSegmentDetail.html'
+    templateUrl: './dataSegmentDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        DxTextBoxModule,
+        GridComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        InventoryItemNumberFindFormComponent,
+        TipQaUiComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;
@@ -69,7 +89,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     timeLapseRowLookUp: CustomElementDTO[];
     timeLapseRowLookUpCount: number;
     toleranceValidationList: { id: string; name: any; }[]
-    uiRouter: UIRouter;
     updatedRecordAssetRowIndex: number;
     dataSegmentTypeList: any[];
     vari: any[];
@@ -134,7 +153,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     screenIsViewOnly: boolean;
     showRecordAssetGroupGrid: boolean;
 
-    
     currentCustomGrid: any[];
     assetNumberGroupGrid: any[];
     assetFamilyGroupGrid: any[];
@@ -157,16 +175,10 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     @ViewChild(InventoryItemNumberFindFormComponent) set inventoryItemNumberFindFormInit(element: InventoryItemNumberFindFormComponent) {
         this.inventoryItemNumberFindFormComponent.componentSetter(element);
     }
-    
 
-    constructor(
-        dataSegmentDetailService: DataSegmentDetailService,
-        dataSegmentDomain: DataSegmentDomain,
-        dataSegmentService: DataSegmentService,
-        tipSharedService: TipSharedService
-    ) {
-        super('dataSegmentDetail', tipSharedService, dataSegmentDomain);
-        super.activate(); //! in dataSegmentDetail.controller.js, this was called in between variable initialization. could this cause any issue?
+    constructor(dataSegmentDetailService: DataSegmentDetailService, dataSegmentDomain: DataSegmentDomain, dataSegmentService: DataSegmentService, tipSharedService: TipSharedService, router: Router) {
+        super('dataSegmentDetail', tipSharedService, dataSegmentDomain, router);
+        super.activate();
 
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.dataSegmentService = dataSegmentService;
@@ -200,7 +212,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.initializeVariables();
         this.loadData();
         this.filterSegmentTypeList();
-        if(this.uiRouter.globals.params['initNew']){
+        if(this.navigationService.getCurrentParams()['initNew']){
             this.initNew();
         }
 
@@ -265,7 +277,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        this.redirectToState = this.uiRouter.globals.params['redirectToState'];
+        this.redirectToState = this.navigationService.getCurrentParams()['redirectToState'];
         this.newRecord = false;
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
@@ -279,9 +291,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
     }
 
-
     cleanup(eventType: CleanUpEvents, event: any): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -302,7 +313,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
                 super.cleanup();
                 this.addCustomElement();
                 doLogout = false;
@@ -843,25 +853,25 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             params.units2 = this.segmentRecord.units2;
             params.isNew = this.newRecord;
             this.dataSegmentDetailService.updateSaveSfeSpcDataEntry(params).subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        if (data.message == 'INVALID_SFE_CRIT_CODE') {
+                if ((data as any).message) {
+                    this.messageDialogBoxService.show(this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if ((data as any).message == 'INVALID_SFE_CRIT_CODE') {
                             setTimeout(() => {
                                 $('#label').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_MINIMUM') {
+                        } else if ((data as any).message == 'INVALID_MINIMUM') {
                             setTimeout(() => {
                                 $('#spcMinimum').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_TARGET') {
+                        } else if ((data as any).message == 'INVALID_TARGET') {
                             setTimeout(() => {
                                 $('#spcTarget').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_MAXIMUM') {
+                        } else if ((data as any).message == 'INVALID_MAXIMUM') {
                             setTimeout(() => {
                                 $('#spcMaximum').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_SAMPLE_SIZE') {
+                        } else if ((data as any).message == 'INVALID_SAMPLE_SIZE') {
                             setTimeout(() => {
                                 $('#spcSampleSize').trigger('focus');
                             }, 0);
@@ -890,7 +900,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
-                        this.uiRouter.stateService.go(this.redirectToState);
+                        this.navigate([this.redirectToState]);
                     }
                 }
             });
@@ -912,7 +922,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.isTimeLapseRowInsertEditing = false;
         var indexToRemove = this.timeLapseRowLookUp.findIndex(x => x.guiElementsPk == -1); //! previously it was find
         if (indexToRemove > -1) {
-            $log.info(this.timeLapseRowLookUp[indexToRemove]);
             this.timeLapseRowLookUp.splice(indexToRemove, 1);
         }
         this.loadData();
@@ -944,10 +953,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = { "mode": 'infinite' };
         gridConfig.height = 200;
-        // gridConfig.onRowClick = (e) => { };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.invItemNumberGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -962,7 +969,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
         };
 
@@ -975,8 +981,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             "businessUnit":        this.userData.businessUnit
         };
         this.dataSegmentDetailService.getInventoryItemNumberRecords(params).subscribe(result => {
-            if (result.message) {
-                let msg = this.getVariMessage(result.message);
+            if ((result as any).message) {
+                let msg = this.getVariMessage((result as any).message);
                 let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.objectIsEmpty(result.inventoryRecords)) {
@@ -1220,8 +1226,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
-            if (data.message) {
-                let message = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                let message = this.getVariMessage((data as any).message);
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#warningModal");
             } else {
@@ -1260,7 +1266,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.uiRouter.stateService.go(this.redirectToState);
+                    this.navigate([this.redirectToState]);
                 }
             }
         });
@@ -1325,8 +1331,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         params.businessUnit = this.userData.businessUnit;
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
-            if (data.message) {
-                let message = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                let message = this.getVariMessage((data as any).message);
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#warningModal");
             } else {
@@ -1356,7 +1362,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.uiRouter.stateService.go(this.redirectToState);
+                    this.navigate([this.redirectToState]);
                 }
             }
         });
@@ -1416,8 +1422,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         this.dataSegmentHistoryData = [];
         this.dataSegmentDetailService.customElementAuditTrail(params).subscribe(data => {
-            if (data.message) {
-                let message = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                let message = this.getVariMessage((data as any).message);
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#warningModal");
             } else {
@@ -1489,7 +1495,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToCM == true)
         || (this.segmentRecord.appliesToFleetManagement == true)
         || (this.segmentRecord.appliesToCH == true));
-        $log.info("datasegmentdetail - 1433 ", this.segmentRecord);
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
             showModal('#warningModal');
@@ -1515,8 +1520,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             "RStatus":                "A"
         };
         return this.dataSegmentDetailService.findCustomElement(params).subscribe(data =>{
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                this.warningMessage = this.getVariMessage((data as any).message);
                 showModal("#warningModal");
             } else {
                 if (data.customElements) {
@@ -1539,7 +1544,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         gridConfig.allowColumnReordering = false;
         gridConfig.editing = {
             "mode":          'row',
-            'allowUpdating': !this.domain.viewOnly //! this was vm.domain.viewOnly, could it be a problem?
+            'allowUpdating': !this.domain.viewOnly
         };
         gridConfig.headerFilter =  {
             "visible":     false,
@@ -1556,7 +1561,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = !e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1565,7 +1569,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1574,7 +1577,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1586,14 +1588,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             // hiding the command column in row mode
             e.component.columnOption("command:edit", "visible", false);
             this.selectTimeLapseGridDefaultIndex(e.component);
             onContentReadySuper(e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.selectedTimeLapseIndex = this.timeLapseEventListData.indexOf(e.selectedRowsData[0]);
             }
@@ -1659,7 +1659,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.timeLapseEventListData.length > 0) {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && !this.selectedTimeLapseIndex) {
-                $log.info("Selecting First Row");
                 this.selectedTimeLapseIndex = 0;
             }
             this.selectTimeLapseGridEditingIndex(dataGrid);
@@ -1667,7 +1666,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     addTimeLapseEvent() {
-        $log.info("clickAddTimeLapseEvent");
         var self = this;
 
         if (!this.isTimeLapseRowInsertEditing) {
@@ -1722,7 +1720,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     deleteTimeLapseEvent() {
-        $log.info("deleteTimeLapseEvent");
         let dataGrid = this.timeLapseEventListGridComponent.getGridInstance();
         var selectRowData = dataGrid.getSelectedRowsData()[0];
         if (selectRowData.isFirstRow) {
@@ -1992,7 +1989,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     lodash.forEach(rowKeys, (row, key) => {
-                        $log.info('clickDelete row', row);
                         let index = self.domain.customDataCalcGridData.indexOf(row);
                         if (index == self.domain.customDataCalcGridData.length - 1 && self.domain.customDataCalcGridData.length > 1) {
                             self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -2198,8 +2194,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "operationCode": ""
             };
             this.dataSegmentDetailService.getInspectMachineFuncResponse(url, params).then(data=>{ //! api call returns any, not promise
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ((data as any)?.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2289,7 +2285,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         this.domain.recordAssetGroupsGridData[idx].groupName = args.value;
-                        $log.info('onValueChanged', args);
                         this.updateCorrespondingRecordAssetGroupsGridRows("groupName", idx);
                     };
                 }
@@ -2395,9 +2390,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
         //TODO: If get time just all asset type or asset family in the controller first time and then validate.
         this.dataSegmentDetailService.validateAssetNumberOrFamily(params).subscribe(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if ((data as any).message) {
+                this.warningMessage = this.getVariMessage((data as any).message);
+                this.messageDialogBoxService.show(this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.domain.recordAssetGroupsGridData[idx].assetValue = previousValue;
             } else {
                 this.domain.recordAssetGroupsGridData[idx].assetValue = assetValue.toUpperCase();

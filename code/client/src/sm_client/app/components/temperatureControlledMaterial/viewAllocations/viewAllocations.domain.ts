@@ -1,16 +1,16 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 
-import { TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { QueryBuilderConfig, QueryBuilderQueryType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { QueryBuilderConfig, QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { TcmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tcmPwadmin.model';
 import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ViewAllocationsDomainEventTypes = 'VIEW_OVERRIDE' | 'RECORD_CHANGED' | 'PRINT_LABEL';
 
@@ -43,7 +43,7 @@ export class ViewAllocationsDomain extends EventQueueService<ViewAllocationsDoma
         
         this.menuAccessKey = 'TCMfrmViewAllocations998';
         this.queryArg = null;
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewallocations", "VIEW_ALLOCATIONS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/viewallocations", "VIEW_ALLOCATIONS");
         this.clear();
     }
 

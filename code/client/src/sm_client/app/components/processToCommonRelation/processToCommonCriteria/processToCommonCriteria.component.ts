@@ -1,38 +1,47 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcessToCommonCriteriaService } from './processToCommonCriteria.service';
 import { ProcessToCommonRelationDomain } from '../processToCommonRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import $log from 'hlog';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { IpProcessToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaResponseDTO.model';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { IpProcessToCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
 import { IpProcessToCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaListRequestDTO.model';
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'process-to-common-criteria',
-    templateUrl: './processToCommonCriteria.html'
-})
+    templateUrl: './processToCommonCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent
+    ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonCriteriaService: ProcessToCommonCriteriaService;
     angularDataService: AngularDataService;
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     newProcessToCommonRelationRecord: any;
     vari: any[];
 
@@ -63,8 +72,8 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     constructor(processToCommonCriteriaService: ProcessToCommonCriteriaService,
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("processToCommonRelationFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("processToCommonRelationFormView", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService, router);
 
         this.processToCommonCriteriaService = processToCommonCriteriaService;
         this.domain = processToCommonRelationDomain;
@@ -79,8 +88,6 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         })
     }
 
-
-    
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -101,7 +108,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             let params: IpProcessToCommonCriteriaRequestDTO = {
                 "processCode":          this.domain.currentSelectedRecord.processCode.toUpperCase(),
                 "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":             this.domain.queryData.usingChildren
+                "queryLbu":             this.domain.userData.usingChildren
             };
             this.processToCommonCriteriaService.getIpProcessToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -115,7 +122,6 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         }
     }
 
-   
     insertRow ( row: IpProcessToCommonCriteriaResponseDTO): void {
         if (!row.criteriaCode) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_CRITERIA"), MESSAGE_DIALOG_BOX.OK);
@@ -133,7 +139,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
                 "warehouse":         row.warehouse ? row.warehouse : null,
             };
             this.processToCommonCriteriaService.saveOrUpdateIpProcessToCommonCriteria( params ).subscribe( data =>{
-                $log.info( 'inserting row: ', data );
+                // TODO: Fix hlog usage - $log.info( 'inserting row: ', data );
                 if ( data.message ) {
                     if (data.message == "RELATION_EXIST") {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
@@ -213,13 +219,13 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.ipProcessToCommonCritGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow: IpProcessToCommonCriteriaResponseDTO = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                     self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else {
@@ -237,11 +243,11 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (self.domain.relationDataEdited == false && e.data) {
                 self.selectedRelation = e.data;
             }
@@ -260,14 +266,14 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.changeSelectedRow();
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if(e.data.businessUnit != self.userData.businessUnit) {
                 e.cancel = true;
             }
@@ -284,12 +290,12 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "critCodeOrder") {
                 let valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     self.domain.relationDataEdited = true;
                     valueChangedSuper(args);
                 };
@@ -458,13 +464,12 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             && !lodash.isEmpty(this.selectedRelation) && this.selectedRelation.businessUnit == this.userData.businessUnit;
     }
 
-
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

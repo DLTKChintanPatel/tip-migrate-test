@@ -1,8 +1,14 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { gageRRQueryState } from "./gageRRQuery.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GageRRQuery } from "./gageRRQuery.component";
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
@@ -12,16 +18,11 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { AssetFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [TipTrimSpaceModule, CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                gageRRQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         FormsModule,
         TipDateFieldModule,
         CustomerFindFormModule,
@@ -30,9 +31,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        TipAttributeDirectivesModule
-    ],
-    declarations: [ GageRRQuery ]
+        TipAttributeDirectivesModule, GageRRQuery],
 })
 
 export class GageRRQueryModule {};

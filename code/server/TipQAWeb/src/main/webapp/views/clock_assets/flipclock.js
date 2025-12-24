@@ -462,8 +462,7 @@ var FlipClock;
 				
 			return face;
 		},
-			
-		
+
 		/**
 		 * Load the FlipClock.Lang object
 		 *
@@ -512,7 +511,6 @@ var FlipClock;
 
 			return index;
 		},
-		 
 
 		/**
 		 * Starts the clock

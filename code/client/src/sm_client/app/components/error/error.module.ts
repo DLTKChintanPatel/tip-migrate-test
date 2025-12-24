@@ -1,23 +1,13 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { FormsModule } from "@angular/forms";
-import { errorState } from "./error.state";
-import { ErrorComponent } from "./error.component";
-import { CommonModule } from "@angular/common";
+import { NgModule } from '@angular/core';
+
+// Angular 20 Migration: This file can be removed once all references are updated
+// Component is now standalone and loaded directly via loadComponent in app.routes.ts
 
 @NgModule({
-  imports: [
-      FormsModule,
-      CommonModule,
-      UIRouterModule.forChild({
-      states: [
-        errorState
-      ]
-    }),
-  ],
-  declarations: [ErrorComponent]
+  imports: [],
+  declarations: [],
+  exports: []
 })
-
-class ErrorModule { }
-
-export { ErrorModule };
+export class ErrorModule { 
+  // This module is deprecated - component is now standalone
+}

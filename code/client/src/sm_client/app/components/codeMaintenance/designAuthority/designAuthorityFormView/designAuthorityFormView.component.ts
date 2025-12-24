@@ -1,44 +1,53 @@
-// LINT_TAG 74D39E253B322189B31824752FE32B250074B19D117A4DD60D57E2BFA59E2192
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
-import lodash from 'lodash';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import * as lodash from 'lodash';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'design-authority-form-view',
-    templateUrl: './designAuthorityFormView.html'
+    templateUrl: './designAuthorityFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityFormViewService: DesignAuthorityFormViewService;
     angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: GDesignAuthority;
     newRecord: GDesignAuthority;
     readOnly: boolean;
 
-    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityFormView', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthorityFormView', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.designAuthorityFormViewService = designAuthorityFormViewService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.setCurrentRecord();
@@ -100,7 +109,6 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
 
         this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -133,11 +141,11 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

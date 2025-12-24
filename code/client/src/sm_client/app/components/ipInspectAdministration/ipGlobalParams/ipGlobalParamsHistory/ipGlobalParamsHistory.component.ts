@@ -1,16 +1,19 @@
 
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { getAllSortOptions, GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsHistoryService } from "./ipGlobalParamsHistory.service";
-import $log from 'hlog';
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
@@ -18,7 +21,13 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 
 @Component({
     selector: 'ip-global-params-history',
-    templateUrl: './ipGlobalParamsHistory.html'
+    templateUrl: './ipGlobalParamsHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -36,15 +45,12 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
    @ViewChild(GridComponent) ipGlobalParamsHistDataGrid: GridComponent;
 
+  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+    super("ipGlobalParamsHistory", domain, tipSharedService, ipGlobalParamsService, router);
 
-
-  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-    super("ipGlobalParamsHistory", domain, tipSharedService, ipGlobalParamsService);
-
-    domain = domain;
+    this.domain = domain;
     this.ipGlobalParamsHistoryService = ipGlobalParamsCriteriaService;
  }
-
 
     ngOnInit(): void {
       super.onInit();
@@ -154,7 +160,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             e.component.beginUpdate();
 
@@ -188,7 +194,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
                     self.domain.mapSource.load().then((items) => {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         self.domain.currentGridResults = items;
                         self.setRecordAfterSortOrFilterChanged();
                     });
@@ -199,7 +205,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.dataChanged) {
                     if (gridDoubleClick(e)) {
@@ -218,9 +224,8 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
             }
         };
 
-     
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
       
         gridConfig.stateStoring = this.ipGlobalParamsHistGridHelper.initGridStateStoring()
@@ -229,7 +234,6 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         return gridConfig;
 
     }
-
 
     clearGridSelection() {
         this.domain.currentIpGlobalParamsRecordIndex = -1;
@@ -268,8 +272,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.tipSharedService.uiRouter.stateService.go( 'app.ipglobalparams.ipglobalparamsactivation' );
+        this.navigate(['/app/ipglobalparams/ipglobalparamsactivation']);
     }
 }
-
 

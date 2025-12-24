@@ -1,33 +1,47 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StandardTextFormViewService } from './standardTextFormView.service';
 import { StandardTextDomain } from '../standardText.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { StandardTextUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextUpdateRequestDTO.model';
 import { StandardTextCommonController } from '../standardTextCommon.controller';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'standard-text-form-view',
-    templateUrl: './standardTextFormView.html'
+    templateUrl: './standardTextFormView.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttachmentBarComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
     standardTextFormViewService: StandardTextFormViewService;
     angularDataService: AngularDataService;
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newStandardTextRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +58,8 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     constructor(standardTextFormViewService: StandardTextFormViewService, angularDataService: AngularDataService,
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardTextFormView", angularDataService, uiRouter, standardTextDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardTextFormView", angularDataService, navigationService, standardTextDomain, tipSharedService, router);
 
         this.standardTextFormViewService = standardTextFormViewService;
         this.domain = standardTextDomain;
@@ -217,13 +231,12 @@ export class StandardTextFormView extends StandardTextCommonController implement
         return record.gstandardTextPk == item.gstandardTextPk;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

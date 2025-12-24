@@ -1,27 +1,36 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ActionFormViewService } from './actionFormView.service';
 import { ActionDomain } from '../action.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'action-form-view',
-    templateUrl: './actionFormView.html'
+    templateUrl: './actionFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        FormsModule
+    ]
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;
     angularDataService: AngularDataService;
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newActionRecord: any;
     record: any;
     vari: any[];
@@ -29,15 +38,14 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(actionFormViewService: ActionFormViewService, angularDataService: AngularDataService,
-        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("actionFormView", angularDataService, uiRouter, actionDomain, tipSharedService);
+    constructor(actionFormViewService: ActionFormViewService, actionDomain: ActionDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
+        super("actionFormView", tipSharedService.angularDataService, navigationService, actionDomain, tipSharedService, router);
 
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
 
@@ -91,17 +99,16 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
         });
     }
 
-    
     filterBy(record: GActionCodes, item: GActionCodes) {
         return item.actionCode == record.actionCode;
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

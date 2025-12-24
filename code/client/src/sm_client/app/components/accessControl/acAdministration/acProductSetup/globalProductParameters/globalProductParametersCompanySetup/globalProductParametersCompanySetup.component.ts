@@ -1,17 +1,30 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {GlobalProductParametersCompanySetupService} from "./globalProductParametersCompanySetup.service";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GSetupModule} from "../../../../../../common/dataservice/dto/gSetupModule.model";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GSetupModule} from "src/sm_client/app/common/dataservice/dto/gSetupModule.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'GPP-company-setup',
-	templateUrl: './globalProductParametersCompanySetup.html'
+	templateUrl: './globalProductParametersCompanySetup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipAttributeDirectivesModule,
+		TipTrimSpaceModule
+    ],    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
 	domain: GlobalProductParametersDomain;
@@ -23,8 +36,8 @@ export class GlobalProductParametersCompanySetupComponent extends GlobalProductP
 	gridHelper: GridHelper;
 	@ViewChild('clientModuleGrid') dataGrid: GridComponent;
 
-	constructor( globalProductParametersCompanySetupService : GlobalProductParametersCompanySetupService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-		super("globalProductParametersCompanySetup", globalProductParametersDomain, tipSharedService);
+	constructor( globalProductParametersCompanySetupService : GlobalProductParametersCompanySetupService, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+		super("globalProductParametersCompanySetup", globalProductParametersDomain, tipSharedService, router);
 
 		this.globalProductParametersCompanySetupService = globalProductParametersCompanySetupService;
 		this.domain = globalProductParametersDomain;

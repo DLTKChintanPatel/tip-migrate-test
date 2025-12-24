@@ -1,9 +1,8 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
@@ -35,7 +34,7 @@ export class FactoryToOperationRelationOperationCodeService {
             {
 				"id":	'factoryToOperationRelationOperationCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'operationDesc' ? 'operationDesc' : null,
+                "dataField":    'operationDesc',
                 "caption":      lang['DESCRIPTION'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -43,7 +42,7 @@ export class FactoryToOperationRelationOperationCodeService {
             {
 				"id":	'factoryToOperationRelationOperationCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -51,7 +50,7 @@ export class FactoryToOperationRelationOperationCodeService {
             {
 				"id":	'factoryToOperationRelationOperationCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang['DATE_REVISED'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -71,8 +70,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "caption":      lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

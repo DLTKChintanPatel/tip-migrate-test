@@ -1,19 +1,18 @@
 'use strict';
 
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/core";
 import {ProgramCodeDomain} from "./programCode.domain";
 
 export class ProgramCodeCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: ProgramCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, programCodeDomain: ProgramCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, programCodeDomain, tipSharedService);
-        this.uiRouter = uiRouter;
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, angularDataService, navigationService, programCodeDomain, tipSharedService, router);
         this.domain = programCodeDomain;
     }
 
@@ -23,15 +22,15 @@ export class ProgramCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodelist');
+        this.navigate(['/app/codemaintenance/programcode/programcodelist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodequery');
+        this.navigate(['/app/codemaintenance/programcode/programcodequery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodeformview');
+        this.navigate(['/app/codemaintenance/programcode/programcodeformview']);
     }
 
 }

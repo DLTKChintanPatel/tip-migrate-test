@@ -1,18 +1,25 @@
-// LINT_TAG B77DFA8FFD0F46EC415979797A2B4EE38A79DB43B9205A7B86B9D51A083B3288
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupIntegrationModuleService } from './ncTypeSetupIntegrationModule.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-integration-module',
-	templateUrl: './ncTypeSetupIntegrationModule.html'
+	templateUrl: './ncTypeSetupIntegrationModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],    
   })
 export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -21,16 +28,16 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupIntegrationModule", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupIntegrationModule", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
-        
+
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE
@@ -71,7 +78,6 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
 
     manageScreenAccess() {
         this.screenIsViewOnly = false;
@@ -119,12 +125,12 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -137,7 +143,7 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

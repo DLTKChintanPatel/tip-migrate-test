@@ -1,54 +1,55 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
 import { AmRecordAndDescriptionDTOModified, AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AuditProcessService } from "../auditProcess.service";
-import { StateParams } from "@uirouter/core";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipQaUiElement, TipQaUiElementId } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { MemoTextFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { AmAuditToProc } from 'src/sm_client/app/common/dataservice/domain/amAuditToProc.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AmAuditToPgrp } from 'src/sm_client/app/common/dataservice/domain/amAuditToPgrp.model';
 import { AmAuditToComm } from 'src/sm_client/app/common/dataservice/domain/amAuditToComm.model';
 import { AmAuditToPn } from 'src/sm_client/app/common/dataservice/domain/amAuditToPn.model';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaDetailsResponseDTO.model';
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
@@ -60,7 +61,7 @@ import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from 'src/sm_client/app/co
 import { AuditInitiateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditInitiateRequestDTO.model';
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
@@ -68,6 +69,8 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 type SetParamsType = {
     supplier?: string,
@@ -79,10 +82,34 @@ type SetParamsType = {
 
 @Component({
     selector: 'audit-identification',
-    templateUrl: './auditIdentification.html'
-})
+    templateUrl: './auditIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        CommodityFindFormComponent,
+        CustomerFindFormComponent,
+        DataSegmentFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        PartGroupFindFormComponent,
+        PartNumberFindFormComponent,
+        ProcessFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        ReassigneeFindFormComponent,
+        SupplierFindFormComponent,
+        MemoTextFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateParams: StateParams;
+    stateParams: any;
     auditParams: any;
     auditamsn: string;
     showRecordLinkData: boolean;
@@ -231,16 +258,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    
-    
-    constructor(private auditIdentificationService: AuditIdentificationService, 
-            public auditProcessService: AuditProcessService,
-            public domain: AuditProcessDomain,
-            public amTypeDomain: AmTypeDomain,
-            public angularDataService: AngularDataService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
+    constructor(private auditIdentificationService: AuditIdentificationService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public angularDataService: AngularDataService, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+        super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService, router);
 
         this.angularDataService = angularDataService;
         this.name = 'auditIdentification';
@@ -248,7 +267,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.auditParams = this.stateParams.auditDTO;
         this.auditamsn = this.stateParams.amsn;
         this.showRecordLinkData = false;        
@@ -444,7 +463,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "messageHandler":
                 super.cleanup();
@@ -455,7 +474,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     return false;
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
                 //this.domain.lockedByOther = false;
@@ -551,7 +570,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -565,9 +584,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
@@ -757,7 +776,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1435,8 +1454,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "SEQUENCE_NUMBER"
-            },
-        ];
+            }
+    ];
         if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.criticalView);
@@ -1470,7 +1489,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (request.amSn && request.loginId && request.businessUnit) {
             this.auditIdentificationService.getAuditIdentificationData(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (data.messageType == 'INFO') {
@@ -1543,7 +1562,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataChanged = false;
         hideModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
-            this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -1552,15 +1571,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.isAmSchedulingDisabled = true;
         this.auditIdentificationService.getAuditIdentificationData(auditParams)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message && data.messageType == 'ERROR') {
                     if (data.message == 'AM_DOC_CAN_NOT_BE_VIEWED') {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( ()=> {
-                            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                            this.navigate(['/error'], { "data": this.warningMessage });
                         });
                     } else {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['/error'], { "data": data.message });
                     }
                 } else {
                     this.domain.auditResults = [];
@@ -1688,7 +1707,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     applyMenuItemAccess() {
-        $log.info("applyMenuItemAccess");
+        // TODO: Fix hlog usage - $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if ( this.isRecordLocked || this.domain.isAuditReadOnly
@@ -1719,7 +1738,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     enableDisableFields() {
-        $log.info("enableDisableFields");
+        // TODO: Fix hlog usage - $log.info("enableDisableFields");
         if (this.amTypeData) {
             $("#2").attr('contenteditable', `${!this.lookUpUIElementById.get("objCommentText").isReadOnly}`);
 
@@ -2058,10 +2077,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach(rowKeys, (row) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2156,11 +2175,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
 
                 lodash.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2187,7 +2206,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "loginId":      this.userData.loginId,
                 "amSn":        this.amsn
             };
-            $log.info('params: ' + params);
+            // TODO: Fix hlog usage - $log.info('params: ' + params);
             this.auditProcessService.unlockAudit(params, cleanup).subscribe();
             this.domain.lockedSn = 0;
         }
@@ -2252,10 +2271,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2336,10 +2355,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2584,8 +2603,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     "assignTo": toWho
                 };
                 this.angularDataService.reassignAudit(params).pipe(map(response => response.body)).subscribe(data =>{
-                    $log.info("reassignAm: " + data);
-                    $log.info("message: " + data?.message);
+                    // TODO: Fix hlog usage - $log.info("reassignAm: " + data);
+                    // TODO: Fix hlog usage - $log.info("message: " + data?.message);
                     if (data?.message) {
                         this.warningMessage = this.vari[0][data.message];
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2735,7 +2754,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult');
+                    this.navigate(['/app/auditprocess/auditresult']);
                 }
             }
         });
@@ -3099,7 +3118,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.previewCritGridComponent.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();

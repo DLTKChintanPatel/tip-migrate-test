@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -10,14 +11,15 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTaskPlanTemplateDomain, DmTaskPlanTemplateDomainEventTypes } from '../dmTaskPlanTemplate.domain';
 import { DmTaskPlanTemplateListService } from './dmTaskPlanTemplateList.service';
-
 @Component({
 	selector: 'dm-task-plan-template-list',
-	templateUrl: './dmTaskPlanTemplateList.html'
-  })
+	templateUrl: './dmTaskPlanTemplateList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent]
+})
 export class DmTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;
     domain: DmTaskPlanTemplateDomain;
@@ -30,8 +32,8 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
 
     constructor(dmTaskPlanTemplateListService: DmTaskPlanTemplateListService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateList", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmTaskPlanTemplateList", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
 
         this.dmTaskPlanTemplateListService = dmTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -62,8 +64,8 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
         let allModuleColumns = [
             'appliesToDM',
             'appliesToAPQ',
-            'appliesToCM',
-        ];
+            'appliesToCM'
+    ];
         let moduleColumns = allModuleColumns.filter(column => column != activeModuleColumn);
         moduleColumns.forEach(column => {
             let index = columns.findIndex(item => item['dataField'] == column);

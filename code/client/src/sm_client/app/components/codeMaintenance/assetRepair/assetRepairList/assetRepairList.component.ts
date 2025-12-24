@@ -1,24 +1,25 @@
-// LINT_TAG 7BAF5B72BDF4B3ED116FF1B6A5E8084701175C6654B82B02394447E5A7256DC9
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AssetRepairListService } from './assetRepairList.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { AssetRepairResponseDTO } from '../../../../common/dataservice/dto/assetRepairResponseDTO.model';
-import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
-
+import { AssetRepairResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetRepairResponseDTO.model';
 @Component({
 	selector: 'asset-repair-list',
-	templateUrl: './assetRepairList.html'
+	templateUrl: './assetRepairList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
-
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetRepairListService: AssetRepairListService;
     domain: AssetRepairDomain;
@@ -28,8 +29,8 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
     gridInfo: CodeMaintenanceGridInfo<AssetRepairResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
     
-    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairList", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetRepairList", angularDataService, navigationService, assetRepairDomain, tipSharedService, router);
         
         this.assetRepairListService = assetRepairListService;
         this.domain = assetRepairDomain;

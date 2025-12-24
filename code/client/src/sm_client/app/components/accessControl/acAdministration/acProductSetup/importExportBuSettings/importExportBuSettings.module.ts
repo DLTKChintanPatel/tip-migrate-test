@@ -1,12 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ExportImportLogModule } from "./exportImportLog/exportImportLog.module";
 import { ImportExportBuSettingsComponent } from "./importExportBuSettings.component";
-import { importExportBuSettingsState } from "./importExportBuSettings.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -14,14 +20,11 @@ import { importExportBuSettingsState } from "./importExportBuSettings.state";
         FormsModule,
         TipAttributeDirectivesModule,
         TipDownloadFileModule,
-        UIRouterModule.forChild({
-            states: [
-                importExportBuSettingsState,
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         ExportImportLogModule,
+        ImportExportBuSettingsComponent
     ],
-    declarations: [ImportExportBuSettingsComponent]
 })
 
 export class ImportExportBuSettingsModule {  }

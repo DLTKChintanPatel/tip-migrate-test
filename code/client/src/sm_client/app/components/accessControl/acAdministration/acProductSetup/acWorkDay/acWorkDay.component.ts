@@ -1,26 +1,39 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {AcWorkDayService} from './acWorkDay.service';
 import {AcWorkDayDomain} from './acWorkDay.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
-import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { WorkDaysNewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDaysNewRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import $log from 'hlog';
 import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'ac-work-day',
-    templateUrl: './acWorkDay.html'
+    templateUrl: './acWorkDay.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceTabsComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule
+  ],
+    
   })
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayService: AcWorkDayService;
@@ -28,7 +41,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     vari: any[];
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     showNewButton: boolean = true;
     showDeleteButton: boolean = true;
@@ -44,10 +57,8 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     fri: boolean = false;
     sat: boolean = false;
 
-    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService,
-        acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDay", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
+    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService, acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("acWorkDay", angularDataService, navigationService, acWorkDayDomain, tipSharedService, router);
 
         this.domain = acWorkDayDomain;
         this.angularDataService = angularDataService;
@@ -55,7 +66,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         this.userData = this.angularDataService.getUser().getUserData();
         this.acWorkDayService = acWorkDayService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -66,7 +77,6 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
@@ -82,14 +92,13 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : WorkDayRequestDTO = {
             workDay: { ...this.domain.currentSelectedRecord }
         };
         this.acWorkDayService.deleteWorkDay(params).subscribe( data => {
-            $log.info("deleteWorkDay: ", data);
+            // TODO: Fix hlog usage - $log.info("deleteWorkDay: ", data);
             if (data.success) {
                 this.removeFromGrid();
                 this.domain.currentSelectedRecord = (this.domain.currentGridResults.length > 0 ? this.domain.currentGridResults[0] : null);
@@ -133,7 +142,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         params.fri = this.fri;
         params.sat = this.sat;
         this.acWorkDayService.newWorkDays(params).subscribe( data => {
-            $log.info("addRangeClickOK: ", data);
+            // TODO: Fix hlog usage - $log.info("addRangeClickOK: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -241,7 +250,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord(null);
-            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.acworkday.acworkdaylist");
+            this.navigate(['/app/accesscontrol/acworkday/acworkdaylist']);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }

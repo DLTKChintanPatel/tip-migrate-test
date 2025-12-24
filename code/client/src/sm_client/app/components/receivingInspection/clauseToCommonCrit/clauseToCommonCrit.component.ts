@@ -1,19 +1,28 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {ClauseToCommonCritService} from './clauseToCommonCrit.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {ClauseToCommonCritService} from './clauseToCommonCrit.service';
 import {ClauseToCommonCritDomain} from './clauseToCommonCrit.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'clause-to-common-crit',
-    templateUrl: './clauseToCommonCrit.html'
+    templateUrl: './clauseToCommonCrit.html',
+    standalone: true,
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class ClauseToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     clauseToCommonCritService: ClauseToCommonCritService;
@@ -21,13 +30,14 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
     vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
+    uiRouter: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(clauseToCommonCritService: ClauseToCommonCritService, 
         clauseToCommonCritDomain: ClauseToCommonCritDomain, 
-        tipSharedService: TipSharedService) {
-        super("clauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("clauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService, router);
 
         this.domain = clauseToCommonCritDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -35,7 +45,7 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.clauseToCommonCritService = clauseToCommonCritService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        this.uiRouter = tipSharedService.navigationService;
     }
 
     ngOnInit(): void {

@@ -1,10 +1,13 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TAutoSampOptions } from "src/sm_client/app/common/dataservice/domain/tAutoSampOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
@@ -12,12 +15,23 @@ import { BusinessUnitAutoSamplingDomain } from "../businessUnitAutoSampling.doma
 import { BusinessUnitAutoSamplingService } from "../businessUnitAutoSampling.service";
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
 
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController implements  OnInit, OnDestroy {
     
@@ -39,8 +53,8 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitAutoSamplingService: BusinessUnitAutoSamplingService,
-        public domain: BusinessUnitAutoSamplingDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitAutoSamplingService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitAutoSamplingDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitAutoSamplingService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -85,7 +99,6 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -268,4 +281,4 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
             });
     }
 
-}
+}// Missing CommonModule export

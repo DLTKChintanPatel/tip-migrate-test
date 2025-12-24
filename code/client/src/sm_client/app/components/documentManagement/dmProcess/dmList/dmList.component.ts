@@ -1,11 +1,11 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmListService } from './dmList.service';
 import { DmProcessService } from '../dmProcess.service';
-import { StateParams } from '@uirouter/core';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -25,22 +25,26 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LoadResultObject } from 'devextreme/common/data';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './dmList.html',
+    standalone: true,
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'dm-list'
 })
 
 export class DmList extends  DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit  {
     qyeryButton: boolean;
     loadPivotGrid: boolean;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     passedQuery: any;
     autoload: boolean;
     clickTimer: any = null;
     lastRowCLickedId: number = null;
     goingToStateWithoutSaving: string;
-    
+
     @ViewChild('dmListGrid') dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     dmListGridContainer: string;
@@ -61,9 +65,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     dmListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false;
 
-    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService) {
-            super("dmList", domain, tipSharedService, dmProcessService, notificationService);
+    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService, protected router: Router) {
+            super("dmList", domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -78,8 +81,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_GENERIC_NAME;
         this.loadPivotGrid = true;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.domain.sName = this.tipSharedService.uiRouter.globals.current.name;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+        this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateParams.data) {
             this.passedQuery = this.stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
@@ -92,7 +95,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "useDefault":   true,
             "autoLoad":     this.autoload,
         };
-
 
         this.dmListGridData = this.domain.dmResults;
         this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
@@ -107,7 +109,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED',  () => {
-            this.refreshData();   
+            this.refreshData();
         });
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
@@ -137,7 +139,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             this.domain.setCurrentRecordIndex.bind(this.domain),
             );
         this.dmListGridConfig = this.listGetGridConfig();
-    
+
         this.gridDataSource.refreshMapSource();
         this.loadListGridBasedOnPreviousActions();
     }
@@ -151,7 +153,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         } else if (this.stateParams.dmsn || (url && url.searchParams && url.searchParams.get("dmsn"))) {
             // Check both state parameters AND URL search parameters for dmsn
             let dmNumber = this.stateParams.dmsn || (url && url.searchParams && url.searchParams.get("dmsn"));
-            
+
             if (dmNumber) {
                 let conditions = {
                     "relation":   "AND",
@@ -210,7 +212,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             superOnContentReady(e);
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
-            
+
         };
 
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
@@ -249,7 +251,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         return gridConfig;
     }
 
-    openPivotGrid() {		
+    openPivotGrid() {
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
@@ -312,8 +314,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                 this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
                 this.repaintGrid = true;
                 this.gridDataSource.refreshMapSource();
-            } 	
-            this.dataGrid.getGridInstance().endUpdate();		
+            }
+            this.dataGrid.getGridInstance().endUpdate();
 
             return Promise.resolve( {
                 "data":       data.resultList ?? [],
@@ -362,13 +364,13 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             }
         }
     }
-    
+
     queryDm($event: QueryParamsType): void {
         this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.initGridStateInfo();
         this.loadDmListGrid($event.params, $event.querySource);
     }
-    
+
     clearDmQuery(): void {
         this.domain.qfQuery = null;
     }
@@ -390,16 +392,16 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
-                        return false
+                        return false;
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess")) {
                     this.unlockDocument(false);
                 }
                 break;

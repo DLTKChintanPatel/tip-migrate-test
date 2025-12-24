@@ -1,33 +1,38 @@
-// // LINT_TAG 42DC11EBD9553CAF62798006CD58FDA2A3C5EADE0AF6819B0F448BC8BA44EA5C
-'use strict';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular"; 
+// 'use strict';
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { MdManufacturingPlanRoutingOpStepComponent } from "./mdManufacturingPlanRoutingOpStep.component";
-import { mdManufacturingPlanRoutingOpStepState } from "./mdManufacturingPlanRoutingOpStep.state";
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { DepartmentFindFormModule } from "../../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
-import { WorkCenterFindFormModule } from "../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
-import { OperationFindFormModule } from "../../../../common/findFormAngular/operationFindForm/operationFindForm.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      DepartmentFindFormModule,
-      WorkCenterFindFormModule,
-      OperationFindFormModule,
-      //child modules
-      UIRouterModule.forChild({
-        states: [
-            mdManufacturingPlanRoutingOpStepState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DepartmentFindFormModule,
+        WorkCenterFindFormModule,
+        OperationFindFormModule,
+        //child modules
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [MdManufacturingPlanRoutingOpStepComponent]
-  })
+})
 
 class MdManufacturingPlanRoutingOpStepModule { }
 

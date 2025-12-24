@@ -1,5 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqAging } from "src/sm_client/app/common/dataservice/domain/apqAging.model";
@@ -11,20 +15,29 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqActionHistoryService } from "./apqActionHistory.svc";
 
 @Component({
+    selector: 'apq-action-history',
     templateUrl: './apqActionHistory.html',
-    selector: 'apq-action-history'
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 
 export class ApqActionHistoryComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -43,12 +56,12 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
-        private apqActionHistoryService: ApqActionHistoryService) {
-        super( 'apqActionHistory', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        private apqActionHistoryService: ApqActionHistoryService, public router: Router) {
+        super( 'apqActionHistory', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.apqActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GRID_CONTAINER;
         this.apqActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GENERIC_NAME;
         this.apqActionHistoryData = [];

@@ -1,5 +1,6 @@
-import { NotificationService } from "../../common/notification/notification.service";
-import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
+import { Router } from '@angular/router';
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName } from "../baseComponent.controller";
 import {  ComplaintHandlingDomain } from "./complaintHandling.domain";
@@ -12,37 +13,37 @@ import $log from 'hlog';
 import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ChIdentification } from "../../common/dataservice/domain/chIdentification.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { ChCca } from "../../common/dataservice/domain/chCca.model";
-import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
+import { ChCca } from "src/sm_client/app/common/dataservice/domain/chCca.model";
+import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import { ComplaintCleanupRequestDTO } from "../../common/dataservice/dto/complaintCleanupRequestDTO.model";
-import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { ChType } from "../../common/dataservice/domain/ChType.model";
-import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
-import { ChProductComplaintDTO } from "../../common/dataservice/dto/chProductComplaintDTO.model";
-import { ChEvaluationDTO } from "../../common/dataservice/dto/chEvaluationDTO.model";
+import { ComplaintCleanupRequestDTO } from "src/sm_client/app/common/dataservice/dto/complaintCleanupRequestDTO.model";
+import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+import { ComplaintHandlingDTO } from "src/sm_client/app/common/dataservice/dto/complaintHandlingDTO.model";
+import { ChProductComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintDTO.model";
+import { ChEvaluationDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model";
 import { LinkedCaCreationParams } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
-import { ChProductDTO } from "../../common/dataservice/dto/chProductDTO.model";
-import { ChComplaintDTO } from "../../common/dataservice/dto/chComplaintDTO.model";
-import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { ChProductDTO } from "src/sm_client/app/common/dataservice/dto/chProductDTO.model";
+import { ChComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chComplaintDTO.model";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
-import { TipZoomMemoFormComponent, ZoomElementDataType } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
-import { ChCustomData } from "../../common/dataservice/domain/chCustomData.model";
-import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { ChCustomDataSaveRequestDTO } from "../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
-import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { ChCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model";
+import { ChCustomData } from "src/sm_client/app/common/dataservice/domain/chCustomData.model";
+import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { ChCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataSaveRequestDTO.model";
+import { NcCustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/ncCustomElementDataDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
 import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
 import { ChSerialEvaluation } from "../../common/dataservice/domain/chSerialEvaluation.model";
@@ -51,7 +52,6 @@ import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChReq
 import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { LinkedNcCreationParams } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
-
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
@@ -87,8 +87,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     serialToCreateNc: ChSerialEvaluation[];
     chDomainData: ComplaintHandlingDTO;
 
-    ncIdentificationStateRedirectionParams: { 
-        ncsn?: number; 
+    ncIdentificationStateRedirectionParams: {
+        ncsn?: number;
         stateToReturn?: string;
         ncCreatingFromCH?: boolean;
         fromModule?: string;
@@ -96,10 +96,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     fiveWhyPopUpTitle: string;
     recordLockIsProcessing: boolean = false;
 
-
-    constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain) {
-            super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain, router: Router) {
+            super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
             this.stateInfoService = tipSharedService.stateInfoService;
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -109,7 +107,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.currentStateName = this.stateInfoService.getCurrentState();
         this.previousStateName = this.stateInfoService.getPreviousState();
         this.domain.allAttachmentBarComponents = [];
-        
+
         this.getPwadmin();
         this.getCaPwadmin();
         this.getNcPwadmin();
@@ -123,7 +121,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.previousStateName.includes('nonconformance') && this.domain.chData?.chRecord?.chsn) {
             this.setRecord(this.domain.chData.chRecord);
         }
-        if (!this.previousStateName.includes('app.complainthandling')) {
+        if (!this.previousStateName.includes('/app/complainthandling')) {
             this.domain.clearOnStateChange();
         }
     }
@@ -149,12 +147,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     setReassignButton(): void {
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1
         && !this.domain.chData?.chRecord?.isChViewOnly
         && !this.domain.lockedByOther && this.domain.chData?.chRecord?.chStatus != 'CLS'
         && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
-
 
     getPwadmin(): void {
         if (lodash.isEmpty(this.domain.getPwadmin())) {
@@ -239,12 +236,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-
     getChTypeAllowEdit(): boolean {
         return (!this.domain.chData || !this.domain.chData.chRecord
                     || this.userData.allowDenyMap.CHTypesEdit.includes(this.domain.chData.chRecord.chType));
     }
-
 
     allowReverse(): boolean {
         let row: ChListDTO = this.domain.chData?.chRecord;
@@ -394,8 +389,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    
-
     emptyHeaderInfo(): void {
         this.domain.headerInfo = {};
     }
@@ -409,8 +402,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             return "";
         }
     }
-
-    
 
     objectIsEmpty(obj: any): boolean {
         return (!obj || Object.keys(obj).length <= 0);
@@ -429,8 +420,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return {};
     }
 
-    
-
     getLetterFromNumber(currentNumber: number): string {
         if (currentNumber < 0) {
             return '';
@@ -446,7 +435,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return firstLetter + secondLetter;
     }
 
-    
     getNumberFromLetter(letter: string): number {
         if (letter.length > 1) {
             return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
@@ -467,7 +455,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
         return {};
     }
-    
 
     getMessageOrException(message: string): string {
         if (message) {
@@ -699,6 +686,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     chDataWasSaved() {
         this.resetEditFlags();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         if (this.domain.chData?.chRecord?.chsn) {
             this.unlockCh(this.domain.chData.chRecord.chsn);
         }
@@ -710,15 +698,16 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
         let pagePath: string = lodash.cloneDeep(this.currentStateName);
-        if (pagePath.indexOf('app.complainthandling') != -1) {
-            pagePath = 'app.complainthandling.' + pageName;
+        if (pagePath.indexOf('app/complainthandling') != -1) {
+            pagePath = '/app/complainthandling/' + pageName;
         } else {
-            pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
+            pagePath = '/app/shopfloorexecution/sfecomplainthandling/sfe' + pageName;
         }
+        const targetRoute = pagePath;
         if (reloadPage) {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigateWithReload(targetRoute, params);
         } else {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
+            this.navigate([targetRoute], params );
         }
     }
 
@@ -745,15 +734,13 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return attachmentSetting;
     }
 
-    
-
      //This method is currently commented because everywhere the method being called is currently commented
     // saveChType() {
     //     let params = {
     //         "chType":       this.chType,
     //         "businessUnit": this.userData.businessUnit
     //     };
-       
+
     //     return this.angularDataService.saveUpdateChType(params).then(data => {
     //         if (data.data.message) {
     //             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), MESSAGE_DIALOG_BOX.OK);
@@ -799,7 +786,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return {};
     }
 
-
     canEditThisRecord(record: ChIdentification): boolean {
         let setup: ChType = this.domain.getChData().chTypeObject;
         let currentLoginId: string = this.userData.loginId;
@@ -807,7 +793,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params: any, reload?: boolean): void {
-        // this.$state.go('app.complainthandling.chidentification', params);
+        // this.navigate(['/app/complainthandling/chidentification'], { queryParams: params });
         this.navigateToPage('chidentification', params, reload);
     }
 
@@ -841,7 +827,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.openZoomMemoForm(element);
     }
 
-
     openZoomMemoForm(element: TipQaUiElement): void {
         this.zoomElement = element;
         this.zoomElement.textValue = element.dataSource[element.bindValue];
@@ -849,8 +834,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             zoomMemoForm.openZoomMemoForm(this.zoomElement);
         });
     }
-
-    
 
     //  /**Called when user click on Add Data segment from CH Type setup */
     addDataSegment(): void {
@@ -1261,8 +1244,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    
-
     createCa(currentNumber: number): void {
         let currentChEvaluation: ChEvaluationDTO = this.getChEvaluation(currentNumber);
         let chEvaluations: ChEvaluationDTO[] = [];
@@ -1438,7 +1419,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 moduleSn : chRecord.chsn,
                 letter : letter,
                 record : chRecord,
-                isRequired : isRequired 
+                isRequired : isRequired
             };
             this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
             element.openPopup5Why(params);
@@ -1447,7 +1428,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1474,7 +1455,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     /**
      * Common method to get CA details based on casn value.
      * Updates the caStatus of the provided target object.
-     * 
+     *
      * @param casn The CA sequence number to look up
      * @param target The target object to update with caStatus
      */

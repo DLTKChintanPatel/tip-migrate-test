@@ -1,30 +1,46 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
 import {CharManagementService} from './charManagement.service';
 import {CharManagementDomain} from './charManagement.domain';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 import { CharManagementCommonController } from './charManagementCommon.controller';
 import * as Tesseract from 'tesseract.js'
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'char-management',
-    templateUrl: './charManagement.html'
-  })
+    templateUrl: './charManagement.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        CustomerFindFormComponent,
+        ManufacturerFindFormComponent,
+        OperationFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ProcessFindFormComponent,
+        SupplierFindFormComponent
+    ]
+})
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
     charManagementService: CharManagementService;
@@ -32,7 +48,7 @@ export class CharManagement extends CharManagementCommonController implements On
     vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     fromModule: string;
     usedIp: boolean = false;
@@ -66,8 +82,8 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     constructor(charManagementService: CharManagementService,
-        charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagement", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagement", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -75,7 +91,7 @@ export class CharManagement extends CharManagementCommonController implements On
         this.userData = this.angularDataService.getUser().getUserData();
         this.charManagementService = charManagementService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -110,7 +126,6 @@ export class CharManagement extends CharManagementCommonController implements On
     deleteSelectedRecord() {
         this.deleteOrReactivateRecord(false);
     }
-            
 
     activate() {
         super.activate();

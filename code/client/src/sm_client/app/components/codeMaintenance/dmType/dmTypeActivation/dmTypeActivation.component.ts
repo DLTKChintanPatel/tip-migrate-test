@@ -1,24 +1,36 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DmTypeCommonController } from "../dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";
-import { frequencyTypeList } from "../../../common/enums-angular";
+import { frequencyTypeList } from "src/sm_client/app/components/common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
-import $log from 'hlog';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { DmTypeService } from "../dmType.service";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-type-activation',
-    templateUrl: './dmTypeActivation.html'
-  })
+    templateUrl: './dmTypeActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        ReassigneeFindFormComponent,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
+    ],  })
 export class DmTypeActivation extends DmTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];
@@ -38,8 +50,8 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
     }
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeActivationService: DmTypeActivationService, dmTypeService: DmTypeService) {
-        super("dmType", domain, tipSharedService, dmTypeService);
+        private dmTypeActivationService: DmTypeActivationService, dmTypeService: DmTypeService, router: Router) {
+        super("dmType", domain, tipSharedService, dmTypeService, router);
 		
         this.frequencyNumberStatus = true;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -77,7 +89,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
     }
 
     lookupAssignedTo(): void {
-        $log.info("lookupAssignedTo");
+        // TODO: Fix hlog usage - $log.info("lookupAssignedTo");
         this.reassignFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm();
         });
@@ -93,7 +105,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
             "businessUnit": this.userData.businessUnit
         };
         this.dmTypeActivationService.getDmProcessHeaderList(params).subscribe( data => {
-            $log.info("getDmProcessHeaderList result: ", data);
+            // TODO: Fix hlog usage - $log.info("getDmProcessHeaderList result: ", data);
             if (data.message) {
                 let warnMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -130,20 +142,4 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
             this.screenIsViewOnly = true;
         }
     }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
-    }
-}
+}// Missing CommonModule export

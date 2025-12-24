@@ -1,11 +1,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { EndUsePartModelLoginIdRelationListingRequestDTO } from '../../../../common/dataservice/dto/endUsePartModelLoginIdRelationListingRequestDTO.model';
-import { FindFormLoginIdRequestDTO } from '../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from '../../../../common/dataservice/dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { EndUsePartModelLoginIdRelationListingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelLoginIdRelationListingRequestDTO.model';
+import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelLoginIdRelationUpdateRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
   providedIn: 'root',

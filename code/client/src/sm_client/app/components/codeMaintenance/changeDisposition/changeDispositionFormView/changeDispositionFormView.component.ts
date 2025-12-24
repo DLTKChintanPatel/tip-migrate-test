@@ -1,24 +1,31 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChangeDispositionFormViewService } from './changeDispositionFormView.service';
 import { ChangeDispositionDomain } from '../changeDisposition.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain/cmChangeDisposition.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'change-disposition-form-view',
-    templateUrl: './changeDispositionFormView.html'
+    templateUrl: './changeDispositionFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule
+  ]
 })
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: ChangeDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: CmChangeDisposition;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +33,8 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
     constructor(private changeDispositionFormViewService: ChangeDispositionFormViewService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionFormView", angularDataService, uiRouter, changeDispositionDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeDispositionFormView", angularDataService, navigationService, changeDispositionDomain, tipSharedService, router);
 
         this.domain = changeDispositionDomain;
         this.angularDataService = angularDataService;
@@ -64,7 +71,7 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
         this.changeDispositionFormViewService.saveUpdateChangeDisposition(params)
             .subscribe(data => {
-                $log.info( 'saveUpdateChangeDisposition: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateChangeDisposition: ', data );
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
@@ -88,11 +95,11 @@ export class ChangeDispositionFormView extends BaseComponentController implement
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

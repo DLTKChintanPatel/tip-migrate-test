@@ -1,12 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { tcManageIndentureEventHistoryState } from "./tcManageIndentureEventHistory.state";
-import { TcManageIndentureEventHistoryComponent } from "./tcManageIndentureEventHistory.component";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { LogEventsLogEventModule } from "../../../logEvents/logEventsLogEvent/logEventsLogEvent.module";
-import { LogEventsViewEventModule } from "../../../logEvents/logEventsViewEvent/logEventsViewEvent.module";
+import { LogEventsViewEventModule } from "src/sm_client/app/components/logEvents/logEventsViewEvent/logEventsViewEvent.module";
 
 @NgModule({
     imports: [
@@ -15,13 +21,12 @@ import { LogEventsViewEventModule } from "../../../logEvents/logEventsViewEvent/
         GridModule,
         LogEventsLogEventModule,
         LogEventsViewEventModule,
-        UIRouterModule.forChild({
-            states: [
-                tcManageIndentureEventHistoryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ TcManageIndentureEventHistoryComponent ],
-    
 })
 export class TcManageIndentureEventHistoryModule {}

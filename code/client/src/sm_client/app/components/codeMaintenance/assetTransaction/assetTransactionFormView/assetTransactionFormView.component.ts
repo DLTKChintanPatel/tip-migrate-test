@@ -1,31 +1,43 @@
-// LINT_TAG 11935ED7D5A23A74AE56602660EBB6E8D5A0D2B75529F6D12660535CEE9BA6E5
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AssetTransactionFormViewService } from './assetTransactionFormView.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
-import { StateParams, UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AssetTransactionService } from '../assetTransaction.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
-import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { setHtmlConfigToComponent, getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml} from '../../../../utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
-import { InfoDrillDownType } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 @Component({
 	selector: 'asset-transaction-form-view',
-    templateUrl: './assetTransactionFormView.html'
-})
+    templateUrl: './assetTransactionFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        CustomerFindFormComponent,
+        TipInfoDrilldownComponent
+    ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-    fromState: StateParams;
+    fromState: any;
     assetTransactionFormViewService: AssetTransactionFormViewService;
     assetTransactionService: AssetTransactionService;
     domain: AssetTransactionDomain;
@@ -34,7 +46,6 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     record: any;
     angularDataService: AngularDataService;
     tipSharedService: TipSharedService;
-    uiRouter: UIRouter;
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     customerNumberMRUValues: string[];
@@ -53,15 +64,14 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     fromInComments: any;
     updateComments: string;
 
-    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactionformview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
-        this.fromState = this.uiRouter.globals.params.fromState;
+    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private route: ActivatedRoute, router: Router){
+        super("assetTransactionformview", angularDataService, navigationService, assetTransactionDomain, tipSharedService, router);
+        this.fromState = this.route.snapshot.params;
         this.assetTransactionFormViewService = assetTransactionFormViewService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
-        this.uiRouter = uiRouter;
         this.assetTransactionComponent = assetTransactionComponent;
         this.warningMessOkClickAction = null;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,10 +1,17 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tip-qa-ui-drop-down',
   templateUrl: './tip-qa-ui-drop-down.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 
 export class TipQaUiDropDownComponent implements OnInit, OnChanges {
@@ -13,10 +20,10 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     @Input() multiple: boolean = false;
     @Output() onFocus = new EventEmitter();
     name: string;
-    uniqueGroups: string[]; 
-    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    uniqueGroups: string[];
+    groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
-    
+
     constructor(private cdr: ChangeDetectorRef) {
     }
 

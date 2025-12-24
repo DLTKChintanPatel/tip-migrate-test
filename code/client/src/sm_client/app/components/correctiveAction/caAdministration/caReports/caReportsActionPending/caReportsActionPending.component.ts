@@ -1,11 +1,14 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import {CaReportsActionPendingService} from './caReportsActionPending.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {CaReportsCommonController} from "../caReportsCommon.controller";
 import {CaReportsService} from "../caReports.service";
 import {CaReportsDomain} from "../caReports.domain";
@@ -13,7 +16,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import moment from 'moment';
 import { dateToFrmtDate } from "../../../../../utils/dateUtils";
 import { CaReportsActionPendingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caReportsActionPendingRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -29,11 +32,32 @@ import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_cli
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-action-pending',
-    templateUrl: './caReportsActionPending.html'
+    templateUrl: './caReportsActionPending.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CommodityFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        WorkCenterFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
   })
 export class CaReportsActionPending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -55,7 +79,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     caNumberMRUValues: string [];
     partNumberMRUValues: string [];
     commodityCodeMRUValues: string [];
@@ -159,11 +183,10 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-
     constructor(caReportsActionPendingService: CaReportsActionPendingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
-        super("caReportsActionPending", caReportsSrvice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService, router: Router) {
+        super("caReportsActionPending", caReportsSrvice, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService, router);
 
         this.domain = caReportsDomain;
         this.angularDataService = angularDataService;
@@ -171,7 +194,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsActionPendingService = caReportsActionPendingService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

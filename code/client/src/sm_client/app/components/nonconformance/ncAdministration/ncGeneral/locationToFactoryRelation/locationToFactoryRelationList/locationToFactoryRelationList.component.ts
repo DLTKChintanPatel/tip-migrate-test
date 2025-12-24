@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
+import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
 import { LocationToFactoryRelationListService } from "./locationToFactoryRelationList.service";
@@ -9,18 +9,21 @@ import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/component
 import { DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
 import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLocationCodes.model";
-
 @Component({
     selector: 'location-to-factory-relation-list',
-    templateUrl: './locationToFactoryRelationList.html'
+    templateUrl: './locationToFactoryRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class LocationToFactoryRelationListComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     gridInfo: CodeMaintenanceGridInfo<GLocationCodes> = {};
 
     constructor(public locationToFactoryRelationListService: LocationToFactoryRelationListService, locationToFactoryRelationService: LocationToFactoryRelationService, 
-        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToFactoryRelationList', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToFactoryRelationList', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -40,4 +43,4 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
             this.locationToFactoryRelationListService.getLocationCodeListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
-}
+}// Missing CommonModule export

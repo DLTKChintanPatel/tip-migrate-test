@@ -2,7 +2,6 @@ let indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedD
 window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
 window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
-
 let openType =indexedDB.open("offlineAudit",1);
 let tableRow = null;
 let criteriaList = [];
@@ -32,7 +31,6 @@ $('.form-control.update-view').on('change', function(){
     openIdentification();
     openAuditRemarks();
 });
-
 
 $("#criteriaTable").on('click', '.clickable-row',function(e){
     $(this).addClass('active').siblings().removeClass('active');
@@ -151,7 +149,6 @@ function openAuditRemarks(){
             
             $('#auditRemarks').val(getRemarks.result.text);
         }
-        
 
     }   
 }
@@ -186,7 +183,6 @@ function openCriteria(){
             $("#auditToolsAuditApproved").html('<b>Audit Approved: </b>' + isNull(getCriteria.result.auditRecord.auditApproved));
             $("#auditToolsApproved").html('<b>Approved By: </b>' + isNull(getCriteria.result.auditRecord.whoApproved));
             $("#auditToolsDateApproved").html('<b>Date Approved: </b>' + isNull(getCriteria.result.auditRecord.dateApproved));
-
 
             if(getCriteria.result.criteriaDetailsResponseListDTO.length > 0){
                 criteriaList = getCriteria.result.criteriaDetailsResponseListDTO;

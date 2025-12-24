@@ -1,13 +1,16 @@
 import $log from 'hlog';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
@@ -24,7 +27,19 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-reassignee-find-form',
-  templateUrl: './reassigneeFindForm.html'
+  templateUrl: './reassigneeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        TipInfoDrilldownComponent,
+        ApprovalIdsComponent,
+        CommodityFindFormComponent,
+        ModelNumberFindFormComponent
+    ]
 })
 
 export class ReassigneeFindFormComponent implements OnInit {
@@ -52,7 +67,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     @ViewChild(ApprovalIdsComponent) approvalIdsComponent : ApprovalIdsComponent;
     @ViewChild(CommodityFindFormComponent) commodityFindFormComponent : CommodityFindFormComponent;
-    
+
     @ViewChild(ModelNumberFindFormComponent) modelNumberFindFormComponent : ModelNumberFindFormComponent;
     @ViewChild('reassignModel', { static: false }) reassignModel: ElementRef;
     loginIdMRUValues: string[];
@@ -81,7 +96,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     vari: any;
     openedReassignModal: boolean = false;
     newWhoRespName: string;
-    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.assigneeFindForm = {}
         this.angularDataService = angularDataService;
@@ -109,7 +124,7 @@ export class ReassigneeFindFormComponent implements OnInit {
 		let gridContainer = 'reassigneeFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(),
                                             this.multiSelect, this.assigneeGridClickOK.bind(this)),
             "gridData":         []
         }
@@ -285,7 +300,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
-                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */ 
+                /* Filters out MBU Planning Approval Types from results to be displayed in find form if query from CBU TWJ-7884 */
                 } else if (this.fromModuleScreen == "PLANNING_APPROVAL_TYPE" && this.userData?.businessUnitObj?.buIsMasterBu == "F") {
                     let currentBusinessUnit = this.userData.businessUnit;
                     this.gridInfo.gridData = this.gridInfo.gridData.filter(bu => bu.businessUnit == currentBusinessUnit);
@@ -351,7 +366,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         } else if (this.fromModuleScreen.startsWith("QB-") || this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
             if (this.parentScope.approvalGroupFindFormGridClickCancel) {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
-            } 
+            }
             this.PersonApprovalFindFormComponent.hideFindForm();
         } else {
             this.assigneeModelClickCancel();
@@ -385,7 +400,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                         "siteCode":                   this.parentScope.reassignmentSiteCode,
                         "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
                     };
-        
+
                     this.angularDataService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
                         if ( data?.message ) {
                             this.warningMessage = data.message;
@@ -405,7 +420,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                         "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
                         "dmsn":                       this.parentScope.domain.dmData.dmRecord.dmsn
                     };
-            
+
                     this.angularDataService.validateDmDocumentReassignmentUser(validationParams).subscribe( data => {
                         if ( data?.message ) {
                             this.warningMessage = data.message;
@@ -423,7 +438,6 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.queryToFindAssignee();
         }
     }
-
 
     showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: SupplierRestrictOptions, isApproval?: boolean): void {
         this.PersonApprovalFindFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
@@ -484,7 +498,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             });
         });
     }
-    
+
     isSingleCase(value) {
         if (value == value.toUpperCase()) {
             return null;
@@ -646,7 +660,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
         // switch (this.fromModuleScreen) {
 
-            
         //     case "NC":
         //     case "NC_APPROVALS":
         //     case "NC_APPROVALS_NO_DEFAULT":
@@ -922,7 +935,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                         this.assigneeFindForm.secondaryCustomerLastName = this.contactList[index].lastName;
                         this.assigneeFindForm.primaryOrSecondary = 'secondary';
                         this.disableSecondary = false;
-                    }  
+                    }
                     if (this.contactList[0].primary) {
                         this.assigneeFindForm.primaryCustomerLoginId = this.contactList[0].id;
                         this.assigneeFindForm.primaryCustomerFirstName = this.contactList[0].firstName;
@@ -934,7 +947,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             }
         });
     }
-    
+
     clickCustomContact() {
         if (isNullOrEmpty(this.assigneeFindForm.primaryOrSecondary)) {
             this.getContactDetails();
@@ -946,10 +959,10 @@ export class ReassigneeFindFormComponent implements OnInit {
      * parentType now needs to be provided as input
      * showCCLoginFld now needs to be provided as input
      * pageScope now changed to parentScope and needs to be provided as input.
-     * 
+     *
      * Note that, now on clicking ok will not trigger any parent method. The output method onReassign needs to be used
-     * 
-     * @param multiSelect 
+     *
+     * @param multiSelect
      */
     openReassignModal(multiSelect?: boolean, supplierRestObj?: SupplierRestrictOptions, isApproval?: boolean) {
         this.openedReassignModal = true;
@@ -1151,7 +1164,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     }
 }
 
-
 type PersonApprGrpFindFormDataType = {
     departmentNumber?: string,
     loginId?: string,
@@ -1179,9 +1191,9 @@ type PersonApprGrpFindFormDataType = {
 }
 
 export type ReassignParams = {
-    
-    newWhoResp?: string, 
-    reassignComntText?: string, 
+
+    newWhoResp?: string,
+    reassignComntText?: string,
     ccLoginId?: string
 }
 

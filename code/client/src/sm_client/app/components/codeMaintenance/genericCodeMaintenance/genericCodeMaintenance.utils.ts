@@ -1,10 +1,9 @@
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "../../common/enums-angular";
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
 import { CodeMaintenanceGridInfo } from "./genericCodeMaintenance.types";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
 
@@ -13,15 +12,14 @@ export class GenericCodeMaintenanceUtils {
 
     }
 
-
     /**
     * @param  baseUrl  the state url of the parent module, i.e. countryCode.module
     * @param  formViewTitle  the title of the formView tab shown in the screen
     * @returns tab info for 3 tabs - query, list, form view
     */
     static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
@@ -45,13 +43,13 @@ export class GenericCodeMaintenanceUtils {
     /**
      * getCustomTabInfoList can generate a large amount of tabs when needed by the user. Simply declare a list of tab settings and a base URL
      * provide it to this method and apply it to the tabInfoList of generic module.
-     * @param baseUrl the state url of the parent module, i.e. countryCode.module
+     * @param baseUrl the route url of the parent module, i.e. /app/codemaintenance/countrycode
      * @param settings Settings array for the tabs to be displayed.
      */
     static getCustomTabInfoList(baseUrl: string, settings: CustomTabInfoListSettings) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
+
         let tabInfoList = [];
         for(let setting of settings) {
             tabInfoList.push({
@@ -60,7 +58,7 @@ export class GenericCodeMaintenanceUtils {
                 title: setting.title,
             });
         }
-        
+
         return tabInfoList;
     }
 
@@ -120,7 +118,7 @@ export class GenericCodeMaintenanceUtils {
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {

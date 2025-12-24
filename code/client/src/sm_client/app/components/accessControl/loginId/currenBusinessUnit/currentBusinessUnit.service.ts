@@ -4,7 +4,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -36,8 +36,7 @@ export class CurrentBusinessUnitService {
             map(response => response.body)
         );
     }
-    
-    
+
     getCurrentBusinessUnitAuditTrailGridColumns(lang){
         let columns: TipGridColumn[] = [
             {            
@@ -329,7 +328,5 @@ export class CurrentBusinessUnitService {
         ];
         return columns;
     }
-
-  
 
 }

@@ -455,7 +455,6 @@ var helpSystemName = "Default.htm";
         });
     }
 
-
     function LoadSize(skin)
     {
         var useDefaultSize = MadCap.String.ToBool(skin.UseBrowserDefaultSize, false);

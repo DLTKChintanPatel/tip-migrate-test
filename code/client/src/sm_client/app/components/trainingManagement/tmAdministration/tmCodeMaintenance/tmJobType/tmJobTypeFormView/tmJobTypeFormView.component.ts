@@ -1,28 +1,33 @@
-// LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'tm-job-type-form-view',
-	templateUrl: './tmJobTypeFormView.html'
+	templateUrl: './tmJobTypeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 
   export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeFormViewService: TmJobTypeFormViewService;
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmJobCode;
     vari: any[];
     readOnly: boolean;
@@ -31,8 +36,8 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
     dataChanged: boolean;
     constructor(tmJobTypeFormViewService: TmJobTypeFormViewService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService, router);
         this.tmJobTypeFormViewService = tmJobTypeFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;

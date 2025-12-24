@@ -1,16 +1,17 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { ApqPwadmin } from "../../common/dataservice/domain/apqPwadmin.model";
-import { ApqRecord } from "../../common/dataservice/domain/apqRecord.model";
-import { ApqTaskPlan } from "../../common/dataservice/domain/apqTaskPlan.model";
-import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
-import { GCategory } from "../../common/dataservice/domain/GCategory.model";
-import { AdvProductQualityResponseDTO } from "../../common/dataservice/dto/advProductQualityResponseDTO.model";
-import { ApqAdditionalInfoDTO } from "../../common/dataservice/dto/apqAdditionalInfoDTO.model";
-import { ApqListResultDTO } from "../../common/dataservice/dto/apqListResultDTO.model";
+import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
+import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
+import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
+import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
+import { AdvProductQualityResponseDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityResponseDTO.model";
+import { ApqAdditionalInfoDTO } from "src/sm_client/app/common/dataservice/dto/apqAdditionalInfoDTO.model";
+import { ApqListResultDTO } from "src/sm_client/app/common/dataservice/dto/apqListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { ApqProcessQueryParams } from "./apqList/apqList.component";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type APQDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 
@@ -89,7 +90,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     showTaskPlanningDetail: boolean;
     apqTaskPlanGridData: ApqTaskPlan[];
     allAttachmentBarSettings: any[];
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = []
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: any;
     supplierRestrictionObj: any;
     defaultContacts: any[];

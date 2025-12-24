@@ -1,27 +1,27 @@
 import { CommonModule } from '@angular/common';
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// 
+import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core'; 
 
 import { ManufacturerFormViewModule } from './manufacturerFormView/manufacturerFormView.module';
-import { ManufacturerQueryModule } from './manufacturerQuery/manufacturerQuery.module';
-import { ManufacturerListModule } from './manufacturerList/manufacturerList.module';
+import { ManufacturerqueryModule } from './manufacturerQuery/manufacturerQuery.module';
+import { ManufacturerlistModule } from './manufacturerList/manufacturerList.module';
 import { Manufacturer } from './manufacturer.component';
-import { manufacturerState } from './manufacturer.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                manufacturerState
-            ]
-        }),
-        ManufacturerQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ManufacturerqueryModule,
         ManufacturerFormViewModule,
-        ManufacturerListModule,
+        ManufacturerlistModule,
+        Manufacturer
     ],
-    declarations: [Manufacturer],
-    
 })
 
 export class ManufacturerModule { };

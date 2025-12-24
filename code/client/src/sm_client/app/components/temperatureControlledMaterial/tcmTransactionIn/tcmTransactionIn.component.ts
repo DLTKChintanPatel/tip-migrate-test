@@ -1,8 +1,10 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionInService } from "./tcmTransactionIn.service";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmTransactionInDomain } from "./tcmTransactionIn.domain";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
@@ -14,21 +16,21 @@ import { TcmInventoryBaseReqDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { GridComponent, getAllSortOptions } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, getAllSortOptions } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import DataSource from 'devextreme/data/data_source';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TransactionInAndOutWarningComponent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TransactionInAndOutWarningComponent } from 'src/sm_client/app/components/common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 import { IMInventoryTransactionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/iMInventoryTransactionRecordDTO.model';
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model';
 import { SaveTcmTransactionInRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveTcmTransactionInRecordRequestDTO.model';
 import { GetInventoryRecordListForTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
@@ -36,8 +38,9 @@ import { StockRoomValidationRequestDTO } from 'src/sm_client/app/common/dataserv
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordForTransactionOutResponseDTO {
     inventoryItemNumber?: string;
@@ -68,7 +71,20 @@ type CurrentRecordType = {
 
 @Component({
     selector: 'tcm-transaction-in',
-    templateUrl: './tcmTransactionIn.html'
+    templateUrl: './tcmTransactionIn.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        WorkOrderFindFormComponent,
+        FormsModule,
+        GridComponent,
+        TipDownloadFileComponent,
+        WorkOrderFindFormComponent,
+        InventoryItemNumberFindFormComponent,
+        AssetNumberFindFormComponent,
+        TransactionInAndOutWarningComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
     visibleItems: IMInventoryTransactionRecord[];
@@ -129,11 +145,10 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-
     constructor(private tcmTransactionInService: TcmTransactionInService,
         public domain: TcmTransactionInDomain,
-        public tipSharedService: TipSharedService) {
-        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -366,7 +381,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (this.transactionGridData.length > 0) {
                 if (this.firstLoad) {
                     this.firstLoad = false;
@@ -399,7 +414,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
                     if (this.filter || this.sortOptions) {
                         this.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.visibleItems = items;
                             this.setRecordAfterSortOrFilterChanged();
                         });
@@ -413,7 +428,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.currentSelectedRecord = e.selectedRowsData[0];
                 this.currentRecordIndex = this.visibleItems.indexOf(e.selectedRowsData[0]);
@@ -423,7 +438,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedRecord = e.data;
                 this.currentRecordIndex = this.visibleItems.indexOf(e.data);
@@ -1161,4 +1176,4 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         }
         this.appendGridData(this.validInventoryListAppend);
     }
-}
+}// Missing CommonModule export

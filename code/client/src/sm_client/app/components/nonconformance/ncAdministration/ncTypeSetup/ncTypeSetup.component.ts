@@ -3,7 +3,10 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,34 +15,38 @@ import { NcTypeSetupDomain } from './ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'nc-type-setup',
-    templateUrl: './ncTypeSetup.html'
-  })
+    templateUrl: './ncTypeSetup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     ncTypeSetupDomain: NcTypeSetupDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: NcTypeSetupDomain;
     typeHist: NcTypeHistDTO;
 
-    constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
-            tipSharedService: TipSharedService) {
-        super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -61,7 +68,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/nctypesetup/nctypesetupuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -94,12 +101,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     focusIntegrationModuleField(id) {
-        if (this.uiRouter.globals.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
+        if (this.navigationService.getCurrentState().name == '/app/nctypesetup/nctypesetupintegration/module') {
             setTimeout(() => {
                 this.doFocus(id);
             }, 100);
         } else {
-            this.uiRouter.stateService.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+            this.navigate(['/app/nctypesetup/nctypesetupintegration/module'], { "focusId": id });
         }
     }
 
@@ -198,7 +205,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 } else if (data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
                     warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
-                        this.uiRouter.stateService.go('app.nctypesetup.nctypesetupcodeusage.general');
+                        this.navigate(['/app/nctypesetup/nctypesetupcodeusage/general'], {});
                     });
                 } else if (data.message) {
                     warningMessage = data.message;
@@ -263,16 +270,19 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             this.domain.dispatchEvent('CANCEL_DATA');
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
-            if (this.uiRouter.globals.current.name.includes('uiconfig')) {
+            if (this.navigationService.getCurrentState().name.includes('/nctypesetup/nctypesetupuiconfig')) {
                 this.domain.dispatchEvent('RECORD_CHANGED');
             }
         });
     }
 
     createNewNcType() {
-        this.domain.setDefaults(this.userData);
-        this.dataModified();
-        this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+        this.navigate(['/app/nctypesetup/nctypesetupactivation/general'], { "focus": "ncTypeFld" }).then(success => {
+            if (success) {
+                this.domain.setDefaults(this.userData);
+                this.dataModified();
+            }
+        });
     }
 
     deleteRecord() {
@@ -307,7 +317,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             } else {
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
                     this.domain.ncTypeGridDataSource.removeFromGrid({"typeCode": this.domain.ncType.typeCode, "businessUnit": this.domain.ncType.businessUnit});
-                    this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+                    this.navigateWithReload('/app/nctypesetup/nctypelist', {});
                 }
             }
         });
@@ -408,7 +418,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             return true;
         }
         this.showWarningMessage('DISPOSITION_CODE_REQUIRED').then(() => {
-            this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+            this.navigate(['/app/nctypesetup/nctypesetupcodeusage/force'], {});
         });
         return false;
     }
@@ -442,14 +452,15 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             });
     }
 
-    
+
     checkValidityBeforeSaving() {
         if (this.domain.ncType.activateGtFieldSection === 'T' && this.domain.ncType.appliesToGt === 'F') {
             this.showWarningMessage('TYPE_INTEGRATION_MUST_HAVE_GENERATE_FROM_GT_ENABLED').then(() => {
-                this.uiRouter.stateService.go('app.nctypesetup.nctypesetupintegration.type');
+                this.navigate(['/app/nctypesetup/nctypesetupintegration/type'], {});
             });
             return false;
         }
         return true;
     }
+
 }

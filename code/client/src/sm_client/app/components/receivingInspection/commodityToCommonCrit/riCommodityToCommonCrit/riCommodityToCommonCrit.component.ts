@@ -1,42 +1,50 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiCommodityToCommonCritService } from './riCommodityToCommonCrit.service';
 import { CommodityToCommonCritDomain } from '../commodityToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
-import lodash from 'lodash';
-import { WarehouseFindFormComponent } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import * as lodash from 'lodash';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import DataSource from 'devextreme/data/data_source';
 import { RiCommodityToCommonDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCommonDTO.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { RiCommodityToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
 import { GetRiCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'commodity-to-common-crit-form-view',
-    templateUrl: './riCommodityToCommonCrit.html'
+    templateUrl: './riCommodityToCommonCrit.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent
+    ]
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityToCommonCritService: RiCommodityToCommonCritService;
     angularDataService: AngularDataService;
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCommodityToCommonCritRecord: RiCommodityToCommonDTO;
     record: GCommCode;
     vari: any[];
@@ -72,8 +80,8 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(riCommodityToCommonCritService: RiCommodityToCommonCritService,
-        commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService) {
-        super("riCommodityToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService, router: Router) {
+        super("riCommodityToCommonCrit", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService, router);
 
         this.riCommodityToCommonCritService = riCommodityToCommonCritService;
         this.domain = commodityToCommonCritDomain;
@@ -156,7 +164,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let dataGrid = this.dataGrid.getGridInstance();
             let lastSelectedRow = self.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
@@ -175,14 +183,14 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .then(function (items) {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
                         self_.domain.commodityCritList = items;
                     });
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.currentSelectedRecord = e.data;
@@ -191,7 +199,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             }
         };
         gridConfig['onRowPrepared'] = (e) => {
-            $log.info('rowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
            // e.rowElement.addClass('myRow').data('keyValue', e.key);
@@ -382,13 +390,12 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         return true;
     }
 
-
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -432,7 +439,6 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         this.saveCommodityToCommonCritList(changedCriterias,true);
     }
 
-
     openCommonCritGridFindForm(index: number) {
         let dataGrid = this.dataGrid.getGridInstance();
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
@@ -448,7 +454,6 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             component.showFindForm('RI',false);
         });
     }
-    
 
     commonCriteriaFindFormGridClickOK (selectedCriterias: CommonCriteriaFindFormEvent) {
 
@@ -497,8 +502,6 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             component.showFindForm('RI',true);
         });
     }
-    
-
 
     openWarehouseFindFormModal(index: number) {
         let dataGrid = this.dataGrid.getGridInstance();
@@ -518,7 +521,6 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
              this.relationDataEdited = true;
          }
      }
- 
 
     recordChanged(record: any) {
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
@@ -537,6 +539,4 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         this.relationDataEdited = true;
 	}
 }
-
-
 

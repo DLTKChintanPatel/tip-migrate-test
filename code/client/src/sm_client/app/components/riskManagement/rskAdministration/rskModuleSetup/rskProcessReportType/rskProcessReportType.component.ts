@@ -1,21 +1,30 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {RskProcessReportTypeService} from './rskProcessReportType.service';
 import {RskProcessReportTypeDomain} from './rskProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
 import {RskProcessReportTypeCommonController} from "./rskProcessReportTypeCommon.controller";
-import {RskProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/rskProcessReportDeleteRequestDTO.model";
-import {RskProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model";
+import {RskProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/rskProcessReportDeleteRequestDTO.model";
+import {RskProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
 	selector: 'rsk-process-report-type',
-    templateUrl: './rskProcessReportType.html'
+    templateUrl: './rskProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
     rskProcessReportTypeService: RskProcessReportTypeService;
@@ -23,14 +32,14 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
     constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportType", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskProcessReportType", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = rskProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +47,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
         this.userData = this.angularDataService.getUser().getUserData();
         this.rskProcessReportTypeService = rskProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -157,7 +166,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
         this.rskProcessReportTypeService.deleteRskProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

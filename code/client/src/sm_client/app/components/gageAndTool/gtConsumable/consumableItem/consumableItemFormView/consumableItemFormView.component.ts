@@ -1,36 +1,48 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ConsumableItemFormViewService } from './consumableItemFormView.service';
 import { ConsumableItemDomain } from '../consumableItem.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
-import { GtCategoryRequestDTO } from '../../../../../common/dataservice/dto/gtCategoryRequestDTO.model';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { ManufacturerFindFormComponent } from '../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-import { GtConsumablesSaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { GtConsumablesSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'consumable-item-form-view',
-    templateUrl: './consumableItemFormView.html'
+    templateUrl: './consumableItemFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttachmentBarComponent,
+        ManufacturerFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemFormViewService: ConsumableItemFormViewService;
     angularDataService: AngularDataService;
     domain: ConsumableItemDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newConsumableItemRecord: any;
     record?: any;
     vari: any[];
@@ -49,8 +61,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     consumableAttachmentSettings?: TipAttachmentSettings;
     constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,
         consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("consumableItemFormView", angularDataService, uiRouter, consumableItemDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("consumableItemFormView", angularDataService, navigationService, consumableItemDomain, tipSharedService, router);
 
         this.consumableItemFormViewService = consumableItemFormViewService;
         this.domain = consumableItemDomain;
@@ -229,7 +241,6 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         }
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -268,13 +279,12 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         }
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,26 +1,28 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DefaultCalibration }  from './defaultCalibration.component';
-import { defaultCalibrationState } from './defaultCalibration.state';
-import { DefaultCalibrationDetailModule } from "./defaultCalibrationDetail/defaultCalibrationDetail.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DefaultcalibrationdetailModule } from "./defaultCalibrationDetail/defaultCalibrationDetail.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        defaultCalibrationState
-      ]
-    }),
-    DefaultCalibrationDetailModule
-  ],
-  declarations: [ DefaultCalibration ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        DefaultcalibrationdetailModule,
+        DefaultCalibration
+    ],
 })
 class DefaultCalibrationModule { }
 

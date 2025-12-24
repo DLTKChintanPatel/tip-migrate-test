@@ -3,14 +3,21 @@ import { ValueChangedEvent } from 'devextreme/ui/date_box';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import {MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
+import {MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { CommonModule } from '@angular/common';
+import { DxDateBoxModule } from 'devextreme-angular/ui/date-box';
 type AllowedTypes = 'date' | 'datetime'
 
 @Component({
   selector: 'tip-date-field',
   templateUrl: './tip-date-field.component.html',
-  styleUrls: ['./tip-date-field.component.scss']
+  styleUrls: ['./tip-date-field.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxDateBoxModule
+  ]
 })
 export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   /**

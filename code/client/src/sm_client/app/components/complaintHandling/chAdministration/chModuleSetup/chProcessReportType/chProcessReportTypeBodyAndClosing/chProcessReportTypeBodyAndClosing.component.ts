@@ -1,30 +1,40 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ChProcessReportTypeBodyAndClosingService } from './chProcessReportTypeBodyAndClosing.service';
 import { ChProcessReportTypeDomain } from '../chProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'ch-process-report-type-body-and-closing',
-    templateUrl: './chProcessReportTypeBodyAndClosing.html'
+    templateUrl: './chProcessReportTypeBodyAndClosing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent
+    ],    
 })
 export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService;
     angularDataService: AngularDataService;
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,8 +43,8 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeBodyAndClosing", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("chProcessReportTypeBodyAndClosing", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.chProcessReportTypeBodyAndClosingService = chProcessReportTypeBodyAndClosingService;
         this.domain = chProcessReportTypeDomain;

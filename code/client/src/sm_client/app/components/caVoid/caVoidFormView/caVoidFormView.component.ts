@@ -1,34 +1,45 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, ElementRef, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaVoidFormViewService } from './caVoidFormView.service';
 import { CaVoidDomain } from '../caVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../baseComponent.controller';
-import $log from 'hlog';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../app/utils/dxUtils/dxHtmlUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
-
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'ca-void-form-view',
-    templateUrl: './caVoidFormView.html'
+    templateUrl: './caVoidFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    FormsModule,
+    TipQaUiComponent,
+    TipAttachmentBarComponent,
+    DxHtmlEditorModule
+  ],
+    
 })
 export class CaVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidFormViewService: CaVoidFormViewService;
     angularDataService: AngularDataService;
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCaVoidRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +55,8 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
 
     constructor(caVoidFormViewService: CaVoidFormViewService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caVoidFormView", angularDataService, uiRouter, caVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caVoidFormView", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
 
         this.caVoidFormViewService = caVoidFormViewService;
         this.domain = caVoidDomain;
@@ -89,10 +100,10 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     doVoid() {
-        $log.info("doVoid", this.record.voidComment);
+        // TODO: Fix hlog usage - $log.info("doVoid", this.record.voidComment);
 
         this.caVoidFormViewService.voidCorrectiveAction(this.record).subscribe( data=>{
-            $log.info("doVoid", data);
+            // TODO: Fix hlog usage - $log.info("doVoid", data);
             if ( data.message ) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -446,11 +457,11 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,33 +1,50 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmSkillsExpirationService } from './tmSkillsExpiration.service';
 import { TmReportsDomain } from '../tmReports.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import moment from 'moment';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
 
 @Component({
     selector: 'tm-skills-expiration',
-    templateUrl: './tmSkillsExpiration.html'
+    templateUrl: './tmSkillsExpiration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDownloadFileComponent,
+        FormsModule,
+        TipDownloadFileModule,
+        SkillLevelFindFormComponent,
+        PersonnelIdFindFormComponent,
+        LoginIdFindFormComponent,
+        TipDateFieldModule,
+    ]
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillsExpirationService: TmSkillsExpirationService;
     angularDataService: AngularDataService;
     domain: TmReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmSkillsReportRequestDTO;
     vari: any[];
     readOnly: boolean;
@@ -42,8 +59,8 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
 
     constructor(tmSkillsExpirationService: TmSkillsExpirationService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService, router);
         this.tmSkillsExpirationService = tmSkillsExpirationService;
         this.domain = tmReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;

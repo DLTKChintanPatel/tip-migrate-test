@@ -1,7 +1,10 @@
 'use strict';
-import lodash from 'lodash';
-import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { RouterModule, Router } from '@angular/router';
+import * as lodash from 'lodash';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DefaultCalibrationDomain } from './defaultCalibration.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DefaultCalibrationService } from './defaultCalibration.service';
@@ -13,15 +16,21 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'default-calibration',
-    templateUrl: './defaultCalibration.html'
-  })
+    templateUrl: './defaultCalibration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
     validData: boolean;
     lookupObj: any;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService) {
-        super("defaultCalibration", domain, tipSharedService, defaultCalibrationService);
+    constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService, router: Router) {
+        super("defaultCalibration", domain, tipSharedService, defaultCalibrationService, router);
         this.domain.allAttachmentBarSettings = [];
     }
 

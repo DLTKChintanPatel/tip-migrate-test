@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { SfeWorkOrderPriority } from '../../../common/dataservice/domain/SfeWorkOrderPriority.model';
+import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SfeWorkOrderPriorityDomainEventTypes = DomainEventTypes;
 
@@ -22,6 +22,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
     originalGridData: (SfeWorkOrderPriority) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +35,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'SFEfrmSfeWorkOrderPriority828';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.sfeworkorderpriority", "SFE_WORK_ORDER_PRIORITY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/sfeworkorderpriority", "SFE_WORK_ORDER_PRIORITY");
         this.clear();
     }
 
@@ -48,6 +49,9 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
 
     clear () {
         this.queryData = {
+            active: true,
+        };
+        this.userData = {
             active: true,
         };
         this.recordEdited = false;

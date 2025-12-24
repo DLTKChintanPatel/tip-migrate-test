@@ -1,22 +1,30 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {StockRoomLocationService} from './stockRoomLocation.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {StockRoomLocationService} from './stockRoomLocation.service';
 import {StockRoomLocationDomain} from './stockRoomLocation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocationRequestDTO.model';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'stock-room-location',
-    templateUrl: './stockRoomLocation.html'
+    templateUrl: './stockRoomLocation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
     stockRoomLocationService: StockRoomLocationService;
@@ -24,13 +32,13 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
     vari: any[];
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(stockRoomLocationService: StockRoomLocationService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocation", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("stockRoomLocation", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService, router);
 
         this.domain = stockRoomLocationDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +46,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.stockRoomLocationService = stockRoomLocationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -64,7 +72,6 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtLocationRequestDTO= {
@@ -85,7 +92,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
 
         this.stockRoomLocationService.deleteStockRoomLocation( params )
             .subscribe( data => {
-                $log.info( 'deleteStockRoomLocation: ', data );
+                // TODO: Fix hlog usage - $log.info( 'deleteStockRoomLocation: ', data );
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

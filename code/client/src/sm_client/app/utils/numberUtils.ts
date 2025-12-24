@@ -26,7 +26,7 @@ export const positiveIntegerValidation = {
 
 export function formatNumberValue(formatType: string, maxFractionDigits: number) {
     return {
-            type: formatType,
+    type: formatType,
             precision: maxFractionDigits
         };
 };

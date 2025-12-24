@@ -1,29 +1,33 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
 import {FormsModule} from "@angular/forms";
-import {CustomerMasterGeneralState} from "./customerMasterGeneral.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterGeneralState} from [state file];
 import {CustomerMasterGeneral} from "./customerMasterGeneral.component";
-import {CustomerFindFormModule} from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {CustomerFindFormModule} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {CommonModule} from "@angular/common";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterGeneralState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         CustomerFindFormModule,
         TipAttributeDirectivesModule,
+        CustomerMasterGeneral
     ],
-    declarations: [CustomerMasterGeneral]
 })
 class CustomerMasterGeneralModule {
 }

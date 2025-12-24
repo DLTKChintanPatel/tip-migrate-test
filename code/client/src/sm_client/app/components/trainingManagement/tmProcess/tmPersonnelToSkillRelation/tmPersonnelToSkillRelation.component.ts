@@ -7,20 +7,29 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'tm-personnel-to-skill-relation',
-    templateUrl: './tmPersonnelToSkillRelation.html'
+    templateUrl: './tmPersonnelToSkillRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     warningYesNoMessage: string;
     softWarningMessageClickYes: Function;
 
-    constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
-        public domain: TmPersonnelToSkillRelationDomain, 
-        public tipSharedService: TipSharedService) {
-        super('tmpersonneltoskillrelation', tmPersonnelToSkillRelationService, domain, tipSharedService);
+    constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService,
+        public domain: TmPersonnelToSkillRelationDomain,
+        public tipSharedService: TipSharedService, router: Router) {
+        super('tmpersonneltoskillrelation', tmPersonnelToSkillRelationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -47,7 +56,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
+
     loadTmPwAdmin() {
         if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
             let params: BaseRequestDTO = {
@@ -89,7 +98,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
 	areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/trainingmanagement/tmpersonneltoskillrelation/tmpersonneltoskillrelationlist";
     }
 
 	canNavigate(): boolean {

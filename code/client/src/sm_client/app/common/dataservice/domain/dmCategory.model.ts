@@ -1,8 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { DmCatToAprovals } from "./dmCatToAprovals.model";
 
-
-
 export interface DmCategory extends BaseInterface {
 
     dmCategoryPk?: number;

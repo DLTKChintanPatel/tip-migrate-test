@@ -1,20 +1,28 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { ExportLicenseListService } from "./exportLicenseList.service";
-import $log from 'hlog';
 import { LoginIdExportLicenseDTO } from "src/sm_client/app/common/dataservice/dto/loginIdExportLicenseDTO.model";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
-
 
 @Component({
     selector: 'export-license-list',
-    templateUrl: './exportLicenseList.html'
+    templateUrl: './exportLicenseList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class ExportLicenseListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -25,16 +33,13 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     exportLicenseListGridData: LoginIdExportLicenseDTO[];
     exportLicenseListGridHelper: GridHelper;
 
-
     @ViewChild(GridComponent) exportLicenseListDataGrid: GridComponent;
 
+    constructor(public exportLicenseListService: ExportLicenseListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
 
-    constructor(public exportLicenseListService: ExportLicenseListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-
-        super("exportLicenseList", loginIdService, domain, tipSharedService);
+        super("exportLicenseList", loginIdService, domain, tipSharedService, router);
         super.activate();
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -47,12 +52,10 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     }
     ngAfterViewInit(): void {
 
-	
         this.exportLicenseListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.exportLicenseListGridContainer, this.exportLicenseListGridGenericName,
                this.exportLicenseListDataGrid.getGridInstance());
         
         this.exportLicenseListGridConfig = this.listGetGridConfig();
-   
 
     }
     ngOnDestroy(): void {
@@ -69,7 +72,6 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
         this.activate();
        
     }
-
 
     listGetGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.exportLicenseListGridContainer); //Load default config from Grid Component
@@ -97,7 +99,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
 
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         return gridConfig;
     }
@@ -112,9 +114,9 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
 
             this.exportLicenseListService.getLoginIdExportLicenseList(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.exportLicenseListGridData = data.exportLicenseList;
                     }
@@ -122,5 +124,4 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
         }
     }
 
-    
-} 
+} // Missing CommonModule export

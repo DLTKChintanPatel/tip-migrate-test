@@ -1,21 +1,28 @@
-// LINT_TAG 287FFC83B7D337C0718534905971D0961A21D0A9A5A4CFE57AA282CAD9E03BEA
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpLotCertificationLetterService } from './ipLotCertificationLetter.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { IpRecordRequestDTO } from '../../../../common/dataservice/dto/ipRecordRequestDTO.model';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { IpRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
     selector: 'ip-lot-certification-letter',
-    templateUrl: './ipLotCertificationLetter.html'
-})
+    templateUrl: './ipLotCertificationLetter.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent
+    ],})
 
 export class IpLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy {
     ipLotCertificationLetterService: IpLotCertificationLetterService;
@@ -25,8 +32,8 @@ export class IpLotCertificationLetter extends BaseComponentController implements
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;
 
     constructor(ipLotCertificationLetterService: IpLotCertificationLetterService, angularDataService: AngularDataService, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("iplotcertificationletter", angularDataService, uiRouter, null, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("iplotcertificationletter", angularDataService, navigationService, null, tipSharedService, router);
           
         this.angularDataService = angularDataService;
         this.ipLotCertificationLetterService = ipLotCertificationLetterService;
@@ -83,4 +90,4 @@ export class IpLotCertificationLetter extends BaseComponentController implements
               fields: params
             });
     }
-}
+}// Missing CommonModule export

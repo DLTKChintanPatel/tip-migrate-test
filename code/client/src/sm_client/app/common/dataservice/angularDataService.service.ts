@@ -1,11 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
+import $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
-import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
+import { CountryCodeQueryResponseDTO } from './dto/countryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
 import { SaveCountryCodeResponseDTO } from './dto/saveCountryCodeResponseDTO.model';
 import { defer, Observable, throwError } from 'rxjs';
@@ -18,7 +19,9 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
-import lodash, { List } from "lodash";
+// MIGRATION: Fixed lodash import for esModuleInterop compatibility
+import * as lodash from "lodash";
+import { List } from "lodash";
 import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
@@ -37,8 +40,8 @@ import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.m
 import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
 import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
 import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
-import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
-import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
+import { FindingCodeUpdateRequestDTO } from './dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateResponseDTO } from './dto/findingCodeUpdateResponseDTO.model';
 import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
 import { FindingCodeListRequestDTO } from './dto/findingCodeListRequestDTO.model';
 import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
@@ -69,8 +72,8 @@ import { WorkCenterUpdateRequestDTO } from './dto/workCenterUpdateRequestDTO.mod
 import { WorkCenterUpdateResponseDTO } from './dto/workCenterUpdateResponseDTO.model';
 import { DefectLocationListRequestDTO } from './dto/defectLocationListRequestDTO.model';
 import { DefectLocationListResponseDTO } from './dto/defectLocationListResponseDTO.model';
-import { DefectLocationUpdateRequestDTO } from './dto/DefectLocationUpdateRequestDTO.model';
-import { DefectLocationUpdateResponseDTO } from './dto/DefectLocationUpdateResponseDTO.model';
+import { DefectLocationUpdateRequestDTO } from './dto/defectLocationUpdateRequestDTO.model';
+import { DefectLocationUpdateResponseDTO } from './dto/defectLocationUpdateResponseDTO.model';
 import { ProductSubgroupUpdateRequestDTO } from "./dto/productSubgroupUpdateRequestDTO.model";
 import { ProductSubgroupListRequestDTO } from "./dto/productSubgroupListRequestDTO.model";
 import { ProductSubgroupUpdateResponseDTO } from "./dto/productSubgroupUpdateResponseDTO.model";
@@ -181,11 +184,11 @@ import { JobTypeListRequestDTO } from './dto/jobTypeListRequestDTO.model';
 import { JobTypeUpdateResponseDTO } from './dto/jobTypeUpdateResponseDTO.model';
 import { JobTypeListResponseDTO } from './dto/jobTypeListResponseDTO.model';
 import { JobTypeUpdateRequestDTO } from './dto/jobTypeUpdateRequestDTO.model';
-import { PersonnelClassUpdateResponseDTO } from './dto/PersonnelClassUpdateResponseDTO.model';
+import { PersonnelClassUpdateResponseDTO } from './dto/personnelClassUpdateResponseDTO.model';
 import { PersonnelClassUpdateRequestDTO } from './dto/personnelClassUpdateRequestDTO.model';
 import { PersonnelClassListRequestDTO } from './dto/personnelClassListRequestDTO.model';
 import { PersonnelClassListResponseDTO } from './dto/personnelClassListResponseDTO.model';
-import { PersonnelTypeUpdateRequestDTO } from './dto/PersonnelTypeUpdateRequestDTO.model';
+import { PersonnelTypeUpdateRequestDTO } from './dto/personnelTypeUpdateRequestDTO.model';
 import { PersonnelTypeListRequestDTO } from './dto/personnelTypeListRequestDTO.model';
 import { PersonnelTypeListResponseDTO } from './dto/personnelTypeListResponseDTO.model';
 import { PersonnelTypeUpdateResponseDTO } from './dto/personnelTypeUpdateResponseDTO.model';
@@ -244,7 +247,7 @@ import { DmDocumentListResultDTO } from './dto/dmDocumentListResultDTO.model';
 import { ApplyDMTemplateRequestDTO } from './dto/applyDMTemplateRequestDTO.model';
 import { ApplyDMTemplateResponseDTO } from './dto/applyDMTemplateResponseDTO.model';
 import { AssetLimitationRequestDTO } from './dto/assetLimitationRequestDTO.model';
-import { AssetLimitationResponseListDTO } from './dto/AssetLimitationResponseListDTO.model';
+import { AssetLimitationResponseListDTO } from './dto/assetLimitationResponseListDTO.model';
 import { FindPartNumberRequestDTO } from './dto/findPartNumberRequestDTO.model';
 import { FindPartNumberResponseDTO } from './dto/findPartNumberResponseDTO.model';
 import { FindFormCauseCodeRequestDTO } from './dto/findFormCauseCodeRequestDTO.model';
@@ -264,7 +267,7 @@ import { AssetStatusResponseListDTO } from './dto/assetStatusResponseListDTO.mod
 import { GtLocationRequestDTO } from './dto/gtLocationRequestDTO.model';
 import { GtLocationResponseListDTO } from './dto/gtLocationResponseListDTO.model';
 import { CaTaskPlanTemplateListRequestDTO } from './dto/caTaskPlanTemplateListRequestDTO.model';
-import { CaTaskPlanTemplateDTO } from './dto/CaTaskPlanTemplateDTO.model';
+import { CaTaskPlanTemplateDTO } from './dto/caTaskPlanTemplateDTO.model';
 import { FindFormLocationCodeRequestDTO } from "./dto/findFormLocationCodeRequestDTO.model";
 import { LocationCodeResponseListDTO } from "./dto/locationCodeResponseListDTO.model";
 import { FindFormProgramListRequestDTO } from "./dto/findFormProgramListRequestDTO.model";
@@ -371,10 +374,10 @@ import { FindFormTaskCodeListRequestDTO } from './dto/findFormTaskCodeListReques
 import { FindFormTaskCodeListResponseDTO } from './dto/findFormTaskCodeListResponseDTO.model';
 import { AuditFindFormRequestDTO } from './dto/auditFindFormRequestDTO.model';
 import { AuditFindFormResponseDTO } from './dto/auditFindFormResponseDTO.model';
-import { AmPassFailCodesRequestDTO } from './dto/amPassFailCodesRequestDTO.model';
-import { AmPassFailCodesResponseDTO } from './dto/amPassFailCodesResponseDTO.model';
-import { AmPassFailCodeSaveRequestDTO } from './dto/amPassFailCodeSaveRequestDTO.model';
-import { AmPassFailCodeSaveResponseDTO } from './dto/amPassFailCodeSaveResponseDTO.model';
+import { AmPassFailCodesRequestDTO } from './dto/AmPassFailCodesRequestDTO.model';
+import { AmPassFailCodesResponseDTO } from './dto/AmPassFailCodesResponseDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from './dto/AmPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveResponseDTO } from './dto/AmPassFailCodeSaveResponseDTO.model';
 import { AmObjectiveCommentsRequestDTO } from './dto/amObjectiveCommentsRequestDTO.model';
 import { AmObjectiveCommentsResponseDTO } from './dto/amObjectiveCommentsResponseDTO.model';
 import { AmObjectiveCommentSaveRequestDTO } from './dto/amObjectiveCommentSaveRequestDTO.model';
@@ -412,7 +415,7 @@ import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.mod
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
 import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
-import { TcmInventoryWorkOrderDataDTO } from "./dto/TcmInventoryWorkOrderDataDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "./dto/tcmInventoryWorkOrderDataDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
@@ -462,7 +465,7 @@ import { CostWorkTypeUpdateRequestDTO } from './dto/costWorkTypeUpdateRequestDTO
 import { CostWorkTypeUpdateResponseDTO } from './dto/costWorkTypeUpdateResponseDTO.model';
 import { CostWorkTypeListRequestDTO } from './dto/costWorkTypeListRequestDTO.model';
 import { CostWorkTypeListResponseDTO } from './dto/costWorkTypeListResponseDTO .model';
-import { AssetLimitationResponseDTO } from './dto/AssetLimitationResponseDTO.model';
+import { AssetLimitationResponseDTO } from './dto/assetLimitationResponseDTO.model';
 import { GtFedSupplyClassRequestDTO } from './dto/gtFedSupplyClassRequestDTO.model';
 import { GtFedSupplyClassResponseListDTO } from './dto/gtFedSupplyClassResponseListDTO.model';
 import { GtFedSupplyClassResponseDTO } from './dto/gtFedSupplyClassResponseDTO.model';
@@ -574,9 +577,9 @@ import { RskListForEscRequestDTO } from './dto/rskListForEscRequestDTO.model';
 import { RskListForEscResponseDTO } from './dto/rskListForEscResponseDTO.model';
 import { SaveRskEscalationDataRequestDTO } from './dto/saveRskEscalationDataRequestDTO.model';
 import { RiPriorityDeleteRequestDTO } from './dto/riPriorityDeleteRequestDTO.model';
-import { SampleAdjustRequestDTO } from "./dto/SampleAdjustRequestDTO.model";
-import { SampleAdjustListResponseDTO } from "./dto/SampleAdjustListResponseDTO.model";
-import { SampleAdjustSetupReponseDTO } from "./dto/SampleAdjustSetupReponseDTO.model";
+import { SampleAdjustRequestDTO } from "./dto/sampleAdjustRequestDTO.model";
+import { SampleAdjustListResponseDTO } from "./dto/sampleAdjustListResponseDTO.model";
+import { SampleAdjustSetupReponseDTO } from "./dto/sampleAdjustSetupReponseDTO.model";
 import { NcVoidDataRequestDTO } from './dto/ncVoidDataRequestDTO.model';
 import { NcVoidDataResponseDTO } from './dto/ncVoidDataResponseDTO.model';
 import { NcTypeRecResponseDTO } from './dto/ncTypeRecResponseDTO.model';
@@ -690,7 +693,7 @@ import { ApqTypeListResponseDTO } from './dto/apqTypeListResponseDTO.model';
 import { ValidationAssignToDataResponseDTO } from './dto/validationAssignToDataResponseDTO.model';
 import { SaveApqEscalationDataRequestDTO } from './dto/saveApqEscalationDataRequestDTO.model';
 import { ApqListForEscResponseDTO } from './dto/apqListForEscResponseDTO.model';
-import { ApqListEscalationRequestDTO } from './dto/ApqListEscalationRequestDTO.model';
+import { ApqListEscalationRequestDTO } from './dto/apqListEscalationRequestDTO.model';
 import { SaveCaEscalationDataRequestDTO } from './dto/saveCaEscalationDataRequestDTO.model';
 import { CorrectListResponseDTO } from './dto/correctListResponseDTO.model';
 import { CaTypeRequestDTO } from './dto/caTypeRequestDTO.model';
@@ -1035,6 +1038,8 @@ import { NcSerialCreateListDTO } from './dto/ncSerialCreateListDTO.model';
 import { NcSerialClsListDTO } from './dto/ncSerialClsListDTO.model';
 import { ValidatePartNumberRequestDTO } from './dto/validatePartNumberRequestDTO.model';
 import { ValidatePartNumberResponseDTO } from './dto/validatePartNumberResponseDTO.model';
+import { ValidateCustomerPartRelationRequestDTO } from './dto/validateCustomerPartRelationRequestDTO.model';
+import { ValidateCustomerPartRelationResponseDTO } from './dto/validateCustomerPartRelationResponseDTO.model';
 import { ValidateSerialAllotmentResponseDTO } from './dto/validateSerialAllotmentResponseDTO.model';
 import { NcCaCoLetterResponseDTO } from './dto/ncCaCoLetterResponseDTO.model';
 import { NcCaCoLetterRequestDTO } from './dto/ncCaCoLetterRequestDTO.model';
@@ -1306,7 +1311,7 @@ import { RiSetupResponseDTO } from './dto/riSetupResponseDTO.model';
 import { GetDefaultCritRequestDTO } from './dto/getDefaultCritRequestDTO.model';
 import { RiGetDefaultCritResponseDTO } from './dto/riGetDefaultCritResponseDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from './dto/riUpdateDefaultCritRequestDTO.model';
-import { FactoryDispositionCommentDataResponseDTO } from './dto/FactoryDispositionCommentDataResponseDTO.model';
+import { FactoryDispositionCommentDataResponseDTO } from './dto/factoryDispositionCommentDataResponseDTO.model';
 import { FactoryDispositionCommentRelSaveRequestDTO } from './dto/factoryDispositionCommentRelSaveRequestDTO.model';
 import { FactoryDispCommentlRelDeleteRequestDTO } from './dto/factoryDispCommentlRelDeleteRequestDTO.model';
 import { SFEClockStateForMultipleStepRequestDTO } from './dto/sFEClockStateForMultipleStepRequestDTO.model';
@@ -1975,17 +1980,17 @@ import { ValidateAllRecordAssetElementDataRequestDTO } from './dto/validateAllRe
 import { CommonBooleanResponseDTO } from './dto/commonBooleanResponseDTO.model';
 import { MatAllocCureValidationForWoResponseDTO } from './dto/matAllocCureValidationForWoResponseDTO.model';
 import { GetAllOpenGroupsResponseDTO } from './dto/getAllOpenGroupsResponseDTO.model';
-import { GetEventSegmentRelPartsResponseDTO } from "./dto/getEventSegmentRelPartsResponseDTO.model";
-import { GetEventSegmentRelPartsRequestDTO } from "./dto/getEventSegmentRelPartsRequestDTO.model";
-import { GetEventSegmentRelListResponseDTO } from "./dto/getEventSegmentRelListResponseDTO.model";
-import { SaveUpdateEventSegmentRelRequestDTO } from "./dto/saveUpdateEventSegmentRelRequestDTO.model";
-import { GetEventSegmentRelListRequestDTO } from "./dto/getEventSegmentRelListRequestDTO.model";
-import { EventUpdateResponseDTO } from "./dto/eventUpdateResponseDTO.model";
-import { EventUpdateRequestDTO } from "./dto/eventUpdateRequestDTO.model";
-import { GetEventPartNumberRelListRequestDTO } from "./dto/getEventPartNumberRelListRequestDTO.model";
-import { GetEventPartNumberRelListResponseDTO } from "./dto/getEventPartNumberRelListResponseDTO.model";
-import { SaveUpdateEventPartNumberRelRequestDTO } from "./dto/saveUpdateEventPartNumberRelRequestDTO.model";
-import { EventAuditListResponseDTO } from "./dto/eventAuditListResponseDTO.model";
+import {GetEventSegmentRelPartsResponseDTO} from "./dto/getEventSegmentRelPartsResponseDTO.model";
+import {GetEventSegmentRelPartsRequestDTO} from "./dto/getEventSegmentRelPartsRequestDTO.model";
+import {GetEventSegmentRelListResponseDTO} from "./dto/getEventSegmentRelListResponseDTO.model";
+import {SaveUpdateEventSegmentRelRequestDTO} from "./dto/saveUpdateEventSegmentRelRequestDTO.model";
+import {GetEventSegmentRelListRequestDTO} from "./dto/getEventSegmentRelListRequestDTO.model";
+import {EventUpdateResponseDTO} from "./dto/eventUpdateResponseDTO.model";
+import {EventUpdateRequestDTO} from "./dto/eventUpdateRequestDTO.model";
+import {GetEventPartNumberRelListRequestDTO} from "./dto/getEventPartNumberRelListRequestDTO.model";
+import {GetEventPartNumberRelListResponseDTO} from "./dto/getEventPartNumberRelListResponseDTO.model";
+import {SaveUpdateEventPartNumberRelRequestDTO} from "./dto/saveUpdateEventPartNumberRelRequestDTO.model";
+import {EventAuditListResponseDTO} from "./dto/eventAuditListResponseDTO.model";
 import { GetGroupManagementWoListRequestDTO } from './dto/getGroupManagementWoListRequestDTO.model';
 import { GetGroupManagementWoListResponseDTO } from './dto/getGroupManagementWoListResponseDTO.model';
 import { SfeInstructinoDataForGroupManagementResponseDTO } from './dto/sfeInstructinoDataForGroupManagementResponseDTO.model';
@@ -2630,13 +2635,13 @@ import { DMViewerBUResponseDTO } from './dto/dMViewerBUResponseDTO.model';
 import { GetWarehouseItemRelationListRequestDTO } from './dto/getWarehouseItemRelationListRequestDTO.model';
 import { GetWarehouseItemRelationListResponseDTO } from './dto/getWarehouseItemRelationListResponseDTO.model';
 import { WarehouseMassUpdateRequestDTO } from './dto/warehouseMassUpdateRequestDTO.model';
-import { CreateLogEventRequestDTO } from "./dto/createLogEventRequestDTO.model";
-import { LogEventSummaryListRequestDTO } from "./dto/logEventSummaryListRequestDTO.model";
-import { LogEventSummaryListResponseDTO } from "./dto/logEventSummaryListResponseDTO.model";
-import { EventAuditAtRevisionRequestDTO } from "./dto/eventAuditAtRevisionRequestDTO.model";
-import { EventAuditAtRevisionResponseDTO } from "./dto/eventAuditAtRevisionResponseDTO.model";
-import { LogEventListRequestDTO } from "./dto/logEventListRequestDTO.model";
-import { LogEventListResponseDTO } from "./dto/logEventListResponseDTO.model";
+import {CreateLogEventRequestDTO} from "./dto/createLogEventRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "./dto/logEventSummaryListRequestDTO.model";
+import {LogEventSummaryListResponseDTO} from "./dto/logEventSummaryListResponseDTO.model";
+import {EventAuditAtRevisionRequestDTO} from "./dto/eventAuditAtRevisionRequestDTO.model";
+import {EventAuditAtRevisionResponseDTO} from "./dto/eventAuditAtRevisionResponseDTO.model";
+import {LogEventListRequestDTO} from "./dto/logEventListRequestDTO.model";
+import {LogEventListResponseDTO} from "./dto/logEventListResponseDTO.model";
 import { SupplierDashboardRequestDTO } from './dto/supplierDashboardRequestDTO.model';
 import { SupplierDashboardReponseDTO } from './dto/supplierDashboardReponseDTO.model';
 import { SFSWorkListQueryRequestDTO } from './dto/sFSWorkListQueryRequestDTO.model';
@@ -2702,10 +2707,10 @@ import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistRes
 import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
 import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
 import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
-import { TraceableIndenturedListsRequestDTO } from "./dto/traceableIndenturedListsRequestDTO.model";
-import { updateGSerialAssignRequestDTO } from "./dto/updateGSerialAssignRequestDTO.model";
-import { updateGSerialAssignResponse } from "./dto/updateGSerialAssignResponse.model";
-import { TraceableIndenturedListsResponseDTO } from "./dto/traceableIndenturedListsResponseDTO.model";
+import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedListsRequestDTO.model";
+import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
+import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
+import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 import { DuplicateSrCategoryResponseDTO } from './dto/duplicateSrCategoryResponseDTO.model';
 import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
 import { SrCategoryResponseDTO } from './dto/srCategoryResponseDTO.model';
@@ -2780,7 +2785,6 @@ import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRe
 import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
 import { GtProcessResponseDTO } from './dto/gtProcessResponseDTO.model';
 import { SaveUpdateGtProcessRequestDTO } from './dto/saveUpdateGtProcessRequestDTO.model';
-// RECONCILIATION: Import DTOs for selection validation
 import { GtProcessSelectionValidationRequestDTO } from './dto/gtProcessSelectionValidationRequestDTO.model';
 import { GtProcessSelectionValidationResponseDTO } from './dto/gtProcessSelectionValidationResponseDTO.model';
 import { GtProcessRequestDTO } from './dto/gtProcessRequestDTO.model';
@@ -2899,7 +2903,7 @@ import { IpFaiReportRequestDTO } from './dto/ipFaiReportRequestDTO.model';
 import { RiFaiReportRequestDTO } from './dto/riFaiReportRequestDTO.model';
 import { GetLinkedNCCountResponseDTO } from './dto/getLinkedNCCountResponseDTO.model';
 import { DmVendorRelValidationRequestDTO } from './dto/dmVendorRelValidationRequestDTO.model';
-import { GDmVendorRelRequestFromSmDTO } from './dto/GDmVendorRelRequestFromSmDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from './dto/gDmVendorRelRequestFromSmDTO.model';
 import { TipPopupRequestResponseDTO } from './dto/tipPopupRequestResponseDTO.model';
 import { TipPopupRequestDTO } from './dto/tipPopupRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from './dto/allCombineAttachmentRequestDTO.model';
@@ -2910,7 +2914,7 @@ import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventRespons
 import { GetSplitterSettingsRequestDTO } from './dto/getSplitterSettingsRequestDTO.model';
 import { SplitterSettingsDTO } from './dto/splitterSettingsDTO.model';
 import { SetSplitterSettingsResponseDTO } from './dto/setSplitterSettingsResponseDTO.model';
-import { TaskPlanEmailRequestDTO } from './dto/TaskPlanEmailRequestDTO.model';
+import { TaskPlanEmailRequestDTO } from './dto/taskPlanEmailRequestDTO.model';
 import { WorkInstructionListResponseDTO } from './dto/workInstructionListResponseDTO.model';
 import { WorkInstructionListRequestDTO } from './dto/workInstructionListRequestDTO.model';
 import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO.model';
@@ -4889,8 +4893,6 @@ export class AngularDataService {
         )
     }
 
-
-
     getGridLayout(user, gridName, configName) {
         if (gridName) {
             const params = {
@@ -5396,7 +5398,6 @@ export class AngularDataService {
         return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
     }
 
-
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
@@ -5412,7 +5413,6 @@ export class AngularDataService {
     getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponse>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
-
 
     loadUILayout(params: LoadLayoutRequestDTO) {
         return this.doPut<LoadLayoutResponseDTO>('uiLayout/loadLayout', params);
@@ -5687,6 +5687,11 @@ export class AngularDataService {
     lockRecord(qryParams: RecordLockingRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>('lockRecord', qryParams, true);
     }
+
+    lockRecordWithValue(qryParams: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('lockRecordWithValue', qryParams, true);
+    }
+
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
@@ -6228,7 +6233,6 @@ export class AngularDataService {
     findCommonCritForAudit(params: GetAuditCommonCriteriaListRequestDTO) {
         return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaList', params);
     }
-
 
     getAmCommonCriteriaHistory(params: AmCommonCriteriaHistRequestDTO) {
         return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaHist', params).pipe(
@@ -6853,6 +6857,11 @@ export class AngularDataService {
         return this.doPut<ValidatePartNumberResponseDTO>('validatePn', params);
     }
 
+    validateCustomerPartRelation(params: ValidateCustomerPartRelationRequestDTO) {
+        debugger
+        return this.doPut<ValidateCustomerPartRelationResponseDTO>('validateCustomerPartRelation', params);
+    }
+
     validateSerialAllotment(params: NcBaseDTO) {
         return this.doPut<ValidateSerialAllotmentResponseDTO>('nc/validateSerialAllotment', params);
     }
@@ -6982,6 +6991,10 @@ export class AngularDataService {
         } else {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
         }
+    }
+
+    recordNotify(request: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('recordNotify', request);
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -8147,8 +8160,6 @@ export class AngularDataService {
         return this.doPut<GetSampleMethodToSampleSizeListResponseDTO>('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
 
-
-
     getPartGroupToCommonCriteriaList(params: PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<PartGroupToCommonCriteriaListResponseDTO>('getPartGroupToCommonCriteriaList', params);
     }
@@ -8660,7 +8671,6 @@ export class AngularDataService {
         return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
     }
 
-
     getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
         return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
     }
@@ -8986,11 +8996,9 @@ export class AngularDataService {
         return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
-
     getSiIdentiData(params: SiIdentificationRequestDTO) {
         return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
     }
-
 
     lockAudit(params: AuditIdentificationRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
@@ -9269,7 +9277,6 @@ export class AngularDataService {
         return this.doPut<CmActionHistoryListResponseDTO>('cm/getCmActionHistoryList', params);
     }
 
-
     updateApprovalGroup(params: ApprGroupsRequestDTO) {
         return this.doPut<ResultDTO>("ac/updateApprovalGroup", params);
     }
@@ -9428,7 +9435,6 @@ export class AngularDataService {
     deleteChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
         return this.doPut<BaseDTO>('ch/deleteChTypeToCaType', params);
     }
-
 
     getChTypeToCauseCodeList(params: ChTypeToCauseCodeListRequestDTO) {
         return this.doPut<ChTypeToCauseCodeListResponseDTO>('ch/getChTypeToCauseCodeList', params);
@@ -9667,7 +9673,6 @@ export class AngularDataService {
     getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<Correct>('getCaRecord', params, hideLoadPanel);
     }
-
 
     updateSaveCaLinkedDocument(params: CaLinkedDocumentUpdateRequestDTO) {
         return this.doPut<BaseDTO>('linkedDocument/updateSaveCaLinkedDocument', params);
@@ -10221,7 +10226,6 @@ export class AngularDataService {
         return this.doPut<SfePriorityResponseDTO>("updateSaveSfePriority", params);
     }
 
-
     updateWorkOrder(params: SaveWorkOrderDataRequestDTO) {
         return this.doPut<SaveWorkOrderResponseDTO>('updateWorkOrder', params);
     }
@@ -10277,7 +10281,6 @@ export class AngularDataService {
     getSIConfig(params: SiCreateBeginRequestDTO) {
         return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
     }
-
 
     getWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
         return this.doPut<WorkOrderNotesResponseDTO>('wo/getWorkOrderNotes', params);
@@ -10478,7 +10481,6 @@ export class AngularDataService {
     getNcData(): NonconformanceDTO {
         return this.ncData;
     }
-
 
     setCurrentOperationInfo(data: ShopFloorOperationInfo): void {
         this.currentOperationInfo = data;
@@ -10865,7 +10867,6 @@ export class AngularDataService {
         return this.doPut<IpFaiDetaillistResponseDTO>('ip/findFaiRecord', params);
     }
 
-
     getIPInspectListForPartNumber(partNumber: string) {
         const params: InspectListRequestForPartNumberDTO = {
             "partNumber": partNumber
@@ -11057,7 +11058,6 @@ export class AngularDataService {
     getIntervalControl(params: GetIntervalControlRequestDTO) {
         return this.doPut<GetIntervalControlResponseDTO>('itemMaster/getIntervalControl', params);
     }
-
 
     saveUpdateIntervalControl(params: SaveUpdateIntervalControlRequestDTO) {
         return this.doPut<GetIntervalControlResponseDTO>('itemMaster/saveUpdateIntervalControl', params);
@@ -11748,7 +11748,6 @@ export class AngularDataService {
         return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
     }
 
-
     saveImCustomElementData(params: CustomDataSaveRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>("im/dataCapture/saveData", params);
     }
@@ -11884,7 +11883,6 @@ export class AngularDataService {
     getCharManagementBubbles(params: CharManagementDataRequestDTO) {
         return this.doPut<CharManagementBubblesDTO>('getCharManagementBubbles', params);
     }
-
 
     completeCharManagement(params: CharManagementSaveRequestDTO) {
         return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
@@ -12174,7 +12172,6 @@ export class AngularDataService {
         return this.doPut<RiMassReassignResponseDTO>('ri/massReassign', params);
     }
 
-
     queryRiFai(params: RiFaiRequestDTO) {
         return this.doPut<RiFaiResultDTO>('ri/queryRiFai', params);
     }
@@ -12359,7 +12356,6 @@ export class AngularDataService {
         return this.doPut<SnUpperLevelListRepsonseDTO>('tc/getTcCompletionApprovalRecords', params);
     }
 
-
     massApproveTc(params: TcMassApproveRequestDTO) {
         return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massApproveTc', params);
     }
@@ -12459,7 +12455,6 @@ export class AngularDataService {
     saveSrCategory(params: SrCategoryUpdateRequestDTO) {
         return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/update', params);
     }
-
 
     inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
         return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
@@ -13156,7 +13151,6 @@ export class AngularDataService {
         return this.doPut<QFieldDTO[]>("dashboard/getFieldsForQueryType", params);
     }
 
-
     deactivateChart(params: DashboardQueryDTO) {
         return this.doPut<boolean>("dashboard/disableChart", params);
     }
@@ -13451,7 +13445,6 @@ export class AngularDataService {
     getGWorkOrderOperationStepList(params: WoOpStepRelRequestDTO) {
         return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
     }
-
 
     saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
         return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);

@@ -39,7 +39,6 @@ export class TmCourseTemplateCourseService {
         );
     }
 
-    
     getTmSurveyFollowUpFreqList(params: SurveyFollowUpListRequestDTO) {
         return this.angularDataService.getTmSurveyFollowUpFreqList(params).pipe(
             map(response => response.body)

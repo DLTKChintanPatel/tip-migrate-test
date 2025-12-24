@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { GtLocationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
 import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
@@ -28,7 +28,6 @@ export class GtMasterStockRoomLocationService {
         return this.angularDataService.listStockRoomLocation(params);
     }
 
-
     getStockRoomLocationListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -41,8 +40,7 @@ export class GtMasterStockRoomLocationService {
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -80,8 +78,7 @@ export class GtMasterStockRoomLocationService {
                 "caption":      lang.DATE_REVISED,
                 "dataType":     'datetime',
                 "allowEditing": false,
-            },
-        ];
+            }];
         return columns;
     }
 }

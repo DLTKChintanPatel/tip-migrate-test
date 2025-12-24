@@ -1,9 +1,9 @@
-// LINT_TAG D984302FF4695927F25A568BB233B84FE81BB4213462FF1F89247DE44F4769D
 'use strict';
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
-import {GFracasIdentifier} from "../../../common/dataservice/domain/gFracasIdentifier.model";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {GFracasIdentifier} from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type FracasDomainEventTypes =
     'RECORD_CHANGED' |
@@ -12,7 +12,6 @@ export type FracasDomainEventTypes =
     'CANCEL_DATA' |
     'CREATE_DATA' |
     'DELETE_DATA';
-
 
 @Injectable({
     providedIn: 'root',

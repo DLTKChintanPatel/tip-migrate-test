@@ -4,14 +4,11 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model"
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model"
 
-
-
 @Injectable({
     providedIn: 'root'
 })
 export class BusinessUnitSetupDetailsService {
     constructor(private angularDataService: AngularDataService) {};
-
 
     getAllTimeZoneList() {
         return this.angularDataService.getAllTimeZoneList().pipe(

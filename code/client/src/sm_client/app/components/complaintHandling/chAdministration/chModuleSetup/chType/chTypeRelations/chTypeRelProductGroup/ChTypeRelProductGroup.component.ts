@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelProductGroupService } from './ChTypeRelProductGroup.service';
 import { ChTypeService } from '../../chType.service';
@@ -27,7 +28,14 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
 
 @Component({
     selector: 'ch-type-rel-product-group',
-    templateUrl: './ChTypeRelProductGroup.html'
+    templateUrl: './ChTypeRelProductGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ProductGroupFindFormComponent
+    ],    
 })
 export class ChTypeRelProductGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductGroupDTO, ChTypeDomain, ChTypeRelProductGroupService> {
@@ -54,8 +62,8 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
     }
 
     constructor(public relationService: ChTypeRelProductGroupService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelProductGroup", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelProductGroup", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -136,7 +144,7 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
             ChTypeDomain, ChTypeRelProductGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("productGroup", "allowEditing", false);
@@ -156,7 +164,7 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'productGroup') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.productGroup = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -234,7 +242,7 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
     }
 
     onProductGroupValueChanged(e: ValueChangedEvent): void {
-        $log.info('onProductGroupValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onProductGroupValueChanged: ', e);
         this.selectedRelation.productGroup = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

@@ -1,29 +1,31 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupDispCodeRelation } from './ncTypeSetupDispCodeRelation.component';
-import { ncTypeSetupDispCodeRelationState } from './ncTypeSetupDispCodeRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DispositionCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupDispCodeRelationState
-      ]
-    }),
-  ],
-  declarations: [NcTypeSetupDispCodeRelation],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DispositionCodeFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NcTypeSetupDispCodeRelation
+    ],
 })
 class NcTypeSetupDispCodeRelationModule { }
 

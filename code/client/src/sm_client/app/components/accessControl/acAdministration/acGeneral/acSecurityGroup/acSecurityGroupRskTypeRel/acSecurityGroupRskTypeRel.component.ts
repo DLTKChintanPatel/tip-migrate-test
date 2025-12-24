@@ -1,16 +1,18 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { SecGrpToRskTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToRskTypeRelSaveRequestDTO.model";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SecGrpToRskTypeRelSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToRskTypeRelSaveRequestDTO.model";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../../../../../utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import { GridComponent } from "../../../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.service";
@@ -18,6 +20,12 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
 @Component({
     selector: 'ac-security-group-rsk-type-rel',
     templateUrl: './acSecurityGroupRskTypeRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;
@@ -40,8 +48,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupRskTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupRskTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.acSecurityGroupRskTypeRelService = acSecurityGroupRskTypeRelService;
         this.secGrpToRskTypeRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
@@ -261,7 +269,6 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
             }
         };
 
-
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == "rskType") {
                 e.editorOptions.onValueChanged = function (args) {
@@ -431,7 +438,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

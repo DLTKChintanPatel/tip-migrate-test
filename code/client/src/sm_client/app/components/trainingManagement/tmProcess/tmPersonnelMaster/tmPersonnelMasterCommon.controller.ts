@@ -1,5 +1,6 @@
-import $log from 'hlog';
-import lodash from 'lodash';import BaseComponentController from '../../../baseComponent.controller';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
+import BaseComponentController from '../../../baseComponent.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
@@ -7,7 +8,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmPersonnelMasterCommonController extends BaseComponentController {
     domain: TmPersonnelMasterDomain;
@@ -16,8 +17,8 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
     isDeleteLoginIdRecords: boolean;
 
-    constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tmPersonnelMasterDomain, tipSharedService);
+    constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tmPersonnelMasterDomain, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -64,15 +65,15 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+        this.navigate(['/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist']);
     }
 
     navToQueryTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+        this.navigate(['/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist']);
     }
 
-    navToFormViewTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.personnelmaster');
+    navToFormViewTab(): Promise<boolean> {
+        return this.navigate(['/app/trainingmanagement/tmpersonnelmaster/personnelmaster']);
     }
 
     auditTrailBtnClicked() {
@@ -93,7 +94,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
                 .subscribe(data => {
-                    $log.info('saveOrUpdatePersonnelMaster: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                     if (data.message) {
                         if (data.message == "WARN_LOGIN_ID_PERSONNEL_MASTER") {
                             let warningMessage = this.getVariMessage('WARN_LOGIN_ID_PERSONNEL_MASTER');

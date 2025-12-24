@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { CmVoidDTO } from 'src/sm_client/app/common/dataservice/dto/cmVoidDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CmVoidDomainEventTypes = DomainEventTypes;
 
@@ -22,7 +22,7 @@ export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any>
     currentSelectedRecord: CmVoidDTO;
     originalGridData: (CmVoidDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,10 +42,10 @@ export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any>
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cmvoid", "FORM_VIEW");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/cmvoid", "FORM_VIEW");
         this.tabInfoList = this.tabInfoList.map(obj => {
             if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
-              return {...obj, url: 'app.cmvoid.cmvoidform'};
+              return {...obj, url: '/app/cmvoid/cmvoidformview'};
             }
           
             return obj;
@@ -62,10 +62,7 @@ export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];

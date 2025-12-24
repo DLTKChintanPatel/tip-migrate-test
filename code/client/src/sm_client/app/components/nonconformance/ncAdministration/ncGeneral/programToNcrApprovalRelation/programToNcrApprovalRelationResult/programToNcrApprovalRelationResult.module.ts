@@ -1,7 +1,13 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { programToNcrApprovalRelationResultState } from './programToNcrApprovalRelationResult.state';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ProgramToNcrApprovalRelationResult } from './programToNcrApprovalRelationResult.component';
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -10,23 +16,19 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 
-
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    LoginIdFindFormModule,
-    GridModule,
-    UIRouterModule.forChild({
-      states: [
-        programToNcrApprovalRelationResultState
-      ]
-    }),
-  ],
-  declarations: [ProgramToNcrApprovalRelationResult]
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        LoginIdFindFormModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ProgramToNcrApprovalRelationResult
+    ],
 })
 class ProgramToNcrApprovalRelationResultModule { }
 

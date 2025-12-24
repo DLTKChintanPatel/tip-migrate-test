@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipGridColumn } from "../../grid/grid.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
@@ -106,8 +106,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-3",
                         "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                         "cssStyleLabel":        {"margin-right": "15px", "padding-left": "0px", "padding-top": "10px"},
-                    },
-                ],
+                    }],
             },
             {
                 "id":                   "ncDisPop9SketchReq",
@@ -312,8 +311,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-4",
                 "cssStyleParent":       {'margin-left': '580px'}
 
-            },
-        ]
+            }]
     },
 
     getAuditGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
@@ -368,8 +366,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "format":       "MM/dd/yyyy hh:mm:ss a",
                 "caption":      lang['DATE_RECEIVED'],
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 }

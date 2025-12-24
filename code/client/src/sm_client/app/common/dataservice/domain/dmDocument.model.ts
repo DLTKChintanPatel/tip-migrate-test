@@ -1,7 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { DmDocumentToKeyword } from "./dmDocumentToKeyword.model";
 
-
 export interface DmDocument extends BaseInterface {
      dmDocumentPk?: number;
      dmsn?: number;

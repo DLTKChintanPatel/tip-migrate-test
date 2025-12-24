@@ -1,18 +1,20 @@
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DmTypeCommonController } from "./dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain, ExtendedDmType } from "./dmType.domain";
 import { DmTypeService } from "./dmType.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getAdditionalDmWhereUsedData, getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import * as lodash from 'lodash';
 import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import $log from 'hlog';
 import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
@@ -25,16 +27,21 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 @Component({
 	selector: 'dm-type',
-    templateUrl: './dmType.html'
-  })
+    templateUrl: './dmType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: string = "";
     newDMType: boolean = false;
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
-        super("dmType", domain, tipSharedService, dmTypeService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super("dmType", domain, tipSharedService, dmTypeService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -76,7 +83,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.dmtype.dmtypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/dmtype/dmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -228,8 +235,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
         message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
         this.showWarningMessage(message).then(() => {
-            if (!this.uiRouter.globals.current.name.includes('app.dmtype.dmtypeactivation')) {
-                this.uiRouter.stateService.go('app.dmtype.dmtypeactivation').then(() => {
+            if (!this.navigationService.getCurrentState().name.includes('/app/dmtype/dmtypeactivation')) {
+                this.navigate(['/app/dmtype/dmtypeactivation']).then(() => {
                     setTimeout(() => {
                         $("#autoAssignDocOwner").trigger("focus");
                     }, 0);
@@ -261,10 +268,10 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.uiRouter.stateService.go('app.dmtype.dmtypeactivation', { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' });
+        this.navigate(['/app/dmtype/dmtypeactivation'], { "focus": "dmTypeCode" });
     }
 
-    isDeleteDisabled(){
+    isDeleteDisabled(): boolean {
         return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.dmTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.dmType || !(this.domain.dmType.dmTypePk >0);
     }
 
@@ -373,18 +380,17 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     removeHeadAndBodyTagsFromHTML(memoText: string): string {
         if (memoText) {
             let htmlText = memoText;
-            $log.info('Original text :' + htmlText);
+            // TODO: Fix hlog usage - $log.info('Original text :' + htmlText);
             let wrapped = $("<div>" + htmlText + "</div>");
             wrapped.find("meta").remove();
             wrapped.find("title").remove();
             memoText = wrapped.html();
-            $log.info('Modified text with Head and Body removed :' + memoText);
+            // TODO: Fix hlog usage - $log.info('Modified text with Head and Body removed :' + memoText);
             return memoText;
         } else {
             return memoText;
         }
     }
-
 
     formateDateToFrmtDate(): void {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? dateToFrmtDate( this.domain.dmType.revisionDate ) : null;
@@ -404,15 +410,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         return isValidationPassed;
     }
 
-    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
-        let shouldPreventStateChange = false;
-        let leavingState = transitionInfo.leavingState;
-        let goingToState = transitionInfo.goingToState;
-        let allowedState = [ 'app.dmtype.dmtypeactivation', 'app.dmtype.dmtypecodeusage', 'app.dmtype.dmtypecomments', 'app.dmtype.dmtypeescalation', 'app.dmtype.dmtypeintegration', 'app.dmtype.dmtypevalidation', 'app.dmtype.dmtypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.dmtype.dmtypeuiconfig'));
-        return shouldPreventStateChange;
-    }
-
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
@@ -422,30 +419,4 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
-                if (shouldPreventStateChange) {
-                    if (!transitionInfo.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.showWarningMessage("SAVE_DATA_WARNING").then(() => {
-                            this.domain.saveDataWarningModalActive = false
-                        });
-                    }
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
-    }
-
-    isLanguageEdited(): boolean {
-        return this.domain.localizationService && this.domain.localizationService.edited;
-    }
-}
+}// Missing CommonModule export

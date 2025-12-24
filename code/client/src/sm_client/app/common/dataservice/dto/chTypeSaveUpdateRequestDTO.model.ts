@@ -1,5 +1,5 @@
 import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
-import { ChType } from '../domain/chType.model';
+import { ChType } from '../domain/ChType.model';
 export interface ChTypeSaveUpdateRequestDTO extends BaseRequestDTO {
     chType?: ChType;
     histReactivate?: boolean;

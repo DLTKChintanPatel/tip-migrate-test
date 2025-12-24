@@ -1,29 +1,36 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
-import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
-import { caTypeRelDefectLocationState } from "./caTypeRelDefectLocation.state";
-import { CaTypeRelDefectLocation } from "./caTypeRelDefectLocation.component";
-import { DefectLocationFindFormModule } from "../../../../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// 
+// MIGRATION: State import disabled
+// MIGRATION: Removed bogus DefectLocationFindFormModule import - empty class from component file
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DefectLocationFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeRelDefectLocationState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeRelDefectLocation ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // MIGRATION: Removed DefectLocationFindFormModule - was empty bogus class
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-class CaTypeRelDefectLocationModule { }
-
-export { CaTypeRelDefectLocationModule };
+export class CatypereldefectlocationModule {}

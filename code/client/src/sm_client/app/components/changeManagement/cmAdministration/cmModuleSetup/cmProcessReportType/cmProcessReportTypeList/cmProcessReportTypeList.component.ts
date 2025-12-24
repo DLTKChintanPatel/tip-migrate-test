@@ -1,32 +1,40 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmProcessReportTypeListService } from './cmProcessReportTypeList.service';
 import {CmProcessReportTypeDomain} from '../cmProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
-import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
-import lodash from "lodash";
+import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'cm-process-report-type-list',
-	templateUrl: './cmProcessReportTypeList.html'
+	templateUrl: './cmProcessReportTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
   })
 export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeListService: CmProcessReportTypeListService;
     domain: CmProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -38,14 +46,14 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
 
     constructor(cmProcessReportTypeListService: CmProcessReportTypeListService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmProcessReportTypeList", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmProcessReportTypeList", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.cmProcessReportTypeListService = cmProcessReportTypeListService;
         this.angularDataService = angularDataService;
         this.domain = cmProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
     
@@ -118,7 +126,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
         gridConfig.wordWrapEnabled = true
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.cmProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -134,7 +142,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

@@ -1,12 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SourceCodeListService } from './sourceCodeList.service';
 import {SourceCodeDomain, SourceCodeDomainEventTypes} from '../sourceCode.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -14,11 +13,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-
 @Component({
 	selector: 'source-code-list',
-	templateUrl: './sourceCodeList.html'
-  })
+	templateUrl: './sourceCodeList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class SourceCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sourceCodeListService: SourceCodeListService;
     domain: SourceCodeDomain;
@@ -29,8 +31,8 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
 
     constructor(sourceCodeListService: SourceCodeListService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeList", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sourceCodeList", angularDataService, navigationService, sourceCodeDomain, tipSharedService, router);
 
         this.sourceCodeListService = sourceCodeListService;
 

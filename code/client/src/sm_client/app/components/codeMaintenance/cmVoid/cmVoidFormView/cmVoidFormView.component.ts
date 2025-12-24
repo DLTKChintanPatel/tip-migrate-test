@@ -1,34 +1,44 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CmVoidFormViewService } from './cmVoidFormView.service';
 import { CmVoidDomain } from '../cmVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'cm-void-form-view',
-    templateUrl: './cmVoidFormView.html'
+    templateUrl: './cmVoidFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    TipQaUiComponent,
+    TipAttachmentBarComponent,
+    DxHtmlEditorModule
+  ]
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidFormViewService: CmVoidFormViewService;
     angularDataService: AngularDataService;
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCmVoidRecord: any;
     vari: any[];
     readOnly: boolean;
@@ -40,10 +50,8 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     query: any;
-    constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService,
-        cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidFormView", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
+    constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("cmVoidFormView", angularDataService, navigationService, cmVoidDomain, tipSharedService, router);
 
         this.cmVoidFormViewService = cmVoidFormViewService;
         this.domain = cmVoidDomain;
@@ -66,13 +74,12 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         super.onDestroy();
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -93,9 +100,8 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
-
     initializeUi() {
-        $log.info("initializeUi domain", this.domain);
+        // TODO: Fix hlog usage - $log.info("initializeUi domain", this.domain);
         this.changeSelectedRow();
         this.setMemoAndAttachment();
         this.defaultUiFields();
@@ -366,11 +372,11 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.cmvoid.' + pageName;
+        let pagePath = '/app/cmvoid/' + pageName;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigateWithReload(pagePath,  { ...params, "reload": pagePath });
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.navigateWithReload(pagePath,  params);
         }
     }
 

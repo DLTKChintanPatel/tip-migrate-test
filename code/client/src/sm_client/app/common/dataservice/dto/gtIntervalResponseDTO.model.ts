@@ -1,6 +1,5 @@
 import {BaseDTO} from "./baseDTO.model";
 
-
 export interface GtIntervalResponseDTO extends BaseDTO {
     gtIntervalPk?: number;
     intervalType?: string;

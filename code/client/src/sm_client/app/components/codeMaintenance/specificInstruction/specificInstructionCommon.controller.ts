@@ -1,5 +1,6 @@
-import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { Router } from '@angular/router';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from "../../baseComponent.controller";
 import { SpecificInstructionDomain } from "./specificInstruction.domain";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
@@ -29,20 +30,19 @@ export class SpecificInstructionCommonController extends BaseComponentController
     operationStepsGridConfig: any;
     specificInstructionListService: SpecificInstructionListService;
     mapSource: DataSource;
-    
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super(name, angularDataService, uiRouter, specificInstructionDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router){
+        super(name, angularDataService, navigationService, specificInstructionDomain, tipSharedService, router);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.specificInstructionListService = specificInstructionListService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
         if(this.isFromMfgPlan) {
-            this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
+            this.operationStepsGridConfig = this.getOperationStepsGridConfig();
         }
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
@@ -56,11 +56,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.initStateForManufacturingPlan();
     }
 
-    
-
     isInMfgPlanSpecificInstruction() {
         let currentUrl = this.tipSharedService.stateInfoService.stateInfo.currentState;
-        return !(currentUrl.includes('app.codemaintenance.specificinstruction'));
+        return !(currentUrl.includes('/app/codemaintenance/specificinstruction'));
     }
 
     setCurrentOpFilter(flag) {
@@ -122,7 +120,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);              
+                this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);
                 if(fromTabName === "List") {
                     this.mapSource = new DataSource({
                         "store":    this.domain.specificInstructionGridData.slice(),
@@ -146,12 +144,12 @@ export class SpecificInstructionCommonController extends BaseComponentController
                     this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
                 }, 300);
             }
-        }, 300);   
+        }, 300);
     }
-    
+
     setDataFieldsofDetailstab(self: any) {
         self.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-        self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null; 
+        self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null;
         if(!isNullOrUndefined(self.specificInstructionAttachmentSettings)) {
             self.specificInstructionAttachmentSettings.attachmentGrp  = self.specificInstructionRecord.attachmentGrp? self.specificInstructionRecord.attachmentGrp : 0;
         }
@@ -229,7 +227,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             "mode": 'standard',
             "showScrollbar": 'always'
         }
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -273,7 +271,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     broadCastToRefreshSpecList() {
         this.domain.goToFormViewWithSingleInst = true;
         this.setCurrentOpFilter(true);
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
     }
 
     initStateForManufacturingPlan() {
@@ -285,9 +283,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "planRevision":   false
             };
 
-            this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
-            this.urlNavigateToList = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist";
-            this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
+            this.urlNavigateToQuery = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionquery";
+            this.urlNavigateToList = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist";
+            this.urlNavigateToDetails = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails";
         } else {
             this.domain.hideField = {
                 "planNumber":     true,
@@ -296,9 +294,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "planRevision":   true
             };
 
-            this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
-            this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
-            this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
+            this.urlNavigateToQuery = "/app/codemaintenance/specificinstruction/specificinstructionquery";
+            this.urlNavigateToList = "/app/codemaintenance/specificinstruction/specificinstructionlist";
+            this.urlNavigateToDetails = "/app/codemaintenance/specificinstruction/specificinstructiondetails";
         }
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
     }
@@ -351,7 +349,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     checkGoingToStateToSaveModifiedData (transitionInfo) {
         let goingToState = transitionInfo.goingToState;
-        if ( goingToState == "app.codemaintenance.specificinstruction.specificinstructiondetails" ) {
+        if ( goingToState == "/app/codemaintenance/specificinstruction/specificinstructiondetails" ) {
             return false;
         }
         return true;
@@ -439,4 +437,4 @@ export class SpecificInstructionCommonController extends BaseComponentController
     viewOnlyCheckForMfgPlan(): boolean {
         return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
     }
-}   
+}

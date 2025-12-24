@@ -1,43 +1,47 @@
-// LINT_TAG 55D64DD3012C4C04D007548D159EFE616909F9B52120E3866C086F0425C66629
 'use strict';
-import { GetContractRequestDTO } from '../../../../common/dataservice/dto/getContractRequestDTO.model';
+
 import { ProjectQueryService } from './projectQuery.service';
-import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ProjectCommonController } from '../projectCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from '../project.domain'
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import $log from 'hlog';
-import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'project-query',
-	templateUrl: './projectQuery.html'
-  })
+	templateUrl: './projectQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
+})
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, 
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
+    navigationService: NavigationService;
+    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+            super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService, router);
             this.projectQueryService = projectQueryService;
             this.angularDataService = angularDataService;
             this.domain = projectDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
     }
 
     clearQuery() {
-        $log.info('clearQuery');
         this.domain.active = true;
         this.domain.queryData = {
             "contractType":  "",
@@ -54,9 +58,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
         super.onDestroy();
     }
 
-
     queryData() {
-        $log.info('queryData');
         let params = {
             "project":         this.domain.queryData.project,
             "projectDesc":     this.domain.queryData.projectDesc,
@@ -71,7 +73,6 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
         };
         this.projectQueryService.getProjectList(params)
             .subscribe(data => {
-                $log.info('projectList: ', data);
                 if (data.message && data.messageType != "INFO") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
@@ -93,10 +94,11 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.uiRouter.stateService.go('app.codemaintenance.project.projectlist');
+                    this.navigate(['/app/codemaintenance/project/projectlist']);
                 }
             });
     }
+
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }

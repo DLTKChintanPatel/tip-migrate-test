@@ -1,8 +1,10 @@
-// LINT_TAG 6199E95BA05F83CC1E867D0A75EE71347C09267A8504197F9BB97AAAF5EF96EC
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqEscalationService } from './apqEscalation.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -12,7 +14,13 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 
 @Component({
 	selector: 'apq-escalation',
-	templateUrl: './apqEscalation.html'
+	templateUrl: './apqEscalation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NotificationTemplateFindFormComponent
+    ]    
   })
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;
@@ -23,8 +31,8 @@ export class ApqEscalation extends ApqTypeCommonController implements OnInit, On
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
     constructor(apqEscalationService: ApqEscalationService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalation", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqEscalation", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.apqEscalationService = apqEscalationService;
         this.domain = apqTypeDomain;
     }
@@ -49,4 +57,4 @@ export class ApqEscalation extends ApqTypeCommonController implements OnInit, On
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

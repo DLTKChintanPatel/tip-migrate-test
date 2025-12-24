@@ -1,29 +1,41 @@
 // LINT_TAG 7735B2C67431CB657AC41EC30947FC48894BDF1AD270460A8A14D1DCA5AEA353
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
 import { AssetInventoryListService } from './assetInventoryList.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {AssetInventoryDomain} from '../assetInventory.domain';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { AssetInventoryResponseDTO } from '../../../../common/dataservice/dto/assetInventoryResponseDTO.model';
+import { AssetInventoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryResponseDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
+import { AssetInventoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
 import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryDTO.model';
 
 @Component({
 	selector: 'asset-inventory-list',
-	templateUrl: './assetInventoryList.html'
+	templateUrl: './assetInventoryList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -38,23 +50,22 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     gridData: AssetInventoryResponseDTO[];
     gridConfig: TipGridConfig<AssetInventoryResponseDTO>;
     gridHelper: GridHelper;
-    applyToolList: any[];    
+    applyToolList: any[];
     dateOfInventory: Date;
     dateofAuthorizing: Date;
     assetDocumentNumber: string;
     goingToStateWithoutSaving: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    
-    constructor(assetInventoryListService: AssetInventoryListService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetInventoryList", angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
+
+    constructor(assetInventoryListService: AssetInventoryListService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetInventoryList", angularDataService, navigationService, assetInventoryDomain, tipSharedService, router);
         this.assetInventoryListService = assetInventoryListService;
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         if (this.domain.queryData.toolOptions === "E") {
             this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-E";
             this.genericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GENERIC_NAME + "-E";
@@ -142,8 +153,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     cancelChanges() {
         this.domain.newRecord = false;
-        this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {},
-                     {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
     }
 
     removeNewRow() {
@@ -377,7 +387,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     getListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<AssetInventoryResponseDTO>(this.gridListContainer);
-        gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.queryData.toolOptions);        
+        gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.queryData.toolOptions);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !this.domain.viewOnly
@@ -463,8 +473,8 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                     col.lookup = {
                         "dataSource": [
                             { "key": 'T', "value": 'T' },
-                            { "key": 'F', "value": 'F' },
-                        ],
+                            { "key": 'F', "value": 'F' }
+    ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
@@ -488,14 +498,14 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;
-                                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                    this.navigate([this.goingToStateWithoutSaving], {});
                                 }
                             });
                         return false;
                     }
                 }
                 super.cleanup();
-            default: super.cleanup(eventType);    
+            default: super.cleanup(eventType);
         }
         return true;
     }

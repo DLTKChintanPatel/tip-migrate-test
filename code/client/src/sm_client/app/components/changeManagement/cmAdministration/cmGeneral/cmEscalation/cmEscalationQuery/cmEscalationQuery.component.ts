@@ -1,38 +1,48 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmEscalationQueryService } from './cmEscalationQuery.service';
 import {CmEscalationDomain} from '../cmEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
-import { CmType } from './../../../../../../common/dataservice/domain/cmType.model';
+import * as lodash from 'lodash';
+import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'cm-escalation-query',
-	templateUrl: './cmEscalationQuery.html'
-  })
+	templateUrl: './cmEscalationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipDateFieldComponent
+    ]
+})
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
     domain: CmEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, 
-        cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationQuery", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
+    constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmEscalationQuery", angularDataService, navigationService, cmEscalationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = cmEscalationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }
@@ -57,9 +67,9 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
             };
             this.cmEscalationQueryService.getCmTypeListforCurrentBu(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.domain.cmTypeList = data.cmTypeList ? data.cmTypeList : [];
                     }
@@ -73,7 +83,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "selectedCMType":      this.domain.queryData.cmType ? this.domain.queryData.cmType : null,
             "cmNumber":            this.domain.queryData.cmNumber ? this.domain.queryData.cmNumber : null,
@@ -84,7 +94,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
         };
         this.cmEscalationQueryService.getCmListForEscCm(params)
             .subscribe( data => {
-                $log.info( 'cmEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'cmEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -3,32 +3,40 @@ import { IpSkipLotDomain } from './ipSkipLot.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpSkipLotService } from './ipSkipLot.service';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
-import lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import * as lodash from 'lodash';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ip-skip-lot',
-    templateUrl: './ipSkipLot.html'
+    templateUrl: './ipSkipLot.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;
     vari: any[];
     scope: any;
-    $state: any;
     ipSkipLotPk: any;
     businessUnit: string;
     messageDialogBoxService: MessageDialogBoxService;
     prevState: string;
 
-    constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {
-        super("ipSkipLot", ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService, protected router: Router) {
+        super("ipSkipLot", ipSkipLotDomain, tipSharedService, router);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;
@@ -43,7 +51,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
             this.domain.isScreenReadOnly = true;
         }
 
-        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
+        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('/app/ipskiplot')) {
             this.getIpGlobalSetupParam();
         }
     }

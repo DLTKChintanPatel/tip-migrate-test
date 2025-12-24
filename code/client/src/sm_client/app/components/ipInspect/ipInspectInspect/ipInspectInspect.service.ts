@@ -1,33 +1,33 @@
 'use strict';
 import { Injectable } from "@angular/core";
-import {IpFaiDetaillistRequestDTO} from "../../../common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
+import {IpFaiDetaillistRequestDTO} from "src/sm_client/app/common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
 import {map} from "rxjs/operators";
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {AttachmentRequestDTO} from "../../../common/dataservice/dto/attachmentRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {InsertCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/insertCommonCriteriaRequestDTO.model";
-import {DeleteInspectionRowRequestDTO} from "../../../common/dataservice/dto/deleteInspectionRowRequestDTO.model";
-import {ActionCodeListRequestDTO} from "../../../common/dataservice/dto/actionCodeListRequestDTO.model";
-import {FindingCodeListRequestDTO} from "../../../common/dataservice/dto/findingCodeListRequestDTO.model";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {AttachmentRequestDTO} from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {InsertCommonCriteriaRequestDTO} from "src/sm_client/app/common/dataservice/dto/insertCommonCriteriaRequestDTO.model";
+import {DeleteInspectionRowRequestDTO} from "src/sm_client/app/common/dataservice/dto/deleteInspectionRowRequestDTO.model";
+import {ActionCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model";
+import {FindingCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
-import {IpToolUsageDTO} from "../../../common/dataservice/dto/ipToolUsageDTO.model";
-import {SaveInspectionRowRequestDTO} from "../../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
-import {SingleCommonCriteriaLookupRequestDTO} from "../../../common/dataservice/dto/singleCommonCriteriaLookupRequestDTO.model";
-import {AddCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/addCommonCriteriaRequestDTO.model";
-import {FindFormIpCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
-import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
-import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/dto/saveIpNumCustDataCalcHistRequestDTO.model";
-import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
-import lodash from "lodash";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {IpToolUsageDTO} from "src/sm_client/app/common/dataservice/dto/ipToolUsageDTO.model";
+import {SaveInspectionRowRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model";
+import {SingleCommonCriteriaLookupRequestDTO} from "src/sm_client/app/common/dataservice/dto/singleCommonCriteriaLookupRequestDTO.model";
+import {AddCommonCriteriaRequestDTO} from "src/sm_client/app/common/dataservice/dto/addCommonCriteriaRequestDTO.model";
+import {FindFormIpCommonCriteriaRequestDTO} from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataRequestDTO} from "src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
+import {SaveIpNumCustDataCalcHistRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveIpNumCustDataCalcHistRequestDTO.model";
+import {IpBlankCritRequestDTO} from "src/sm_client/app/common/dataservice/dto/ipBlankCritRequestDTO.model";
+import * as lodash from 'lodash';
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export  class IpInspectInspectService {
     constructor ( public angularDataService: AngularDataService) {}
-
-
 
     getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
         return this.angularDataService.getIpFaiDetailList(params).pipe(
@@ -35,15 +35,11 @@ export  class IpInspectInspectService {
         );
     }
 
-
-
     getIpMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoText(params).pipe(
             map(response => response.body)
         );
     }
-
-
 
     getAttachment(params: AttachmentRequestDTO) {
         return this.angularDataService.getAttachment(params).pipe(
@@ -51,15 +47,11 @@ export  class IpInspectInspectService {
         );
     }
 
-
-
     getMemoHistText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoHistText(params).pipe(
             map(response => response.body)
         );
     }
-
-
 
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.angularDataService.ipDeleteCriteria(params).pipe(
@@ -67,23 +59,17 @@ export  class IpInspectInspectService {
         );
     }
 
-
-
-
     listActionCodes(params: ActionCodeListRequestDTO) {
         return this.angularDataService.listActionCodes(params).pipe(
             map(response => response.body)
         );
     }
 
-
     listFindingCodes(params: FindingCodeListRequestDTO) {
         return this.angularDataService.getFindingCodeList(params).pipe(
             map(response => response.body)
         );
     }
-
-
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
         let validation: any = {};
@@ -146,7 +132,6 @@ export  class IpInspectInspectService {
             map(response => response.body)
         );
     }
-
 
     deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
@@ -382,8 +367,7 @@ export  class IpInspectInspectService {
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
                 "caption":   lang["CUSTOMER_OVERSIGHT_REQUIRED"]
-            },
-        ];
+            }];
       return columns;
     }
 
@@ -624,7 +608,7 @@ export  class IpInspectInspectService {
                 },
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
-                    if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countResultRows(options.data.pk) == 1 && options.data.failQty > 0) 
+                    if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countResultRows(options.data.pk) == 1 && options.data.failQty > 0)
                         || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                         container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
@@ -853,7 +837,7 @@ export  class IpInspectInspectService {
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
-                        container[0].innerText = isNullOrUndefined(options.data.stddev) ? 
+                        container[0].innerText = isNullOrUndefined(options.data.stddev) ?
                                                     options.data.stddev : options.data.stddev.toFixed(6);
                     } else {
                         container[0].innerText = '';
@@ -912,7 +896,7 @@ export  class IpInspectInspectService {
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
-                        container[0].innerText = isNullOrUndefined(options.data.mean) ? 
+                        container[0].innerText = isNullOrUndefined(options.data.mean) ?
                                                     options.data.mean : options.data.mean.toFixed(6);
                     } else {
                         container[0].innerText = '';
@@ -930,7 +914,6 @@ export  class IpInspectInspectService {
 
         return columns;
     }
-
 
     ipInspectionSave(request: SaveInspectionRowRequestDTO) {
         return this.angularDataService.ipInspectionSave(request).pipe(

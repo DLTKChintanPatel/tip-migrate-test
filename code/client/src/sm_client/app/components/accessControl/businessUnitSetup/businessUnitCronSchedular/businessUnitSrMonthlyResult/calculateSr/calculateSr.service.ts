@@ -5,7 +5,6 @@ import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })

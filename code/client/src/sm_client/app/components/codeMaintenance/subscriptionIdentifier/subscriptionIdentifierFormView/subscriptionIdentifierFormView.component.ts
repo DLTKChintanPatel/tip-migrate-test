@@ -1,8 +1,10 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
@@ -12,17 +14,25 @@ import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
 import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
 import { SubscriptionIdentifierFormViewService } from './subscriptionIdentifierFormView.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'subscription-identifier-form-view',
-    templateUrl: './subscriptionIdentifierFormView.html'
-  })
+    templateUrl: './subscriptionIdentifierFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;
     dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     subscriptionIdentifierMRUValues: any;
     record: GSubscriptionIdent;
     newRecord: GSubscriptionIdent;
@@ -30,13 +40,13 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     tipDefault: boolean;
 
     constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierFormView', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('subscriptionIdentifierFormView', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService, router);
         this.subscriptionIdentifierFormViewService = subscriptionIdentifierFormViewService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.newRecord) {
             this.createNewRecord();
@@ -169,11 +179,11 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -187,4 +197,4 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
         }
         return true;
     }
-}
+}// Missing CommonModule export

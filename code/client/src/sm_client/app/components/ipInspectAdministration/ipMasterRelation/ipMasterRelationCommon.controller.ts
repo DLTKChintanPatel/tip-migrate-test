@@ -1,16 +1,15 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
+import { Router } from '@angular/router';
 import { ExtendedIpMaster, IpMasterRelationDomain } from './ipMasterRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
-import lodash from 'lodash';
-import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import * as lodash from 'lodash';
+import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 
 export class IpMasterRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -19,8 +18,8 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     partNumberMRUValues: any;
     partNumberDisabled: any;
 
-    constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);
+    constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ipMasterRelationDomain, tipSharedService, router);
         this.ipMasterRelationService = ipMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipMasterRelationDomain;
@@ -41,7 +40,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         if (this.objectIsEmpty(this.domain.ipPwAdmin)) {
             return this.ipMasterRelationService.getIPPwAdmin()
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -64,7 +63,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     }
 
     saveDataToDb (isDeleting: boolean, isReactivating: boolean) {
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk >= 0) {
             let params : IpSampLevelSaveUpdateRequestDTO = {
                 "ipMaster":       this.domain.currentSelectedRecord,
@@ -74,7 +73,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
             };
 
             this.ipMasterRelationService.deleteOrReactiveIpMasterRecord( params ).subscribe( data => {
-                $log.info( "saveDataToDb result: ", data );
+                // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } 

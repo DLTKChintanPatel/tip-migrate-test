@@ -1,40 +1,44 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { GtType }  from './gtType.component';
-import { gtTypeState } from './gtType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GtTypeActivationModule } from "./gtTypeActivation/gtTypeActivation.module";
-import { GtTypeCommentsModule } from "./gtTypeComments/gtTypeComments.module";
-import { GtTypeEscalationModule } from "./gtTypeEscalation/gtTypeEscalation.module";
+import { GttypecommentsModule } from "./gtTypeComments/gtTypeComments.module";
+import { GttypeescalationModule } from "./gtTypeEscalation/gtTypeEscalation.module";
 import { GtTypeHistoryModule } from "./gtTypeHistory/gtTypeHistory.module";
-import { GtTypeIntegrationModule } from "./gtTypeIntegration/gtTypeIntegration.module";
-import { GtTypeListModule } from "./gtTypeList/gtTypeList.module";
-import { GtTypeValidationModule } from "./gtTypeValidation/gtTypeValidation.module";
-import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.module";
+import { GttypeintegrationModule } from "./gtTypeIntegration/gtTypeIntegration.module";
+import { GttypelistModule } from "./gtTypeList/gtTypeList.module";
+import { GttypevalidationModule } from "./gtTypeValidation/gtTypeValidation.module";
+import { GttypecalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.module";
 import { GtTypeUiConfigModule } from "./gtTypeUiConfig/gtTypeUiConfig.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        gtTypeState
-      ]
-    }),
-    GtTypeValidationModule,
-    GtTypeListModule,
-    GtTypeIntegrationModule,
-    GtTypeHistoryModule,
-    GtTypeEscalationModule,
-    GtTypeCommentsModule,
-    GtTypeActivationModule,
-    GtTypeCalibrationModule,
-    GtTypeUiConfigModule
-  ],
-  declarations: [ GtType ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GttypevalidationModule,
+        GttypelistModule,
+        GttypeintegrationModule,
+        GtTypeHistoryModule,
+        GttypeescalationModule,
+        GttypecommentsModule,
+        GtTypeActivationModule,
+        GttypecalibrationModule,
+        GtTypeUiConfigModule,
+        GtType
+    ],
+    exports: [GtType]
 })
 class GtTypeModule { }
 

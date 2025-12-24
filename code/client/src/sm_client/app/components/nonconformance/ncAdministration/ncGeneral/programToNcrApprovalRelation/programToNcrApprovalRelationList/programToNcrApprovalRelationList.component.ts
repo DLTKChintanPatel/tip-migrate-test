@@ -1,8 +1,8 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { ProgramToNcrApprovalRelationListService } from './programToNcrApprovalRelationList.service';
 import {ProgramToNcrApprovalRelationDomain, ProgramToNcrApprovalRelationDomainEventTypes} from '../programToNcrApprovalRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -12,11 +12,16 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProgramDataDTO.model';
-
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'program-to-ncr-approval-relation-list',
-	templateUrl: './programToNcrApprovalRelationList.html'
-  })
+	templateUrl: './programToNcrApprovalRelationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProgramToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToNcrApprovalRelationListService: ProgramToNcrApprovalRelationListService;
     domain: ProgramToNcrApprovalRelationDomain;
@@ -26,8 +31,8 @@ export class ProgramToNcrApprovalRelationList extends BaseComponentController im
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(programToNcrApprovalRelationListService: ProgramToNcrApprovalRelationListService, 
-            programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("programToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
+            programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("programToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.navigationService, programToNcrApprovalRelationDomain, tipSharedService, router);
 
         this.programToNcrApprovalRelationListService = programToNcrApprovalRelationListService;
 

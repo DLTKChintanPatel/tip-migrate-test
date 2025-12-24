@@ -1,6 +1,6 @@
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-
-import { UIRouter } from "@uirouter/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { PartGroupDomain } from "./partGroup.domain";
@@ -8,15 +8,15 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class PartGroupCommonController extends BaseComponentController {
     domain: PartGroupDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, partGroupDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, partGroupDomain, tipSharedService, router);
         this.domain = partGroupDomain;
     }
 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigate([tab.url]);
         }
     }
 }

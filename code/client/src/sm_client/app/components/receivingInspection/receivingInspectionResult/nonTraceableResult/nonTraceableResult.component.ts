@@ -1,9 +1,12 @@
-// LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
 import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -12,12 +15,12 @@ import { RiParametersDomain } from '../../../riAdministration/riParameters/riPar
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataSource from 'devextreme/data/data_source';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
 import Query from "devextreme/data/query";
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveRiSubTierAssociationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model';
@@ -26,29 +29,55 @@ import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
-import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { MemoTextFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
+    selector: 'non-traceable-result',
     templateUrl: './nonTraceableResult.html',
-    selector: 'non-traceable-result'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        LocationFindFormComponent,
+        OperationFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent,
+        SpcPastResultsDetailsStandaloneComponent,
+        TipInfoDrilldownComponent,
+        TipLinkedNcCreationPromptComponent,
+        MemoTextFindFormComponent,
+        TipUiSortableComponent,
+        TipQaUiLabelComponent,
+        TipAdminUiDrawerComponent,
+        TipValidationTypeInfoComponent,
+        RiNcHistory,
+        RiLabel
+    ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     previousState: string;
@@ -142,12 +171,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    
+
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
     @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
-    
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -157,13 +186,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
         this.riNcHistoryModal.componentSetter(element);
     }
-    
-    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
-        public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
-        public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
+
+    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
+        super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.name = 'nonTraceableResultRI';
         this.domain.updateRiSetup = this.updateRINonTraceResult.bind(this);
     }
@@ -177,7 +204,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.RINonTraceableResultGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         let self = this;
         this.selectBOMPartRevContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
-        
+
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};
         }
@@ -195,7 +222,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.initUISortingOptions = this.initNonTraceableResultUISortingOptions.bind(this);
         this.fieldReadOnly = !this.isEditAllowedBasedOnInspectionOrigin();
         this.isConfigurationCreatedForCurrentRecord();
-        
+
         this.getSnSetup().then(() => {
             this.canCreateConfig = this.canCreateConfiguration();
         });
@@ -205,7 +232,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
         }
-        
+
         this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             if (saved) {
@@ -233,12 +260,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, 'ADD_RI_DATA_SEGMENT', () => {
             this.updateRINonTraceResult(this);
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.isConfigurationCreatedForCurrentRecord();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.loadNonTraceableResultGridData();
             this.loadData();
         });
@@ -246,19 +273,19 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     ngAfterViewInit(): void {
         this.getRIResultAttachmentSettings();
-        this.RINonTraceableResultGridHelper = new GridHelper(this.angularDataService, this.RINonTraceableResultGridContainer, 
+        this.RINonTraceableResultGridHelper = new GridHelper(this.angularDataService, this.RINonTraceableResultGridContainer,
             this.RINonTraceableResultGenericName, this.RINonTraceableResultGrid.getGridInstance());
-        
-        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, 
+
+        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer,
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
-        
-        if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
-        && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+
+        if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().ncsn > 0
+        && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadNonTraceableResultGridData();
                 this.loadData();
             });
-        } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+        } else if(this.tipSharedService.navigationService.getCurrentParams().reload) {
             this.loadNonTraceableResultGridData();
             this.loadData();
         } else if(!objectIsEmpty(this.domain.currentSelectedRI)) {
@@ -272,7 +299,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.setEditorConfigForScopeFai();
         this.bomPartRevGridConfig = this.getBomPartRevisionGrid(this.vari[0]);
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
-        
+
         this.RiResultControllerFunctionalities();
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration')) {
@@ -280,9 +307,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
         }
 
-        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
-            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")
+            && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
             this.openRiNcHistoryModal();
         }
     }
@@ -307,7 +334,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        
+
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -409,7 +436,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 }
             }
         };
-        
+
         gridConfig.stateStoring = this.RINonTraceableResultGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.RINonTraceableResultGridHelper.getToolBarConfig(gridConfig.columns);
 
@@ -418,7 +445,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.uiRouter.stateService.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.uiRouter.globals.current.name  });
+                        this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState().name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
@@ -436,7 +463,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (row.ncnumber) {
             let ncsn = getSnFromNumber(row.ncnumber);
             if (ncsn) {
-                this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.uiRouter.globals.current.name });
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
             }
         }
     }
@@ -503,8 +530,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":      "lotQty",
             "helpdoc_key":    "INSPECTED"
-        },
-        ];
+        }
+    ];
         this.quantityView = [ {
             "id":             "qtyOpen",
             "elementType":    "number",
@@ -712,8 +739,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "bindValue":      "qtyStocked",
             "defaultValue":   0,
             "helpdoc_key":    "QUANTITY_STOCKED"
-        },
-        ];
+        }
+    ];
         this.criticalView = [ {
             "id":                "dateInsp",
             "elementType":       "date",
@@ -789,8 +816,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),
             "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
-        },
-        ];
+        }
+    ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             [ ...this.inspectedQuantityView, ...this.quantityView, ...this.criticalView ].forEach(element => {
                 if (element) {
@@ -1049,7 +1076,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        
+
         setHtmlConfigToComponent(this.lotResultEditor, editorConfig);
     }
 
@@ -1228,12 +1255,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "snSetup":        this.snSetup,
                         "snPwadmin":      this.snPwadmin,
                         "accessType":     "E",
-                        "stateToReturn":  "app.receivinginspection.nontraceableresult"
+                        "stateToReturn":  "/app/receivinginspection/nontraceableresult"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
                     } else {
-                        this.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail', params );
+                        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
                     }
                 } else {
                     this.createTc();
@@ -1320,7 +1347,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
         };
         return firstValueFrom(this.nonTraceableResultService.getConfigurationPartRev(params)).then(data => {
-            this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? 
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ?
             this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
@@ -1493,7 +1520,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (!(this.domain.riPwAdmin && this.domain.riSetup && this.snSetup)) {
             return false;
         }
-        
+
         if(this.isConfigurationCreated) {
             enableConfigButton = (this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.domain.riSetup.enableConfigUpdate == 'T') ? true : false;
         } else {
@@ -1540,26 +1567,26 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             element.openStandaloneSpcPastResultsDetails(params);
         })
     }
-    
+
     isConfigurationCreatedForCurrentRecord() {
         if(!this.domain.currentSelectedRI || isNullOrEmptyString(this.domain.currentSelectedRI.receiverNum)) {
             this.canCreateConfig = false;
             return;
         }
-        
+
         this.isConfigurationCreated = false;
         let params = {
             "receiverNumber": this.domain.currentSelectedRI.receiverNum,
             "businessUnit":   this.userData.businessUnit,
         };
-        
+
         firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{
             if ( data.message ) {
                 this.isConfigurationCreated = false;
             } else {
-                this.isConfigurationCreated = data.snUpperLevel ? true : false; 
+                this.isConfigurationCreated = data.snUpperLevel ? true : false;
             }
-            
+
             this.canCreateConfig = this.canCreateConfiguration();
         });
     }

@@ -1,26 +1,28 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { CriteriaStatusQueryModule } from './criteriaStatusQuery/criteriaStatusQuery.module';
-import { CriteriaStatusListModule } from './criteriaStatusList/criteriaStatusList.module';
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+import { CriteriastatusqueryModule } from './criteriaStatusQuery/criteriaStatusQuery.module';
+import { CriteriastatuslistModule } from './criteriaStatusList/criteriaStatusList.module';
 import { CriteriaStatusFormViewModule } from './criteriaStatusFormView/criteriaStatusFormView.module';
 import { CriteriaStatus }  from './criteriaStatus.component';
-import { criteriaStatusState } from './criteriaStatus.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        criteriaStatusState
-      ]
-    }),
-    CriteriaStatusQueryModule,
-    CriteriaStatusListModule,
-    CriteriaStatusFormViewModule
-  ],
-  declarations: [ CriteriaStatus ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        CriteriastatusqueryModule, CriteriastatuslistModule,
+        CriteriaStatusFormViewModule,
+        CriteriaStatus
+    ],
 })
 class CriteriaStatusModule { }
 

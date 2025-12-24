@@ -1,31 +1,46 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmEscalationFormViewService } from './dmEscalationFormView.service';
 import { DmEscalationDomain } from '../dmEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-escalation-form-view',
-    templateUrl: './dmEscalationFormView.html'
+    templateUrl: './dmEscalationFormView.html',
+    standalone: true,
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceFormViewComponent,
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    LoginIdFindFormComponent,
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
+  ]
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationFormViewService: DmEscalationFormViewService;
     angularDataService: AngularDataService;
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDmEscalationRecord: any;
     record: DmDocument;
     vari: any[];
@@ -37,8 +52,8 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
 
     constructor(dmEscalationFormViewService: DmEscalationFormViewService, angularDataService: AngularDataService,
         dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationFormView", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmEscalationFormView", angularDataService, navigationService, dmEscalationDomain, tipSharedService, router);
 
         this.dmEscalationFormViewService = dmEscalationFormViewService;
         this.domain = dmEscalationDomain;
@@ -78,19 +93,16 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
         });
     }
 
-
- 
     filterBy(record: DmDocument, item: DmDocument) {
         return item.dmsn == record.dmsn;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -111,7 +123,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     }
 
     drilldownEscalationId() {
-        $log.info("drilldownEscalationId");
+        // TODO: Fix hlog usage - $log.info("drilldownEscalationId");
          this.infoDrilldown.viewInfoDrilldown(this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 

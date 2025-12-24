@@ -1,7 +1,9 @@
-// LINT_TAG 333A08A1D6C935BFAA45DBF61AC8DD582B69693127F72AD6D851BBDA070B6C5F
 'use strict';
 
 import { Component, Input, OnInit } from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
@@ -10,7 +12,13 @@ import { AccessControlModuleService } from "./accessControlModule.service";
 
 @Component({
     selector: 'access-control-module',
-    templateUrl: './accessControlModule.html'
+    templateUrl: './accessControlModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class AccessControlModuleComponent {
     @Input() lang: any;

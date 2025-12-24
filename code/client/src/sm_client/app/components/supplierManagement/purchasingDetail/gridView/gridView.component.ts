@@ -1,6 +1,9 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -10,24 +13,31 @@ import { GridViewService } from "./gridView.service";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { PurchasingDetailService } from "../purchasingDetail.service";
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GRouteCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model";
 import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
 @Component({
     selector: 'grid-view',
     templateUrl: './gridView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        RouteCodeFindFormComponent
+    ]
 })
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     gridViewService: GridViewService;
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     fromName: string;
@@ -53,19 +63,17 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.routeCodeFindForm.componentSetter(e);
     }
 
-    constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
-        super("gridView", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+    constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService, protected router: Router) {
+        super("gridView", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.gridViewService = gridViewService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
         this.fromName = tipSharedService.stateInfoService.getPreviousState();
-        $log.info("previous state: " + this.fromName);
+        // TODO: Fix hlog usage - $log.info("previous state: " + this.fromName);
         this.selectMode = 'single';
         this.routeCode = "";
         this.inspectionRequired = null;
@@ -142,7 +150,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         gridConfig.selection.allowSelectAll = false;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
 
@@ -173,7 +181,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                     self.purchasingDetailService.sortedFilteredGpoLineList = self.mapSource.store() ? (self.mapSource.store() as any)._array : [];
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.purchasingDetailService.sortedFilteredGpoLineList = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -187,17 +195,17 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             e.component.endUpdate();
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && self.selectMode == 'single') {
                 // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
                 if (gridDoubleClick(e)) {
-                    $log.info("onRowClick gridDoubleClick: ", e);
+                    // TODO: Fix hlog usage - $log.info("onRowClick gridDoubleClick: ", e);
                     this.purchasingDetailService.updateHeaderSection(e.data);
                     this.purchasingDetailService.opLineIndex = self.purchasingDetailService.sortedFilteredGpoLineList.findIndex( (rec) => {
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
                     this.getPurchaseLineData(e.data);
-                    this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.poline', {});
+                    this.navigate(['/app/suppliermanagement/purchasingdetail/poline']);
                 } else {
                     setTimeout(() => {
                         this.getPurchaseLineData(e.data);
@@ -224,9 +232,9 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     }
 
     refreshData() {
-        $log.info('refresh Data');
-        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
-            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
+        // TODO: Fix hlog usage - $log.info('refresh Data');
+        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("/app/suppliermanagement/purchasingdetail") ) {
+            // TODO: Fix hlog usage - $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
         } else {
             this.purchasingDetailService.getPurchaseData();
@@ -248,7 +256,6 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.dataGrid.getGridInstance().option('selection.showCheckBoxesMode', multipleSelectCheckBox); 
         this.dataGrid.getGridInstance().refresh();
     }
-
 
     updatePOLines() {
         this.massUpdateRecords = [];
@@ -371,4 +378,4 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             this.routeCode =  selectedRow[0].routeCode;
         }  
     }
-}
+}// Missing CommonModule export

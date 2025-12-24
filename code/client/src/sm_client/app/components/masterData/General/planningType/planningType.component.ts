@@ -1,33 +1,36 @@
-// LINT_TAG 84384DB3DED4236D5A99EE70D21B3D727F81AFD12F3D1999739AEB6C7D01AB80
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
 import {PlanningTypeService} from './planningType.service';
 import { PlanningTypeCommonController } from './planningTypeCommon.controller';
-import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
-
+import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'planning-type',
-    templateUrl: './planningType.html'
-  })
-
+    templateUrl: './planningType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;
     vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
-    constructor(planningTypeService: PlanningTypeService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningType", planningTypeService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+    constructor(planningTypeService: PlanningTypeService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnDestroy(): void {
@@ -76,8 +79,6 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
-
-
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
@@ -155,7 +156,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.masterdata.planningtype.planningtypeformview');
+        this.navigate(['/app/masterdata/planningtype/planningtypeformview']);
     }
 
     cancelChanges() {

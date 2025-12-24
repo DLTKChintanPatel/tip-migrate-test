@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
@@ -20,6 +21,7 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { firstValueFrom } from 'rxjs';
 import CustomStore from 'devextreme/data/custom_store';
 import { LoadResultObject } from 'devextreme/common/data';
@@ -28,7 +30,10 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'tm-personnel-master-list',
-    templateUrl: './tmPersonnelMasterList.html'
+    templateUrl: './tmPersonnelMasterList.html',
+    standalone: true,
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -50,8 +55,8 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     loadPivotGrid: boolean;
     shouldNavigateToFormViewTab: boolean;
 
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmPersonnelMasterListService: TmPersonnelMasterListService, tipSharedService: TipSharedService) {
-        super('tmPersonnelMasterList', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmPersonnelMasterListService: TmPersonnelMasterListService, tipSharedService: TipSharedService, router: Router) {
+        super('tmPersonnelMasterList', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterListService = tmPersonnelMasterListService;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_LIST_PIVOT_CONTAINER;
@@ -89,15 +94,15 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridListHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, 
+        this.gridListHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer,
             this.gridListGenericName, this.dataGrid.getGridInstance());
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer,
             this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.gridListConfig = this.getListGridConfigs();
         this.pivotGridConfig = this.getPivotGridConfig();
         this.loadData();
     }
-    
+
     loadData() {
         this.tmPersonnelMasterListGridData = [];
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
@@ -124,7 +129,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     }
 
     queryFomQueryBuilder($event: QueryParamsType) {
-        this.domain.gridStateInfo.listQueryInitiated = true;	
+        this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.initGridStateInfo();
         this.queryData($event.params, $event.querySource);
     }
@@ -148,8 +153,8 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
         this.tmPersonnelMasterListGridCustomStore = this.dataGrid.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
+            this.domain.getKeyName(),
+            params,
             (params) => this.performTmPersonnelMasterQuery(params)
         );
     }
@@ -158,7 +163,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         try {
             const data = await firstValueFrom(this.tmPersonnelMasterListService.listPersonnelMaster(params));
             let tmPersonnelMasterGridData: TmPersonnelDTO[] = data.tmPersonnelDTO ?? [];
-            
+
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             }
@@ -227,8 +232,8 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         return additionalColumns;
     }
 
-    
-    openPivotGrid(): void {		
+
+    openPivotGrid(): void {
         if(!this.domain.isPivotGridUpdated) {
             this.setPivotGridConfig();
             this.updatePivotDataSource();

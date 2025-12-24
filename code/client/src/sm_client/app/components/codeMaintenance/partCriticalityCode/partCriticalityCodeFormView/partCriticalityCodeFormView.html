@@ -35,7 +35,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="has-feedback">
                 <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                <input id='partCriticalityCodeFormView4' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                <input id='partCriticalityCodeFormView4' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
                     autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1f9cd7298d4639f675f3660b05e312c2cbed7a320e75cee847292826f366b972:4')" >
             </div>
         </div>

@@ -1,17 +1,19 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
 import BaseComponentController from '../../baseComponent.controller';
 import { TabInfo } from './genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
- 
- 
+
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
     domain: CodeMaintenanceDomainInterface<any, any>;
  
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, null, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, null, tipSharedService, router);
     }
 
     onInit(domain?: CodeMaintenanceDomainInterface<any, any>) {
@@ -27,11 +29,12 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
         }
     }
 
-    navToTab(tabName: string) {
+    navToTab(tabName: string): Promise<boolean> {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            return this.navigate([tab.url], { skipUnsavedChangesGuard: true });
         }
+        return Promise.resolve(false);
     }
 
     setRecord(record: any) {

@@ -1,15 +1,14 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { PersonnelToSkillRelPromptComponent } from "./personnelToSkillRelPrompt.component";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { PersonnelToSkillRelPromptComponent  } from './personnelToSkillRelPrompt.component';
 
 @NgModule({
     imports: [
         GridModule,
         FormsModule,
+        PersonnelToSkillRelPromptComponent
     ],
-    declarations: [PersonnelToSkillRelPromptComponent],
     exports: [PersonnelToSkillRelPromptComponent],
 })
-class PersonnelToSkillRelPromptModule{};
-export { PersonnelToSkillRelPromptModule };
+export class PersonnelToSkillRelPromptModule {}

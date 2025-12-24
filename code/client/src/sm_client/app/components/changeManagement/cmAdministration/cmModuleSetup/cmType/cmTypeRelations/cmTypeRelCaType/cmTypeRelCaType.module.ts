@@ -1,22 +1,26 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { CmTypeRelCaTypeComponent } from './cmTypeRelCaType.component';
-import { cmTypeRelCaTypeState } from './cmTypeRelCaType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    UIRouterModule.forChild({
-      states: [ cmTypeRelCaTypeState ],
-    }),
-  ],
-  declarations: [CmTypeRelCaTypeComponent],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CmTypeRelCaTypeComponent
+    ],
 })
 class CmTypeRelCaTypeModule { }
 

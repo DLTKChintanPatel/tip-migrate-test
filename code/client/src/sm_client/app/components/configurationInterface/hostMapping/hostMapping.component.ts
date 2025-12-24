@@ -1,11 +1,15 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { cloneDeep } from "lodash";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
@@ -14,14 +18,18 @@ import { WarehouseFilterItem } from "src/sm_client/app/common/dataservice/domain
 import { OrganizationFilterItem } from "src/sm_client/app/common/dataservice/domain/organizationFilterItem.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
-
 @Component({
     selector: 'host-mapping',
-    templateUrl: './hostMapping.html'
+    templateUrl: './hostMapping.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],
 })
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-   
     hostOrganization: string;
     inboundOptionsDataKey: string;
     outboundOptionsDataKey: string;
@@ -42,10 +50,8 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     gridAgentOrganizationConfig: TipGridConfig<any>;
     gridAgentWarehouseConfig: TipGridConfig<any>;
 
-
-    constructor(private hostMappingService: HostMappingService ,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("hostMapping",configurationInterfaceService,  domain, tipSharedService);
+    constructor(private hostMappingService: HostMappingService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, protected router: Router) {
+        super("hostMapping",configurationInterfaceService,  domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -333,7 +339,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     goBackToLogScreen() {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
-        this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.agentlog');
+        this.navigate(['/app/configurationinterface/agentlog']);
     }
 
 }

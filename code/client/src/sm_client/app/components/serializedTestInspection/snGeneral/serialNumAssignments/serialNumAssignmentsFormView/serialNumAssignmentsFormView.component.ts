@@ -1,4 +1,8 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsFormViewService } from "./serialNumAssignmentsFormView.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
@@ -19,19 +23,34 @@ import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { SerialNumAssignmentsCommonController } from "../serialNumAssignmentsCommon.controller";
 import { SerialNumAssignmentsService } from "../serialNumAssignments.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
-
 
 @Component({
 	selector: 'serial-num-assignments-form-view',
-    templateUrl: './serialNumAssignmentsFormView.html'
-  })
+    templateUrl: './serialNumAssignmentsFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipUidFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        TipAttributeDirectivesModule
+    ]})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -67,8 +86,8 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
     }
 
     constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsFormViewService: SerialNumAssignmentsFormViewService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-        super("serialNumAssignmentsFormView", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
+        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("serialNumAssignmentsFormView", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService, router);
         
         this.historyListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER;
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME;

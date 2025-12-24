@@ -1,26 +1,27 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { BrowserModule } from '@angular/platform-browser';
+// BrowserModule removed - should only be used in app.module.ts
 import { FormsModule } from "@angular/forms";
 
 import { DxButtonModule, DxDataGridModule } from "devextreme-angular";
 import { GridComponent } from "./grid.component";
-import { TipListCommonConfigModule } from "../tip-list-common-config/tip-list-common-config.module";
+import { TipListCommonConfigModule } from '../tip-list-common-config/tip-list-common-config.module';
 
 @NgModule({
     imports: [
-        BrowserModule,
+        // BrowserModule removed - CommonModule is sufficient for feature modules
         CommonModule,
         FormsModule,
         DxDataGridModule,
         DxButtonModule,
-        TipListCommonConfigModule
+        TipListCommonConfigModule,
+        GridComponent  // Import standalone component instead of declaring
     ],
-    declarations: [GridComponent],
+    declarations: [
+        // GridComponent removed - standalone components cannot be declared
+    ],
     exports: [
         GridComponent
     ]
 })
-class GridModule { }
-
-export { GridModule };
+export class GridModule { }

@@ -1,15 +1,22 @@
 'use strict';
-import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 
 @Component({
     selector: 'tip-material-expiration-warning-messages',
-    templateUrl: './materialExpirationWarningMessages.html'
+    templateUrl: './materialExpirationWarningMessages.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
@@ -59,7 +66,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -68,7 +75,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -128,4 +135,4 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
         this.materialExpirationWarningMessagesListGridData = selectedRecs == null ? [] : selectedRecs;
         this.initialize();
     }
-}
+}// Missing CommonModule export

@@ -1,31 +1,38 @@
-// LINT_TAG 5BE30DE3831C1155925F87A59B45226AA921206523C9E42EEB7AD420E7F969C8
 'use strict';
-import $log from 'hlog';
+import { RouterModule, Router } from '@angular/router';
 import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProductSubgroupDomain} from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ProductSubgroupService} from "./productSubgroup.service";
-import {ProductSubgroupUpdateRequestDTO} from "../../../common/dataservice/dto/productSubgroupUpdateRequestDTO.model";
+import {ProductSubgroupUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/productSubgroupUpdateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'product-subgroup',
     templateUrl: './productSubgroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{
     productSubgroupService: ProductSubgroupService;
     angularDataService: AngularDataService;
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
-    constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupQuery', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+
+    constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, navigationService : NavigationService,
+                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('productSubgroupQuery', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService, router);
         this.domain = productSubgroupDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -66,7 +73,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
         this.productSubgroupService.saveUpdateProductSubgroup( params )
             .subscribe( data => {
-                $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
@@ -133,7 +139,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
         this.productSubgroupService.saveUpdateProductSubgroup( params )
             .subscribe( data => {
-                $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
@@ -160,7 +165,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
                     this.productSubgroupService.saveUpdateProductSubgroup( params )
                         .subscribe( data => {
-                            $log.info( 'productSubgroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);

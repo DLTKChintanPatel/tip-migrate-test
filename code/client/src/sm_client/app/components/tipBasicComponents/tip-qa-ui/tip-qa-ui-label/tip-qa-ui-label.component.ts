@@ -1,11 +1,18 @@
 import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 import lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tip-qa-ui-label',
   templateUrl: './tip-qa-ui-label.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 
 
@@ -20,14 +27,14 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() fontClass: string;
 
     @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
-    
+
     name: string;
     editable: boolean;
     sortableParent: any;
     displayLabelId: string;
     watchValue: string;
 
-    
+
     constructor(private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUiLabel';
         this.editable = false;
@@ -91,7 +98,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         // Trigger change detection for OnPush strategy
         this.cdr.markForCheck();
     }
-    
+
     textValueChanged(newLabel: string): void {
         this.element.localizationService.modifiedLang[this.displayLabelId] = newLabel;
         this.element.localizationService.modifyingLabel(this.displayLabelId);

@@ -1,21 +1,26 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CmTypeListComponent } from "./cmTypeList.component";
-import { cmTypeListState } from "./cmTypeList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DownloadModuleTypeSettingsModule } from "../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
-import { CommonModule } from "@angular/common";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [ cmTypeListState ],
-    }),
-  ],
-  declarations: [ CmTypeListComponent ],
+    imports: [
+        GridModule,
+        CommonModule,
+        DownloadModuleTypeSettingsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CmTypeListComponent
+    ],
 })
 class CmTypeListModule { }
 

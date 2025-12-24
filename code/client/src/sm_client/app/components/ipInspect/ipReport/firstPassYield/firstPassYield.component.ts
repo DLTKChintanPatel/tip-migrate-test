@@ -1,6 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
@@ -8,17 +11,19 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { FirstPassYieldService } from './firstPassYield.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     fromDate?: Date,
@@ -27,8 +32,24 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
 
 @Component({
   selector: 'first-pass-yield',
-  templateUrl: './firstPassYield.html'
-})
+  templateUrl: './firstPassYield.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        WorkCenterFindFormComponent,
+        CommodityFindFormComponent,
+        PartGroupFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        TipAttributeDirectivesModule
+    ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];
   partNumberMRUValues: string[];
@@ -52,8 +73,8 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
 
   constructor(private firstPassYieldService: FirstPassYieldService, angularDataService: AngularDataService, 
-    uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("firstpassyield", angularDataService, uiRouter, null, tipSharedService);
+    navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+    super("firstpassyield", angularDataService, navigationService, null, tipSharedService, router);
   }
 
   ngOnInit(): void {

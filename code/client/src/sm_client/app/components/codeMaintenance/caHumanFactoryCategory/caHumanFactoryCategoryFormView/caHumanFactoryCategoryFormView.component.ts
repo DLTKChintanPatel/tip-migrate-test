@@ -1,29 +1,37 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaHumanFactoryCategoryFormViewService } from './caHumanFactoryCategoryFormView.service';
 import { CaHumanFactoryCategoryDomain } from '../caHumanFactoryCategory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash, { merge } from 'lodash';
-import { Enums } from '../../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'ca-human-factory-category-form-view',
-    templateUrl: './caHumanFactoryCategoryFormView.html'
+    templateUrl: './caHumanFactoryCategoryFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CaHumanFactoryCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService;
     angularDataService: AngularDataService;
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCaHumanFactoryCategoryRecord: any;
     record: any;
     vari: any[];
@@ -36,8 +44,8 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
 
     constructor(caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryFormView", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caHumanFactoryCategoryFormView", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService, router);
 
         this.caHumanFactoryCategoryFormViewService = caHumanFactoryCategoryFormViewService;
         this.domain = caHumanFactoryCategoryDomain;
@@ -66,7 +74,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
             params.newRecord = this.domain.newRecord;
             params.reactivating = false;
             this.caHumanFactoryCategoryFormViewService.saveCaHumanFactoryCategoryData(params).subscribe(data => {
-                $log.info("saveCaHumanFactoryCategoryData:", data);
+                // TODO: Fix hlog usage - $log.info("saveCaHumanFactoryCategoryData:", data);
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU
@@ -91,7 +99,6 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
         });
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -102,13 +109,12 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
          return item.humanFactorCategory == record.humanFactorCategory;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

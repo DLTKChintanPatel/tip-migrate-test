@@ -1,4 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -10,8 +13,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResult.domain";
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
 import { AgentLogService } from "./agentLog.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -19,7 +21,6 @@ import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { BusinessUnitSrMonthlyResultCommonController } from "../businessUnitSrMonthlyResultCommon.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'SRMNTHRSLT';
@@ -30,7 +31,13 @@ const AGENT_STATUS_OPTIONS = {
 
 @Component({
     selector: 'agent-log',
-    templateUrl: "./agentLog.html"
+    templateUrl: "./agentLog.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -45,8 +52,8 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService, businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
-    public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("agentLog", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("agentLog", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -135,7 +142,6 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
 
     }
 
-
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
@@ -158,7 +164,7 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -225,4 +231,4 @@ export class AgentLogComponent extends BusinessUnitSrMonthlyResultCommonControll
                 }
             });
     }
-}
+}// Missing CommonModule export

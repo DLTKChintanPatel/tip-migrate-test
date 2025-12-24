@@ -1,31 +1,35 @@
-// LINT_TAG 951031106FA66DF2C6F2C6F66B4FD88EA4BAE2EF60EC27237DE2E2052E97E2E5
 'use strict';
-import $log from 'hlog';
 
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceListService } from './riMaintenanceList.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
+    standalone: true,
+    imports: [CommonModule, QueryBuilderComponent, DxCheckBoxModule, GridComponent],
     selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -34,7 +38,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     riMaintenanceGridContainer: string;
     riMaintenanceGenericName: string;
     savedQuery: QueryBuilderQueryType;
@@ -45,13 +49,12 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     doubleClickDelay: boolean;
     suppressSelectionEvent = false;
 
-    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
-        public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService) {
-		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
+    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService, protected router: Router) {
+		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
     }
 
@@ -152,10 +155,10 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         if (qsource == 'QF') {
             this.qfQuery = lodash.cloneDeep(params);
         }
-        $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.riMaintenanceListService.queryRIList(params).subscribe( data => {
-            $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info("queryRIList result: ", data);
+            // TODO: Fix hlog usage - $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info("queryRIList result: ", data);
             if ( data.message && data.messageType != "INFO") {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -201,7 +204,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -230,7 +233,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
-                        this.uiRouter.stateService.go("app.rimaintenance.rimaintenanceidentification");
+                        this.navigate(['/app/rimaintenance/rimaintenanceidentification']);
                     }, 300);
                 } else {
                     if (!this.doubleClickDelay) {

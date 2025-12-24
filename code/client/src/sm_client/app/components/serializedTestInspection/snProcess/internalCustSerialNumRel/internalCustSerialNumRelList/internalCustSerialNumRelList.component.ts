@@ -1,21 +1,29 @@
-// LINT_TAG D4D5D92C59649C07D59230F41BB52CFE339F6A49E3CB9A1E5CFE40136E785797
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelListService} from "./internalCustSerialNumRelList.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
-import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
-import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {InternalCustSerialNumRelQueryResponseObj} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 @Component({
     selector: 'internal-cust-serial-num-rel-list',
-    templateUrl: './internalCustSerialNumRelList.html'
+    templateUrl: './internalCustSerialNumRelList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: InternalCustSerialNumRelDomain;
@@ -30,8 +38,8 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>;
     internalCustSerialNumRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService,internalcustserialnumreldomain: InternalCustSerialNumRelDomain,public tipSharedService: TipSharedService) {
-        super('internalCustSerialNumRelList', internalcustserialnumreldomain, tipSharedService);
+    constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('internalCustSerialNumRelList', internalcustserialnumreldomain, tipSharedService, router);
 
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelListService = internalCustSerialNumRelListService;
@@ -86,7 +94,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             this.internalCustSerialNumRelGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -99,7 +107,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -137,7 +145,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.uiRouter.stateService.go( 'app.internalcustserialnumrel.internalcustserialnumrelformview' );
+        this.navigate(['/app/internalcustserialnumrel/internalcustserialnumrelformview'], {});
     }
 
 }

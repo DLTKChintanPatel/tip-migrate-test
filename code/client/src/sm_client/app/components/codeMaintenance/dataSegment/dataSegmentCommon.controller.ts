@@ -1,5 +1,6 @@
-import { UIRouter } from '@uirouter/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { DataSegmentDomain } from './dataSegment.domain';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
@@ -26,7 +27,7 @@ export interface DataSegmentQueryParams {
     appliesToFleetManagement?: boolean;
     dataCaptureLevel?: string;
     skipNavigation?: boolean;
-    
+
     // Additional properties for complete compatibility
     forEventType?: string;
     forEventBusinessUnit?: string;
@@ -36,30 +37,25 @@ export interface DataSegmentQueryParams {
 }
 
 export class DataSegmentCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: DataSegmentDomain;
     dataSegmentService: any;
     userData: any;
     warningMessage: string;
 
-    constructor(
-        name: string,
-        tipSharedService: TipSharedService,
-        domain: DataSegmentDomain
-    ) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.uiRouter = tipSharedService.uiRouter;
+    constructor(name: string, tipSharedService: TipSharedService, domain: DataSegmentDomain, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
     }
 
     navToQuery(){
-        this.uiRouter.stateService.go("app.datasegment.datasegmentquery");
+        this.navigate(['/app/datasegment/datasegmentquery']);
     }
     navToList(){
-        this.uiRouter.stateService.go("app.datasegment.datasegmentlist");
+        this.navigate(['/app/datasegment/datasegmentlist']);
     }
     navToDetail(){
-        this.uiRouter.stateService.go("app.datasegment.datasegmentdetail");
+        this.navigate(['/app/datasegment/datasegmentdetail']);
     }
 
 
@@ -89,8 +85,8 @@ export class DataSegmentCommonController extends BaseComponentController {
             "label":                    queryParams.segmentName,
             "elementType":              elementType,
             "businessUnit":             this.userData.businessUnit,
-            
-            // AppliesTo flags 
+
+            // AppliesTo flags
             "appliesToOperation":       boolToTF(queryParams.appliesToOperation),
             "appliesToAM":              boolToTF(queryParams.appliesToAM),
             "appliesToDM":              boolToTF(queryParams.appliesToDM),
@@ -107,22 +103,22 @@ export class DataSegmentCommonController extends BaseComponentController {
             "appliesToFME":             boolToTF(queryParams.appliesToFME),
             "appliesToCM":              boolToTF(queryParams.appliesToCM),
             "appliesToFleetManagement": boolToTF(queryParams.appliesToFleetManagement),
-            
+
             // Event properties
             "forEventType":             queryParams.forEventType,
             "forEventBusinessUnit":     queryParams.forEventBusinessUnit,
-            
+
             // Data segment specific properties
             "dataCaptureLevel":         queryParams.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
             "machineCapable":           queryParams.machineCapable,
-            
+
             // Status and query properties
             "RStatus":                  this.domain.active == true ? "A" : "I",
             "rStatus":                  this.domain.active == true ? "A" : "I", // Both RStatus and rStatus for compatibility
             "queryLbu":                 this.domain.usingChildren,
             "allowQueryLbu":            this.domain.usingChildren ? "T" : "F",
-            
+
             // Pagination and load options
             "loadOptions":              queryParams.loadOptions,
             "exportingData":            queryParams.exportingData || false,
@@ -133,7 +129,7 @@ export class DataSegmentCommonController extends BaseComponentController {
 
         try {
             const data: any = await firstValueFrom(this.dataSegmentService.findCustomElementsPagination(params));
-            
+
             if (data.message) {
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -146,12 +142,12 @@ export class DataSegmentCommonController extends BaseComponentController {
                 if (!params.exportingData) {
                     this.dataSegmentService.updateElementType(customElements);
                     this.domain.dataSegmentGridData = customElements;
-                    
+
                     const currentPageIndex = this.domain.dataGrid.getGridInstance().pageIndex();
                     this.domain.gridStateInfo.pageData.set(currentPageIndex, customElements);
                     this.domain.dataGrid.updateSelectedRowIndex(currentPageIndex);
                 }
-                
+
                 return {
                     data: customElements,
                     totalCount: data.totalCount ?? 0
@@ -194,7 +190,7 @@ export class DataSegmentCommonController extends BaseComponentController {
                 exportingData: params.exportingData,
                 requireTotalCount: params.requireTotalCount
             };
-            
+
             return this.performQueryForCustomStore(queryParams);
         });
     }
@@ -225,19 +221,19 @@ export class DataSegmentCommonController extends BaseComponentController {
             appliesToFleetManagement: undefined,
             dataCaptureLevel: "",
             skipNavigation: false,
-            
+
             // Additional properties
             forEventType: undefined,
             forEventBusinessUnit: undefined,
             machineCapable: undefined,
             loadOptions: undefined,
             exportingData: false,
-            
+
             ...overrides
         };
     }
 
-    setRecord(record: any) { 
+    setRecord(record: any) {
         if (record) {
             this.domain.currentSelectedDataSegment = record;
             let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);

@@ -1,35 +1,38 @@
-// LINT_TAG 12425DF078C4D65C94A2BBCCFBD1A4E39BFAF31153FE0C15188048750D478BB3
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-// import $log from 'hlog';
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { CriteriaClassificationService } from './criteriaClassification.service'
 import  { CriteriaClassificationDomain } from './criteriaClassification.domain'
-import lodash from "lodash"
-
+import * as lodash from 'lodash'
 
 @Component({
 	selector: 'criteria-classification',
-    templateUrl: './criteriaClassification.html'
-  })
-
-  export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
-
+    templateUrl: './criteriaClassification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
+export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
     domain: CriteriaClassificationDomain;
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     criteriaClassificationService: CriteriaClassificationService;
 
-    
-    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('criteriaClassification', angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('criteriaClassification', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService, router);
         this.domain = criteriaClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -116,14 +119,13 @@ import lodash from "lodash"
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
+        this.navToFormView();
     }
 
     cancelChanges() {
         this.clearFlags();
         this.domain.dispatchEvent('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
     }
-
 
     saveChanges() {
         this.domain.dispatchEvent('SAVE_CRITERIA_CLASSIFICATION_CHANGES');
@@ -140,4 +142,4 @@ import lodash from "lodash"
     isRecordInactive() {
         return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I' );
     }
-  }
+}

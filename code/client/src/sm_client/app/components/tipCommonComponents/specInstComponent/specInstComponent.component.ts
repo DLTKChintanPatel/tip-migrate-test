@@ -1,17 +1,23 @@
 import { Component, Input, OnInit, ViewChild, ViewContainerRef } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
 import { SpecInstWithDataSegmentsComponent } from "../specInstWithDataSegments/specInstWithDataSegments.component";
 import { SpecInstWithNoDataSegmentComponent } from "../specInstWithNoDataSegment/specInstWithNoDataSegment.component";
-import lodash from 'lodash';
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import * as lodash from 'lodash';
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DomSanitizer } from "@angular/platform-browser";
 
 let specInstComponentScope: any;
 
-
 @Component({
     selector: "spec-inst-component",
-    templateUrl: "./specInstComponent.html"
+    templateUrl: "./specInstComponent.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SpecInstComponent implements OnInit {
 

@@ -1,4 +1,4 @@
-import { SFEClockRequestDTO } from '../dto/sFEClockRequestDTO.model';
+import { SFEClockRequestDTO } from '../dto/sfeClockRequestDTO.model';
 export interface SFEClockStateForMultipleStepRequestDTO {
     sfeClockMultipleStep?: SFEClockRequestDTO[];
 }

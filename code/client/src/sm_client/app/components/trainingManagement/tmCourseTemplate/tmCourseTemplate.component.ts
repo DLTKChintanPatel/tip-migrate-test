@@ -1,28 +1,35 @@
 'use restrict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "./tmCourseTemplate.service";
 import { TmCourseTemplateCommonController } from './tmCourseTemplateCommon.controller';
 import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmCourseTemplateSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tm-course-template',
-    templateUrl: './tmCourseTemplate.html'
+    templateUrl: './tmCourseTemplate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {
-    constructor( public domain: TmCourseTemplateDomain,
-        public uiRouter: UIRouter, public tipSharedService: TipSharedService,
-        public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplate", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+    constructor(public domain: TmCourseTemplateDomain, public navigationService: NavigationService, public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, router: Router) {
+        super("tmCourseTemplate", navigationService, domain, tipSharedService, tmCourseTemplateService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -193,7 +200,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                                 this.setRecord({});
                             }
                             this.domain.saveCancel();
-                            this.uiRouter.stateService.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
+                            this.navigate(['/app/tmcoursetemplate/tmcoursetemplatelist'], {} );
                         }
                     });
                 }
@@ -223,7 +230,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
             } else {
                 this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
                 this.domain.saveCancel();
-                this.uiRouter.stateService.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
+                this.navigate(['/app/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
             }
         });
     }
@@ -248,7 +255,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
         this.domain.memoText = "";
-        this.uiRouter.stateService.go('app.tmcoursetemplate.tmcoursetemplatecourse', {}, { "reload": "app.tmcoursetemplate.tmcoursetemplatecourse" });
+        this.navigate(['/app/tmcoursetemplate/tmcoursetemplatecourse'], { queryParams: {} });
     }
 
     updateDmWhereUsedList(): void {
@@ -259,4 +266,4 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
-}
+}// Missing CommonModule export

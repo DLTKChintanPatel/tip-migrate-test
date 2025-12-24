@@ -1,6 +1,6 @@
-import { TipGridColumn } from './../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
@@ -229,8 +229,7 @@ export class RiCommonCriteriaService {
                 "alignment": 'center',
                 "dataField": 'measurementType',
                 "caption":   lang['ATTRIBUTE_VARIABLE']
-            },
-        ];
+            }];
         return columns;
     }
 }

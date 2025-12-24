@@ -1,6 +1,9 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelPotentialAreasOfImpactService } from './rskTypeRelPotentialAreasOfImpact.service';
 import { RskTypeService } from '../../rskType.svc';
@@ -8,7 +11,7 @@ import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypePotAreaOfImpactRelDTO } from 'src/sm_client/app/common/dataservice/dto/RskTypePotAreaOfImpactRelDTO.model';
+import { RskTypePotAreaOfImpactRelDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypePotAreaOfImpactRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -23,7 +26,14 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
 
 @Component({
     selector: 'rsk-type-rel-potential-areas-of-impact',
-    templateUrl: './rskTypeRelPotentialAreasOfImpact.html'
+    templateUrl: './rskTypeRelPotentialAreasOfImpact.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        PotentialAreasOfImpactFindFormComponent
+    ],    
 })
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypePotAreaOfImpactRelDTO, RskTypeDomain, RskTypeRelPotentialAreasOfImpactService> {
@@ -47,8 +57,8 @@ export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController im
     }
     @ViewChild("rskTypeRelPotentialAreasOfImpactGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelPotentialAreasOfImpactService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelPotentialAreasOfImpact", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelPotentialAreasOfImpactService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelPotentialAreasOfImpact", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

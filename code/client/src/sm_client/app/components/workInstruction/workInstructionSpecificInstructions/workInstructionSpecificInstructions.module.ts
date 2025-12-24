@@ -1,25 +1,32 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { woOpStepRelState } from "./workInstructionSpecificInstructions.state";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
 import { WorkInstructionSpecificInstructionsComponent } from "./workInstructionSpecificInstructions.component"
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { RouteCodeFindFormModule  } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { RouteCodeFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { WorkInstructionSpecificInstructionDataModule } from "./workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.module";
 import { WorkInstructionSpecificInstructionsListModule } from "./workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttachmentBarModule,
         GridModule,
         DxTextBoxModule,
@@ -29,17 +36,12 @@ import { WorkInstructionSpecificInstructionsListModule } from "./workInstruction
         TipAttributeDirectivesModule,
         WorkInstructionSpecificInstructionDataModule,
         WorkInstructionSpecificInstructionsListModule,
-        UIRouterModule.forChild({
-            states: [
-                woOpStepRelState
-              ]
-        })
-
-    ],
-    declarations: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         WorkInstructionSpecificInstructionsComponent
     ],
+    declarations: [
+    ],
 })
-class WorkInstructionSpecificInstructionsModule {};
+export class WorkInstructionSpecificInstructionsModule {}
 
-export { WorkInstructionSpecificInstructionsModule };

@@ -97,7 +97,6 @@ export function getElementToObjectMapping(type: ModelTypes): ObjectKeyOfElement 
             return getElementToExtendedCmRecordMap();
         case(ModelTypes.ExtendedCaRecord):
             return getElementToExtendedCaRecordMap();
-        default:
-            return {};
+    default: return {};
     }
 }

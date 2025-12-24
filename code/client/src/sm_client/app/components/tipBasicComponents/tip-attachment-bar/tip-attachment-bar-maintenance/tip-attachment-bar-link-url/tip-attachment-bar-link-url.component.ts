@@ -8,13 +8,18 @@ import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
 import { first } from 'rxjs/operators'
+import { FormsModule } from '@angular/forms';
 
 const FILE_URL_PREFIX = "file:///"
 
 @Component({
   selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
-  styleUrls: ['./tip-attachment-bar-link-url.component.scss']
+  styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
+  standalone: true,
+  imports: [
+    FormsModule
+  ]
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string;

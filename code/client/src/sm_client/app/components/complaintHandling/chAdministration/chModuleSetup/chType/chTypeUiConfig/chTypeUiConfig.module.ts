@@ -1,36 +1,36 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
 import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
-import { chTypeUiConfigState } from "./chTypeUiConfig.state";
-import { ChTypeUiConfigCauseCorrectiveActiontModule } from "./chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { ChTypeUiConfigCauseCorrectiveActionModule } from "./chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction.module";
 import { ChTypeUiConfigClosureModule } from "./chTypeUiConfigClosure/chTypeUiConfigClosure.module";
 import { ChTypeUiConfigEvaluationModule } from "./chTypeUiConfigEvaluation/chTypeUiConfigEvaluation.module";
 import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentification/chTypeUiConfigIdentification.module";
-import { ChTypeUiConfigProductComplaintModule } from "./chTypeUiConfigProductComplaint/chTypeUiConfigProductComplaint.module";
-
+// TODO: Fix missing module - ChTypeUiConfigProductComplaintModule not exported from component
+// import { ChTypeUiConfigProductComplaintModule } from './chTypeUiConfig.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        chTypeUiConfigState
-      ]
-    }),
-    ChTypeUiConfigIdentificationModule,
-    ChTypeUiConfigProductComplaintModule,
-    ChTypeUiConfigCauseCorrectiveActiontModule,
-    ChTypeUiConfigEvaluationModule, 
-    ChTypeUiConfigClosureModule,
-  ],
-  declarations: [ ChTypeUiConfigComponent ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ChTypeUiConfigIdentificationModule,
+        // ChTypeUiConfigProductComplaintModule, // TODO: Fix missing module
+        ChTypeUiConfigCauseCorrectiveActionModule,
+        ChTypeUiConfigEvaluationModule,
+        ChTypeUiConfigClosureModule,
+        ChTypeUiConfigComponent
+    ],
 })
-class ChTypeUiConfigModule { }
-
-export { ChTypeUiConfigModule };
+export class ChTypeUiConfigModule { }

@@ -1,23 +1,25 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { MtbfReportingModule } from './mtbfReporting/mtbfReporting.module';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { MtbfreportingModule } from './mtbfReporting/mtbfReporting.module';
 import { SnReports }  from './snReports.component';
-import { snReportsState } from './snReports.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        snReportsState
-      ]
-    }),
-    MtbfReportingModule,
-
-  ],
-  declarations: [ SnReports ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        MtbfreportingModule,
+        SnReports
+    ],
 })
 class SnReportsModule { }
 

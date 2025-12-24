@@ -1,9 +1,11 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupTaskPlanTemplateService } from './ncTypeSetupTaskPlanTemplate.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -11,7 +13,7 @@ import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { TaskPlanTemplateForNcTypeDTO } from 'src/sm_client/app/common/dataservice/dto/TaskPlanTemplateForNcTypeDTO.model';
+import { TaskPlanTemplateForNcTypeDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateForNcTypeDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +29,14 @@ import { NcTaskPlanTemplateLower } from 'src/sm_client/app/common/dataservice/do
 
 @Component({
     selector: 'nc-type-setup-task-plan-template',
-    templateUrl: './ncTypeSetupTaskPlanTemplate.html'
+    templateUrl: './ncTypeSetupTaskPlanTemplate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
+    ],    
 })
 export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<TaskPlanTemplateForNcTypeDTO, NcTypeSetupDomain, NcTypeSetupTaskPlanTemplateService> {
@@ -67,9 +76,8 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateUpper>;
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
 
-    constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupTaskPlanTemplate", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, protected router: Router) {
+        super("ncTypeSetupTaskPlanTemplate", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -82,8 +90,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         this.gridContainerGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.taskPlanTemplateUpperGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
         this.taskPlanTemplateLowerGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
-        
-        
+
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -183,7 +190,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
                 e.editorElement.classList.add("uppercase");
                 e.editorOptions.maxLength = 3;
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data["disposition"] = args.value ? args.value.toUpperCase() : null;
                     e.row.data.isEdited = "T";
                     this.dataChangedInGrid();
@@ -192,7 +199,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.gridData.indexOf(e.data);
             if (index != this.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
@@ -206,7 +213,6 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     showFindFormEllipsis(data) {
         return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
     }
-
 
     addRelation() {
         this.isCreatingNewRelation = true;
@@ -419,9 +425,9 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         };
         this.relationService.getTaskPlanTemplate( request )
             .subscribe( data => {
-                $log.info( 'Received: taskPlanTemplates', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: taskPlanTemplates', data );
                 if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.taskPlanTemplates = data.taskPlanTemplates;
                 }
@@ -434,7 +440,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         gridConfig.columns = this.relationService.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
         gridConfig.height = 250;
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
                 let rows = this.ncTypeTaskPlanTemplateUpperGrid.getGridInstance().getSelectedRowsData();
@@ -451,27 +457,27 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
                 let ncTaskCodeRowData = e.component.getSelectedRowsData()[0];
-                $log.info( 'onContentRead Template', ncTaskCodeRowData );
+                // TODO: Fix hlog usage - $log.info( 'onContentRead Template', ncTaskCodeRowData );
                 if ( ncTaskCodeRowData ) {
                     this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
                 }
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.ncTaskTemplateCodeAttachSettings.attachmentGrp = e.data.attachGrpTaskPlan;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged Template', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged Template', e );
             this.loadNcTaskTemplateCodeMemoText( e );
         };
 
@@ -500,7 +506,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     }
 
     selectTaskPlanTemplate () {
-        $log.info( 'insertTask Template' );
+        // TODO: Fix hlog usage - $log.info( 'insertTask Template' );
         hideModal(this.taskPlanTemplateSelect.nativeElement);
         if (this.taskPlanTemplateUpper) {
             this.dataGrid.getGridInstance().byKey(this.taskPlanTemplateLookupKey).then(data => {
@@ -521,12 +527,12 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -539,7 +545,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

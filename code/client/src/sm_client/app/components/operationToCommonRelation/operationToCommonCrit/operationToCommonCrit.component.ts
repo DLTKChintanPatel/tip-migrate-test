@@ -1,29 +1,39 @@
-// LINT_TAG 506CEE00A15C53A0B05969909CE3E2D87F97CCC0A0113574E72855195A70BEEF
 'use strict';
-import $log from 'hlog';
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {OperationToCommonCritService} from "./operationToCommonCrit.service";
+import { Router } from '@angular/router';import {OperationToCommonCritService} from "./operationToCommonCrit.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {OperationCodeToCommonCriteriaResponseListDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import lodash from 'lodash';
-//import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
-import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {OperationCodeToCommonCriteriaResponseListDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import * as lodash from 'lodash';
+//import {OperationCodeToCommonCriteriaResponseDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 //import DevExpress from "devextreme";
 import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
-import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+import {OperationCodeToCommonCriteriaResponseDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
 import DevExpress from "devextreme";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'operation-to-common-criteria',
-    templateUrl: './operationToCommonCrit.html'
+    templateUrl: './operationToCommonCrit.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent,
+        DxTextBoxModule
+    ],
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonCritListGridContainer: string;
@@ -56,8 +66,8 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.commonCriteriaFindForm.componentSetter(e);
     }
 
-    constructor(operationToCommonCritService: OperationToCommonCritService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
+    constructor(operationToCommonCritService: OperationToCommonCritService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.operationToCommonCritService = operationToCommonCritService;
@@ -155,7 +165,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
 
             this.operationToCommonCritGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -167,7 +177,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             });
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (!this.relationDataEdited) {
                 this.domain.operationToCriteriaCurrentRecord = e.data;
             }
@@ -175,7 +185,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (!e.row) {
                 return;
             }
@@ -447,7 +457,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.relationDataEdited = true;
     }
 
-
     warehouseValueChanged(e: ValueChangedEvent, options:any){
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.domain.operationToCriteriaCurrentRecord.warehouse = e.value ? e.value.toUpperCase() : '';
@@ -459,7 +468,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.domain.operationToCriteriaCurrentRecord.critCodeOrder = e.value;
         this.relationDataEdited = true;
     }
-
 
 }
 

@@ -1,20 +1,24 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { TmClassSchedulingDomain } from './tmClassScheduling.domain';
 import { TmClassSchedulingCommonController } from './tmClassSchedulingCommon.controller';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TmTrainingClassHist } from 'src/sm_client/app/common/dataservice/domain/tmTrainingClassHist.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TmClassHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassHistRequestDTO.model';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
@@ -25,7 +29,15 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
 
 @Component({
     selector: 'tm-class-scheduling',
-    templateUrl: './tmClassScheduling.html'
+    templateUrl: './tmClassScheduling.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        RouterModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
+    ],    
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
     tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -41,8 +53,8 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     @ViewChild("classPurposeHistContainer") classPurposeHistContainer: DxHtmlEditorComponent;
     @ViewChild("instructorCommentsHistContainer") instructorCommentsHistContainer: DxHtmlEditorComponent;
     
-    constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
-        super('tmClassScheduling', domain, tmClassSchedulingService, tipSharedService);
+    constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmClassScheduling', domain, tmClassSchedulingService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -165,9 +177,12 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.tipSharedService.uiRouter.stateService.go("app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' });
-        this.domain.createRecord();
-        this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+        this.navToFormViewTab().then(success => {
+            if (success) {
+                this.domain.createRecord();
+                this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+            }
+        });
     }
 
     triggerDelete(): void {
@@ -188,7 +203,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         params.tmClassScheduleDTO.RStatus = "I";
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-            $log.info('saveUpdateClassScheduling: ', data);
+            // TODO: Fix hlog usage - $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
                 this.handleValidationErrors(data.message, this.domain.currentSelectedRecord);
                 params.tmClassScheduleDTO.RStatus = "A";
@@ -228,7 +243,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         params.tmClassScheduleDTO.RStatus = "A";
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-            $log.info('saveUpdateClassScheduling: ', data);
+            // TODO: Fix hlog usage - $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -351,7 +366,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            //, TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: TmTrainingClassHist[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -362,13 +377,13 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setAuditMemo(e.data);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }
@@ -413,4 +428,4 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             this.tmTrainingClassHistPurposeMemo = "";
         }
     }
-}
+}// Missing CommonModule export

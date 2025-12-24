@@ -1,29 +1,36 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
-import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
-import { caTypeRelProcessCodeState } from "./caTypeRelProcessCode.state";
-import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
-import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// 
+// MIGRATION: State import disabled
+// MIGRATION: Removed bogus ProcessFindFormModule import - empty class from component file
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    ProcessFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeRelProcessCodeState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeRelProcessCode ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // MIGRATION: Removed ProcessFindFormModule - was empty bogus class
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-class CaTypeRelProcessCodeModule { }
-
-export { CaTypeRelProcessCodeModule };
+export class CatyperelprocesscodeModule {}

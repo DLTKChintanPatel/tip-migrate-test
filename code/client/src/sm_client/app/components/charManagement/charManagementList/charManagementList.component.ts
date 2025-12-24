@@ -1,30 +1,37 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementListService } from './charManagementList.service';
 import {CharManagementDomain} from '../charManagement.domain';
-import $log from 'hlog';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GCharMangMentQueryDTO } from 'src/sm_client/app/common/dataservice/dto/gCharMangMentQueryDTO.model';
 
-import { getAllSortOptions, GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { getAllSortOptions, GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import * as lodash from 'lodash';
 import { CharManagementService } from '../charManagement.service';
 
 @Component({
 	selector: 'char-management-list',
-	templateUrl: './charManagementList.html'
-  })
+	templateUrl: './charManagementList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     charManagementListService: CharManagementListService;
     domain: CharManagementDomain;
@@ -41,11 +48,10 @@ export class CharManagementList extends CharManagementCommonController implement
     gridHelper: GridHelper;
     
     constructor(charManagementListService: CharManagementListService, charManagementService: CharManagementService,
-            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementList", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagementList", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
 
         this.charManagementListService = charManagementListService;
-
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -123,7 +129,7 @@ export class CharManagementList extends CharManagementCommonController implement
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.originalGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
@@ -157,7 +163,7 @@ export class CharManagementList extends CharManagementCommonController implement
 
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.charManagementListGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -170,7 +176,7 @@ export class CharManagementList extends CharManagementCommonController implement
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.charManagementListGridData.indexOf(e.selectedRowsData[0]);
@@ -179,7 +185,7 @@ export class CharManagementList extends CharManagementCommonController implement
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if(this.domain.currentSelectedRecord?.rStatus !== 'I' && this.domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I') {

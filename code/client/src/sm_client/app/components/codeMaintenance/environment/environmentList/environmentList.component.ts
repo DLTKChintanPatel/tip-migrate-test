@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EnvironmentListService } from './environmentList.service';
 import {EnvironmentDomain, EnvironmentDomainEventTypes} from '../environment.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironment.model';
+import { ChEnvironment } from 'src/sm_client/app/common/dataservice/domain/chEnvironment.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
 @Component({
 	selector: 'environment-list',
-	templateUrl: './environmentList.html'
-  })
+	templateUrl: './environmentList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class EnvironmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     environmentListService: EnvironmentListService;
     domain: EnvironmentDomain;
@@ -29,8 +31,8 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
 
     constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("environmentList", angularDataService, uiRouter, environmentDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("environmentList", angularDataService, navigationService, environmentDomain, tipSharedService, router);
 
         this.environmentListService = environmentListService;
 

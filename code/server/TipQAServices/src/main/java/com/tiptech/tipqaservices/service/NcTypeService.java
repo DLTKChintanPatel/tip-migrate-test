@@ -469,6 +469,21 @@ public class NcTypeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypeCcCdRel> ncTypeToCauseCodeRequestList =  request.getNcTypeToCauseCodeRelationList();
+
+        // Check for duplicates within the request list
+        Set<String> causeCodesInRequest = new HashSet<>();
+        for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
+            if(!element.getIsDelete().equals("T") && element.getIsNew().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getCauseCode())){
+                    String upperCauseCode = element.getCauseCode().toUpperCase();
+                    if(!causeCodesInRequest.add(upperCauseCode)){
+                        response.setMessage("DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST");
+                        return response;
+                    }
+                }
+            }
+        }
+
         for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!StringHelper.isNullorEmpty(element.getCauseCode())){
@@ -488,14 +503,14 @@ public class NcTypeService {
                     }
                 }
 
-                boolean realtionExist = isNcTypeCcCdRelExist(element, response);
+                boolean realtionExist = element.getIsNew().equals("T") && isNcTypeCcCdRelExist(element, response);
                 if(realtionExist){
                     return response;
                 }
 
             }
         }
-        
+
         for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
             if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeDAO.deleteNcTypeToCauseCode(element);
@@ -522,7 +537,7 @@ public class NcTypeService {
         NcTypeCcCdRel result = ncTypeDAO.getNcTypeToCauseCodeRecord(element.getNcType(), element.getBusinessUnit(), element.getCauseCode());
         if(result != null){
             isRelationExist = true;
-            response.setMessage("RELATION_EXIST");
+            response.setMessage("DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST");
         }
         return isRelationExist;
     }
@@ -543,6 +558,21 @@ public class NcTypeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypDefCdRel> ncTypeToDefectCodeRequestList =  request.getNcTypeToDefectCodeRelationList();
+
+        // Check for duplicates within the request list
+        Set<String> defectCodesInRequest = new HashSet<>();
+        for(NcTypDefCdRel element: ncTypeToDefectCodeRequestList){
+            if(!element.getIsDelete().equals("T") && element.getIsNew().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getDefectCode())){
+                    String upperDefectCode = element.getDefectCode().toUpperCase();
+                    if(!defectCodesInRequest.add(upperDefectCode)){
+                        response.setMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
+                        return response;
+                    }
+                }
+            }
+        }
+
         for(NcTypDefCdRel element: ncTypeToDefectCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!StringHelper.isNullorEmpty(element.getDefectCode())){
@@ -558,7 +588,7 @@ public class NcTypeService {
                     }
                 }
 
-                boolean realtionExist = isNcTypeDefectCodeRelExist(element, response);
+                boolean realtionExist = element.getIsNew().equals("T") && isNcTypeDefectCodeRelExist(element, response);
                 if(realtionExist){
                     return response;
                 }
@@ -592,7 +622,7 @@ public class NcTypeService {
         NcTypDefCdRel result = ncTypeDAO.getNcTypeToDefectCodeRecord(element.getNcType(), element.getBusinessUnit(), element.getDefectCode());
         if(result != null){
             isRelationExist = true;
-            response.setMessage("RELATION_EXIST");
+            response.setMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
         }
         return isRelationExist;
     }
@@ -613,6 +643,21 @@ public class NcTypeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypDisCdRel> ncTypeToDispCodeRequestList =  request.getNcTypeToDispCodeRelationList();
+
+        // Check for duplicates within the request list
+        Set<String> dispCodesInRequest = new HashSet<>();
+        for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
+            if(!element.getIsDelete().equals("T") && element.getIsNew().equals("T")){
+                if(!StringHelper.isNullorEmpty(element.getDisCode())){
+                    String upperDisCode = element.getDisCode().toUpperCase();
+                    if(!dispCodesInRequest.add(upperDisCode)){
+                        response.setMessage("DUPLICATE_NC_TYPE_TO_DISP_CODE_EXIST");
+                        return response;
+                    }
+                }
+            }
+        }
+
         for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!StringHelper.isNullorEmpty(element.getDisCode())){
@@ -632,14 +677,14 @@ public class NcTypeService {
                     }
                 }
 
-                boolean realtionExist = isNcTypeDispCodeRelExist(element, response);
+                boolean realtionExist = element.getIsNew().equals("T") && isNcTypeDispCodeRelExist(element, response);
                 if(realtionExist){
                     return response;
                 }
 
             }
         }
-        
+
         for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
             if(!StringHelper.isNullorEmpty(element.getIsDelete()) && element.getIsDelete().equals("T")){
                 ncTypeDAO.deleteNcTypeToDispCode(element);
@@ -666,7 +711,7 @@ public class NcTypeService {
         NcTypDisCdRel result = ncTypeDAO.getNcTypeToDispCodeRecord(element.getNcType(), element.getBusinessUnit(), element.getDisCode());
         if(result != null){
             isRelationExist = true;
-            response.setMessage("DUPLICATE_NC_RELATION_EXISTS");
+            response.setMessage("DUPLICATE_NC_TYPE_TO_DISP_CODE_EXIST");
         }
         return isRelationExist;
     }

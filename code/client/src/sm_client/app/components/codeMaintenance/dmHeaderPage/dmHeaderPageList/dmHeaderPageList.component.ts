@@ -1,46 +1,50 @@
-// LINT_TAG DF800967CCE6969464B16842CAA645738CC9AC0547279FD7924A1CFFDF1D97E7
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import BaseComponentController from '../../../baseComponent.controller';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { DmHeaderPageCommonController } from '../dmHeaderPageCommon.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {DmHeaderPageDomain, DmHeaderPageDomainEventTypes} from '../dmHeaderPage.domain';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { DmProcessReport } from '../../../../common/dataservice/domain/dmProcessReport.model';
-import { DmProcessReportRequestDTO } from '../../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
-import lodash from 'lodash';
+import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmProcessReportRequestDTO.model';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'dm-header-page-list',
-	templateUrl: './dmHeaderPageList.html'
+	templateUrl: './dmHeaderPageList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
-export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class DmHeaderPageList extends DmHeaderPageCommonController implements OnInit, OnDestroy, AfterViewInit {
     dmHeaderPageListService: DmHeaderPageListService;
-    domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     firstLoad: boolean;
     dmHeaderPageListGridContainer: string;
     dmHeaderPageListGridGenericName: string;
     dmHeaderPageListGridConfig: TipGridConfig<DmProcessReport>;
     dmHeaderPageListGridHelper: GridHelper;
-    
+
     @ViewChild(GridComponent) dmHeaderPageListGrid: GridComponent;
 
-    constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPageList", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+    constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmHeaderPageList", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
         this.dmHeaderPageListService = dmHeaderPageListService;
-        this.domain = dmHeaderPageDomain;       
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -165,7 +169,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.dmheaderpage.dmheaderpagegeneral");
+                    this.navigate(['/app/dmheaderpage/dmheaderpagegeneral']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

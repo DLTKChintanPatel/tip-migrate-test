@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { SrVendorType } from '../../../common/dataservice/domain/SrVendorType.model';
+import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SupplierTypeDomainEventTypes = DomainEventTypes;
 
@@ -34,16 +34,16 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSrVendorType467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.suppliertype", "SUPPLIER_TYPE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/suppliertype", "SUPPLIER_TYPE");
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+    onBusinessUnitUpdated(queryData: any) {
+        this.businessUnit = queryData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    shouldClear(queryData: any): boolean {
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -117,10 +117,10 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
-            "revisedBy":        userData.loginId,
-            "businessUnit" :    userData.businessUnit
+            "revisedBy":        queryData.loginId,
+            "businessUnit" :    queryData.businessUnit
         };
     }
 

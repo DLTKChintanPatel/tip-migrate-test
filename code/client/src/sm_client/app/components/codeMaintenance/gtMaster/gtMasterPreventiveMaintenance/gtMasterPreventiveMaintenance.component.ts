@@ -1,31 +1,34 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash'; 
+import * as lodash from 'lodash'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterPreventiveMaintenanceService } from "./gtMasterPreventiveMaintenance.service";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtIntervalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtIntervalRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GtIntervalResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIntervalResponseDTO.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { MaintenanceDetailsComponent } from '../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.component';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     isNew?: boolean;
@@ -33,7 +36,17 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
 
 @Component({
     selector: 'gt-master-preventive-maintenance',
-    templateUrl: './gtMasterPreventiveMaintenance.html'
+    templateUrl: './gtMasterPreventiveMaintenance.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        SupplierFindFormComponent,
+        ProcedureCodeFindFormComponent,
+        MaintenanceDetailsComponent,
+        DxTextBoxModule
+    ]
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     tabViewOnly: boolean;
@@ -74,8 +87,8 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain, router: Router) {
+        super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -189,7 +202,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -208,7 +221,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.preventiveMaintenanceDataEdited == true && e.data != this.currentSelectedRecord) {
                 e.cancel = true;
             } else {
@@ -223,7 +236,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentRecordIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
             this.currentSelectedRecord = e.selectedRowKeys[0];
             if (!this.preventiveMaintenanceDataEdited) {
@@ -232,7 +245,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.preventiveMaintenanceDataEdited) {
                     this.currentSelectedRecord = e.data;
@@ -343,7 +356,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "pmType") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.pmType = args.value;
@@ -419,7 +432,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
         this.gtMasterPreventiveMaintenanceService.listIntervalType( params )
             .subscribe( data => {
-                $log.info( 'listIntervalType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listIntervalType: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -654,7 +667,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
@@ -668,7 +681,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -680,7 +693,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                         this.saveGtMasterDataToDb(true);
@@ -697,4 +710,4 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         options.setValue(e.value ? e.value.toUpperCase() : null);
         this.dataModified();
     }
-}
+}// Missing CommonModule export

@@ -1,11 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { faiListState } from "./faiList.state";
-import { FaiListComponent } from "./faiList.component";
-import { FormsModule } from "@angular/forms";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
@@ -13,11 +19,14 @@ import { FormsModule } from "@angular/forms";
         FormsModule,
         GridModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-            states: [faiListState]
-        })
-    ], 
-    declarations: [FaiListComponent]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
+    declarations: [
+    ],
 })
-class FaiListModule {}; 
-export { FaiListModule };
+export class FaiListModule {} 

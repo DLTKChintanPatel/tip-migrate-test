@@ -2,22 +2,21 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import DataSource from "devextreme/data/data_source";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
-import $log from 'hlog';
 import { LoginIdListService } from "./loginIdList.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig, TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import * as lodash from 'lodash';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipPivotGridConfig } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import { TipPivotGridHelper } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import { TipPivotGridComponent } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoginIdService } from "../loginId.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
@@ -27,12 +26,28 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     selector: 'login-id-list',
-    templateUrl: './loginIdList.html'
+    templateUrl: './loginIdList.html',
+    standalone: true,
+    imports: [
+    TipPivotGridComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent,
+    LoginIdFindFormComponent,
+    DepartmentFindFormComponent
+  ],
+    
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
     loginIdListGridContainer: string;
@@ -58,8 +73,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
-
-
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
@@ -72,11 +85,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdList", loginIdService, domain, tipSharedService);
+    constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdList", loginIdService, domain, tipSharedService, router);
         this.initiate();
     }
-   
 
     ngOnInit(): void {
         super.onInit();
@@ -96,7 +108,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.setupGrid();
 
-    
     }
     setupGrid() {
         this.domain.dataGrid = this.dataGrid;
@@ -111,7 +122,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
         return pivotGridConfig;
     }
-
 
   ngOnDestroy(): void {
     if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
@@ -130,7 +140,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.domain.isPivotGridUpdated = false;
 
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
-
 
         this.mapSource = new DataSource({
             "store":    this.domain.loginIdGridData.slice(),
@@ -208,7 +217,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         const superOnContentReady = gridConfig.onContentReady;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');   
+            // TODO: Fix hlog usage - $log.info('onContentReady');   
             e.component.beginUpdate();
            // this.onLoadData(e);
             superOnContentReady(e);
@@ -225,8 +234,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,(() => this.openPivotGrid())));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-
-        
 
         return gridConfig;
     }
@@ -309,15 +316,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
     }
     navigateToDetailPage() : void {
-        this.navToTab('app.accesscontrol.loginid.loginiddetails');
-    }
-    navToTab(url: string, reload?: boolean): void {
-        if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
-        } else {
-            this.uiRouter.stateService.go(url);
-        }
-
+        this.navigate(['/app/accesscontrol/loginid/loginiddetails']);
     }
         showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -348,7 +347,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         })
     }
 
-
     openLoginIdFindFormModal() {
         this.loginIdFindForm.loadComponent().then((element) => {
             element.showFindForm();
@@ -363,7 +361,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         }
     }
 
-
     loginIdFindFormGridClickOK(logins: LoginIdFindFormEvent) {
         let login = logins[0];
         if (login) {
@@ -371,7 +368,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         }
     }
 
- 
     clearMassUpdate() {
         
         this.massUpdateSupervisor = null;
@@ -457,7 +453,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         });
     }
 
-   
     refreshList() {
         if (this.domain.savedQuery) {
             if (this.dataGrid && this.dataGrid.getGridInstance()) {
@@ -468,7 +463,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
             this.domain.gridRefreshClicked = false;
         }
     }
-
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
@@ -481,4 +475,4 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
-}
+}// Missing CommonModule export

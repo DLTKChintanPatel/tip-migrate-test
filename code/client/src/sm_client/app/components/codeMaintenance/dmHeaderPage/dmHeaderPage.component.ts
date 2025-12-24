@@ -1,38 +1,39 @@
-// LINT_TAG B85E68A3587CEE1459B9DB1A5F5319773BE3B2B7638D3BB9F2740D756F85D602
-'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import BaseComponentController from '../../baseComponent.controller';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DmHeaderPageCommonController } from './dmHeaderPageCommon.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
-import { DmProcessReportRequestDTO } from '../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmProcessReportRequestDTO.model';
 
 @Component({
     selector: 'dm-header-page',
-    templateUrl: './dmHeaderPage.html'
+    templateUrl: './dmHeaderPage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 
-export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
+export class DmHeaderPage extends DmHeaderPageCommonController implements OnInit, OnDestroy {
     dmHeaderPageService: DmHeaderPageService;
     angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     vari: any[];
-    
-    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPage", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+
+    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageService = dmHeaderPageService;
         this.angularDataService = angularDataService;
-        this.domain = dmHeaderPageDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -45,7 +46,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
 
         this.validateUnAuthorizedAccess("DMfrmDMRptSetup651", "NOT_AUTHORIZED");
 
-        if (!this.uiRouter.globals.$current.name.includes('app.dmheaderpage')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/dmheaderpage')) {
             this.domain.clear();
         }
     }
@@ -117,7 +118,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.uiRouter.stateService.go('app.dmheaderpage.dmheaderpagegeneral');
+        this.navigate(['/app/dmheaderpage/dmheaderpagegeneral']);
     }
 
     getNewDmHeaderPage() {
@@ -233,42 +234,5 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
         this.domain.clearFlags();
         this.domain.dispatchEvent('DM_HEADER_PAGE_RECORD_CHANGED');
-    }
-
-    checkShouldPreventStateChange(goingToState) {
-        let shouldPreventStateChange = false;
-        let dmHeaderPageTabList = [
-            'dmHeaderPageGeneral',
-            'dmHeaderPageBody'
-        ];
-        if (dmHeaderPageTabList.indexOf(this.name) != -1) {
-            let allowedState = [
-                'app.dmheaderpage.dmheaderpagegeneral',
-                'app.dmheaderpage.dmheaderpagebody'
-            ];
-            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        }
-        return shouldPreventStateChange;
-    }
-
-    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        console.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                console.info("goingtostate=", transitionInfo.goingToState);
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
-                if (shouldPreventStateChange) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }

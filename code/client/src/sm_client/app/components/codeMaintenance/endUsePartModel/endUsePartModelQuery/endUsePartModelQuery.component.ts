@@ -1,29 +1,40 @@
 'use strict';
-import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'end-use-part-model-query',
-	templateUrl: './endUsePartModelQuery.html'
+	templateUrl: './endUsePartModelQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelQueryService: endUsePartModelQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelQuery", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+    constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelQuery", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.endusepartmodel")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/endusepartmodel")) {
             this.domain.clear();
         }
     }
@@ -37,14 +48,12 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
     }
 
     clearQuery() {
-        $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.queryData.usingChildren = false;
         this.domain.queryData.active = true;
     }
 
     queryData() {
-        $log.info('queryData');
         let params = {
             "modelNumber":  this.domain.queryData.modelNumber,
             "modelDesc":    this.domain.queryData.modelDesc,
@@ -55,14 +64,13 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
         };
         this.endUsePartModelQueryService.getEndUsePartModelList(params)
             .subscribe(data => {
-                $log.info('endUsePartModelList: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                    this.navigate(['/app/codemaintenance/endusepartmodel/endusepartmodellist']);
                 }
             });
     }

@@ -7,6 +7,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type NcEscalationDomainEventTypes = DomainEventTypes;
 
@@ -21,6 +22,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
     originalGridData: (Nonconform) [];
     newRecord: boolean;
     queryData: NcEscalationQueryData;
+    userData: NcEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +37,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcEscalation199';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ncescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/ncescalation", "RESULT");
         this.clear();
     }
 
@@ -49,6 +51,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
 
     clear () {
         this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -153,6 +156,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {};
+        this.userData = {};
         this.allOpenStatusSelected = false;
     }
 

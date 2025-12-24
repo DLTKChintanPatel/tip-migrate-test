@@ -1,26 +1,38 @@
-// LINT_TAG 9C2FA760358884138A2793D1C40B8E568D0247BA1F2143F264A8F8D05844CC0D
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ConsumableTransactionService } from './consumableTransaction.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
-import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ConsumableInventoryFindFormComponent } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
-import { GtInventory } from '../../../../../common/dataservice/domain/gtInventory.model';
-import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
-import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto/gtInventoryListRequestDTO.model';
-
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ConsumableInventoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
+import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryListRequestDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'consumable-transaction',
-    templateUrl: './consumableTransaction.html'
+    templateUrl: './consumableTransaction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        ConsumableInventoryFindFormComponent,
+        CapitalizeDirective
+    ],
 })
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {
@@ -32,8 +44,8 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
     @ViewChild(ConsumableInventoryFindFormComponent) consumableInventoryFindFormComponent: ConsumableInventoryFindFormComponent;
     
     constructor(consumableTransactionDomain: ConsumableTransactionDomain, angularDataService: AngularDataService, consumableTransactionService: ConsumableTransactionService,
-        tipSharedService: TipSharedService) {
-        super("consumableTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
+        tipSharedService: TipSharedService, protected router: Router) {
+        super("consumableTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService, router);
         this.angularDataService = angularDataService;
         this.domain = consumableTransactionDomain;
         this.vari = this.angularDataService.returnLanguage();
