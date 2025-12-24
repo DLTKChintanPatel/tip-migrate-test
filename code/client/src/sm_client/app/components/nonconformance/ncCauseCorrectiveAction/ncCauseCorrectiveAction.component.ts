@@ -175,7 +175,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCCauseParentId", false);
         }
         this.setIsStatusViewOnly(false);
-        this.loadData();
+
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.loadData();
+        });
 	}
 
 	setLanguageFromUiConfiguration(): void {

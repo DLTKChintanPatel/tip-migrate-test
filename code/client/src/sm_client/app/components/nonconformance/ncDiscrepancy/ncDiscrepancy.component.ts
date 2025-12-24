@@ -450,7 +450,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.setLanguageFromUiConfiguration();
         }
-        this.loadData();
+
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.loadData();
+        });
 	}
 
 	setLanguageFromUiConfiguration(): void {
@@ -462,6 +465,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     loadData(): void {
+        this.ncRecord = {};
+
         // No need to check where it came from, ncList always loads current record
         let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
                 this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
