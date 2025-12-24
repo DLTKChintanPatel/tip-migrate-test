@@ -1138,15 +1138,6 @@ export class LoginIdCommonController extends BaseComponentController {
             }
         }
     }
-
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Uses NavigationService for proper path mapping
-     */
-    protected convertStateToRoute(stateName: string): string {
-        return this.navigationService.getRouteForState(stateName);
-    }
-
 }
 
 type modifyPasswordType = {
