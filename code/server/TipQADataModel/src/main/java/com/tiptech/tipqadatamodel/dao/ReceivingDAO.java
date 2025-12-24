@@ -506,15 +506,22 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         session.saveOrUpdate(riRecord);
+        session.flush();
 
         RiRecordAudit riRecordAudit = new RiRecordAudit();
         BeanUtils.copyProperties(riRecordAudit, riRecord);
         RiRecordAudit auditCheck = getRiRecordAudit(session, riRecord.getBusinessUnit(), riRecord.getRisn(), riRecord.getRevision());
         boolean saveAuditTrail = auditCheck == null;
         if(!saveAuditTrail) {
-            logger.error("RI Audit Trail revision " + riRecord.getRevision() + " for risn " + riRecord.getRisn() + " BU: " + riRecord.getBusinessUnit() + " already exists in the database.");
+            String errorMsg = "RI Audit Trail revision " + riRecord.getRevision() +
+                            " for risn " + riRecord.getRisn() +
+                            " BU: " + riRecord.getBusinessUnit() +
+                            " already exists in the database. This indicates a duplicate audit trail record.";
+            logger.error(errorMsg);
+            throw new IllegalStateException(errorMsg);
         } else {
             session.save(riRecordAudit);
+            session.flush();
         }
 
     }
