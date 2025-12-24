@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, computed } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, computed } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetCategoryListService } from './assetCategoryList.service';
 import {AssetCategoryDomain, AssetCategoryDomainEventTypes} from '../assetCategory.domain';
@@ -17,8 +17,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     standalone: true,
     imports: [
         GenericCodeMaintenanceListComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy {
     codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);

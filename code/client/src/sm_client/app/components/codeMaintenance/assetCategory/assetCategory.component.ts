@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
@@ -18,8 +18,7 @@ import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/com
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  ]
   })
 export class AssetCategory extends BaseComponentController implements OnInit, OnDestroy{
 	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
