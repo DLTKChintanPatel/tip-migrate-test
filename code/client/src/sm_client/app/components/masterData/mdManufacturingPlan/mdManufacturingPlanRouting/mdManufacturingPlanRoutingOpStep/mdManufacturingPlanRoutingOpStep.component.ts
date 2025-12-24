@@ -158,7 +158,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
-            //this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 

@@ -2341,12 +2341,18 @@ class BaseComponentController {
      * Uses NavigationService for enterprise-level component reload management
      * @param url Current URL for component path extraction
      */
-    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
+    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = false): Promise<boolean> {
         let currentUrl = this.getURLFromState(urlOrState);
         return this.navigationService.navigateWithReload(currentUrl, queryParams, inherit);
     }
 
-    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
+    /**
+     * Navigate to a route with optional state params
+     * @param urlOrState Route URL array or state object
+     * @param queryParams State params to pass
+     * @param inherit Whether to inherit current state params (default: false)
+     */
+    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = false): Promise<boolean> {
         if (Array.isArray(urlOrState) && urlOrState.length > 0) {
             return this.navigationService.navigate(urlOrState, queryParams, inherit);
         } else if (urlOrState && typeof urlOrState === 'object' && !Array.isArray(urlOrState)) {
