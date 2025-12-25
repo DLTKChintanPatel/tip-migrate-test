@@ -47,7 +47,6 @@ import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sa
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
@@ -71,6 +70,7 @@ import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/c
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipQaUiSignalComponent } from '../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 type SetParamsType = {
     supplier?: string,
@@ -89,7 +89,7 @@ type SetParamsType = {
         CommonModule,
         GridComponent,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
         CommodityFindFormComponent,
@@ -257,7 +257,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
 
     constructor(private auditIdentificationService: AuditIdentificationService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public angularDataService: AngularDataService, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService, router);
@@ -273,10 +273,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.standardView.update(elements =>
                 elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
             );
-            if (this.adminDrawerView && this.adminDrawerView.length > 0) {
-                this.adminDrawerView = this.adminDrawerView.map(el =>
+            if (this.adminDrawerView() && this.adminDrawerView().length > 0) {
+                this.adminDrawerView.set(this.adminDrawerView().map(el =>
                     el.isCustomElement ? el : {...el, dataSource: record}
-                );
+                ));
             }
         });
     }
@@ -537,7 +537,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.receiving = true;
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.adminDrawerView, this.receiving, this.updateAmType.bind(this));
+                const adminDrawer = this.adminDrawerView();
+                uiLayoutUtils.checkValidationType(adminDrawer, this.receiving, this.updateAmType.bind(this));
+                // Update signal after mutation
+                this.adminDrawerView.set([...adminDrawer]);
             }
         };
         this.sortableOptionsCriticalView = {
@@ -584,7 +587,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (uiLayoutObj) {
                         // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.standardView(), this.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.standardView(), this.adminDrawerView() ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
@@ -592,7 +595,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                             this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                         }
                     }
                 } else {
@@ -602,7 +605,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
-                let combinedArrayOfAllSection = [ this.criticalView(), this.standardView(), this.adminDrawerView ];
+                let combinedArrayOfAllSection = [ this.criticalView(), this.standardView(), this.adminDrawerView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.lookUpUIElementById.get("supplier").elementType = this.userData.restrictSupplier ? "dropdown" : "searchableinput"; //for Supplier
                 this.applyMenuItemAccess();
@@ -655,14 +658,23 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.standardAuditObjectiveAttachSettings.isViewOnly = true;
         }
         $("#2").attr('contenteditable', `${false}`);
+        const critical = this.criticalView();
+        const standard = this.standardView();
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView() ) {
-            combinedArrayOfAllSection.push(this.criticalView());
+        if ( critical ) {
+            combinedArrayOfAllSection.push(critical);
         }
-        if ( this.standardView() ) {
-            combinedArrayOfAllSection.push(this.standardView());
+        if ( standard ) {
+            combinedArrayOfAllSection.push(standard);
         }
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if ( critical ) {
+            this.criticalView.set([...critical]);
+        }
+        if ( standard ) {
+            this.standardView.set([...standard]);
+        }
     }
     updateViews() {
         this.updateFracasIdentifierList();
@@ -765,9 +777,17 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(): void {
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView());
+        const adminDrawer = this.adminDrawerView();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawer);
+        this.adminDrawerView.set([...adminDrawer]);
+
+        const critical = this.criticalView();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(critical);
+        this.criticalView.set([...critical]);
+
+        const standard = this.standardView();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(standard);
+        this.standardView.set([...standard]);
     }
 
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
@@ -775,7 +795,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         //remove dataSource so the object is not saved in the json string in the database.
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.
@@ -808,7 +828,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
             {
                 "id":                      "approvedBy",
                 "elementType":             "input",
@@ -1033,7 +1053,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
             }
-        ];
+        ]);
         this.criticalView.set([
             {
                 "id":                      "summary",
@@ -1469,13 +1489,21 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
     ]);
         if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration() || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-            uiLayoutUtils.disableValidationIcons(this.criticalView());
-            uiLayoutUtils.disableValidationIcons(this.standardView());
+            const adminDrawer = this.adminDrawerView();
+            uiLayoutUtils.disableValidationIcons(adminDrawer);
+            this.adminDrawerView.set([...adminDrawer]);
+
+            const critical = this.criticalView();
+            uiLayoutUtils.disableValidationIcons(critical);
+            this.criticalView.set([...critical]);
+
+            const standard = this.standardView();
+            uiLayoutUtils.disableValidationIcons(standard);
+            this.standardView.set([...standard]);
         }
 
         if (this.isFromAmUIConfig && this.amTypeDomain) {
-            [ ...this.adminDrawerView,
+            [ ...this.adminDrawerView(),
                 ...this.criticalView(),
                 ...this.standardView()
             ]
@@ -1738,14 +1766,23 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.standardAuditObjectiveAttachSettings.isViewOnly = true;
         }
         $("#2").attr('contenteditable', `${false}`);
+        const critical = this.criticalView();
+        const standard = this.standardView();
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView() ) {
-            combinedArrayOfAllSection.push(this.criticalView());
+        if ( critical ) {
+            combinedArrayOfAllSection.push(critical);
         }
-        if ( this.standardView() ) {
-            combinedArrayOfAllSection.push(this.standardView());
+        if ( standard ) {
+            combinedArrayOfAllSection.push(standard);
         }
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if ( critical ) {
+            this.criticalView.set([...critical]);
+        }
+        if ( standard ) {
+            this.standardView.set([...standard]);
+        }
     }
 
     enableDisableFields() {
@@ -2982,8 +3019,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for (let i = 0; i < this.adminDrawerView().length; i++) {
+                let hiddenElement = this.adminDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -2997,7 +3034,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 elmentToMove.isVisible = true;
                 this.criticalView.update(view => view.filter(el => el.id != element));
                 this.standardView.update(view => view.filter(el => el.id != element));
-                this.adminDrawerView.push(elmentToMove);
+                this.adminDrawerView.update(view => [...view, elmentToMove]);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -3068,34 +3105,63 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.amTypeDomain.recordEdited = true;
             this.amTypeDomain.saveDataDisable = false;
 
-            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, [this.criticalView(), this.standardView()]);
+            const adminDrawer = this.adminDrawerView();
+            const critical = this.criticalView();
+            const standard = this.standardView();
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(adminDrawer, [critical, standard]);
+            // Update signals after mutation
+            this.adminDrawerView.set([...adminDrawer]);
+            this.criticalView.set([...critical]);
+            this.standardView.set([...standard]);
         }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
+        const critical = this.criticalView();
+        const standard = this.standardView();
+        const adminDrawer = this.adminDrawerView();
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView() ) {
-            combinedArrayOfAllSection.push(this.criticalView());
+        if ( critical ) {
+            combinedArrayOfAllSection.push(critical);
         }
-        if ( this.standardView() ) {
-            combinedArrayOfAllSection.push(this.standardView());
+        if ( standard ) {
+            combinedArrayOfAllSection.push(standard);
         }
-        combinedArrayOfAllSection.push(this.adminDrawerView);
+        combinedArrayOfAllSection.push(adminDrawer);
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if ( critical ) {
+            this.criticalView.set([...critical]);
+        }
+        if ( standard ) {
+            this.standardView.set([...standard]);
+        }
+        this.adminDrawerView.set([...adminDrawer]);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
+        const critical = this.criticalView();
+        const standard = this.standardView();
+        const adminDrawer = this.adminDrawerView();
         let combinedArrayOfAllSection = [];
-        if ( this.criticalView() ) {
-            combinedArrayOfAllSection.push(this.criticalView());
+        if ( critical ) {
+            combinedArrayOfAllSection.push(critical);
         }
-        if ( this.standardView() ) {
-            combinedArrayOfAllSection.push(this.standardView());
+        if ( standard ) {
+            combinedArrayOfAllSection.push(standard);
         }
-        combinedArrayOfAllSection.push(this.adminDrawerView);
+        combinedArrayOfAllSection.push(adminDrawer);
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateAmType.bind(this));
+        // Update signals after mutation
+        if ( critical ) {
+            this.criticalView.set([...critical]);
+        }
+        if ( standard ) {
+            this.standardView.set([...standard]);
+        }
+        this.adminDrawerView.set([...adminDrawer]);
     }
 
     openPreviewCritGridModal() {
