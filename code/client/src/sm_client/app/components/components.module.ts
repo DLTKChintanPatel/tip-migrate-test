@@ -122,7 +122,6 @@ import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 import { TransferModule } from "./transfer/transfer.module";
-import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -255,7 +254,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
-    GtProcessModule,
     TestInspectModule,
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,

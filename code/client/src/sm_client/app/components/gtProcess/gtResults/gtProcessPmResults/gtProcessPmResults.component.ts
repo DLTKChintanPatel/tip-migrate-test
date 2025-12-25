@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, viewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
@@ -24,7 +24,6 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { GtUpdateCaliResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -41,7 +40,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import dxHtmlEditor from 'devextreme/ui/html_editor';
+import dxHtmlEditor, { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -53,11 +52,13 @@ import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domai
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipQaUiSignalComponent } from '../../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 @Component({
     selector: 'gt-process-pm-results',
     templateUrl: './gtProcessPmResults.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -65,7 +66,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         StandardTextFindFormComponent,
         AssetNumberFindFormComponent,
         LocationFindFormComponent,
@@ -78,26 +79,55 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
+    // Signal properties
+    maintSchedulingGridData = signal<GtPreventMaintenance[]>([]);
+    historyList = signal<StandardToolUsedHistoryObj[]>([]);
+    maintSchedulingGridConfig = signal<TipGridConfig<any> | undefined>(undefined);
+    generalFields = signal<TipQaUiElement[]>([]);
+    remarkText = signal<string>(''); // Signal for DxHtmlEditor binding
+    stdToolNumDataGrid = viewChild<GridComponent>('stdToolNum');
+    maintSchedulingDataGrid = viewChild<GridComponent>('maintScheduling');
+
+    // GRID_CONTAINERS_GENERIC_NAMES properties
     maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
     maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGridData: GtPreventMaintenance[];
-    historyList: StandardToolUsedHistoryObj[];
+
+    // Boolean flags
     loadDataFlag: boolean;
-    maintSchedulingGridConfig: TipGridConfig<any>;
-    savedDataWarningMsgs: string[];
     userAcceptedAllWarnings: boolean;
     skipPassFailValidation: boolean;
     toolValidWarningAccepted: boolean;
     pmResultDataModified: boolean;
     isLoadingMemoData: boolean = false; // Flag to prevent false change detection during data loading
+    validData: boolean;
+    isContentLoaded: boolean;
+
+    // Object properties
     orignalPrevMaintRec: GtUpdateCaliResultsRequestObj;
     gtMaster: GtMaster;
     inspectorsRemarksSettings: TipAttachmentSettings;
     lookUpUIElementById: any;
-    generalFields: TipQaUiElement[];
+
+    // String array properties
+    savedDataWarningMsgs: string[];
+
+    // String properties
+    warningYesNoMessage: string;
+    critCodeString: string;
+    focusId: string;
+    warningYesNoMessage2: string;
+
+    // Number properties
+    gridKey: any;
+    selectedRelationIndex: number;
+    prevAttachGrp: number;
+
+    // ViewChild decorators
     @ViewChild("inspectorsRemarks") inspectorsRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('inspRemarkContainer') inspRemarkContainerEditorComponent: DxHtmlEditorComponent;
     @ViewChild('historyDataGrid') historyDataGrid: GridComponent;
+
+    // LazyLoadedChildHelper properties
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     standardTextFindFormComponent = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
@@ -106,18 +136,6 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    remarkText: string;
-    warningYesNoMessage: string;
-    critCodeString: string;
-    focusId: string;
-    warningYesNoMessage2: string;
-    validData: boolean;
-    @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
-    @ViewChild('maintScheduling') maintSchedulingDataGrid: GridComponent; 
-    gridKey: any;
-    selectedRelationIndex: number;
-    isContentLoaded: boolean;
-    prevAttachGrp: number;
     
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindFormComponent.componentSetter(element);
@@ -153,15 +171,15 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         super.onInit();
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
-        this.stdToolNumGridData = [];
+        this.stdToolNumGridData.set([]);
 
         this.maintSchedulingContainer = GRID_CONTAINERS_GENERIC_NAMES.MAINT_SCHEDULING_CONTAINER;
         this.maintSchedulingGenericName = GRID_CONTAINERS_GENERIC_NAMES.MAINT_SCHEDULING_GENERIC_NAME;
-        this.maintSchedulingGridData = [];
+        this.maintSchedulingGridData.set([]);
 
         this.historyListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
-        this.historyList = [];
+        this.historyList.set([]);
         this.loadDataFlag = true;
         this.parentScope = this;
         this.isContentLoaded = false;
@@ -187,16 +205,16 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance());
+        this.stdToolNumGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid().getGridInstance()));
+        this.auditListGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance()));
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.stdToolNumGridConfig = this.getListGridConfig(this);
-                this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
+                this.stdToolNumGridConfig.set(this.getListGridConfig(this));
+                this.maintSchedulingGridConfig.set(this.getMaintScheGridConfig());
             });
         } else {
-            this.stdToolNumGridConfig = this.getListGridConfig(this);
-            this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
+            this.stdToolNumGridConfig.set(this.getListGridConfig(this));
+            this.maintSchedulingGridConfig.set(this.getMaintScheGridConfig());
         }
         this.setAttachmentSettings();
         this.setEditorConfig();
@@ -209,7 +227,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.skipPassFailValidation = false;
         this.toolValidWarningAccepted = false;
         this.pmResultDataModified = false;
-        this.domain.recordEdited = false;
+        this.domain.recordEdited.set(false);
         this.getStandardToolNumbers();
         this.loadPmSchedulingGridData().then( () => {
             this.loadData();
@@ -238,11 +256,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     loadData(): void {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "toolNum":      this.domain.gtSelectRow.toolNum
+                "gtsn":         this.domain.gtSelectRow().gtsn,
+                "businessUnit": this.domain.gtSelectRow().businessUnit,
+                "toolNum":      this.domain.gtSelectRow().toolNum
             };
             this.gtProcessPmResultsService.getGtCalibrationRecord(params).subscribe(data => {
                 if (data.message) {
@@ -284,18 +302,18 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     loadPmSchedulingGridData(): Promise<unknown> {
-        if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "toolNum":      this.domain.gtSelectRow.toolNum
+                "gtsn":         this.domain.gtSelectRow().gtsn,
+                "businessUnit": this.domain.gtSelectRow().businessUnit,
+                "toolNum":      this.domain.gtSelectRow().toolNum
             };
             return firstValueFrom(this.gtProcessPmResultsService.getGtPmSchedulingList(params)).then(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#gtPrevMaintResultsWarningModal");
                 } else {
-                    this.maintSchedulingGridData = data.gtPreventMaintenanceList || [];
+                    this.maintSchedulingGridData.set(data.gtPreventMaintenanceList || []);
                 }
             });
         } else {
@@ -308,7 +326,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     loadUILayouts(): void {
         this.defaultUiFields();
         let uiView: TipQaUiElement[][] = this.getUILayoutView();
-        if (!this.objectIsEmpty(this.currentPrevMaintRec) && !this.objectIsEmpty(this.domain.gtSelectRow)) {
+        if (!this.objectIsEmpty(this.currentPrevMaintRec) && !this.objectIsEmpty(this.domain.gtSelectRow())) {
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
             });
@@ -317,11 +335,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if (!this.currentPrevMaintRec.gtMasterRec) {
             this.currentPrevMaintRec.gtMasterRec = {};
         }
-        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData);
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData());
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
             if (!this.screenIsReadOnly()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
+                this.checkRecordLockStatus(this.domain.gtSelectRow().gtsn).then( data => {
                     if (!this.objectIsEmpty(data)) {
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
@@ -333,7 +351,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                                 showModal('#gtPrevMaintResultsWarningModal');
                             }
                         } else {
-                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow());
                         }
                     }
                 });
@@ -368,6 +386,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
             this.currentPrevMaintRec.remarkText = data;
             this.orignalPrevMaintRec.remarkText = data;
+            // Update the signal bound to the editor
+            this.remarkText.set(data);
             // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
             setTimeout(() => {
                 this.isLoadingMemoData = false;
@@ -422,18 +442,18 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         gridConfig.onEditorPreparing = (e) => {
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
-        gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.stdToolNumGridHelper().initGridStateStoring();
+        gridConfig.toolbar = this.stdToolNumGridHelper().getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
 
     getUILayoutView(): TipQaUiElement[][] {
-        return [ this.generalFields ];
+        return [ this.generalFields() ];
     }
 
     defaultUiFields(): void {
-        this.generalFields = [ {
+        this.generalFields.set([ {
             "id":                "startDate",
             "elementType":       "date",
             "displayLabelID":    "DATE_STARTED",
@@ -589,7 +609,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "ngClickEvent":          this.openLocationFind.bind(this),
             "isRequiredIconVisible": false,
         }
-    ];
+    ]);
     }
 
     checkSupplier(): void {
@@ -647,13 +667,18 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     standardTextFindFormGridClickOK(standardText: StandardTextFindFormOkClickEvent): void {
+        let newRemarkText: string;
         if (this.currentPrevMaintRec.remarkText) {
-            this.remarkText = this.currentPrevMaintRec.remarkText + "\n" + standardText.memoText;
-            this.currentPrevMaintRec.remarkText = this.remarkText;
+            newRemarkText = this.currentPrevMaintRec.remarkText + "\n" + standardText.memoText;
         } else {
-            this.remarkText = standardText.memoText;
-            this.currentPrevMaintRec.remarkText = this.remarkText;
+            newRemarkText = standardText.memoText;
         }
+
+        // Update the signal (bound to editor), currentPrevMaintRec, and orignalPrevMaintRec
+        this.remarkText.set(newRemarkText);
+        this.currentPrevMaintRec.remarkText = newRemarkText;
+        this.orignalPrevMaintRec.remarkText = newRemarkText;
+
         if (standardText.attachmentGrpUpdated) {
             this.inspectorsRemarksSettings.attachmentGrp = standardText.attachmentGrp;
             this.currentPrevMaintRec.attachmentGrp = standardText.attachmentGrp;
@@ -670,7 +695,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     validateBeforeSave(): boolean {
-        if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier && this.isSupplierSiteCodeEditable(this.maintSchedulingGridData)) {
+        if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier && this.isSupplierSiteCodeEditable(this.maintSchedulingGridData())) {
             this.warningMessage = this.getVariMessage('ENTER_VALID_SUPPLIER');
             showModal("#gtPrevMaintResultsWarningModal");
             return false;
@@ -734,18 +759,18 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     saveOrCompleteCalibration(isComplete: boolean): void {
-        if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
+        if (this.domain.gtSelectRow().gtsn && this.currentPrevMaintRec.gtsn) {
             let currentPrevMaintRec: GtUpdateCaliResultsRequestObj = lodash.cloneDeep(this.currentPrevMaintRec);
-            let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData);
+            let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData());
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params: GtUpdateCaliResultsRequestDTO = {
                 "isCompleting":   isComplete ? true : false,
                 "isUpdating":     !isComplete,
                 "gtCalRecordDTO": this.covertDateFieldsForDB(currentPrevMaintRec),
                 "userAcceptedAllWarnings":   this.userAcceptedAllWarnings,
-                "gtType":                    this.domain.gtData.gtype,
-                "businessUnit":              this.domain.gtSelectRow.businessUnit,
-                "gtsn":                      this.domain.gtSelectRow.gtsn,
+                "gtType":                    this.domain.gtData().gtype,
+                "businessUnit":              this.domain.gtSelectRow().businessUnit,
+                "gtsn":                      this.domain.gtSelectRow().gtsn,
                 "toolValidWarningAccepted":  this.toolValidWarningAccepted ? true : false,
                 "recordType":                "PREVENTIVE_MAINTENANCE",
                 "requireSupplierValidation": requireSupplierValidation
@@ -763,26 +788,25 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     this.skipPassFailValidation = false;
                     this.toolValidWarningAccepted = false;
                     this.pmResultDataModified = false;
-                    this.domain.recordEdited = false;
+                    this.domain.recordEdited.set(false);
                     if (isComplete) {
-                        this.domain.gtSelectRow.inspStatus = 'C';
-                        this.domain.gtSelectRow.pmStatus = 'C';
-                        
+                        this.domain.gtSelectRow.update(row => ({ ...row, inspStatus: 'C', pmStatus: 'C' }));
+
                         // Update gridStateInfo.pageData to keep it synchronized with the updated record
                         if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
                             const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
                             if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
-                                currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                                currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow();
                             }
                         }
-                        
+
                         // Update allSelectedRows to keep cross-page selection data synchronized
                         // Use server-provided compositeKey which reflects the query context (before status change)
-                        const identifierKey = this.domain.gtSelectRow.compositeKey;
-                        this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
+                        const identifierKey = this.domain.gtSelectRow().compositeKey;
+                        this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow());
                     }
-                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                        this.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+                        this.unlockRecord(this.domain.gtSelectRow().gtsn);
                     }
                     this.loadPmSchedulingGridData().then( () => {
                         this.loadData();
@@ -958,8 +982,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             }
         }
 
-        if (!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail != 'F' || !this.currentPrevMaintRec.passOrFail || !this.domain.gtSelectRow ||
-            !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
+        if (!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail != 'F' || !this.currentPrevMaintRec.passOrFail || !this.domain.gtSelectRow() ||
+            !this.domain.gtSelectRow().businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
             allowNcCreate = false;
         }
 
@@ -1093,11 +1117,11 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     openAssetNumberFindFormModal(index: number): void {
-        let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let datagrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData = {
-            "gtype":       this.domain.gtData.gtype,
-            "stockRoom":   this.domain.gtData.stockroom,
+            "gtype":       this.domain.gtData().gtype,
+            "stockRoom":   this.domain.gtData().stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1108,8 +1132,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     openAssetNumberFindFormModalMutiple(): void {
         let gtData = {
-            "gtype":       this.domain.gtData.gtype,
-            "stockRoom":   this.domain.gtData.stockroom,
+            "gtype":       this.domain.gtData().gtype,
+            "stockRoom":   this.domain.gtData().stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1121,7 +1145,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
             for (let i = 0; i < response.selectedRows.length; i++) {
-                let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+                let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                     this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[i].toolNum);
@@ -1131,7 +1155,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 this.addToolToGridDataSource(response.selectedRows[i]);
             }
         } else if (!response.multiSelect && response.selectedRows) {
-            let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
+            let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
             if (existingTools.includes(response.selectedRows[0].toolNum)) {
                 this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                 this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[0].toolNum);
@@ -1148,7 +1172,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     addToolToGridDataSource(record?: any): void {
         let row: StandardToolUsedObj = {
             "gtCalStdUsedPk":      0,
-            "gtsn":                this.domain.gtSelectRow.gtsn,
+            "gtsn":                this.domain.gtSelectRow().gtsn,
             "toolNum":             !lodash.isEmpty(record) ? record.toolNum : "",
             "businessUnit":        !lodash.isEmpty(record) ? record.businessUnit : this.userData.businessUnit,
             "dateUsed":            null,
@@ -1158,34 +1182,34 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "dateModified":        null,
             "toolDesc":            !lodash.isEmpty(record) ? record.toolNumDesc : ""
         };
-        this.stdToolNumGridData.push(row);
+        this.stdToolNumGridData.update(data => [...data, row]);
         this.toolGridDataModified();
     }
 
     toolGridDataModified(): void {
-        this.gridDataModified = true;
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
-            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        this.gridDataModified.set(true);
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
+            super.lockRecord(this.domain.gtSelectRow().gtsn);
         }
     }
 
     cancelToolGridEdit(): void {
-        this.stdToolNumGridData = lodash.cloneDeep(this.origStdToolNumGridData);
-        this.gridDataModified = false;
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-            super.unlockRecord(this.domain.gtSelectRow.gtsn);
+        this.stdToolNumGridData.set(lodash.cloneDeep(this.origStdToolNumGridData));
+        this.gridDataModified.set(false);
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+            super.unlockRecord(this.domain.gtSelectRow().gtsn);
         }
     }
 
     addSingleToolRecord(): void {
         this.addToolToGridDataSource();
-        this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        this.selectedRelationIndex = this.stdToolNumGridData().length - 1;
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     deleteTool(): void {
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
         let rowKeys: any[] = dataGrid.getSelectedRowKeys();
         if (!rowKeys || !rowKeys[0]) {
             this.warningMessage = this.getVariMessage('PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE');
@@ -1199,9 +1223,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     saveToolGridData(): void {
         if (this.validateSavingToolData()) {
             let params: GtCalibStdToolSaveUpdateRequestDTO = {
-                "stdToolUsedList": this.stdToolNumGridData,
-                "gtsn":            this.domain.gtSelectRow.gtsn,
-                "businessUnit":    this.domain.gtSelectRow.businessUnit,
+                "stdToolUsedList": this.stdToolNumGridData(),
+                "gtsn":            this.domain.gtSelectRow().gtsn,
+                "businessUnit":    this.domain.gtSelectRow().businessUnit,
                 "inspType":        "PREVENTIVE_MAINTENANCE"
             };
             this.gtProcessPmResultsService.saveUpdateDeleteCalibStdTools(params).subscribe(data => {
@@ -1220,9 +1244,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     validateSavingToolData(): boolean {
-        if (this.stdToolNumGridData) {
-            for (let i = 0; i < this.stdToolNumGridData.length; i++) {
-                if (!this.stdToolNumGridData[i].toolNum) {
+        if (this.stdToolNumGridData()) {
+            for (let i = 0; i < this.stdToolNumGridData().length; i++) {
+                if (!this.stdToolNumGridData()[i].toolNum) {
                     this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
                     showModal("#gtPrevMaintResultsWarningModal");
                     return false;
@@ -1255,10 +1279,29 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     screenDataModified(): void {
         this.pmResultDataModified = true;
-        this.domain.recordEdited = true;
+        this.domain.recordEdited.set(true);
         //Lock the record
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
-            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
+            super.lockRecord(this.domain.gtSelectRow().gtsn);
+        }
+    }
+
+    openStdToolNumAuditTrail(self): void {
+        if (self.domain.gtSelectRow() && self.domain.gtSelectRow().toolNum) {
+            let params: GtProcCalibPmResultsRequestDTO = {
+                "gtsn":         self.domain.gtSelectRow().gtsn,
+                "businessUnit": self.domain.gtSelectRow().businessUnit
+            };
+            this.gtResultsService.getGtStdToolsUsedHistoryList(params).subscribe(data =>{
+                if (data.message) {
+                    self.warningMessage = this.getVariMessage(data.message);
+                    showModal('#gtPrevMaintResultsWarningModal');
+                } else {
+                    self.historyList.set(data.standardToolUsedHistoryList || []);
+                    showModal('#stdToolUsageAuditModal');
+                    self.stdToolNumHistoryListGridConfig.set(self.getAuditListGridConfig(self));
+                }
+            });
         }
     }
 
@@ -1266,7 +1309,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if(!this.isContentLoaded) {
             return false;
         }
-        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid().getGridInstance();
         if (dataGrid) {
             let selectedRows = dataGrid.getSelectedRowsData();
             return selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval";
@@ -1277,7 +1320,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     //Maintenance Detail Screen
     openMaintenanceDetails(): void {
-        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.maintSchedulingDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
             if (selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
                 this.maintenanceDetails.loadComponent().then(component => {
@@ -1290,11 +1333,31 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.loadPmSchedulingGridData();
     }
 
+    onInspectorRemarkTextChanged(event: ValueChangedEvent): void {
+        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
+        if (this.isLoadingMemoData) {
+            return;
+        }
+
+        // Update the signal with the new value from the editor
+        const newValue = event.value;
+        this.remarkText.set(newValue);
+
+        // Copy the updated value to currentPrevMaintRec and orignalPrevMaintRec
+        this.currentPrevMaintRec.remarkText = newValue;
+        this.orignalPrevMaintRec.remarkText = newValue;
+
+        this.currentPrevMaintRec.isRemarkRevised = 'T';
+        this.screenDataModified();
+    }
+
     remarkChanged(): void {
         // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
         if (this.isLoadingMemoData) {
             return;
         }
+        // Copy the updated value from remarkText signal (bound to editor) to currentPrevMaintRec
+        this.currentPrevMaintRec.remarkText = this.remarkText();
         this.currentPrevMaintRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1306,14 +1369,14 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited) {
+                if (this.domain.recordEdited()) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal('#gtPrevMaintResultsWarningModal');
                     doLogout = false;
                 } else {
-                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
                         this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
-                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        super.unlockRecord(this.domain.gtSelectRow().gtsn);
                     }
                     if (transitionInfo.goingToState.includes("/app/gtprocess")) {
                         this.clearStatusList();
@@ -1328,9 +1391,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 break;
             }
             case "tip:logout":
-                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
-                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow().gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow().gtsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1339,19 +1402,15 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     setEditorConfig(): void {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source: string) => {
-                if (source == 'user') {
-                    self.remarkChanged();
-                }
-            });
+            // Remove font styling on paste
             removeFontOnPasteFromHtml(quillInstane);
+            // Note: Value changes are now handled by onValueChanged event in the template
         };
         editorConfig.readOnly = this.isReadOnlyOrNoEditClsAccess();
         setHtmlConfigToComponent(this.inspRemarkContainerEditorComponent, editorConfig);
@@ -1392,7 +1451,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     hasEditClsAccess(): boolean {
-        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T');
+        return this.domain.gtSelectRow().inspStatus != 'C' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm == 'T');
     }
 
     warningClickOk(): void {
@@ -1401,8 +1460,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     updateDmWhereUsedList(): void {
         this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
-        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
+        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+            null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
     }
 }

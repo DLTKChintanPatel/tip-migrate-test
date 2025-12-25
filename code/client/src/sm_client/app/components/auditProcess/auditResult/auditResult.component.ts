@@ -244,10 +244,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig = null;
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return stateName.replace(/\./g, '/');
-    }
-
     ngOnInit(): void {
         super.onInit();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();

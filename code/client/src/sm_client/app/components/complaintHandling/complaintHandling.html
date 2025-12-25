@@ -193,10 +193,10 @@
                                         #chTypeGrid
                                         [gridContainer]="chTypeListGridContainer"
                                         [stateGenericName]="chTypeListGenericName"
-                                        [gridConfig]="chTypeListGridConfig"
+                                        [gridConfig]="chTypeListGridConfig()"
                                         [gridHelper]="chTypeListGridHelper"
                                         [lang]="lang()"
-                                        [results]="chTypeListGridData"
+                                        [results]="chTypeListGridData()"
                                     ></tip-grid>
                                 </div>
                             </div>
@@ -219,20 +219,21 @@
         </div>
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', lang().COMPLAINT_HANDLING).replace('%2%', documentReversalChStatus)}}</div>
-                <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', lang().COMPLAINT_HANDLING).replace('%2%', documentReversalChStatus())}}</div>
+                <div class="row" [hidden]="!documentReversalAskComments()" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
                         <dx-html-editor id='complaintHandlingHTMLEditor1' #documentReversalCommentsContainer
-                            [(value)]="documentReversalCommentModel"
+                            [value]="documentReversalCommentModel()"
+                            (valueChange)="documentReversalCommentModel.set($event)"
                             [readOnly]="false"
                         ></dx-html-editor>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='complaintHandlingButton25' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{lang().CLEAR}}</button>
+                <button id='complaintHandlingButton25' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments()">{{lang().CLEAR}}</button>
                 <button id='complaintHandlingButton26' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{lang().OK}}</button>
                 <button id='complaintHandlingButton27' type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{lang().CANCEL}}</button>
             </div>
@@ -257,10 +258,10 @@
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
-                            <button id='complaintHandlingButton28' class="btn" title="Beginning" [disabled]="!allowChSubscriptionFirst() || chSubscriptionModified" (click)="firstChSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button id='complaintHandlingButton29' class="btn" title="Back" [disabled]="!allowChSubscriptionPrev() || chSubscriptionModified" (click)="prevChSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button id='complaintHandlingButton30' class="btn" title="Forward" [disabled]="!allowChSubscriptionNext() || chSubscriptionModified" (click)="nextChSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button id='complaintHandlingButton31' class="btn" title="End" [disabled]="!allowChSubscriptionLast() || chSubscriptionModified" (click)="lastChSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button id='complaintHandlingButton28' class="btn" title="Beginning" [disabled]="!allowChSubscriptionFirst() || chSubscriptionModified()" (click)="firstChSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button id='complaintHandlingButton29' class="btn" title="Back" [disabled]="!allowChSubscriptionPrev() || chSubscriptionModified()" (click)="prevChSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button id='complaintHandlingButton30' class="btn" title="Forward" [disabled]="!allowChSubscriptionNext() || chSubscriptionModified()" (click)="nextChSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button id='complaintHandlingButton31' class="btn" title="End" [disabled]="!allowChSubscriptionLast() || chSubscriptionModified()" (click)="lastChSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                             <button id='complaintHandlingButton32' class="btn" title="New" [disabled]="!canCreateChSubscription()" (click)="createChSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button id='complaintHandlingButton33' class="btn" title="Delete" [disabled]="!canDeleteChSubscription()" (click)="deleteChSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                             <button id='complaintHandlingButton34' class="btn" title="Save" [disabled]="!canSaveChSubscription()" (click)="saveChSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -272,7 +273,7 @@
                     <tip-grid
                         #chSubscriptionGrid
                         [gridContainer]="chSubscriptionGridContainer"
-                        [gridConfig]="chSubscriptionGridConfig"
+                        [gridConfig]="chSubscriptionGridConfig()"
                         [stateGenericName]="chSubscriptionGridGenericName"
                         [gridHelper]="chSubscriptionGridHelper"
                         [templates]="[
@@ -280,7 +281,7 @@
                             {templateName: 'chSubscriptionLoginIdEditTemplate', template: chSubscriptionLoginIdEditTemplate}
                         ]"
                         [lang]="lang()"
-                        [results]="chSubscriptionGridData"
+                        [results]="chSubscriptionGridData()"
                     ></tip-grid>
                 </div>
             </div>
@@ -314,10 +315,10 @@
                         #chKeyDataGrid
                         [gridContainer]="keyDataGridContainer"
                         [stateGenericName]="keyDataGridGenericName"
-                        [gridConfig]="keyDataGridConfig"
+                        [gridConfig]="keyDataGridConfig()"
                         [gridHelper]="chKeyDataGridHelper"
                         [lang]="lang()"
-                        [results]="keyDataGridData"
+                        [results]="keyDataGridData()"
                     ></tip-grid>
                 </div>
             </div>
