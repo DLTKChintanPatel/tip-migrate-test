@@ -51,7 +51,6 @@ import { AmAuditToPgrpTabDTO } from 'src/sm_client/app/common/dataservice/dto/am
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model';
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SavedCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -69,6 +68,7 @@ import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataser
 import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipQaUiSignalComponent } from '../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -118,7 +118,7 @@ type CriteriaMemoType = {
         CommonCriteriaFindFormComponent,
         ReassigneeFindFormComponent,
         DataSegmentFindFormComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         TipQaUiLabelComponent
     ]})
@@ -229,7 +229,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassigneeFindForm.componentSetter(element);
     }
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
 
     constructor(private auditResultService: AuditResultService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService, router);
@@ -443,7 +443,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     initUISortingOptions() {
         this.sortableObptions = {
             "stop":        () => {
-                let logEntry = this.adminDrawerView.map((i) => {
+                let logEntry = this.adminDrawerView().map((i) => {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry);
@@ -669,9 +669,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
 
-        ];
+        ]);
 
         this.criteriaSectionElements.set([
             {
@@ -1006,7 +1006,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-                    let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criteriaSectionElements(), this.resultSectionElements(), this.adminDrawerView ]);
+                    let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criteriaSectionElements(), this.resultSectionElements(), this.adminDrawerView() ]);
                     if (uiLayoutObj) {
                         // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         if (uiLayoutObj.criticalView) {
@@ -1016,7 +1016,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                             this.resultSectionElements.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                         }
                     }
                 } else {
@@ -1027,7 +1027,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
                 // this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView);
                 this.setEmptyDataSourceIfNullAndDefaultValues();
-                let combinedArrayOfAllSection = [ this.criteriaSectionElements(), this.resultSectionElements(), this.adminDrawerView ];
+                let combinedArrayOfAllSection = [ this.criteriaSectionElements(), this.resultSectionElements(), this.adminDrawerView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 $("#1").attr('contenteditable', `${false}`);
                 $("#2").attr('contenteditable', `${true}`);
@@ -1080,9 +1080,17 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     setEmptyDataSourceIfNullAndDefaultValues(): void {
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criteriaSectionElements());
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.resultSectionElements());
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+        const criteria = this.criteriaSectionElements();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criteria);
+        this.criteriaSectionElements.set([...criteria]);
+
+        const result = this.resultSectionElements();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(result);
+        this.resultSectionElements.set([...result]);
+
+        const adminDrawer = this.adminDrawerView();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawer);
+        this.adminDrawerView.set([...adminDrawer]);
     }
 
     getAllAttachmentBarSettings () {
@@ -1184,7 +1192,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         //remove dataSource so the object is not saved in the json string in the database.
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criteriaSectionElements(), true);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.resultSectionElements(), true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1246,14 +1254,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         $("#2").attr('contenteditable', `${false}`);
         $("#5").attr('contenteditable', `${false}`);
         this.resultAttachSettings.isViewOnly = true;
+        const criteria = this.criteriaSectionElements();
+        const result = this.resultSectionElements();
         let combinedArrayOfAllSection = [];
-        if ( this.criteriaSectionElements() ) {
-            combinedArrayOfAllSection.push(this.criteriaSectionElements());
+        if ( criteria ) {
+            combinedArrayOfAllSection.push(criteria);
         }
-        if ( this.resultSectionElements() ) {
-            combinedArrayOfAllSection.push(this.resultSectionElements());
+        if ( result ) {
+            combinedArrayOfAllSection.push(result);
         }
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if ( criteria ) {
+            this.criteriaSectionElements.set([...criteria]);
+        }
+        if ( result ) {
+            this.resultSectionElements.set([...result]);
+        }
     }
 
     // Set screen in edit mode
@@ -1264,14 +1281,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         $("#2").attr('contenteditable', `${true}`);
         $("#5").attr('contenteditable', `${true}`);
         this.resultAttachSettings.isViewOnly = false;
+        const criteria = this.criteriaSectionElements();
+        const result = this.resultSectionElements();
         let combinedArrayOfAllSection = [];
-        if (this.criteriaSectionElements()) {
-            combinedArrayOfAllSection.push(this.criteriaSectionElements());
+        if (criteria) {
+            combinedArrayOfAllSection.push(criteria);
         }
-        if (this.resultSectionElements()) {
-            combinedArrayOfAllSection.push(this.resultSectionElements());
+        if (result) {
+            combinedArrayOfAllSection.push(result);
         }
         uiLayoutUtils.restoreScreenViewable(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if (criteria) {
+            this.criteriaSectionElements.set([...criteria]);
+        }
+        if (result) {
+            this.resultSectionElements.set([...result]);
+        }
     }
 
     reassignAudit() {
@@ -3299,14 +3325,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.auditorsRemarksAttachSettings.isViewOnly = true;
         $("#2").attr('contenteditable', `${false}`);
         $("#5").attr('contenteditable', `${false}`);
+        const criteria = this.criteriaSectionElements();
+        const result = this.resultSectionElements();
         let combinedArrayOfAllSection = [];
-        if ( this.criteriaSectionElements() ) {
-            combinedArrayOfAllSection.push(this.criteriaSectionElements());
+        if ( criteria ) {
+            combinedArrayOfAllSection.push(criteria);
         }
-        if ( this.resultSectionElements() ) {
-            combinedArrayOfAllSection.push(this.resultSectionElements());
+        if ( result ) {
+            combinedArrayOfAllSection.push(result);
         }
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if ( criteria ) {
+            this.criteriaSectionElements.set([...criteria]);
+        }
+        if ( result ) {
+            this.resultSectionElements.set([...result]);
+        }
         this.lookUpUIElementById.get("resultText").isReadOnly = true;
         this.resultAttachSettings.isViewOnly = true;
         this.setGridConfigForCriteriaGrid();
@@ -3326,14 +3361,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         $("#2").attr('contenteditable', `${true}`);
         $("#5").attr('contenteditable', `${true}`);
         this.resultAttachSettings.isViewOnly = false;
+        const criteria = this.criteriaSectionElements();
+        const result = this.resultSectionElements();
         let combinedArrayOfAllSection = [];
-        if (this.criteriaSectionElements()) {
-            combinedArrayOfAllSection.push(this.criteriaSectionElements());
+        if (criteria) {
+            combinedArrayOfAllSection.push(criteria);
         }
-        if (this.resultSectionElements()) {
-            combinedArrayOfAllSection.push(this.resultSectionElements());
+        if (result) {
+            combinedArrayOfAllSection.push(result);
         }
         uiLayoutUtils.restoreScreenViewable(combinedArrayOfAllSection);
+        // Update signals after mutation
+        if (criteria) {
+            this.criteriaSectionElements.set([...criteria]);
+        }
+        if (result) {
+            this.resultSectionElements.set([...result]);
+        }
         this.lookUpUIElementById.get("resultText").isReadOnly = false;
         this.resultAttachSettings.isViewOnly = false;
         this.setGridConfigForCriteriaGrid();

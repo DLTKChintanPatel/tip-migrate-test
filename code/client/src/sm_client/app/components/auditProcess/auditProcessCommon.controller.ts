@@ -1,6 +1,7 @@
 import lodash from 'lodash';
 import $log from 'hlog';
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
@@ -36,7 +37,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     customElementData: any = {};
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
-    adminDrawerView: TipQaUiElement[] = [];
+    adminDrawerView = signal<TipQaUiElement[]>([]);
     isFromAmUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -236,7 +237,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true, true);
-                    this.adminDrawerView.push(newElementToAdd);
+                    this.adminDrawerView.update(view => [...view, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -269,10 +270,10 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
+                            let index = this.adminDrawerView().findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
-                                this.adminDrawerView.push(data.elements[i]);
-                            }                           
+                                this.adminDrawerView.update(view => [...view, data.elements[i]]);
+                            }
                             this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
                     }

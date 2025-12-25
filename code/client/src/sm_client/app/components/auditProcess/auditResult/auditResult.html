@@ -27,9 +27,9 @@
                     </tip-grid>
                 </div>
             </div>
-            <tip-admin-ui-drawer 
+            <tip-admin-ui-drawer
                 connectWith="#parentId .tipitem"
-                [elementsArray]="adminDrawerView"
+                [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 *ngIf="domain.isFromUIConfiguration() && userData.isWebAdmin"
@@ -50,7 +50,7 @@
                             className="row tipitem margin-betn-divs"
                             [(list)]="criteriaSectionElements"
                             [options]="sortableObptions2">
-                            <div *ngFor="let element of criteriaSectionElements"
+                            <div *ngFor="let element of criteriaSectionElements()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
