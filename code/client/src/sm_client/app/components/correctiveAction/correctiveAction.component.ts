@@ -454,7 +454,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.domain.setCaData(data1);
-                                this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
+                                this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
                                 this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
                                 let state =  this.navigationService.getCurrentState().name;
                                 if (state != null) {
@@ -536,8 +536,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     process () {
       //  let validationMessage = "";
-        this.caRecord =  this.domain.getCaRecord();
-        if(this.caRecord && this.caRecord.casn) {
+        this.caRecord.set(this.domain.getCaRecord());
+        if(this.caRecord() && this.caRecord().casn) {
            this.getCaTaskPlanGridDataAndValidate();
         }else{
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
@@ -569,19 +569,19 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     reassignCaPrompt (): void {
-        this.caRecord = this.domain.getCaRecord();
+        this.caRecord.set(this.domain.getCaRecord());
         this.caType = this.domain.getCaType();
         if (this.domain.getCaData()?.caResults?.casn) {
             this.lockCaRecord(this.domain.getCaData().caResults.casn).then(data => {
                 if (this.domain.lockedSn() == this.domain.getCaData().caResults.casn) {
-                    this.reassignmentSupplier = this.caRecord.caSupplier;
-                    this.reassignmentSiteCode = this.caRecord.siteCode;
+                    this.reassignmentSupplier = this.caRecord().caSupplier;
+                    this.reassignmentSiteCode = this.caRecord().siteCode;
                     this.reassignFindFormSettings = {
                         fromModule: "CA",
                         parentType: this.caType,
                         showCCLoginFld: this.domain.getCaPwadmin().allowReassignEmailCc == 'T'
                     }
-                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
+                    let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord().caSupplier, this.caRecord().siteCode, true, true, true);
                     this.reassignFindForm.loadComponent()
                     .then(element => {
                         element.openReassignModal(false, supplierRestObj);
@@ -1629,7 +1629,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     getCaTaskPlanGridDataAndValidate(){
     let params = {
         "businessUnit": this.userData.businessUnit,
-        "casn": this.caRecord.casn,
+        "casn": this.caRecord().casn,
         "letter": null
     };
 
@@ -1661,7 +1661,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
         const taskPlanData = this.caTaskPlanGridData();
         for (let i = 0; i < taskPlanData.length; i++) {
-            if(((this.caRecord.caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(taskPlanData[i].assignTo) || isNullOrEmpty(taskPlanData[i].dateActionDue))){
+            if(((this.caRecord().caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord().caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(taskPlanData[i].assignTo) || isNullOrEmpty(taskPlanData[i].dateActionDue))){
                     if(isNullOrEmpty(taskPlanData[i].assignTo) && isNullOrEmpty(taskPlanData[i].dateActionDue))
                     {
                         dateAndAssgnToList.push(taskPlanData[i].correctCode +" Letter: [" +taskPlanData[i].caLetter +"]");

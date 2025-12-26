@@ -36,7 +36,7 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	stateParams: any;
-	caRecord: ExtendedCaRecord;
+	//caRecord: ExtendedCaRecord;
 	caRecordRec: ExtendedCaRecord;
 	caActionHistoryGridContainer: string;
 	caActionHistoryGenericName: string;
@@ -68,9 +68,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.caData = this.domain.getCaData();
+		this.caData.set(this.domain.getCaData());
 		this.caPwadmin = this.domain.getCaPwadmin();
-		this.caRecordRec = this.caData ? this.caData.caResults : {};
+		this.caRecordRec = this.caData ? this.caData().caResults : {};
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
@@ -124,8 +124,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	activate() {
-		this.caData = this.domain.getCaData();
-		this.caRecordRec = this.caData ? this.caData.caResults : {};
+		this.caData.set(this.domain.getCaData());
+		this.caRecordRec = this.caData ? this.caData().caResults : {};
 		if (isObjectNullOrEmpty(this.lang())) {
 			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();

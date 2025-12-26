@@ -93,12 +93,14 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
 }
 
 export class CorrectiveActionCommonController extends BaseComponentController {
-    focusId: string;
-    caRecord: ExtendedCaRecord;
+    focusId = signal<string>('');
+    caRecord = signal<ExtendedCaRecord>(null);
     caType: CaTypeHist;
-    caLineItem: CaLineItem;
-    caData: CaData;
-    caDataCopy: CaData;
+    caLineItem = signal<CaLineItem>(null);
+    caData = signal<CaData>({});
+    caDataCopy = signal<CaData>({});
+    // Signal to trigger UI refresh - toggle boolean to notify tip-qa-ui components to refresh their dataSource
+    refreshDataSource = signal<boolean>(false);
     caPwadmin: CaPwadmin;
     isFromCaUIConfig: boolean;
     lookUpUIElementById = signal<Map<TipQaUiElementId, TipQaUiElement>>(new Map());
@@ -1127,7 +1129,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     lockCaRecord(casn): Promise<RecordLockStatusDTO> {
-        if (casn && this.domain.lockedSn() != this.caRecord.casn && !this.recordLockIsProcessing) {
+        if (casn && this.domain.lockedSn() != this.caRecord()?.casn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockCa(casn).then((result)=>{
                 this.recordLockIsProcessing = false;
@@ -1723,10 +1725,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
-	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus
-		    || (this.caRecord?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T'
+	    return !this.isStatusViewOnly && (this.caRecord()?.caStatus === popupModalStatus
+		    || (this.caRecord()?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
-		    || (!['NEW','CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T'
+		    || (!['NEW','CLS', 'VD'].includes(this.caRecord()?.caStatus) && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
 
@@ -1865,7 +1867,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     isPopupRequired(): boolean {
-        switch(this.caRecord?.caStatus) {
+        switch(this.caRecord()?.caStatus) {
             case 'WCA':
                 return this.caType?.frcCmpltCaPop == 'T';
             case 'NEW':
@@ -1886,7 +1888,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     checkAutoDisplayPopup(self: any, status: string, isAutoDisplayEnabled: string): void {
-        let isAutoDisplayPopup = (this.caType && isAutoDisplayEnabled == 'T' && (this.isAllowedAutoDisplay(this.caRecord.caStatus)));
+        let isAutoDisplayPopup = (this.caType && isAutoDisplayEnabled == 'T' && (this.isAllowedAutoDisplay(this.caRecord()?.caStatus)));
         if (isAutoDisplayPopup) {
             switch(status) {
                 case 'NEW':

@@ -4,10 +4,10 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div>
                 <div class="div-display-inline">
-                    <button id='caIdentificationButton1' class="btn btn-sm btn-primary" [disabled]=" !caRecord || caRecord.caStatus !== 'NEW' || caRecord.caRev !== 'A' || !domain.userHasEditAccess  || !domain.relatedCaTypeAllowsEdit" type="button" name="button" (click)="openCaTypeChangeModal()">{{lang().CHANGE_TYPE}}</button>
+                    <button id='caIdentificationButton1' class="btn btn-sm btn-primary" [disabled]=" !caRecord() || caRecord().caStatus !== 'NEW' || caRecord().caRev !== 'A' || !domain.userHasEditAccess  || !domain.relatedCaTypeAllowsEdit" type="button" name="button" (click)="openCaTypeChangeModal()">{{lang().CHANGE_TYPE}}</button>
                 </div>
                 <div class="div-display-inline">
-                    <button id='caIdentificationButton2' class="btn btn-sm btn-primary" [disabled]="!caRecord || caRecord.caStatus == 'NA' || !domain.userHasEditAccess || isFromCaUIConfig" type="button" (click)="openAssociatedPartNumbersModal()">{{lang().ASSOCATED_PART_NUMBERS}}</button>
+                    <button id='caIdentificationButton2' class="btn btn-sm btn-primary" [disabled]="!caRecord() || caRecord().caStatus == 'NA' || !domain.userHasEditAccess || isFromCaUIConfig" type="button" (click)="openAssociatedPartNumbersModal()">{{lang().ASSOCATED_PART_NUMBERS}}</button>
                 </div>
                 <div class="div-display-inline">
                     <div class="pull-right">
@@ -38,7 +38,7 @@
                 <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 }
                 <div style="clear: both;"></div>
@@ -55,7 +55,7 @@
                 <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 }
                 <div style="clear: both;"></div>
@@ -72,7 +72,7 @@
                 <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 }
                 <div style="clear: both;"></div>
@@ -89,7 +89,7 @@
                 <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 }
                 <div style="clear: both;"></div>
@@ -106,7 +106,7 @@
                 <div
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 }
                 <div style="clear: both;"></div>
@@ -258,8 +258,8 @@
                         <button id='caIdentificationButton19' class="btn" title="Back" [disabled]="disablePrevAssociatedPN()" (click)="goBackAssociatedPN()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button id='caIdentificationButton20' class="btn" title="Forward" [disabled]="disableNextAssociatedPN()" (click)="goNextAssociatedPN()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button id='caIdentificationButton21' class="btn" title="End" [disabled]="disableNextAssociatedPN()" (click)="goLastAssociatedPN()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button id='caIdentificationButton22' class="btn" title="New" [disabled]="(!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || addingAssociatedPN || (caRecord?.caStatus !== 'NEW' && !((caRecord?.caStatus == 'WA' || caRecord?.caStatus == 'WCL' || caRecord?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="addNewAssociatedPN()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='caIdentificationButton23' class="btn" title="Delete" [disabled]="(!domain.userHasEditAccess)  || !domain.relatedCaTypeAllowsEdit || disableDeleteAssociatedPN() || (caRecord?.caStatus !== 'NEW' && !((caRecord?.caStatus == 'WA' || caRecord?.caStatus == 'WCL' || caRecord?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="deleteAssociatedPN()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='caIdentificationButton22' class="btn" title="New" [disabled]="(!domain.userHasEditAccess) || !domain.relatedCaTypeAllowsEdit || addingAssociatedPN || (caRecord()?.caStatus !== 'NEW' && !((caRecord()?.caStatus == 'WA' || caRecord()?.caStatus == 'WCL' || caRecord()?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="addNewAssociatedPN()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='caIdentificationButton23' class="btn" title="Delete" [disabled]="(!domain.userHasEditAccess)  || !domain.relatedCaTypeAllowsEdit || disableDeleteAssociatedPN() || (caRecord()?.caStatus !== 'NEW' && !((caRecord()?.caStatus == 'WA' || caRecord()?.caStatus == 'WCL' || caRecord()?.caStatus == 'CLS') && caType && caType?.editAssocPartsWoReverse == 'T'))" (click)="deleteAssociatedPN()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button id='caIdentificationButton24' class="btn" title="Save" [disabled]="!addingAssociatedPN" (click)="saveAssociatedPN()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button id='caIdentificationButton25' class="btn" title="Cancel" [disabled]="!addingAssociatedPN" (click)="cancelAssociatedPN()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                     </div>
@@ -268,7 +268,7 @@
                             <label>{{lang().CA_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input id='caIdentification1' type="text" class="form-control" [value]="caRecord?.canumber" readonly>
+                            <input id='caIdentification1' type="text" class="form-control" [value]="caRecord()?.canumber" readonly>
                         </div>
                     </div>
                 </div>

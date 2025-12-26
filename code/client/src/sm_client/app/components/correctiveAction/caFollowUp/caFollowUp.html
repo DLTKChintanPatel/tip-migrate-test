@@ -8,7 +8,7 @@
                     class="btn btn-primary btn-sm has-feedback" type="button"
                     name="button"
                     (click)="showFlwPopUp()"
-                    [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}"
+                    [ngClass]="{'required-field': caData()?.caTypes?.typeFlwPopup != null && caData()?.caTypes?.typeFlwPopup > 0 && caData()?.caTypes?.frcCmpltFlwPop == 'T'}"
                     [disabled]="shouldDisablePopUpDetailsButton()">{{lang().POP_UP}}</button>
                 }
                 @if (!shouldHideStandardTextButton()) {
