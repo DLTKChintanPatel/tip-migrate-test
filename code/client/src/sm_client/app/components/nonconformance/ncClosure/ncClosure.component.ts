@@ -260,18 +260,21 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
         this.isScreenViewOnly = false;
-        this.ncData = this.domain.getNcData();
-        this.ncDataCopy = lodash.cloneDeep(this.ncData);
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwAdmin();
-        if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
-        this.activate();
-        setTimeout(() => {
-            this.dataLoading = false;
-        }, 250);
+
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.ncData = this.domain.getNcData();
+            this.ncDataCopy = lodash.cloneDeep(this.ncData);
+            this.ncRecord = this.ncData.ncRecord;
+            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.ncPwAdmin = this.domain.getPwAdmin();
+            if (this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }
+            this.activate();
+            setTimeout(() => {
+                this.dataLoading = false;
+            }, 250);
+        });
     }
 
     activate(): void {
