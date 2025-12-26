@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -41,9 +41,9 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   caLetterList = signal<CaLetterRecordType[]>([]);
   currentSelectedRecordIndex = signal<number>(0);
 
-  @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
-  @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
-  
+  introHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("introHtmlEditor");
+  closeHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("closeHtmlEditor");
+
   constructor(private caLetterService: CaLetterService, angularDataService: AngularDataService,
     navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
     super("caLetter", angularDataService, navigationService, null, tipSharedService, router);
@@ -293,7 +293,10 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         });
         removeFontOnPasteFromHtml(quillInstane);
     }
-    setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
+    const component = this.introHtmlEditorComponent();
+    if (component) {
+        setHtmlConfigToComponent(component, editorConfig);
+    }
   }
 
   getEditorConfigForClose() {
@@ -310,7 +313,10 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         });
         removeFontOnPasteFromHtml(quillInstane);
     }
-    setHtmlConfigToComponent(this.closeHtmlEditorComponent, editorConfig);
+    const component = this.closeHtmlEditorComponent();
+    if (component) {
+        setHtmlConfigToComponent(component, editorConfig);
+    }
   }
 
   cleanup(eventType, transitionInfo?) {
