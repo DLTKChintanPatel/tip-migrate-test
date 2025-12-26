@@ -30,6 +30,7 @@ import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { TipQaUiSignalComponent } from "../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 
 @Component({
 	selector: 'ca-follow-up',
@@ -39,7 +40,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
@@ -91,19 +92,19 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caClosureService: CaClosureService, router: Router, private cdr: ChangeDetectorRef) {
         super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router);
 
-		this.caData = this.domain.getCaData();
+		this.caData.set(this.domain.getCaData());
 		this.caPwadmin = this.domain.getCaPwadmin();
-		this.caRecord = this.caData.caResults;
-		if(isNullOrUndefined(this.caRecord)){
-			this.caRecord = {};
+		this.caRecord.set(this.caData().caResults);
+		if(isNullOrUndefined(this.caRecord())){
+			this.caRecord.set({});
 		}
 		this.caTypeDomain = caTypeDomain;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-		this.caLineItem = {};
+		this.caLineItem.set({});
 		this.currentLetterScope.letterHighest = 'A';
 		this.thisContext = this;
-		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
@@ -116,7 +117,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
 		}
-		this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
+		this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
 			this.domain.clearDomainData();
@@ -198,9 +199,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.initAttachmentBars();
 		this.initUISortingOptions();
 		this.bindDataToScreen();
-		if (this.caRecord && this.caRecord.casn && this.caRecord.casn > 0) {
-			// super.lockCa( this.caRecord.casn );
-			this.domain.setHeaderInfo(this.caRecord);
+		if (this.caRecord() && this.caRecord().casn && this.caRecord().casn > 0) {
+			// super.lockCa( this.caRecord().casn );
+			this.domain.setHeaderInfo(this.caRecord());
 		}
 	}
 
@@ -272,15 +273,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	/** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
 	bindDataToScreen() {
-		this.caData = this.domain.getCaData();
-		this.caLineItem = this.getCALine(this.caData.caClosure, this.getLowestCALine(this.caData.caClosure).caLetter);
-		if (!this.objectIsEmpty(this.caLineItem)) {
+		this.caData.set(this.domain.getCaData());
+		this.caLineItem.set(this.getCALine(this.caData().caClosure, this.getLowestCALine(this.caData().caClosure).caLetter));
+		if (!this.objectIsEmpty(this.caLineItem())) {
 			this.currentLetterScope.currentNumber = 0;
-			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData.caClosure).caLetter;
-			this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem));
-		} else if (this.caData.caClosure) {
+			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData().caClosure).caLetter;
+			this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem()));
+		} else if (this.caData().caClosure) {
 			this.currentLetterScope.currentNumber = 0;
-			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData.caClosure).caLetter;
+			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData().caClosure).caLetter;
 		}
 		this.loadUILayoutCaClosure();
 	}
@@ -334,11 +335,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
-				} else if (this.caRecord) {
-					if ((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || this.caData.recordAlreadyLocked) {
+				} else if (this.caRecord()) {
+					if ((this.caRecord().caStatus && this.caRecord().caStatus != 'WCL') || this.caData().recordAlreadyLocked) {
 						this.setScreenViewOnly();
 					} else if (this.userData.restrictSupplier) {
-						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+						this.isValidUserForSupplierSite(this.caRecord().caSupplier, this.caRecord()?.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord().caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
 									readOnlyForSupplierRestrictedUser = true;
@@ -346,14 +347,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								}
 							});
 					}
-					if (!this.canEditThisRecord(this.caRecord)) {
+					if (!this.canEditThisRecord(this.caRecord())) {
 						this.setScreenViewOnly();
 					}
 				}
 
 				if (this.isFromCaUIConfig != true) {
-					if (this.caRecord) {
-						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord.caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.caRecord)) {
+					if (this.caRecord()) {
+						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord().caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.caRecord())) {
 							this.domain.setProcessEnabled(true);
 						} else {
 							this.domain.setProcessEnabled(false);
@@ -362,9 +363,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				}
 
 				this.showHideFieldsBasedOnCaType();
-				if (this.caRecord && this.caRecord.casn > 0) {
+				if (this.caRecord() && this.caRecord().casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-					this.checkRecordLockStatus(this.caRecord.casn).then(data => {
+					this.checkRecordLockStatus(this.caRecord().casn).then(data => {
 						if (!this.objectIsEmpty(data)) {
 							if (data.message) {
 								this.warningMessage = this.getVariMessage(data.message);
@@ -377,17 +378,17 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								}
 							} else {
 								if (this.notificationService) {
-									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+									this.manageSubscription("CA" + this.caRecord().casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
 					});
 				}
-				let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
-				let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
-					(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
+				let userCanEdit = (this.domain.userHasEditAccess && this.caRecord() && this.caRecord().caStatus && !this.caData().recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
+				let canEditWithoutReverse = this.caRecord() && this.caRecord().caStatus != 'VD' && ((this.caRecord().caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+					(this.caRecord().caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
 				this.canEditWithoutReverse.set(canEditWithoutReverse);
-				this.canEditThisStatus.set(userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse));
+				this.canEditThisStatus.set(userCanEdit && (this.caRecord().caStatus == "WCL" || canEditWithoutReverse));
 
 				this.enableDisableFields();
 				if (this.isViewOnlyUIConfig()) {
@@ -407,7 +408,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
 			this.lookUpUIElementById().get(element).isReadOnly = true;
 		} else {
-			this.lookUpUIElementById().get(element).isReadOnly = !((this.canEditThisStatus() && this.caRecord.caStatus?.match(/^(WCL)$/)) || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()));
+			this.lookUpUIElementById().get(element).isReadOnly = !((this.canEditThisStatus() && this.caRecord().caStatus?.match(/^(WCL)$/)) || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()));
 		}
 		this.lookUpUIElementById().get(element).validationType = validateValue;
 		this.lookUpUIElementById().get(element).isLocked = readOnlyValue == 'T' ? true : false;
@@ -480,7 +481,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "CA_EFFECTIVENESS_VERIFIED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerified",
                 "isRequired":              this.caType && this.caType?.effectiveness === 'T',
@@ -499,7 +500,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "dateEffectivenessDue",
                 "ngChangeEvent":           this.dateEffectivenessDueModified.bind(this),
@@ -516,7 +517,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "EFFECTIVENESS_VERIFIED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerifiedBy",
                 "isDrilldown":             true,
@@ -534,7 +535,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "DATE_EFFECTIVITY_VERIFIED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "dateEffectVerified",
                 "isLockIconVisible":       false,
@@ -551,7 +552,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "attachmentSettings": 	   this.effectivenessAttachSettings,
                 "attachmentSaveEvent": 	   this.saveEffectivenessAttachments.bind(this),
@@ -577,7 +578,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "LETTER",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "caLetter",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
@@ -612,7 +613,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "revisedBy",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
@@ -631,7 +632,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "revisedDate",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
@@ -650,7 +651,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "isReadOnly":              false,
                 "attachmentSettings":  	   this.closureAttachSettings,
                 "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
@@ -672,7 +673,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "TEAM_RECOGNIZED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "teamRecognized",
                 "ngChangeEvent":           this.setResetTeamRecognition.bind(this),
@@ -688,7 +689,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "DATE_RECOGNITION_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "dateTeamRecognized",
                 "isLockIconVisible":       false,
@@ -703,7 +704,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "displayLabelID":          "RECOGNITION_PERFORMED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "teamRecognizedBy",
                 "isDrilldown":             true,
@@ -780,13 +781,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateViews() {
 		// TODO: Fix hlog usage - $log.info('updateViews');
-		this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem));
-		this.effectivenessAttachSettings.attachmentGrp = this.caRecord ? this.caRecord.effectAttachmentGrp : 0;
-		if (this.caRecord && this.caLineItem) {
-			this.loadCustomElementsData(this.caLineItem.caLetter);
+		this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem()));
+		this.effectivenessAttachSettings.attachmentGrp = this.caRecord() ? this.caRecord().effectAttachmentGrp : 0;
+		if (this.caRecord() && this.caLineItem()) {
+			this.loadCustomElementsData(this.caLineItem().caLetter);
 		}
-		this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
-		if (this.caRecord && this.caLineItem) {
+		this.closureAttachSettings.attachmentGrp = this.caRecord() ? this.caLineItem().attachmentGrp : 0;
+		if (this.caRecord() && this.caLineItem()) {
 			this.resetMemoTextFlags();
 			setTimeout(() => {
 				this.loadMemoTextForLetter();
@@ -802,7 +803,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		let closureMemoReqDto = {
 			"moduleType": "CA",
 			"rStatus": "A",
-			"mtsn": this.caLineItem.closureMtsn,
+			"mtsn": this.caLineItem().closureMtsn,
 			"businessUnit": this.userData.businessUnit
 		};
 
@@ -810,22 +811,22 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			let closeMemoText = this.domain.getMemoText(closureMemoReqDto.mtsn);
 
 			if (closeMemoText != null) {
-				this.caLineItem.closureComment = closeMemoText;
+				this.caLineItem.set({ ...this.caLineItem(), closureComment: closeMemoText });
 			} else {
 				this.caClosureService.getMemoText(closureMemoReqDto)
 					.subscribe(data => {
-						this.caLineItem.closureComment = data?.text;
+						this.caLineItem.set({ ...this.caLineItem(), closureComment: data?.text });
 						// this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
 					});
 			}
 		} else {
-			this.caLineItem.closureComment = '';
+			this.caLineItem.set({ ...this.caLineItem(), closureComment: '' });
 		}
 
 		let effectivenessMemoReqDto = {
 			"moduleType": "CA",
 			"rStatus": "A",
-			"mtsn": this.caRecord.effectMtsn,
+			"mtsn": this.caRecord().effectMtsn,
 			"businessUnit": this.userData.businessUnit
 		};
 
@@ -833,16 +834,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			let effectMemoText = this.domain.getMemoText(effectivenessMemoReqDto.mtsn);
 
 			if (effectMemoText != null) {
-				this.caRecord.effectivenessText = effectMemoText;
+				this.caRecord.set({ ...this.caRecord(), effectivenessText: effectMemoText });
 			} else {
 				this.caClosureService.getMemoText(effectivenessMemoReqDto)
 					.subscribe(data => {
-						this.caRecord.effectivenessText = data?.text;
+						this.caRecord.set({ ...this.caRecord(), effectivenessText: data?.text });
 						this.domain.setMemoText(effectivenessMemoReqDto.mtsn, data?.text);
 					});
 			}
 		} else {
-			this.caRecord.effectivenessText = '';
+			this.caRecord.set({ ...this.caRecord(), effectivenessText: '' });
 		}
 	}
 
@@ -855,20 +856,24 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	saveClosureAttachments(attachmentGrp) {
-		this.caLineItem.attachmentGrp = attachmentGrp;
-		this.caLineItem.isAttachmentRevised = 'T';
+		this.caLineItem.set({ ...this.caLineItem(), attachmentGrp: attachmentGrp, isAttachmentRevised: 'T' });
 		this.dataModified();
 	}
 
 	setResetTeamRecognition() {
 		let today = new Date();
-		this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = dateToFrmtDate(today) : this.caLineItem.dateTeamRecognized = null;
-		this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
-		for (let i = 0; i < this.caData.caClosure.length; i++) {
-			if (this.caLineItem.calineClsPk === this.caData.caClosure[i].calineClsPk) {
-				this.caData.caClosure[i].teamRecognized = this.caLineItem.teamRecognized;
-				this.caData.caClosure[i].dateTeamRecognized = this.caLineItem.dateTeamRecognized;
-				this.caData.caClosure[i].teamRecognizedBy = this.caLineItem.teamRecognizedBy;
+		const teamRecognized = this.caLineItem().teamRecognized;
+		this.caLineItem.set({
+			...this.caLineItem(),
+			dateTeamRecognized: teamRecognized === 'T' ? dateToFrmtDate(today) : null,
+			teamRecognizedBy: teamRecognized === 'T' ? this.userData.loginId : null
+		});
+
+		for (let i = 0; i < this.caData().caClosure.length; i++) {
+			if (this.caLineItem().calineClsPk === this.caData().caClosure[i].calineClsPk) {
+				this.caData().caClosure[i].teamRecognized = this.caLineItem().teamRecognized;
+				this.caData().caClosure[i].dateTeamRecognized = this.caLineItem().dateTeamRecognized;
+				this.caData().caClosure[i].teamRecognizedBy = this.caLineItem().teamRecognizedBy;
 				break;
 			}
 		}
@@ -876,19 +881,18 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	updateClosureComment() {
-		this.caLineItem.isTextRevised = 'T';
+		this.caLineItem.set({ ...this.caLineItem(), isTextRevised: 'T' });
 		this.dataModified();
 	}
 
 	resetMemoTextFlags() {
-		if (this.caData.caClosure) {
-			for (let i = 0; i < this.caData.caClosure.length; i++) {
-				this.caData.caClosure[i].isTextRevised = 'F';
-				this.caData.caClosure[i].isAttachmentRevised = 'F';
+		if (this.caData().caClosure) {
+			for (let i = 0; i < this.caData().caClosure.length; i++) {
+				this.caData().caClosure[i].isTextRevised = 'F';
+				this.caData().caClosure[i].isAttachmentRevised = 'F';
 			}
 		}
-		this.caRecord.isEffectAttachmentRevised = 'F';
-		this.caRecord.isEffectTextRevised = 'F';
+		this.caRecord.set({ ...this.caRecord(), isEffectAttachmentRevised: 'F', isEffectTextRevised: 'F' });
 	}
 
 	drawAsterisks() {
@@ -896,7 +900,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	getIsStatusViewOnly() {
-		return this.isCaViewOnly() || super.objectIsEmpty(this.caRecord);
+		return this.isCaViewOnly() || super.objectIsEmpty(this.caRecord());
 	}
 
 	setIsStatusViewOnly(disabled?: boolean) {
@@ -904,7 +908,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			this.isCaViewOnly.set(disabled);
 		}
 		disabled = disabled || !this.isRelatedCATypeAllowsToProcess();
-		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
+		if ((this.caRecord() && this.caRecord().caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -989,14 +993,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	saveData(cleanup: boolean = false): Promise<void> {
-		return this.saveCustomElementsData(this.caLineItem.caLetter).then(() => {
-			let caClosureList = lodash.clone(this.caData.caClosure);
+		return this.saveCustomElementsData(this.caLineItem().caLetter).then(() => {
+			let caClosureList = lodash.clone(this.caData().caClosure);
 			for (var i = 0; i < caClosureList.length; i++) {
 				caClosureList[i].revisedDate = dateToFrmtDate(caClosureList[i].revisedDate);
 			}
 			let params = {
 				"calineClsList": caClosureList,
-				"casn": this.caRecord.casn,
+				"casn": this.caRecord().casn,
 				"businessUnit": this.userData.businessUnit,
 				"loginId": this.userData.loginId
 			};
@@ -1019,8 +1023,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
-							this.caData.caClosure = data?.calineClsList;
-							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+							this.caData.set({ ...this.caData(), caClosure: data?.calineClsList });
+							this.caLineItem.set(this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 							this.caDataWasSaved();
 
 							this.saveCAData().then(() => {
@@ -1034,12 +1038,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 	}
 
-	saveCAData(): Promise<void> {        
+	saveCAData(): Promise<void> {
 		//if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
-		this.caRecord.isFollowupTextRevised = "F";
-		this.caRecord.isFollowupAttachmentRevised = "F";
-		let coRecordParams = lodash.clone( this.caRecord );
-		coRecordParams.correct = lodash.clone(this.caRecord);
+		this.caRecord.set({ ...this.caRecord(), isFollowupTextRevised: "F", isFollowupAttachmentRevised: "F" });
+		let coRecordParams = lodash.clone( this.caRecord() );
+		coRecordParams.correct = lodash.clone(this.caRecord());
 		this.formatDatesDB ( coRecordParams );
 		this.formatDatesDB ( coRecordParams.correct );
 		coRecordParams.loginId = this.userData.loginId;
@@ -1047,8 +1050,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		coRecordParams.isCaUpdating = true;
 		coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
 		coRecordParams.businessUnit = this.userData.businessUnit;
-		coRecordParams.followupText = this.caRecord.followupText;
-		coRecordParams.effectivenessText = this.caRecord.effectivenessText;
+		coRecordParams.followupText = this.caRecord().followupText;
+		coRecordParams.effectivenessText = this.caRecord().effectivenessText;
 		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ))
 			.then( data => {
 				let message = data?.message;
@@ -1060,12 +1063,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					}
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.caRecord = this.caData.caResults = lodash.clone( data?.caRecord );
-					this.formatDatesUX(this.caRecord);
-					this.domain.setCaRecord( this.caRecord );
+					this.caRecord.set(lodash.clone( data?.caRecord ));
+					this.caData.set({ ...this.caData(), caResults: lodash.clone( data?.caRecord ) });
+					this.formatDatesUX(this.caRecord());
+					this.domain.setCaRecord( this.caRecord() );
 					this.caDataWasSaved();
 					if (this.updateHeader()) {
-						this.domain.setHeaderInfo( this.caRecord);
+						this.domain.setHeaderInfo( this.caRecord());
 						this.updateViews();
 					}
 					this.updateHeader.set(true);
@@ -1079,7 +1083,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			let promiseSaveData = this.saveData()
 			Promise.all([promiseSaveData]).then(async () => {
 				await new Promise(resolve => setTimeout(resolve, 1000));
-				let promise1 = this.loadCustomElementsDataForValidation(this.caData.caClosure);
+				let promise1 = this.loadCustomElementsDataForValidation(this.caData().caClosure);
 				Promise.all([promise1]).then(async () => {
 					if (this.validateCaLines()) {
 						await new Promise(resolve => setTimeout(resolve, 500));
@@ -1110,7 +1114,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         } else if (element.isRequired) {
             if (isNullOrEmpty(element.dataSource[element.bindValue])) {
                 this.lookUpUIElementById().get(element.id).drawRedBorder = true;
-            } else if ( element.id === 'caFlwOk' && this.caRecord.caFlwOk === 'F' ) {
+            } else if ( element.id === 'caFlwOk' && this.caRecord().caFlwOk === 'F' ) {
                 this.lookUpUIElementById().get(element.id).drawRedBorder = true;
             } else {
                 this.lookUpUIElementById().get(element.id).drawRedBorder = false;
@@ -1122,20 +1126,20 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	validateCaData() {
         this.warningMessage = "";
-        if ( this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
+        if ( this.caRecord().effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.lang().EFFECTIVENESS_NOT_CONFIRMED;
-        } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
+        } else if ( !this.caRecord().effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.lang().ENTER_EFFECTIVENESS_TEXT_WARN;
         }
         this.d7EffectivenessView().forEach((element) => {
             this.isElementValid(element);
         });
         this.lookUpUIElementById().get("effectVerified").drawRedBorder = false;
-        if ( this.lookUpUIElementById().get("effectVerified").isRequired && (isNullOrEmpty( this.caRecord.effectVerified ) || this.caRecord.effectVerified == "F") ) {
+        if ( this.lookUpUIElementById().get("effectVerified").isRequired && (isNullOrEmpty( this.caRecord().effectVerified ) || this.caRecord().effectVerified == "F") ) {
             this.lookUpUIElementById().get("effectVerified").drawRedBorder = true;
         }
         this.lookUpUIElementById().get("effectivenessText").drawRedBorder = false;
-        if ( this.lookUpUIElementById().get("effectivenessText").isRequired && isNullOrEmpty( this.caRecord.effectivenessText ) ) {
+        if ( this.lookUpUIElementById().get("effectivenessText").isRequired && isNullOrEmpty( this.caRecord().effectivenessText ) ) {
             this.lookUpUIElementById().get("effectivenessText").drawRedBorder = true;
         }
         if ( this.warningMessage ) {
@@ -1148,18 +1152,18 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     validateCaLines () {
         this.warningMessage = '';
-        for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
-            if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
+        for ( let i = 0; i < this.caData().caClosure.length; i++ ) {
+            if ( this.caData().caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.lang().CHECK_TEAM_RECOGNITION_WARN;
             }
             this.validData.set(true);
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView().forEach( (element) => {
-                this.isCustomElementValid(element, this.caData.caClosure[i].caLetter);
+                this.isCustomElementValid(element, this.caData().caClosure[i].caLetter);
             });
             this.teamRecognitionView().forEach( (element) => {
-                this.isCustomElementValid(element, this.caData.caClosure[i].caLetter);
+                this.isCustomElementValid(element, this.caData().caClosure[i].caLetter);
             });
 
             if (!this.validData) {
@@ -1181,8 +1185,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	processToCLS (reassignTo?: string): void {
         let params = {
             "nextState":    'CLS',
-            "currentState": this.caRecord.caStatus,
-            "casn":         this.caRecord.casn,
+            "currentState": this.caRecord().caStatus,
+            "casn":         this.caRecord().casn,
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "reassignTo":   reassignTo};
@@ -1199,39 +1203,39 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
-                this.caData.caResults = data?.caRecord;
-                this.caRecord = data?.caRecord;
+                this.caData.set({ ...this.caData(), caResults: data?.caRecord });
+                this.caRecord.set(data?.caRecord);
                 this.setScreenViewOnly();
                 this.caDataWasSaved();
-                this.domain.setHeaderInfo( this.caData.caResults);
+                this.domain.setHeaderInfo( this.caData().caResults);
             }
         } );
     }
 
 	clickPrevious () {
         // TODO: Fix hlog usage - $log.info( 'clickPrevious' );
-        let nextLine: any = this.getPrevCaLine(this.caData.caClosure, this.caLineItem.caLetter);
+        let nextLine: any = this.getPrevCaLine(this.caData().caClosure, this.caLineItem().caLetter);
         if ( this.currentLetterScope.currentNumber <= 0 || (!nextLine || !nextLine.caLetter)) {
             return;
         }
         this.saveData().then( () => {
             this.currentLetterScope.currentNumber--;
             // self.caLineItem = nextLine;
-            this.caLineItem = this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
+            this.caLineItem.set(this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
             this.updateViews();
         } );
     }
 
     clickNext () {
         // TODO: Fix hlog usage - $log.info( 'clickNext' );
-        let nextLine: any = this.getNextCaLine(this.caData.caClosure, this.caLineItem.caLetter);
+        let nextLine: any = this.getNextCaLine(this.caData().caClosure, this.caLineItem().caLetter);
         if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701 || (!nextLine || !nextLine.caLetter) ) {
             return;
         }
         this.saveData().then( () => {
             this.currentLetterScope.currentNumber++;
             // self.caLineItem = nextLine;
-            this.caLineItem = this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
+            this.caLineItem.set(this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
 
             this.updateViews();
         } );
@@ -1245,7 +1249,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         this.saveData().then( () => {
             this.currentLetterScope.currentNumber = 0;
             //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
-            this.caLineItem = this.getLowestCALine( this.caData.caClosure );
+            this.caLineItem.set(this.getLowestCALine( this.caData().caClosure ));
             this.updateViews();
         } );
     }
@@ -1258,24 +1262,25 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         this.saveData().then( () => {
             this.currentLetterScope.currentNumber = this.getNumberFromLetter( this.currentLetterScope.letterHighest );
             //self.caLineItem = self.getCALine( self.caData.caClosure, self.scope.letterHighest );
-            this.caLineItem = this.getHighestCALine( this.caData.caClosure );
+            this.caLineItem.set(this.getHighestCALine( this.caData().caClosure ));
             this.updateViews();
         } );
     }
 
     clickCancel () {
         // TODO: Fix hlog usage - $log.info( 'clickCancel' );
-        this.caLineItem = this.caData.caClosure[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig() );
+        this.caLineItem.set(jQuery.extend( true, {}, this.caLineItemOrig() ));
+        this.caData().caClosure[this.currentLetterScope.currentNumber] = this.caLineItem();
         this.domain.clearMemoText();
         this.updateViews();
     }
 
 	getCALineItem ( currentLetter ) {
         if ( currentLetter != '' ) {
-            if ( this.caData.caClosure && this.caData.caClosure.length > 0 ) {
-                for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
-                    if ( this.caData.caClosure[i].caLetter === currentLetter ) {
-                        return this.caData.caClosure[i];
+            if ( this.caData().caClosure && this.caData().caClosure.length > 0 ) {
+                for ( let i = 0; i < this.caData().caClosure.length; i++ ) {
+                    if ( this.caData().caClosure[i].caLetter === currentLetter ) {
+                        return this.caData().caClosure[i];
                     }
                 }
             }
@@ -1299,37 +1304,36 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
 	updateMemosTextForLetter () {
-        if ( this.caLineItem.isTextRevised == 'T' ) {
-            this.domain.setMemoText( this.caLineItem.closureMtsn, this.caLineItem.closureComment );
+        if ( this.caLineItem().isTextRevised == 'T' ) {
+            this.domain.setMemoText( this.caLineItem().closureMtsn, this.caLineItem().closureComment );
         }
 
-        if ( this.caLineItem.isCaTextRevised == 'T' ) {
-            this.domain.setMemoText( this.caRecord.effectMtsn, this.caRecord.effectivenessText );
+        if ( this.caLineItem().isCaTextRevised == 'T' ) {
+            this.domain.setMemoText( this.caRecord().effectMtsn, this.caRecord().effectivenessText );
         }
     }
 
 	populateDateEffectivenessDueVaule(): void {
-		if (this.caType && this.caRecord && this.caType.effectiveness == 'T'
-			&& this.caRecord.caStatus == "WCL" && !this.caRecord.dateEffectivenessDue) {
+		if (this.caType && this.caRecord() && this.caType.effectiveness == 'T'
+			&& this.caRecord().caStatus == "WCL" && !this.caRecord().dateEffectivenessDue) {
 			let targetDate = new Date();
 			targetDate.setDate(targetDate.getDate() + (this.caType.caTypeExt?.dfltEffectivenessDays ? this.caType.caTypeExt.dfltEffectivenessDays : 0));
-			this.caRecord.dateEffectivenessDue = targetDate;
+			this.caRecord.set({ ...this.caRecord(), dateEffectivenessDue: targetDate });
 			this.populateEscalationDate();
 		}
 	}
 
 	populateEscalationDate(): void {
-		if (this.caType && this.caRecord && this.caType.caTypeExt && this.caType.effectiveness == 'T'
-			&& this.caRecord.caStatus == "WCL" && this.caType.caTypeExt.useDateEffectivenessDue && this.caType.caTypeExt.useDateEffectivenessDue == 'T') {
-			this.caRecord.nextEscDate = this.caRecord.dateEffectivenessDue;
-			this.caRecord.lastEscLoginid = null;
+		if (this.caType && this.caRecord() && this.caType.caTypeExt && this.caType.effectiveness == 'T'
+			&& this.caRecord().caStatus == "WCL" && this.caType.caTypeExt.useDateEffectivenessDue && this.caType.caTypeExt.useDateEffectivenessDue == 'T') {
+			this.caRecord.set({ ...this.caRecord(), nextEscDate: this.caRecord().dateEffectivenessDue, lastEscLoginid: null });
 		}
 	}
 
 	dataModified () {
         this.userAcceptedClientWarnings.set(false);
         this.domain.setIsCaUpdating( true );
-        this.lockCaRecord(this.caRecord.casn);
+        this.lockCaRecord(this.caRecord().casn);
     }
 
 	setLanguageFromUiConfiguration() {
@@ -1340,39 +1344,43 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	drilldownRevisedBy (): void {
-        if (this.caRecord && this.caLineItem) {
+        if (this.caRecord() && this.caLineItem()) {
 			this.showInfoDrillDown(this.lang().REVISED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caLineItem().revisedBy,
+				businessUnit: this.caRecord().businessUnit
 			});
         }
     }
 
     drilldownTeamRecognizedBy (): void {
-        if (this.caRecord && this.caLineItem) {
+        if (this.caRecord() && this.caLineItem()) {
 			this.showInfoDrillDown(this.lang().RECOGNITION_PERFORMED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.teamRecognizedBy,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caLineItem().teamRecognizedBy,
+				businessUnit: this.caRecord().businessUnit
 			});
         }
     }
 
     drilldownEffectVerifiedBy (): void {
-        if (this.caRecord) {
+        if (this.caRecord()) {
 			this.showInfoDrillDown(this.lang().EFFECTIVENESS_VERIFIED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.effectVerifiedBy,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caLineItem().effectVerifiedBy,
+				businessUnit: this.caRecord().businessUnit
 			});
         }
     }
 
 	setResetEffectiveness (): void {
         let today = new Date();
-        this.caRecord.effectVerified === 'T' ? this.caRecord.dateEffectVerified = today : this.caRecord.dateEffectVerified = null;
-        this.caRecord.effectVerified === 'T' ? this.caRecord.effectVerifiedBy = this.userData.loginId : this.caRecord.effectVerifiedBy = null;
+		const effectVerified = this.caRecord().effectVerified;
+        this.caRecord.set({
+			...this.caRecord(),
+			dateEffectVerified: effectVerified === 'T' ? today : null,
+			effectVerifiedBy: effectVerified === 'T' ? this.userData.loginId : null
+		});
         this.dataModified();
     }
 
@@ -1382,18 +1390,17 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
 	updateEffectivenessText (): void {
-        this.caRecord.isEffectTextRevised = 'T';
+        this.caRecord.set({ ...this.caRecord(), isEffectTextRevised: 'T' });
         this.dataModified();
     }
 
 	saveEffectivenessAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ): void {
-        this.caRecord.effectAttachmentGrp = attachmentGrp;
-        this.caRecord.isEffectAttachmentRevised = 'T';
+        this.caRecord.set({ ...this.caRecord(), effectAttachmentGrp: attachmentGrp, isEffectAttachmentRevised: 'T' });
         this.dataModified();
     }
 
     openZoomMemoFormCaClosure: TipQaUiEvent = (e, element) => {
-        if (this.caRecord) {
+        if (this.caRecord()) {
             this.zoomElement = element;
 			this.zoomMemoForm.openZoomMemoForm(element)
         }
@@ -1421,11 +1428,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
 	getDefaultContacts(): void {
-		if (this.caRecord && this.caRecord.caSupplier) {
+		if (this.caRecord() && this.caRecord().caSupplier) {
 			let params = {
-				"supplier": this.caRecord.caSupplier,
-				"siteCode": isNullOrEmpty(this.caRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
-				"businessUnit": this.caRecord.businessUnit
+				"supplier": this.caRecord().caSupplier,
+				"siteCode": isNullOrEmpty(this.caRecord().siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord().siteCode,
+				"businessUnit": this.caRecord().businessUnit
 			};
 
 			this.caClosureService.getSupplierDefaultContacts(params).subscribe(data => {
@@ -1451,8 +1458,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 this.navigate([this.goingToStateWithoutSaving], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
-                if (this.caRecord) {
-                    this.caLineItem = this.caData.caClosure[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig() );
+                if (this.caRecord()) {
+                    this.caLineItem.set(jQuery.extend( true, {}, this.caLineItemOrig() ));
+                    this.caData().caClosure[this.currentLetterScope.currentNumber] = this.caLineItem();
                 }
             });
         }
@@ -1464,15 +1472,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (clsAttachment) {
 			clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
 			clsAttachment.settings.dmWhereUsedDTOList = [];
-			for (let savedLine of this.caData.caClosure) {
-				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
+			for (let savedLine of this.caData().caClosure) {
+				let prevLine = this.caDataCopy().caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
 						moduleType:     clsAttachment.settings.moduleType,
 						businessUnit:   clsAttachment.settings.businessUnit,
 						partAssetNum:   this.domain.getCaRecord().caPn,
 						critTaskSerial: null,
-						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
+						seqSuppNum:     this.domain.getCaRecord().casn.toString(),
 						attachBarName:  "Closure Comments"};
 					clsAttachment.settings.dmWhereUsedDTOList.push({
 						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
@@ -1481,7 +1489,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					dmAttachmentBarComponents.push(clsAttachment);
 				}
 			}
-			
+
 		}
         let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "effectivenessText");
 		if (effectivenessAttachment) {
@@ -1490,7 +1498,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					effectivenessAttachment.settings.prevAttachGrp = prevAttachGrp;
 					effectivenessAttachment.settings.attachmentGrp = this.domain.getCaRecord().effectAttachmentGrp;
 					effectivenessAttachment.settings.dmWhereUsedDTOList = [];
-					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
+					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
 					this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
 					dmAttachmentBarComponents.push(effectivenessAttachment);
 				}
@@ -1504,7 +1512,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             case "stateChange":
                 if (event) {
                     //Warn user if leaving without saving
-                    if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
+                    if ((!this.isFromCaUIConfig && this.caRecord() && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
                         this.goingToStateWithoutSaving = event.goingToState;
                         this.warningMessage = this.lang().WARN_ON_NAVIGATION;
@@ -1524,8 +1532,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", event.goingToState );
                 // this.saveData();
-                if ( ( !event?.goingToState.includes( "/app/correctiveaction" ) || event.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
-                    super.unlockCa( this.caRecord.casn );
+                if ( ( !event?.goingToState.includes( "/app/correctiveaction" ) || event.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord() && this.caRecord().casn > 0 ) {
+                    super.unlockCa( this.caRecord().casn );
                 } else {
                     this.updateMemosTextForLetter();
                 }
@@ -1534,8 +1542,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     this.domain.clearPreviousStateData();
                 }
                 //this.domain.lockedByOther = false;
-                if (this.caRecord) {
-                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                if (this.caRecord()) {
+                    this.notificationService.unsubscribe("CA" + this.caRecord().casn + this.userData.businessUnit, this);
                 }
                 break;
             case "tip:download":
@@ -1549,11 +1557,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 break;
             case "tip:logout":
                 super.cleanup();
-                if ( this.caRecord && this.caRecord.casn > 0 ) {
+                if ( this.caRecord() && this.caRecord().casn > 0 ) {
                     this.saveData( true );
-                    super.unlockCa( this.caRecord.casn );
-                    if (this.caRecord) {
-                        this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    super.unlockCa( this.caRecord().casn );
+                    if (this.caRecord()) {
+                        this.notificationService.unsubscribe("CA" + this.caRecord().casn + this.userData.businessUnit, this);
                     }
                 }
                 break;

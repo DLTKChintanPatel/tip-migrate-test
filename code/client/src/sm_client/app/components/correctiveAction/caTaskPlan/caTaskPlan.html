@@ -54,7 +54,7 @@
                     <div attr.title="{{lang().FOLLOW_UP_COMMENTS}}">
                         <span>
                         <label class="wrap-lablel" style="width:95px">{{lang().FOLLOW_UP_COMMENTS}}</label>
-                            @if (!followElement.isReadOnly && caRecord.caStatus === 'WFL' && caData.caTypes.reqFollowupCommentTask === 'P') {
+                            @if (!followElement.isReadOnly && caRecord().caStatus === 'WFL' && caData().caTypes.reqFollowupCommentTask === 'P') {
                             <span class="required">*</span>
                             }
                         <label (click)="openZoomMemoFormTaskPlan($event, followElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
@@ -75,10 +75,10 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly() || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="saveButtonClick()">{{lang().SAVE}}</button>
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly() || (caRecord().caStatus != 'WCA' && caRecord().caStatus != 'WFL')" (click)="saveButtonClick()">{{lang().SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly() || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
+                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly() || (caRecord().caStatus != 'WCA' && caRecord().caStatus != 'WFL')" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{lang().CLOSE}}</button>

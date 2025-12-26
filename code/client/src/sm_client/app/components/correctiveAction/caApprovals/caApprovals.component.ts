@@ -128,8 +128,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caApprovalsService: CaApprovalsService, router: Router, private cdr: ChangeDetectorRef) {
         super('caApprovals', domain, tipSharedService, notificationService, correctiveActionService, router);
-		this.caData = {};
-		this.caRecord = {};
+		this.caData.set({});
+		this.caRecord.set({});
 		this.caTypeDomain = caTypeDomain;
 		this.thisContext = this;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -222,26 +222,26 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	setIsStatusViewOnly(disabled: boolean): void {
-		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
+		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit();
 		this.isStatusViewOnly = disabled;
 	}
 
 	activate() {
 		super.activate();
 		this.initAttachmentBars();
-		this.caData = this.domain.getCaData();
+		this.caData.set(this.domain.getCaData());
 		this.caPwadmin = this.domain.getCaPwadmin();
-		this.caRecord = this.caData.caResults;
-		this.caData.descriptionText = "";
+		this.caRecord.set(this.caData().caResults);
+		this.caData.set({ ...this.caData(), descriptionText: "" });
 		this.currentRevision = "";
 		this.getApprRejectReasons();
-		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 		this.ApprUserName = this.userData.loginId;
-		if (this.caRecord && this.caRecord.casn > 0) {
+		if (this.caRecord() && this.caRecord().casn > 0) {
 			this.loadCAApprovalsGrid();
-			this.currentRevision = this.caRecord.caRev ? this.caRecord.caRev : "";
-			this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-			this.checkRecordLockStatus(this.caRecord.casn).then(data => {
+			this.currentRevision = this.caRecord().caRev ? this.caRecord().caRev : "";
+			this.commentsAttachSettings.attachmentGrp = this.caRecord().attachGrpAppr;
+			this.checkRecordLockStatus(this.caRecord().casn).then(data => {
 				if (!this.objectIsEmpty(data)) {
 					if (data.message) {
 						this.warningMessage = this.getVariMessage(data.message);
@@ -254,7 +254,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						}
 					} else {
 						if (this.notificationService) {
-							this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+							this.manageSubscription("CA" + this.caRecord().casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
 					}
 				}
@@ -263,11 +263,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			this.domain.setProcessEnabled(false);
 		}
 		this.addApprovalGrp.set(false);
-		if (this.caRecord && this.caRecord.casn > 0) {
+		if (this.caRecord() && this.caRecord().casn > 0) {
 			this.applyMenuItemAccess();
 			this.loadCommentMemoText();
 			// super.lockCa( this.caRecord.casn );
-			this.domain.setHeaderInfo(this.caRecord);
+			this.domain.setHeaderInfo(this.caRecord());
 		}
 	}
 
@@ -305,7 +305,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.domain.userHasEditAccess.set(false);
 		if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsApprovals336)) {
 			if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsApprovals336)) {
-				this.setIsStatusViewOnly(!this.caRecord || this.caRecord.caStatus != "WA");
+				this.setIsStatusViewOnly(!this.caRecord() || this.caRecord().caStatus != "WA");
 				this.domain.userHasEditAccess.set(true);
 			} else {
 				this.setIsStatusViewOnly(true);
@@ -332,8 +332,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			let selectedRow = e.component.getSelectedRowsData()[0];
 			this.commentsReadOnly.set(selectedRow.revision != this.currentRevision);
 			if (!this.commentsReadOnly()) {
-				this.caData.currentDescriptionText = this.caData.descriptionText;
-				this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
+				this.caData.set({ ...this.caData(), currentDescriptionText: this.caData().descriptionText });
+				this.commentsAttachSettings.attachmentGrp = this.caRecord().attachGrpAppr;
 			} else {
 				for (let item of this.correctHistList()) {
 					if (selectedRow.revision == item.caRev) {
@@ -345,7 +345,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							"businessUnit": item.businessUnit
 						};
 						this.caApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
-							this.caData.currentDescriptionText = data.text;
+							this.caData.set({ ...this.caData(), currentDescriptionText: data.text });
 						});
 						break;
 					}
@@ -376,7 +376,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					}
 				}
 				if (this.caApprovalsGridData()) {
-					if (this.caApprovalsGridData().length > 0 && this.caRecord.caStatus == "WA") {
+					if (this.caApprovalsGridData().length > 0 && this.caRecord().caStatus == "WA") {
 						this.process(null, this.stateParams.canAutoProcess);
 					}
 				}
@@ -394,7 +394,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			}
 		};
 		gridConfig.rowDragging = {
-			allowReordering: this.caPwadmin.alwApprGroupAdd == "T" && !this.caData.recordAlreadyLocked,
+			allowReordering: this.caPwadmin.alwApprGroupAdd == "T" && !this.caData().recordAlreadyLocked,
 			onReorder: this.handleApprovalReorder.bind(this),
 			showDragIcons: false
 		};
@@ -421,18 +421,18 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		let descriptionMemoReqDto: MemoRequestDTO = {
 			"moduleType": "CA",
 			"rStatus": "A",
-			"mtsn": this.caRecord.approvalMtsn ? this.caRecord.approvalMtsn : 0,
+			"mtsn": this.caRecord().approvalMtsn ? this.caRecord().approvalMtsn : 0,
 			"businessUnit": this.userData.businessUnit
 		};
 		this.caApprovalsService.getMemoText(descriptionMemoReqDto)
 			.subscribe(data => {
-				this.caData.descriptionText = data.text;
+				this.caData.set({ ...this.caData(), descriptionText: data.text });
 			});
 	}
 
 	loadCAApprovalsGrid(): void {
 		let param: CaApprovalsListRequestDTO = {
-			"casn": this.caData.caResults.casn,
+			"casn": this.caData().caResults.casn,
 			"businessUnit": this.userData.businessUnit,
 		};
 		this.caApprovalsService.getCAApprovalsData(param)
@@ -442,7 +442,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.caApprovalsGridData.set(data.approvalsResponseDTO);
-					this.domain.setProcessEnabled(this.caRecord.caStatus == "WA" && this.checkAllApproved());
+					this.domain.setProcessEnabled(this.caRecord().caStatus == "WA" && this.checkAllApproved());
 					let dataGrid = this.caApprovalsGrid.getGridInstance();
 					this.refreshMapSource();
 					dataGrid.refresh();
@@ -452,7 +452,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	checkAllApproved() {
 		for (let i = 0; i < this.caApprovalsGridData().length; i++) {
-			if (this.caApprovalsGridData()[i].revision == this.caRecord.caRev) {
+			if (this.caApprovalsGridData()[i].revision == this.caRecord().caRev) {
 				if (isNullOrEmpty(this.caApprovalsGridData()[i].datetimeAppr)) {
 					return false;
 				}
@@ -465,10 +465,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.incrementOrd();
 		let params = {
 
-			"casn": this.caRecord.casn,
+			"casn": this.caRecord().casn,
 			"caType": this.caType.type,
 			"enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true : false,
-			"locateCode": this.caRecord.caLocation,
+			"locateCode": this.caRecord().caLocation,
 			"businessUnit": this.userData.businessUnit,
 			"loginId": this.userData.loginId,
 			"groupId": newWhoResp,
@@ -488,9 +488,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.showCaApprovalsWarning(this.warningMessage);
 			} else {
 				hideModal('#findAssigneeModel');
-				this.caData.caResults = data.caRecord;
-				this.domain.setHeaderInfo(this.caData.caResults);
-				super.unlockCa(this.caRecord.casn);
+				this.caData.set({ ...this.caData(), caResults: data.caRecord });
+				this.domain.setHeaderInfo(this.caData().caResults);
+				super.unlockCa(this.caRecord().casn);
 				this.navigate(['/app/correctiveaction/caapprovals'], {});
 			}
 		});
@@ -551,11 +551,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	processToWFL(reassignTo) {
 		let params = {
 			"nextState": 'WFL',
-			"currentState": this.caRecord.caStatus,
-			"casn": this.caRecord.casn,
+			"currentState": this.caRecord().caStatus,
+			"casn": this.caRecord().casn,
 			"caType": this.caType.type,
 			"enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true : false,
-			"locateCode": this.caRecord.caLocation,
+			"locateCode": this.caRecord().caLocation,
 			"businessUnit": this.userData.businessUnit,
 			"loginId": this.userData.loginId,
 			"isCreateApprovalGroup": false,
@@ -574,9 +574,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				}
 				this.showCaApprovalsWarning(this.warningMessage)
 			} else {
-				this.caData.caResults = data.caRecord;
-                this.domain.setHeaderInfo( this.caData.caResults );
-				this.setCurrentRecord( this.caData.caResults, true).then(response => {
+				this.caData.set({ ...this.caData(), caResults: data.caRecord });
+                this.domain.setHeaderInfo( this.caData().caResults );
+				this.setCurrentRecord( this.caData().caResults, true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
 							this.navigate([this.tipSharedService.stateInfoService.getCurrentState()], {});
@@ -619,11 +619,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	unlockRecord() {
-		super.unlockCa(this.caRecord.casn);
+		super.unlockCa(this.caRecord().casn);
 	}
 
 	addRequirement(): void {
-		this.lockCaRecord(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord().casn);
 		this.reassignFindForm.loadComponent()
 			.then(element => {
 				this.addApprovalGrp.set(true);
@@ -632,7 +632,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markNotAppli() {
-		this.lockCaRecord(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord().casn);
 		if (this.selectedRowData.datetimeAppr != null) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage)
@@ -651,7 +651,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	yesMarkNotAppli(reassignTo?: string) {
 		let params = {
-			"casn": this.caRecord.casn,
+			"casn": this.caRecord().casn,
 			"caType": this.caType.type,
 			"businessUnit": this.userData.businessUnit,
 			"groupId": this.selectedRowData.presp,
@@ -682,9 +682,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						}
 					}
 				} else {
-					this.caData.caResults = data.caRecord;
-					this.domain.setHeaderInfo(this.caData.caResults);
-					super.unlockCa(this.caRecord.casn);
+					this.caData.set({ ...this.caData(), caResults: data.caRecord });
+					this.domain.setHeaderInfo(this.caData().caResults);
+					super.unlockCa(this.caRecord().casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult().indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult().length;
 					this.navigateWithReload('/app/correctiveaction/caapprovals', { 'canAutoProcess': true, "reload": '/app/correctiveaction/caapprovals' });
 				}
@@ -692,7 +692,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markAsApprove() {
-		this.lockCaRecord(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord().casn);
 		if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage);
@@ -715,7 +715,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							this.ApprUserName = this.userData.loginId;
 							this.showMarkAsApprovedMessage(markAsApprovalMsg);
 						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-								window.localStorage.setItem('moduleSn', this.caRecord.casn.toString());
+								window.localStorage.setItem('moduleSn', this.caRecord().casn.toString());
 								window.localStorage.setItem('caType', this.caType.type);
 								window.localStorage.setItem('businessUnit', this.userData.businessUnit);
 								window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -728,7 +728,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 								window.localStorage.setItem('moduleName', 'CA');
 								window.localStorage.setItem('userChanged', "true");
 
-								super.unlockCa(this.caRecord.casn);
+								super.unlockCa(this.caRecord().casn);
 								window.open("../saml/login", '_blank');
 								showModal('#newuserDetectMessage');
 						} else {
@@ -741,7 +741,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	markAsReject(): void {
-		this.lockCaRecord(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord().casn);
 		if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
 			this.warningMessage = "This approval has already been marked.";
 			this.showCaApprovalsWarning(this.warningMessage);
@@ -764,7 +764,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							markAsRejectMsg = markAsRejectMsg.replace("%1%", this.selectedRowData.presp);
 							this.showMarkAsRejectMessage(markAsRejectMsg);
 						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-								window.localStorage.setItem('moduleSn', this.caRecord.casn.toString());
+								window.localStorage.setItem('moduleSn', this.caRecord().casn.toString());
 								window.localStorage.setItem('caType', this.caType.type);
 								window.localStorage.setItem('businessUnit', this.userData.businessUnit);
 								window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -847,7 +847,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		let selectedRowData = dataGrid.getSelectedRowsData()[0];
 		// TODO: Fix hlog usage - $log.info('ApprUserName: ', this.ApprUserName);
 		let params = {
-			"casn": this.caRecord.casn,
+			"casn": this.caRecord().casn,
 			"caType": this.caType.type,
 			"businessUnit": this.userData.businessUnit,
 			"groupId": selectedRowData.presp,
@@ -878,10 +878,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						}
 					}
 				} else {
-					this.caData.caResults = data.caRecord;
+					this.caData.set({ ...this.caData(), caResults: data.caRecord });
 					this.apprModelClear();
-					this.domain.setHeaderInfo(this.caData.caResults);
-					super.unlockCa(this.caRecord.casn);
+					this.domain.setHeaderInfo(this.caData().caResults);
+					super.unlockCa(this.caRecord().casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult().indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult().length;
 					this.navigateWithReload('/app/correctiveaction/caapprovals', { 'canAutoProcess': true, "reload": '/app/correctiveaction/caapprovals' });
 				}
@@ -894,7 +894,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		let selectedRowData = dataGrid.getSelectedRowsData()[0];
 		// TODO: Fix hlog usage - $log.info('ApprUserName: ', this.ApprUserName);
 		let params = {
-			"casn": this.caRecord.casn,
+			"casn": this.caRecord().casn,
 			"caType": this.caType.type,
 			"businessUnit": this.userData.businessUnit,
 			"groupId": selectedRowData.presp,
@@ -904,7 +904,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"asmntOrder": selectedRowData.asmntOrder,
 			"revision": selectedRowData.revision,
 			"isInsert": false,
-			//"reassignTo":     this.caRecord.caWhoResp,
+			//"reassignTo":     this.caRecord().caWhoResp,
 			"reassignTo": reassignTo,
 			"apprRejectReason": this.apprRejectReason,
 			"apprRejectComment": this.apprRejectComment
@@ -924,10 +924,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						this.showCaApprovalsWarning(this.warningMessage);
 					}
 				} else {
-					this.caData.caResults = data.caRecord;
+					this.caData.set({ ...this.caData(), caResults: data.caRecord });
 					this.apprModelClear();
-					this.domain.setHeaderInfo(this.caData.caResults);
-					super.unlockCa(this.caRecord.casn);
+					this.domain.setHeaderInfo(this.caData().caResults);
+					super.unlockCa(this.caRecord().casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult().indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult().length;
 					this.navigateWithReload('/app/correctiveaction/caapprovals', {});
 				}
@@ -994,17 +994,17 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
             }
         }
 		hideModal('#apprRejectReason');
-		let newComment = this.caData.descriptionText;
+		let newComment = this.caData().descriptionText;
         if (this.apprRejectComment) {
-            this.caData.descriptionText = this.caData.descriptionText + '<br>' + this.apprRejectComment;
-            this.caData.currentDescriptionText = this.caData.descriptionText;
+            this.caData.set({ ...this.caData(), descriptionText: this.caData().descriptionText + '<br>' + this.apprRejectComment });
+            this.caData.set({ ...this.caData(), currentDescriptionText: this.caData().descriptionText });
         }
-        let coRecordParams = lodash.clone( this.caRecord );
+        let coRecordParams = lodash.clone( this.caRecord() );
         super.formatDatesDB ( coRecordParams );
         let descriptionMemoReqDto = {
-            "casn":                this.caRecord.casn,
-            "approvalDescription": this.caData.descriptionText,
-            "approvalMtsn":        this.caRecord.approvalMtsn,
+            "casn":                this.caRecord().casn,
+            "approvalDescription": this.caData().descriptionText,
+            "approvalMtsn":        this.caRecord().approvalMtsn,
             "businessUnit":        this.userData.businessUnit,
             "caRecord":            coRecordParams
         };
@@ -1070,7 +1070,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	forceLoginIdApprCancel() {
 		this.forceLoginIdApprAction = null;
-		super.unlockCa(this.caRecord.casn);
+		super.unlockCa(this.caRecord().casn);
 		hideModal('#forceLoginIdApprModal');
 	}
 
@@ -1087,33 +1087,33 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	addMemoText(): void {
-        this.previousComments = this.caData.descriptionText;
-        this.previousMemoAttachement = this.caRecord.attachGrpAppr;
-        this.updateCommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
-        this.lockCaRecord(this.caRecord.casn);
+        this.previousComments = this.caData().descriptionText;
+        this.previousMemoAttachement = this.caRecord().attachGrpAppr;
+        this.updateCommentsAttachSettings.attachmentGrp = this.caRecord().attachGrpAppr;
+        this.lockCaRecord(this.caRecord().casn);
 		showModal("#approvalCommentsModel");
     }
 
 	saveComments(): void {
         TipAttachmentBarComponent.saveAttachmentBars([this.updateCommentsAttachment]).then(() => {
-			let coRecordParams = lodash.clone( this.caRecord );
+			let coRecordParams = lodash.clone( this.caRecord() );
             super.formatDatesDB ( coRecordParams );
             // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
             // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
             // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
             let descriptionMemoReqDto = {
-                "casn":                this.caRecord.casn,
-                "approvalDescription": this.caData.descriptionText,
-                "approvalMtsn":        this.caRecord.approvalMtsn,
+                "casn":                this.caRecord().casn,
+                "approvalDescription": this.caData().descriptionText,
+                "approvalMtsn":        this.caRecord().approvalMtsn,
                 "businessUnit":        this.userData.businessUnit,
                 "caRecord":            coRecordParams
             };
             this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto)
                 .subscribe(data => {
 					this.domain.setCaRecord( data.caRecord );
-                    super.unlockCa( this.caRecord.casn );
+                    super.unlockCa( this.caRecord().casn );
                     hideModal('#approvalCommentsModel');
-                    this.caData.currentDescriptionText = this.caData.descriptionText;
+                    this.caData.set({ ...this.caData(), currentDescriptionText: this.caData().descriptionText });
                     this.updateDmWhereUsedList();
                 });
         });
@@ -1121,13 +1121,13 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	saveCommentAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.commentsAttachSettings.attachmentGrp = attachmentGrp;
-        this.caRecord.attachGrpAppr = attachmentGrp;
+        this.caRecord.set({ ...this.caRecord(), attachGrpAppr: attachmentGrp });
     }
 
 	clearComments(): void {
         TipAttachmentBarComponent.cancelAttachmentBars([this.updateCommentsAttachment]).then(() => {
-            this.caData.descriptionText = this.previousComments;
-            this.caRecord.attachGrpAppr = this.previousMemoAttachement;
+            this.caData.set({ ...this.caData(), descriptionText: this.previousComments });
+            this.caRecord.set({ ...this.caRecord(), attachGrpAppr: this.previousMemoAttachement });
         });
     }
 
@@ -1216,7 +1216,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	sortApprovals() {
 		let sortApprovalsReqDto = {
-			"casn": this.caRecord.casn,
+			"casn": this.caRecord().casn,
 			"businessUnit": this.userData.businessUnit,
 			"caApprList": this.caApprovalsGridData()
 		};
@@ -1254,11 +1254,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	getDefaultContacts(): void {
-		if (this.caRecord && this.caRecord.caSupplier) {
+		if (this.caRecord() && this.caRecord().caSupplier) {
 			let params = {
-				"supplier": this.caRecord.caSupplier,
-				"siteCode": isNullOrEmpty(this.caRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
-				"businessUnit": this.caRecord.businessUnit
+				"supplier": this.caRecord().caSupplier,
+				"siteCode": isNullOrEmpty(this.caRecord().siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord().siteCode,
+				"businessUnit": this.caRecord().businessUnit
 			};
 
 			this.caApprovalsService.getSupplierDefaultContacts(params).subscribe(data => {
@@ -1292,9 +1292,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
     updateDmWhereUsedList(): void {
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
-        this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
+        this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord().attachGrpAppr;
 		this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-		null, "Approval Comments", this.domain.getCaRecord().casn);	
+		null, "Approval Comments", this.domain.getCaRecord().casn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 
@@ -1305,8 +1305,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) || transitionInfo.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
-                    super.unlockCa( this.caRecord.casn );
+                if ( ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) || transitionInfo.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord() && this.caRecord().casn > 0 ) {
+                    super.unlockCa( this.caRecord().casn );
                     //this.domain.lockedByOther = false;
                 }
                 if ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) ) {
@@ -1325,8 +1325,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 break;
             case "tip:logout":
                 super.cleanup();
-                if ( this.caRecord && this.caRecord.casn > 0 ) {
-                    super.unlockCa( this.caRecord.casn );
+                if ( this.caRecord() && this.caRecord().casn > 0 ) {
+                    super.unlockCa( this.caRecord().casn );
                 }
                 break;
         }

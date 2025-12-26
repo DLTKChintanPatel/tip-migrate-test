@@ -4,9 +4,9 @@
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
                 <button id='caApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || caPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
-                <button id='caApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev) || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{lang().MARK_NOT_APPLICABLE}}</button>
-                <button id='caApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev)" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
-                <button id='caApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord?.caRev)" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
+                <button id='caApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord()?.caRev) || caPwadmin.apprOverride == 'F'" (click)="markNotAppli()">{{lang().MARK_NOT_APPLICABLE}}</button>
+                <button id='caApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord()?.caRev)" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
+                <button id='caApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || (selectedRowData?.revision != caRecord()?.caRev)" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
                 <button id='caApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || commentsReadOnly()" (click)="addMemoText()">{{lang().COMMENTS}}</button>
             </div>
         </div>
@@ -36,7 +36,7 @@
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
                     <dx-html-editor id='caApprovalsHTMLEditor1' #approvalComments
-                        [(value)]="caData.currentDescriptionText"
+                        [(value)]="caData().currentDescriptionText"
                         [readOnly]="true"
                         [height]="350"
                     ></dx-html-editor>
@@ -173,7 +173,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <dx-html-editor id='caApprovalsHTMLEditor3' #instructionComments
-                                [(value)]="caData.descriptionText"
+                                [(value)]="caData().descriptionText"
                                 [readOnly]="false"
                                 [height]="250"
                             ></dx-html-editor>

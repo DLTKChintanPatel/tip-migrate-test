@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -48,6 +48,7 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_cli
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
+import { TipQaUiSignalComponent } from "../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 
 @Component({
 	selector: 'ca-discrepancy',
@@ -57,7 +58,6 @@ import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tip
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
         TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
@@ -68,7 +68,7 @@ import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tip
         Ca6mPopUpComponent,
         CaSupplierRecoveryPopUpComponent,
         TipValidationTypeInfoComponent,
-		TipQaUiComponent,
+		TipQaUiSignalComponent,
 		TipUiSortableComponent,
 		TipValidationTypeInfoComponent,
 		TipAttachmentBarComponent,
@@ -147,16 +147,39 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caDiscrepancyService: CaDiscrepancyService, router: Router, private cdr: ChangeDetectorRef) {
         super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService, router);
 
-		this.caData = this.domain.getCaData();
-        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
+		this.caData.set(this.domain.getCaData());
+        this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
 		this.caPwadmin = this.domain.getCaPwadmin();
-		this.caRecord = this.caData.caResults;
+		this.caRecord.set(this.caData().caResults);
 		this.caTypeDomain = caTypeDomain;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-		this.caLineItem = {};
+		this.caLineItem.set({});
 		this.currentLetterScope.letterHighest = 'A';
-		this.domain.updateCaType = this.updateCaType.bind(this);
+		this.domain.updateCaType = this.updatecaType.bind(this);
+
+		effect(() => {
+			const record = this.caLineItem();
+			this.generalView.update(elements =>
+			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+
+			this.riskAssessmentView.update(elements =>
+			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+
+			this.containmentActionView.update(elements =>
+			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+
+			this.responseActionView.update(elements =>
+			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+
+			this.adminDrawerView.update(elements =>
+			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+		}, { allowSignalWrites: true });
 	}
 
 	ngOnInit(): void {
@@ -174,7 +197,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
 		}
-		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
@@ -231,6 +254,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             this.domain.clearMemoText();
 			this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
+
 	}
 
 	ngOnDestroy(): void {
@@ -271,20 +295,20 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	initUISortingOptions(): void {
 		this.sortableOptionsAdminDrawer = {
 			"stop": () => {
-				this.updateCaType();
+				this.updatecaType;
 			},
 			"receive": () => {
 				this.receiving = true;
 			},
 			"update": () => {
-				uiLayoutUtils.checkValidationType(this.adminDrawerView(), this.receiving, this.updateCaType.bind(this));
+				uiLayoutUtils.checkValidationType(this.adminDrawerView(), this.receiving, this.updatecaType.bind(this));
 			}
 		};
-		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateCaType.bind(this));
-		this.sortableOptionsResponseActionView = this.getSortableOptionsProperties(this.responseActionView(), this.updateCaType.bind(this));
-		this.sortableOptionsContainmentActionView = this.getSortableOptionsProperties(this.containmentActionView(), this.updateCaType.bind(this));
-		this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties(this.riskAssessmentView(), this.updateCaType.bind(this));
-		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateCaType.bind(this));
+		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updatecaType.bind(this));
+		this.sortableOptionsResponseActionView = this.getSortableOptionsProperties(this.responseActionView(), this.updatecaType.bind(this));
+		this.sortableOptionsContainmentActionView = this.getSortableOptionsProperties(this.containmentActionView(), this.updatecaType.bind(this));
+		this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties(this.riskAssessmentView(), this.updatecaType.bind(this));
+		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updatecaType.bind(this));
 
 		this.sortableOptionsResponseActionView = {
 			"disabled": true
@@ -387,25 +411,27 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	/**When user click on validation icons for CaType setup, it doesn't update the actual value in CaType object. So we have to manualy update the CaType in domain object */
-	updateCaType(): void {
+	updatecaType(): void {
 		if (this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
-			this.caType.categoryValidate = this.lookUpUIElementById().get("caCategory").validationType;
-			this.caType.defLocValidate = this.lookUpUIElementById().get("defectLocation").validationType;
-			this.caType.lockCategoryFld = this.lookUpUIElementById().get("caCategory").isLocked ? "T" : "F";
-			this.caType.lockDefLocFld = this.lookUpUIElementById().get("defectLocation").isLocked ? "T" : "F";
-			this.caType.lockProcessFld = this.lookUpUIElementById().get("processCode").isLocked ? "T" : "F";
-			this.caType.processValidate = this.lookUpUIElementById().get("processCode").validationType;
+			const currentCaType = this.caType;
+			currentCaType.categoryValidate = this.lookUpUIElementById().get("caCategory").validationType;
+			currentCaType.defLocValidate = this.lookUpUIElementById().get("defectLocation").validationType;
+			currentCaType.lockCategoryFld = this.lookUpUIElementById().get("caCategory").isLocked ? "T" : "F";
+			currentCaType.lockDefLocFld = this.lookUpUIElementById().get("defectLocation").isLocked ? "T" : "F";
+			currentCaType.lockProcessFld = this.lookUpUIElementById().get("processCode").isLocked ? "T" : "F";
+			currentCaType.processValidate = this.lookUpUIElementById().get("processCode").validationType;
+			this.caType = currentCaType;
 			this.caTypeDomain.recordEdited = true;
 			this.caTypeDomain.saveDataDisable = false;
 		}
 	}
 
 	setIsStatusViewOnly(disabled, allowProcess: boolean = false): void {
-		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
+		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit();
 		this.isStatusViewOnly = disabled;
 		disabled = !allowProcess && disabled;
-		if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin()?.allowProcNew !== "T") {
+		if (this.caRecord() && this.caRecord().caStatus != "NEW" || this.domain.getCaPwadmin()?.allowProcNew !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -420,29 +446,29 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	loadCADiscrepancyData(): void {
 		this.bindDataToScreen();
-		if (this.caRecord && this.caRecord.casn > 0) {
-			// super.lockCa( this.caRecord.casn );
-			this.domain.setHeaderInfo(this.caRecord);
+		if (this.caRecord() && this.caRecord().casn > 0) {
+			// super.lockCa( this.caRecord().casn );
+			this.domain.setHeaderInfo(this.caRecord());
 		}
 	}
 
 	/** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
 	bindDataToScreen() {
 		this.caDiscrepancyData = this.domain.getCaData();
-        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
+        this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
 		this.loadContainmentTexts();
-		// this.caLineItem = this.caDiscrepancyData.calineD[0];
-		this.caLineItem = this.getCALine('A');
+		// this.caLineItem.set(this.caDiscrepancyData.calineD[0]);
+		this.caLineItem.set(this.getCALine('A'));
 		// this.formatDate();
-		if (!this.objectIsEmpty(this.caLineItem)) {
+		if (!this.objectIsEmpty(this.caLineItem())) {
 			this.currentLetterScope.currentNumber = 0;
 			this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter;
-			this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+			this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem());
 		} else {
 			//Create one if no letter exist
 			this.currentLetterScope.currentNumber = -1;
 			this.caDiscrepancyData.calineD = [];
-			if (this.caRecord) {
+			if (this.caRecord()) {
 				this.clickAdd();
 			}
 		}
@@ -456,8 +482,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.defaultUiFields(caTypeObj);
 		let loadCustomElementPromise = this.loadCustomElements();
 		Promise.all([loadCustomElementPromise]).then(() => {
-			let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
-			let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+			let caType = this.caRecord() ? this.caRecord().caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
+			let caTypeRev = this.caRecord() ? this.caRecord().typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
 			let caTypeBusinessUnit = this.domain.getCaType() ? this.domain.getCaType().businessUnit : null;
 			let params: LoadLayoutRequestDTO = {
 				"loginId": this.userData.loginId,
@@ -508,24 +534,24 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
-				} else if (this.caRecord) {
+				} else if (this.caRecord()) {
 					let isScreenViewOnly = false;
-					if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
+					if (!this.caRecord().caStatus.match(/^(NEW|NA)$/)) {
 						this.setScreenViewOnly();
 						isScreenViewOnly = true;
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
-					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
-						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
-					this.canEditThisStatus.set(userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse));
+					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord().caStatus && (this.domain.getIsCaCreating() || !this.caData().recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
+					let canEditWithoutReverse = this.caRecord().caStatus != 'VD' && ((this.caRecord().caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+						(this.caRecord().caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
+					this.canEditThisStatus.set(userCanEdit && (this.caRecord().caStatus == "NEW" || this.caRecord().caStatus == "NA" || canEditWithoutReverse));
 					this.setIsStatusViewOnly(!this.canEditThisStatus() || this.hasEditAccessForContainmentOnly(), this.canEditThisStatus());
 					this.canEditWithoutReverse.set(canEditWithoutReverse);
 					if (!userCanEdit || !this.canEditThisStatus()) {
 						this.setScreenViewOnly();
 						isScreenViewOnly = true;
 					} else if (this.userData.restrictSupplier) {
-						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+						this.isValidUserForSupplierSite(this.caRecord().caSupplier, this.caRecord().siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord().caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
 									this.setScreenViewOnly();
@@ -534,13 +560,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							});
 					}
 
-					if (!this.canEditThisRecord(this.caRecord)) {
+					if (!this.canEditThisRecord(this.caRecord())) {
 						this.setScreenViewOnly();
 						isScreenViewOnly = true;
 					}
 
 					if (this.stateParams.autoDisplayPopup82) {
-                        this.openPopup82(isScreenViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+                        this.openPopup82(isScreenViewOnly, this.caRecord(), (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem().caLetter);
                     }
 				}
 				this.enableDisableFields();
@@ -552,9 +578,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					uiLayoutUtils.disableValidationIcons(this.riskAssessmentView());
 					uiLayoutUtils.disableValidationIcons(this.popupView);
 				}
-				if (this.caRecord && this.caRecord.casn > 0) {
+				if (this.caRecord() && this.caRecord().casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-					this.checkRecordLockStatus(this.caRecord.casn).then(data => {
+					this.checkRecordLockStatus(this.caRecord().casn).then(data => {
 						if (!this.objectIsEmpty(data)) {
 							if (data.message) {
 								let warningMessage = this.getVariMessage(data.message);
@@ -567,7 +593,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 								}
 							} else {
 								if (this.notificationService) {
-									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+									this.manageSubscription("CA" + this.caRecord().casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -581,21 +607,21 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	updateViews(): void {
 		// TODO: Fix hlog usage - $log.info('updateViews');
-		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
-		this.loadCustomElementsData(this.caLineItem.caLetter);
+		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem());
+		this.loadCustomElementsData(this.caLineItem().caLetter);
 		this.forcedProcessCode();
 		this.formatDate();
 		this.populateCodes();
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem().attachmentGrp;
+		this.eraAttachSettings.attachmentGrp = this.caLineItem().eraAttachmentGrp;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem().containAttachmentGrp;
+		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem().riskAttachmentGrp;
 		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
 		// this.updateUiElementDataSource();
 		this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		setTimeout(() => {
-			this.loadMemoTextForLetter(this.caLineItem);
+			this.loadMemoTextForLetter(this.caLineItem());
 		}, 100);
 		this.userAcceptedAllWarnings.set(false);
 	}
@@ -603,7 +629,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	updateViewsSave(): void {
 		// TODO: Fix hlog usage - $log.info('updateViews');
 		this.caDataWasSaved();
-		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem());
 		this.forcedProcessCode();
 		this.formatDate();
 		this.populateCodes();
@@ -611,7 +637,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.assingViewDataSources( this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView );
 		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
 		// this.updateUiElementDataSource();
-		// this.loadMemoTextForLetter( this.caLineItem );
+		// this.loadMemoTextForLetter( this.caLineItem() );
 	}
 
 	assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView, popupView) {
@@ -649,7 +675,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": true,
 				"width": 'col-xs-6 col-sm-3 col-md-2',
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "caLetter",
 				"isLockIconVisible": false,
@@ -682,7 +708,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "REVISED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "revisedBy",
 				"isDrilldown": true,
@@ -700,7 +726,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATE_REVISED",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "revisedDate",
 				"isLockIconVisible": false,
@@ -716,7 +742,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CATEGORY_CODE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"dropdownselection": "caCategoryCode",
 				"bindValue": "caCategory",
@@ -737,7 +763,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "PROCESS_CODE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"dropdownselection": "caProcessCode",
 				"bindValue": "processCode",
@@ -758,7 +784,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DEFECT_LOCATION",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "defectLocation",
 				"dropdownselection": "caLocationCode",
@@ -778,7 +804,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DISCREPANCY_DEFINED",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "d2ProblemDefined",
 				"ngChangeEvent": this.dataModified.bind(this),
@@ -794,7 +820,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": !lodash.isEmpty(caTypeObj) && caTypeObj.typeStyle == "T"? "D2_DISCREPANCY_DESCRIPTION" : "DISCREPANCY_DESCRIPTION",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "descriptionText",
 				"width": "col-xs-12 col-sm-12 col-md-12",
@@ -819,7 +845,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "ERA_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraText",
 				"attachmentSettings": this.eraAttachSettings,
@@ -839,7 +865,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATA_ERA_COMPLETE",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateEraComplete",
 				"isLockIconVisible": false,
@@ -855,7 +881,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": false,
 				"isRequired": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraImplemented",
 				"ngChangeEvent": this.setResetEra.bind(this),
@@ -871,7 +897,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "ERA_PERFORMED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraPerformedBy",
 				"isDrilldown": true,
@@ -890,7 +916,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CONTAINMENT_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "containmentText",
 				"attachmentSettings": this.containmentAttachSettings,
@@ -911,7 +937,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATE_CONTAINMENT_DUE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainmentDue",
 				"ngChangeEvent": () => this.dataModified(),
@@ -928,7 +954,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CONTAINMENT_PERFORMED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "containPerformedBy",
 				"isDrilldown": true,
@@ -946,7 +972,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATE_CONTAINMENT_COMPLETE",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainComplete",
 				"isLockIconVisible": false,
@@ -963,7 +989,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": false,
 				"isRequired": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "containImplemented",
 				"ngChangeEvent": this.setResetContainment.bind(this),
@@ -983,7 +1009,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "RISK_ASSESSMENT_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "riskAssessmentText",
 				"attachmentSettings": this.riskAssessmentAttachSettings,
@@ -1004,7 +1030,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "RISK_ASSESSMENT_COMPLETED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "riskCompletedBy",
 				"isDrilldown": true,
@@ -1022,7 +1048,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "RISK_ASSESSMENT_LEVEL",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"dropdownselection": "riskAssessmentList",
 				"codePropertyName": "id",
@@ -1042,7 +1068,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATA_RISK_ASSESSMENT_COMPLETED",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateRiskCompleted",
 				"isLockIconVisible": false,
@@ -1059,7 +1085,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isRequired": true,
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "riskCompleted",
 				"ngChangeEvent": this.setResetRiskAssessment.bind(this),
@@ -1099,23 +1125,23 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			let deMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
 
 			if (deMemoText != null) {
-				this.caLineItem.descriptionText = deMemoText;
+				this.caLineItem().descriptionText = deMemoText;
 			} else {
 				this.caDiscrepancyService.getMemoText(descriptionMemoReqDto)
 					.subscribe(data => {
-						this.caLineItem.descriptionText = data.text;
+						this.caLineItem().descriptionText = data.text;
 						this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
 					});
 			}
 		} else {
-			this.caLineItem.descriptionText = "";
+			this.caLineItem().descriptionText = "";
 			this.domain.setMemoText(0, "");
 		}
 
 		let eraMemoReqDto = {
 			"moduleType": "CA",
 			"rStatus": "A",
-			"mtsn": this.caLineItem.eraMtsn,
+			"mtsn": this.caLineItem().eraMtsn,
 			"businessUnit": this.userData.businessUnit
 		};
 
@@ -1123,22 +1149,22 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			let erMemoText = this.domain.getMemoText(eraMemoReqDto.mtsn);
 
 			if (erMemoText != null) {
-				this.caLineItem.eraText = erMemoText;
+				this.caLineItem().eraText = erMemoText;
 			} else {
 				this.caDiscrepancyService.getMemoText(eraMemoReqDto)
 					.subscribe(data => {
-						this.caLineItem.eraText = data.text;
+						this.caLineItem().eraText = data.text;
 						this.domain.setMemoText(eraMemoReqDto.mtsn, data.text);
 					});
 			}
 		} else {
-			this.caLineItem.eraText = '';
+			this.caLineItem().eraText = '';
 		}
 
 		let containmentMemoReqDto = {
 			"moduleType": "CA",
 			"rStatus": "A",
-			"mtsn": this.caLineItem.containMtsn,
+			"mtsn": this.caLineItem().containMtsn,
 			"businessUnit": this.userData.businessUnit
 		};
 
@@ -1146,22 +1172,22 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			let coMemoText = this.domain.getMemoText(containmentMemoReqDto.mtsn);
 
 			if (coMemoText != null) {
-				this.caLineItem.containmentText = coMemoText;
+				this.caLineItem().containmentText = coMemoText;
 			} else {
 				this.caDiscrepancyService.getMemoText(containmentMemoReqDto)
 					.subscribe(data => {
-						this.caLineItem.containmentText = data.text;
+						this.caLineItem().containmentText = data.text;
 						this.domain.setMemoText(containmentMemoReqDto.mtsn, data.text);
 					});
 			}
 		} else {
-			this.caLineItem.containmentText = '';
+			this.caLineItem().containmentText = '';
 		}
 
 		let riskAssessmentMemoReqDto = {
 			"moduleType": "CA",
 			"rStatus": "A",
-			"mtsn": this.caLineItem.riskMtsn,
+			"mtsn": this.caLineItem().riskMtsn,
 			"businessUnit": this.userData.businessUnit
 		};
 
@@ -1169,33 +1195,33 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			let riMemoText = this.domain.getMemoText(riskAssessmentMemoReqDto.mtsn);
 
 			if (riMemoText != null) {
-				this.caLineItem.riskAssessmentText = riMemoText;
+				this.caLineItem().riskAssessmentText = riMemoText;
 			} else {
 				this.caDiscrepancyService.getMemoText(riskAssessmentMemoReqDto)
 					.subscribe(data => {
-						this.caLineItem.riskAssessmentText = data.text;
+						this.caLineItem().riskAssessmentText = data.text;
 						this.domain.setMemoText(riskAssessmentMemoReqDto.mtsn, data.text);
 					});
 			}
 		} else {
-			this.caLineItem.riskAssessmentText = '';
+			this.caLineItem().riskAssessmentText = '';
 		}
 	}
 
 	forcedProcessCode() {
-		if (this.caData.caTypes && this.caData.caTypes.forceProcessDis && this.lookUpUIElementById()) {
+		if (this.caData().caTypes && this.caData().caTypes.forceProcessDis && this.lookUpUIElementById()) {
 			this.lookUpUIElementById().get("processCode").isReadOnly = true;
-			this.caLineItem.processCode = this.caData.caTypes.forceProcessDis;
+			this.caLineItem().processCode = this.caData().caTypes.forceProcessDis;
 		}
 	}
 
 	/** Convert all string date into javascript object to display in UI*/
 	formatDate() {
-		this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue ? frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
+		this.caLineItem().dateContainmentDue = this.caLineItem().dateContainmentDue ? frmtDateToDate(this.caLineItem().dateContainmentDue) : null;
 	}
 
 	getIsStatusViewOnly() {
-		return this.isStatusViewOnly || super.objectIsEmpty(this.caRecord);
+		return this.isStatusViewOnly || super.objectIsEmpty(this.caRecord());
 	}
 
 	isMemberOfContainmentGroup(element) {
@@ -1203,33 +1229,33 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	populateCodes(): void {
-		this.caLineItem.caCategoryCode = [];
-		if (this.caDiscrepancyData.gcategories) {
-			this.caLineItem.caCategoryCode = this.caDiscrepancyData.gcategories;
-			this.caLineItem.caCategoryCode.sort((a, b) => (a.category > b.category) ? 1 : -1);
-		}
-		this.caLineItem.caProcessCode = [];
-		if (this.caDiscrepancyData.caProcessCodes) {
-			this.caLineItem.caProcessCode = this.caDiscrepancyData.caProcessCodes;
-			this.caLineItem.caProcessCode.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
-		}
-		this.caLineItem.caLocationCode = [];
-		if (this.caDiscrepancyData.caDefectLocation) {
-			this.caLineItem.caLocationCode = this.caDiscrepancyData.caDefectLocation;
-			this.caLineItem.caLocationCode.sort((a, b) => (a.defectLocation > b.defectLocation) ? 1 : -1);
-		}
+		const caCategoryCode = this.caDiscrepancyData.gcategories
+			? [...this.caDiscrepancyData.gcategories].sort((a, b) => (a.category > b.category) ? 1 : -1)
+			: [];
 
-		var i = 0;
-		this.caLineItem.riskAssessmentList = [];
-		if (this.caDiscrepancyData.riskAssessmentLevels) {
-			for (i = 0; i < this.caDiscrepancyData.riskAssessmentLevels.length; i++) {
-				this.caLineItem.riskAssessmentList.push({
-					"id": this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentLevel,
-					"description": this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentDescription
-				});
-			}
-			this.caLineItem.riskAssessmentList.sort((a, b) => (a.id > b.id) ? 1 : -1);
-		}
+		const caProcessCode = this.caDiscrepancyData.caProcessCodes
+			? [...this.caDiscrepancyData.caProcessCodes].sort((a, b) => (a.processCode > b.processCode) ? 1 : -1)
+			: [];
+
+		const caLocationCode = this.caDiscrepancyData.caDefectLocation
+			? [...this.caDiscrepancyData.caDefectLocation].sort((a, b) => (a.defectLocation > b.defectLocation) ? 1 : -1)
+			: [];
+
+		const riskAssessmentList = this.caDiscrepancyData.riskAssessmentLevels
+			? this.caDiscrepancyData.riskAssessmentLevels.map(level => ({
+				"id": level.riskAssessmentLevel,
+				"description": level.riskAssessmentDescription
+			})).sort((a, b) => (a.id > b.id) ? 1 : -1)
+			: [];
+
+		this.caLineItem.update(current => ({
+			...current,
+			caCategoryCode,
+			caProcessCode,
+			caLocationCode,
+			riskAssessmentList
+		}));
+		this.cdr.markForCheck();
 	}
 
 	/** Disable and enable field based on CA type */
@@ -1238,7 +1264,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
 			this.lookUpUIElementById().get(element).isReadOnly = true;
 		} else {
-			this.lookUpUIElementById().get(element).isReadOnly = readOnlyNonContainmentField || !((this.canEditThisStatus() && this.caRecord.caStatus.match(/^(NEW|NA)$/)) || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()));
+			this.lookUpUIElementById().get(element).isReadOnly = readOnlyNonContainmentField || !((this.canEditThisStatus() && this.caRecord().caStatus.match(/^(NEW|NA)$/)) || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()));
 		}
 		this.lookUpUIElementById().get(element).validationType = validateValue;
 		this.lookUpUIElementById().get(element).isLocked = readOnlyValue == 'T' ? true : false;
@@ -1290,7 +1316,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	enableDisableFields(): void {
-		let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		let caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 		if (caType) {
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
 			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", this.caType.typeStyle == "T" ? "T" : "F");
@@ -1352,7 +1378,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
 		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
-		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
+		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updatecaType.bind(this));
 	}
 
 	setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], responseActionView: TipQaUiElement[], containmentActionView: TipQaUiElement[], riskAssessmentView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
@@ -1480,7 +1506,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						});
 				}
 			} else {
-				this.caLineItem.descriptionText = "";
+				this.caLineItem().descriptionText = "";
 				this.domain.setMemoText(0, "");
 				resolve();
 			}
@@ -1514,7 +1540,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                         this.acceptedDescFailLetterList = [];
                         this.processToWCA(reassignTo);
                     } else {
-                        this.loadMemoTextForLetter( this.caLineItem );
+                        this.loadMemoTextForLetter( this.caLineItem() );
                     }
                     return Promise.resolve();
                 });
@@ -1537,15 +1563,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	validateCaLines () {
         this.warningMessage = '';
         this.warningYesNoMessage = '';
-        let caType = this.caData.caTypes;
+        let caType = this.caData().caTypes;
         for ( let i = 0; i < this.caDiscrepancyData.calineD.length; i++ ) {
-            if ( this.lookUpUIElementById().get("containmentText").isRequired && (this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+            if ( this.lookUpUIElementById().get("containmentText").isRequired && (this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem().containmentText)))) {
             // if(self.lookUpUIElementById["containmentText"].isRequired && self.isZeroNullOrEmpty(self.caLineItem.containmentText)){
                 this.addWarningMessageToList(this.lang().WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
 			// TWJ-8387 only warn when containment text is filled out
 			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && caType.caTypeExt.tabOptForContainmentAction == 'D'
-				&& !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+				&& !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem().containmentText)))) {
 				this.addWarningMessageToList(this.lang().WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
 			}
             if ( this.lookUpUIElementById().get("riskAssessmentLevel").isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
@@ -1644,8 +1670,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	processToWCA (reassignTo?: string): void {
         let params: CaProcessRequestDTO = {
 			"nextState": 'WCA',
-			"currentState": this.caRecord.caStatus,
-			"casn": this.caRecord.casn,
+			"currentState": this.caRecord().caStatus,
+			"casn": this.caRecord().casn,
 			"businessUnit": this.userData.businessUnit,
 			"loginId": this.userData.loginId,
 			"reassignTo": reassignTo};
@@ -1664,10 +1690,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
-                this.caData.caResults = data.caRecord;
-                this.caData.calineCaCo = data.calineCaCo;
-                this.domain.setHeaderInfo( this.caData.caResults );
-				this.setCurrentRecord( this.caData.caResults, true).then(response => {
+                this.caData().caResults = data.caRecord;
+                this.caData().calineCaCo = data.calineCaCo;
+                this.domain.setHeaderInfo( this.caData().caResults );
+				this.setCurrentRecord( this.caData().caResults, true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
 							this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
@@ -1684,12 +1710,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	dataModified(): void {
 		this.domain.setIsCaUpdating(true);
-		this.lockCaRecord(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord().casn);
 	}
 
 	/** Save UI layout configuration into the database */
 	saveConfiguration() {
-		// this.saveCaType().then(success => {
+		// this.savecaType.then(success => {
 		//     if (success) {
 		this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 		this.caType = this.domain.getCaType();
@@ -1746,7 +1772,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			return Promise.resolve(false);
 		}
 		let promise;
-		if (this.caLineItem.riskInitiated) {
+		if (this.caLineItem().riskInitiated) {
 			if (!riskAssesment) {
 				promise = this.checkRiskAssesment();
 			} else {
@@ -1759,9 +1785,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return new Promise((resolve, reject) => {
 			promise.then(flag => {
 				if (flag) {
-					this.saveCustomElementsData(this.caLineItem.caLetter);
+					this.saveCustomElementsData(this.caLineItem().caLetter);
 
-					let calineDList = lodash.clone(this.caDiscrepancyData.calineD);
+					let calineDList = lodash.cloneDeep(this.caDiscrepancyData.calineD);
 					for (var i = 0; i < calineDList.length; i++) {
 						calineDList[i].dateContainmentDue = dateToFrmtDate(calineDList[i].dateContainmentDue);
 					}
@@ -1770,18 +1796,18 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 					let params: any = {
 						"caLineDList": calineDList,
-						"casn": this.caRecord.casn,
+						"casn": this.caRecord().casn,
 						"businessUnit": this.userData.businessUnit,
 						"loginId": this.userData.loginId,
 						"correct": {
-							...lodash.clone(this.caRecord),
-							"nextEscDate": dateToFrmtDate(this.caRecord.nextEscDate)
+							...lodash.clone(this.caRecord()),
+							"nextEscDate": dateToFrmtDate(this.caRecord().nextEscDate)
 						},
 						"userAcceptedAllWarnings": this.userAcceptedAllWarnings(),
 						"currentLetter": this.getLetterFromNumber(this.currentLetterScope.currentNumber)
 					};
 
-					params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
+					params.riskInitiated = this.caLineItem().riskInitiated ? true : false;
 					super.formatDatesDB(params.correct);
 
 					if (cleanup) {
@@ -1807,20 +1833,24 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 								} else {
 									this.updateDmWhereUsedList();
 									if (data.caLineCls) {
-										this.domain.caData().caClosure = data.caLineCls;
+										this.caDiscrepancyData.caClosure = data.caLineCls;
 									}
-									if (!this.caLineItem.riskInitiated) {
+									if (!this.caLineItem().riskInitiated) {
 										this.caDiscrepancyData.calineD = data.caLineDList;
+										// Update the domain signal with the saved data
+										this.domain.setCaData(this.caDiscrepancyData);
 										this.loadContainmentTexts().then(element => {
-											this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+											this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 											this.updateViewsSave();
 										});
 									} else {
 										if (data.correct) {
-											this.caRecord = this.caData.caResults = lodash.clone(data.correct);
-											this.domain.setHeaderInfo(this.caRecord);
-											this.domain.setCaRecord(this.caRecord);
-											this.domain.caData().caResults = this.caRecord;
+											this.caRecord.set(this.caData().caResults = lodash.clone(data.correct));
+											this.domain.setHeaderInfo(this.caRecord());
+											this.domain.setCaRecord(this.caRecord());
+											this.caData().caResults = this.caRecord();
+											// Update the domain signal with the saved data
+											this.domain.setCaData((this.caData()));
 											this.navigate(['/app/correctiveaction/caidentification'], {});
 											this.caDataWasSaved();
 											this.navigate(["/app/correctiveaction/caidentification"], {});
@@ -1828,10 +1858,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 									}
 									this.caDataWasSaved();
 									let isautoDisplayPopup82 = shouldCheckAutoDisplay && this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
-									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
+									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem().caLetter)) {
 										this.domain.firstLetterAdded = false;
 										this.domain.addedNewLine = false;
-										this.openPopup82(false, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter)
+										this.openPopup82(false, this.caRecord(), (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem().caLetter)
 										.then(() => {
 											resolve(true);
 										});
@@ -1853,7 +1883,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	checkRiskAssesment(): Promise<boolean> {
 		return new Promise((resolve, reject) => {
-			if (this.caLineItem.riskInitiated) {
+			if (this.caLineItem().riskInitiated) {
 				let warningMessage = this.lang().SELECT_NEW_CA_FROM_RISK;
 				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 					.then(response => {
@@ -1861,7 +1891,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							this.openCaTypeChangeModal();
 							resolve(false);
 						} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-							delete this.caLineItem.riskInitiated;
+							delete this.caLineItem().riskInitiated;
 							resolve(true);
 						}
 					});
@@ -1919,8 +1949,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.navigate([this.goingToStateWithoutSaving], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
-                if (this.caRecord) {
-                    this.caLineItem = this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+                if (this.caRecord()) {
+                    this.caLineItem.set(this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig ));
                 }
             });
         }
@@ -1963,11 +1993,16 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (selectedRows.length > 0) {
 			let caType = selectedRows[0];
 			this.domain.setCaType(caType);
-			this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
-			this.caRecord.caType = caType.type;
-			this.caRecord.typeRev = caType.typeRev;
-			this.caRecord.caRev = "B";
-			this.caRecord.caWhoResp = this.userData.loginId;
+
+			this.caRecord.update(current => ({
+				...current,
+				canumber: current.canumber.replace(current.caType, caType.type),
+				caType: caType.type,
+				typeRev: caType.typeRev,
+				caRev: "B",
+				caWhoResp: this.userData.loginId
+			}));
+
 			this.caType = this.domain.getCaType();
 			let dataGrid = this.caTypeUpdateListGrid.getGridInstance();
 			this.saveData(false, true);
@@ -2004,7 +2039,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.saveData().then((flag) => {
 			if (flag) {
 				this.currentLetterScope.currentNumber--;
-				this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 				this.updateViews();
 			}
 		});
@@ -2027,7 +2062,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.saveData().then((flag) => {
 			if (flag) {
 				this.currentLetterScope.currentNumber++;
-				this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 				this.updateViews();
 			}
 		});
@@ -2048,7 +2083,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.saveData().then((flag) => {
 			if (flag) {
 				this.currentLetterScope.currentNumber = 0;
-				this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 				this.updateViews();
 			}
 		});
@@ -2067,7 +2102,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			return;
 		}
 		this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.currentLetterScope.letterHighest);
-		this.caLineItem = this.getCALine(this.currentLetterScope.letterHighest);
+		this.caLineItem.set(this.getCALine(this.currentLetterScope.letterHighest));
 		this.updateViews();
 	}
 
@@ -2084,9 +2119,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				if (flag) {
 					this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.currentLetterScope.letterHighest) + 1 : 0;
 					this.customElementData = {};
-					this.caLineItem =
-					{
-						"casn": this.caRecord.casn,
+					this.caLineItem.set({
+						"casn": this.caRecord().casn,
 						"caLetter": this.getLetterFromNumber(this.currentLetterScope.currentNumber),
 						"discrepMtsn": 0,
 						"revisedBy": null,
@@ -2127,7 +2161,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						"isRiskTextRevised": 'F',
 						"isRiskAttachmentRevised": 'F',
 						"riskAssessmentLevel": ''
-					};
+					});
 
 					this.domain.addedNewLine = true;
 
@@ -2168,7 +2202,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					const index = this.getCALineIndex(this.getHighestCALine().caLetter);
 					this.caDiscrepancyData.calineD.splice(index, 1);
 					this.currentLetterScope.currentNumber--;
-					this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+					this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 					this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
   
 					// Force view update
@@ -2190,7 +2224,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     clickCancel () {
         // TODO: Fix hlog usage - $log.info( 'clickCancel' );
         this.domain.clearMemoText();
-        this.caLineItem = this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        this.caLineItem.set(this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig ));
         this.updateViews();
 		this.domain.addedNewLine = false;
     }
@@ -2207,22 +2241,26 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
 	updateDateContainmentDueInGridList(date) {
-		this.domain.caData().caResults.dateContainmentDue = dateToFrmtDate(date);
+		const currentData = this.domain.getCaData();
+		if (currentData.caResults) {
+			currentData.caResults.dateContainmentDue = dateToFrmtDate(date);
+			this.domain.setCaData(currentData);
+		}
 	}
 
 	getNextDateInRange() {
-		if (this.caData.caTypes.containment === 'T' && this.caData.caTypes.caTypeExt.tabOptForContainmentAction == 'D') {
-			if (this.caData.caTypes.defaultContainDays) {
+		if (this.caData().caTypes.containment === 'T' && this.caData().caTypes.caTypeExt.tabOptForContainmentAction == 'D') {
+			if (this.caData().caTypes.defaultContainDays) {
 				let params = {
 					"businessUnit": this.userData.businessUnit,
-					"indexDate": this.caRecord.caExtension ? this.caRecord.caExtension : dateToFrmtDate(this.caRecord.caDateCreat),
-					"offset": this.caData.caTypes.defaultContainDays
+					"indexDate": this.caRecord().caExtension ? this.caRecord().caExtension : dateToFrmtDate(this.caRecord().caDateCreat),
+					"offset": this.caData().caTypes.defaultContainDays
 				};
 				return firstValueFrom(this.caDiscrepancyService.getNextDateInRange(params))
 					.then(data => {
-						this.caLineItem.dateContainmentDue = data.nextDateInRange;
+						this.caLineItem().dateContainmentDue = data.nextDateInRange;
 						this.formatDate();
-						return this.caLineItem.dateContainmentDue;
+						return this.caLineItem().dateContainmentDue;
 					});
 			} else {
 				return Promise.resolve(new Date());
@@ -2233,20 +2271,20 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	updateMemosTextForLetter(): void {
-		if (this.caLineItem.isTextRevised == 'T') {
-			this.domain.setMemoText(this.caLineItem.discrepMtsn, this.caLineItem.descriptionText);
+		if (this.caLineItem().isTextRevised == 'T') {
+			this.domain.setMemoText(this.caLineItem().discrepMtsn, this.caLineItem().descriptionText);
 		}
 
-		if (this.caLineItem.isEraTextRevised == 'T') {
-			this.domain.setMemoText(this.caLineItem.eraMtsn, this.caLineItem.eraText);
+		if (this.caLineItem().isEraTextRevised == 'T') {
+			this.domain.setMemoText(this.caLineItem().eraMtsn, this.caLineItem().eraText);
 		}
 
-		if (this.caLineItem.isContainTextRevised == 'T') {
-			this.domain.setMemoText(this.caLineItem.containMtsn, this.caLineItem.containmentText);
+		if (this.caLineItem().isContainTextRevised == 'T') {
+			this.domain.setMemoText(this.caLineItem().containMtsn, this.caLineItem().containmentText);
 		}
 
-		if (this.caLineItem.isRiskTextRevised == 'T') {
-			this.domain.setMemoText(this.caLineItem.riskMtsn, this.caLineItem.riskAssessmentText);
+		if (this.caLineItem().isRiskTextRevised == 'T') {
+			this.domain.setMemoText(this.caLineItem().riskMtsn, this.caLineItem().riskAssessmentText);
 		}
 	}
 
@@ -2274,7 +2312,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							});
 					}
 				} else {
-					this.caLineItem.containmentText = '';
+					this.caLineItem().containmentText = '';
 				}
 			}
 			return Promise.resolve();
@@ -2284,130 +2322,130 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	saveDiscrepancyAttachments(attachmentGrp): void {
-		this.caLineItem.attachmentGrp = attachmentGrp;
-		this.caLineItem.isAttachmentRevised = 'T';
+		this.caLineItem().attachmentGrp = attachmentGrp;
+		this.caLineItem().isAttachmentRevised = 'T';
 		this.dataModified();
 	}
 
 	saveEraAttachments(attachmentGrp): void {
-		this.caLineItem.eraAttachmentGrp = attachmentGrp;
-		this.caLineItem.isEraAttachmentRevised = 'T';
+		this.caLineItem().eraAttachmentGrp = attachmentGrp;
+		this.caLineItem().isEraAttachmentRevised = 'T';
 		this.dataModified();
 	}
 
 	saveContainmentAttachments(attachmentGrp): void {
-		this.caLineItem.containAttachmentGrp = attachmentGrp;
-		this.caLineItem.isContainAttachmentRevised = 'T';
+		this.caLineItem().containAttachmentGrp = attachmentGrp;
+		this.caLineItem().isContainAttachmentRevised = 'T';
 		this.dataModified();
 	}
 
 	saveRiskAssessmentAttachments(attachmentGrp): void {
-		this.caLineItem.riskAttachmentGrp = attachmentGrp;
-		this.caLineItem.isRiskAttachmentRevised = 'T';
+		this.caLineItem().riskAttachmentGrp = attachmentGrp;
+		this.caLineItem().isRiskAttachmentRevised = 'T';
 		this.dataModified();
 	}
 
 	setResetEra(): void {
 		let today = new Date();
-		this.caLineItem.eraImplemented === 'T' ? this.caLineItem.dateEraComplete = dateToFrmtDate(today) : this.caLineItem.dateEraComplete = null;
-		this.caLineItem.eraImplemented === 'T' ? this.caLineItem.eraPerformedBy = this.userData.loginId : this.caLineItem.eraPerformedBy = null;
+		this.caLineItem().eraImplemented === 'T' ? this.caLineItem().dateEraComplete = dateToFrmtDate(today) : this.caLineItem().dateEraComplete = null;
+		this.caLineItem().eraImplemented === 'T' ? this.caLineItem().eraPerformedBy = this.userData.loginId : this.caLineItem().eraPerformedBy = null;
 		this.dataModified();
 	}
 
 	setResetContainment(): void {
 		console.log("setResetContainment");
 		let today = new Date();
-		this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = dateToFrmtDate(today) : this.caLineItem.dateContainComplete = null;
-		this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
+		this.caLineItem().containImplemented === 'T' ? this.caLineItem().dateContainComplete = dateToFrmtDate(today) : this.caLineItem().dateContainComplete = null;
+		this.caLineItem().containImplemented === 'T' ? this.caLineItem().containPerformedBy = this.userData.loginId : this.caLineItem().containPerformedBy = null;
 		this.dataModified();
 		if (this.canEditDateContainmentDue()) {
 			this.lookUpUIElementById().get("dateContainmentDue").isReadOnly = false;
-		} else if (this.caRecord) {
+		} else if (this.caRecord()) {
 			this.lookUpUIElementById().get("dateContainmentDue").isReadOnly = true;
 		}
 	}
 
 	setResetRiskAssessment(): void {
 		console.log("setResetRiskAssessment");
-		this.caLineItem.riskInitiated = false;
+		this.caLineItem().riskInitiated = false;
 		let today = new Date();
-		this.caLineItem.riskCompleted === 'T' ? this.caLineItem.dateRiskCompleted = dateToFrmtDate(today) : this.caLineItem.dateRiskCompleted = null;
-		this.caLineItem.riskCompleted === 'T' ? this.caLineItem.riskCompletedBy = this.userData.loginId : this.caLineItem.riskCompletedBy = null;
-		if (this.caLineItem.riskCompleted === 'T' && this.caRecord.caRev === "A") {
-			this.caLineItem.riskInitiated = true;
+		this.caLineItem().riskCompleted === 'T' ? this.caLineItem().dateRiskCompleted = dateToFrmtDate(today) : this.caLineItem().dateRiskCompleted = null;
+		this.caLineItem().riskCompleted === 'T' ? this.caLineItem().riskCompletedBy = this.userData.loginId : this.caLineItem().riskCompletedBy = null;
+		if (this.caLineItem().riskCompleted === 'T' && this.caRecord().caRev === "A") {
+			this.caLineItem().riskInitiated = true;
 		}
 		this.dataModified();
 	}
 
 	updateDiscrepancyText(): void {
 		console.log("updateDiscrepancyText");
-		this.caLineItem.isTextRevised = 'T';
+		this.caLineItem().isTextRevised = 'T';
 		this.dataModified();
 	}
 
 	updateEraText(): void {
-		this.caLineItem.isEraTextRevised = 'T';
+		this.caLineItem().isEraTextRevised = 'T';
 		this.dataModified();
 	}
 
 	updateContainmentText(): void {
-		this.caLineItem.isContainTextRevised = 'T';
+		this.caLineItem().isContainTextRevised = 'T';
 		this.dataModified();
 	}
 
 	updateRiskAssessmentText(): void {
-		this.caLineItem.isRiskTextRevised = 'T';
+		this.caLineItem().isRiskTextRevised = 'T';
 		this.dataModified();
 	}
 
 	drilldownRevisedBy(): void {
-		if (this.caRecord && this.caLineItem) {
+		if (this.caRecord && this.caLineItem()) {
 			this.showInfoDrillDown(this.lang().REVISED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
-				businessUnit: this.caLineItem.businessUnit
+				drilldownValue: this.caLineItem().revisedBy,
+				businessUnit: this.caLineItem().businessUnit
 			});
 		}
 	}
 
 	drilldownERAPerformedBy(): void {
-		if (this.caRecord && this.caLineItem) {
+		if (this.caRecord && this.caLineItem()) {
 			this.showInfoDrillDown(this.lang().ERA_PERFORMED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.eraPerformedBy,
-				businessUnit: this.caLineItem.businessUnit
+				drilldownValue: this.caLineItem().eraPerformedBy,
+				businessUnit: this.caLineItem().businessUnit
 			});
 		}
 	}
 
 	drilldownContainPerformedBy(): void {
-		if (this.caRecord && this.caLineItem) {
+		if (this.caRecord && this.caLineItem()) {
 			this.showInfoDrillDown(this.lang().CONTAINMENT_PERFORMED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.containPerformedBy,
-				businessUnit: this.caLineItem.businessUnit
+				drilldownValue: this.caLineItem().containPerformedBy,
+				businessUnit: this.caLineItem().businessUnit
 			});
 		}
 	}
 
 	drilldownRiskCompletedBy(): void {
-		if (this.caRecord && this.caLineItem) {
+		if (this.caRecord && this.caLineItem()) {
 			this.showInfoDrillDown(this.lang().RISK_ASSESSMENT_COMPLETED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.riskCompletedBy,
-				businessUnit: this.caLineItem.businessUnit
+				drilldownValue: this.caLineItem().riskCompletedBy,
+				businessUnit: this.caLineItem().businessUnit
 			});
 		}
 	}
 
 	handleCaDiscrepancyLineLoad(): void {
-		this.caDiscrepancyData.calineD.push(this.caLineItem);
-		this.currentLetterScope.letterHighest = this.caLineItem.caLetter;
+		this.caDiscrepancyData.calineD.push(this.caLineItem());
+		this.currentLetterScope.letterHighest = this.caLineItem().caLetter;
 		this.updateViews();
 	}
 
 	shouldLoadDefaultDiscrepancyText() {
-		return this.caType.caTypeExt && this.caType.caTypeExt.discrepancyDesc && ((!this.isNullOrEmpty(this.caData.caResults.modLinkSn) && (!this.caData.caResults.discrepMtsn || this.caData.caResults.discrepMtsn == 0)) || this.isNullOrEmpty(this.caData.caResults.modLinkSn));
+		return this.caType.caTypeExt && this.caType.caTypeExt.discrepancyDesc && ((!this.isNullOrEmpty(this.caData().caResults.modLinkSn) && (!this.caData().caResults.discrepMtsn || this.caData().caResults.discrepMtsn == 0)) || this.isNullOrEmpty(this.caData().caResults.modLinkSn));
 	}
 
 	getStandardTextMemo(selectedRowData: GStandardText): Promise<void> {
@@ -2492,7 +2530,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
 	appendStandardText() {
-        let currentText = lodash.clone(this.caLineItem.descriptionText || "");
+        let currentText = lodash.clone(this.caLineItem().descriptionText || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardTextModalValue) {
 			showModal("#appendReplaceModal");
@@ -2523,17 +2561,17 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 			responsePromise = firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO))
 				.then(result => {
-					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
-					this.caLineItem.isAttachmentRevised = 'T';
+					this.caLineItem().attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
+					this.caLineItem().isAttachmentRevised = 'T';
 				});
 		}
 
 		switch (appendOrReplace) {
 			case "A":
-				this.caLineItem.descriptionText = (this.caLineItem.descriptionText || '') + '\n' + (this.standardTextModalValue || '');
+				this.caLineItem().descriptionText = (this.caLineItem().descriptionText || '') + '\n' + (this.standardTextModalValue || '');
 				break;
 			case "R":
-				this.caLineItem.descriptionText = (this.standardTextModalValue || '');
+				this.caLineItem().descriptionText = (this.standardTextModalValue || '');
 				break;
 			default:
 				break;
@@ -2544,8 +2582,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	handleDefaultDiscrepanyDesc(discrepancyDesc: string): Promise<void> {
 		return this.getDefaultDiscrepanyDescData(discrepancyDesc).then((discrepancyDescData) => {
-			this.caLineItem.discrepMtsn = discrepancyDescData?.standardTextMtsn;
-			this.caLineItem.discrepModuleType = discrepancyDescData?.moduleType || "CA";
+			this.caLineItem().discrepMtsn = discrepancyDescData?.standardTextMtsn;
+			this.caLineItem().discrepModuleType = discrepancyDescData?.moduleType || "CA";
 			return this.getStandardTextMemo(discrepancyDescData).then(() => {
 				return this.actuallyAppendStandardText('R');
 			});
@@ -2632,9 +2670,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		showModal('#closureCommentModel');
 
         let params = {
-            "businessUnit": this.caLineItem.businessUnit,
-            "casn":         this.caLineItem.casn,
-            "caLetter":     this.caLineItem.caLetter
+            "businessUnit": this.caLineItem().businessUnit,
+            "casn":         this.caLineItem().casn,
+            "caLetter":     this.caLineItem().caLetter
         };
         this.caDiscrepancyService.getCaClsLetter( params )
             .subscribe( data => {
@@ -2668,14 +2706,14 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
     saveClosureComments() {
 		hideModal('#closureCommentModel');
-        this.caLineItem.closureComments = this.closureCommentsModel;
-        this.caLineItem.closureCommentsEdited = true;
-        this.caLineItem.clsAttachmentGrp = this.closureAttachmentSettings.attachmentGrp;
+        this.caLineItem().closureComments = this.closureCommentsModel;
+        this.caLineItem().closureCommentsEdited = true;
+        this.caLineItem().clsAttachmentGrp = this.closureAttachmentSettings.attachmentGrp;
         this.saveData();
     }
 
     cancelClosureComments() {
-        this.caLineItem.closureCommentsEdited = false;
+        this.caLineItem().closureCommentsEdited = false;
     }
 
     saveClosureAttachment(attach) {
@@ -2683,15 +2721,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
     showDisPopUp() {
-        if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
-            if (this.caData.caTypes.typeDisPopup == 81) {
+        if (this.caData().caTypes.typeDisPopup != null && this.caData().caTypes.typeDisPopup > 0) {
+            if (this.caData().caTypes.typeDisPopup == 81) {
 				this.openCa6mPopUp();
-            } else if (this.caData.caTypes.typeDisPopup == 78) {
+            } else if (this.caData().caTypes.typeDisPopup == 78) {
                 this.openCaSupplierRecoveryPopUp();
-            } else if (this.caData.caTypes.typeDisPopup == 82) {
-				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
+            } else if (this.caData().caTypes.typeDisPopup == 82) {
+				this.openPopup82(this.isStatusViewOnly, this.caRecord(), (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem().caLetter);
 			} else {
-					this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
+					this.openCaPopup(this.caData().caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData().caTypes.editPopupWoReverseDisc), this.caRecord(), this.caData().caTypes.frcCmpltDisPop == 'T', this.caLineItem().caLetter);
 			}
         }
     }
@@ -2699,8 +2737,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     openCa6mPopUp() {
 		let params = {
 			"isStatusViewOnly": this.isStatusViewOnly,
-			"caRecord": this.caRecord,
-			"caLineItem": this.caLineItem
+			"caRecord": this.caRecord(),
+			"caLineItem": this.caLineItem()
 		};
 		this.ca6mPopUpFindForm.loadComponent().then((element) => {
 			element.openCa6mPopUp(params);
@@ -2709,9 +2747,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	openCaSupplierRecoveryPopUp() {
 		let params = {
-			"casn":         this.caLineItem.casn,
-			"caLetter":     this.caLineItem.caLetter,
-			"businessUnit": this.caLineItem.businessUnit
+			"casn":         this.caLineItem().casn,
+			"caLetter":     this.caLineItem().caLetter,
+			"businessUnit": this.caLineItem().businessUnit
 		};
 		this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
 			if (data.message) {
@@ -2721,8 +2759,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.caSupplierRecoveryPopUpLoaded = true;
 				let popUpParam: CaSupRecPopUpInitParamType = {
 					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-					caLineItem: this.caLineItem,
-					caRecord: this.caRecord,
+					caLineItem: this.caLineItem(),
+					caRecord: this.caRecord(),
 					isStatusViewOnly: this.isStatusViewOnly}
 				this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
 			}
@@ -2730,11 +2768,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	getDefaultContacts(): void {
-		if (this.caRecord && this.caRecord.caSupplier) {
+		if (this.caRecord() && this.caRecord().caSupplier) {
 			let params = {
-				"supplier": this.caRecord.caSupplier,
-				"siteCode": isNullOrEmpty(this.caRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
-				"businessUnit": this.caRecord.businessUnit
+				"supplier": this.caRecord().caSupplier,
+				"siteCode": isNullOrEmpty(this.caRecord().siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord().siteCode,
+				"businessUnit": this.caRecord().businessUnit
 			};
 
 			this.caDiscrepancyService.getSupplierDefaultContacts(params).subscribe(data => {
@@ -2754,15 +2792,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 	
 	getAllAttachments() {
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem().attachmentGrp;
+		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem().eraAttachmentGrp;
+		this.containmentAttachSettings.attachmentGrp = this.caLineItem().containAttachmentGrp;
+		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem().riskAttachmentGrp;
 	}
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-        if (this.caLineItem.closureCommentsEdited) {
+        if (this.caLineItem().closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
             this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
 			this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
@@ -2797,8 +2835,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			 null, "Risk Assessment Comments", this.domain.getCaRecord().casn);
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
-        for (let savedLine of this.caData.calineD) {
-            let prevLine = this.caDataCopy.calineD?.find(row => row.calineDPk == savedLine.calineDPk);
+        for (let savedLine of this.caData().calineD) {
+            let prevLine = this.caDataCopy().calineD?.find(row => row.calineDPk == savedLine.calineDPk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
@@ -2845,7 +2883,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			case "stateChange":
 				if (event) {
 					//Need to show warning when user wants to navigate to different screen without creating a CA
-					if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
+					if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
 						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
 						this.goingToStateWithoutSaving = event.goingToState;
 						this.warningMessage = this.lang().WARN_ON_NAVIGATION;
@@ -2864,8 +2902,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				super.cleanup();
 				// TODO: Fix hlog usage - $log.info("goingtostate=", event.goingToState);
 				// this.saveData();
-				if ((!event.goingToState.includes("/app/correctiveaction") || event.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord.casn) {
-					super.unlockCa(this.caRecord.casn);
+				if ((!event.goingToState.includes("/app/correctiveaction") || event.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord().casn) {
+					super.unlockCa(this.caRecord().casn);
 				} else {
 					this.updateMemosTextForLetter();
 				}
@@ -2874,8 +2912,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.domain.clearPreviousStateData();
 				}
 				//this.domain.lockedByOther = false;
-				if (this.caRecord) {
-					this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+				if (this.caRecord()) {
+					this.notificationService.unsubscribe("CA" + this.caRecord().casn + this.userData.businessUnit, this);
 				}
 
 				break;
@@ -2893,11 +2931,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				break;
 			case "tip:logout":
 				super.cleanup();
-				if (this.caRecord && this.caRecord.casn > 0) {
+				if (this.caRecord() && this.caRecord().casn > 0) {
 					this.saveData(true);
-					super.unlockCa(this.caRecord.casn);
-					if (this.caRecord) {
-						this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+					super.unlockCa(this.caRecord().casn);
+					if (this.caRecord()) {
+						this.notificationService.unsubscribe("CA" + this.caRecord().casn + this.userData.businessUnit, this);
 					}
 				}
 				break;
@@ -2908,7 +2946,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	popupDataOkclicked(): void {
         if (this.isPopupRequired()) {
 			this.caDiscrepancyData.calineD.forEach(caLine => {
-				if(caLine.caLetter === this.caLineItem.caLetter) {
+				if(caLine.caLetter === this.caLineItem().caLetter) {
 					caLine.popupComplete = "T";
 				}
 			});
@@ -2917,7 +2955,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
 	canEditDateContainmentDue(): boolean {
-		return this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
+		return this.caRecord && this.caLineItem().containImplemented == 'F' && this.caRecord().caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
 	}
 
 }
