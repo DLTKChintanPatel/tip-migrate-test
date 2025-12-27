@@ -179,6 +179,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.adminDrawerView.update(elements =>
 			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
 			);
+
+			if (record && record.caLetter && this.caDiscrepancyData?.calineD) {
+                // Find the corresponding item in the array and update it
+                const index = this.caDiscrepancyData.calineD.findIndex(item => item.caLetter === record.caLetter);
+                if (index !== -1) {
+                    // Update the array item with the current caLineItem values
+                    this.caDiscrepancyData.calineD[index] = record;
+                }
+            }
 		}, { allowSignalWrites: true });
 	}
 
