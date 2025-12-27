@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, untracked } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -150,7 +150,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.caData.set(this.domain.getCaData());
         this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
 		this.caPwadmin = this.domain.getCaPwadmin();
-		this.caRecord().set(this.caData().caResults);
+		this.caRecord.set(this.caData().caResults);
 		this.caTypeDomain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -160,6 +160,76 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.thisContext = this;
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
         this.domain.updateCaType = this.updateCaType.bind(this);
+
+        effect(() => {
+            const record = this.caLineItem();
+            console.log('Effect triggered - caLineItem changed:', record);
+            this.subTierSupplierView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.generalView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.causeDescriptionView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.correctiveActionDescView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.preventiveActionDescView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.firstPassYieldView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.containmentActionView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.rootCauseView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.humanFactorView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.permanentView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            // Sync caLineItem changes back to caData.calineCaCo array
+            // Use untracked() to prevent infinite loop
+            if (record && record.caLetter) {
+                untracked(() => {
+                    const calineCaCo = this.caData().calineCaCo;
+                    if (calineCaCo) {
+                        const index = calineCaCo.findIndex(item => item.caLetter === record.caLetter);
+                        if (index !== -1) {
+                            this.caData.update(data => ({
+                                ...data,
+                                calineCaCo: data.calineCaCo.map((item, i) =>
+                                    i === index ? { ...item, ...record } : item
+                                )
+                            }));
+                        }
+                    }
+                });
+            }
+
+            // Trigger change detection to ensure UI updates with new dataSource
+            this.cdr.markForCheck();
+        }, { allowSignalWrites: true });
 	}
 
 	ngOnInit(): void {
@@ -450,7 +520,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	bindDataToScreen(): void {
 		this.caData.set(this.domain.getCaData());
         this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
-		this.caLineItem.set(this.getCALine(this.caData().calineCaCo, 'A'));
+		const lineItem = this.getCALine(this.caData().calineCaCo, 'A');
+		console.log('bindDataToScreen - lineItem from array:', lineItem);
+		this.caLineItem.set(lineItem);
+		console.log('bindDataToScreen - caLineItem signal after set:', this.caLineItem());
 		this.firstPassYieldOptions = [{
 			"displayKey": 'U',
 			"displayValue": this.lang().UNDEFINED
@@ -840,7 +913,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "width":                   'col-xs-6 col-sm-3 col-md-2',
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "caLetter",
                 "isLockIconVisible":       false,
@@ -873,7 +946,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "revisedBy",
                 "isDrilldown":             true,
@@ -891,7 +964,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "revisedDate",
                 "isLockIconVisible":       false,
@@ -907,7 +980,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "ACTION_DUE_DATE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "actionDueDate",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -925,7 +998,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "causeCodeList",
                 "bindValue":               "causeCode",
@@ -949,7 +1022,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "correctCodeList",
                 "bindValue":               "correctCode",
@@ -971,7 +1044,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "COST_OF_QUALITY",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "costOfQuality",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -988,7 +1061,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "PREVENTIVE_ACTION",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "preventiveAction",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -1005,7 +1078,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "CORRECTIVE_ACTION",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "correctiveAction",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -1022,7 +1095,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "DETAIL_TASK_PLAN",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "detailTaskPlanReq",
                 "ngChangeEvent":           this.activateTaskPlanningWarning.bind(this),
@@ -1041,7 +1114,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "SUBTIER_SUPPLIER",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "subtierSupplierList",
                 "bindValue":               "subtierSupplier",
@@ -1063,7 +1136,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "FIRST_PASS_YIELD",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "radioGroupOptions":       this.firstPassYieldOptions,
                 "bindValue":               "firstPassYield",
@@ -1081,7 +1154,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "FIRST_PASS_YIELD_APPROVAL_DATE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "firstPassApprovalDate",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -1103,7 +1176,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "causeDescription",
                 "attachmentSettings":      this.causeAttachSettings,
@@ -1128,7 +1201,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "correctiveActionDescription",
                 "attachmentSettings":      this.correctiveActionAttachSettings,
@@ -1153,7 +1226,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "width":                   'col-xs-12 col-sm-12 col-md-12',
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "preventiveActionDescription",
                 "attachmentSettings":      this.preventiveActionAttachSettings,
@@ -1177,7 +1250,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"displayLabelID": "CONTAINMENT_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "containmentText",
 				"attachmentSettings": this.containmentAttachSettings,
@@ -1198,7 +1271,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"displayLabelID": "DATE_CONTAINMENT_DUE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainmentDue",
 				"isLockIconVisible": false,
@@ -1214,7 +1287,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"displayLabelID": "CONTAINMENT_PERFORMED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "containPerformedBy",
 				"isDrilldown": true,
@@ -1232,7 +1305,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"displayLabelID": "DATE_CONTAINMENT_COMPLETE",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainComplete",
 				"isLockIconVisible": false,
@@ -1249,7 +1322,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"isVisible": true,
 				"isReadOnly": false,
 				"isRequired": false,
-				"dataSource": this.caLineItem,
+				"dataSource": this.caLineItem(),
 				"dataSourceName": "caLineItem",
 				"bindValue": "containImplemented",
 				"ngChangeEvent": this.setResetContainment.bind(this),
@@ -1269,7 +1342,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "RCA_DEFINED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "rcaDefined",
                 "ngChangeEvent":      	   this.setResetRcaDefined.bind(this),
@@ -1286,7 +1359,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "RCA_PERFORMED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "rcaPerformedBy",
                 "isDrilldown":             true,
@@ -1304,7 +1377,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "DATE_RCA_DEFINED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "dateRcaDefined",
                 "isLockIconVisible":       false,
@@ -1323,7 +1396,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "HUMAN_FACTOR_CONTRIBUTION",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "humanFactorContribution",
                 "ngChangeEvent":       	   this.humanFactorChanged.bind(this),
@@ -1340,7 +1413,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "HUMAN_FACTOR_CATEGORY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "humanFactorCategoryList",
                 "bindValue":               "humanFactorCategory",
@@ -1363,7 +1436,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "PCA_DEFINED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "pcaDefined",
                 "ngChangeEvent":       	   this.setResetPcaDefined.bind(this),
@@ -1380,7 +1453,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "PCA_PERFORMED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "pcaPerformedBy",
                 "isDrilldown":             true,
@@ -1398,7 +1471,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "displayLabelID":          "DATE_PCA_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caLineItem,
+				"dataSource": 	  		   this.caLineItem(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "datePcaDefined",
                 "isLockIconVisible":       false,
@@ -1476,6 +1549,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             subtierSupplierList,
             humanFactorCategoryList
         }));
+
+        this.cdr.markForCheck();
     }
 
 	resetMemoTextFlags(): void  {
@@ -1493,6 +1568,15 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 isContainAttachmentRevised: 'F'
             }));
             this.caData.set({ ...this.caData(), calineCaCo: updatedCalineCaCo });
+
+            // CRITICAL: Also update caLineItem to keep it in sync
+            const currentLetter = this.caLineItem().caLetter;
+            if (currentLetter) {
+                const updatedItem = updatedCalineCaCo.find(item => item.caLetter === currentLetter);
+                if (updatedItem) {
+                    this.caLineItem.set(updatedItem);
+                }
+            }
         }
     }
 
@@ -1934,6 +2018,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.userAcceptedAllWarnings.set(false);
         this.domain.setIsCaUpdating( true );
         this.lockCaRecord(this.caRecord().casn);
+
+        // CRITICAL: Force signal update to trigger effect and sync to array
+        // The UI component modifies the dataSource object directly, but doesn't update the signal
+        // We need to create a new object to trigger the signal's change detection
+        this.caLineItem.set({ ...this.caLineItem() });
     }
 
 	causeCodeModified(): void {
@@ -2054,6 +2143,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                             this.updateDmWhereUsedList();
 							this.caDataWasSaved();
 							this.caData.set({ ...this.caData(), calineCaCo: data.calineCaCoList });
+                            this.domain.setCaData(this.caData());
 							this.caLineItem.set(this.getCALine(this.caData().calineCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
 							if (!stopViewUpdate) {
 								this.updateViews();
