@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, InputSignal } from "@angular/core";
+import { Component, ElementRef, input, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, InputSignal } from "@angular/core";
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -59,9 +59,9 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     myValue = signal<number>(0);
     memoLoading = signal<boolean>(false);
 
-    @ViewChild("templateEditorContainer") templateEditor: DxHtmlEditorComponent;
-    @ViewChild("editTemplateModal", { static: false }) editTemplateModal: ElementRef;
-    @ViewChild("intertFieldModal", { static: false }) insertFieldModal: ElementRef;
+    templateEditor = viewChild<DxHtmlEditorComponent>("templateEditorContainer");
+    editTemplateModal = viewChild<ElementRef>("editTemplateModal");
+    insertFieldModal = viewChild<ElementRef>("intertFieldModal");
 
     constructor(angularDataService: AngularDataService,private genericNotificationTemplateService: GenericNotificationTemplateService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('genericNotificationTemplate', angularDataService, navigationService, null, tipSharedService, router);
@@ -107,7 +107,10 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         });
         setTimeout(() => {
             this.repaint();
-            ($(this.editTemplateModal.nativeElement) as any).modal('show');
+            const modalElement = this.editTemplateModal();
+            if (modalElement) {
+                ($(modalElement.nativeElement) as any).modal('show');
+            }
         }, 0);
         this.newRecord.set(true);
         this.recordEdited.set(true);
@@ -191,16 +194,19 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
             }
             this.valueChanged();
         } else {
-            let instance : any = this.templateEditor.instance;;
-            let selectionObj = instance.getSelection();
-            if (selectionObj && selectionObj.index != null) {
-                instance.delete(selectionObj.index, selectionObj.length);
-                instance.insertText(selectionObj.index, `<${this.selectedField()}>`);
-            } else {
-                instance.insertText(instance.getLength(), `<${this.selectedField()}>`);
+            const editor = this.templateEditor();
+            if (editor) {
+                let instance : any = editor.instance;
+                let selectionObj = instance.getSelection();
+                if (selectionObj && selectionObj.index != null) {
+                    instance.delete(selectionObj.index, selectionObj.length);
+                    instance.insertText(selectionObj.index, `<${this.selectedField()}>`);
+                } else {
+                    instance.insertText(instance.getLength(), `<${this.selectedField()}>`);
+                }
+                this.contentEdited.set(true);
+                this.valueChanged();
             }
-            this.contentEdited.set(true);
-            this.valueChanged();
         }
     }
 
@@ -209,8 +215,11 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     }
 
     repaint() {
-        const instance : DxHtmlEditor = this.templateEditor.instance;
-        instance.repaint();
+        const editor = this.templateEditor();
+        if (editor) {
+            const instance : DxHtmlEditor = editor.instance;
+            instance.repaint();
+        }
     }
 
     cancelEditTemplate() {
@@ -227,7 +236,10 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.recordEdited.set(false);
         this.newRecord.set(false);
         this.contentEdited.set(false);
-        ($(this.editTemplateModal.nativeElement) as any).modal('hide');
+        const modalElement = this.editTemplateModal();
+        if (modalElement) {
+            ($(modalElement.nativeElement) as any).modal('hide');
+        }
     }
 
     setEditorConfig() {
@@ -241,7 +253,10 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
                 "text":        this.lang().INSERT_FIELD,
                 "stylingMode": "outlined",
                 "onClick":     () => {
-                    ($(this.insertFieldModal.nativeElement) as any).modal('show');
+                    const modalElement = this.insertFieldModal();
+                    if (modalElement) {
+                        ($(modalElement.nativeElement) as any).modal('show');
+                    }
                 }
             }
         });
@@ -265,7 +280,10 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         }
 
         this.editorOptions.set(editorConfig);
-        setHtmlConfigToComponent(this.templateEditor, editorConfig);
+        const editor = this.templateEditor();
+        if (editor) {
+            setHtmlConfigToComponent(editor, editorConfig);
+        }
     }
 
     subjectFocused() {
@@ -278,7 +296,10 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.newRecord.set(false);
         this.recordEdited.set(false);
         this.contentEdited.set(false);
-        ($(this.editTemplateModal.nativeElement) as any).modal('show');
+        const modalElement = this.editTemplateModal();
+        if (modalElement) {
+            ($(modalElement.nativeElement) as any).modal('show');
+        }
         setTimeout(()=> {
             this.currentSelectedTemplate.update(t => ({ ...t, content: t.contentText }));
         });
