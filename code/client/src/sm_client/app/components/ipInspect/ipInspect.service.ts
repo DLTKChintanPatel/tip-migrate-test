@@ -1,4 +1,3 @@
-'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -319,7 +318,7 @@ export class IpInspectService {
                 "displayLabelID":      "IP_TYPE",
                 "isVisible":           true,
                 "isReadOnly":          !!context.isInitiating,
-                "isRequired":          !context.isFromIpUiConfig,
+                "isRequired":          !context.isFromIpUiConfig(),
                 "drawRedBorder":       false,
                 "dataSource":          context.newRec,
                 "bindValue":           "typeCode",
@@ -334,8 +333,8 @@ export class IpInspectService {
                 "elementType":         "number",
                 "displayLabelID":      "INSPQTY",
                 "isVisible":           true,
-                "isReadOnly":          context.domain.locus == "SFE" ? context.isSerialized() : false,
-                "isRequired":          !context.isFromIpUiConfig,
+                "isReadOnly":          context.domain.locus() == "SFE" ? context.isSerialized() : false,
+                "isRequired":          !context.isFromIpUiConfig(),
                 "drawRedBorder":       false,
                 "dataSource":          context.newRec,
                 "bindValue":           "lotQty",
@@ -349,7 +348,7 @@ export class IpInspectService {
                 "displayLabelID":      "DEFAULT_INSPECTION_TYPE",
                 "isVisible":           true,
                 "isReadOnly":          false,
-                "isRequired":          !context.isFromIpUiConfig,
+                "isRequired":          !context.isFromIpUiConfig(),
                 "drawRedBorder":       false,
                 "dataSource":          context.newRec,
                 "bindValue":           "iptype",
@@ -433,7 +432,7 @@ export class IpInspectService {
                 "displayLabelID":      "OPERATION_CODE",
                 "isVisible":           true,
                 "isReadOnly":          false,
-                "isRequired":          !context.isFromIpUiConfig,
+                "isRequired":          !context.isFromIpUiConfig(),
                 "drawRedBorder":       false,
                 "dataSource":          context.newRec,
                 "bindValue":           "operationCode",
