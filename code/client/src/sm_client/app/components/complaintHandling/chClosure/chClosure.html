@@ -15,60 +15,62 @@
                 <button id='chClosureButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()"  attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='chClosureButton5' class="btn btn-default" [disabled]="isStatusViewOnly" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
+                <button id='chClosureButton5' class="btn btn-default" [disabled]="isStatusViewOnly()" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button id='chClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" 
-                        [hidden]="!isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' 
-                        || (domain.chTypeObject?.businessUnit != userData.businessUnit) || !userData.isWebAdmin" 
+                        <button id='chClosureButton6' class="btn btn-sm btn-primary" type="button" name="button"
+                        [hidden]="!isFromChUIConfig() || userData.menuAccessMap.CHfrmChType506.accessType != 'E'
+                        || (domain.chTypeObject?.businessUnit != userData.businessUnit) || !userData.isWebAdmin"
                         (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                        <button id='chClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{lang().STANDARD_TEXT}}</button>
-                        <button id='chClosureButton8' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="isFromChUIConfig">{{lang().VIEW_LETTER_LIST}}</button>
+                        <button id='chClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly()">{{lang().STANDARD_TEXT}}</button>
+                        <button id='chClosureButton8' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="isFromChUIConfig()">{{lang().VIEW_LETTER_LIST}}</button>
                         <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeClsPopup)"
                         [ngClass]="{'required-button': chTypeObject?.frcCmpltClsPop == 'T'}"
                         [hidden]="chTypeObject?.typeClsPopup === 0"
-                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || chRecord?.chStatus == 'CLS' || isStatusViewOnly">{{lang().POP_UP_DETAILS}}</button>
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || chRecord?.chStatus == 'CLS' || isStatusViewOnly()">{{lang().POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        <tip-admin-ui-drawer
             connectWith="#CHClosureId .tipitem"
-            [elementsArray]="CHDrawerView"
+            [elementsArray]="CHDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsCHDrawer">
+            [sortableOptions]="sortableOptionsCHDrawer()">
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#CHClosureId .tipitem" 
+                connectWith="#CHClosureId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
-                [options]="sortableOptionsGeneralView"
-                *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
-                <div *ngFor="let element of generalView"
+                [list]="generalView()"
+                (listChange)="generalView.set($event)"
+                [options]="sortableOptionsGeneralView()"
+                *ngIf="domain.isFromChUIConfig || (generalView() && generalView().length > 0)">
+                <div *ngFor="let element of generalView()"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#CHClosureId .tipitem" 
+                connectWith="#CHClosureId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="domain.isFromChUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
+                [list]="standardView()"
+                (listChange)="standardView.set($event)"
+                [options]="sortableOptionsStandardView()"
+                *ngIf="domain.isFromChUIConfig || (standardView() && standardView().length > 0)">
+                <div *ngFor="let element of standardView()"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -101,7 +103,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid #loginIdDataGrid [gridContainer]="loginIdContainer" [gridConfig]="loginIdGridConfig" [results]="loginIdGridData"></tip-grid>
+                        <tip-grid #loginIdDataGrid [gridContainer]="loginIdContainer" [gridConfig]="loginIdGridConfig" [results]="loginIdGridData()"></tip-grid>
                     </div>
                 </div>
             </div>
@@ -125,7 +127,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid [gridContainer]="letterListGridContainer" [gridConfig]="letterListGridConfig" [results]="letterListGridData"></tip-grid>
+                        <tip-grid [gridContainer]="letterListGridContainer" [gridConfig]="letterListGridConfig" [results]="letterListGridData()"></tip-grid>
                     </div>
                 </div>
             </div>

@@ -4522,7 +4522,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                                 this.navigate(['/app/correctiveaction/cadiscrepancy'], {});
                             }
                         });
-                        // this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
                     }
                 });
         }
@@ -5000,7 +4999,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.navigate(['/app/correctiveaction/caidentification'], {});
+                this.navigate([this.goingToStateWithoutSaving]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {

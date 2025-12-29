@@ -1,7 +1,6 @@
-<!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [domain]="domain" (onQuery)="runQuery()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -10,8 +9,7 @@
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" style="width:170px;">{{lang().POTENTIAL_AREAS_OF_IMPACT}}</label>
                     <input id='potentialAreasOfImpactQuery1' type="text" class="form-control" maxlength="50"
-                           [ngModel]="domain.queryDataSignal().potentialAreasOfImpact"
-                           (ngModelChange)="onQueryDataChange('potentialAreasOfImpact', $event)"
+                           [(ngModel)]="domain.queryData.potentialAreasOfImpact"
                            name="none" autocomplete="off"
                            (focus)="helpModalListener(lang().POTENTIAL_AREAS_OF_IMPACT, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" >
                 </div>

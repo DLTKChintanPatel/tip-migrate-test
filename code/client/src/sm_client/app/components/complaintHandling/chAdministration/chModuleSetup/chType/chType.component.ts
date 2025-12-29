@@ -32,8 +32,6 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    goingToStateParam: StateTransitionInfo["goingToStateParams"];
-    hasSavedAttachmentBars: boolean;
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
     
@@ -45,7 +43,6 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     ngOnInit(): void {
         super.onInit();
 
-        this.hasSavedAttachmentBars = false;
         this.domain.allAttachmentBarComponents = [];
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/chtype")) {
             this.domain.clear();
@@ -115,12 +112,15 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     }
 
     createNewChType(): void {
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.currentSelectedRecord = this.getNewCHType();
-        this.domain.convertDataForUi(this.domain.currentSelectedRecord);
-        this.setAccess();
-        this.navToActivationTab();
+        this.navToActivationTab().then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.currentSelectedRecord = this.getNewCHType();
+                this.domain.convertDataForUi(this.domain.currentSelectedRecord);
+                this.setAccess();
+            }
+        });
     }
 
     openDeleteConfirmModal(): void {
@@ -493,70 +493,6 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
-    }
-
-    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
-        let shouldPreventStateChange: boolean = false;
-        let goingToState: string = transitionInfo.goingToState;
-        let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
-            'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
-        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
-            'chTypeEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
-        let allowedState = ['/app/chtype/chactivation', '/app/chtype/chcodeusage/chforcecodeusage',
-            '/app/chtype/chcodeusage/chgeneralcodeusage', '/app/chtype/chdefaults', '/app/chtype/chtypeescalation',
-            '/app/chtype/chintegration', '/app/chtype/chtypecomments', '/app/chtype/chvoidrevisionreassignment'];
-        if (relationTabList.indexOf(this.name) != -1) {
-            shouldPreventStateChange = this.domain.relationDataEdited;
-        } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.domain.recordEdited && (!goingToState.startsWith('/app/chtype/chtypeuiconfig') && !allowedState.includes(goingToState))) {
-            shouldPreventStateChange = true;
-        }
-        return shouldPreventStateChange;
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            case "stateChange":
-                {
-                    super.cleanup();
-                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                    let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
-                    this.goingToStateParam = transitionInfo.goingToStateParams;
-                    if (shouldPreventStateChange) {
-                        // event.preventDefault();
-                        // TODO: -> raihan : discussion with mahbub vai
-                        if (!this.domain.saveDataWarningModalActive) {
-                            this.domain.saveDataWarningModalActive = true;
-                            this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK)
-                                .then(() => this.domain.saveDataWarningModalActive = false);
-                        }
-                        doLogout = false;
-                    } else {
-                        let stateGoingTo: string = transitionInfo.goingToState;
-                        if (!this.hasSavedAttachmentBars) {
-                            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                                this.hasSavedAttachmentBars = true;
-                                this.navigate([stateGoingTo], this.goingToStateParam );
-                            });
-                        }
-                    }
-                }
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-            default: {
-                break;
-            }
-        }
-        return doLogout;
     }
 }
 

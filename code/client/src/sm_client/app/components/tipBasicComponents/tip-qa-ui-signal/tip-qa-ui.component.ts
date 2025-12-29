@@ -39,7 +39,7 @@ import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-
     ]
 })
 
-export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
+export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy {
     // ✨ Signal input for element (read-only from component perspective, but can mutate properties)
     element = input.required<TipQaUiElement>();
     refreshDataSource = input<boolean>();
@@ -69,6 +69,14 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
         });
     }
 
+    ngOnInit(): void {
+        // Signal-based initialization - effect() handles all change detection
+        const el = this.element();
+        if (el) {
+            this.cdr.markForCheck();
+        }
+    }
+
     ngAfterViewInit(): void {
         const el = this.element();
         const grid = this.gridComponent();
@@ -76,7 +84,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
 
         if (grid) el.dataGrid = grid;
         if (attachBar) el.attachmentBarComponent = attachBar;
-        // ✨ No markForCheck needed with signals!
     }
 
     ngOnDestroy(): void {

@@ -54,6 +54,10 @@ export class RskTaskPlanService {
         return this.angularDataService.getRskTaskPlanList(params).pipe(map(response => response.body));
     }
 
+    sendTaskPlanAssignEmails(params: any): Observable<any> {
+        return this.angularDataService.sendTaskPlanAssignEmails(params).pipe(map(response => response.body));
+    }
+
     getTaskPlanRecordsForCaColumns(lang: Map<string, string>, self: RskTaskPlanComponent): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

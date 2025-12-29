@@ -189,12 +189,15 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     }
 
     createNewChLetterType() {
-        this.navToTab('general');
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.modifiedIntroductionText = "";
-        this.domain.modifiedClosingText = "";
-        this.domain.modifiedRecord = this.defaultValues();
+        this.navToTab('general').then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.modifiedIntroductionText = "";
+                this.domain.modifiedClosingText = "";
+                this.domain.modifiedRecord = this.defaultValues();
+            }
+        });
     }
 
     defaultValues() {
@@ -255,27 +258,6 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }
         this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
-    }
-
-    cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                // if(!transitionInfo.goingToState.includes('app.chlettertype')) this.domain.clear();
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }
 
