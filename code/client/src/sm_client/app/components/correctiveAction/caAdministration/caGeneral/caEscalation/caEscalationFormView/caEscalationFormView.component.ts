@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ViewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
+import { AfterViewInit, Component, viewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CaEscalationFormViewService } from './caEscalationFormView.service';
 import { CaEscalationDomain } from '../caEscalation.domain';
@@ -52,17 +52,17 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     navigationService: NavigationService;
     record = signal<Correct>({});
     readOnly = signal<boolean>(false);
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+    loginIdFindFormComponent = viewChild(LoginIdFindFormComponent);
+    infoDrilldown = viewChild(TipInfoDrilldownComponent);
+    dataGrid = viewChild(GridComponent);
     openFromGrid: boolean;
     caTaskPlanGridData = signal<CaTaskPlanDTO[]>([]);
     orignalCaTaskPlanGridData = signal<CaTaskPlanDTO[]>([]);
     currentSelectedRecord = signal<CaTaskPlanDTO>(null);
     currentSelectedRecordIndex: number;
     taskPlanGridConfig = signal<TipGridConfig<CaTaskPlanDTO>>({});
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
     taskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     taskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     taskPlanGridHelper: GridHelper;
@@ -82,7 +82,10 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     }
 
     ngAfterViewInit(): void {
-        this.taskPlanGridHelper = new GridHelper(this.angularDataService, this.taskPlanGridContainer, this.taskPlanGridGenericName, this.dataGrid.getGridInstance());
+        const gridComponent = this.dataGrid();
+        if (gridComponent) {
+            this.taskPlanGridHelper = new GridHelper(this.angularDataService, this.taskPlanGridContainer, this.taskPlanGridGenericName, gridComponent.getGridInstance());
+        }
         this.taskPlanGridConfig.set(this.getTaskPlanGridConfig());
     }
 
@@ -126,7 +129,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     if (e.dataField == "nextEscDate") {
                         e.row.data.nextEscDate = args.value;
                     }
-                    this.codeMaintenanceFormViewComponent.valueChanged();
+                    this.codeMaintenanceFormViewComponent()?.valueChanged();
                     this.setCurrentSelectedRecord(e.row.data);
                     e.component.selectRowsByIndexes([e.row.rowIndex]);
                 };
@@ -243,8 +246,8 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                                 warningMessage = warningMessage.replace("%1%", this.lang().CA_ESCALATION);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record(), this.filterBy.bind(this));
-                                this.codeMaintenanceFormViewComponent.changeRecordTo(this.record());
+                                this.codeMaintenanceFormViewComponent()?.updateRecordInGrid(this.record(), this.filterBy.bind(this));
+                                this.codeMaintenanceFormViewComponent()?.changeRecordTo(this.record());
                                 this.domain().clearFlags();
                             }
                             this.cdr.markForCheck();
@@ -302,13 +305,13 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
     openLoginIdFindForm() {
         this.openFromGrid = false;
-        this.loginIdFindFormComponent.showFindForm();
+        this.loginIdFindFormComponent()?.showFindForm();
     }
 
     openLoginIdFindFormGrid(index: number) {
         this.openFromGrid = true;
         this.taskPlanIndex = index;
-        this.loginIdFindFormComponent.showFindForm();
+        this.loginIdFindFormComponent()?.showFindForm();
     }
 
     findFormOkClicked(rows) {
@@ -316,18 +319,18 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             const rec = this.record();
             rec.lastEscLoginid = rows[0].loginId;
             this.record.set(rec);
-            this.codeMaintenanceFormViewComponent.valueChanged();
+            this.codeMaintenanceFormViewComponent()?.valueChanged();
         } else {
             let index = this.taskPlanIndex;
-            let datagrid = this.dataGrid.getGridInstance();
-            let taskPlanRow = datagrid.getVisibleRows()[index];
+            let datagrid = this.dataGrid()?.getGridInstance();
+            let taskPlanRow = datagrid?.getVisibleRows()[index];
             if (rows && rows[0].loginId) {
                 taskPlanRow.data.lastEscLoginid = rows[0].loginId;
                 const currRec = this.currentSelectedRecord();
                 currRec.lastEscLoginid = rows[0].loginId;
                 this.currentSelectedRecord.set(currRec);
-                this.codeMaintenanceFormViewComponent.valueChanged();
-                this.dataGrid.getGridInstance().selectRows( [this.currentSelectedRecord()], false );
+                this.codeMaintenanceFormViewComponent()?.valueChanged();
+                this.dataGrid()?.getGridInstance().selectRows( [this.currentSelectedRecord()], false );
             }
         }
         this.cdr.markForCheck();
@@ -339,15 +342,15 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
         this.currentSelectedRecord.set(currRec);
         this.validateEscalationId(this.currentSelectedRecord().lastEscLoginid, true)
             .then((isResolved: boolean) => {
-                this.dataGrid.getGridInstance().selectRows( [this.currentSelectedRecord()], false );
+                this.dataGrid()?.getGridInstance().selectRows( [this.currentSelectedRecord()], false );
                 if (isResolved) {
-                    this.codeMaintenanceFormViewComponent.valueChanged();
+                    this.codeMaintenanceFormViewComponent()?.valueChanged();
                 }
             });
 	}
 
      drilldownEscalationId () {
-        this.infoDrilldown.viewInfoDrilldown( this.record().lastEscLoginid, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown()?.viewInfoDrilldown( this.record().lastEscLoginid, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     // Helper function for two-way binding with signals
@@ -359,7 +362,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
         const rec = this.record();
         rec[property] = value;
         this.record.set(rec);
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.codeMaintenanceFormViewComponent()?.valueChanged();
         this.cdr.markForCheck();
     }
 
@@ -371,7 +374,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
         const rec = this.record();
         rec[property] = value;
         this.record.set(rec);
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.codeMaintenanceFormViewComponent()?.valueChanged();
         this.cdr.markForCheck();
     }
 }

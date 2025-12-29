@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, viewChild, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -31,7 +31,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
     domain = signal<CaVoidDomain>(null);
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(caVoidService: CaVoidService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,

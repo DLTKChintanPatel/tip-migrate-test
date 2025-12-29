@@ -1,6 +1,6 @@
 'use strict';
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, AfterViewInit, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaVoidListService } from './caVoidList.service';
@@ -27,7 +27,7 @@ export class CaVoidList extends BaseComponentController implements OnInit, OnDes
     domain = signal<CaVoidDomain>(null);
     angularDataService: AngularDataService;
     gridInfo = signal<CodeMaintenanceGridInfo<TempEmptyModel>>({});
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
     constructor(caVoidListService: CaVoidListService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain,
@@ -53,12 +53,15 @@ export class CaVoidList extends BaseComponentController implements OnInit, OnDes
 
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CaVoidDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.caVoidListService.getListGridColumns(this.lang()),
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        this.gridInfo.set(updatedGridInfo);
-        this.cdr.markForCheck();
+        const listComponent = this.codeMaintenanceListComponent();
+        if (listComponent) {
+            const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CaVoidDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
+                listComponent.changeSelectedRow.bind(listComponent),
+                this.caVoidListService.getListGridColumns(this.lang()),
+                listComponent.navToTab.bind(listComponent));
+            this.gridInfo.set(updatedGridInfo);
+            this.cdr.markForCheck();
+        }
     }
 
     ngOnDestroy(): void {

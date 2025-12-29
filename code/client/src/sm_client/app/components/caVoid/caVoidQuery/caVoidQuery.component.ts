@@ -1,6 +1,6 @@
 'use strict';
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, Inject, ViewChild, signal} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, Inject, viewChild, signal} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -24,6 +24,7 @@ import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 @Component({
 	selector: 'ca-void-query',
 	templateUrl: './caVoidQuery.html',
@@ -50,14 +51,14 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
-    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm: WorkOrderFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
-    @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
-    @ViewChild(CommodityFindFormComponent) commodityFindForm: CommodityFindFormComponent;
-    @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindForm: CorrectiveActionFindFormComponent;
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
+    tipQaUiComponent = viewChild(TipQaUiComponent);
+    workOrderFindForm = viewChild(WorkOrderFindFormComponent);
+    partNumberFindForm = viewChild(PartNumberFindFormComponent);
+    supplierFindForm = viewChild(SupplierFindFormComponent);
+    commodityFindForm = viewChild(CommodityFindFormComponent);
+    correctiveActionFindForm = viewChild(CorrectiveActionFindFormComponent);
+    reassigneeFindForm = viewChild(ReassigneeFindFormComponent);
 
     criticalView = signal<TipQaUiElement[]>([]);
     constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService,
@@ -119,7 +120,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 this.domain().originalGridData = data?.list;
                 this.domain().currentRecordIndex = 0;
                 this.domain().currentSelectedRecord = {};
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
             this.cdr.markForCheck();
         });
@@ -127,12 +128,12 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     buildStatusList() {
         let list = [
-            { "id": "NEW", "name": 'NEW' },
-            { "id": "WCA", "name": 'WCA' },
-            { "id": "WA", "name":  'WA'},
-            { "id": "WFL", "name": 'WFL' },
-            { "id": "WCL", "name": 'WCL' },
-            { "id": "CLS", "name": 'CLS' }
+            { "id": "NEW", "name": this.getVariMessage('NEW') },
+            { "id": "WCA", "name": this.getVariMessage('WCA') },
+            { "id": "WA", "name":  this.getVariMessage('WA')},
+            { "id": "WFL", "name": this.getVariMessage('WFL') },
+            { "id": "WCL", "name": this.getVariMessage('WCL') },
+            { "id": "CLS", "name": this.getVariMessage('CLS') }
         ];
         return list;
     }
@@ -343,7 +344,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     openCaNumberFindForm() {
-        this.correctiveActionFindForm.showFindForm();
+        this.correctiveActionFindForm()?.showFindForm();
     }
 
     correctiveActionFindFormClickOk(data) {
@@ -353,7 +354,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     lookupWorkOrder() {
-        this.workOrderFindForm.showFindForm();
+        this.workOrderFindForm()?.showFindForm();
     }
 
     workOrderFindFormClickOk(data) {
@@ -361,7 +362,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     lookupSupplier() {
-        this.supplierFindForm.showFindForm();
+        this.supplierFindForm()?.showFindForm();
     }
 
     supplierFindFormClickOk(data) {
@@ -369,7 +370,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     openPersonApprovalGroupFindForm() {
-        this.reassigneeFindForm.showPersonApprovalFindForm();
+        this.reassigneeFindForm()?.showPersonApprovalFindForm();
     }
 
     approvalGroupFindFormGridClickOK(data) {
@@ -383,7 +384,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     lookupCommodity() {
-        this.commodityFindForm.showFindForm();
+        this.commodityFindForm()?.showFindForm();
     }
 
     commodityFindFormClickOk(data) {
@@ -391,7 +392,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
     
     lookupPartNumber() {
-        this.partNumberFindForm.showFindForm();
+        this.partNumberFindForm()?.showFindForm();
     }
 
     partNumberFindFormClickOk(data) {

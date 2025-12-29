@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router removed
 import { Router } from '@angular/router';
@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 
 export class CaEscalation extends BaseComponentController {
     domain = signal<CaEscalationDomain>(null);
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,

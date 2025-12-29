@@ -95,10 +95,11 @@
 <ng-template #correctiveActionViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right"
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openCaCodeFindForm(options.rowIndex, $event)">
         </i>
+        }
     </div>
 </ng-template>
 
@@ -106,20 +107,22 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="selectedRelation()?.correctCode" [maxLength]="3" (onValueChanged)="onCaCodeValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right"
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openCaCodeFindForm(options.rowIndex, $event)">
         </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right"
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openAssignToFindForm(options.rowIndex)">
         </i>
+        }
     </div>
 </ng-template>
 
@@ -127,12 +130,17 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="selectedRelation().assignTo" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right"
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain().isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openAssignToFindForm(options.rowIndex)">
         </i>
+        }
     </div>
 </ng-template>
 
-<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
-<tip-ca-code-find-form *ngIf="caCodeFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="caCodeGridClickOK($event)"></tip-ca-code-find-form>
+@if (reassigneeFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
+}
+@if (caCodeFindForm.componentLoaded) {
+<tip-ca-code-find-form [lang]="lang()" (onOkClicked)="caCodeGridClickOK($event)"></tip-ca-code-find-form>
+}
