@@ -1,10 +1,12 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain()" [record]="record()" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record()" (recordChange)="recordChanged($event)">
     <div class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <div class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" *ngFor="let element of criticalView(); let i = index">
-                <tip-qa-ui [element]="criticalView()[i]" [lang]="lang()"></tip-qa-ui>
+            @for (element of criticalView(); track $index) {
+            <div class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}">
+                <tip-qa-ui [element]="criticalView()[$index]" [lang]="lang()"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </div>
         <button id='caVoidFormViewButton1' class="btn btn-sm btn-primary pull-right" type="button" name="button" [disabled]="readOnly() || !record().casn" (click)="confirmVoid()">{{lang().VOID_CORRECTIVE_ACTION}}</button>

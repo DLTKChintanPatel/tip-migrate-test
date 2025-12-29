@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, signal, effect } from '@angular/core';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -71,22 +71,18 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     caTaskPlanTemplateRelationGridData = signal<CaTaskPlanTemplateLowerDTO[]>([]);
     relationNewRecord = signal<boolean>(false);
     selectedRelationIndex = signal<number>(-1);
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild(GridComponent);
     caTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     caTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     templateTextUpdated = signal<boolean>(false);
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     disabledDeleteRelationBtn = signal<boolean>(false);
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(e: ReassigneeFindFormComponent) {
-        this.reassigneeFindForm.componentSetter(e);
-    };
+    private _reassigneeFindFormSignal = viewChild(ReassigneeFindFormComponent);
     caCodeFindForm = new LazyLoadedChildHelper<CaCodeFindFormComponent>();
-    @ViewChild(CaCodeFindFormComponent) set caCodeFindFormInit(e: CaCodeFindFormComponent) {
-        this.caCodeFindForm.componentSetter(e);
-    };
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild("caCodeAttachment") caCodeAttachment: TipAttachmentBarComponent;
-    @ViewChild("caTaskCodeHtmlEditor") caCodeHtmlEditorComponent: DxHtmlEditorComponent;
+    private _caCodeFindFormSignal = viewChild(CaCodeFindFormComponent);
+    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+    caCodeAttachment = viewChild<TipAttachmentBarComponent>("caCodeAttachment");
+    caCodeHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("caTaskCodeHtmlEditor");
     caCodeAttachmentSettings = signal<TipAttachmentSettings>(null);
     memoText = signal<string>("");
     record = signal<CaTaskPlanTemplateUpper>({});
@@ -127,6 +123,21 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             attachmentGrp: 0,
             viewingDoc: false,
             whereUsedModule: "CA"
+        });
+
+        // Handle setter-based viewChild signals
+        effect(() => {
+            const component = this._reassigneeFindFormSignal();
+            if (component) {
+                this.reassigneeFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this._caCodeFindFormSignal();
+            if (component) {
+                this.caCodeFindForm.componentSetter(component);
+            }
         });
     }
 
@@ -172,8 +183,11 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.caTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.caTaskPlanTemplateLowerGridContainer,
-                this.caTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
+        const gridComponent = this.dataGrid();
+        if (gridComponent) {
+            this.caTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.caTaskPlanTemplateLowerGridContainer,
+                    this.caTaskPlanTemplateLowerGridGenericName, gridComponent.getGridInstance());
+        }
         this.setGridDataSource();
         this.loadGridConfigAndData();
         this.setMemoAndAttachment();
@@ -197,7 +211,10 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             });
             removeFontOnPasteFromHtml(quillInstane);
         }
-        setHtmlConfigToComponent(this.caCodeHtmlEditorComponent, editorConfig);
+        const htmlEditor = this.caCodeHtmlEditorComponent();
+        if (htmlEditor) {
+            setHtmlConfigToComponent(htmlEditor, editorConfig);
+        }
     }
 
     memoTextModified() {
@@ -352,7 +369,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     e.row.data.assignTo = args.value;
                 }
                 this.relationDataEdited.set(true);
-                this.dataGrid.getGridInstance().refresh();
+                this.dataGrid().getGridInstance().refresh();
             };
         };
         gridConfig.stateStoring = this.caTaskPlanTemplateLowerGridHelper.initGridStateStoring(this.domain().lowerGridSettings);
@@ -361,7 +378,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     descriptionChanged() {
-        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.codeMaintenanceFormViewComponent()?.valueChanged();
         this.caCodeAttachmentSettings.set({
             ...this.caCodeAttachmentSettings(),
             isViewOnly: this.readOnly() || this.domain().isRecordEdited()
@@ -398,8 +415,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.caTaskPlanTemplateRelationGridData.set(gridData);
         this.selectedRelation.set(params);
         this.selectedRelationIndex.set(this.currentCaTaskPlanTemplateRelationGridData().length - 1);
-        this.dataGrid.getGridInstance().selectRows([this.selectedRelation()], false);
-        this.dataGrid.getGridInstance().refresh();
+        this.dataGrid()?.getGridInstance().selectRows([this.selectedRelation()], false);
+        this.dataGrid()?.getGridInstance().refresh();
         this.setMemoAndAttachment();
         this.cdr.markForCheck();
     }
@@ -449,7 +466,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         } else {
             this.selectedRelation.set({});
         }
-        this.dataGrid.getGridInstance().refresh();
+        this.dataGrid()?.getGridInstance().refresh();
     }
 
     saveRelation() {
@@ -524,7 +541,9 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         let invalid = requestParams.invalid;
         if (!invalid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain().currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment])
+            const attachmentBar = this.caCodeAttachment();
+            const attachmentBars = attachmentBar ? [attachmentBar] : [];
+            TipAttachmentBarComponent.saveAttachmentBars(attachmentBars)
                 .then(() => {
                     this.caTaskPlanTemplateFormViewService.saveCaTaskPlanCaCodeTemplate(params).subscribe(data => {
                         if (data.message) {
@@ -582,14 +601,16 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         if (this.selectedRelation()) {
             const filtered = this.currentCaTaskPlanTemplateRelationGridData().filter((item) => item.templateLlsn == this.selectedRelation().templateLlsn)[0];
             this.selectedRelation.set(filtered);
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation()], false);
+            this.dataGrid()?.getGridInstance().selectRows([this.selectedRelation()], false);
         }
-        this.dataGrid.getGridInstance().refresh();
+        this.dataGrid()?.getGridInstance().refresh();
         this.gridDataSource().refreshMapSource();
     }
 
     rowCancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.caCodeAttachment])
+        const attachmentBar = this.caCodeAttachment();
+        const attachmentBars = attachmentBar ? [attachmentBar] : [];
+        TipAttachmentBarComponent.cancelAttachmentBars(attachmentBars)
             .then(() => {
                 const index = this.caTaskPlanTemplateRelationGridData().findIndex(item => item.templateLlsn == this.selectedRelation().templateLlsn);
                 this.selectedRelationIndex.set(index);
@@ -618,7 +639,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.relationDataEdited.set(false);
                 this.relationNewRecord.set(false);
                 this.setMemoAndAttachment();
-                this.dataGrid.getGridInstance().refresh();
+                this.dataGrid()?.getGridInstance().refresh();
                 this.cdr.markForCheck();
             });
 
@@ -649,7 +670,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             const index = this.currentCaTaskPlanTemplateRelationGridData() ? this.currentCaTaskPlanTemplateRelationGridData().findIndex(item => item.templateLlsn == record.templateLlsn) : -1;
             this.selectedRelationIndex.set(index);
             this.setMemoAndAttachment();
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation()], false);
+            this.dataGrid()?.getGridInstance().selectRows([this.selectedRelation()], false);
         }
     }
 
@@ -664,7 +685,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     loadCaTaskPlanTemplateData() {
         this.fetchCaTaskPlanTemplateLowerDataFromDb().then(success => {
             if (success) {
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation()], false);
+                this.dataGrid()?.getGridInstance().selectRows([this.selectedRelation()], false);
             }
         });
     }
@@ -692,7 +713,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 	}
 
     openCaCodeFindForm(index?: number) {
-        let formViewGridkey = index!=undefined ? this.dataGrid.getGridInstance().getKeyByRowIndex(index) : {};
+        let formViewGridkey = index!=undefined ? this.dataGrid()?.getGridInstance().getKeyByRowIndex(index) : {};
         if(!this.relationDataEdited() || lodash.isEqual(formViewGridkey, this.selectedRelation())) {
             this.multiSelectFormViewFindForm.set(true);
             if (index != undefined) {
@@ -736,7 +757,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 	}
 
     openAssignToFindForm(index?: number) {
-        let formViewGridkey = index!=undefined ? this.dataGrid.getGridInstance().getKeyByRowIndex(index) : {};
+        let formViewGridkey = index!=undefined ? this.dataGrid()?.getGridInstance().getKeyByRowIndex(index) : {};
         if(this.relationDataEdited() && !lodash.isEqual(formViewGridkey, this.selectedRelation())) {
             return;
         }
@@ -761,7 +782,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
             this.selectedRelation.set(relation);
             this.relationDataEdited.set(true);
-            this.dataGrid.getGridInstance().selectRows([this.selectedRelation()], false);
+            this.dataGrid()?.getGridInstance().selectRows([this.selectedRelation()], false);
             this.cdr.markForCheck();
         }
     }
@@ -796,8 +817,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     } else {
                         let savedRecord = data.templateNameList.filter(item => item.templateName == this.record().templateName)[0];
                         savedRecord.dateModified = dateToFrmtDate(frmtDateToDate(savedRecord.dateModified));
-                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(savedRecord, this.filterBy.bind(this));
-                        this.codeMaintenanceFormViewComponent.changeRecordTo(savedRecord);
+                        this.codeMaintenanceFormViewComponent()?.updateRecordInGrid(savedRecord, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent()?.changeRecordTo(savedRecord);
                         this.domain().clearFlags();
                     }
                     this.cdr.markForCheck();
@@ -845,16 +866,19 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: CaTaskPlanTemplateLowerDTO[]): void {
-        this.caCodeAttachment.settings.prevAttachGrp = this.caCodeAttachment.settings.attachmentGrp;
-        this.caCodeAttachment.settings.dmWhereUsedDTOList = [];
+        const attachmentBar = this.caCodeAttachment();
+        if (!attachmentBar) return;
+
+        attachmentBar.settings.prevAttachGrp = attachmentBar.settings.attachmentGrp;
+        attachmentBar.settings.dmWhereUsedDTOList = [];
         for (let savedRow of savedData) {
             let prevRow = this.domain().caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.caCodeAttachment.settings.dmWhereUsedDTOList.push({
+                attachmentBar.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    this.caCodeAttachment.settings.moduleType,
-                    businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                    moduleType:    attachmentBar.settings.moduleType,
+                    businessUnit:  attachmentBar.settings.businessUnit,
                     paramTypeCode: null,
                     partAssetNum: null,
                     critTaskSerial: savedRow.correctCode,
@@ -868,8 +892,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                         dmWhereUsedDTOList: [{
                             prevAttachGrp: prevRow.attachGrpTaskPlan,
                             attachmentGrp: savedRow.attachGrpTaskPlan,
-                            moduleType:    this.caCodeAttachment.settings.moduleType,
-                            businessUnit:  this.caCodeAttachment.settings.businessUnit,
+                            moduleType:    this.caCodeAttachment().settings.moduleType,
+                            businessUnit:  this.caCodeAttachment().settings.businessUnit,
                             paramTypeCode: null,
                             partAssetNum: null,
                             critTaskSerial: savedRow.correctCode,
@@ -882,9 +906,9 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                         if(data.message) {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         }
-                    });  
-                }  
+                    });
+                }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.caCodeAttachment]);
+        TipAttachmentBarComponent.updateDmWhereUsedList([attachmentBar]);
     }
 }

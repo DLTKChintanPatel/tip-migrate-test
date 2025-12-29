@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, AfterViewInit, signal } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -28,8 +28,7 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
     angularDataService: AngularDataService;
     gridInfo = signal<CodeMaintenanceGridInfo<CaTaskPlanTemplateUpper>>({});
     messageDialogBoxService: MessageDialogBoxService;
-
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
     constructor(caTaskPlanTemplateListService: CaTaskPlanTemplateListService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -52,12 +51,15 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
     }
     
     ngAfterViewInit() {
-        const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CaTaskPlanTemplateUpper, CaTaskPlanTemplateDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.caTaskPlanTemplateListService.getListGridColumns(this.lang()),
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        this.gridInfo.set(updatedGridInfo);
-        this.cdr.markForCheck();
+        const listComponent = this.codeMaintenanceListComponent();
+        if (listComponent) {
+            const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CaTaskPlanTemplateUpper, CaTaskPlanTemplateDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
+                listComponent.changeSelectedRow.bind(listComponent),
+                this.caTaskPlanTemplateListService.getListGridColumns(this.lang()),
+                listComponent.navToTab.bind(listComponent));
+            this.gridInfo.set(updatedGridInfo);
+            this.cdr.markForCheck();
+        }
     }
 
     ngOnDestroy(): void {

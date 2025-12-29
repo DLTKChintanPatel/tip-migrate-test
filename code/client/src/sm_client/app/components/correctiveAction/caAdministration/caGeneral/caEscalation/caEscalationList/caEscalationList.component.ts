@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -29,7 +29,7 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
     caEscalationListService: CaEscalationListService;
     domain = signal<CaEscalationDomain>(null);
     gridInfo = signal<CodeMaintenanceGridInfo<Correct>>({});
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
     constructor(caEscalationListService: CaEscalationListService,
         caEscalationDomain: CaEscalationDomain,
@@ -53,11 +53,14 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
 
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        const preparedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<Correct, CaEscalationDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.caEscalationListService.getListGridColumns(this.lang()),
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        this.gridInfo.set(preparedGridInfo);
+        const listComponent = this.codeMaintenanceListComponent();
+        if (listComponent) {
+            const preparedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<Correct, CaEscalationDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
+                listComponent.changeSelectedRow.bind(listComponent),
+                this.caEscalationListService.getListGridColumns(this.lang()),
+                listComponent.navToTab.bind(listComponent));
+            this.gridInfo.set(preparedGridInfo);
+        }
     }
 
     ngOnDestroy(): void {

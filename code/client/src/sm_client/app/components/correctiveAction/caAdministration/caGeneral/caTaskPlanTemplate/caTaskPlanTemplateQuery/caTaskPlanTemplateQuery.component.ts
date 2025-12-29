@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild, signal} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, viewChild, signal} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
@@ -35,7 +35,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     domain = signal<CaTaskPlanTemplateDomain>(null);
     messageDialogBoxService: MessageDialogBoxService;
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
 
     constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -74,7 +74,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
                     this.domain().originalGridData = lodash.get(data, 'templateNameList', []);
                     this.domain().currentRecordIndex = 0;
                     this.domain().currentSelectedRecord = null;
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
                     this.cdr.markForCheck();
                 }
             });

@@ -1,4 +1,4 @@
-import { Component, Inject, ElementRef, OnDestroy, OnInit, ViewChild, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, Inject, ElementRef, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaVoidFormViewService } from './caVoidFormView.service';
@@ -20,6 +20,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipQaUiSignalComponent } from '../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 @Component({
     selector: 'ca-void-form-view',
     templateUrl: './caVoidFormView.html',
@@ -28,7 +29,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     FormsModule,
-    TipQaUiComponent,
+    TipQaUiSignalComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule
   ],
@@ -40,17 +41,17 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newCaVoidRecord: any;
-    domain = signal<CaVoidDomain>(null);
+    domain: CaVoidDomain;
     record = signal<any>({});
     readOnly = signal<boolean>(false);
     criticalView = signal<TipQaUiElement[]>([]);
     commentsAttachSettings = signal<TipAttachmentSettings>(undefined);
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
-    @ViewChild("commentsTextBox") htmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("voidComment") voidCommentModal: ElementRef; 
-    @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
+    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+    tipQaUiComponent = viewChild(TipQaUiComponent);
+    htmlEditorComponent = viewChild<DxHtmlEditorComponent>("commentsTextBox");
+    voidCommentModal = viewChild<ElementRef>("voidComment");
+    attachmentBarComponent = viewChild<TipAttachmentBarComponent>("attachmentsComponent");
 
     constructor(caVoidFormViewService: CaVoidFormViewService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -59,7 +60,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
         super("caVoidFormView", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
 
         this.caVoidFormViewService = caVoidFormViewService;
-        this.domain.set(caVoidDomain);
+        this.domain = caVoidDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record.set({});
@@ -84,7 +85,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res == MESSAGE_DIALOG_BOX.YES) {
                 this.getVoidAttachmentSetting();
-                showModal(this.voidCommentModal.nativeElement);
+                showModal(this.voidCommentModal()?.nativeElement);
             }
             this.cdr.markForCheck();
         });
@@ -120,10 +121,10 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 if ( data.success ) {
                     this.updateDmWhereUsedList();
                     this.removeCurrentRecord();
-                    if (this.domain().currentRecordIndex > -1) {
-                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    if (this.domain.currentRecordIndex > -1) {
+                        this.codeMaintenanceFormViewComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
                     } else {
-                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                        this.codeMaintenanceFormViewComponent()?.navToTab(CODE_MAINTENANCE_TABS.QUERY);
                     }
                 }
             }
@@ -132,7 +133,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     removeCurrentRecord() {
-        const domain = this.domain();
+        const domain = this.domain;
         let index = domain.originalGridData.indexOf(domain.currentSelectedRecord);
         if (index >= 0) {
             domain.originalGridData.splice(index, 1);
@@ -179,7 +180,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.htmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.htmlEditorComponent(), editorConfig);
     }
 
     defaultUiFields() {
@@ -476,7 +477,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain().recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -492,14 +493,17 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
 
     recordChanged(record: any) {
         this.record.set(record);
-        this.readOnly.set(this.domain().isViewOnly() || (objectIsEmpty(record) && !this.domain().isNewRecord()));
+        this.readOnly.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
         this.defaultUiFields();
         this.getVoidAttachmentSetting();
     }
 
     updateDmWhereUsedList(): void {
-        this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
-        this.attachmentBarComponent.settings.attachmentGrp = this.record().attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
+        const attachBar = this.attachmentBarComponent();
+        if (attachBar) {
+            attachBar.settings.prevAttachGrp = attachBar.settings.attachmentGrp;
+            attachBar.settings.attachmentGrp = this.record().attachmentGrp;
+            TipAttachmentBarComponent.updateDmWhereUsedList([attachBar]);
+        }
     }
 }

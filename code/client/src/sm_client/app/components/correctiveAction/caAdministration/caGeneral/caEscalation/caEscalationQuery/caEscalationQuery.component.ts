@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef} from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef} from '@angular/core';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
@@ -35,8 +35,8 @@ import { CommonModule } from '@angular/common';
 export class CaEscalationQuery extends BaseComponentController {
     domain = signal<CaEscalationDomain>(null);
     caNumberMRUValues = signal<any>(null);
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
+    correctiveActionFindFormComponent = viewChild(CorrectiveActionFindFormComponent);
 
     constructor(private caEscalationQueryService: CaEscalationQueryService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
@@ -111,7 +111,7 @@ export class CaEscalationQuery extends BaseComponentController {
                     this.prepareDateFieldsForUi();
                     this.domain().currentRecordIndex = 0;
                     this.domain().currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
                 this.cdr.markForCheck();
             });
@@ -137,7 +137,7 @@ export class CaEscalationQuery extends BaseComponentController {
     }
 
     openCaFindForm() {
-        this.correctiveActionFindFormComponent.showFindForm();
+        this.correctiveActionFindFormComponent()?.showFindForm();
      }
 
      findFormOkClicked(rows) {
