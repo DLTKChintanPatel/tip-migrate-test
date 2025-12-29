@@ -21,8 +21,8 @@
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" [attr.title]="lang().SECONDARY_DOCUMENT">{{lang().SECONDARY_DOCUMENT}}</label>
-                                <input id='dmSecondaryDocument1' type="text" class="form-control  has-feedback" [(ngModel)]="domain.dmData.dmRecord.filenameSecondary"
-                                    [disabled]="domain.screenViewOnly" readonly name="none" autocomplete="off"
+                                <input id='dmSecondaryDocument1' type="text" class="form-control  has-feedback" [(ngModel)]="domain.dmData().dmRecord.filenameSecondary"
+                                    [disabled]="domain.screenViewOnly()" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().SECONDARY_DOCUMENT, 'Document', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:0')" >
                                 <span (click)="downloadImage()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
@@ -33,16 +33,16 @@
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" [attr.title]="lang().DATE_INSERTED">{{lang().DATE_INSERTED}}</label>
-                                <input id='dmSecondaryDocument2' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.dateCreateSecondary"
-                                    [disabled]="domain.screenViewOnly" readonly name="none" autocomplete="off"
+                                <input id='dmSecondaryDocument2' type="text" class="form-control" [(ngModel)]="domain.dmData().dmRecord.dateCreateSecondary"
+                                    [disabled]="domain.screenViewOnly()" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().DATE_INSERTED, 'DATE_INSERTED', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:1')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" [attr.title]="lang().REVISED_BY">{{lang().REVISED_BY}}</label>
-                                <input id='dmSecondaryDocument3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.dmData.dmRecord.whoModifiedSecondary"
-                                    [disabled]="domain.screenViewOnly" readonly name="none" autocomplete="off"
+                                <input id='dmSecondaryDocument3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.dmData().dmRecord.whoModifiedSecondary"
+                                    [disabled]="domain.screenViewOnly()" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:2')" >
                                 <span (click)="drilldownAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
@@ -53,24 +53,24 @@
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" [attr.title]="lang().DATE_REVISED">{{lang().DATE_REVISED}}</label>
-                                <input id='dmSecondaryDocument4' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.dateModifiedSecondary"
-                                    [disabled]="domain.screenViewOnly" readonly name="none" autocomplete="off"
+                                <input id='dmSecondaryDocument4' type="text" class="form-control" [(ngModel)]="domain.dmData().dmRecord.dateModifiedSecondary"
+                                    [disabled]="domain.screenViewOnly()" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:3')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" [attr.title]="lang().FILES_DATE_MODIFIED">{{lang().FILES_DATE_MODIFIED}}</label>
-                                <input id='dmSecondaryDocument5' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.dateFileModifiedSecondary"
-                                    [disabled]="domain.screenViewOnly" readonly name="none" autocomplete="off"
+                                <input id='dmSecondaryDocument5' type="text" class="form-control" [(ngModel)]="domain.dmData().dmRecord.dateFileModifiedSecondary"
+                                    [disabled]="domain.screenViewOnly()" readonly name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().FILES_DATE_MODIFIED, 'Revised_By_or_Reviewed_By', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:4')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" [attr.title]="lang().SEQUENCE_NUMBER">{{lang().SEQUENCE_NUMBER}}</label>
-                                <input id='dmSecondaryDocument6' type="text" validate-number class="form-control" [(ngModel)]="domain.dmData.dmRecord.dmrsnSecondary"
-                                    [disabled]="domain.screenViewOnly" readonly (focus)="helpModalListener(lang().SEQUENCE_NUMBER, 'Sequence_Number', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:5')">
+                                <input id='dmSecondaryDocument6' type="text" validate-number class="form-control" [(ngModel)]="domain.dmData().dmRecord.dmrsnSecondary"
+                                    [disabled]="domain.screenViewOnly()" readonly (focus)="helpModalListener(lang().SEQUENCE_NUMBER, 'Sequence_Number', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:5')">
                             </div>
                         </div>
                     </fieldset>
