@@ -168,8 +168,8 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
             attachmentGrp:       0,
             viewingDoc:          false
         };
+        this.setupAttachBars(settings);
         this.commentsAttachSettings.set(settings);
-        this.setupAttachBars(this.commentsAttachSettings());
     }
 
     setEditorConfig() {
