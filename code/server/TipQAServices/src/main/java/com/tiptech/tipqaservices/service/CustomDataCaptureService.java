@@ -692,7 +692,6 @@ public class CustomDataCaptureService {
      * Public wrapper method for updateQueryBuilder to allow external services to register
      * elements with Query Builder (e.g., during Data Segment import).
      *
-     * @param session Hibernate session
      * @param elementID Element ID to register
      * @param moduleName Module name (NC, CA, AM, etc.)
      * @param screenName Screen name (shopData, identification, etc.)
@@ -700,8 +699,10 @@ public class CustomDataCaptureService {
      * @param businessUnit Business unit of the element
      * @throws Throwable if registration fails
      */
-    public void registerElementWithQueryBuilder(Session session, long elementID, String moduleName,
+    @Transactional
+    public void registerElementWithQueryBuilder(long elementID, String moduleName,
                                                  String screenName, Long maxRev, String businessUnit) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
         this.updateQueryBuilder(session, elementID, moduleName, screenName, maxRev, businessUnit);
     }
 
