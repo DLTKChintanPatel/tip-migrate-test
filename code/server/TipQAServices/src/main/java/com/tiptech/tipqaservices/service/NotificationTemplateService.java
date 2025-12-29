@@ -908,6 +908,90 @@ public class NotificationTemplateService {
         }
     }
 
+    public void sendSingleTaskPlanEmailForCa(Correct caRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal CaTaskPlan with just the task codes for template population
+            CaTaskPlan caTaskPlan = new CaTaskPlan();
+            caTaskPlan.setCorrectCode(String.join(",", taskCodeList));
+            caTaskPlan.setAssignTo(assignTo);
+
+            writeEmailRecordForCa(caRecord, notifiTemplate, null, false,
+                    assignTo, null, false, null, false, caTaskPlan, false, false);
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: CA record (%s) , Task Codes (%s)", caRecord.getCasn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
+    public void sendSingleTaskPlanEmailForApq(ApqRecord apqRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal ApqTaskPlan with just the task codes for template population
+            ApqTaskPlan apqTaskPlan = new ApqTaskPlan();
+            apqTaskPlan.setTaskCode(String.join(",", taskCodeList));
+            apqTaskPlan.setAssignTo(assignTo);
+            apqTaskPlan.setWhoModified(apqRecord.getWhoModified());
+
+            writeEmailRecordForApq(apqRecord, notifiTemplate, null,
+                    assignTo, null, false, true, apqTaskPlan, false);
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: APQ record (%s) , Task Codes (%s)", apqRecord.getApqsn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
+    public void sendSingleTaskPlanEmailForCm(CmRecord cmRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal CmTaskPlan with just the task codes for template population
+            CmTaskPlan cmTaskPlan = new CmTaskPlan();
+            cmTaskPlan.setTaskCode(String.join(",", taskCodeList));
+            cmTaskPlan.setAssignTo(assignTo);
+            cmTaskPlan.setWhoModified(cmRecord.getWhoModified());
+
+            writeEmailRecordForCm(cmRecord, notifiTemplate, null,
+                    assignTo, null, false, true, cmTaskPlan, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: CM record (%s) , Task Codes (%s)", cmRecord.getCmsn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
+    public void sendSingleTaskPlanEmailForRsk(RskRecord rskRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal RskTaskPlanDTO with just the task codes for template population
+            RskTaskPlanDTO rskTaskPlanDTO = new RskTaskPlanDTO();
+            rskTaskPlanDTO.setRisk(String.join(",", taskCodeList));
+            rskTaskPlanDTO.setAssignTo(assignTo);
+            rskTaskPlanDTO.setWhoModified(rskRecord.getWhoModified());
+
+            writeEmailRecordForRsk(rskRecord, notifiTemplate, null,
+                    assignTo, null, false, true, rskTaskPlanDTO, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: RSK record (%s) , Task Codes (%s)", rskRecord.getRsksn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
+    public void sendSingleTaskPlanEmailForFme(FmeRecord fmeRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal FmeTaskPlanDTO with just the task codes for template population
+            FmeTaskPlanDTO fmeTaskPlanDTO = new FmeTaskPlanDTO();
+            String joinedActions = String.join(",", taskCodeList);
+
+            fmeTaskPlanDTO.setAction(joinedActions);
+            fmeTaskPlanDTO.setAssignTo(assignTo);
+            fmeTaskPlanDTO.setWhoModified(fmeRecord.getWhoModified());
+
+            writeEmailRecordForFme(fmeRecord, notifiTemplate, null,
+                    assignTo, null, false, true, fmeTaskPlanDTO, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: FME record (%s) , Task Codes (%s)", fmeRecord.getFmesn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
@@ -2272,7 +2356,10 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Task Code"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectCode()));
         text = text.replace(generateKeyForFields("Task Description"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectLongDesc()));
         if (!isNull(caTaskPlan)) {
-            String memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn() ),caTaskPlan.getBusinessUnit()).getText();
+            String memoText = "";
+            if (caTaskPlan.getTaskPlanMtsn() != null && caTaskPlan.getTaskPlanMtsn() > 0) {
+                memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn()), caTaskPlan.getBusinessUnit()).getText();
+            }
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
             text = text.replace(generateKeyForFields("Task Assigned To"),
@@ -5585,7 +5672,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Task CA Required"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaRequired() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task CA Number"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCanumber() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
-        text = text.replace(generateKeyForFields(forSubject, "Task RPN"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRpn().toString() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task RPN"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getRpn() != null ? taskPlanRecord.getRpn().toString() : null) : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Assigned To"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Assigned To Details"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
@@ -5680,7 +5767,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
-        text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskSequence().toString() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null && taskPlanRecord.getTaskSequence() != null ? taskPlanRecord.getTaskSequence().toString() : null));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
         text = text.replace(generateKeyForFields(forSubject, "Task_Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRisk() : null));

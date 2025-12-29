@@ -6,19 +6,29 @@ import { AppEvent } from '../appEvent/event.class';
 import { WritableSignal } from '@angular/core';
 
 export interface CodeMaintenanceDomainInterface<T, R> {
+    /** Backward compatibility getter/setter. Delegates to originalGridDataSignal. Remove after migration. */
     originalGridData: T[];
+
+    /** Signal for original grid data. Exposed via originalGridData getter/setter. Rename after migration. */
+    originalGridDataSignal?: WritableSignal<T[]>;
+
+    // TODO: Uncomment once signal migration is completed across all Code Maintenance screens.
+    // currentSelectedRecord: WritableSignal<T>;
+    // currentRecordIndex: WritableSignal<number>;
+    // currentGridResults: WritableSignal<T[]>;
+    // recordEdited: WritableSignal<boolean>;
+    // viewOnly: WritableSignal<boolean>;
+    // newRecord: WritableSignal<boolean>;
+    // dataGrid: WritableSignal<GridComponent>;
+
+    /** Regular property (NOT a signal) storing filter criteria. No reactivity needed. */
     queryData: any;
+
+    /** Non-signal properties as they work as constants */
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    originalGridDataSignal?: WritableSignal<T[]>;
-    queryDataSignal?: WritableSignal<any>;
-    currentSelectedRecordSignal?: WritableSignal<T>;
-    currentRecordIndexSignal?: WritableSignal<number>;
-    currentGridResultsSignal?: WritableSignal<T[]>;
-    recordEditedSignal?: WritableSignal<boolean>;
-    viewOnlySignal?: WritableSignal<boolean>;
-    newRecordSignal?: WritableSignal<boolean>;
+
     getOriginalGridData(): T[];
     getCurrentGridResults(): T[];
     getCurrentSelectedRecord(): T;

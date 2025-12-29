@@ -1,4 +1,3 @@
-'use strict';
 import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -42,11 +41,7 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
         super.onDestroy();
     }
 
-    onQueryDataChange(property: string, value: string): void {
-        this.domain.queryDataSignal.update(q => ({ ...q, [property]: value }));
-    }
-
-    queryData(): void {
+    runQuery(): void {
         const params: PotentialAreasOfImpactRequestDTO = {
             "potAreaOfImpactName": this.domain.queryData.potentialAreasOfImpact,
             "businessUnit":        this.userData.businessUnit,
@@ -59,9 +54,9 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
                 if (data?.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.potentialAreasOfImpactList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.setOriginalGridData(data.potentialAreasOfImpactList || []);
+                    this.domain.setCurrentRecordIndex(0);
+                    this.domain.setCurrentSelectedRecord({});
                     const queryComp = this.queryComponent();
                     if (queryComp) {
                         queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);

@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
@@ -25,8 +28,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  *
@@ -158,8 +163,17 @@ public class GVendorDAO extends BaseDAO{
     }
 
     @Transactional
-    private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
+    private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level, Set<String> visitedSuppliers) {
         List<SubtierSupplierListItemDTO> tlist = new ArrayList();
+
+        // Create composite key for this supplier to track if already visited
+        String supplierKey = vid + "|" + (site != null ? site : "") + "|" + bu;
+
+        // Skip if already visited (prevents circular references and duplicates)
+        if (visitedSuppliers.contains(supplierKey)) {
+            return tlist;
+        }
+        visitedSuppliers.add(supplierKey);
 
         StringBuilder sb = new StringBuilder(800);
         sb.append("select v.v_number, \n");
@@ -195,14 +209,24 @@ public class GVendorDAO extends BaseDAO{
         for (Object[] queryResult : gVendorSites) {
             SubtierSupplierListItemDTO dto = new SubtierSupplierListItemDTO(queryResult, Integer.toString(level));
             String site_code = (String)queryResult[14];
-            int idx = tlist.indexOf(dto);
-            if ( idx == -1 ) {
+
+            // Check if supplier already exists in list (ignore tier field)
+            boolean alreadyExists = tlist.stream().anyMatch(existing ->
+                existing.getSupplierNumber().equals(dto.getSupplierNumber()) &&
+                existing.getgVendorPk() == dto.getgVendorPk() &&
+                com.tiptech.tipqadatamodel.util.StringHelper.areEqual(existing.getSiteCode(), dto.getSiteCode())
+            );
+
+            int idx = -1;
+            if (!alreadyExists) {
                 tlist.add(dto);
+                idx = tlist.size() - 1;
             }
+
             //Recursively calling itself with the current level results, depth limited to 5
             if ( site_code != null && site_code.length() > 0 && level < 5) {
                 //
-                List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1);
+                List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1, visitedSuppliers);
                 if ( res.size() > 0 ) {
                     if ( idx > -1 && (idx + 1) < tlist.size() ) {
                         tlist.addAll(idx + 1, res);
@@ -218,7 +242,8 @@ public class GVendorDAO extends BaseDAO{
     @Transactional
     public SubtierSupplierListResponseDTO getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
         SubtierSupplierListResponseDTO subtierResponse = new SubtierSupplierListResponseDTO();
-        List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1);
+        Set<String> visitedSuppliers = new HashSet<>();
+        List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1, visitedSuppliers);
         subtierResponse.setSubtiers(subtierSuppliers);
         return subtierResponse;
     }

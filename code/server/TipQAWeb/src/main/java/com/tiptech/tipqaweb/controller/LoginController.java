@@ -845,8 +845,21 @@ public class LoginController {
     }
 
     @RequestMapping(value = "/saml/logout", method = RequestMethod.GET)
-    public ResponseEntity<String> samlLogout() {
-        return new ResponseEntity<>("Success", HttpStatus.OK);
+    public void samlLogout(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String moduleId = null;
+
+        if (authentication != null && authentication.getPrincipal() instanceof TipUser) {
+            TipUser tipUser = (TipUser) authentication.getPrincipal();
+            moduleId = tipUser.getModuleId();
+            logger.info("SAML Logout - Module: {}, User: {}", moduleId, tipUser.getUsername());
+        }
+
+        if ("SFE".equals(moduleId)) {
+            response.sendRedirect("../sfe/login.html");
+        } else {
+            response.sendRedirect("../views/login.html");
+        }
     }
 
 }
