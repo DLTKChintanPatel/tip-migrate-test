@@ -1601,13 +1601,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     openSourceCreateModal() {
         // Force component unload/reload to ensure fresh state
-        this.sourceCreateModal.componentLoaded = false;
+        this.sourceCreateModal.unloadComponent();
         this.domain.findFormLoaded.tipsourcecreate = false;
 
         // Allow DOM to update before reloading
         setTimeout(() => {
             this.domain.findFormLoaded.tipsourcecreate = true;
-            this.sourceCreateModal.componentLoaded = true;
 
             // Additional timeout to ensure component initialization completes
             setTimeout(() => {
@@ -1620,7 +1619,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     closeSourceCreateModal() {
         // Properly cleanup the source create modal component
-        this.sourceCreateModal.componentLoaded = false;
+        this.sourceCreateModal.unloadComponent();
         this.domain.findFormLoaded.tipsourcecreate = false;
     }
 
