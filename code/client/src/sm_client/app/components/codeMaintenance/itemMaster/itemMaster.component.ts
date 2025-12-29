@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -43,6 +43,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'item-master',
     templateUrl: './itemMaster.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -64,7 +65,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     updateTcBomGridGenericName: string;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>
-    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>;
+    updateTcBomGridConfig = signal<TipGridConfig<SnLowerLevelByPnDTO> | null>(null);
     isDataModified: boolean;
     disableItemControlFields: boolean;
     currentHoldRecord: any;
@@ -153,7 +154,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             this.domain.setCurrentSelectedUpdateTcBomRecord.bind(this.domain),
             this.domain.setCurrentSelectedUpdateTcBomRecordIndex.bind(this.domain),
         );
-        this.updateTcBomGridConfig = this.getUpdateTcBomGridConfig();
+        this.updateTcBomGridConfig.set(this.getUpdateTcBomGridConfig());
     }
 
     getPlanningApprovalTypes(): void {
