@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -80,7 +80,8 @@ type cureType = {
         TipQaUiComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterQuery extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
@@ -106,19 +107,19 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     sortableOptionsSnControlView: TipUiSortableOptions;
     sortableOptionsPrvntWoCloseView: TipUiSortableOptions;
 
-    durationView: TipQaUiElement[] = [];
-    temperatureControlView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
-    traceView: TipQaUiElement[] = [];
-    extraView: TipQaUiElement[] = [];
-    softwareTypeView: TipQaUiElement[] = [];
-    riPlanningView: TipQaUiElement[] = [];
-    prvntWoCloseView: TipQaUiElement[] = [];
-    itemTypeView: TipQaUiElement[] = [];
-    exportView: TipQaUiElement[] = [];
-    snControlView: TipQaUiElement[] = [];
-    generalView: TipQaUiElement[] = [];
-    adminDrawerView: TipQaUiElement[] = [];
+    durationView = signal<TipQaUiElement[]>([]);
+    temperatureControlView = signal<TipQaUiElement[]>([]);
+    revisionView = signal<TipQaUiElement[]>([]);
+    traceView = signal<TipQaUiElement[]>([]);
+    extraView = signal<TipQaUiElement[]>([]);
+    softwareTypeView = signal<TipQaUiElement[]>([]);
+    riPlanningView = signal<TipQaUiElement[]>([]);
+    prvntWoCloseView = signal<TipQaUiElement[]>([]);
+    itemTypeView = signal<TipQaUiElement[]>([]);
+    exportView = signal<TipQaUiElement[]>([]);
+    snControlView = signal<TipQaUiElement[]>([]);
+    generalView = signal<TipQaUiElement[]>([]);
+    adminDrawerView = signal<TipQaUiElement[]>([]);
 
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949
     acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
@@ -269,19 +270,19 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
         this.uiConfig = this.domain.uiConfigObject;
         let uiConfigRev = this.uiConfig.uiConfigRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
-        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView, true);
-        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView, true);
-        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView, true);
-        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView, true);
-        let riPlanningView = uiLayoutUtils.getViewWithoutDataSources(this.riPlanningView, true);
-        let softwareTypeView = uiLayoutUtils.getViewWithoutDataSources(this.softwareTypeView, true);
-        let itemTypeView = uiLayoutUtils.getViewWithoutDataSources(this.itemTypeView, true);
-        let prvntWoCloseView = uiLayoutUtils.getViewWithoutDataSources(this.prvntWoCloseView, true);
-        let exportView = uiLayoutUtils.getViewWithoutDataSources(this.exportView, true);
-        let snControlView = uiLayoutUtils.getViewWithoutDataSources(this.snControlView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView(), true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView(), true);
+        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView(), true);
+        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView(), true);
+        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView(), true);
+        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView(), true);
+        let riPlanningView = uiLayoutUtils.getViewWithoutDataSources(this.riPlanningView(), true);
+        let softwareTypeView = uiLayoutUtils.getViewWithoutDataSources(this.softwareTypeView(), true);
+        let itemTypeView = uiLayoutUtils.getViewWithoutDataSources(this.itemTypeView(), true);
+        let prvntWoCloseView = uiLayoutUtils.getViewWithoutDataSources(this.prvntWoCloseView(), true);
+        let exportView = uiLayoutUtils.getViewWithoutDataSources(this.exportView(), true);
+        let snControlView = uiLayoutUtils.getViewWithoutDataSources(this.snControlView(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = {
             "generalView": generalView,
@@ -520,14 +521,14 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     updateViews() : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -553,49 +554,49 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()]);
                         if (uiLayoutObj.generalView) {
-                            this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                            this.generalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.revisionView) {
-                            this.revisionView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView, allSavedElements, allDefaultElements);
+                            this.revisionView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.durationView) {
-                            this.durationView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.durationView, this.durationView, allSavedElements, allDefaultElements);
+                            this.durationView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.durationView, this.durationView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.traceView) {
-                            this.traceView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.traceView, this.traceView, allSavedElements, allDefaultElements);
+                            this.traceView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.traceView, this.traceView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.extraView) {
-                            this.extraView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.extraView, this.extraView, allSavedElements, allDefaultElements);
+                            this.extraView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.extraView, this.extraView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.temperatureControlView) {
-                            this.temperatureControlView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView, allSavedElements, allDefaultElements);
+                            this.temperatureControlView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.riPlanningView) {
-                            this.riPlanningView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.riPlanningView, this.riPlanningView, allSavedElements, allDefaultElements);
+                            this.riPlanningView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.riPlanningView, this.riPlanningView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.softwareTypeView) {
-                            this.softwareTypeView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.softwareTypeView, this.softwareTypeView, allSavedElements, allDefaultElements);
+                            this.softwareTypeView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.softwareTypeView, this.softwareTypeView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.itemTypeView) {
-                            this.itemTypeView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.itemTypeView, this.itemTypeView, allSavedElements, allDefaultElements);
+                            this.itemTypeView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.itemTypeView, this.itemTypeView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.prvntWoCloseView) {
-                            this.prvntWoCloseView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.prvntWoCloseView, this.prvntWoCloseView, allSavedElements, allDefaultElements);
+                            this.prvntWoCloseView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.prvntWoCloseView, this.prvntWoCloseView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.exportView) {
-                            this.exportView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.exportView, this.exportView, allSavedElements, allDefaultElements);
+                            this.exportView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.exportView, this.exportView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.snControlView) {
-                            this.snControlView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.snControlView, this.snControlView, allSavedElements, allDefaultElements);
+                            this.snControlView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.snControlView, this.snControlView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                         }
                     }
                 }
-                let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
                 combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.manageScreenAccess();
@@ -624,19 +625,19 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */
     activateTypeCodeSetup() : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
     defaultUiFields() : void {
-        this.adminDrawerView = [];
-        this.generalView = [{
+        this.adminDrawerView.set([]);
+        this.generalView.set([{
             "id": "partNumber",
             "elementType": "input",
             "displayLabelID": "PART_NUMBER",
@@ -1255,8 +1256,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
             }
-    ];
-        this.durationView = [{
+    ]);
+        this.durationView.set([{
             "id": "durationOnlyLabel",
             "elementType": "label",
             "displayLabelID": "SHELF_LIFE",
@@ -1351,8 +1352,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SHELF_LIFE_DAYS_WIP"
             }
-    ];
-        this.temperatureControlView = [
+    ]);
+        this.temperatureControlView.set([
             {
                 "id": "temperatureControlLabel",
                 "elementType": "label",
@@ -1515,8 +1516,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
             }
-    ];
-        this.revisionView = [{
+    ]);
+        this.revisionView.set([{
             "id": "revisionLabel",
             "elementType": "label",
             "displayLabelID": "REVISION",
@@ -1569,8 +1570,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             }
-    ];
-        this.traceView = [{
+    ]);
+        this.traceView.set([{
             "id": "traceByLabel",
             "elementType": "label",
             "displayLabelID": "TRACE_BY",
@@ -1773,8 +1774,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "INVENTORY_ITEM_NUMBER"
             }
-    ];
-        this.extraView = [
+    ]);
+        this.extraView.set([
             {
                 "id": "appliesToFracas",
                 "elementType": "tristatecheckbox",
@@ -1909,8 +1910,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_REQUIRED"
             }
-    ];
-        this.softwareTypeView = [{
+    ]);
+        this.softwareTypeView.set([{
             "id": "softwareTypeLabel",
             "elementType": "label",
             "displayLabelID": "SOFTWARE_TYPE",
@@ -1981,8 +1982,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_TYPE"
             }
-    ];
-        this.riPlanningView = [{
+    ]);
+        this.riPlanningView.set([{
             "id": "riPlanningLabel",
             "elementType": "label",
             "displayLabelID": "RI_PLANNING",
@@ -2091,8 +2092,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "RI_PLANNING_GB"
             }
-    ];
-        this.prvntWoCloseView = [{
+    ]);
+        this.prvntWoCloseView.set([{
             "id": "prvntWoCloseLabel",
             "elementType": "label",
             "displayLabelID": "PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF",
@@ -2220,8 +2221,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "PREVENT_ASSOCIATED_WO_FROM"
             }
-    ];
-        this.itemTypeView = [{
+    ]);
+        this.itemTypeView.set([{
             "id": "itemTypeLabel",
             "elementType": "label",
             "displayLabelID": "ITEM_TYPE",
@@ -2311,8 +2312,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "ITEM_TYPE_GB"
             }
-    ];
-        this.exportView = [{
+    ]);
+        this.exportView.set([{
             "id": "exportControlLabel",
             "elementType": "label",
             "displayLabelID": "EXPORT_CONTROL",
@@ -2405,8 +2406,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "DESIGN_AUTHORITY"
             }
-    ];
-        this.snControlView = [{
+    ]);
+        this.snControlView.set([{
             "id": "snControlLabel",
             "elementType": "label",
             "displayLabelID": "SERIAL_NUMBER_CONTROL",
@@ -2771,21 +2772,21 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isValidationIconVisible": false,
                 "helpdoc_key": "ALLOW_SPECIAL_CHARACTER_IN_A_SERIAL_NUMBER"
             }
-    ];
+    ]);
 
         if (this.isFromUIConfig && this.acsecuritygroupdomain) {
-            [...this.generalView,
-                ...this.durationView,
-                ...this.temperatureControlView,
-                ...this.revisionView,
-                ...this.traceView,
-                ...this.extraView,
-                ...this.softwareTypeView,
-                ...this.riPlanningView,
-                ...this.prvntWoCloseView,
-                ...this.itemTypeView,
-                ...this.exportView,
-                ...this.snControlView
+            [...this.generalView(),
+                ...this.durationView(),
+                ...this.temperatureControlView(),
+                ...this.revisionView(),
+                ...this.traceView(),
+                ...this.extraView(),
+                ...this.softwareTypeView(),
+                ...this.riPlanningView(),
+                ...this.prvntWoCloseView(),
+                ...this.itemTypeView(),
+                ...this.exportView(),
+                ...this.snControlView()
             ]
                 .forEach(element => {
                     if (element) {

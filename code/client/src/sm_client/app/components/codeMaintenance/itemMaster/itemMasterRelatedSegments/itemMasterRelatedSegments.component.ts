@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -40,7 +40,8 @@ import { DxTextBoxModule } from 'devextreme-angular';
         DxTextBoxModule,
         GridComponent,
         DataSegmentFindFormComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -49,9 +50,12 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     relatedSegmentListGridContainer: string;
     relatedSegmentListGenericName: string;
     gridHelper: GridHelper;
-    relatedSegmentListGridConfig: TipGridConfig<ItemMasterRelSegmentDTO>;
+
+    // Signal properties
+    relatedSegmentListGridConfig = signal<TipGridConfig<ItemMasterRelSegmentDTO> | null>(null);
     allRelatedSegmentList: ItemMasterRelSegmentDTO[];
-    relatedSegmentList: ItemMasterRelSegmentDTO[];
+    relatedSegmentList = signal<ItemMasterRelSegmentDTO[]>([]);
+
     itemMasterRecord: GetItemMasterQueryResponseObject;
     isSavingRelatedSegments: boolean;
     isScreenReadOnly: boolean;
@@ -85,7 +89,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         this.active = true;
         this.deleteReactivateEnabled = false;
         this.allRelatedSegmentList = [];
-        this.relatedSegmentList = [];
+        this.relatedSegmentList.set([]);
 
         this.relatedSegmentListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RELATED_SEGMENTS_LIST_GRID_CONTAINER;
         this.relatedSegmentListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RELATED_SEGMENTS_LIST_GENERIC_NAME;
@@ -118,7 +122,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
     setupGrid(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid.getGridInstance());
-        this.relatedSegmentListGridConfig = this.listGetGridConfig();
+        this.relatedSegmentListGridConfig.set(this.listGetGridConfig());
     }
 
     loadDataOnScreen(): void {
@@ -129,7 +133,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
             this.loadRelatedSegmentsData();
         } else {
             this.allRelatedSegmentList = [];
-            this.relatedSegmentList = [];
+            this.relatedSegmentList.set([]);
         }
         this.manageScreenAccess();
         setTimeout(function () {
@@ -248,12 +252,10 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     applyRStatusFilter(): void {
-        this.relatedSegmentList.splice(0, this.relatedSegmentList.length);
-        this.allRelatedSegmentList.forEach(row => {
-            if ((this.active && row.rstatus == 'A') || (!this.active && row.rstatus == 'I')) {
-                this.relatedSegmentList.push(row);
-            }
+        const filtered = this.allRelatedSegmentList.filter(row => {
+            return (this.active && row.rstatus == 'A') || (!this.active && row.rstatus == 'I');
         });
+        this.relatedSegmentList.set(filtered);
         this.dataGrid.getGridInstance().refresh();
     }
 

@@ -1,6 +1,6 @@
 'use strict';
 
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal} from "@angular/core";
 import { Router } from '@angular/router';
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -76,7 +76,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartGroupFindFormComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;
@@ -102,12 +103,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     pivotContainer: string;
     pivotGenericName: string;
     gridHelper: GridHelper;
-    gridConfig: TipGridConfig<GetItemMasterQueryResponseObject>;
+    gridConfig = signal<TipGridConfig<GetItemMasterQueryResponseObject> | null>(null);
     gridDataSource: TipGridDataSource<GetItemMasterQueryResponseObject>;
 
-    pivotGridConfig: TipPivotGridConfig = {};
+    pivotGridConfig = signal<TipPivotGridConfig>({});
     pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
+    pivotDataSource = signal<PivotGridDataSource | null>(null);
     @ViewChild('itemMasterGrid', { static: false }) dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
@@ -197,10 +198,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.gridConfig =  this.getItemListGridConfig();
+                this.gridConfig.set(this.getItemListGridConfig());
             });
         }else{
-            this.gridConfig =  this.getItemListGridConfig();
+            this.gridConfig.set(this.getItemListGridConfig());
         }
         this.setupGrid();
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
@@ -262,15 +263,16 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 	}
 
     setPivotGridConfig(): void {
-        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
-        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        const config = TipPivotGridComponent.defaultPivotGridConfig();
+        config.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        this.pivotGridConfig.set(config);
     }
 
     updatePivotDataSource() {
         const params = this.prepareParamsForQuery();
         params.requireTotalCount = true;
 		this.performItemMasterListQuery(params, true).then((data) => {
-			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+			this.pivotDataSource.set(TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns()));
 		});
     }
 
