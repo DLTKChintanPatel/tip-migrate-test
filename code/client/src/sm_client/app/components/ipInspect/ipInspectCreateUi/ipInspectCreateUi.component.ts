@@ -1,8 +1,7 @@
-'use strict';
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
-import {Component, OnDestroy, OnInit, ViewChild, signal} from "@angular/core";
+import {ChangeDetectionStrategy, Component, effect, OnDestroy, OnInit, signal, viewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
@@ -24,6 +23,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -34,38 +34,65 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
         TipZoomMemoFormComponent
     ]})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
-    ipIdentService: ipInspectCreateUiService;
-    iptypeparamsdomain: IpTypeParamsDomain;
-    domain: IpInspectDomain;
     historyRecord:boolean;
     canEditIpUiConfig: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
+    readonly sortableOptionsAdminDrawer = signal<TipUiSortableOptions>(null);
+    readonly sortableOptionsCriticalView = signal<TipUiSortableOptions>(null);
     criticalView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     zoomElement:any;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('ipInspectCreateUiId', false);
-        }
-    }
-    constructor ( ipInspectCreateUiService: ipInspectCreateUiService,  ipinspectdomain:IpInspectDomain,
-                  iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, protected router: Router ) {
-        super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService, router);
+    readonly zoomMemoForm = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    readonly adminUiDrawerComponent = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+
+    constructor ( readonly ipIdentService: ipInspectCreateUiService,  readonly domain: IpInspectDomain,
+                  readonly iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, protected router: Router ) {
+        super( 'ipInspectCreateUi', domain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService, router);
         this.name = "ipInspectCreateUi";
-        this.domain = ipinspectdomain;
-        this.ipIdentService = ipInspectCreateUiService;
 
-        this.iptypeparamsdomain = iptypeparamsdomain;
+        this.setupViewChildHelpers();
+        this.setupDataSourceTracking();
+    }
 
+    // Wire up viewChild signals for initialization
+    private setupViewChildHelpers() {
+        effect(() => {
+            const adminDrawer = this.adminUiDrawerComponent();
+            if (adminDrawer) {
+                adminDrawer.handleAdminUIPaneOpenClose('ipInspectCreateUiId', false);
             }
+        });
+    }
+
+    // Track domain.inspectDetails and customElementData changes and update element dataSources reactively
+    private setupDataSourceTracking() {
+        effect(() => {
+            const ipRec = this.domain.inspectDetails()?.ipRec; // Track signal with optional chaining
+            const customData = this.customElementData(); // Track customElementData signal
+
+            if (!ipRec) return;
+
+            // Update dataSource immutably when signals change
+            this.criticalView.update(elements =>
+                elements.map(el => ({
+                    ...el,
+                    dataSource: el.isCustomElement ? customData : ipRec
+                }))
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => ({
+                    ...el,
+                    dataSource: el.isCustomElement ? customData : ipRec
+                }))
+            );
+        });
+    }
 
     ngOnInit(): void {
         super.onInit();
         this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
         this.domain.setIsStateFromIpUIConfig( true );
-        this.isFromIpUiConfig = true;
+        this.isFromIpUiConfig.set(true);
         this.setLanguageFromUiConfiguration();
         this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
 
@@ -97,7 +124,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
     }
 
     initUISortingOptions () {
-        this.sortableOptionsAdminDrawer = {
+        this.sortableOptionsAdminDrawer.set({
             "stop": () => {
                 this.updateIpType(this);
             },
@@ -107,8 +134,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     this.receiving = false;
                 }
             }
-        };
-        this.sortableOptionsCriticalView = {
+        });
+        this.sortableOptionsCriticalView.set({
             "stop": () => {
                 this.updateIpType(this);
             },
@@ -124,16 +151,16 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     this.receiving = false;
                 }
             }
-        };
+        });
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig || this.historyRecord) {
-            this.sortableOptionsAdminDrawer = {
+        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig() || this.historyRecord) {
+            this.sortableOptionsAdminDrawer.set({
                 "disabled": true
-            };
-            this.sortableOptionsCriticalView = {
+            });
+            this.sortableOptionsCriticalView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -172,7 +199,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     this.initUISortingOptions();
                     let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                    if (this.isFromIpUiConfig) {
+                    if (this.isFromIpUiConfig()) {
                         this.setScreenViewOnly();
                     }
                     this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
@@ -184,22 +211,22 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
 
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm()?.openZoomMemoForm(element);
     }
 
     assignViewDataSources ( criticalView, adminDrawerView ) {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( criticalView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( adminDrawerView );
-        this.criticalView.set(this.criticalView());
-        this.adminDrawerView.set(this.adminDrawerView());
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     setScreenViewOnly () {
         let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
-        // Update signals after mutation
-        this.criticalView.set(this.criticalView());
-        this.adminDrawerView.set(this.adminDrawerView());
+        // Update signals after mutation - create new array references for change detection
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     defaultUiFields () {
@@ -207,7 +234,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         this.criticalView.set(fields.createView);
         this.adminDrawerView.set(fields.adminDrawerView);
 
-        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
+        if (this.isFromIpUiConfig() && this.iptypeparamsdomain) {
             [ ...this.criticalView(),
                 ...this.adminDrawerView()
             ]
@@ -217,6 +244,9 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+            // Update signals after mutation - create new array references for change detection
+            this.criticalView.set([...this.criticalView()]);
+            this.adminDrawerView.set([...this.adminDrawerView()]);
         }
     }
 
@@ -231,7 +261,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
-            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : null,
+            "moduleSn":     this.domain.inspectDetails().ipRec ? this.domain.inspectDetails().ipRec.ipsn : null,
             "businessUnit": this.myType ? this.myType.businessUnit : "",
             "moduleName":   "IP",
             "screenName":   'ipInspectIdent'
