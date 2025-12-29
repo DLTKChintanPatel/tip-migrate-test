@@ -5,14 +5,14 @@
             <label>{{lang().LETTER_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
-            <input id='caLetter1' type="text" class="form-control" [ngModel]="currentSelectedRecord.configName" readonly name="none" autocomplete="off"
+            <input id='caLetter1' type="text" class="form-control" [ngModel]="currentSelectedRecord().configName" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(lang().LETTER_SETUP_TYPE, 'Letter_Setup_Type', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:0')" >
         </div>
         <div class="col-sm-2 text-right">
             <label>{{lang().BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2">
-            <input id='caLetter2' type="text" class="form-control" [ngModel]="currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+            <input id='caLetter2' type="text" class="form-control" [ngModel]="currentSelectedRecord().businessUnit" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:1')" >
         </div>
         <div class="col-sm-4">
@@ -21,10 +21,10 @@
                 <button id='caLetterButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button id='caLetterButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button id='caLetterButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                
-                <button id='caLetterButton5' class="btn" title="Save" [disabled]="!recordEdited || isScreenReadOnly" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='caLetterButton6' class="btn" title="Cancel" [disabled]="!recordEdited || isScreenReadOnly" [hidden]="currentSelectedRecord.rstatus == 'I'" 
-                    (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+
+                <button id='caLetterButton5' class="btn" title="Save" [disabled]="!recordEdited() || isScreenReadOnly()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='caLetterButton6' class="btn" title="Cancel" [disabled]="!recordEdited() || isScreenReadOnly()" [hidden]="currentSelectedRecord().rstatus === 'I'"
+                    (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -37,7 +37,8 @@
                         <label>{{lang().ADDRESS_LINE_1}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input id='caLetter3' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine1"
+                        <input id='caLetter3' type="text" maxlength="40" class="form-control" [ngModel]="currentSelectedRecord().addressLine1"
+                        (ngModelChange)="updateRecordProperty('addressLine1', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().ADDRESS_LINE_1, 'Address', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:2')" >
                     </div>
                 </div>
@@ -46,7 +47,8 @@
                         <label>{{lang().ADDRESS_LINE_2}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input id='caLetter4' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine2"
+                        <input id='caLetter4' type="text" maxlength="40" class="form-control" [ngModel]="currentSelectedRecord().addressLine2"
+                        (ngModelChange)="updateRecordProperty('addressLine2', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().ADDRESS_LINE_2, 'Address', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:3')" >
                     </div>
                 </div>
@@ -55,7 +57,8 @@
                         <label>{{lang().ADDRESS_LINE_3}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input id='caLetter5' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.addressLine3"
+                        <input id='caLetter5' type="text" maxlength="40" class="form-control" [ngModel]="currentSelectedRecord().addressLine3"
+                        (ngModelChange)="updateRecordProperty('addressLine3', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().ADDRESS_LINE_3, 'Address', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:4')" >
                     </div>
                 </div>
@@ -71,29 +74,33 @@
                         <label>{{lang().ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='caLetter6' type="text" maxlength="30" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.attention"
+                        <input id='caLetter6' type="text" maxlength="30" class="form-control" [ngModel]="currentSelectedRecord().attention"
+                        (ngModelChange)="updateRecordProperty('attention', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().ATTENTION_LINE, 'Attention_Line', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:5')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{lang().SUBJECT_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='caLetter7' type="text" maxlength="76" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.subjectLine"
+                        <input id='caLetter7' type="text" maxlength="76" class="form-control" [ngModel]="currentSelectedRecord().subjectLine"
+                        (ngModelChange)="updateRecordProperty('subjectLine', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().SUBJECT_LINE, 'Subject_Line', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:6')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{lang().SALUTATION}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='caLetter8' type="text" maxlength="30" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.salutation"
+                        <input id='caLetter8' type="text" maxlength="30" class="form-control" [ngModel]="currentSelectedRecord().salutation"
+                        (ngModelChange)="updateRecordProperty('salutation', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().SALUTATION, 'Salutation', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <dx-html-editor id='caLetterHTMLEditor1' #introHtmlEditor
-                            [(value)]="currentSelectedRecord.introText"
-                            [readOnly]="isScreenReadOnly">
+                            [value]="currentSelectedRecord().introText"
+                            (onValueChanged)="updateIntroText($event.value)"
+                            [readOnly]="isScreenReadOnly()">
                         </dx-html-editor>
                     </div>
                 </div>
@@ -109,8 +116,8 @@
                         <label>{{lang().SHOW_COMPLIMENTARY_CLOSE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='caLetter9' type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" [(ngModel)]="currentSelectedRecord.compClose"
-                        [disabled]="isScreenReadOnly" (change)="dataModified()" (focus)="helpModalListener(lang().SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:8')" />
+                        <input id='caLetter9' type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" [ngModel]="currentSelectedRecord().compClose"
+                        (ngModelChange)="updateRecordProperty('compClose', $event); dataModified()" [disabled]="isScreenReadOnly()" (focus)="helpModalListener(lang().SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:8')" />
                         <datalist id="complimentaryClose">
                             <option value="Sincerely">Sincerely</option>
                             <option value="Respectfully">Respectfully</option>
@@ -121,22 +128,25 @@
                         <label>{{lang().AUTHOR}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='caLetter10' type="text" maxlength="40" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.author"
+                        <input id='caLetter10' type="text" maxlength="40" class="form-control" [ngModel]="currentSelectedRecord().author"
+                        (ngModelChange)="updateRecordProperty('author', $event); dataModified()" [disabled]="isScreenReadOnly()"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().AUTHOR, 'Author', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:9')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{lang().AUTHORS_TITLE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='caLetter11' type="text" maxlength="60" class="form-control" (change)="dataModified()" [disabled]="isScreenReadOnly" [(ngModel)]="currentSelectedRecord.authTitle"
+                        <input id='caLetter11' type="text" maxlength="60" class="form-control" [ngModel]="currentSelectedRecord().authTitle"
+                        (ngModelChange)="updateRecordProperty('authTitle', $event); dataModified()" [disabled]="isScreenReadOnly()"
                             name="none" autocomplete="off" (focus)="helpModalListener(lang().AUTHORS_TITLE, 'Authors_Title', 'a986b8bd0246089b7d50d411f0bf902aab5753d7fdeb8324d20af7e0045f0aa9:10')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <dx-html-editor id='caLetterHTMLEditor2' #closeHtmlEditor
-                            [(value)]="currentSelectedRecord.closeText"
-                            [readOnly]="isScreenReadOnly">
+                            [value]="currentSelectedRecord().closeText"
+                            (onValueChanged)="updateCloseText($event.value)"
+                            [readOnly]="isScreenReadOnly()">
                         </dx-html-editor>
                     </div>
                 </div>
