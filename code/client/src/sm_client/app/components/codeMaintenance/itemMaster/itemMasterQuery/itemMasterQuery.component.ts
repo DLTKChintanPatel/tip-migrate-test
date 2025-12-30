@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -48,7 +48,7 @@ import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/a
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from '../../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -77,7 +77,7 @@ type cureType = {
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
     ],
@@ -129,67 +129,38 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     stateInfoService: StateInfoService;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     zoomElement: TipQaUiElement;
 
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
-
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(e: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(e);
-    }
+    productGroupFindFormRef = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(e: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(e);
-    }
+    productSubGroupFindFormRef = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(e);
-    }
+    routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-
-    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
-        this.partGroupFindForm.componentSetter(e);
-    }
+    partGroupFindFormRef = viewChild<PartGroupFindFormComponent>(PartGroupFindFormComponent);
 
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(e: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(e);
-    }
+    factoryFindFormRef = viewChild<FactoryFindFormComponent>(FactoryFindFormComponent);
 
     commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-
-    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(e: CommodityFindFormComponent) {
-        this.commodityFindForm.componentSetter(e);
-    }
+    commodityFindFormRef = viewChild<CommodityFindFormComponent>(CommodityFindFormComponent);
 
     partCriticalityFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
-
-    @ViewChild(PartCriticalityFindFormComponent) set partCriticalityFindFormInit(e: PartCriticalityFindFormComponent) {
-        this.partCriticalityFindForm.componentSetter(e);
-    }
+    partCriticalityFindFormRef = viewChild<PartCriticalityFindFormComponent>(PartCriticalityFindFormComponent);
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(e: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(e);
-    }
+    dataSegmentFindFormRef = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(e);
-    }
+    infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
 
     constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, router: Router) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
         super("itemMasterQuery", itemMasterDomain, tipSharedService, router);
@@ -198,6 +169,67 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.stateInfoService = tipSharedService.stateInfoService;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.acsecuritygroupdomain = acsecuritygroupdomain;
+
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            this.initializeLazyLoadedComponents();
+        });
+    }
+
+    /**
+     * Initialize lazy loaded component references.
+     * Called reactively by effect() when components appear in DOM.
+     */
+    private initializeLazyLoadedComponents(): void {
+        const partNumberForm = this.partNumberFindFormRef();
+        if (partNumberForm) {
+            this.partNumberFindForm.componentSetter(partNumberForm);
+        }
+
+        const productGroupForm = this.productGroupFindFormRef();
+        if (productGroupForm) {
+            this.productGroupFindForm.componentSetter(productGroupForm);
+        }
+
+        const productSubGroupForm = this.productSubGroupFindFormRef();
+        if (productSubGroupForm) {
+            this.productSubGroupFindForm.componentSetter(productSubGroupForm);
+        }
+
+        const routeCodeForm = this.routeCodeFindFormRef();
+        if (routeCodeForm) {
+            this.routeCodeFindForm.componentSetter(routeCodeForm);
+        }
+
+        const partGroupForm = this.partGroupFindFormRef();
+        if (partGroupForm) {
+            this.partGroupFindForm.componentSetter(partGroupForm);
+        }
+
+        const factoryForm = this.factoryFindFormRef();
+        if (factoryForm) {
+            this.factoryFindForm.componentSetter(factoryForm);
+        }
+
+        const commodityForm = this.commodityFindFormRef();
+        if (commodityForm) {
+            this.commodityFindForm.componentSetter(commodityForm);
+        }
+
+        const partCriticalityForm = this.partCriticalityFindFormRef();
+        if (partCriticalityForm) {
+            this.partCriticalityFindForm.componentSetter(partCriticalityForm);
+        }
+
+        const dataSegmentForm = this.dataSegmentFindFormRef();
+        if (dataSegmentForm) {
+            this.dataSegmentFindForm.componentSetter(dataSegmentForm);
+        }
+
+        const infoDrillDown = this.infoDrillDownRef();
+        if (infoDrillDown) {
+            this.infoDrillDown.componentSetter(infoDrillDown);
+        }
     }
 
     ngOnInit(): void {
@@ -237,7 +269,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
            
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterQueryParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("ItemMasterQueryParentId", false);
         }
         this.initUISortingOptions();
         if (!this.isFromUIConfig) {
@@ -521,15 +553,39 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     updateViews() : void {
+        // Apply empty data source and default values with proper signal updates
+        this.generalView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.revisionView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.durationView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.traceView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.extraView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.temperatureControlView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.riPlanningView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.softwareTypeView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.itemTypeView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.prvntWoCloseView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.exportView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.snControlView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+        this.adminDrawerView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
         let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
-        combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) : void {
-        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
-        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.generalView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.revisionView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.durationView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.traceView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.extraView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.temperatureControlView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.riPlanningView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.softwareTypeView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.itemTypeView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.prvntWoCloseView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.exportView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.snControlView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.adminDrawerView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -596,8 +652,21 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                         }
                     }
                 }
+                // Apply empty data source and default values with proper signal updates
+                this.generalView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.revisionView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.durationView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.traceView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.extraView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.temperatureControlView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.riPlanningView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.softwareTypeView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.itemTypeView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.prvntWoCloseView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.exportView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.snControlView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.adminDrawerView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
                 let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.riPlanningView(), this.softwareTypeView(), this.itemTypeView(), this.prvntWoCloseView(), this.exportView(), this.snControlView(), this.adminDrawerView()];
-                combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.manageScreenAccess();
                 if (this.isFromUIConfig) {
@@ -2972,7 +3041,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm().openZoomMemoForm(element);
     }
 
     cleanup(eventType, transitionInfo?): boolean {
