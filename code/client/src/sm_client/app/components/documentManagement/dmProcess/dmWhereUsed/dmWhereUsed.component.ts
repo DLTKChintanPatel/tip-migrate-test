@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -23,17 +23,23 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;
     dmWhereUsedGridHelper: GridHelper;
-    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>;
     dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    dmWhereUsedGridData: DmWhereUsed[];
-    @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 
-    constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+    // Signal-based view children
+    dmWhereUsedGrid = viewChild.required<GridComponent>("dmWhereUsedGrid");
+
+    // Signal-based properties
+    dmWhereUsedGridData = signal<DmWhereUsed[]>([]);
+    dmWhereUsedGridConfig = signal<TipGridConfig<DmWhereUsed> | undefined>(undefined);
+
+    constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
         super('dmWhereUsed', domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
@@ -43,7 +49,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         this.stateName = this.navigationService.getCurrentState().name;
         this.dmWhereUsedGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_CONTAINER;
         this.dmWhereUsedGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_GENERIC_NAME;
-        this.dmWhereUsedGridData = [];
+
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
@@ -55,23 +61,24 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     }
 
     ngAfterViewInit(): void {
-        this.dmWhereUsedGridHelper = new GridHelper(this.angularDataService, this.dmWhereUsedGridContainer, this.dmWhereUsedGridGenericName, 
-            this.dmWhereUsedGrid.getGridInstance());
-        this.dmWhereUsedGridConfig = this.getDmWhereUsedGridConfig();
+        this.dmWhereUsedGridHelper = new GridHelper(this.angularDataService, this.dmWhereUsedGridContainer, this.dmWhereUsedGridGenericName,
+            this.dmWhereUsedGrid().getGridInstance());
+        this.dmWhereUsedGridConfig.set(this.getDmWhereUsedGridConfig());
         this.loadData();
     }
 
     loadData(): void {
-        if (this.domain.dmData.dmRecord) {
+        const dmData = this.domain.dmData();
+        if (dmData.dmRecord) {
             let params: DmDocumentManagementRequestDTO = {
-                "dmsn":         this.domain.dmData.dmRecord.dmsn,
-                "businessUnit": this.domain.dmData.dmRecord.businessUnit
+                "dmsn":         dmData.dmRecord.dmsn,
+                "businessUnit": dmData.dmRecord.businessUnit
             };
             this.dmWhereUsedService.getDmWhereUsedList(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.dmWhereUsedGridData = data.dmWhereUsedList ?? [];
+                    this.dmWhereUsedGridData.set(data.dmWhereUsedList ?? []);
                 }
             });
         }
