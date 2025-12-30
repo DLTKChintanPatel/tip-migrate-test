@@ -1400,9 +1400,19 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.inspectorsRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
-        this.inspectorsRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachmentBarComponent]);
+        const settings = this.inspectorsRemarksAttachmentBarComponent.settings();
+        this.inspectorsRemarksSettings = {
+            ...settings,
+            prevAttachGrp: this.prevAttachGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+                null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.inspectorsRemarksSettings],
+            this.inspectorsRemarksAttachmentBarComponent.attachmentService,
+            this.inspectorsRemarksAttachmentBarComponent.lang()
+        );
     }
 }

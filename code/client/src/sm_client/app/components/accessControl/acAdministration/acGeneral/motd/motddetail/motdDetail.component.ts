@@ -560,17 +560,27 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     }
 
     updateDmWhereUsedList(): void {
-        this.motdDetailAttachments.settings.prevAttachGrp = this.motdDetailAttachments.settings.attachmentGrp;
-        this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
-        this.motdDetailAttachments.settings.additionalDmWhereUsedData = lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
-            null, null, "Message of the Day", this.record.motdTitle));
-        this.motdDetailAttachments.settings.whereUsedModule = "AC"
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
+        const currentSettings = this.motdDetailAttachments.settings();
+        this.motdAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.domain.selectedRow.attachmentGrp,
+            additionalDmWhereUsedData: lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
+                null, null, "Message of the Day", this.record.motdTitle)),
+            whereUsedModule: "AC"
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.motdAttachmentSettings],
+            this.motdDetailAttachments.attachmentService,
+            this.motdDetailAttachments.lang()
+        );
     }
 
     updateDmWhereAfterTitleUpdate(prevTitle?: string, currTitle?: string): void {
-        if(this.record.motdSn > 0 && this.motdDetailAttachments.settings.prevAttachGrp ==
-            this.motdDetailAttachments.settings.attachmentGrp && prevTitle != currTitle) {
+        if(this.record.motdSn > 0 && this.motdAttachmentSettings.prevAttachGrp ==
+            this.motdAttachmentSettings.attachmentGrp && prevTitle != currTitle) {
                this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currTitle, prevTitle, null);
         }
     }

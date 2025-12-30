@@ -342,10 +342,20 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachGrpTaskPlan;
-        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
-            this.record.taskCode, "Task Code Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const currentSettings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.record.attachGrpTaskPlan,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.record.taskCode, "Task Code Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }

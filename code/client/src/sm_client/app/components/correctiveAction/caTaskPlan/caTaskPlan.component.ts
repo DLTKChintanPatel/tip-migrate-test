@@ -1368,36 +1368,52 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	updateDmWhereUsedList(): void {
 		let selectedTaskCode = this.getSelectedRow();
-        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
-		this.taskInsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
-		 "Corrective Action/Preventive Action", this.domain.getCaRecord().casn);
-        this.followUpAttachment.settings.prevAttachGrp = this.followUpAttachment.settings.attachmentGrp;
-		this.followUpAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
-		"Follow Up Comments", this.domain.getCaRecord().casn);
-        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
-        this.followUpAttachment.settings.dmWhereUsedDTOList = [];
+        const taskInsSettings = this.taskInsAttachment.settings();
+        const followUpSettings = this.followUpAttachment.settings();
+
+        this.capaAttachSettings = {
+            ...taskInsSettings,
+            prevAttachGrp: taskInsSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
+                "Corrective Action/Preventive Action", this.domain.getCaRecord().casn),
+            dmWhereUsedDTOList: []
+        };
+        this.followUpAttachSettings = {
+            ...followUpSettings,
+            prevAttachGrp: followUpSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
+                "Follow Up Comments", this.domain.getCaRecord().casn),
+            dmWhereUsedDTOList: []
+        };
+
         for (let savedRow of this.caTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                this.capaAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
 					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-					moduleType:    this.taskInsAttachment.settings.moduleType,
-					businessUnit:  this.taskInsAttachment.settings.businessUnit,
-					...this.taskInsAttachment.settings.additionalDmWhereUsedData
+					moduleType:    taskInsSettings.moduleType,
+					businessUnit:  taskInsSettings.businessUnit,
+					...this.capaAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
-                this.followUpAttachment.settings.dmWhereUsedDTOList.push({
+                this.followUpAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
 					attachmentGrp: savedRow.attachGrpFollowup ?? 0,
-					moduleType:    this.followUpAttachment.settings.moduleType,
-					businessUnit:  this.followUpAttachment.settings.businessUnit,
-					...this.followUpAttachment.settings.additionalDmWhereUsedData
+					moduleType:    followUpSettings.moduleType,
+					businessUnit:  followUpSettings.businessUnit,
+					...this.followUpAttachSettings.additionalDmWhereUsedData
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.followUpAttachment]);
+
+		// Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.capaAttachSettings, this.followUpAttachSettings],
+            this.taskInsAttachment.attachmentService,
+            this.taskInsAttachment.lang()
+        );
 	}
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

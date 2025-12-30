@@ -1080,17 +1080,26 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     updateDmWhereUsedList(): void {
         let selectedWo: any = this.domain.workInstructions.selectedWo;
-        let settings: TipAttachmentSettings = this.changeCommentsAttachmentComponent.settings;
+        // Get current settings by calling the signal function
+        const currentSettings = this.changeCommentsAttachmentComponent.settings();
 
-        settings.prevAttachGrp = settings.attachmentGrp;
-        settings.attachmentGrp = selectedWo.attachGrpChangeComments;
-        settings.whereUsedModule = "WO";
+        // Update the local settings object (source) instead of attachment bar's input signal
+        this.domain.changeCommentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: selectedWo.attachGrpChangeComments,
+            whereUsedModule: "WO",
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(
+                null, selectedWo.partNumber, null, "W/O Change Comments", selectedWo.workOrder
+            )
+        };
 
-        settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(
-            null, selectedWo.partNumber, null, "W/O Change Comments", selectedWo.workOrder
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.domain.changeCommentsAttachSettings],
+            this.changeCommentsAttachmentComponent.attachmentService,
+            this.changeCommentsAttachmentComponent.lang()
         );
-
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.changeCommentsAttachmentComponent]);
     }
 
     changeEventPlanApprovalOk(): void {

@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, input, output, viewChild, effect, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, viewChild, effect, signal, computed, ChangeDetectionStrategy, untracked } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
@@ -118,11 +118,13 @@ export class TipAttachmentBarCoreComponent {
       this.businessUnit();
       this.moduleType();
 
-      // Check if we should load attachments
-      if (this.shouldLoadSettingsFromSignals()) {
-        this.lastLoadingRequestId.update(id => id + 1);
-        this.getFile(this.lastLoadingRequestId());
-      }
+      // Check if we should load attachments (use untracked to prevent circular dependencies)
+      untracked(() => {
+        if (this.shouldLoadSettingsFromSignals()) {
+          this.lastLoadingRequestId.update(id => id + 1);
+          this.getFile(this.lastLoadingRequestId());
+        }
+      });
     });
 
     // ✨ Effect 2: Track ALL inputs to update local settings object
@@ -152,8 +154,10 @@ export class TipAttachmentBarCoreComponent {
       this.validateAttachmentDimension();
       this.viewingDoc();
 
-      // Update local settings object
-      this.changeSettings();
+      // Update local settings object (use untracked to prevent circular dependencies)
+      untracked(() => {
+        this.changeSettings();
+      });
     });
   }
 

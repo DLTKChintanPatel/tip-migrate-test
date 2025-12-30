@@ -1229,11 +1229,21 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     updateDmWhereUsedList(): void {
         const commentsAttachment = this.commentsAttachmentFormModalComponent();
         if (commentsAttachment) {
-            commentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-            commentsAttachment.settings.attachmentGrp = this.chRecord.attachGrpAppr;
-            commentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                null, "Approval Comments", this.chRecord.chsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([commentsAttachment]);
+            const settings = commentsAttachment.settings();
+            this.updatecommentsAttachSettings = {
+                ...settings,
+                prevAttachGrp: this.previousAttachmentGrp,
+                attachmentGrp: this.chRecord.attachGrpAppr,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    null, "Approval Comments", this.chRecord.chsn)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.updatecommentsAttachSettings],
+                commentsAttachment.attachmentService,
+                commentsAttachment.lang()
+            );
         }
     }
 

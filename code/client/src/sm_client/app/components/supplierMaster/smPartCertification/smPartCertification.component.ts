@@ -716,8 +716,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     updateDmWhereUsedList(): void {
-        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
-        this.commentAttachment.settings.dmWhereUsedDTOList = [];
+        const commentSettings = this.commentAttachment.settings();
+        this.commentAttachSettings = {
+            ...commentSettings,
+            prevAttachGrp: commentSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of this.smPartCertificationGridData ) {
             let prevRow = this.smPartCertificationGridDataCopy?.find(row => row.srPnCertPk == savedRow.srPnCertPk);
             let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
@@ -728,15 +732,21 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.pnCertAttachmentGrp != prevRow.pnCertAttachmentGrp) {
-                this.commentAttachment.settings.dmWhereUsedDTOList.push({
+                this.commentAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.pnCertAttachmentGrp : 0,
                     attachmentGrp: savedRow.pnCertAttachmentGrp,
-                    moduleType:    this.commentAttachment.settings.moduleType,
-                    businessUnit:  this.commentAttachment.settings.businessUnit,
+                    moduleType:    this.commentAttachSettings.moduleType,
+                    businessUnit:  this.commentAttachSettings.businessUnit,
                     ...additionalDmWhereUsedData,
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings],
+            this.commentAttachment.attachmentService,
+            this.commentAttachment.lang()
+        );
     }
 }

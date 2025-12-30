@@ -477,9 +477,13 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     updateDmWhereUsedList(): void {
-        this.commentAttachment.settings.prevAttachGrp = this.commentAttachment.settings.attachmentGrp;
-        this.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Qualitative Comments", this.domain.currentSupplier.supplier);
-        this.commentAttachment.settings.dmWhereUsedDTOList = [];
+        const commentSettings = this.commentAttachment.settings();
+        this.commentAttachSettings = {
+            ...commentSettings,
+            prevAttachGrp: commentSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null, "Qualitative Comments", this.domain.currentSupplier.supplier),
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of this.smQAGridData ) {
             let prevRow = this.originalSmQAGridData?.find(row => row.qicCode == savedRow.qicCode);
             let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
@@ -490,16 +494,22 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
-                this.commentAttachment.settings.dmWhereUsedDTOList.push({
+                this.commentAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
                     attachmentGrp: savedRow.attachmentGrp,
-                    moduleType:    this.commentAttachment.settings.moduleType,
-                    businessUnit:  this.commentAttachment.settings.businessUnit,
+                    moduleType:    this.commentAttachSettings.moduleType,
+                    businessUnit:  this.commentAttachSettings.businessUnit,
                     ...additionalDmWhereUsedData,
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings],
+            this.commentAttachment.attachmentService,
+            this.commentAttachment.lang()
+        );
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

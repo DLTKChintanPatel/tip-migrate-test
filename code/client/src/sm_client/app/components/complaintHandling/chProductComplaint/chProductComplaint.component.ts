@@ -82,6 +82,7 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_cli
 import { ChClosure } from "src/sm_client/app/common/dataservice/domain/chClosure.model";
 import { map } from "rxjs";
 import { ChClosureListDTO } from "src/sm_client/app/common/dataservice/dto/chClosureListDTO.model";
+import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export interface TraceOrAssignGridRecord extends ChSerialMaster {
@@ -4146,41 +4147,119 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
         let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentsText");
-        if (commentAttachment) {
-			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
-            dmAttachmentBarComponents.push(commentAttachment);
-        }
         let problemAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "eventProblemDescription");
-        if (problemAttachment) {
-			problemAttachment.settings.prevAttachGrp = problemAttachment.settings.attachmentGrp;
-            dmAttachmentBarComponents.push(problemAttachment);
+
+        // Build dmWhereUsedDTOList for comment attachment
+        const commentDmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+        const problemDmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+
+        if (commentAttachment) {
+            const commentSettings = commentAttachment.settings();
+            dmAttachmentBarComponents.push(commentAttachment);
+
+            for (let savedLine of this.chData.chProductComplaint) {
+                let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
+                if (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp) {
+                    commentDmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
+                        attachmentGrp: savedLine.product.attachmentGrp ?? 0,
+                        moduleType:    commentSettings.moduleType,
+                        businessUnit:  commentSettings.businessUnit,
+                        seqSuppNum:    this.chRecord.chsn?.toString(),
+                        attachBarName: "Product/Complaint Comments"
+                    });
+                }
+            }
+
+            // Update the local settings object
+            this.commentAttachSettings = {
+                ...commentSettings,
+                prevAttachGrp: commentSettings.attachmentGrp,
+                dmWhereUsedDTOList: commentDmWhereUsedDTOList
+            };
+            dmAttachmentSettings.push(this.commentAttachSettings);
         }
-        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
-        for (let savedLine of this.chData.chProductComplaint) {
-            let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
-            if (commentAttachment && (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp)) {
-                commentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
-                    attachmentGrp: savedLine.product.attachmentGrp ?? 0,
-                    moduleType:    commentAttachment.settings.moduleType,
-                    businessUnit:  commentAttachment.settings.businessUnit,
-                    seqSuppNum:    this.chRecord.chsn?.toString(),
-                    attachBarName: "Product/Complaint Comments"
-                });
+
+        if (problemAttachment) {
+            const problemSettings = problemAttachment.settings();
+            dmAttachmentBarComponents.push(problemAttachment);
+
+            for (let savedLine of this.chData.chProductComplaint) {
+                let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
+                if (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp) {
+                    problemDmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
+                        attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
+                        moduleType:    problemSettings.moduleType,
+                        businessUnit:  problemSettings.businessUnit,
+                        seqSuppNum:    this.chRecord.chsn?.toString(),
+                        attachBarName: "Event / Problem Description"
+                    });
+                }
             }
-            if (problemAttachment && (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp)) {
-                problemAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
-                    attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
-                    moduleType:    problemAttachment.settings.moduleType,
-                    businessUnit:  problemAttachment.settings.businessUnit,
-                    seqSuppNum:    this.chRecord.chsn?.toString(),
-                    attachBarName: "Event / Problem Description"
+
+            // Update the local settings object
+            this.problemAttachSettings = {
+                ...problemSettings,
+                prevAttachGrp: problemSettings.attachmentGrp,
+                dmWhereUsedDTOList: problemDmWhereUsedDTOList
+            };
+            dmAttachmentSettings.push(this.problemAttachSettings);
+        }
+
+        // Update element references AFTER settings are updated
+        // This ensures tip-qa-ui receives complete data when input signal triggers
+        if (commentAttachment) {
+            this.updateElementAttachmentSettings("commentsText", this.commentAttachSettings);
+        }
+        if (problemAttachment) {
+            this.updateElementAttachmentSettings("eventProblemDescription", this.problemAttachSettings);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        if (dmAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through productCommentView and problemDescriptionView to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.productCommentView,
+            this.problemDescriptionView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray().findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray.update(v => {
+                    const updatedView = [...v];
+                    updatedView[elementIndex] = {
+                        ...updatedView[elementIndex],
+                        attachmentSettings: newSettings
+                    };
+                    return updatedView;
                 });
+                return; // Element updated, exit
             }
-        };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 
     setEditorConfigClosureComments(): void {
@@ -4345,12 +4424,21 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     updateDMwhereUsedForClsComments(): void {
         const closureAttachBar = this.closureAttachmentBarComponent();
         if (closureAttachBar) {
-            let settings: TipAttachmentSettings = closureAttachBar.settings;
-            settings.prevAttachGrp = this.prevClsAttachGrp;
-            settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(
-                null, null, null, "Closure Comments", this.chRecord.chsn?.toString()
+            // Update the local settings object (source) instead of attachment bar's input signal
+            this.closureAttachmentSettings = {
+                ...this.closureAttachmentSettings,
+                prevAttachGrp: this.prevClsAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(
+                    null, null, null, "Closure Comments", this.chRecord.chsn?.toString()
+                )
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.closureAttachmentSettings],
+                closureAttachBar.attachmentService,
+                closureAttachBar.lang()
             );
-            TipAttachmentBarComponent.updateDmWhereUsedList([closureAttachBar]);
         }
     }
 }

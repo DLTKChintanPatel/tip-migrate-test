@@ -1706,19 +1706,29 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     updateDmWhereUsedList(inventoryList: TcmInventory[]): void {
         if (lodash.size(inventoryList)) {
-            this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList = [];
+            const inventorySettings = this.inventoryMasterAttachmentComponent.settings();
+            this.inventoryMasterAttachSettings = {
+                ...inventorySettings,
+                dmWhereUsedDTOList: []
+            };
             for (let inventory of inventoryList) {
-                this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                this.inventoryMasterAttachSettings.dmWhereUsedDTOList.push({
                     attachmentGrp: inventory.attachmentGrp ?? 0,
-                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp,
-                    moduleType:    this.inventoryMasterAttachmentComponent.settings.moduleType,
-                    businessUnit:  this.inventoryMasterAttachmentComponent.settings.businessUnit,
+                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : inventorySettings.attachmentGrp,
+                    moduleType:    this.inventoryMasterAttachSettings.moduleType,
+                    businessUnit:  this.inventoryMasterAttachSettings.businessUnit,
                     seqSuppNum:    inventory.inventoryItemNumber,
                     partAssetNum:  inventory.partNumber,
                     attachBarName: "Inventory Master Comments"
                 });
             }
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMasterAttachmentComponent]);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.inventoryMasterAttachSettings],
+                this.inventoryMasterAttachmentComponent.attachmentService,
+                this.inventoryMasterAttachmentComponent.lang()
+            );
         }
     }
 

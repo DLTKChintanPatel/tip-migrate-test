@@ -2469,14 +2469,24 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     updateDmWhereUsedList(): void {
-        this.specificInstructionAttachment.settings.prevAttachGrp = this.specificInstructionAttachment.settings.attachmentGrp;
-        this.specificInstructionAttachment.settings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
-        this.specificInstructionAttachment.settings.planNumber = this.specificInstructionRecord.planNumber;
-        this.specificInstructionAttachment.settings.planRevision = this.specificInstructionRecord.planRevision;
-        this.specificInstructionAttachment.settings.operationCode = this.specificInstructionRecord.operationCode;
-        this.specificInstructionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.specificInstructionRecord.partNumber,
-            null, "Instruction", this.specificInstructionRecord.specInstSn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.specificInstructionAttachment]);
+        const currentSettings = this.specificInstructionAttachment.settings();
+        this.specificInstructionAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.specificInstructionRecord.attachmentGrp,
+            planNumber: this.specificInstructionRecord.planNumber,
+            planRevision: this.specificInstructionRecord.planRevision,
+            operationCode: this.specificInstructionRecord.operationCode,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.specificInstructionRecord.partNumber,
+                null, "Instruction", this.specificInstructionRecord.specInstSn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.specificInstructionAttachmentSettings],
+            this.specificInstructionAttachment.attachmentService,
+            this.specificInstructionAttachment.lang()
+        );
     }
 
     getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement) {

@@ -53,6 +53,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
     segmentRecord: CustomElementDTOExt;
     customDataEdited: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
     usingChildren: boolean;
@@ -123,6 +124,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         this.segmentRecord = {};
         this.customDataEdited = false;
         this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
         this.usingChildren = false;
         this.isReactivating = false;
     }
@@ -140,6 +142,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         this.segmentRecord = {};
         this.customDataEdited = false;
         this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
         this.usingChildren = false;
     }
     
