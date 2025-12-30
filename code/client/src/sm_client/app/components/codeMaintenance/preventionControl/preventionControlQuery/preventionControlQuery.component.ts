@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, Component, viewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,7 +18,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	selector: 'prevention-control-query',
 	templateUrl: './preventionControlQuery.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -32,7 +31,7 @@ export class PreventionControlQuery extends BaseComponentController {
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    queryComponent = viewChild<GenericCodeMaintenanceQueryComponent>(GenericCodeMaintenanceQueryComponent);
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("preventionControlQuery", angularDataService, navigationService, preventionControlDomain, tipSharedService, router);
@@ -67,8 +66,9 @@ export class PreventionControlQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.queryData.activeQuery = this.domain.queryData.active;
                     this.domain.originalGridData = data?.preventionControlList;
-                    this.queryComponent().navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
     }
