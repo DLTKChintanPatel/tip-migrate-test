@@ -43,8 +43,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     domain: SpecificInstructionDomain;
     tipSharedService: TipSharedService;
     navigationService: NavigationService;
-    specificInstructionListGridContainer = signal<string>('');
-    specificInstructionListGenericName = signal<string>('');
+    specificInstructionListGridContainer: string;
+    specificInstructionListGenericName: string;
     specificInstructionRecord = signal<any>({});
     specificInstructionGridData = signal<any[]>([]);
     // mapSource - inherited from SpecificInstructionCommonController
@@ -72,9 +72,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         this.domain.isCopyHeaderDisable.set(true);
         this.domain.reactivateDisable.set(true);
         this.domain.auditTrailDisable.set(true);
-        this.specificInstructionListGridContainer.set(GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER);
+        this.specificInstructionListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER;
         this.specificInstructionListGridCanEdit.set(false);
-        this.specificInstructionListGenericName.set(GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME);
+        this.specificInstructionListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME;
         this.domain.isCreatingNewSpecificInstruction.set(false);
         //let self1 = this;
         this.specificInstructionRecord.set(this.domain.currentSelectedSpecificInstructionRecord() ? this.domain.currentSelectedSpecificInstructionRecord() : {});
@@ -143,7 +143,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     ngAfterViewInit(): void{
-      this.specificInstructionGridHelper.set(new GridHelper(this.angularDataService, this.specificInstructionListGridContainer(), this.specificInstructionListGenericName(), this.specificInstructionListGridComponent()!.getGridInstance()));
+      this.specificInstructionGridHelper.set(new GridHelper(this.angularDataService, this.specificInstructionListGridContainer, this.specificInstructionListGenericName, this.specificInstructionListGridComponent()!.getGridInstance()));
       this.loadData();
     }
 
@@ -193,7 +193,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
     listGetGridConfig() {
         //Load default config from Grid Component
-        let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionListGridContainer());
+        let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionListGridContainer);
         gridConfig.columns = this.specificInstructionListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
