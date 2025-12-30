@@ -179,6 +179,8 @@ export class TipAttachmentBarComponent implements OnChanges {
     lang = input<any>()
 
     @Output() saveAttachmentGrp = new EventEmitter<TipAttachmentBarSaveAttachmentGrpEvent>()
+    // ✨ Emit when attachments are loaded/changed (propagated from core)
+    @Output() attachmentsChanged = new EventEmitter<any[]>();
 
     @ViewChild(TipAttachmentBarCoreComponent) coreComponent: TipAttachmentBarCoreComponent;
 
@@ -202,6 +204,11 @@ export class TipAttachmentBarComponent implements OnChanges {
     updateViewingDoc(viewingDoc) {
       this.settings.viewingDoc = viewingDoc;
       this.settingsChange.emit(this.settings);
+    }
+
+    // ✨ Propagate attachmentsChanged event from core to parent
+    onAttachmentsChanged(attachments: any[]) {
+      this.attachmentsChanged.emit(attachments);
     }
 
     static async saveAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {
