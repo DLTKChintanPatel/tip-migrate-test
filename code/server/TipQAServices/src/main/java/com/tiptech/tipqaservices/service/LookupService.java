@@ -1309,7 +1309,7 @@ public class LookupService {
     public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) throws SQLException {
         ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), businessUnits);
         List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req, programCodeAllowDenySql);
         response.setDmDocumentList(dmDocumentList);
         return response;

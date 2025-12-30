@@ -408,7 +408,7 @@ public class DMDocumentService {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), businessUnitList);
         List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql, userInfo.isActivateSupplierBySiteCode());
 
         if(dmRecordsWithPartNumbers != null && dmRecordsWithPartNumbers.size() > 0 && req.getFromDmViewer() ) {
@@ -3019,20 +3019,19 @@ public class DMDocumentService {
         // if(!qOptions.getSpecialRequests().isEmpty()) {
         //     specialHandling(qOptions);
         // }
-        
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
         String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", userInfo.getLoginId(),
                 userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), buList);
         if (!isNullorEmpty(programCodeAllowDenySql)) {
             qOptions.getCriteria().add(programCodeAllowDenySql);
         }
         if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
-        
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         Map<Long, List<DmDocumentResultDTO>> tlistMap = dmDocumentDAO.getDmDocumentListForPagination(buList, dmTypesToView, qOptions,
                 req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard(),
