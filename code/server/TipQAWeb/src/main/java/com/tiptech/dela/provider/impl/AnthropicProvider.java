@@ -94,6 +94,7 @@ public class AnthropicProvider implements AIProviderService {
 
             // Add Claude-specific parameters (VALIDATED from Postman)
             requestBody.put("max_tokens", request.getMaxTokens());
+            // Temperature is fixed at 0.0 (from AICompletionRequest default)
             requestBody.put("temperature", request.getTemperature());
             if (request.getTopP() != null && request.getTopP() > 0) {
                 requestBody.put("top_p", request.getTopP());

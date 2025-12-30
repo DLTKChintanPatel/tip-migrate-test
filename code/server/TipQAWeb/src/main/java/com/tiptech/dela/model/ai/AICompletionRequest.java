@@ -54,6 +54,9 @@ public class AICompletionRequest {
 
     // Default constructor
     public AICompletionRequest() {
+        // FIXED TEMPERATURE POLICY: Temperature is hardcoded to 0.0 for all completion API calls
+        // Rationale: Maximum accuracy, consistency across providers, reduced hallucinations
+        // This value is NOT configurable and should remain at 0.0 for document parsing/QA
         this.temperature = 0.0;
         this.maxTokens = 4096;
         this.topP = 0.0;
@@ -106,6 +109,8 @@ public class AICompletionRequest {
     }
 
     public void setTemperature(Double temperature) {
+        // WARNING: Temperature should remain at 0.0 for all DELA operations
+        // Changing this value is not recommended and not supported by configuration
         this.temperature = temperature;
     }
 
