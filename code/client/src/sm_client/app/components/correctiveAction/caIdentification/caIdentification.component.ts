@@ -5512,8 +5512,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let params = {
 			"businessUnit": this.userData.businessUnit,
 			"poNumber":     (this.caRecord().caPo)?.toUpperCase(),
-			"poLine":       this.caRecord().caLn,
-			"releaseNum":   this.caRecord().releaseNum
+			"poLine":       this.caRecord().caLn ?? 0,
+			"releaseNum":   this.caRecord().releaseNum ?? 0
 		};
 		let isValidPoNumber = true;
 		return firstValueFrom(this.caIdentificationService.validatePO(params))

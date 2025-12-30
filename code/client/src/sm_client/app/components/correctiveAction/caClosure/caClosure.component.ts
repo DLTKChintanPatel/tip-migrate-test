@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, untracked} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,7 +55,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
-	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
+	currentLetterScope = signal<{ currentNumber?: number; letterHighest?: string; }>({ "currentNumber": 0, "letterHighest": "A" });
 	canEditWithoutReverse = signal<boolean>(false);
 	canEditThisStatus = signal<boolean>(false);
 	defaultContacts = signal<SupplierContactDTO[]>([]);
@@ -102,10 +102,56 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem.set({});
-		this.currentLetterScope.letterHighest = 'A';
+		this.currentLetterScope.update(scope => ({ ...scope, letterHighest: 'A' }));
 		this.thisContext = this;
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 		this.domain.updateCaType = this.updateCaType.bind(this);
+		effect(() => {
+			const record = this.caLineItem();
+			this.generalView.update(elements =>
+				elements.map(el => el.isCustomElement ? el : el.id == 'letterHighest' ? el : {...el, dataSource: record})
+			);
+
+			this.teamRecognitionView.update(elements =>
+				elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+
+			this.adminDrawerView.update(elements =>
+				elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+
+			if (record && record.caLetter) {
+				untracked(() => {
+					const caClosure = this.caData().caClosure;
+					if (caClosure) {
+						const index = caClosure.findIndex(item => item.caLetter === record.caLetter);
+						if (index !== -1) {
+							this.caData.update(data => ({
+								...data,
+								caClosure: data.caClosure.map((item, i) =>
+									i === index ? { ...item, ...record } : item
+								)
+							}));
+						}
+					}
+				});
+			}
+			
+		});
+
+		effect(() => {
+			const record = this.caRecord();
+			this.d7EffectivenessView.update(elements =>
+				elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			);
+		});
+
+		effect(() => {
+			const record = this.currentLetterScope();
+			this.generalView.update(elements => 
+				elements.map(el => el.isCustomElement  ? el : el.id == 'letterHighest' ? {...el, dataSource: record} : el)
+			);
+		});
 	}
 
 	ngOnInit(): void {
@@ -276,12 +322,10 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caData.set(this.domain.getCaData());
 		this.caLineItem.set(this.getCALine(this.caData().caClosure, this.getLowestCALine(this.caData().caClosure).caLetter));
 		if (!this.objectIsEmpty(this.caLineItem())) {
-			this.currentLetterScope.currentNumber = 0;
-			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData().caClosure).caLetter;
+			this.currentLetterScope.update(scope => ({ ...scope, currentNumber: 0, letterHighest: this.getHighestCALine(this.caData().caClosure).caLetter }));
 			this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem()));
 		} else if (this.caData().caClosure) {
-			this.currentLetterScope.currentNumber = 0;
-			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData().caClosure).caLetter;
+			this.currentLetterScope.update(scope => ({ ...scope, currentNumber: 0, letterHighest: this.getHighestCALine(this.caData().caClosure).caLetter }));
 		}
 		this.loadUILayoutCaClosure();
 	}
@@ -596,7 +640,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSourceName":          "scope",
-				"dataSource": 	  		   this.currentLetterScope,
+				"dataSource": 	  		   this.currentLetterScope(),
                 "bindValue":               "letterHighest",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "cssClass":                "uppercase",
@@ -869,14 +913,20 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			teamRecognizedBy: teamRecognized === 'T' ? this.userData.loginId : null
 		});
 
-		for (let i = 0; i < this.caData().caClosure.length; i++) {
-			if (this.caLineItem().calineClsPk === this.caData().caClosure[i].calineClsPk) {
-				this.caData().caClosure[i].teamRecognized = this.caLineItem().teamRecognized;
-				this.caData().caClosure[i].dateTeamRecognized = this.caLineItem().dateTeamRecognized;
-				this.caData().caClosure[i].teamRecognizedBy = this.caLineItem().teamRecognizedBy;
-				break;
-			}
-		}
+		// Update the array immutably
+		this.caData.update(data => ({
+			...data,
+			caClosure: data.caClosure.map(item =>
+				item.calineClsPk === this.caLineItem().calineClsPk
+					? {
+						...item,
+						teamRecognized: this.caLineItem().teamRecognized,
+						dateTeamRecognized: this.caLineItem().dateTeamRecognized,
+						teamRecognizedBy: this.caLineItem().teamRecognizedBy
+					}
+					: item
+			)
+		}));
 		this.dataModified();
 	}
 
@@ -887,10 +937,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	resetMemoTextFlags() {
 		if (this.caData().caClosure) {
-			for (let i = 0; i < this.caData().caClosure.length; i++) {
-				this.caData().caClosure[i].isTextRevised = 'F';
-				this.caData().caClosure[i].isAttachmentRevised = 'F';
-			}
+			// Update all items immutably
+			this.caData.update(data => ({
+				...data,
+				caClosure: data.caClosure.map(item => ({
+					...item,
+					isTextRevised: 'F',
+					isAttachmentRevised: 'F'
+				}))
+			}));
 		}
 		this.caRecord.set({ ...this.caRecord(), isEffectAttachmentRevised: 'F', isEffectTextRevised: 'F' });
 	}
@@ -1024,7 +1079,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
 							this.caData.set({ ...this.caData(), caClosure: data?.calineClsList });
-							this.caLineItem.set(this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
+							this.caLineItem.set(this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
 							this.caDataWasSaved();
 
 							this.saveCAData().then(() => {
@@ -1215,13 +1270,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	clickPrevious () {
         // TODO: Fix hlog usage - $log.info( 'clickPrevious' );
         let nextLine: any = this.getPrevCaLine(this.caData().caClosure, this.caLineItem().caLetter);
-        if ( this.currentLetterScope.currentNumber <= 0 || (!nextLine || !nextLine.caLetter)) {
+        if ( this.currentLetterScope().currentNumber <= 0 || (!nextLine || !nextLine.caLetter)) {
             return;
         }
         this.saveData().then( () => {
-            this.currentLetterScope.currentNumber--;
+            this.currentLetterScope.update(scope => ({ ...scope, currentNumber: scope.currentNumber - 1 }));
             // self.caLineItem = nextLine;
-            this.caLineItem.set(this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
+            this.caLineItem.set(this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope().currentNumber ) ));
             this.updateViews();
         } );
     }
@@ -1229,13 +1284,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     clickNext () {
         // TODO: Fix hlog usage - $log.info( 'clickNext' );
         let nextLine: any = this.getNextCaLine(this.caData().caClosure, this.caLineItem().caLetter);
-        if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701 || (!nextLine || !nextLine.caLetter) ) {
+        if ( this.currentLetterScope().currentNumber < 0 || this.currentLetterScope().currentNumber >= 701 || (!nextLine || !nextLine.caLetter) ) {
             return;
         }
         this.saveData().then( () => {
-            this.currentLetterScope.currentNumber++;
+            this.currentLetterScope.update(scope => ({ ...scope, currentNumber: scope.currentNumber + 1 }));
             // self.caLineItem = nextLine;
-            this.caLineItem.set(this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
+            this.caLineItem.set(this.getCALineItem( this.getLetterFromNumber( this.currentLetterScope().currentNumber ) ));
 
             this.updateViews();
         } );
@@ -1243,11 +1298,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     clickFirst () {
         // TODO: Fix hlog usage - $log.info( 'clickFirst' );
-        if ( this.currentLetterScope.currentNumber <= 0 ) {
+        if ( this.currentLetterScope().currentNumber <= 0 ) {
             return;
         }
         this.saveData().then( () => {
-            this.currentLetterScope.currentNumber = 0;
+            this.currentLetterScope.update(scope => ({ ...scope, currentNumber: 0 }));
             //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
             this.caLineItem.set(this.getLowestCALine( this.caData().caClosure ));
             this.updateViews();
@@ -1256,11 +1311,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     clickLast () {
         // TODO: Fix hlog usage - $log.info( 'clickLast' );
-        if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
+        if ( this.currentLetterScope().currentNumber < 0 || this.currentLetterScope().currentNumber == 701 || this.currentLetterScope().currentNumber == this.getNumberFromLetter( this.currentLetterScope().letterHighest ) ) {
             return;
         }
         this.saveData().then( () => {
-            this.currentLetterScope.currentNumber = this.getNumberFromLetter( this.currentLetterScope.letterHighest );
+            this.currentLetterScope.update(scope => ({ ...scope, currentNumber: this.getNumberFromLetter( scope.letterHighest ) }));
             //self.caLineItem = self.getCALine( self.caData.caClosure, self.scope.letterHighest );
             this.caLineItem.set(this.getHighestCALine( this.caData().caClosure ));
             this.updateViews();
@@ -1269,8 +1324,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     clickCancel () {
         // TODO: Fix hlog usage - $log.info( 'clickCancel' );
-        this.caLineItem.set(jQuery.extend( true, {}, this.caLineItemOrig() ));
-        this.caData().caClosure[this.currentLetterScope.currentNumber] = this.caLineItem();
+        const restoredItem = jQuery.extend( true, {}, this.caLineItemOrig() );
+        this.caLineItem.set(restoredItem);
+        // Update the array immutably
+        this.caData.update(data => ({
+            ...data,
+            caClosure: data.caClosure.map((item, i) =>
+                i === this.currentLetterScope().currentNumber ? restoredItem : item
+            )
+        }));
         this.domain.clearMemoText();
         this.updateViews();
     }
@@ -1459,8 +1521,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord()) {
-                    this.caLineItem.set(jQuery.extend( true, {}, this.caLineItemOrig() ));
-                    this.caData().caClosure[this.currentLetterScope.currentNumber] = this.caLineItem();
+                    const restoredItem = jQuery.extend( true, {}, this.caLineItemOrig() );
+                    this.caLineItem.set(restoredItem);
+                    // Update the array immutably
+                    this.caData.update(data => ({
+                        ...data,
+                        caClosure: data.caClosure.map((item, i) =>
+                            i === this.currentLetterScope().currentNumber ? restoredItem : item
+                        )
+                    }));
                 }
             });
         }
@@ -1570,28 +1639,28 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
 	allowPrevious() {
-		if (this.currentLetterScope.currentNumber > 0) {
+		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
 		return false;
 	}
 
     allowNext() {
-		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		if (this.currentLetterScope().currentNumber < this.getNumberFromLetter(this.currentLetterScope().letterHighest)) {
 			return true;
 		}
 		return false;
 	}
 
     allowFirst() {
-		if (this.currentLetterScope.currentNumber > 0) {
+		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
 		return false;
 	}
 
     allowLast() {
-		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		if (this.currentLetterScope().currentNumber < this.getNumberFromLetter(this.currentLetterScope().letterHighest)) {
 			return true;
 		}
 		return false;

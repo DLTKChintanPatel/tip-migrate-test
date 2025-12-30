@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, untracked } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -81,7 +81,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
 	// Removed duplicates: caData, caRecord, caPwadmin, caTypeListGridContainer, caTypeListConfigGenericName - already in base class
-	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": -1, "letterHighest": "" };
+	currentLetterScope = signal<{ currentNumber?: number; letterHighest?: string; }>({ "currentNumber": -1, "letterHighest": "" });
 	canEditWithoutReverse = signal<boolean>(false);
 	canEditThisStatus = signal<boolean>(false);
 	defaultContacts: SupplierContactDTO[] = [];
@@ -155,13 +155,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.caLineItem.set({});
-		this.currentLetterScope.letterHighest = 'A';
+		// currentLetterScope is already initialized with default values in the property declaration
 		this.domain.updateCaType = this.updatecaType.bind(this);
 
 		effect(() => {
 			const record = this.caLineItem();
 			this.generalView.update(elements =>
-			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+			elements.map(el => el.isCustomElement ? el : el.id == 'letterHighest' ? el : {...el, dataSource: record})
 			);
 
 			this.riskAssessmentView.update(elements =>
@@ -180,15 +180,25 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
 			);
 
+			// Sync caLineItem changes back to caDiscrepancyData.calineD array
+			// Use untracked() to prevent infinite loop (though caDiscrepancyData is not a signal)
 			if (record && record.caLetter && this.caDiscrepancyData?.calineD) {
-                // Find the corresponding item in the array and update it
-                const index = this.caDiscrepancyData.calineD.findIndex(item => item.caLetter === record.caLetter);
-                if (index !== -1) {
-                    // Update the array item with the current caLineItem values
-                    this.caDiscrepancyData.calineD[index] = record;
-                }
-            }
+				untracked(() => {
+					const index = this.caDiscrepancyData.calineD.findIndex(item => item.caLetter === record.caLetter);
+					if (index !== -1) {
+						// Replace directly - record should contain complete state from caLineItem signal
+						this.caDiscrepancyData.calineD[index] = record;
+					}
+				});
+			}
 		}, { allowSignalWrites: true });
+
+		effect(() => {
+			const record = this.currentLetterScope();
+			this.generalView.update(elements => 
+				elements.map(el => el.isCustomElement  ? el : el.id == 'letterHighest' ? {...el, dataSource: record} : el)
+			);
+		});
 	}
 
 	ngOnInit(): void {
@@ -470,12 +480,17 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caLineItem.set(this.getCALine('A'));
 		// this.formatDate();
 		if (!this.objectIsEmpty(this.caLineItem())) {
-			this.currentLetterScope.currentNumber = 0;
-			this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter;
+			this.currentLetterScope.set({
+				currentNumber: 0,
+				letterHighest: this.getHighestCALine().caLetter
+			});
 			this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem());
 		} else {
 			//Create one if no letter exist
-			this.currentLetterScope.currentNumber = -1;
+			this.currentLetterScope.update(scope => ({
+				...scope,
+				currentNumber: -1
+			}));
 			this.caDiscrepancyData.calineD = [];
 			if (this.caRecord()) {
 				this.clickAdd();
@@ -658,6 +673,29 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.assignUILayoutDataSources(popupView);
 	}
 
+	/**
+	 * Override base class method to properly handle signal-based dataSources
+	 * The base implementation assigns this[element.dataSourceName] which for signals
+	 * would assign the signal function itself rather than the signal's value
+	 */
+	override assignUILayoutDataBindSource(element: any) {
+		if (!element.dataSourceName) {
+			return;
+		}
+
+		// Check if the dataSourceName references a signal
+		if (element.dataSourceName === 'caLineItem') {
+			// For caLineItem signal, assign the current value
+			element.dataSource = this.caLineItem();
+		} else if (element.dataSourceName === 'currentLetterScope') {
+			// For currentLetterScope signal, assign the current value
+			element.dataSource = this.currentLetterScope();
+		} else {
+			// For non-signals, use the default behavior
+			super.assignUILayoutDataBindSource(element);
+		}
+	}
+
 	updateUiElementDataSource(): void {
 		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
@@ -701,7 +739,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": true,
 				"width": 'col-xs-6 col-sm-3 col-md-2',
-                "dataSource": this.currentLetterScope,
+                "dataSource": this.currentLetterScope(),
 				"dataSourceName": "currentLetterScope",
 				"bindValue": "letterHighest",
 				"isLockIconVisible": false,
@@ -1720,6 +1758,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	dataModified(): void {
 		this.domain.setIsCaUpdating(true);
 		this.lockCaRecord(this.caRecord().casn);
+
+		// CRITICAL: Force signal update to trigger effect and sync to array
+		// The UI component modifies the dataSource object directly, but doesn't update the signal
+		// We need to create a new object to trigger the signal's change detection
+		this.caLineItem.set({ ...this.caLineItem() });
 	}
 
 	/** Save UI layout configuration into the database */
@@ -1813,7 +1856,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							"nextEscDate": dateToFrmtDate(this.caRecord().nextEscDate)
 						},
 						"userAcceptedAllWarnings": this.userAcceptedAllWarnings(),
-						"currentLetter": this.getLetterFromNumber(this.currentLetterScope.currentNumber)
+						"currentLetter": this.getLetterFromNumber(this.currentLetterScope().currentNumber)
 					};
 
 					params.riskInitiated = this.caLineItem().riskInitiated ? true : false;
@@ -1849,7 +1892,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 										// Update the domain signal with the saved data
 										this.domain.setCaData(this.caDiscrepancyData);
 										this.loadContainmentTexts().then(element => {
-											this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
+											this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
 											this.updateViewsSave();
 										});
 									} else {
@@ -1959,7 +2002,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord()) {
-                    this.caLineItem.set(this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig ));
+                    this.caLineItem.set(this.caDiscrepancyData.calineD[this.currentLetterScope().currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig ));
                 }
             });
         }
@@ -2034,7 +2077,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowPrevious() {
-		if (this.currentLetterScope.currentNumber > 0) {
+		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
 		return false;
@@ -2042,20 +2085,24 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	clickPrevious(): void {
 		// TODO: Fix hlog usage - $log.info('clickPrevious');
-		if (this.currentLetterScope.currentNumber <= 0) {
+		if (this.currentLetterScope().currentNumber <= 0) {
 			return;
 		}
 		this.saveData().then((flag) => {
 			if (flag) {
-				this.currentLetterScope.currentNumber--;
-				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
+				this.currentLetterScope.update(scope => ({
+					...scope,
+					currentNumber: scope.currentNumber - 1
+				}));
+				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
 				this.updateViews();
 			}
 		});
 	}
 
 	allowNext() {
-		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		const scope = this.currentLetterScope();
+		if (scope.currentNumber < this.getNumberFromLetter(scope.letterHighest)) {
 			return true;
 		}
 		return false;
@@ -2063,22 +2110,26 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	clickNext(): void {
 		// TODO: Fix hlog usage - $log.info('clickNext');
-		if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701
-			|| this.currentLetterScope.currentNumber >= this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		const scope = this.currentLetterScope();
+		if (scope.currentNumber < 0 || scope.currentNumber >= 701
+			|| scope.currentNumber >= this.getNumberFromLetter(scope.letterHighest)) {
 			return;
 		}
 
 		this.saveData().then((flag) => {
 			if (flag) {
-				this.currentLetterScope.currentNumber++;
-				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
+				this.currentLetterScope.update(scope => ({
+					...scope,
+					currentNumber: scope.currentNumber + 1
+				}));
+				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
 				this.updateViews();
 			}
 		});
 	}
 
 	allowFirst() {
-		if (this.currentLetterScope.currentNumber > 0) {
+		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
 		return false;
@@ -2086,20 +2137,24 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	clickFirst(): void {
 		// TODO: Fix hlog usage - $log.info('clickFirst');
-		if (this.currentLetterScope.currentNumber <= 0) {
+		if (this.currentLetterScope().currentNumber <= 0) {
 			return;
 		}
 		this.saveData().then((flag) => {
 			if (flag) {
-				this.currentLetterScope.currentNumber = 0;
-				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
+				this.currentLetterScope.update(scope => ({
+					...scope,
+					currentNumber: 0
+				}));
+				this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
 				this.updateViews();
 			}
 		});
 	}
 
 	allowLast() {
-		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		const scope = this.currentLetterScope();
+		if (scope.currentNumber < this.getNumberFromLetter(scope.letterHighest)) {
 			return true;
 		}
 		return false;
@@ -2107,17 +2162,22 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	clickLast(): void {
 		// TODO: Fix hlog usage - $log.info('clickLast');
-		if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		const scope = this.currentLetterScope();
+		if (scope.currentNumber < 0 || scope.currentNumber == 701 || scope.currentNumber == this.getNumberFromLetter(scope.letterHighest)) {
 			return;
 		}
-		this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.currentLetterScope.letterHighest);
-		this.caLineItem.set(this.getCALine(this.currentLetterScope.letterHighest));
+		const highestNumber = this.getNumberFromLetter(this.currentLetterScope().letterHighest);
+		this.currentLetterScope.update(scope => ({
+			...scope,
+			currentNumber: highestNumber
+		}));
+		this.caLineItem.set(this.getCALine(this.currentLetterScope().letterHighest));
 		this.updateViews();
 	}
 
 	clickAdd() {
 		// TODO: Fix hlog usage - $log.info('clickAdd');
-		if (this.currentLetterScope.letterHighest === 'ZZ') {
+		if (this.currentLetterScope().letterHighest === 'ZZ') {
 			this.warningMessage = 'You have already created the maximum number of CA Lines. Please delete one and try again.';
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return;
@@ -2126,11 +2186,16 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.domain.addedNewLine = false;
 			this.saveData(false, true).then((flag) => {
 				if (flag) {
-					this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.currentLetterScope.letterHighest) + 1 : 0;
+					const scope = this.currentLetterScope();
+					const newNumber = scope.currentNumber != -1 ? this.getNumberFromLetter(scope.letterHighest) + 1 : 0;
+					this.currentLetterScope.update(s => ({
+						...s,
+						currentNumber: newNumber
+					}));
 					this.customElementData = {};
 					this.caLineItem.set({
 						"casn": this.caRecord().casn,
-						"caLetter": this.getLetterFromNumber(this.currentLetterScope.currentNumber),
+						"caLetter": this.getLetterFromNumber(this.currentLetterScope().currentNumber),
 						"discrepMtsn": 0,
 						"revisedBy": null,
 						"revisedDate": null,
@@ -2197,22 +2262,27 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	clickDelete () {
         // TODO: Fix hlog usage - $log.info( 'clickDelete' );
-        if ( this.currentLetterScope.currentNumber !== this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
+        const scope = this.currentLetterScope();
+        if ( scope.currentNumber !== this.getNumberFromLetter( scope.letterHighest ) ) {
 			const message = this.getVariMessage('DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA');
 			this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
-		const warningMessage = this.getVariMessage('DELETE_LETTER').replace("%1%", this.currentLetterScope?.letterHighest);
+		const warningMessage = this.getVariMessage('DELETE_LETTER').replace("%1%", this.currentLetterScope()?.letterHighest);
 		this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 			.then((result) => {
 				if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
 					// User clicked Yes, proceed with deletion
 					const index = this.getCALineIndex(this.getHighestCALine().caLetter);
 					this.caDiscrepancyData.calineD.splice(index, 1);
-					this.currentLetterScope.currentNumber--;
-					this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
-					this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
+					const highestLetter = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
+					this.currentLetterScope.update(scope => ({
+						...scope,
+						currentNumber: scope.currentNumber - 1,
+						letterHighest: highestLetter
+					}));
+					this.caLineItem.set(this.getCALine(this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
   
 					// Force view update
 					this.updateViews();
@@ -2233,7 +2303,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     clickCancel () {
         // TODO: Fix hlog usage - $log.info( 'clickCancel' );
         this.domain.clearMemoText();
-        this.caLineItem.set(this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig ));
+        this.caLineItem.set(this.caDiscrepancyData.calineD[this.currentLetterScope().currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig ));
         this.updateViews();
 		this.domain.addedNewLine = false;
     }
@@ -2449,7 +2519,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	handleCaDiscrepancyLineLoad(): void {
 		this.caDiscrepancyData.calineD.push(this.caLineItem());
-		this.currentLetterScope.letterHighest = this.caLineItem().caLetter;
+		this.currentLetterScope.update(scope => ({
+			...scope,
+			letterHighest: this.caLineItem().caLetter
+		}));
 		this.updateViews();
 	}
 

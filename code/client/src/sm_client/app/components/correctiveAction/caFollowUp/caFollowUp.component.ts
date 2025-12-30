@@ -1,7 +1,7 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -64,7 +64,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	stateName: string;
 	stateParams: any;
 	//caRecord: ExtendedCaRecord;
-	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
+	currentLetterScope = signal<{ currentNumber?: number; letterHighest?: string; }>({ "currentNumber": 0, "letterHighest": "A" });
 	canEditWithoutReverse = signal<boolean>(false);
 	canEditThisStatus = signal<boolean>(false);
 	defaultContacts: SupplierContactDTO[] = [];
@@ -80,14 +80,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	sortableOptionsPopupView: TipUiSortableOptions;
 	standardTextGridContainer: string = 'standardTextGridContainer';
 	standardTextGridConfig: TipGridConfig<GStandardText>;
-	standardTextGridData: GStandardText[];
-	savedDataWarningMsgs: any[];
+	standardTextGridData = signal<GStandardText[]>([]);
+	savedDataWarningMsgs = signal<any[]>([]);
 	followupAttachSettings: TipAttachmentSettings;
 	standardTextAttachSettings: TipAttachmentSettings;
-	followUpView: TipQaUiElement[] = [];
-	reinspectionResultView: TipQaUiElement[] = [];
-	effectivityView: TipQaUiElement[] = [];
-	d6PermanentCorrectiveView: TipQaUiElement[] = [];
+	followUpView = signal<TipQaUiElement[]>([]);
+	reinspectionResultView = signal<TipQaUiElement[]>([]);
+	effectivityView = signal<TipQaUiElement[]>([]);
+	d6PermanentCorrectiveView = signal<TipQaUiElement[]>([]);
+	popupView = signal<TipQaUiElement[]>([]);
 	thisContext: any;
 	lookUp: {};
 	folStdTextElement: any;
@@ -130,11 +131,39 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem.set({});
-		this.currentLetterScope.letterHighest = 'A';
+		this.currentLetterScope.set({ currentNumber: 0, letterHighest: 'A' });
 		this.thisContext = this;
 		this.caFlwUpPrevStatus = [ "NEW", "WCA", "WA" ];
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
         this.domain.updateCaType = this.updateCaType.bind(this);
+
+         // ✨ Effect: Update dataSource for non-custom elements when caRecord changes - SIGNAL FRIENDLY
+        effect(() => {
+            const record = this.caRecord();
+            this.followUpView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.reinspectionResultView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.effectivityView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.popupView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.d6PermanentCorrectiveView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+        });
 	}
 
 	ngOnInit(): void {
@@ -337,11 +366,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				uiLayoutUtils.checkValidationType(this.adminDrawerView(), this.receiving, this.updateCaType.bind(this));
 			}
 		};
-		this.sortableOptionsFollowUpView = this.getSortableOptionsProperties(this.followUpView, this.updateCaType.bind(this));
-		this.sortableOptionsReinspectionResultView = this.getSortableOptionsProperties(this.reinspectionResultView, this.updateCaType.bind(this));
-		this.sortableOptionsEffectivityView = this.getSortableOptionsProperties(this.effectivityView, this.updateCaType.bind(this));
-		this.sortableOptionsD6PermanentCorrectiveView = this.getSortableOptionsProperties(this.d6PermanentCorrectiveView, this.updateCaType.bind(this));
-		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateCaType.bind(this));
+		this.sortableOptionsFollowUpView = this.getSortableOptionsProperties(this.followUpView(), this.updateCaType.bind(this));
+		this.sortableOptionsReinspectionResultView = this.getSortableOptionsProperties(this.reinspectionResultView(), this.updateCaType.bind(this));
+		this.sortableOptionsEffectivityView = this.getSortableOptionsProperties(this.effectivityView(), this.updateCaType.bind(this));
+		this.sortableOptionsD6PermanentCorrectiveView = this.getSortableOptionsProperties(this.d6PermanentCorrectiveView(), this.updateCaType.bind(this));
+		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView(), this.updateCaType.bind(this));
 
 		this.sortableOptionsD6PermanentCorrectiveView = {
 			"disabled": true
@@ -388,24 +417,24 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView() ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(),  this.adminDrawerView() ]);
                         if (uiLayoutObj.followUpView) {
-                            this.followUpView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.followUpView, this.followUpView, allSavedElements, allDefaultElements);
+                            this.followUpView.update(view => uiLayoutUtils.mergeUiLayout(uiLayoutObj.followUpView, view, allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.reinspectionResultView) {
-                            this.reinspectionResultView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.reinspectionResultView, this.reinspectionResultView, allSavedElements, allDefaultElements);
+                            this.reinspectionResultView.update(view => uiLayoutUtils.mergeUiLayout(uiLayoutObj.reinspectionResultView, view, allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.effectivityView) {
-                            this.effectivityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.effectivityView, this.effectivityView, allSavedElements, allDefaultElements);
+                            this.effectivityView.update(view => uiLayoutUtils.mergeUiLayout(uiLayoutObj.effectivityView, view, allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.d6PermanentCorrectiveView) {
-                            this.d6PermanentCorrectiveView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.d6PermanentCorrectiveView, this.d6PermanentCorrectiveView, allSavedElements, allDefaultElements);
+                            this.d6PermanentCorrectiveView.update(view => uiLayoutUtils.mergeUiLayout(uiLayoutObj.d6PermanentCorrectiveView, view, allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
+                            this.adminDrawerView.update(view => uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, view, allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.popupView) {
-                            this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                            this.popupView.update(view => uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, view, allSavedElements, allDefaultElements));
                         }
                     }
                 } else {
@@ -416,9 +445,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 }
 
                 this.applyMenuItemAccess();
-                this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
-                // this.setEmptyDataSourceIfNullAndDefaultValues(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
-                let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView ];
+                this.assingViewDataSources(this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(),  this.adminDrawerView(), this.popupView());
+                // this.setEmptyDataSourceIfNullAndDefaultValues(this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(),  this.adminDrawerView(), this.popupView());
+                let combinedArrayOfAllSection = [ this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView() ];
 				this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
                 if (this.isFromCaUIConfig) {
@@ -456,11 +485,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.enableDisableFields();
                 if (this.isViewOnlyUIConfig()) {
                     uiLayoutUtils.disableValidationIcons((this.adminDrawerView()));
-                    uiLayoutUtils.disableValidationIcons(this.followUpView);
-                    uiLayoutUtils.disableValidationIcons(this.reinspectionResultView);
-                    uiLayoutUtils.disableValidationIcons(this.effectivityView);
-                    uiLayoutUtils.disableValidationIcons(this.d6PermanentCorrectiveView);
-                    uiLayoutUtils.disableValidationIcons(this.popupView);
+                    uiLayoutUtils.disableValidationIcons(this.followUpView());
+                    uiLayoutUtils.disableValidationIcons(this.reinspectionResultView());
+                    uiLayoutUtils.disableValidationIcons(this.effectivityView());
+                    uiLayoutUtils.disableValidationIcons(this.d6PermanentCorrectiveView());
+                    uiLayoutUtils.disableValidationIcons(this.popupView());
                 }
                 if (this.caRecord() && this.caRecord().casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -493,15 +522,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.adminDrawerView.set( [
 
         ]);
-        this.popupView = [];
-        this.followUpView = [
+        this.popupView.set([]);
+        this.followUpView.set([
             {
                 "id":                      "caFlwOk",
                 "elementType":             "checkbox",
                 "displayLabelID":          "VERIFIED",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwOk",
                 "isRequired":              true,
@@ -521,7 +550,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "DATE_VERIFIED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwDate",
                 "isLockIconVisible":       false,
@@ -537,7 +566,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "VERIFIED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwWho",
                 "isDrilldown":             true,
@@ -555,7 +584,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "DATE_ACTION_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwActionDue",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -572,7 +601,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "flwWhoModified",
                 "isDrilldown":             true,
@@ -590,7 +619,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "flwDateModified",
                 "isLockIconVisible":       false,
@@ -610,7 +639,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "attachmentSettings":  	   this.followupAttachSettings,
                 "attachmentSaveEvent":     this.saveFollowupAttachments.bind(this),
                 "ngChangeEvent":       	   this.updateFollowupText.bind(this),
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "followupText",
                 "zoomMemoEvent":       		this.openZoomMemoFormCaFollowUp.bind(this),
@@ -622,15 +651,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "FOLLOW_UP_COMMENTS"
             }
-    ];
-        this.reinspectionResultView = [
+    ]);
+        this.reinspectionResultView.set([
             {
                 "id":                      "caReinOh",
                 "elementType":             "number",
                 "displayLabelID":          "ON_HAND",
                 "isVisible":               true,
                 "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
-                "dataSource": 	  		   this.caRecord,
+                "dataSource": 	  		   this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caReinOh",
                 "ngChangeEvent":           this.dataModified.bind(this),
@@ -647,7 +676,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "ACCEPTED",
                 "isVisible":               true,
                 "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
-                "dataSource": 	  		   this.caRecord,
+                "dataSource": 	  		   this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caReinAcc",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -664,7 +693,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "DISCREPANT",
                 "isVisible":               true,
                 "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
-                "dataSource": 	  		   this.caRecord,
+                "dataSource": 	  		   this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caReinDiscr",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -675,15 +704,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "REINSPECTION_RESULTS_GB"
             }
-    ];
-        this.effectivityView = [
+    ]);
+        this.effectivityView.set([
             {
                 "id":                      "caDateEff",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_EFFECTIVE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caDateEff",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -700,7 +729,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "QUANTITY_EFFECTIVE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caEffectQty",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -717,7 +746,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "UNIT_EFFECTIVE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caEffectUnit",
                 "ngChangeEvent":       	   this.dataModified.bind(this),
@@ -728,16 +757,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "UNIT_EFFECTIVE_LOCAL"
             }
-    ];
+    ]);
 
-        this.d6PermanentCorrectiveView = [
+        this.d6PermanentCorrectiveView.set([
             {
                 "id":                      "pcaEffectivityVerified",
                 "elementType":             "checkbox",
                 "displayLabelID":          "PCA_EFFECTIVITY_VERI",
                 "isVisible":               true,
                 "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "pcaEffectivityVerified",
                 "isRequired":              this.caType && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
@@ -755,7 +784,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "PCA_VERIFIED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "pcaVerifiedBy",
                 "isDrilldown":             true,
@@ -772,7 +801,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "displayLabelID":          "DATE_PCA_VERIFIED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
+				"dataSource": 	  		   this.caRecord(),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "datePcaVerified",
                 "isLockIconVisible":       false,
@@ -781,13 +810,13 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
-    ];
+    ]);
 
         if (this.isFromCaUIConfig && this.caTypeDomain) {
-            [ ...this.followUpView,
-                ...this.reinspectionResultView,
-                ...this.effectivityView,
-                ...this.d6PermanentCorrectiveView
+            [ ...this.followUpView(),
+                ...this.reinspectionResultView(),
+                ...this.effectivityView(),
+                ...this.d6PermanentCorrectiveView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -800,11 +829,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.followUpView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.reinspectionResultView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.effectivityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.d6PermanentCorrectiveView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.followUpView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.reinspectionResultView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.effectivityView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.d6PermanentCorrectiveView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -863,21 +892,21 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				let elmentToMove = lodash.merge(this.lookUpUIElementById().get(element));
 				this.lookUpUIElementById().delete(element);
 				elmentToMove.isVisible = true;
-				this.followUpView = this.followUpView.filter((el) => {
+				this.followUpView.update(view => view.filter((el) => {
 					return el.id != element;
-				});
-				this.reinspectionResultView = this.reinspectionResultView.filter((el) => {
+				}));
+				this.reinspectionResultView.update(view => view.filter((el) => {
 					return el.id != element;
-				});
-				this.effectivityView = this.effectivityView.filter((el) => {
+				}));
+				this.effectivityView.update(view => view.filter((el) => {
 					return el.id != element;
-				});
-				this.d6PermanentCorrectiveView = this.d6PermanentCorrectiveView.filter((el) => {
+				}));
+				this.d6PermanentCorrectiveView.update(view => view.filter((el) => {
 					return el.id != element;
-				});
-				this.popupView = this.popupView.filter((el) => {
+				}));
+				this.popupView.update(view => view.filter((el) => {
 					return el.id != element;
-				});
+				}));
 				this.adminDrawerView.set([...this.adminDrawerView(), elmentToMove]);
 				this.lookUpUIElementById().set(elmentToMove.id, elmentToMove);
 			}
@@ -892,8 +921,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.formatDatesUX( this.caRecord() );
         this.loadMemoText();
         this.resetMemoTextFlags();
-        this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
-        // this.setEmptyDataSourceIfNullAndDefaultValues( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView );
+        this.assingViewDataSources(this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(),  this.adminDrawerView(), this.popupView());
+        // this.setEmptyDataSourceIfNullAndDefaultValues( this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView() );
 		// this.updateUiElementDataSource();
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
@@ -908,7 +937,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -949,13 +978,13 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
     }
 
@@ -1030,19 +1059,19 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.warningMessage = this.lang().CHECK_PCA_VERIFIED_WARN;
         }
 
-        this.followUpView.forEach((element) => {
+        this.followUpView().forEach((element) => {
             this.isElementValid(element);
         });
-        this.reinspectionResultView.forEach((element) => {
+        this.reinspectionResultView().forEach((element) => {
             this.isElementValid(element);
         });
-        this.effectivityView.forEach((element) => {
+        this.effectivityView().forEach((element) => {
             this.isElementValid(element);
         });
-        this.d6PermanentCorrectiveView.forEach((element) => {
+        this.d6PermanentCorrectiveView().forEach((element) => {
             this.isElementValid(element);
         });
-        this.popupView.forEach((element) => {
+        this.popupView().forEach((element) => {
             this.isElementValid(element);
         });
 
@@ -1138,12 +1167,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			this.updateRecordsToElementsRelation();
 			let caType = this.caType.type;
 			let typeRev = this.caType.typeRev;
-			let followUpView = uiLayoutUtils.getViewWithoutDataSources(this.followUpView, true);
-			let reinspectionResultView = uiLayoutUtils.getViewWithoutDataSources(this.reinspectionResultView, true);
-			let effectivityView = uiLayoutUtils.getViewWithoutDataSources(this.effectivityView, true);
-			let d6PermanentCorrectiveView = uiLayoutUtils.getViewWithoutDataSources(this.d6PermanentCorrectiveView, true);
+			let followUpView = uiLayoutUtils.getViewWithoutDataSources(this.followUpView(), true);
+			let reinspectionResultView = uiLayoutUtils.getViewWithoutDataSources(this.reinspectionResultView(), true);
+			let effectivityView = uiLayoutUtils.getViewWithoutDataSources(this.effectivityView(), true);
+			let d6PermanentCorrectiveView = uiLayoutUtils.getViewWithoutDataSources(this.d6PermanentCorrectiveView(), true);
 			let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources((this.adminDrawerView()), true);
-			let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
+			let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView(), true);
 
 			let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 			let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1233,7 +1262,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	 validateRequiredFields () {
         this.warningMessage = '';
-        this.savedDataWarningMsgs = [];
+        this.savedDataWarningMsgs.set([]);
 
         return new Promise<boolean>((resolve, reject) => {
         if ( this.lookUpUIElementById().get("caFlwActionDue").isRequired && isNullOrEmpty( this.caRecord().caFlwActionDue ) ) {
@@ -1250,11 +1279,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         // now create warning message list for "M" (warning message) types that can be skipped by user
         if ( !this.userAcceptedClientWarnings() ) {
             if ( this.caType.reqFollowupComment == "M" && isNullOrEmpty( this.caRecord().followupText ) ) {
-                this.savedDataWarningMsgs.push( "followupText" );
+                this.savedDataWarningMsgs.update(msgs => [...msgs, "followupText"]);
             }
         }
 
-        if ( this.savedDataWarningMsgs.length > 0 ) {
+        if ( this.savedDataWarningMsgs().length > 0 ) {
              this.showNextWarningMessage();
              resolve(false);
         }
@@ -1263,17 +1292,17 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	 showNextWarningMessage () {
-        if ( this.savedDataWarningMsgs.length ) {
-            let key = this.savedDataWarningMsgs[0];
+        if ( this.savedDataWarningMsgs().length ) {
+            let key = this.savedDataWarningMsgs()[0];
             this.focusId.set(key);
             setTimeout(() => {
                 this.warningMessage = (key == "followupText") ? this.lang().YES_NO_VARIABLE_EMPTY : this.lang().YES_NO_VARIABLE;
                 this.warningMessage = this.warningMessage.replace( "%1%", this.lang()[this.lookUpUIElementById().get(key).displayLabelID] );
                this.tipSharedService.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response =>{
                 if ( response == this.enums.MESSAGE_DIALOG_BOX.YES ) {
-                    let index = this.savedDataWarningMsgs.indexOf( this.focusId() );
+                    let index = this.savedDataWarningMsgs().indexOf( this.focusId() );
                     if ( index > -1 ) {
-                        this.savedDataWarningMsgs.splice( index, 1 );
+                        this.savedDataWarningMsgs.update(msgs => msgs.filter((_, i) => i !== index));
                     }
                     this.showNextWarningMessage();
                 }
@@ -1293,9 +1322,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	clickWarningYes () {
-        let index = this.savedDataWarningMsgs.indexOf( this.focusId() );
+        let index = this.savedDataWarningMsgs().indexOf( this.focusId() );
         if ( index > -1 ) {
-            this.savedDataWarningMsgs.splice( index, 1 );
+            this.savedDataWarningMsgs.update(msgs => msgs.filter((_, i) => i !== index));
         }
 
        this.closeModal().then((result: void) => {
@@ -1341,16 +1370,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             let followMemoText = this.domain.getMemoText( followupMemoReqDto.followupMtsn );
 
             if ( followMemoText != null ) {
-                this.caRecord.set({ ...this.caRecord(), followupText: followMemoText });
+                this.caRecord.update(record => ({ ...record, followupText: followMemoText }));
             } else {
                 this.caFollowUpService.getMemoText( followupMemoReqDto )
                     .subscribe( data => {
-                        this.caRecord.set({ ...this.caRecord(), followupText: data.text });
+                        this.caRecord.update(record => ({ ...record, followupText: data.text }));
                         this.domain.setMemoText( followupMemoReqDto.mtsn, data.text );
                     } );
             }
         } else {
-            this.caRecord.set({ ...this.caRecord(), followupText: '' });
+            this.caRecord.update(record => ({ ...record, followupText: '' }));
         }
     }
 
@@ -1411,18 +1440,18 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
             responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
                 .then( result => {
-                    this.caRecord.set({ ...this.caRecord(), attachGrpFlw: result });
+                    this.caRecord.update(record => ({ ...record, attachGrpFlw: result }));
                     this.followupAttachSettings.attachmentGrp = result;
-                    this.caRecord.set({ ...this.caRecord(), isFollowupAttachmentRevised: 'T' });
+                    this.caRecord.update(record => ({ ...record, isFollowupAttachmentRevised: 'T' }));
                 } );
         }
 
         switch (appendOrReplace) {
             case "A":
-                this.caRecord.set({ ...this.caRecord(), followupText: ( this.caRecord().followupText  || '' ) + '\n' + ( this.standardTextModalValue || '' ) });
+                this.caRecord.update(record => ({ ...record, followupText: ( record.followupText  || '' ) + '\n' + ( this.standardTextModalValue || '' ) }));
                 break;
             case "R":
-                this.caRecord.set({ ...this.caRecord(), followupText: ( this.standardTextModalValue || '' ) });
+                this.caRecord.update(record => ({ ...record, followupText: ( this.standardTextModalValue || '' ) }));
                 break;
             default:
                 break;
@@ -1432,9 +1461,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     saveFollowupAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        this.caRecord.set({ ...this.caRecord(), attachGrpFlw: attachmentGrp });
+        this.caRecord.update(record => ({ ...record, attachGrpFlw: attachmentGrp }));
         this.followupAttachSettings.attachmentGrp = attachmentGrp;
-        this.caRecord.set({ ...this.caRecord(), isFollowupAttachmentRevised: 'T' });
+        this.caRecord.update(record => ({ ...record, isFollowupAttachmentRevised: 'T' }));
         this.dataModified();
     }
 
@@ -1451,7 +1480,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.standardTextAttachSettings.attachmentGrp = 0;
 		this.standardTextAttachTemplate = 0;
 
-        this.standardTextGridData = [];
+        this.standardTextGridData.set([]);
         let params: StandardTextListRequestDTO = {
             "standardText": {
                 "appliesToCaFollowup": 'T',
@@ -1469,7 +1498,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			if (data.message) {
 				this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
-				this.standardTextGridData = data.standardTextList;
+				this.standardTextGridData.set(data.standardTextList);
 			}
         });
 		showModal('#standardTextSelect');
@@ -1508,21 +1537,27 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.setIsStatusViewOnly(true);
 		//this.followupAttachSettings.isViewOnly = true;
 		this.standardTextAttachSettings.isViewOnly = true;
-		let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.followUpView(), this.reinspectionResultView(), this.effectivityView(), this.d6PermanentCorrectiveView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
     setResetVerified = async () => {
-        if ( this.caRecord().caFlwOk == 'F' || (this.caRecord().caFlwOk == 'T' && await this.isTaskPlansCompleted()) ) {
+        // Read current record (includes UI's mutations to the dataSource object)
+        const currentRecord = this.caRecord();
+        if ( currentRecord.caFlwOk == 'F' || (currentRecord.caFlwOk == 'T' && await this.isTaskPlansCompleted()) ) {
             let today = new Date();
-            this.caRecord.set({ ...this.caRecord(), caFlwDate: this.caRecord().caFlwOk === 'T' ? today : null });
-            this.caRecord.set({ ...this.caRecord(), caFlwWho: this.caRecord().caFlwOk === 'T' ? this.userData.loginId : null });
+            // Update signal with new object to trigger subscribers and set derived fields
+            this.caRecord.update(record => ({
+                ...record,
+                caFlwDate: currentRecord.caFlwOk === 'T' ? today : null,
+                caFlwWho: currentRecord.caFlwOk === 'T' ? this.userData.loginId : null
+            }));
             this.dataModified();
             setTimeout(() => {
                 this.changeDetectorRef.detectChanges();
             });
-        } else if ( this.caRecord().caFlwOk == 'T' ) {
-            this.caRecord.set({ ...this.caRecord(), caFlwOk: 'F' });
+        } else if ( currentRecord.caFlwOk == 'T' ) {
+            this.caRecord.update(record => ({ ...record, caFlwOk: 'F' }));
             this.warningMessage = this.lang().CAN_NOT_VERIFY_CA;
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             setTimeout(() => {
@@ -1567,23 +1602,32 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.navigate(['/app/correctiveaction/cataskplan'], params);
     }
 
-	setResetPca () {
-        let today = new Date();
-        this.caRecord.set({ ...this.caRecord(), datePcaVerified: this.caRecord().pcaEffectivityVerified === 'T' ? today : null });
-        this.caRecord.set({ ...this.caRecord(), pcaVerifiedBy: this.caRecord().pcaEffectivityVerified === 'T' ? this.userData.loginId : null });
-        this.dataModified();
+	setResetPca (event?: any) {
+        // Use setTimeout to ensure UI has finished updating the dataSource before we read it
+        setTimeout(() => {
+            const currentRecord = this.caRecord();
+            let today = new Date();
+            // Update signal with new object including the UI's changes and derived fields
+            this.caRecord.update(record => ({
+                ...record,
+                pcaEffectivityVerified: currentRecord.pcaEffectivityVerified, // Ensure UI change is captured
+                datePcaVerified: currentRecord.pcaEffectivityVerified === 'T' ? today : null,
+                pcaVerifiedBy: currentRecord.pcaEffectivityVerified === 'T' ? this.userData.loginId : null
+            }));
+            this.dataModified();
+        }, 0);
     }
 
     updateFollowupText (): void  {
-        this.caRecord.set({ ...this.caRecord(), isFollowupTextRevised: 'T' });
+        this.caRecord.update(record => ({ ...record, isFollowupTextRevised: 'T' }));
         this.dataModified();
     }
 
     resetMemoTextFlags (): void  {
-        this.caRecord.set({ ...this.caRecord(), isFollowupTextRevised: 'F' });
-        this.caRecord.set({ ...this.caRecord(), isEffectTextRevised: 'F' });
-        this.caRecord.set({ ...this.caRecord(), isFollowupAttachmentRevised: 'F' });
-        this.caRecord.set({ ...this.caRecord(), isEffectAttachmentRevised: 'F' });
+        this.caRecord.update(record => ({ ...record, isFollowupTextRevised: 'F' }));
+        this.caRecord.update(record => ({ ...record, isEffectTextRevised: 'F' }));
+        this.caRecord.update(record => ({ ...record, isFollowupAttachmentRevised: 'F' }));
+        this.caRecord.update(record => ({ ...record, isEffectAttachmentRevised: 'F' }));
     }
 
     isCaStatusInWflPrevStatus(caStatus): boolean {
@@ -1848,7 +1892,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     tipPopupOkClicked() {
         if(this.caData().caTypes.frcCmpltFlwPop == 'T' && this.caRecord().caStatus == 'WFL') {
-            this.caRecord.set({ ...this.caRecord(), popupCompleteFlw: 'T' });
+            this.caRecord.update(record => ({ ...record, popupCompleteFlw: 'T' }));
             this.saveDatatoDB();
         }
     }
