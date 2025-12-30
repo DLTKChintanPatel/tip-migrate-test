@@ -24,7 +24,7 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 })
 export class CaVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidListService: CaVoidListService;
-    domain = signal<CaVoidDomain>(null);
+    domain: CaVoidDomain;
     angularDataService: AngularDataService;
     gridInfo = signal<CodeMaintenanceGridInfo<TempEmptyModel>>({});
     codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
@@ -43,7 +43,7 @@ export class CaVoidList extends BaseComponentController implements OnInit, OnDes
         };
         this.gridInfo.set(gridInfoObj);
 
-        this.domain.set(caVoidDomain);
+        this.domain = caVoidDomain;
         this.angularDataService = angularDataService;
     }
 
@@ -55,7 +55,7 @@ export class CaVoidList extends BaseComponentController implements OnInit, OnDes
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         const listComponent = this.codeMaintenanceListComponent();
         if (listComponent) {
-            const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CaVoidDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
+            const updatedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CaVoidDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain,
                 listComponent.changeSelectedRow.bind(listComponent),
                 this.caVoidListService.getListGridColumns(this.lang()),
                 listComponent.navToTab.bind(listComponent));
