@@ -235,6 +235,11 @@
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
             </column>
         </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTIFI_TEMPLT_ASSIGNED" length="100">
+                <comment>Notification template to be used when task is assigned</comment>
+            </column>
+        </property>
         <property name="notifiTempltTaskCompleted" type="string">
             <column name="NOTIFI_TEMPLT_TASK_COMPLETED" length="100">
                 <comment>Notification template to be used when sending task completed</comment>

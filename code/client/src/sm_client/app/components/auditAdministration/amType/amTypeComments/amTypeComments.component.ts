@@ -31,7 +31,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     suppressSave: boolean;
-    hasSavedAttachmentBars: boolean;
     isScreenReadOnly: boolean;
     dataLoading: boolean;
 
@@ -42,7 +41,6 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         super("amTypeComments", domain, tipSharedService, amTypeService, navigationService, router);
 
         this.suppressSave = false;
-        this.hasSavedAttachmentBars = false;
     }
     
     ngOnInit(): void {
@@ -150,41 +148,5 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        let doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (!this.hasSavedAttachmentBars) {
-                    this.suppressSave = true;
-                    let goingToState = transitionInfo.goingToState;
-                    let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                        this.hasSavedAttachmentBars = true;
-                        this.navigate([goingToState], {goingToStateParams});
-                    });
-                    doLogout = false;
-                } else {
-                    this.suppressSave = false;
-                    this.hasSavedAttachmentBars = false;
-                }
-                
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 }

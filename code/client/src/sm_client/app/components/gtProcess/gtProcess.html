@@ -7,23 +7,23 @@
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().SEQUENCE_NUMBER}}">{{lang().SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow?.gtsn}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().SEQUENCE_NUMBER}}">{{lang().SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow()?.gtsn}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_NUMBER}}">{{lang().TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow?.toolNum}} : &nbsp; {{domain.gtSelectRow?.toolNumDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_NUMBER}}">{{lang().TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow()?.toolNum}} : &nbsp; {{domain.gtSelectRow()?.toolNumDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{lang().TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow?.gtype}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{lang().TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow()?.gtype}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow?.stockRoom}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow()?.stockRoom}}</div>
         <div class="pull-right">
             <button id='gtProcessButton1' type="button" class="btn btn-md btn-primary" attr.title="{{lang().INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{lang().INITIATE }}
             </button>
-            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{lang().REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && domain.gtData.gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && domain.gtData.gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            <button id='gtProcessButton2' class="btn btn-md btn-primary" attr.title="{{lang().REVERSE}}" [disabled]="!isReverseEnabled()" *ngIf="(domain.processChoice == 'C' && domain.gtData().gtPwadmin?.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && domain.gtData().gtPwadmin?.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
             {{ lang().REVERSE }}
             </button>
-            <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{lang().PREVIEW_CRITERIA}}" style="width: 140px;">{{lang().PREVIEW_CRITERIA}}</button>
+            <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited() || !canInitiate()" attr.title="{{lang().PREVIEW_CRITERIA}}" style="width: 140px;">{{lang().PREVIEW_CRITERIA}}</button>
             <button id='gtProcessButton4' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button id='gtProcessButton5' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='gtProcessButton5' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser()"><i class="fa fa-unlock fa-lg"></i></button>
             <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
                 [lang]="lang()"
                 [currentGridState]="domain.gridStateInfo"
@@ -31,11 +31,11 @@
                 [allowNext]="allowNextGT()"
                 (onNavigation)="navigateGtRecord($event)">
             </tip-nav-bar>
-            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
-                [hidden]="domain.gtSelectRow.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
-                [hidden]="domain.gtSelectRow.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser() || !domain.recordEdited() || (domain.gtSelectRow().businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow().status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser() || !domain.recordEdited() || (domain.gtSelectRow().businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow().status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow().toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 </div>
@@ -80,9 +80,9 @@
     </div>
     <router-outlet></router-outlet>
     <div class="white-bk">
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{domain.gtData.gtype}} : &nbsp; {{domain.gtType?.gtypeDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().TOOL_TYPE}}">{{domain.gtData().gtype}} : &nbsp; {{domain.gtType?.gtypeDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{domain.gtData.stockroom}}: &nbsp; {{domain.gtData.stockRoomDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STOCK_ROOM}}">{{domain.gtData().stockroom}}: &nbsp; {{domain.gtData().stockRoomDesc}}</div>
     </div>
 </div>
 
@@ -91,7 +91,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-center">{{initModalLabel}}</h4>
+                <h4 class="modal-title text-center">{{initModalLabel()}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -101,17 +101,17 @@
                                 <label attr.title="{{lang().ASSET_NUMBER}}">{{lang().ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input id='gtProcess1' type="text" class="form-control input-width" [(ngModel)]="assetNumber" readonly name="assetNumber" autocomplete="off"
+                                <input id='gtProcess1' type="text" class="form-control input-width" [ngModel]="assetNumber()" (ngModelChange)="updateAssetNumber($event)" readonly name="assetNumber" autocomplete="off"
                                 (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:0')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label attr.title="{{typeLabel}}">{{typeLabel}}</label>
+                                <label attr.title="{{typeLabel()}}">{{typeLabel()}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <select id='gtProcessDropdown1' name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType.name" class="form-control input-width">
-                                    <option *ngFor="let option of calibrationTypeList;trackBy: trackByFn;" [option.id]="option.id">{{option.name}}</option>
+                                <select id='gtProcessDropdown1' name="dynamicPrefixType" [ngModel]="dynamicPrefixType().id" (ngModelChange)="updateDynamicPrefixTypeId($event)" class="form-control input-width">
+                                    <option *ngFor="let option of calibrationTypeList(); trackBy: trackByFn;" [value]="option.id">{{option.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -120,7 +120,7 @@
                                 <label attr.title="{{lang().TEMPERATURE}}">{{lang().TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input id='gtProcess2' type="text" validate-number class="form-control input-width" [(ngModel)]="temperature" name="temperature"
+                                <input id='gtProcess2' type="text" validate-number class="form-control input-width" [ngModel]="temperature()" (ngModelChange)="updateTemperature($event)" name="temperature"
                                 (focus)="helpModalListener(lang().TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:1')">
                             </div>
                         </div>
@@ -129,7 +129,7 @@
                                 <label attr.title="{{lang().HUMIDITY}}">{{lang().HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input id='gtProcess3' type="text" validate-number class="form-control input-width" [(ngModel)]="humidity" name="humidity"
+                                <input id='gtProcess3' type="text" validate-number class="form-control input-width" [ngModel]="humidity()" (ngModelChange)="updateHumidity($event)" name="humidity"
                                 (focus)="helpModalListener(lang().HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:2')" >
                             </div>
                         </div>
@@ -162,7 +162,7 @@
                                 <label attr.title="{{lang().ASSET_NUMBER}}">{{lang().ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input id='gtProcess4' type="text" class="form-control input-width" [(ngModel)]="assetNumber" name="assetNumber" readonly name="none" autocomplete="off"
+                                <input id='gtProcess4' type="text" class="form-control input-width" [ngModel]="assetNumber()" (ngModelChange)="updateAssetNumber($event)" readonly name="assetNumber" autocomplete="off"
                                 (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:3')" >
                             </div>
                         </div>
@@ -171,7 +171,7 @@
                                 <label attr.title="{{lang().TEMPERATURE}}">{{lang().TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input id='gtProcess5' type="text" validate-number class="form-control input-width" [(ngModel)]="temperature" name="temperature"
+                                <input id='gtProcess5' type="text" validate-number class="form-control input-width" [ngModel]="temperature()" (ngModelChange)="updateTemperature($event)" name="temperature"
                                 (focus)="helpModalListener(lang().TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:4')" >
                             </div>
                         </div>
@@ -180,15 +180,15 @@
                                 <label attr.title="{{lang().DYNAMIC_PREFIX_TYPE}}">{{lang().HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input id='gtProcess6' type="text" validate-number class="form-control input-width" [(ngModel)]="humidity" name="humidity"
+                                <input id='gtProcess6' type="text" validate-number class="form-control input-width" [ngModel]="humidity()" (ngModelChange)="updateHumidity($event)" name="humidity"
                                 (focus)="helpModalListener(lang().HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:5')" >
                             </div>
                         </div>
                         <div>
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" attr.title="{{lang().PM_TYPE}}">{{lang().PM_TYPE}}</legend>
-                                <div class="col-sm-6"  *ngFor="let option of pmTypeList">
-                                    <input id='gtProcess7' type="checkbox" [(ngModel)]="option.selected" (ngModelChange)="changeSelectionForInitGird()" [disabled]="!option.available"/>{{option.name}}
+                                <div class="col-sm-6"  *ngFor="let option of pmTypeList(); let i = index; trackBy: trackByFn">
+                                    <input id='gtProcess7' type="checkbox" [ngModel]="option.selected" (ngModelChange)="updatePmTypeSelection(i, $event)" [disabled]="!option.available"/>{{option.name}}
                                     <span *ngIf="!option.available && !option.alreadyStarted" class="required">{{lang().UNAVAILABLE_LOWERCASE}}</span>
                                     <span *ngIf="option.alreadyStarted" class="required">{{lang().ALREADY_STARTED_LOWERCASE}}</span>
                                 </div>
@@ -206,8 +206,8 @@
                             <div class='col-xs-12'>
                             <tip-grid #procedureListGrid
                                 [gridContainer]="procedureCodeGridContainer"
-                                [gridConfig]="procedureListGridConfig"
-                                [results]="procedureCodeList"
+                                [gridConfig]="procedureListGridConfig()"
+                                [results]="procedureCodeList()"
                                 [stateGenericName]="procedureCodeGridGenericName"
                                 [lang]="lang()">
                             </tip-grid>
@@ -220,7 +220,7 @@
                 <button id='gtProcessButton18' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
                     <div class="fixed-length" style="width: 50px;">{{ lang().CANCEL }}</div>
                 </button>
-                <button id='gtProcessButton19' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="initOkClick()" [disabled]="!enableInitOk">
+                <button id='gtProcessButton19' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="initOkClick()" [disabled]="!enableInitOk()">
                     <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
@@ -243,8 +243,8 @@
                     <div class="col-md-12">
                         <tip-grid #gtPreviewCritGrid
                             [gridContainer]="gtPreviewCritGridContainer"
-                            [gridConfig]="gtPreviewCritGridConfig"
-                            [results]="domain.gtPreviewCriteria"
+                            [gridConfig]="gtPreviewCritGridConfig()"
+                            [results]="domain.gtPreviewCriteria()"
                             [stateGenericName]="gtPreviewCritGridGenericName"
                             [lang]="lang()">
                         </tip-grid>
@@ -284,7 +284,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess8' type="radio" [(ngModel)]="processReport.reportOption" 
+                                        <input id='gtProcess8' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="updateProcessReportProperty('reportOption', $event)"
                                             value="currentToolNumber" name="reportOption"
                                             (focus)="helpModalListener(lang().CURRENT_ASSET_NUMBER, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:6')"/>
                                             {{lang().PRINT_CURRENT_RECORD}}
@@ -294,7 +294,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess10' type="radio" [(ngModel)]="processReport.reportOption" 
+                                        <input id='gtProcess10' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="updateProcessReportProperty('reportOption', $event)"
                                             value="selectedToolNumbers" name="reportOption"
                                             (focus)="helpModalListener(lang().SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
                                             {{lang().SELECTED_ASSET_NUMBERS}}
@@ -304,7 +304,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess19' type="radio" [(ngModel)]="processReport.reportOption" 
+                                        <input id='gtProcess19' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="updateProcessReportProperty('reportOption', $event)"
                                             value="allToolNumbers" name="reportOption"
                                             (focus)="helpModalListener(lang().PRINT_All_ASSETS_IN_CURRENT_QUERY, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
                                             {{lang().PRINT_All_ASSETS_IN_CURRENT_QUERY}}
@@ -314,7 +314,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess20' type="radio" [(ngModel)]="processReport.reportOption" 
+                                        <input id='gtProcess20' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="updateProcessReportProperty('reportOption', $event)"
                                             value="listOfAllToolNumbers" name="reportOption"
                                             (focus)="helpModalListener(lang().PRINT_LIST_OF_All_RECORDS_IN_CURRENT_QUERY, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
                                             {{lang().PRINT_LIST_OF_All_ASSETS_IN_CURRENT_QUERY}}
@@ -330,8 +330,8 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
-                                            <input id='gtProcess11' type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria"
-                                                (ngModelChange)="includeInspectionCriteriaChanged()"
+                                            <input id='gtProcess11' type="checkbox" [ngModel]="processReport().includeInspectionCriteria"
+                                                (ngModelChange)="updateProcessReportProperty('includeInspectionCriteria', $event); includeInspectionCriteriaChanged()"
                                                 (focus)="helpModalListener(lang().INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:9')"/>
                                         </label>
                                     </div>
@@ -342,8 +342,9 @@
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
                                             <input id='gtProcess12' type="checkbox"
-                                                [(ngModel)]="processReport.includeDetailedMeasurement"
-                                                [disabled]="detailedMeasurementDisable"
+                                                [ngModel]="processReport().includeDetailedMeasurement"
+                                                (ngModelChange)="updateProcessReportProperty('includeDetailedMeasurement', $event)"
+                                                [disabled]="detailedMeasurementDisable()"
                                                 (focus)="helpModalListener(lang().INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:10')" />
                                         </label>
                                     </div>
@@ -356,9 +357,10 @@
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <label>
-                                                    <input id='gtProcess13' type="radio" [(ngModel)]="processReport.measurements"
+                                                    <input id='gtProcess13' type="radio" [ngModel]="processReport().measurements"
+                                                        (ngModelChange)="updateProcessReportProperty('measurements', $event)"
                                                         value="printWithCriteria" name="measurements"
-                                                        [disabled]="!processReport.includeDetailedMeasurement"
+                                                        [disabled]="!processReport().includeDetailedMeasurement"
                                                         (focus)="helpModalListener(lang().PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:11')" />
                                                     {{lang().PRINT_WITH_CRITERIA}}
                                                 </label>
@@ -367,9 +369,10 @@
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <label>
-                                                    <input id='gtProcess14' type="radio" [(ngModel)]="processReport.measurements"
+                                                    <input id='gtProcess14' type="radio" [ngModel]="processReport().measurements"
+                                                        (ngModelChange)="updateProcessReportProperty('measurements', $event)"
                                                         value="printAsCompletelist" name="measurements"
-                                                        [disabled]="!processReport.includeDetailedMeasurement"
+                                                        [disabled]="!processReport().includeDetailedMeasurement"
                                                         (focus)="helpModalListener(lang().PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:12')" />
                                                     {{lang().PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}
                                                 </label>
@@ -388,7 +391,8 @@
                                 <div class="pull-right">
                                     <label>{{lang().PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA}}
                                         <input id='gtProcess15' type="checkbox"
-                                            [(ngModel)]="processReport.printResGrpBoxBeforeInspectionCriteria"
+                                            [ngModel]="processReport().printResGrpBoxBeforeInspectionCriteria"
+                                            (ngModelChange)="updateProcessReportProperty('printResGrpBoxBeforeInspectionCriteria', $event)"
                                             (focus)="helpModalListener(lang().PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA, 'Print_Results_GB_Before', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:13')" />
                                         </label>
                                 </div>
@@ -399,7 +403,8 @@
                                 <div class="pull-right">
                                     <label>{{lang().PRINT_RELATED_ATTACHMENTS}}
                                         <input id='gtProcess16' type="checkbox"
-                                            [(ngModel)]="processReport.printRelatedAttachments"
+                                            [ngModel]="processReport().printRelatedAttachments"
+                                            (ngModelChange)="updateProcessReportProperty('printRelatedAttachments', $event)"
                                             (focus)="helpModalListener(lang().PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:14')" />
                                         </label>
                                 </div>
@@ -410,7 +415,8 @@
                                 <div class="pull-right">
                                     <label>{{lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
                                         <input id='gtProcess17' type="checkbox"
-                                            [(ngModel)]="processReport.includeImageOnHeader"
+                                            [ngModel]="processReport().includeImageOnHeader"
+                                            (ngModelChange)="updateProcessReportProperty('includeImageOnHeader', $event)"
                                             (focus)="helpModalListener(lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:15')" />
                                         </label>
                                 </div>
@@ -421,7 +427,8 @@
                                 <div class="pull-right">
                                     <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}
                                         <input id='gtProcess18' type="checkbox"
-                                            [(ngModel)]="processReport.showSqlQueryOnReport"
+                                            [ngModel]="processReport().showSqlQueryOnReport"
+                                            (ngModelChange)="updateProcessReportProperty('showSqlQueryOnReport', $event)"
                                             (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:16')"
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                         </label>

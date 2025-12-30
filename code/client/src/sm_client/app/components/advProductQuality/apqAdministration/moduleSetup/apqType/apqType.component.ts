@@ -126,12 +126,15 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     createNewApqType() {
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-        this.domain.isScreenReadOnly = false;
-        this.domain.currentSelectedRecord = this.getNewApqType();
-        this.navigate(['/app/apqtype/apqtypeactivation']);
+        this.navigate(['/app/apqtype/apqtypeactivation']).then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.saveDataDisable = false;
+                this.domain.isScreenReadOnly = false;
+                this.domain.currentSelectedRecord = this.getNewApqType();
+            }
+        });
     }
 
     openDeleteConfirmModal() {
