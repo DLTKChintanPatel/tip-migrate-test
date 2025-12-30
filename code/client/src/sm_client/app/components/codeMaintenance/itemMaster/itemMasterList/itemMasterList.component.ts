@@ -1,6 +1,6 @@
 'use strict';
 
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy, signal} from "@angular/core";
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, viewChild, effect, signal} from "@angular/core";
 import { Router } from '@angular/router';
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -76,8 +76,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartGroupFindFormComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     countryCode: string;
