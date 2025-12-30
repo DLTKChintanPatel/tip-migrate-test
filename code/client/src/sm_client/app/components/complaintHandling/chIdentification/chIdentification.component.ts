@@ -177,7 +177,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.chPwAdmin = this.domain.getPwadmin();
         this.traceBySerialGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER;
         this.traceBySerialGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME;
-        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        this.domain.stateToReturn = this.stateParams.stateToReturn ? this.stateParams.stateToReturn : this.domain.stateToReturn;
         this.continueWithoutSaving = false;
         this.isSerialRemoved = false;
         this.domain.isFromChUIConfig = false;
