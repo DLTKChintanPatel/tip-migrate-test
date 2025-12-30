@@ -83,6 +83,7 @@ export class TipAttachmentBarCoreComponent {
   // ✨ Signal outputs (backward compatible)
   saveAttachmentGrp = output<number>();
   updateViewingDoc = output<boolean>();
+  attachmentsChanged = output<ExtendedTipAttachment[]>();
 
   // ✨ Signal ViewChildren
   maintenanceComponent = viewChild<TipAttachmentBarMaintenanceComponent>(TipAttachmentBarMaintenanceComponent);
@@ -267,7 +268,8 @@ export class TipAttachmentBarCoreComponent {
       }));
     }
     this.attachments.set(attachments);
-    return attachments;
+      this.attachmentsChanged.emit(attachments);
+      return attachments;
   }
 
   setLoadedAttachmentCoreSettings(request: AttachmentRequestDTO) {
@@ -287,6 +289,8 @@ export class TipAttachmentBarCoreComponent {
     attachments.forEach(r => r.attachmentGrp = attachment.attachmentGrp);
     this.attachments.set(attachments);
     this.emitAttachmentGrp(attachment.attachmentGrp)
+    // ✨ Emit event to notify parent that attachments have changed (save)
+    this.attachmentsChanged.emit(this.attachments());
   }
 
   emitAttachmentGrp(grp: number) {
@@ -306,6 +310,8 @@ export class TipAttachmentBarCoreComponent {
     this.settings.update(s => ({ ...s, attachmentGrp }));
     this.loadedAttachmentCoreSettings.update(s => ({ ...s, attachmentGrp }));
     this.saveAttachmentGrp.emit(attachmentGrp);
+    // ✨ Emit event to notify parent that attachments have changed (delete)
+    this.attachmentsChanged.emit(this.attachments());
   }
 
   triggerUpdateViewingDoc(viewingDoc: boolean) {

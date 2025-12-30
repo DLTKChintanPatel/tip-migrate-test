@@ -1230,7 +1230,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             const settings = commentsAttachment.settings();
             this.updatecommentsAttachSettings = {
                 ...settings,
-                prevAttachGrp: this.previousAttachmentGrp,
+                prevAttachGrp: this.previousAttachmentGrp(),
                 attachmentGrp: this.chRecord.attachGrpAppr,
                 additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
                     null, "Approval Comments", this.chRecord.chsn)

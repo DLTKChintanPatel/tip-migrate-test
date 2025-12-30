@@ -121,8 +121,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     loggedInUserSkillLevels: string[];
     resultRemarksAttachSettings: TipAttachmentSettings;
     resultAttachSettings: TipAttachmentSettings;
-    gtToolCriteriaGridConfig: TipGridConfig<gtToolCriteriaDTO>;
-    gtToolCriteriagridCanEdit: boolean;
     gridInstance : dxDataGrid<any, any>;
     validatingSKillLevelValueSn: any;
     validatedCriteria: any;
@@ -1841,20 +1839,20 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     updateDmWhereUsedList(): void {
         const instructionSettings = this.instructionEditAttachmentBar.settings();
         const resultSettings = this.resultRemarksAttachmentBar.settings();
-        this.instructionAttachSettings = {
+        this.instructionAttachSettingsSignal.set({
             ...instructionSettings,
             prevAttachGrp: instructionSettings.attachmentGrp,
-            attachmentGrp: this.insertCriteriaObj.attachmentGroup,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-                null, "Inserted Criteria Instructions", this.domain.gtSelectRow.gtsn)
-        };
+            attachmentGrp: this.insertCriteriaObj().attachmentGroup,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+                null, "Inserted Criteria Instructions", this.domain.gtSelectRow().gtsn)
+        });
 
         this.resultAttachSettings = {
             ...resultSettings,
             prevAttachGrp: resultSettings.attachmentGrp,
             dmWhereUsedDTOList: []
         };
-        for (let savedRow of this.gtToolCriteriaGridData) {
+        for (let savedRow of this.gtToolCriteriaGridData()) {
             let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultAttachSettings.dmWhereUsedDTOList.push({
@@ -1872,7 +1870,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.resultAttachSettings, this.instructionAttachSettings],
+            [this.resultAttachSettings, this.instructionAttachSettingsSignal()],
             this.resultRemarksAttachmentBar.attachmentService,
             this.resultRemarksAttachmentBar.lang()
         );

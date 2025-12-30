@@ -181,6 +181,7 @@ export class TipAttachmentBarComponent {
     // ✨ Signal outputs (backward compatible)
     settingsChange = output<TipAttachmentSettings>();
     saveAttachmentGrp = output<TipAttachmentBarSaveAttachmentGrpEvent>();
+    attachmentsChanged = output<any[]>();
 
     // ✨ Signal ViewChild
     coreComponent = viewChild<TipAttachmentBarCoreComponent>(TipAttachmentBarCoreComponent);
@@ -222,6 +223,11 @@ export class TipAttachmentBarComponent {
           };
           this.settingsChange.emit(updatedSettings);
       }
+    }
+
+    // ✨ Propagate attachmentsChanged event from core to parent
+    onAttachmentsChanged(attachments: any[]) {
+      this.attachmentsChanged.emit(attachments);
     }
 
     static async saveAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {

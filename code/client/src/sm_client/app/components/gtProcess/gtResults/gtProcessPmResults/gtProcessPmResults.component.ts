@@ -1463,8 +1463,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.inspectorsRemarksSettings = {
             ...settings,
             prevAttachGrp: this.prevAttachGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-                null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn)
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+                null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn)
         };
 
         // Use new method with settings directly (avoids timing issues)

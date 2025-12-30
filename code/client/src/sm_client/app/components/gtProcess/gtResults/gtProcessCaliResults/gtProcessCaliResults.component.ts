@@ -1805,16 +1805,16 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     updateDmWhereUsedList(): void {
         const settings = this.inspectorRemarksAttachmentBarComponent.settings();
-        this.inspectorsRemarksSettings = {
+        this.inspectorsRemarksSettingsSignal.set({
             ...settings,
             prevAttachGrp: this.prevAttachGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
-                null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn)
-        };
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+                null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn)
+        });
 
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.inspectorsRemarksSettings],
+            [this.inspectorsRemarksSettingsSignal()],
             this.inspectorRemarksAttachmentBarComponent.attachmentService,
             this.inspectorRemarksAttachmentBarComponent.lang()
         );
