@@ -104,7 +104,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord.set(true);
-            this.navigate([this.urlNavigateToDetails()], {});
+            this.navigate([this.urlNavigateToDetails], {});
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_UPDATED', () => {
