@@ -193,6 +193,13 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
                                                          String loginId, List<String> allowedDmTypes) throws SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        return getDmDocumentList(businessUnit, supplier, siteCode, loginId, allowedDmTypes, businessUnits);
+    }
+
+    public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
+                                                         String loginId, List<String> allowedDmTypes, List<String> businessUnits) throws SQLException {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -228,7 +235,7 @@ public class DMDocumentDAO extends BaseDAO {
         if(siteCode != null && !siteCode.isEmpty()) {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
-        String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnit);
+        String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnits);
         sql.append(programAllowDenySql);
         sql.append( "UNION \n" );
         sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true, allowedDmTypes));
@@ -3023,8 +3030,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         Predicate programCodePredicate = null;
         if(!isNull(programCodeAccess) && "T".equals(activateAcByProgCode)) {
+            List<String> businessUnits = businessUnitDAO.getBusinessUnitList(businessUnit);
             Subquery<String> subquery = criteria.subquery(String.class);
-            programCodePredicate = programAccess.getProgramCodeRelation(builder, root, subquery, loginId, businessUnit, programCodeAccess);
+            programCodePredicate = programAccess.getProgramCodeRelation(builder, root, subquery, loginId, businessUnits, programCodeAccess);
             predicates.add(programCodePredicate);
         }
 
