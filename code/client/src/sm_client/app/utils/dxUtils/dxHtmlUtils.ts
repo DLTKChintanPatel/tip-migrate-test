@@ -237,6 +237,29 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
 
 
 /**
+ * Normalize a link's href attribute by adding https:// if no protocol is present
+ * @param link The anchor element to normalize
+ */
+function normalizeLinkHref(link: HTMLAnchorElement) {
+    const hrefValue = link.getAttribute('href')?.trim();
+
+    // Don't modify fragment identifiers, empty strings, or javascript: URLs
+    if (!hrefValue || hrefValue.startsWith('#') || hrefValue.startsWith('javascript:')) {
+        return;
+    }
+
+    if (!/^([a-z][a-z0-9+.-]*):/.test(hrefValue)) {
+        // No protocol found, add https://
+        link.setAttribute('href', 'https://' + hrefValue);
+    }
+}
+
+function normalizeAllLinks(editorContent: Element) {
+    const links = editorContent.querySelectorAll('a');
+    links.forEach(link => normalizeLinkHref(link as HTMLAnchorElement));
+}
+
+/**
  * Setup link navigation for HTML editor
  * @param editorContent The .ql-editor element
  * @param getReadOnlyState Function to check if editor is read-only
@@ -246,16 +269,54 @@ export function setupEditorLinkHandlers(editorContent: Element, getReadOnlyState
     // Uses event delegation for performance (one handler per editor, not per link)
     if (editorContent && !editorContent.hasAttribute('data-link-handler-attached')) {
         editorContent.setAttribute('data-link-handler-attached', 'true');
+
+        // Normalize all existing links on initialization
+        normalizeAllLinks(editorContent);
+
+        // Debounced normalization to avoid excessive calls during mouse movement
+        // Use proper type for timeout handle
+        let normalizeTimeout: ReturnType<typeof setTimeout> | null = null;
+        let isNormalizing = false;
+        const debouncedNormalize = () => {
+            // Skip if already normalizing to prevent race conditions
+            if (isNormalizing) return;
+
+            if (normalizeTimeout) {
+                clearTimeout(normalizeTimeout);
+            }
+            normalizeTimeout = setTimeout(() => {
+                isNormalizing = true;
+                normalizeAllLinks(editorContent);
+                isNormalizing = false;
+                normalizeTimeout = null;
+            }, 100);
+        };
+
+        // Normalize links when mouse enters the editor area
+        // This ensures newly inserted links are normalized before user clicks them
+        // Debounced to minimize performance impact
+        editorContent.addEventListener('mouseenter', debouncedNormalize, false);
+
         editorContent.addEventListener('click', (event: MouseEvent) => {
             const target = event.target as HTMLElement;
             const link = target.closest('a') as HTMLAnchorElement;
-            if (link && link.href) {
-                const isReadOnly = getReadOnlyState();
-                if (isReadOnly || event.ctrlKey || event.metaKey) {
-                    event.preventDefault();
-                    window.open(link.href, '_blank', 'noopener,noreferrer');
+            if (link) {
+                const hrefValue = link.getAttribute('href');
+
+                if (hrefValue) {
+                    const isReadOnly = getReadOnlyState();
+                    if (isReadOnly || event.ctrlKey || event.metaKey) {
+                        event.preventDefault();
+                        window.open(hrefValue, '_blank', 'noopener,noreferrer');
+                    }
                 }
             }
+        }, false);
+
+        // Normalize links when user right-clicks (before context menu opens)
+        // This ensures context menu "Open in new tab" works correctly
+        editorContent.addEventListener('contextmenu', () => {
+            normalizeAllLinks(editorContent);
         }, false);
     }
 }
