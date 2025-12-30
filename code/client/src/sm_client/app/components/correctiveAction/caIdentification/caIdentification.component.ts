@@ -4197,6 +4197,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		if (index > -1) {
             this.caLinkedDocumentGrid.results[index].modLinkSn = sequence;
+            this.caLinkedDocumentGrid.results[index].modLinkNum = sequence ? sequence.toString() : null;
 			this.updateLinkedDocumentModificationDetails(this.caLinkedDocumentGrid.results[index]);
         }
 	}
@@ -4768,7 +4769,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.canSaveCaLinkedDocument()) {
             if (this.validateMaster()) {
 				const allRowsValid = this.caLinkedDocumentGridData.every((data) => data.modLinkSn != null);
-				if (!(allRowsValid && this.caRecord.casn)) {
+				if (!allRowsValid) {
 					this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return;
 				}
