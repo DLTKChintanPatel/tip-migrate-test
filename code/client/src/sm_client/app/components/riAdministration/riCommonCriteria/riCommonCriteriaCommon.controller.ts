@@ -281,16 +281,42 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     updateDmWhereUsedList(): void {
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
-            this.domain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            // First update all attachment bars with prevAttachGrp
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
             });
-            this.domain.instructionAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
-            this.domain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                this.domain.selectedListRow.critCode, "Criteria Instructions", null);
-            this.domain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                    this.domain.selectedListRow.critCode,  "DM Template Toolbar", null);
-            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);    
+
+            // Then update specific bars with attachmentGrp and additionalDmWhereUsedData
+            const instructionIdx = this.domain.allAttachmentBarComponents.indexOf(this.domain.instructionAttachmentBar);
+            if (instructionIdx !== -1) {
+                this.domain.allAttachmentBarSettings[instructionIdx] = {
+                    ...this.domain.allAttachmentBarSettings[instructionIdx],
+                    attachmentGrp: this.domain.selectedListRow.attachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                        this.domain.selectedListRow.critCode, "Criteria Instructions", null)
+                };
+            }
+
+            const dmTemplateIdx = this.domain.allAttachmentBarComponents.indexOf(this.domain.dmTemplateAttachmentBar);
+            if (dmTemplateIdx !== -1) {
+                this.domain.allAttachmentBarSettings[dmTemplateIdx] = {
+                    ...this.domain.allAttachmentBarSettings[dmTemplateIdx],
+                    attachmentGrp: this.domain.selectedListRow.attachmentGrpTemplate,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                        this.domain.selectedListRow.critCode, "DM Template Toolbar", null)
+                };
+            }
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
         }
     }
 

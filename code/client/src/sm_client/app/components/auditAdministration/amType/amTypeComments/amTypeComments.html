@@ -20,8 +20,8 @@
                 <tip-attachment-bar
                     #commentsAttachment
                     [lang]="lang()"
-                    [(settings)]="commentsAttachSettings" 
-                    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)" 
+                    [(settings)]="domain.attachmentSettings"
+                    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
                     (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '46e99288f91eccaf3e03611abe382a17fec7101dfc4d2c5ca81d2fd873c7fc8a:1')">
                 </tip-attachment-bar>
             </div>

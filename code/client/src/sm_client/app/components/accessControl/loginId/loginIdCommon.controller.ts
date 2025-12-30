@@ -253,14 +253,14 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
-        this.domain.isCreatingNew = true;
-        this.domain.isEditMode = true;
-        this.domain.personnelIdLocked = false;
-        if(this.tipSharedService.stateInfoService.getCurrentState() == "/app/accesscontrol/loginid/loginiddetails")
-        {
-            this.triggerDisablePersonnelId();
-        }
+        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]).then(success => {
+            if (success) {
+                this.domain.isCreatingNew = true;
+                this.domain.isEditMode = true;
+                this.domain.personnelIdLocked = false;
+                this.triggerDisablePersonnelId();
+            }
+        });
     }
 
     createNewBusinessUnit() {
@@ -1078,11 +1078,23 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        this.domain.allAttachmentBarComponents.forEach((att, index) => {
+            const currentSettings = att.settings();
+            this.domain.allAttachmentSettings[index] = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
+            };
         });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
@@ -1138,15 +1150,6 @@ export class LoginIdCommonController extends BaseComponentController {
             }
         }
     }
-
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Uses NavigationService for proper path mapping
-     */
-    protected convertStateToRoute(stateName: string): string {
-        return this.navigationService.getRouteForState(stateName);
-    }
-
 }
 
 type modifyPasswordType = {

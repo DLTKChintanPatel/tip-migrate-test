@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
 <div class="btn-group">
-    <button id='tip-attachment-bar-camera.componentButton1_{{uniqueId}}' type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" (click)="captureImage()"
-        [disabled]="settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate"
-        [ngClass]="{'disabled': settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate, 'enabled': !settings.isViewOnly && isCameraAvailable && !settings.useDmTemplate}">
+    <button id='tip-attachment-bar-camera.componentButton1_{{uniqueId()}}' type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" (click)="captureImage()"
+        [disabled]="settings()?.isViewOnly || !isCameraAvailable || settings()?.useDmTemplate"
+        [ngClass]="{'disabled': settings()?.isViewOnly || !isCameraAvailable || settings()?.useDmTemplate, 'enabled': !settings()?.isViewOnly && isCameraAvailable && !settings()?.useDmTemplate}">
     </button>
 </div>
 
@@ -11,31 +11,31 @@
         <h4 class="modal-title">{{lang()?.CAPTURE_IMAGE_OR_VIDEO}}</h4>
     </div>
     <div class="modal-body">
-        <label [hidden]="state.useFallback">{{lang()?.PREVIEW}}</label>
-        <video [hidden]="state.useFallback" id="{{uniqueId}}previewVideo" width="320" height="240" autoplay></video>
-        <label [hidden]="!state.showImage && !state.showVideo">{{lang()?.CAPTURED}}</label>
-        <canvas id="{{uniqueId}}imageCanvas" width="320" height="240" [hidden]="!state.showImage"></canvas>
-        <video id="{{uniqueId}}recordVideo" width="320" height="240" autoplay controls [hidden]="!state.showVideo"></video>
-        <label>{{lang()?.FILENAME}}</label><input id='tip-attachment-bar-camera.component1' type="text" class="form-control " [(ngModel)]="modalInput"
+        <label [hidden]="state().useFallback">{{lang()?.PREVIEW}}</label>
+        <video [hidden]="state().useFallback" id="{{uniqueId()}}previewVideo" width="320" height="240" autoplay></video>
+        <label [hidden]="!state().showImage && !state().showVideo">{{lang()?.CAPTURED}}</label>
+        <canvas id="{{uniqueId()}}imageCanvas" width="320" height="240" [hidden]="!state().showImage"></canvas>
+        <video id="{{uniqueId()}}recordVideo" width="320" height="240" autoplay controls [hidden]="!state().showVideo"></video>
+        <label>{{lang()?.FILENAME}}</label><input id='tip-attachment-bar-camera.component1' type="text" class="form-control " [ngModel]="modalInput()" (ngModelChange)="modalInput.set($event)"
             name="none" autocomplete="off" />
-        <label [hidden]="state.useFallback">{{lang()?.SELECT_CAMERA}}</label><select id='tip-attachment-bar-camera.componentDropdown1' class="form-control"
-            [hidden]="state.useFallback" [(ngModel)]="selectedDevice" (change)="deviceChange()">
-            <option *ngFor="let device of devices" [value]="device" [selected]="device == selectedDevice">{{device.label}}</option>
+        <label [hidden]="state().useFallback">{{lang()?.SELECT_CAMERA}}</label><select id='tip-attachment-bar-camera.componentDropdown1' class="form-control"
+            [hidden]="state().useFallback" [ngModel]="selectedDevice()" (ngModelChange)="selectedDevice.set($event)" (change)="deviceChange()">
+            <option *ngFor="let device of devices()" [value]="device" [selected]="device == selectedDevice()">{{device.label}}</option>
         </select>
     </div>
     <div class="modal-footer">
-        <button id='tip-attachment-bar-camera.componentButton2_{{uniqueId}}' class="btn btn-primary" title="{{lang()?.RECORD_VIDEO}}" type="button"
-            [hidden]="state.recording" (click)="startRecord()"><i
+        <button id='tip-attachment-bar-camera.componentButton2_{{uniqueId()}}' class="btn btn-primary" title="{{lang()?.RECORD_VIDEO}}" type="button"
+            [hidden]="state().recording" (click)="startRecord()"><i
                 class="glyphicon glyphicon-record"></i></button>
-        <button id='tip-attachment-bar-camera.componentButton3_{{uniqueId}}' class="btn btn-primary" title="{{lang()?.STOP_RECORDING_VIDEO}}" type="button"
-            [hidden]="!state.recording" (click)="stopRecord()"><i
+        <button id='tip-attachment-bar-camera.componentButton3_{{uniqueId()}}' class="btn btn-primary" title="{{lang()?.STOP_RECORDING_VIDEO}}" type="button"
+            [hidden]="!state().recording" (click)="stopRecord()"><i
                 class="glyphicon glyphicon-stop"></i></button>
-        <button id='tip-attachment-bar-camera.componentButton4_{{uniqueId}}' class="btn btn-primary" title="{{lang()?.CAPTURE_IMAGE}}" type="button"
-            [hidden]="state.useFallback" (click)="imageCapture()"><i
+        <button id='tip-attachment-bar-camera.componentButton4_{{uniqueId()}}' class="btn btn-primary" title="{{lang()?.CAPTURE_IMAGE}}" type="button"
+            [hidden]="state().useFallback" (click)="imageCapture()"><i
                 class="glyphicon glyphicon-camera"></i></button>
-        <button id='tip-attachment-bar-camera.componentButton5_{{uniqueId}}' class="btn btn-primary" title="{{lang()?.OK}}" type="button"
-            [disabled]="!state.captured || !modalInput" (click)="okButtonClicked()">{{lang()?.OK}}</button>
-        <button id='tip-attachment-bar-camera.componentButton6_{{uniqueId}}' class="btn btn-primary" title="{{lang()?.CANCEL}}" type="button" (click)="cancelButtonClicked()">{{lang()?.CANCEL}}</button>
+        <button id='tip-attachment-bar-camera.componentButton5_{{uniqueId()}}' class="btn btn-primary" title="{{lang()?.OK}}" type="button"
+            [disabled]="!state().captured || !modalInput()" (click)="okButtonClicked()">{{lang()?.OK}}</button>
+        <button id='tip-attachment-bar-camera.componentButton6_{{uniqueId()}}' class="btn btn-primary" title="{{lang()?.CANCEL}}" type="button" (click)="cancelButtonClicked()">{{lang()?.CANCEL}}</button>
     </div>
 </ng-template>
 <!-- <div #cameraModal class="modal camera-modal overflow-scroll" role="dialog" data-backdrop="static">

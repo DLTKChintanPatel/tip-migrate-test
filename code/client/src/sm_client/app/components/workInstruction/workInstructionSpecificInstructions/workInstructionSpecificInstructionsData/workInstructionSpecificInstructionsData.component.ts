@@ -2084,17 +2084,37 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.visibleAttachmentBar, this.specificAttachmentBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.planNumber = this.domain.workInstructions.specificInstructionsHeader?.planNumber;
-            att.settings.planRevision = this.domain.workInstructions.specificInstructionsHeader?.planRevision;
-            att.settings.operationCode = this.domain.workInstructions.specificInstructionsHeader?.operationCode;
-        });
-        this.visibleAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable;
-        this.specificAttachmentBar.settings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp;
-        this.specificAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
-            null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Update visible attachment settings
+        const visibleSettings = this.visibleAttachmentBar.settings();
+        this.visibleAttachSettings = {
+            ...visibleSettings,
+            prevAttachGrp: visibleSettings.attachmentGrp,
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable,
+            planNumber: this.domain.workInstructions.specificInstructionsHeader?.planNumber,
+            planRevision: this.domain.workInstructions.specificInstructionsHeader?.planRevision,
+            operationCode: this.domain.workInstructions.specificInstructionsHeader?.operationCode
+        };
+
+        // Update specific attachment settings
+        const specificSettings = this.specificAttachmentBar.settings();
+        this.specificAttachSettings = {
+            ...specificSettings,
+            prevAttachGrp: specificSettings.attachmentGrp,
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp,
+            planNumber: this.domain.workInstructions.specificInstructionsHeader?.planNumber,
+            planRevision: this.domain.workInstructions.specificInstructionsHeader?.planRevision,
+            operationCode: this.domain.workInstructions.specificInstructionsHeader?.operationCode,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
+                null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.visibleAttachSettings, this.specificAttachSettings],
+            dmAttachmentBarComponents[0].attachmentService,
+            dmAttachmentBarComponents[0].lang()
+        );
     }
 
     checkForDuplicateCustomElement(elementId) {

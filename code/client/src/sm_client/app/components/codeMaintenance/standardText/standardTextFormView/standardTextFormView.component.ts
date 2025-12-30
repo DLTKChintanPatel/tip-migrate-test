@@ -47,7 +47,9 @@ export class StandardTextFormView extends StandardTextCommonController implement
     readOnly: boolean;
     memoLoading: boolean = false;
     dmTemplateToolbarSettings: TipAttachmentSettings
-    attachmentBarSettings: TipAttachmentSettings; 
+    attachmentBarSettings: TipAttachmentSettings;
+    toolbarAttachSettings: TipAttachmentSettings;
+    attachSettings: TipAttachmentSettings;
     standardTextComments: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -257,10 +259,25 @@ export class StandardTextFormView extends StandardTextCommonController implement
     }
 
     updateDmWhereUsedList(): void {
-        this.dmTemplateToolbar.settings.prevAttachGrp = this.dmTemplateToolbar.settings.attachmentGrp;
-        this.dmTemplateToolbar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
-        this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
-        this.attachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateToolbar, this.attachmentBar]);
+        const templateSettings = this.dmTemplateToolbar.settings();
+        this.toolbarAttachSettings = {
+            ...templateSettings,
+            prevAttachGrp: templateSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrpTemplate
+        };
+
+        const attachSettings = this.attachmentBar.settings();
+        this.attachSettings = {
+            ...attachSettings,
+            prevAttachGrp: attachSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.toolbarAttachSettings, this.attachSettings],
+            this.dmTemplateToolbar.attachmentService,
+            this.dmTemplateToolbar.lang()
+        );
     }
 }

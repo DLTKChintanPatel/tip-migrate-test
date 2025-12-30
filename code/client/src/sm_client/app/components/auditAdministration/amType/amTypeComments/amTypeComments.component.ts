@@ -31,11 +31,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     suppressSave: boolean;
-    hasSavedAttachmentBars: boolean;
     isScreenReadOnly: boolean;
     dataLoading: boolean;
-    
-    commentsAttachSettings: TipAttachmentSettings;
+
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
@@ -43,7 +41,6 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         super("amTypeComments", domain, tipSharedService, amTypeService, navigationService, router);
 
         this.suppressSave = false;
-        this.hasSavedAttachmentBars = false;
     }
     
     ngOnInit(): void {
@@ -75,30 +72,22 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     }
 
     initAttachmentBars () {
-        this.commentsAttachSettings = {
+        let user = this.getUser();
+        let userData = user.getUserData();
+
+        this.domain.attachmentSettings = {
             "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "AM",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
+            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
+            "maxAttachmentSize":   userData.setupObj.maxAttachmentSize,
+            "allowProprietary":    (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
+            "canShowProprietary":  (userData.businessUnitObj.proprietaryAttachments == "T"),
+            "businessUnit":        userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
 
-        this.setupAttachBars(this.commentsAttachSettings);
         this.domain.allAttachmentBarComponents = [ this.commentsAttachmentComponent ];
-    }
-
-    setupAttachBars(settings: TipAttachmentSettings) {
-        let user = this.getUser();
-        let userData = user.getUserData();
-        settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
-        settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
-        settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
-        settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
-        settings.businessUnit = userData.businessUnit;
     }
 
     commentAttachmentSaveEvent(attachmentGrp) {
@@ -115,8 +104,11 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     }
     
     loadCommentsMemoText () {
-        this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        this.commentsAttachSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit;
+        this.domain.attachmentSettings = {
+            ...this.domain.attachmentSettings,
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        };
         let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "AM",
             "rStatus":      "A",
@@ -156,41 +148,5 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        let doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (!this.hasSavedAttachmentBars) {
-                    this.suppressSave = true;
-                    let goingToState = transitionInfo.goingToState;
-                    let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                        this.hasSavedAttachmentBars = true;
-                        this.navigate([goingToState], {goingToStateParams});
-                    });
-                    doLogout = false;
-                } else {
-                    this.suppressSave = false;
-                    this.hasSavedAttachmentBars = false;
-                }
-                
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 }

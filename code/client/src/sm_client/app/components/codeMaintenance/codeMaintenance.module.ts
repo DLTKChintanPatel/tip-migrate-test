@@ -12,7 +12,6 @@ import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
 import { FracasModule } from "./fracas/fracas.module";
-import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
@@ -62,7 +61,6 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
-import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
@@ -89,7 +87,6 @@ import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
 import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
-import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
@@ -146,7 +143,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         FactoryCodeModule,
         FracasModule,
         WarehouseModule,
-        BinLocationModule,
         ProductGroupModule,
         WorkCenterModule,
         DefectLocationModule,
@@ -197,7 +193,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         TmRoomSetupModule,
         TmTrainingTypeModule,
         ChangeDispositionModule,
-        AssetCategoryModule,
         AssetClassificationModule,
         FederalSupplyCodeModule,
         IntervalTypeModule,
@@ -223,7 +218,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         SupplierStatusModule,
         KeyWordModule,
         AssetStatusModule,
-        ApqVoidModule,
         FmeVoidModule,
         AllocationStatusModule,
         InventoryStatusModule,

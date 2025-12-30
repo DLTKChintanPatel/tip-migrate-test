@@ -1,5 +1,4 @@
-'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, computed } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetCategoryListService } from './assetCategoryList.service';
 import {AssetCategoryDomain, AssetCategoryDomainEventTypes} from '../assetCategory.domain';
@@ -18,39 +17,43 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     standalone: true,
     imports: [
         GenericCodeMaintenanceListComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetCategoryListService: AssetCategoryListService;
-    domain: AssetCategoryDomain;
-    angularDataService: AngularDataService;
-    gridInfo: CodeMaintenanceGridInfo<GtCategoryResponseDTO> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy {
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
-    constructor(assetCategoryListService: AssetCategoryListService, angularDataService: AngularDataService,
-        assetCategoryDomain: AssetCategoryDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("assetCategoryList", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
+    gridInfo = computed<CodeMaintenanceGridInfo<GtCategoryResponseDTO>>(() => {
+        const baseGridConfig = {
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.ASSET_CATEGORY_LIST_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.ASSET_CATEGORY_LIST_GENERIC_NAME
+        };
 
-        this.assetCategoryListService = assetCategoryListService;
+        const listComp = this.codeMaintenanceListComponent();
+        const dataGrid = this.domain.dataGrid();
 
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CATEGORY_LIST_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CATEGORY_LIST_GENERIC_NAME;
+        if (!listComp || !dataGrid) {
+            return baseGridConfig;
+        }
 
-        this.domain = assetCategoryDomain;
-        this.angularDataService = angularDataService;
+        return GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCategoryResponseDTO, AssetCategoryDomainEventTypes>(
+            baseGridConfig,
+            this.angularDataService,
+            this.domain,
+            listComp.changeSelectedRow.bind(listComp),
+            this.assetCategoryListService.getListGridColumns(this.lang()),
+            listComp.navToTab.bind(listComp)
+        );
+    });
+
+    constructor(readonly assetCategoryListService: AssetCategoryListService, readonly angularDataService: AngularDataService,
+        readonly domain: AssetCategoryDomain,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, router: Router) {
+        super("assetCategoryList", angularDataService, navigationService, domain, tipSharedService, router);
     }
-    
+
     ngOnInit(): void {
         super.onInit();
-    }
-    
-    ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCategoryResponseDTO, AssetCategoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.assetCategoryListService.getListGridColumns(this.lang()), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {

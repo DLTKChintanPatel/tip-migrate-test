@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,9 +22,9 @@ import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
+import { TipQaUiSignalComponent } from '../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 
 @Component({
@@ -34,20 +34,24 @@ import { isNullOrUndefined } from '../../../utils/objectUtils';
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipZoomMemoFormComponent
-    ],  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     gtProcessIdentService: GtProcessIdentService;
     domain: GtProcessDomain;
     angularDataService: AngularDataService;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    sro: boolean;
-    commentAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
-    criticalView: TipQaUiElement[] = [];
-    commentsView: TipQaUiElement[] = [];
-    zoomElement: TipQaUiElement;
+
+    // Signal properties
+    sro = signal<boolean>(true);
+    commentAttachSettings = signal<TipAttachmentSettings>(null);
+    criticalView = signal<TipQaUiElement[]>([]);
+    commentsView = signal<TipQaUiElement[]>([]);
+    zoomElement = signal<TipQaUiElement | undefined>(undefined);
 
     constructor(gtProcessIdentService: GtProcessIdentService, gtProcessDomain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, gtProcessService: GtProcessService, public notificationService: NotificationService, protected router: Router) {
         super("gtProcessIdent", angularDataService, navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
@@ -74,12 +78,12 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             $log.info('GT_PROCESS_CHANGED event received - updating UI');
             // Data loading is now handled by common controller, just update UI
-            if (self.criticalView && self.criticalView.length > 0) {
+            if (self.criticalView() && self.criticalView().length > 0) {
                 // Update dataSource references to point to the new gtProcessIdent object
-                self.criticalView.forEach(element => {
+                self.criticalView().forEach(element => {
                     element.dataSource = self.domain.gtProcessIdent;
                 });
-                self.commentsView.forEach(element => {
+                self.commentsView().forEach(element => {
                     element.dataSource = self.domain.gtProcessIdent;
                 });
                 // Update views with the loaded data
@@ -87,7 +91,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             }
         } );
 
-        this.sro = true;
+        this.sro.set(true);
 
         // Initialize gtProcessIdent to prevent undefined errors
         if(isNullOrUndefined(this.domain.gtProcessIdent)){
@@ -97,8 +101,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         // Data loading is now handled by the main container component
         // Just update the views if we have data
-        if (this.domain.gtSelectRow) {
-            if (this.criticalView && this.criticalView.length > 0) {
+        if (this.domain.gtSelectRow()) {
+            if (this.criticalView() && this.criticalView().length > 0) {
                 this.updateViews(this);
             }
         }
@@ -124,7 +128,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     initAttachmentBars () {
-        this.commentAttachSettings = {
+        this.commentAttachSettings.set({
             "isViewOnly":          true,
             "moduleType":          "GT",
             "canInsertAttachment": true,
@@ -134,12 +138,12 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
-        this.setupAttachBars( this.commentAttachSettings );
+        });
+        this.setupAttachBars( this.commentAttachSettings() );
     }
 
     defaultUiFields() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "gtsn",
                 "elementType":             "input",
@@ -357,7 +361,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "elementType":             "number",
                 "displayLabelID":          "TEMPERATURE",
                 "isVisible":               true,
-                "isReadOnly":              this.sro || this.domain.viewOnlyUser,
+                "isReadOnly":              this.sro() || this.domain.viewOnlyUser(),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.gtProcessIdent,
@@ -375,7 +379,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "elementType":             "number",
                 "displayLabelID":          "HUMIDITY",
                 "isVisible":               true,
-                "isReadOnly":              this.sro || this.domain.viewOnlyUser,
+                "isReadOnly":              this.sro() || this.domain.viewOnlyUser(),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.gtProcessIdent,
@@ -439,9 +443,9 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PRIORITY"
             }
-    ];
+        ]);
 
-        this.commentsView = [
+        this.commentsView.set([
             {
                 "id":                      "commentText",
                 "elementType":             "attachmentbarWithTextarea",
@@ -452,7 +456,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "width":                   "col-xs-6 col-sm-6 col-md-6",
                 "dataSource":          this.domain.gtProcessIdent,
                 "bindValue":               "commentText",
-                "attachmentSettings":  this.commentAttachSettings,
+                "attachmentSettings":  this.commentAttachSettings(),
                 //"attachmentSaveEvent": this.saveCommentAttachments.bind(this),
                 // "ngChangeEvent":       this.updateCommentText.bind(this),
                 "drawRedBorder":           false,
@@ -464,20 +468,20 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
-        ];
+        ]);
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
-        this.zoomElement = element;
+        this.zoomElement.set(element);
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
     loadCommentData() {
-        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
+        if ( this.domain.gtProcessIdent && this.domain.gtSelectRow() && this.domain.gtSelectRow().gtMasterMtsn > 0 && this.domain.gtSelectRow().gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
-                "mtsn":         this.domain.gtSelectRow.gtMasterMtsn,
+                "mtsn":         this.domain.gtSelectRow().gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -505,7 +509,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     updateIdenti() {
-        this.domain.recordEdited = true;
+        this.domain.recordEdited.set(true);
         //Lock the record
         if (this.domain.gtProcessIdent.gtsn && this.domain.lockedSn != this.domain.gtProcessIdent.gtsn) {
             super.lockRecord(this.domain.gtProcessIdent.gtsn);
@@ -519,15 +523,18 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     updateViews(self) {
         $log.info('updateViews');
         self.dataLoading = true;
-        this.domain.recordEdited = false;
+        this.domain.recordEdited.set(false);
         self.formatDate(self);
         self.loadCommentData();
         self.domain.gtProcessOrig = lodash.cloneDeep(self.domain.gtProcessIdent);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.commentsView);
-        let combinedArrayOfAllSection = [ self.criticalView, self.commentsView ];
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView());
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.commentsView());
+        let combinedArrayOfAllSection = [ self.criticalView(), self.commentsView() ];
         self.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
+        self.commentAttachSettings.update(settings => {
+            settings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
+            return settings;
+        });
         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         this.domain.allAttachmentBar = this.getAllAttachmentBar();
         $("#commentText").attr('contenteditable', 'false');
@@ -537,7 +544,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         }, 250);
 
         if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
-            if (!this.sro) {
+            if (!this.sro()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.gtProcessIdent.gtsn).then( data => {
                     if (!this.objectIsEmpty(data)) {
@@ -567,8 +574,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.commentsView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.commentsView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -611,7 +618,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     setScreenViewOnly() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.commentsView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.commentsView() ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 }
