@@ -45,6 +45,7 @@ import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -349,6 +350,11 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public CaCustomData getAlreadyCaSavedDataForElement(long elementId, long casn, String caLetter, String screenName, String businessUnit) {
+        // Bug 2532902: ALWAYS require and filter by CA_LETTER to prevent data mixing between letters
+        if(isNullorEmpty(caLetter)) {
+            throw new IllegalArgumentException("Bug 2532902: CA_LETTER is required for getAlreadyCaSavedDataForElement to prevent data mixing between letters A, B, C");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaCustomData> criteria = builder.createQuery(CaCustomData.class);
@@ -360,9 +366,7 @@ public class CustomElementDAO extends BaseDAO {
         subPredicates.add(builder.equal(subRoot.get("casn"), casn));
         subPredicates.add(builder.or(builder.equal(subRoot.get("screenName"), screenName),
                 builder.equal(subRoot.get("screenName"), "popup")));
-        if(!isNullorEmpty(caLetter)) {
-            subPredicates.add(builder.equal(subRoot.get("caLetter"), caLetter));
-        }
+        subPredicates.add(builder.equal(subRoot.get("caLetter"), caLetter));
         subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
@@ -371,9 +375,7 @@ public class CustomElementDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("elementId"), elementId));
         predicates.add(builder.equal(root.get("casn"), casn));
         predicates.add(builder.or(builder.equal(root.get("screenName"), screenName), builder.equal(root.get("screenName"), "popup")));
-        if(!isNullorEmpty(caLetter)) {
-            predicates.add(builder.equal(root.get("caLetter"), caLetter));
-        }
+        predicates.add(builder.equal(root.get("caLetter"), caLetter));
         predicates.add(builder.equal(root.get("revision"), subquery));
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         criteria.select(root)
@@ -793,36 +795,35 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<CaCustomData> getCaCustomElementsData(long caSn, String caLetter, String screenName, List<Long> elementIdList, String businessUnit) {
+        // Bug 2532902: ALWAYS require and filter by CA_LETTER to prevent data mixing between letters
+        if(isNullorEmpty(caLetter)) {
+            throw new IllegalArgumentException("Bug 2532902: CA_LETTER is required for getCaCustomElementsData to prevent data mixing between letters A, B, C");
+        }
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM CA_CUSTOM_DATA A\n" +
                         "LEFT JOIN CA_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.CASN        = B.CASN\n" );
-        if(!isNullorEmpty(caLetter)) {
-            sql.append("AND A.CA_LETTER   = B.CA_LETTER\n ");
-        }
-        sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                        "AND A.CASN        = B.CASN\n" +
+                        "AND A.CA_LETTER   = B.CA_LETTER\n" +
+                        "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
                         "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                         "AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.CASN = :caSn \n" +
+                        "AND A.CA_LETTER = :caLetter \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n" +
                         "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
-        if(!isNullorEmpty(caLetter)) {
-            sql.append(" AND A.CA_LETTER = :caLetter \n ");
-        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(CaCustomData.class);
         query.setParameter("caSn", caSn);
+        query.setParameter("caLetter", caLetter);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
-        if(!isNullorEmpty(caLetter)) {
-            query.setParameter("caLetter", caLetter);
-        }
         query.setParameterList("elementIdList", elementIdList);
         List<CaCustomData> result = query.list();
         return result;
@@ -2826,5 +2827,31 @@ public class CustomElementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsPk", gUiElementsPk));
         return querySingle(session, GUiElements.class, conditions);
+    }
+
+    /**
+     * Bug 2532902: Delete CA Custom Data by CASN and CA letter
+     * This method deletes all CA custom element data for a specific letter
+     * Used when a CA letter is deleted to prevent data orphaning
+     *
+     * @param casn The CA serial number
+     * @param caLetter The CA letter identifier (e.g., "A", "B", "C")
+     * @param businessUnit The business unit
+     * @return Number of records deleted
+     */
+    public int deleteCaCustomDataBySnAndLetter(long casn, String caLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String hql = "DELETE FROM CaCustomData " +
+                     "WHERE casn = :casn " +
+                     "AND caLetter = :caLetter " +
+                     "AND businessUnit = :businessUnit";
+
+        Query query = session.createQuery(hql);
+        query.setParameter("casn", casn);
+        query.setParameter("caLetter", caLetter);
+        query.setParameter("businessUnit", businessUnit);
+
+        int deletedCount = query.executeUpdate();
+        return deletedCount;
     }
 }
