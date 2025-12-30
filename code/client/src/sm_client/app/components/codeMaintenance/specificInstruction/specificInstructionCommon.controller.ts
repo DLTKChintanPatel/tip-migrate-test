@@ -218,7 +218,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     getOperationStepsGridConfig() {
         var self = this;
-        let gridConfig = GridComponent.getGridDefaultConfig(this.operationStepsGridContainer()); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.operationStepsGridContainer); //Load default config from Grid Component
         //When user reload the page then lang is null that's why we are passing empty object to prevent exception
         gridConfig.columns = this.getSplitScreenOpStepsGridColums(this.lang());
         gridConfig.columnAutoWidth = true;

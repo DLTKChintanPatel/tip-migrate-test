@@ -38,6 +38,7 @@ import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/re
 import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 import { DomainInterface } from '../interfaces/domain.interface';
 import { linkedSignal } from '@angular/core';
+import { TipQaUiElement, TipQaUiElementId } from './tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -2299,6 +2300,19 @@ class BaseComponentController {
      */
     protected convertStateToRoute(stateName: string): string {
         return this.navigationService.getRouteForState(stateName);
+    }
+
+    /**
+     * TrackBy function for ngFor loops with TipQaUiElement arrays.
+     * Improves performance by tracking elements by their unique ID instead of object reference.
+     * Falls back to elementId if id is not available, and finally to index if neither exists.
+     *
+     * @param index The index of the element in the array
+     * @param element The TipQaUiElement to track
+     * @returns A unique identifier for the element (id, elementId, or index)
+     */
+    trackByElementId(index: number, element: TipQaUiElement): TipQaUiElementId {
+        return element.id ?? element.elementId ?? index;
     }
 }
 
