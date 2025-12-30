@@ -58,7 +58,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;
     angularDataService: AngularDataService;
-    domain = signal<CaTaskPlanTemplateDomain>(null);
+    domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     relationDataEdited = signal<boolean>(false);
@@ -97,7 +97,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         super("caTaskPlanTemplateFormView", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
 
         this.caTaskPlanTemplateFormViewService = caTaskPlanTemplateFormViewService;
-        this.domain.set(caTaskPlanTemplateDomain);
+        this.domain = caTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited.set(false);
@@ -143,8 +143,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain() as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.recordChanged(this.domain().getCurrentSelectedRecord());
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.recordChanged(this.domain.getCurrentSelectedRecord());
             this.fetchCaTaskPlanTemplateLowerDataFromDb()
                 .then(() => {
                     this.setGridDataSource();
@@ -154,8 +154,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 });
         });
 
-        this.subscribeToEventQueueService(this.domain() as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.recordChanged(this.domain().getNewRecord(this.userData));
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.recordChanged(this.domain.getNewRecord(this.userData));
             this.currentCaTaskPlanTemplateRelationGridData.set([]);
             this.caTaskPlanTemplateRelationGridData.set([]);
             this.gridDataSource().refreshMapSource();
@@ -165,14 +165,14 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             this.cdr.markForCheck();
         });
 
-        this.subscribeToEventQueueService(this.domain() as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            this.recordChanged(this.domain().getCurrentSelectedRecord());
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+            this.recordChanged(this.domain.getCurrentSelectedRecord());
             this.refreshCaTaskPlanTemplateGrid();
             this.setMemoAndAttachment();
             this.cdr.markForCheck();
         });
 
-        this.subscribeToEventQueueService(this.domain() as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             this.saveData();
         });
         this.getAttachmentSettings();
@@ -227,7 +227,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.memoLoading.set(true);
         this.caCodeAttachmentSettings.set({
             ...this.caCodeAttachmentSettings(),
-            isViewOnly: this.readOnly() || this.domain().isRecordEdited() || (this.selectedRelation() == null) || (this.selectedRelation() == undefined),
+            isViewOnly: this.readOnly() || this.domain.isRecordEdited() || (this.selectedRelation() == null) || (this.selectedRelation() == undefined),
             businessUnit: lodash.get(this.selectedRelation(), 'businessUnit', ''),
             attachmentGrp: lodash.get(this.selectedRelation(), 'attachGrpTaskPlan', 0)
         });
@@ -241,7 +241,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     getAttachmentSettings() {
         this.caCodeAttachmentSettings.set({
-            isViewOnly:          this.readOnly() || this.domain().isRecordEdited(),
+            isViewOnly:          this.readOnly() || this.domain.isRecordEdited(),
             moduleType:          "G",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
@@ -330,7 +330,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.readOnly() || this.domain().isRecordEdited()) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.readOnly() || this.domain.isRecordEdited()) {
                 this.disabledDeleteRelationBtn.set(true);
                 e.component.columnOption("correctCode", "allowEditing", false);
                 e.component.columnOption("taskSequence", "allowEditing", false);
@@ -372,7 +372,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.dataGrid().getGridInstance().refresh();
             };
         };
-        gridConfig.stateStoring = this.caTaskPlanTemplateLowerGridHelper.initGridStateStoring(this.domain().lowerGridSettings);
+        gridConfig.stateStoring = this.caTaskPlanTemplateLowerGridHelper.initGridStateStoring(this.domain.lowerGridSettings);
         gridConfig.toolbar = this.caTaskPlanTemplateLowerGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -381,7 +381,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.codeMaintenanceFormViewComponent()?.valueChanged();
         this.caCodeAttachmentSettings.set({
             ...this.caCodeAttachmentSettings(),
-            isViewOnly: this.readOnly() || this.domain().isRecordEdited()
+            isViewOnly: this.readOnly() || this.domain.isRecordEdited()
         });
     }
 
@@ -402,7 +402,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.relationDataEdited.set(true);
         this.relationNewRecord.set(true);
         let params: CaTaskPlanTemplateLowerDTO = {
-            "templateUlsn":             this.domain().currentSelectedRecord.templateUlsn,
+            "templateUlsn":             this.domain.currentSelectedRecord.templateUlsn,
             "businessUnit":             this.userData.businessUnit,
             "caTaskPlanTemplateLowPk":  0,
             "taskSequence":             this.findNextSequenceNumber(),
@@ -433,7 +433,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     deleteRelation() {
         let params: CaTaskPlanCaCodeTemplateDeleteRequestDTO = {
             "caTaskPlanTemplateLowPk": this.selectedRelation().caTaskPlanTemplateLowPk,
-            "templateUlsn":            this.domain().currentSelectedRecord.templateUlsn,
+            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
             "businessUnit":            this.selectedRelation().businessUnit,
         };
         this.caTaskPlanTemplateFormViewService.deleteCaCodeTemplateData(params).subscribe(data => {
@@ -441,9 +441,9 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain().caTaskPlanTemplateRelationList = lodash.get(data, 'taskPlanTemplateNameData', []);
-                this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain().caTaskPlanTemplateRelationList));
-                this.currentCaTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain().caTaskPlanTemplateRelationList));
+                this.domain.caTaskPlanTemplateRelationList = lodash.get(data, 'taskPlanTemplateNameData', []);
+                this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList));
+                this.currentCaTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList));
                 this.setRecordAndRefresh();
                 this.gridDataSource().refreshMapSource();
             }
@@ -477,7 +477,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             "correctLongDesc":         this.selectedRelation().correctLongDesc ? this.selectedRelation().correctLongDesc : null,
             "assignTo":                this.selectedRelation().assignTo ? this.selectedRelation().assignTo : null,
             "templateLlsn":            this.selectedRelation().templateLlsn ? this.selectedRelation().templateLlsn : 0,
-            "templateUlsn":            this.domain().currentSelectedRecord.templateUlsn,
+            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
             "attachGrpTaskPlan":       this.selectedRelation().attachGrpTaskPlan ? this.selectedRelation().attachGrpTaskPlan : 0,
             "memoText":                this.memoText() ? this.memoText() : null,
             "textEdited":              this.selectedRelation().textEdited ? true : false,
@@ -490,9 +490,9 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     prepareSaveRequestParams(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = {
             taskPlanTemplateLowerData:      [],
-            templateUlsn:                   this.domain().currentSelectedRecord.templateUlsn,
+            templateUlsn:                   this.domain.currentSelectedRecord.templateUlsn,
             businessUnit:                   this.userData.businessUnit,
-            queryLbu:                       this.domain().queryData.usingChildren,
+            queryLbu:                       this.domain.queryData.usingChildren,
         }
         let invalid = false;
         let warningMessage = "";
@@ -503,7 +503,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 let caCodeRelation: CaTaskPlanTemplateLowerDTO = {
                     "caTaskPlanTemplateLowPk": recordsToSave[i].caTaskPlanTemplateLowPk ? recordsToSave[i].caTaskPlanTemplateLowPk : 0,
                     "templateLlsn":            recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
-                    "templateUlsn":            this.domain().currentSelectedRecord.templateUlsn,
+                    "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
                     "correctCode":             recordsToSave[i].correctCode,
                     "correctLongDesc":         recordsToSave[i].correctLongDesc,
                     "taskSequence":            recordsToSave[i].taskSequence || nextSeqNum++,
@@ -540,7 +540,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = requestParams.params;
         let invalid = requestParams.invalid;
         if (!invalid) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain().currentSelectedRecord.businessUnit : this.userData.businessUnit;
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             const attachmentBar = this.caCodeAttachment();
             const attachmentBars = attachmentBar ? [attachmentBar] : [];
             TipAttachmentBarComponent.saveAttachmentBars(attachmentBars)
@@ -558,7 +558,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                             this.relationNewRecord.set(false);
                             this.templateTextUpdated.set(false);
                             this.multiSelectFormViewFindForm.set(false);
-                            this.domain().caTaskPlanTemplateRelationList = lodash.cloneDeep(data.taskPlanTemplateNameData);
+                            this.domain.caTaskPlanTemplateRelationList = lodash.cloneDeep(data.taskPlanTemplateNameData);
                             this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(data.taskPlanTemplateNameData));
                             this.currentCaTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(data.taskPlanTemplateNameData));
                             this.setRecordAndRefresh();
@@ -571,8 +571,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     fetchCaTaskPlanTemplateLowerDataFromDb(): Promise<boolean> {
-        if (objectIsEmpty(this.domain().currentSelectedRecord)) {
-            this.domain().caTaskPlanTemplateRelationList = [];
+        if (objectIsEmpty(this.domain.currentSelectedRecord)) {
+            this.domain.caTaskPlanTemplateRelationList = [];
             return Promise.resolve(false);
         } else {
             let params: CaTaskPlanTemplateNameRequestDTO = {
@@ -594,10 +594,10 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     loadData(relationDataList: CaTaskPlanTemplateLowerDTO[]) {
-        this.domain().caTaskPlanTemplateRelationList = relationDataList;
-        this.domain().caTaskPlanTemplateRelationList.sort((a, b) => a.taskSequence - b.taskSequence);
-        this.currentCaTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain().caTaskPlanTemplateRelationList));
-        this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain().caTaskPlanTemplateRelationList));
+        this.domain.caTaskPlanTemplateRelationList = relationDataList;
+        this.domain.caTaskPlanTemplateRelationList.sort((a, b) => a.taskSequence - b.taskSequence);
+        this.currentCaTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList));
+        this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList));
         if (this.selectedRelation()) {
             const filtered = this.currentCaTaskPlanTemplateRelationGridData().filter((item) => item.templateLlsn == this.selectedRelation().templateLlsn)[0];
             this.selectedRelation.set(filtered);
@@ -651,17 +651,17 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     disabledCreateRelation() {
-        return !this.domain().currentSelectedRecord || this.relationDataEdited() || this.domain().isViewOnly() || this.domain().isRecordEdited() || this.readOnly()
-            || (this.userData.businessUnit != this.domain().currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+        return !this.domain.currentSelectedRecord || this.relationDataEdited() || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly()
+            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain().currentSelectedRecord || this.relationDataEdited()  || this.domain().isViewOnly() || this.domain().isRecordEdited() || this.readOnly() || this.disabledDeleteRelationBtn()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited()  || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly() || this.disabledDeleteRelationBtn()
             || !this.currentCaTaskPlanTemplateRelationGridData() || this.currentCaTaskPlanTemplateRelationGridData().length == 0 || (this.selectedRelation() && this.userData.businessUnit != this.selectedRelation().businessUnit);
     }
 
     disableSaveRelation() {
-        return !this.relationDataEdited() || this.domain().isViewOnly() || this.domain().isRecordEdited() || this.readOnly();
+        return !this.relationDataEdited() || this.domain.isViewOnly() || this.domain.isRecordEdited() || this.readOnly();
     }
 
     setRelationRecord(record: CaTaskPlanTemplateLowerDTO) {
@@ -691,10 +691,10 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     refreshCaTaskPlanTemplateGrid() {
-        if (this.domain().caTaskPlanTemplateRelationList?.length <= 0) {
+        if (this.domain.caTaskPlanTemplateRelationList?.length <= 0) {
             this.loadCaTaskPlanTemplateData();
         } else {
-            this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain().caTaskPlanTemplateRelationList));
+            this.caTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.domain.caTaskPlanTemplateRelationList));
             this.currentCaTaskPlanTemplateRelationGridData.set(lodash.cloneDeep(this.caTaskPlanTemplateRelationGridData()));
             if (this.currentCaTaskPlanTemplateRelationGridData() && this.currentCaTaskPlanTemplateRelationGridData().length > 0) {
                 this.setRelationRecord(this.currentCaTaskPlanTemplateRelationGridData()[0]);
@@ -805,8 +805,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "templateName":            this.record().templateName,
                 "templateDesc":            this.record().templateDesc,
                 "businessUnit":            this.userData.businessUnit,
-                "LastQueriedTemplateName": this.domain().queryData.templateName,
-                "LastQueriedTemplateDesc": this.domain().queryData.templateDesc,
+                "LastQueriedTemplateName": this.domain.queryData.templateName,
+                "LastQueriedTemplateDesc": this.domain.queryData.templateDesc,
             };
             this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params)
                 .subscribe(data => {
@@ -819,7 +819,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                         savedRecord.dateModified = dateToFrmtDate(frmtDateToDate(savedRecord.dateModified));
                         this.codeMaintenanceFormViewComponent()?.updateRecordInGrid(savedRecord, this.filterBy.bind(this));
                         this.codeMaintenanceFormViewComponent()?.changeRecordTo(savedRecord);
-                        this.domain().clearFlags();
+                        this.domain.clearFlags();
                     }
                     this.cdr.markForCheck();
                 });
@@ -836,7 +836,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if ((this.relationDataEdited() || this.domain().isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((this.relationDataEdited() || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -852,7 +852,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     recordChanged(record: CaTaskPlanTemplateUpper) {
         this.record.set(record ? lodash.cloneDeep(record) : {});
-        this.readOnly.set(this.domain().isViewOnly() || (objectIsEmpty(record) && !this.domain().isNewRecord()) ||
+        this.readOnly.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
             (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit)));
         this.cdr.markForCheck();
     }
@@ -872,7 +872,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         attachmentBar.settings.prevAttachGrp = attachmentBar.settings.attachmentGrp;
         attachmentBar.settings.dmWhereUsedDTOList = [];
         for (let savedRow of savedData) {
-            let prevRow = this.domain().caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
+            let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 attachmentBar.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,

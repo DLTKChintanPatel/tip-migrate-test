@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class CaVoid extends BaseComponentController implements OnInit, OnDestroy{
     caVoidService: CaVoidService;
     angularDataService: AngularDataService;
-    domain = signal<CaVoidDomain>(null);
+    domain : CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
@@ -38,7 +38,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caVoid", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
 
-        this.domain.set(caVoidDomain);
+        this.domain = caVoidDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -48,7 +48,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
 
     ngOnInit(): void {
         super.onInit();
-        this.domain().onBusinessUnitUpdated(this.userData);
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {

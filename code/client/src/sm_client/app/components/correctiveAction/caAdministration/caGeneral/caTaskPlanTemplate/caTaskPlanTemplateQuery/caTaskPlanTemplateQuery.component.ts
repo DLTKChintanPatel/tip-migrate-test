@@ -32,7 +32,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
-    domain = signal<CaTaskPlanTemplateDomain>(null);
+    domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
@@ -43,7 +43,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
         super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
-        this.domain.set(caTaskPlanTemplateDomain);
+        this.domain = caTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -58,9 +58,9 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: CaTemplateNameListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "templateName": this.domain().queryData.templateName,
-            "templateDesc": this.domain().queryData.templateDesc,
-            "queryLbu":     this.domain().queryData.usingChildren,
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "queryLbu":     this.domain.queryData.usingChildren,
         };
         this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
             .subscribe(data => {
@@ -71,9 +71,9 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
                     data.templateNameList.forEach(item => {
                         item.dateModified = dateToFrmtDate(frmtDateToDate(item.dateModified));
                     });
-                    this.domain().originalGridData = lodash.get(data, 'templateNameList', []);
-                    this.domain().currentRecordIndex = 0;
-                    this.domain().currentSelectedRecord = null;
+                    this.domain.originalGridData = lodash.get(data, 'templateNameList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
                     this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
                     this.cdr.markForCheck();
                 }
@@ -81,7 +81,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     }
 
     onQueryDataChange(property: string, event: any): void {
-        this.domain().queryData[property] = event;
+        this.domain.queryData[property] = event;
         this.cdr.markForCheck();
     }
 }

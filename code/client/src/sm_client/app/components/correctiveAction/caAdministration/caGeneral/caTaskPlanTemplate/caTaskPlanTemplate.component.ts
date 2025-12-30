@@ -26,19 +26,19 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   })
 export class CaTaskPlanTemplate extends BaseComponentController {
     angularDataService: AngularDataService;
-    domain = signal<CaTaskPlanTemplateDomain>(null);
+    domain: CaTaskPlanTemplateDomain;
 	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(angularDataService: AngularDataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, navigationService : NavigationService,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService, router: Router) {
         super("caTaskPlanTemplate", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
 
-        this.domain.set(caTaskPlanTemplateDomain);
+        this.domain = caTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
 
         // Initialize domain in constructor to prevent data clearing issues
-        this.domain().onBusinessUnitUpdated(this.userData);
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnInit(): void {
@@ -51,10 +51,10 @@ export class CaTaskPlanTemplate extends BaseComponentController {
     
     deleteSelectedRecord() {
         let params: CaTaskPlanTemplateNameDeleteRequestDTO = {
-            "caTaskPlanTemplateUppPk": this.domain().currentSelectedRecord.caTaskPlanTemplateUppPk,
-            "templateUlsn":            this.domain().currentSelectedRecord.templateUlsn,
+            "caTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.caTaskPlanTemplateUppPk,
+            "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
             "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain().queryData.usingChildren,
+            "queryLbu":                this.domain.queryData.usingChildren,
         };
         this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params)
             .subscribe(() => {

@@ -27,17 +27,17 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 
 export class CaEscalation extends BaseComponentController {
-    domain = signal<CaEscalationDomain>(null);
+    domain: CaEscalationDomain;
 	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
-        this.domain.set(caEscalationDomain);
+        this.domain = caEscalationDomain;
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.domain().onBusinessUnitUpdated(this.userData);
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     onInit(): void {

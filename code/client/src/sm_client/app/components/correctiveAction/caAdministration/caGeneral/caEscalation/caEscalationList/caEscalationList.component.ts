@@ -27,7 +27,7 @@ import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.mod
 })
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caEscalationListService: CaEscalationListService;
-    domain = signal<CaEscalationDomain>(null);
+    domain: CaEscalationDomain;
     gridInfo = signal<CodeMaintenanceGridInfo<Correct>>({});
     codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
@@ -43,7 +43,7 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
         };
         this.gridInfo.set(gridInfoObj);
 
-        this.domain.set(caEscalationDomain);
+        this.domain = caEscalationDomain;
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -55,7 +55,7 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         const listComponent = this.codeMaintenanceListComponent();
         if (listComponent) {
-            const preparedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<Correct, CaEscalationDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain(),
+            const preparedGridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<Correct, CaEscalationDomainEventTypes>(this.gridInfo(), this.angularDataService, this.domain,
                 listComponent.changeSelectedRow.bind(listComponent),
                 this.caEscalationListService.getListGridColumns(this.lang()),
                 listComponent.navToTab.bind(listComponent));

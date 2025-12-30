@@ -48,7 +48,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class CaEscalationFormView extends BaseComponentController implements AfterViewInit {
-    domain = signal<CaEscalationDomain>(null);
+    domain : CaEscalationDomain;
     navigationService: NavigationService;
     record = signal<Correct>({});
     readOnly = signal<boolean>(false);
@@ -77,7 +77,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
         this.taskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_GRID_CONTAINER;
         this.taskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_LIST_GENERIC_NAME;
-        this.domain.set(caEscalationDomain);
+        this.domain = caEscalationDomain;
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -197,7 +197,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
     validateEscalationId(loginId: string, fromGrid?: boolean) {
         return new Promise<boolean>((resolve) => {
-            if ((this.domain().isRecordEdited() || fromGrid) && loginId) {
+            if ((this.domain.isRecordEdited() || fromGrid) && loginId) {
                 let params = {
                     "loginId":      loginId,
                     "businessUnit": this.userData.businessUnit
@@ -231,11 +231,11 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     this.prepareDateFieldsForServer(recordServ);
                     let params = {
                         "correct":          recordServ,
-                        "caType":           this.domain().queryData.caType ? this.domain().queryData.caType : null,
-                        "canumber":         this.domain().queryData.canumber ? this.domain().queryData.canumber : null,
-                        "nextEscDate":      this.domain().queryData.nextEscDate ? dateToFrmtDate(this.domain().queryData.nextEscDate) : null,
+                        "caType":           this.domain.queryData.caType ? this.domain.queryData.caType : null,
+                        "canumber":         this.domain.queryData.canumber ? this.domain.queryData.canumber : null,
+                        "nextEscDate":      this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                         "businessUnit":     this.userData.businessUnit,
-                        "selectedNcStatus": this.domain().queryData.selectedStatus,
+                        "selectedNcStatus": this.domain.queryData.selectedStatus,
                         "caTaskPlans":      this.caTaskPlanGridData()
                     };
                     this.caEscalationFormViewService.saveCaEscalationData(params)
@@ -248,7 +248,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                             } else {
                                 this.codeMaintenanceFormViewComponent()?.updateRecordInGrid(this.record(), this.filterBy.bind(this));
                                 this.codeMaintenanceFormViewComponent()?.changeRecordTo(this.record());
-                                this.domain().clearFlags();
+                                this.domain.clearFlags();
                             }
                             this.cdr.markForCheck();
                         });
@@ -257,7 +257,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     }
 
     prepareDateFieldsForServer(record: Correct) {
-        this.domain().dateFields.forEach(dateField => {
+        this.domain.dateFields.forEach(dateField => {
             record[dateField] = dateToFrmtDate(record[dateField]);
         });
         this.caTaskPlanGridData().forEach(item => {
@@ -275,7 +275,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain().recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -292,10 +292,10 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     recordChanged(record: Correct) {
         this.isLoadingRecord = true;
         this.record.set(record);
-        if (!this.domain().isNewRecord()) {
+        if (!this.domain.isNewRecord()) {
             this.loadTaskPlanGridData();
         }
-        this.readOnly.set(this.domain().isViewOnly() || (objectIsEmpty(record) && !this.domain().isNewRecord()));
+        this.readOnly.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
         this.cdr.markForCheck();
         // Reset flag after Angular's change detection cycle
         setTimeout(() => {
