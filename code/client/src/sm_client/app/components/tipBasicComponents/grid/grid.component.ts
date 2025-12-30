@@ -750,7 +750,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getGridInstance() {
-		return this.dataGrid.instance;
+		return this.dataGrid?.instance;
 	}
 
 	closeModal(modal: string) {

@@ -36,25 +36,25 @@
         @if (isFromCaUIConfig && userData.isWebAdmin) {
         <tip-admin-ui-drawer
             connectWith="#CAFollowUpParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
         }
 
-        @if (followUpView && (isFromCaUIConfig || ( followUpView.length > 0))) {
+        @if (followUpView() && (isFromCaUIConfig || ( followUpView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="followUpView"
+            [list]="followUpView()"
             [options]="sortableOptionsFollowUpView">
             <b>
             @if (caType?.typeStyle === 'T') {
             <span>D7 </span>
             }
             {{lang().FOLLOW_UP}}</b><br/><br/>
-            @for (element of followUpView; track element) {
+            @for (element of followUpView(); track element) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -65,14 +65,14 @@
         </tip-ui-sortable>
         }
 
-        @if (reinspectionResultView && (isFromCaUIConfig || ( reinspectionResultView.length > 0))) {
+        @if (reinspectionResultView() && (isFromCaUIConfig || ( reinspectionResultView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="reinspectionResultView"
+            [list]="reinspectionResultView()"
             [options]="sortableOptionsReinspectionResultView">
             <b>{{lang().REINSPECTION_RESULTS}}</b><br/><br/>
-            @for (element of reinspectionResultView; track element) {
+            @for (element of reinspectionResultView(); track element) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -83,14 +83,14 @@
         </tip-ui-sortable>
         }
 
-        @if (effectivityView && (isFromCaUIConfig || ( effectivityView.length > 0))) {
+        @if (effectivityView() && (isFromCaUIConfig || ( effectivityView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="effectivityView"
+            [list]="effectivityView()"
             [options]="sortableOptionsEffectivityView">
             <b>{{lang().EFFECTIVITY}}</b><br/><br/>
-            @for (element of effectivityView; track element) {
+            @for (element of effectivityView(); track element) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -101,11 +101,11 @@
         </tip-ui-sortable>
         }
 
-        @if (caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView && (isFromCaUIConfig || ( d6PermanentCorrectiveView.length > 0))) {
+        @if (caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView() && (isFromCaUIConfig || ( d6PermanentCorrectiveView().length > 0))) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="d6PermanentCorrectiveView"
+            [list]="d6PermanentCorrectiveView()"
             [options]="sortableOptionsD6PermanentCorrectiveView">
             <b>{{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
             <b>
@@ -113,7 +113,7 @@
             <span>D6 </span>
             }
             {{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
-            @for (element of d6PermanentCorrectiveView; track element) {
+            @for (element of d6PermanentCorrectiveView(); track element) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -124,13 +124,13 @@
         </tip-ui-sortable>
         }
 
-        @if (popupView && popupView.length > 0) {
+        @if (popupView() && popupView().length > 0) {
         <tip-ui-sortable
             connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="popupView"
+            [list]="popupView()"
             [options]="sortableOptionsPopupView">
-            @for (element of popupView; track element) {
+            @for (element of popupView(); track element) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -174,8 +174,8 @@
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
                             <button id='caFollowUpButton8' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" 
-                                [disabled]="!standardTextGridData?.length" (click)="appendStandardText()">{{lang().OK }}</button>
+                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                                [disabled]="!standardTextGridData()?.length" (click)="appendStandardText()">{{lang().OK }}</button>
                         </div>
                     </div>
                 </div>
@@ -188,7 +188,7 @@
                                 [gridContainer]="standardTextGridContainer"
                                 [gridConfig]="standardTextGridConfig"
                                 [lang]="lang()"
-                                [results]="standardTextGridData"
+                                [results]="standardTextGridData()"
                             ></tip-grid>
                             </div>
                         </div>

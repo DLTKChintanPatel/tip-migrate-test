@@ -74,7 +74,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
 	// Removed duplicate: caRecord - already in base class
-	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
+	currentLetterScope = signal<{ currentNumber?: number; letterHighest?: string; }>({ "currentNumber": 0, "letterHighest": "A" });
 	canEditWithoutReverse = signal<boolean>(false);
 	canEditThisStatus = signal<boolean>(false);
 	defaultContacts: SupplierContactDTO[] = [];
@@ -156,7 +156,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem.set({});
-		this.currentLetterScope.letterHighest = 'A';
         this.thisContext = this;
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
         this.domain.updateCaType = this.updateCaType.bind(this);
@@ -169,7 +168,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             );
 
             this.generalView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => el.isCustomElement ? el : el.id == 'letterHighest' ? el : {...el, dataSource: record})
             );
 
             this.causeDescriptionView.update(elements =>
@@ -230,6 +229,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             // Trigger change detection to ensure UI updates with new dataSource
             this.cdr.markForCheck();
         }, { allowSignalWrites: true });
+        effect(() => {
+            const record = this.currentLetterScope();
+            this.generalView.update(elements => 
+                elements.map(el => el.isCustomElement  ? el : el.id == 'letterHighest' ? {...el, dataSource: record} : el)
+            );
+        });
 	}
 
 	ngOnInit(): void {
@@ -537,8 +542,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			"displayValue": this.lang().REJECTED
 		}];
 		if (!this.objectIsEmpty(this.caLineItem())) {
-			this.currentLetterScope.currentNumber = 0;
-			this.currentLetterScope.letterHighest = this.getHighestCALine(this.caData().calineCaCo).caLetter;
+			this.currentLetterScope.set({
+				currentNumber: 0,
+				letterHighest: this.getHighestCALine(this.caData().calineCaCo).caLetter
+			});
 			this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem());
 		}
 		this.loadUILayoutCaCo();
@@ -699,9 +706,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem() );
         this.loadCustomElementsData(this.caLineItem().caLetter);
         this.formatDate();
-        this.populateCodes();
+     
         this.getAllAttachments();
         this.resetMemoTextFlags();
+        this.populateCodes();
         this.loadMemoTextForLetter();
         if (this.caLineItem().detailTaskPlanReq == 'T') {
             this.activateTaskPlanning();
@@ -930,7 +938,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "width":                   'col-xs-6 col-sm-3 col-md-2',
-				"dataSource": 	  		   this.currentLetterScope,
+				"dataSource": 	  		   this.currentLetterScope(),
                 "dataSourceName":          "currentLetterScope",
                 "bindValue":               "letterHighest",
                 "isLockIconVisible":       false,
@@ -2144,7 +2152,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							this.caDataWasSaved();
 							this.caData.set({ ...this.caData(), calineCaCo: data.calineCaCoList });
                             this.domain.setCaData(this.caData());
-							this.caLineItem.set(this.getCALine(this.caData().calineCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber)));
+							this.caLineItem.set(this.getCALine(this.caData().calineCaCo, this.getLetterFromNumber(this.currentLetterScope().currentNumber)));
 							if (!stopViewUpdate) {
 								this.updateViews();
 							}
@@ -2175,48 +2183,63 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
   }
 	clickPrevious (): void {
         // TODO: Fix hlog usage - $log.info( 'clickPrevious' );
-        if ( this.currentLetterScope.currentNumber <= 0 ) {
+        if ( this.currentLetterScope().currentNumber <= 0 ) {
             return;
         }
         this.saveDataIfModified().then( () => {
-            this.currentLetterScope.currentNumber--;
-            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
+            this.currentLetterScope.update(scope => ({
+                ...scope,
+                currentNumber: scope.currentNumber - 1
+            }));
+            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.getLetterFromNumber( this.currentLetterScope().currentNumber ) ));
             this.updateViews();
         } );
     }
 
     clickNext (): void {
         // TODO: Fix hlog usage - $log.info( 'clickNext' );
-        if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701 || this.currentLetterScope.currentNumber >= this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
+        const scope = this.currentLetterScope();
+        if ( scope.currentNumber < 0 || scope.currentNumber >= 701 || scope.currentNumber >= this.getNumberFromLetter( scope.letterHighest ) ) {
             return;
         }
         this.saveDataIfModified().then( () => {
-            this.currentLetterScope.currentNumber++;
-            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
+            this.currentLetterScope.update(scope => ({
+                ...scope,
+                currentNumber: scope.currentNumber + 1
+            }));
+            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.getLetterFromNumber( this.currentLetterScope().currentNumber ) ));
             this.updateViews();
         } );
     }
 
     clickFirst (): void {
         // TODO: Fix hlog usage - $log.info( 'clickFirst' );
-        if ( this.currentLetterScope.currentNumber <= 0 ) {
+        if ( this.currentLetterScope().currentNumber <= 0 ) {
             return;
         }
         this.saveDataIfModified().then( () => {
-            this.currentLetterScope.currentNumber = 0;
-            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) ));
+            this.currentLetterScope.update(scope => ({
+                ...scope,
+                currentNumber: 0
+            }));
+            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.getLetterFromNumber( this.currentLetterScope().currentNumber ) ));
             this.updateViews();
         } );
     }
 
     clickLast (): void {
         // TODO: Fix hlog usage - $log.info( 'clickLast' );
-        if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
+        const scope = this.currentLetterScope();
+        if ( scope.currentNumber < 0 || scope.currentNumber == 701 || scope.currentNumber == this.getNumberFromLetter( scope.letterHighest ) ) {
             return;
         }
         this.saveDataIfModified().then( () => {
-            this.currentLetterScope.currentNumber = this.getNumberFromLetter( this.currentLetterScope.letterHighest );
-            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.currentLetterScope.letterHighest ));
+            const highestNumber = this.getNumberFromLetter( this.currentLetterScope().letterHighest );
+            this.currentLetterScope.update(scope => ({
+                ...scope,
+                currentNumber: highestNumber
+            }));
+            this.caLineItem.set(this.getCALine( this.caData().calineCaCo, this.currentLetterScope().letterHighest ));
             this.updateViews();
         } );
     }
@@ -2226,7 +2249,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         const clonedOriginal = jQuery.extend( true, {}, this.caLineItemOrig );
         this.caData.update(data => {
             const updatedCalineCaCo = [...data.calineCaCo];
-            updatedCalineCaCo[this.currentLetterScope.currentNumber] = clonedOriginal;
+            updatedCalineCaCo[this.currentLetterScope().currentNumber] = clonedOriginal;
             return { ...data, calineCaCo: updatedCalineCaCo };
         });
         this.caLineItem.set(clonedOriginal);
@@ -2716,7 +2739,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     const clonedOriginal = jQuery.extend( true, {}, this.caLineItemOrig );
                     this.caData.update(data => {
                         const updatedCalineCaCo = [...data.calineCaCo];
-                        updatedCalineCaCo[this.currentLetterScope.currentNumber] = clonedOriginal;
+                        updatedCalineCaCo[this.currentLetterScope().currentNumber] = clonedOriginal;
                         return { ...data, calineCaCo: updatedCalineCaCo };
                     });
                     this.caLineItem.set(clonedOriginal);
@@ -3001,28 +3024,30 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     allowPrevious() {
-		if (this.currentLetterScope.currentNumber > 0) {
+		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
 		return false;
 	}
 
     allowNext() {
-		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		const scope = this.currentLetterScope();
+		if (scope.currentNumber < this.getNumberFromLetter(scope.letterHighest)) {
 			return true;
 		}
 		return false;
 	}
 
     allowFirst() {
-		if (this.currentLetterScope.currentNumber > 0) {
+		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
 		return false;
 	}
 
     allowLast() {
-		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+		const scope = this.currentLetterScope();
+		if (scope.currentNumber < this.getNumberFromLetter(scope.letterHighest)) {
 			return true;
 		}
 		return false;
