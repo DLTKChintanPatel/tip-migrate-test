@@ -268,7 +268,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     }
 
     dataModified(): void {
-        this.domain.isChUpdating = true;
+        this.domain.isChUpdating.set(true);
     }
 }
 

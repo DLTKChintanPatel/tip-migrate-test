@@ -244,12 +244,15 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     addNewRecord() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        this.domain.summeryChanges = [];
-        this.getNewManufacturingPlanRecord();
-        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
-        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']).then(success => {
+            if (success) {
+                this.domain.recordEdited = true;
+                this.domain.newRecord = true;
+                this.domain.summeryChanges = [];
+                this.getNewManufacturingPlanRecord();
+                this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
+            }
+        });
     }
 
     getNewManufacturingPlanRecord() {

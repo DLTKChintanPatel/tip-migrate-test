@@ -1,5 +1,5 @@
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -31,15 +31,30 @@ import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirect
         TipAuditTrailComponent,
         TipNavigationBarComponent,
         CapitalizeDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-        this.domain.auditTrailComponent.componentSetter(element);
-    }
-    constructor(public mdWorkOrderService: MdWorkOrderService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+    // Signal-based ViewChild
+    auditTrailComponent = viewChild(TipAuditTrailComponent);
+
+    constructor(
+        public readonly mdWorkOrderService: MdWorkOrderService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('mdWorkOrder', domain, tipSharedService, router);
+
+        // Effect to handle audit trail component initialization
+        effect(() => {
+            const element = this.auditTrailComponent();
+            if (element) {
+                this.domain.auditTrailComponent.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -201,6 +216,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                           this.domain.dispatchEvent('RELOAD_WO_LIST');
                           this.navigateToListTab();
                     }
+                    this.cdr.markForCheck();
                 });
         } else {
             let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
@@ -289,11 +305,13 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                         this.domain.currentGridResults[this.domain.currentWoRecordIndex] = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.dispatchEvent('WORK_ORDER_CHANGED');
                     }
+                    this.cdr.markForCheck();
                 });
             });
         } else {
             this.domain.selectedListRow = {};
             this.domain.dispatchEvent('WORK_ORDER_CHANGED');
+            this.cdr.markForCheck();
         }
     }
 
@@ -316,6 +334,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 this.domain.sfeWorkOrderPriorityList.unshift("");
                 this.domain.loadPriorityList = false;
             }
+            this.cdr.markForCheck();
         });
     }
 
@@ -391,6 +410,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                             this.domain.dispatchEvent('RELOAD_WO_LIST');
                             this.navigate(['/app/masterdata/mdworkorder/wolist']);
                         }
+                        this.cdr.markForCheck();
                     });
                 }
             });
@@ -412,6 +432,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.mdWorkOrderService.getSFEPwAdmin(params)
             .subscribe(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
+                this.cdr.markForCheck();
             });
     }
 

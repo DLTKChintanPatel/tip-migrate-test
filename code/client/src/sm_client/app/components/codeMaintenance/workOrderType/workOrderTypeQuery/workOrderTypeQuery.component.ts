@@ -2,7 +2,7 @@
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, ChangeDetectorRef} from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,16 +26,31 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
+    // Signal properties
+    queryData = signal<any>({
+        usingChildren: false,
+        workOrderType: "",
+        workOrderTypeDesc: "",
+        autoAssignSerialNumbers: undefined,
+        suppressAutoCreateTc: undefined,
+        updateUidOnReassign: undefined
+    });
+    active = signal<boolean>(true);
+
+    // Non-signal properties
     workOrderTypeQueryService: WorkOrderTypeQueryService
     angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+
     constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router,
+                private readonly cdr: ChangeDetectorRef) {
         super("workOrderTypeQuery", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
         this.workOrderTypeQueryService = workOrderTypeQueryService;
         this.angularDataService = angularDataService;
@@ -46,35 +61,91 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
 
     ngOnInit(): void {
         super.onInit();
+
+        // Sync from domain to signals
+        if (this.domain.queryData) {
+            this.queryData.set({
+                usingChildren: this.domain.queryData.usingChildren || false,
+                workOrderType: this.domain.queryData.workOrderType || "",
+                workOrderTypeDesc: this.domain.queryData.workOrderTypeDesc || "",
+                autoAssignSerialNumbers: this.domain.queryData.autoAssignSerialNumbers,
+                suppressAutoCreateTc: this.domain.queryData.suppressAutoCreateTc,
+                updateUidOnReassign: this.domain.queryData.updateUidOnReassign
+            });
+        }
+
+        if (this.domain.active !== undefined) {
+            this.active.set(this.domain.active);
+        }
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
+    // Helper methods for updating query data
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.checkBoxToggled(event);
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
+    }
+
+    updateQueryDataProperty(property: string, value: any): void {
+        this.queryData.update(q => {
+            q[property] = value;
+            return q;
+        });
+    }
+
+    updateActiveStatus(value: boolean): void {
+        this.active.set(value);
+    }
+
+    updateUsingChildren(value: boolean): void {
+        this.queryData.update(q => {
+            q.usingChildren = value;
+            return q;
+        });
+    }
+
     clearQuery() {
-        this.domain.queryData = {
+        this.queryData.set({
             usingChildren: false,
             workOrderType: "",
-            workOrderTypeDesc: ""
-        };
-        this.domain.active = true;
+            workOrderTypeDesc: "",
+            autoAssignSerialNumbers: undefined,
+            suppressAutoCreateTc: undefined,
+            updateUidOnReassign: undefined
+        });
+        this.active.set(true);
+
+        // Sync back to domain
+        this.domain.queryData = this.queryData();
+        this.domain.active = this.active();
     }
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
 
-    queryData() {
+    queryDataClicked() {
+        // Sync signals back to domain before API call
+        const currentQueryData = this.queryData();
+        this.domain.queryData = currentQueryData;
+        this.domain.active = this.active();
+
         let params : WorkOrderTypeListRequestDTO = {
-            "workOrderType":           this.domain.queryData.workOrderType,
-            "workOrderTypeDesc":       this.domain.queryData.workOrderTypeDesc,
-            "autoAssignSerialNumbers": prepareCheckboxParams(this.domain.queryData, "autoAssignSerialNumbers"),
-            "suppressAutoCreateTc":    prepareCheckboxParams(this.domain.queryData, "suppressAutoCreateTc"),
-            "updateUidOnReassign":     prepareCheckboxParams(this.domain.queryData, "updateUidOnReassign"),
-            "rStatus":                 this.domain.active == true ? "A" : "I",
+            "workOrderType":           currentQueryData.workOrderType,
+            "workOrderTypeDesc":       currentQueryData.workOrderTypeDesc,
+            "autoAssignSerialNumbers": prepareCheckboxParams(currentQueryData, "autoAssignSerialNumbers"),
+            "suppressAutoCreateTc":    prepareCheckboxParams(currentQueryData, "suppressAutoCreateTc"),
+            "updateUidOnReassign":     prepareCheckboxParams(currentQueryData, "updateUidOnReassign"),
+            "rStatus":                 this.active() == true ? "A" : "I",
             "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.queryData.usingChildren
+            "queryLbu":                currentQueryData.usingChildren
         };
         this.workOrderTypeQueryService.getWorkOrderTypeList( params )
             .subscribe( data => {
@@ -86,6 +157,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
+                this.cdr.markForCheck();
             } );
     }
 }
