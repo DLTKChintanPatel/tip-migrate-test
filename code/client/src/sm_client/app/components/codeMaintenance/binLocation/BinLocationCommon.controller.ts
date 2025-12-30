@@ -17,10 +17,10 @@ export class BinLocationCommonController extends BaseComponentController {
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmBinLocation953", "NOT_AUTHORIZED");
-        if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            this.domain.viewOnly = false;
+        if (this.userData.menuAccessMap.MDfrmBinLocation953 && this.userData.menuAccessMap.MDfrmBinLocation953.accessType == 'E' && this.domain.currentSelectedRecord() && this.userData.businessUnit == this.domain.currentSelectedRecord().businessUnit) {
+            this.domain.viewOnly.set(false);
         } else {
-            this.domain.viewOnly = true;
+            this.domain.viewOnly.set(true);
         }
     }
 
@@ -53,17 +53,17 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedRecord = record;
+        this.domain.currentSelectedRecord.set(record);
         this.setAccess();
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData() && this.domain.saveDataDisable() && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData() && this.domain.saveDataDisable() && this.domain.currentRecordIndex < ( this.domain.originalGridData().length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

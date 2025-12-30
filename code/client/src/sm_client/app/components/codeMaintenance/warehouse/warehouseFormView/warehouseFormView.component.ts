@@ -52,6 +52,11 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
         this.isDELTEKMrp = false;
         this.isOracleMrp = false;
         this.getMrpTypeListoforCurrentBU();
@@ -63,10 +68,6 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-    }
-
-    ngOnInit(): void {
-        super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);

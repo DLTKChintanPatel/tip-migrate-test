@@ -1,11 +1,10 @@
-<!-- --ignore-html-conversion -->
 <tip-code-maintenance-form-view [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div id="reporting" class=" white-bk" style="padding:20px">
         <div class="row">
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel">{{lang().POTENTIAL_AREAS_OF_IMPACT}}</label>
-                    <input id='potentialAreasOfImpactFormView1' type="text" class="form-control" id="potAreaOfImpact"
+                    <input id='potentialAreasOfImpactFormView1' type="text" class="form-control"
                            [disabled]="isPotImpactFieldDisabled()"
                            [ngModel]="record().potAreaOfImpactName"
                            (ngModelChange)="onRecordPropertyChange('potAreaOfImpactName', $event)"

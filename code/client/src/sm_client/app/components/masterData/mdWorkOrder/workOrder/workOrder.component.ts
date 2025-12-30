@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -57,82 +57,202 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         RouteCodeFindFormComponent,
         LoginIdFindFormComponent,
         TipInfoDrilldownComponent
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    workOrderData: WorkOrderQueryResultMod;
-    partNumberMRUValues: string[]; 
-    customerNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    isDataLoading: boolean;
-    pnChanged: boolean;
-    isPnMessageFromSave: boolean;
-    skipPartValidation: boolean;
-    duplicateWO : boolean;
-    isOrderQtyBlank : boolean;
-    skipSpecificRouting: boolean;
-    mfgPlan: WorkOrderManufacturingDTO;
-    workOrderStatusList: StatusType[];
-    fracasIdentifierList: string[];
-    gWarehouseList: string[];
-    typeList: TypeList[];
-    specificRoutingInit: boolean; 
-    opStepListGridData: WoOpStepResultTextDTO[];
-    viewOnlyState: boolean;
-    woStatusReadOnly: boolean;
-    useWorkOrderRouting: boolean;
-    useRoutingTemp: boolean;
-    useRoutingTemplate: boolean;
-    useWORouting: boolean;
-    queryWO: boolean;
-    queryWOTemplateUsed: boolean;
-    dateModifiedRouting: string;
-    orderCloseValidationResultsList: string[];
-    woCanClose: string;
+    workOrderDataSignal = signal<WorkOrderQueryResultMod>({});
+    partNumberMRUValuesSignal = signal<string[]>([]);
+    customerNumberMRUValuesSignal = signal<string[]>([]);
+    workOrderMRUValuesSignal = signal<string[]>([]);
+    isDataLoadingSignal = signal<boolean>(false);
+    pnChangedSignal = signal<boolean>(false);
+    isPnMessageFromSaveSignal = signal<boolean>(false);
+    skipPartValidationSignal = signal<boolean>(false);
+    duplicateWOSignal = signal<boolean>(false);
+    isOrderQtyBlankSignal = signal<boolean>(false);
+    skipSpecificRoutingSignal = signal<boolean>(false);
+    mfgPlanSignal = signal<WorkOrderManufacturingDTO>(null);
+    fracasIdentifierListSignal = signal<string[]>([]);
+    gWarehouseListSignal = signal<string[]>([]);
+    typeListSignal = signal<TypeList[]>([]);
+    specificRoutingInitSignal = signal<boolean>(false);
+    opStepListGridDataSignal = signal<WoOpStepResultTextDTO[]>([]);
+    viewOnlyStateSignal = signal<boolean>(false);
+    woStatusReadOnlySignal = signal<boolean>(false);
+    useWorkOrderRoutingSignal = signal<boolean>(false);
+    useRoutingTempSignal = signal<boolean>(false);
+    useRoutingTemplateSignal = signal<boolean>(false);
+    useWORoutingSignal = signal<boolean>(false);
+    queryWOSignal = signal<boolean>(false);
+    queryWOTemplateUsedSignal = signal<boolean>(false);
+    dateModifiedRoutingSignal = signal<string>("");
+    orderCloseValidationResultsListSignal = signal<string[]>([]);
+    woCanCloseSignal = signal<string>("");
 
+    // Getters for backward compatibility
+    get workOrderData(): WorkOrderQueryResultMod { return this.workOrderDataSignal(); }
+    set workOrderData(value: WorkOrderQueryResultMod) { this.workOrderDataSignal.set(value); }
+
+    get partNumberMRUValues(): string[] { return this.partNumberMRUValuesSignal(); }
+    set partNumberMRUValues(value: string[]) { this.partNumberMRUValuesSignal.set(value); }
+
+    get customerNumberMRUValues(): string[] { return this.customerNumberMRUValuesSignal(); }
+    set customerNumberMRUValues(value: string[]) { this.customerNumberMRUValuesSignal.set(value); }
+
+    get workOrderMRUValues(): string[] { return this.workOrderMRUValuesSignal(); }
+    set workOrderMRUValues(value: string[]) { this.workOrderMRUValuesSignal.set(value); }
+
+    get isDataLoading(): boolean { return this.isDataLoadingSignal(); }
+    set isDataLoading(value: boolean) { this.isDataLoadingSignal.set(value); }
+
+    get pnChanged(): boolean { return this.pnChangedSignal(); }
+    set pnChanged(value: boolean) { this.pnChangedSignal.set(value); }
+
+    get isPnMessageFromSave(): boolean { return this.isPnMessageFromSaveSignal(); }
+    set isPnMessageFromSave(value: boolean) { this.isPnMessageFromSaveSignal.set(value); }
+
+    get skipPartValidation(): boolean { return this.skipPartValidationSignal(); }
+    set skipPartValidation(value: boolean) { this.skipPartValidationSignal.set(value); }
+
+    get duplicateWO(): boolean { return this.duplicateWOSignal(); }
+    set duplicateWO(value: boolean) { this.duplicateWOSignal.set(value); }
+
+    get isOrderQtyBlank(): boolean { return this.isOrderQtyBlankSignal(); }
+    set isOrderQtyBlank(value: boolean) { this.isOrderQtyBlankSignal.set(value); }
+
+    get skipSpecificRouting(): boolean { return this.skipSpecificRoutingSignal(); }
+    set skipSpecificRouting(value: boolean) { this.skipSpecificRoutingSignal.set(value); }
+
+    get mfgPlan(): WorkOrderManufacturingDTO { return this.mfgPlanSignal(); }
+    set mfgPlan(value: WorkOrderManufacturingDTO) { this.mfgPlanSignal.set(value); }
+
+    get fracasIdentifierList(): string[] { return this.fracasIdentifierListSignal(); }
+    set fracasIdentifierList(value: string[]) { this.fracasIdentifierListSignal.set(value); }
+
+    get gWarehouseList(): string[] { return this.gWarehouseListSignal(); }
+    set gWarehouseList(value: string[]) { this.gWarehouseListSignal.set(value); }
+
+    get typeList(): TypeList[] { return this.typeListSignal(); }
+    set typeList(value: TypeList[]) { this.typeListSignal.set(value); }
+
+    get specificRoutingInit(): boolean { return this.specificRoutingInitSignal(); }
+    set specificRoutingInit(value: boolean) { this.specificRoutingInitSignal.set(value); }
+
+    get opStepListGridData(): WoOpStepResultTextDTO[] { return this.opStepListGridDataSignal(); }
+    set opStepListGridData(value: WoOpStepResultTextDTO[]) { this.opStepListGridDataSignal.set(value); }
+
+    get viewOnlyState(): boolean { return this.viewOnlyStateSignal(); }
+    set viewOnlyState(value: boolean) { this.viewOnlyStateSignal.set(value); }
+
+    get woStatusReadOnly(): boolean { return this.woStatusReadOnlySignal(); }
+    set woStatusReadOnly(value: boolean) { this.woStatusReadOnlySignal.set(value); }
+
+    get useWorkOrderRouting(): boolean { return this.useWorkOrderRoutingSignal(); }
+    set useWorkOrderRouting(value: boolean) { this.useWorkOrderRoutingSignal.set(value); }
+
+    get useRoutingTemp(): boolean { return this.useRoutingTempSignal(); }
+    set useRoutingTemp(value: boolean) { this.useRoutingTempSignal.set(value); }
+
+    get useRoutingTemplate(): boolean { return this.useRoutingTemplateSignal(); }
+    set useRoutingTemplate(value: boolean) { this.useRoutingTemplateSignal.set(value); }
+
+    get useWORouting(): boolean { return this.useWORoutingSignal(); }
+    set useWORouting(value: boolean) { this.useWORoutingSignal.set(value); }
+
+    get queryWO(): boolean { return this.queryWOSignal(); }
+    set queryWO(value: boolean) { this.queryWOSignal.set(value); }
+
+    get queryWOTemplateUsed(): boolean { return this.queryWOTemplateUsedSignal(); }
+    set queryWOTemplateUsed(value: boolean) { this.queryWOTemplateUsedSignal.set(value); }
+
+    get dateModifiedRouting(): string { return this.dateModifiedRoutingSignal(); }
+    set dateModifiedRouting(value: string) { this.dateModifiedRoutingSignal.set(value); }
+
+    get orderCloseValidationResultsList(): string[] { return this.orderCloseValidationResultsListSignal(); }
+    set orderCloseValidationResultsList(value: string[]) { this.orderCloseValidationResultsListSignal.set(value); }
+
+    get woCanClose(): string { return this.woCanCloseSignal(); }
+    set woCanClose(value: string) { this.woCanCloseSignal.set(value); }
+
+    // Signal-based ViewChild
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
+    workOrderFindFormComponent = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(element);
-    }
+    productGroupFindFormComponent = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(element);
-    }
+    productSubGroupFindFormComponent = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormComponent = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(element);
-    }
+    routeCodeFindFormComponent = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
+    infoDrillDownComponent = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+
+    constructor(
+        private readonly workOrderService: WorkOrderService,
+        readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        readonly nonconformanceService: NonconformanceService,
+        readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
+        super('workOrder', domain, tipSharedService, router);
+
+        // Effects needed for LazyLoadedChildHelper pattern
+        effect(() => {
+            const element = this.workOrderFindFormComponent();
+            if (element) this.workOrderFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.partNumberFindFormComponent();
+            if (element) this.partNumberFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.productGroupFindFormComponent();
+            if (element) this.productGroupFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.productSubGroupFindFormComponent();
+            if (element) this.productSubGroupFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.customerFindFormComponent();
+            if (element) this.customerFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.routeCodeFindFormComponent();
+            if (element) this.routeCodeFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.loginIdFindFormComponent();
+            if (element) this.loginIdFindForm.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.infoDrillDownComponent();
+            if (element) this.infoDrillDown.componentSetter(element);
+        });
     }
 
-    constructor(private workOrderService: WorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, public nonconformanceService: NonconformanceService, protected router: Router) {
-        super('workOrder', domain, tipSharedService, router);
-    ;
+    // Helper method for updating workOrderData properties
+    onWorkOrderDataChange(property: string, value: any): void {
+        this.workOrderDataSignal.update(d => {
+            d[property] = value;
+            return d;
+        });
+        this.dataChanged();
     }
     ngOnInit(): void {
         super.onInit();

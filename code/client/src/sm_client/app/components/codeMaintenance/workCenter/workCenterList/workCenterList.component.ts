@@ -1,9 +1,10 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,24 +24,46 @@ import { WorkCenterListService } from './workCenterList.service';
         CommonModule,
         FormsModule,
         GridComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Signal-based ViewChild
+    dataGrid = viewChild(GridComponent);
+
+    // Signal properties
+    workCenterGridHelper = signal<GridHelper>(null);
+    workCenterGridData = signal<GWorkCenter[]>([]);
+
+    // Computed properties
+    workCenterGridConfig = computed<TipGridConfig<GWorkCenter>>(() => {
+        const helper = this.workCenterGridHelper();
+        if (!helper) {
+            return null;
+        }
+        return this.getListGridConfigs();
+    });
+
+    // Non-signal properties
     workCenterListService: WorkCenterListService;
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    workCenterGridHelper: GridHelper;
-    workCenterGridConfig: TipGridConfig<GWorkCenter>
     workCenterGridDataSource: TipGridDataSource<GWorkCenter>;
     gridListGenericName: string;
     gridListContainer: string;
-    workCenterGridData: GWorkCenter [];
 
-    constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(
+        workCenterListService: WorkCenterListService,
+        angularDataService: AngularDataService,
+        workCenterDomain: WorkCenterDomain,
+        messageDialogBoxService: MessageDialogBoxService,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workCenterList', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterListService = workCenterListService;
         this.angularDataService = angularDataService;
@@ -52,19 +75,24 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     }
 
     ngAfterViewInit(): void {
-        this.domain.dataGrid = this.dataGrid;
-        this.workCenterGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
-        this.workCenterGridDataSource = new TipGridDataSource(
-            this.domain.getOriginalGridData.bind(this.domain),
-            this.domain.getCurrentWorkCenterGridResults.bind(this.domain),
-            this.domain.getCurrentSelectedRecord.bind(this.domain),
-            this.domain.getCurrentRecordIndex.bind(this.domain),
-            this.domain.setCurrentWorkCenterGridResults.bind(this.domain),
-            this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
-        )
+        const gridComp = this.dataGrid();
+        if (gridComp) {
+            this.domain.dataGrid = gridComp;
+            this.workCenterGridHelper.set(
+                new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, gridComp.getGridInstance())
+            );
+            this.workCenterGridDataSource = new TipGridDataSource(
+                this.domain.getOriginalGridData.bind(this.domain),
+                this.domain.getCurrentWorkCenterGridResults.bind(this.domain),
+                this.domain.getCurrentSelectedRecord.bind(this.domain),
+                this.domain.getCurrentRecordIndex.bind(this.domain),
+                this.domain.setCurrentWorkCenterGridResults.bind(this.domain),
+                this.domain.setCurrentSelectedRecord.bind(this.domain),
+                this.domain.setCurrentRecordIndex.bind(this.domain)
+            );
 
-        this.loadData();
+            this.loadData();
+        }
     }
 
     ngOnInit(): void {
@@ -85,20 +113,28 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
 
     loadData() {
         if (this.domain.originalGridData) {
-            this.workCenterGridData = this.domain.originalGridData;
+            this.workCenterGridData.set(this.domain.originalGridData);
         } else {
-            this.workCenterGridData = [];
+            this.workCenterGridData.set([]);
         }
-        this.workCenterGridConfig = this.getListGridConfigs();
+        this.cdr.markForCheck();
     }
 
     changeSelectedRow() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
+        const gridComp = this.dataGrid();
+        if (gridComp) {
+            let dataGrid = gridComp.getGridInstance();
+            dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+            GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
+        }
     }
 
     getListGridConfigs () {
+        const helper = this.workCenterGridHelper();
+        if (!helper) {
+            return null;
+        }
+
         let gridConfig = GridComponent.getGridDefaultConfig<GWorkCenter>(this.gridListContainer);
         gridConfig.columns = this.workCenterListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
@@ -120,14 +156,15 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
             e.component.endUpdate();
             this.workCenterGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
-        
-        gridConfig.stateStoring = this.workCenterGridHelper.initGridStateStoring(this.domain.getGridSetting());
-        gridConfig.toolbar = this.workCenterGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.stateStoring = helper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = helper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
+                this.cdr.markForCheck();
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -137,6 +174,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
+                    this.cdr.markForCheck();
                 }
             }
         };

@@ -253,14 +253,14 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
-        this.domain.isCreatingNew = true;
-        this.domain.isEditMode = true;
-        this.domain.personnelIdLocked = false;
-        if(this.tipSharedService.stateInfoService.getCurrentState() == "/app/accesscontrol/loginid/loginiddetails")
-        {
-            this.triggerDisablePersonnelId();
-        }
+        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]).then(success => {
+            if (success) {
+                this.domain.isCreatingNew = true;
+                this.domain.isEditMode = true;
+                this.domain.personnelIdLocked = false;
+                this.triggerDisablePersonnelId();
+            }
+        });
     }
 
     createNewBusinessUnit() {
@@ -1138,15 +1138,6 @@ export class LoginIdCommonController extends BaseComponentController {
             }
         }
     }
-
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Uses NavigationService for proper path mapping
-     */
-    protected convertStateToRoute(stateName: string): string {
-        return this.navigationService.getRouteForState(stateName);
-    }
-
 }
 
 type modifyPasswordType = {
