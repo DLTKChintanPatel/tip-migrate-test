@@ -80,6 +80,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   @Output() saveAttachmentGrp = new EventEmitter<number>()
   @Output() updateViewingDoc = new EventEmitter<boolean>();
+  // ✨ Emit when attachments are loaded/changed (for parent to react)
+  @Output() attachmentsChanged = new EventEmitter<ExtendedTipAttachment[]>();
 
   @ViewChild(TipAttachmentBarMaintenanceComponent) maintenanceComponent: TipAttachmentBarMaintenanceComponent;
   @ViewChild(TipDownloadFileComponent) downloadFileComponent: TipDownloadFileComponent;
@@ -217,6 +219,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
       this.loadedAttachmentCoreSettings.attachmentGrp = 0;
     }
     this.attachments = attachments;
+    // ✨ Emit event to notify parent that attachments have been loaded
+    this.attachmentsChanged.emit(attachments);
     return attachments;
   }
 
@@ -234,6 +238,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     attachments.forEach(r => r.attachmentGrp = attachment.attachmentGrp);
     this.attachments = attachments;
     this.emitAttachmentGrp(attachment.attachmentGrp)
+    // ✨ Emit event to notify parent that attachments have changed (save)
+    this.attachmentsChanged.emit(this.attachments);
   }
 
   emitAttachmentGrp(grp) {
@@ -252,6 +258,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     this.settings.attachmentGrp = attachmentGrp;
     this.loadedAttachmentCoreSettings.attachmentGrp = attachmentGrp;
     this.saveAttachmentGrp.emit(attachmentGrp);
+    // ✨ Emit event to notify parent that attachments have changed (delete)
+    this.attachmentsChanged.emit(this.attachments);
   }
 
   triggerUpdateViewingDoc(viewingDoc: boolean) {
