@@ -51,8 +51,8 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         this.navigate(['/app/trainingmanagement/tmclassscheduling/classschedulinglist']);
     }
 
-    navToFormViewTab(): void {
-        this.navigate(['/app/trainingmanagement/tmclassscheduling/tmclass']);
+    navToFormViewTab(): Promise<boolean> {
+        return this.navigate(['/app/trainingmanagement/tmclassscheduling/tmclass']);
     }
 
     setRecord(record: TmTrainingClassRecord): void {

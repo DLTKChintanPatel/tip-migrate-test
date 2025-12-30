@@ -406,15 +406,6 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         return isValidationPassed;
     }
 
-    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
-        let shouldPreventStateChange = false;
-        let leavingState = transitionInfo.leavingState;
-        let goingToState = transitionInfo.goingToState;
-        let allowedState = [ '/app/dmtype/dmtypeactivation', '/app/dmtype/dmtypecodeusage', '/app/dmtype/dmtypecomments', '/app/dmtype/dmtypeescalation', '/app/dmtype/dmtypeintegration', '/app/dmtype/dmtypevalidation', '/app/dmtype/dmtypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/dmtype/dmtypeuiconfig'));
-        return shouldPreventStateChange;
-    }
-
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach((att, index) => {
             const currentSettings = att.settings();
@@ -435,31 +426,5 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 this.domain.allAttachmentBarComponent[0].lang()
             );
         }
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
-                if (shouldPreventStateChange) {
-                    if (!transitionInfo.leavingState.startsWith('/app/dmtype/dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.showWarningMessage("SAVE_DATA_WARNING").then(() => {
-                            this.domain.saveDataWarningModalActive = false
-                        });
-                    }
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
-    }
-
-    isLanguageEdited(): boolean {
-        return this.domain.localizationService && this.domain.localizationService.edited;
     }
 }// Missing CommonModule export

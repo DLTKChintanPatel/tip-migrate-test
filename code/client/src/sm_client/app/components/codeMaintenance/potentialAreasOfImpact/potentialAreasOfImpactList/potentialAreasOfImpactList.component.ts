@@ -1,5 +1,3 @@
-'use strict';
-
 import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, computed, Signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
