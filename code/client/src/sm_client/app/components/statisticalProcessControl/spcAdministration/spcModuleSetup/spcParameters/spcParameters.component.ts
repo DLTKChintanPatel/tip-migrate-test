@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
@@ -15,6 +15,7 @@ import { CommonModule } from '@angular/common';
     selector: 'spc-parameters',
     templateUrl: './spcParameters.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceTabsComponent,
         CommonModule,
@@ -26,7 +27,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     domain: SpcParametersDomain;
     tipSharedService: TipSharedService;
 
-    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    downloadModuleTypeSettingsComponent = viewChild.required<DownloadModuleTypeSettingsComponent>(DownloadModuleTypeSettingsComponent);
 
     constructor(spcParametersService: SpcParametersService, spcParametersDomain: SpcParametersDomain,
                 tipSharedService: TipSharedService, protected router: Router) {
@@ -94,7 +95,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
             this.domain.recordEdited = true;
         } else {
             if (this.domain.originalGridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
-                let warningMessage = this.vari[0].SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
+                let warningMessage = this.lang().SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedOriginalRecord);
@@ -180,7 +181,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
+        this.downloadModuleTypeSettingsComponent().showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
     }
 
     updateDmWhereUsedList(): void {

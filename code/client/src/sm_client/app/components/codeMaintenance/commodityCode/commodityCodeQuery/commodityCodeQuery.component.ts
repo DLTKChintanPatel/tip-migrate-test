@@ -39,7 +39,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class CommodityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeQueryService: CommodityCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -57,7 +56,6 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
         this.domain = commodityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -86,7 +84,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
         this.commodityCodeQueryService.listCommodityCodes( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.commCodeList;

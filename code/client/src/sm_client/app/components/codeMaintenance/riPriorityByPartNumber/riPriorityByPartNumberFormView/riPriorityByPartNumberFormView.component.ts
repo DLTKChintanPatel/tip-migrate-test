@@ -40,7 +40,6 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
     navigationService: NavigationService;
     newRiPriorityByPartNumberRecord: any;
     record: RiPriorityWithNamesDTO;
-    vari: any[];
     readOnly: boolean;
     partNumberMRUValues: string[];
     priorityComboList: string[];
@@ -72,7 +71,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
 
     validationCheck() {
         if (!this.record.partNumber && this.domain.newRecord) {
-            let warningMessage = this.vari[0]['PARTNUM_REQUIRED'] ? this.vari[0]['PARTNUM_REQUIRED'] : 'PARTNUM_REQUIRED';
+            let warningMessage = this.lang()['PARTNUM_REQUIRED'] ? this.lang()['PARTNUM_REQUIRED'] : 'PARTNUM_REQUIRED';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -109,7 +108,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
 
         this.riPriorityByPartNumberFormViewService.saveOrUpdateRiPriority(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.riPriorityRecord) {
                 this.record = data.riPriorityRecord;
@@ -118,8 +117,8 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
                 this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
                 this.domain.clearFlags();
                 if (data.priorityChangeList && data.priorityChangeList.length > 0) {
-                    let warningMessage = this.vari[0].OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PART_NUMBER);
+                    let warningMessage = this.lang().OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
+                    warningMessage = warningMessage.replace("%1%", this.lang().PART_NUMBER);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.updateRiRecordsPrioritys();
@@ -140,7 +139,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
 
         this.riPriorityByPartNumberFormViewService.updateRiRecordsPriority(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -169,7 +168,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

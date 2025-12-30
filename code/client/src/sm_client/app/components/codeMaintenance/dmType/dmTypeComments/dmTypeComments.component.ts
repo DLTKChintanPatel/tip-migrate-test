@@ -24,7 +24,6 @@ import { DmTypeService } from '../dmType.service';
     ]
 })
 export class DmTypeComments extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
     screenIsViewOnly: boolean;
     gridCanEdit: boolean;
@@ -36,17 +35,12 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService, router: Router) {
 		super("dmTypeComments", domain, tipSharedService, dmTypeService, router);
 			this.angularDataService = tipSharedService.angularDataService;
-			this.hasSavedAttachmentBars = false;
 			
 		}
 		
 		ngOnInit(): void {
 			super.onInit();
 			this.manageScreenAccess();
-			this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-				this.vari = this.angularDataService.returnLanguage();
-			});
-
 			this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
 				this.domain.dmType.isAttachmentModified = "F";
@@ -154,31 +148,5 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
-                    return false;
-                } else {
-                    if (!this.hasSavedAttachmentBars) {
-                        let goingToState = transitionInfo.goingToState;
-                        let goingToStateParams = transitionInfo.goingToStateParams;
-                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
-                            this.hasSavedAttachmentBars = true;
-                            this.navigate([goingToState], goingToStateParams);
-                        });
-                        return false;
-                    }
-                }
-            }
-            break;
-        }
-        return true;
     }
 }// Missing CommonModule export

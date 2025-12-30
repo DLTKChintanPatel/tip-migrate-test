@@ -92,6 +92,11 @@
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
     </property>
+    <property name="hostManaged" type="string">
+      <column length="1" name="HOST_MANAGED" not-null="true" default="'F'">
+        <comment>Host Managed Flag: Indicates if this routing is managed by the host ERP system (T/F). When T, routing was created/imported from host system and certain fields may be read-only.</comment>
+      </column>
+    </property>
     <property name="routeType" type="string">
       <column length="1" name="ROUTE_TYPE" not-null="true" default="'S'"/>
     </property>

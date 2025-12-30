@@ -99,7 +99,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig<GCaCode>(this.gridListContainer);
-        gridConfig.columns = this.correctiveActionCodeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.correctiveActionCodeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {

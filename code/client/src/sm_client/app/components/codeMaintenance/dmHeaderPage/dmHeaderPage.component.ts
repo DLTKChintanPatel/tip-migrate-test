@@ -1,9 +1,8 @@
 import { Router, RouterModule } from '@angular/router';
-'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import BaseComponentController from '../../baseComponent.controller';
+import { DmHeaderPageCommonController } from './dmHeaderPageCommon.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
@@ -12,7 +11,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
 import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmProcessReportRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
     selector: 'dm-header-page',
@@ -25,22 +23,17 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 
-export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
+export class DmHeaderPage extends DmHeaderPageCommonController implements OnInit, OnDestroy {
     dmHeaderPageService: DmHeaderPageService;
     angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
-    
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageService = dmHeaderPageService;
         this.angularDataService = angularDataService;
-        this.domain = dmHeaderPageDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -159,7 +152,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -177,7 +170,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dmHeaderPageService.deleteDmHeaderPage(params).subscribe(data => {
             if (data && data.message && data.message !== 'RECORD_DELETED') {
                 let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_RECORD_CONFIRM);
+                this.messageDialogBoxService.show(warningMessage, this.lang().DELETE_RECORD_CONFIRM);
             } else {
                 this.removeFromGrid();
             }
@@ -210,16 +203,16 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         // this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params: DmProcessReportRequestDTO = this.domain.currentSelectedRecord;
         if (!params.rptHeader) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (params.rptOrder == null) {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ((params.dfltLinesHeader && params.dfltLinesHeader > 7) || (params.dfltLinesFooter && params.dfltLinesFooter > 7) || 
         (params.dfltLinesBody && params.dfltLinesBody > 7)) {
-            this.messageDialogBoxService.show(this.vari[0].HEADER_BODY_FOOTER_BLANK_LINES, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().HEADER_BODY_FOOTER_BLANK_LINES, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.dmHeaderPageService.updateSaveDmHeaderPage(params).subscribe(data => {
                 if (data && data.message && data.message !== 'RECORD_UPDATE' && data.message !== 'RECORD_SAVE') {
-                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().DUPLICATE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data) {
                         this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
@@ -238,42 +231,5 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
         this.domain.clearFlags();
         this.domain.dispatchEvent('DM_HEADER_PAGE_RECORD_CHANGED');
-    }
-
-    checkShouldPreventStateChange(goingToState) {
-        let shouldPreventStateChange = false;
-        let dmHeaderPageTabList = [
-            'dmHeaderPageGeneral',
-            'dmHeaderPageBody'
-        ];
-        if (dmHeaderPageTabList.indexOf(this.name) != -1) {
-            let allowedState = [
-                '/app/dmheaderpage/dmheaderpagegeneral',
-                '/app/dmheaderpage/dmheaderpagebody'
-            ];
-            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        }
-        return shouldPreventStateChange;
-    }
-
-    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        console.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                console.info("goingtostate=", transitionInfo.goingToState);
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
-                if (shouldPreventStateChange) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }

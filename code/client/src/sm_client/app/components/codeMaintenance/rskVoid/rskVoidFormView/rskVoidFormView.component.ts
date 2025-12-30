@@ -42,7 +42,6 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newRskVoidRecord: any;
-    vari: any[];
     readOnly: boolean;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -83,7 +82,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

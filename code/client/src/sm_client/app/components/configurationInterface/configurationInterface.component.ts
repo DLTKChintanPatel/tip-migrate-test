@@ -60,7 +60,7 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -75,11 +75,11 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     
     getAgentText(agents: ExtAgentInfoDTO): string {
         if (agents.agentType === 'MaterialTransactions') {
-            return this.vari[0].MATERIAL_TRANSACTIONS;
+            return this.lang().MATERIAL_TRANSACTIONS;
         } else if (agents?.agentType == 'Contract') {
-            return this.vari[0].PROJECT;
+            return this.lang().PROJECT;
         } else if (agents.mrpType === 'SAP' && agents.agentType === 'VendorApproval') {
-            return this.vari[0].VENDOR_APPROVAL;
+            return this.lang().VENDOR_APPROVAL;
         } else {
             return agents.agentType;
         }

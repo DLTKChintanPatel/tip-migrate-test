@@ -4,9 +4,9 @@
         <div class="col-md-12">
             <div class="row">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="generalFields">
-                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
-                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                    <div class="tipitem margin-betn-divs" style="border:0px">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields()">
+                            <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                     </div>
                 </div>
@@ -15,22 +15,22 @@
     </div>
     <div class="row margin-btn-rows" >
         <div class="col-md-12">
-            <button id='gtProcessPmResultsButton1' type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow || !isIntervalRowSelected() || domain.recordEdited || domain.gtSelectRow.inspStatus == 'C'"> {{vari[0].MAINTENANCE_DETAILS}} </button>
-            <button id='gtProcessPmResultsButton2' type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{vari[0].PM_COMPLETE}} </button>
-            <button id='gtProcessPmResultsButton3' type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
-            <button id='gtProcessPmResultsButton4' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{vari[0].STANDARD_COMMENT}} </button>
+            <button id='gtProcessPmResultsButton1' type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow() || !isIntervalRowSelected() || domain.recordEdited() || domain.gtSelectRow().inspStatus == 'C'"> {{lang().MAINTENANCE_DETAILS}} </button>
+            <button id='gtProcessPmResultsButton2' type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow().inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{lang().PM_COMPLETE}} </button>
+            <button id='gtProcessPmResultsButton3' type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow().inspStatus == 'C'" (click)="generateNc()"> {{lang().GENERATE_NC}} </button>
+            <button id='gtProcessPmResultsButton4' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{lang().STANDARD_COMMENT}} </button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].MAINTENANCE_SCHEDULING}}">{{vari[0].MAINTENANCE_SCHEDULING}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().MAINTENANCE_SCHEDULING}}">{{lang().MAINTENANCE_SCHEDULING}}</legend>
                 <tip-grid #maintScheduling
                     [gridContainer]="maintSchedulingContainer"
-                    [gridConfig]="maintSchedulingGridConfig"
-                    [results]="maintSchedulingGridData"
+                    [gridConfig]="maintSchedulingGridConfig()"
+                    [results]="maintSchedulingGridData()"
                     [stateGenericName]="maintSchedulingGenericName"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>       
             </fieldset>
         </div>
@@ -38,22 +38,22 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].STANDARD_TOOL_NUMBERS}}">{{vari[0].STANDARD_TOOL_NUMBERS}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().STANDARD_TOOL_NUMBERS}}">{{lang().STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button id='gtProcessPmResultsButton5' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
-                        <button id='gtProcessPmResultsButton6' class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
+                        <button id='gtProcessPmResultsButton5' class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow().businessUnit">{{lang().AUDIT_TRAIL}}</button>
+                        <button id='gtProcessPmResultsButton6' class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{lang().INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
-                            <button id='gtProcessPmResultsButton7' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
+                            <button id='gtProcessPmResultsButton7' class="btn" attr.title="{{lang().NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton8' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
+                            <button id='gtProcessPmResultsButton8' class="btn" attr.title="{{lang().DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
+                            <button id='gtProcessPmResultsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!gridDataModified()" (click)="saveToolGridData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
+                            <button id='gtProcessPmResultsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!gridDataModified()" (mousedown)="cancelToolGridEdit()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
@@ -63,11 +63,11 @@
                     <div class="col-md-12">
                         <tip-grid #stdToolNum
                             [gridContainer]="stdToolNumGridContainer"
-                            [gridConfig]="stdToolNumGridConfig"
-                            [results]="stdToolNumGridData"
+                            [gridConfig]="stdToolNumGridConfig()"
+                            [results]="stdToolNumGridData()"
                             [stateGenericName]="stdToolNumGenericName"
-                            [lang]="vari[0]"
-                            [gridHelper]="stdToolNumGridHelper"
+                            [lang]="lang()"
+                            [gridHelper]="stdToolNumGridHelper()"
                             [templates]="[
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
                                 {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
@@ -80,16 +80,17 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
-            <label>{{ vari[0].INSPECTORS_REMARKS }}</label>
+            <label>{{ lang().INSPECTORS_REMARKS }}</label>
             <dx-html-editor id='gtProcessPmResultsHTMLEditor1' #inspRemarkContainer
-                [(value)]="currentPrevMaintRec.remarkText"
+                [value]="remarkText()"
+                (onValueChanged)="onInspectorRemarkTextChanged($event)"
                 [readOnly]="isReadOnlyOrNoEditClsAccess()"
                 [disabled]="false">
             </dx-html-editor>
 
             <tip-attachment-bar #inspectorsRemarks
                 class="dropdown"
-                [vari]="vari"
+                [lang]="lang()"
                 [(settings)]="inspectorsRemarksSettings"
                 (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)">
             </tip-attachment-bar>
@@ -97,15 +98,15 @@
     </div>
 </div>
 
-<tip-linked-nc-creation-prompt [lang]='vari[0]' *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
-<tip-standard-text-find-form [lang]='vari[0]' [businessUnit]="userData.businessUnit" [module]="'appliesToGtResult'" *ngIf="standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormGridClickOK($event)"></tip-standard-text-find-form>
-<tip-asset-number-find-form [lang]='vari[0]' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-location-find-form [lang]='vari[0]' *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-maintenance-details *ngIf="maintenanceDetails.componentLoaded" (onSaveClicked)="maintenanceDetailCallback($event)"></tip-maintenance-details>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-linked-nc-creation-prompt [lang]='lang()' *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
+<tip-standard-text-find-form [lang]='lang()' [businessUnit]="userData.businessUnit" [module]="'appliesToGtResult'" *ngIf="standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormGridClickOK($event)"></tip-standard-text-find-form>
+<tip-asset-number-find-form [lang]='lang()' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-location-find-form [lang]='lang()' *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-maintenance-details *ngIf="maintenanceDetails.componentLoaded" [lang]="lang()" (onSaveClicked)="maintenanceDetailCallback($event)"></tip-maintenance-details>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
 <!-- Reassign and Find Assignee model -->
-<tip-reassignee-find-form [lang]='vari[0]' *ngIf="reassigneeFindFormComponent.componentLoaded" fromModuleScreen="GT_PROCESS" [parentScope]="parentScope" (onReassign)="setValueFromAssigneeFindForm($event)"></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]='lang()' *ngIf="reassigneeFindFormComponent.componentLoaded" fromModuleScreen="GT_PROCESS" [parentScope]="parentScope" (onReassign)="setValueFromAssigneeFindForm($event)"></tip-reassignee-find-form>
 
 
 <!-- General warning modal -->
@@ -116,9 +117,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='gtProcessPmResultsButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}">
+                <button id='gtProcessPmResultsButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{lang().OK }}">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].OK }}
+                        {{lang().OK }}
                     </div>
                 </button>
             </div>
@@ -134,14 +135,14 @@
                 {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button id='gtProcessPmResultsButton12' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo()" attr.title="{{vari[0].NO }}">
+                <button id='gtProcessPmResultsButton12' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo()" attr.title="{{lang().NO }}">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].NO }}
+                        {{lang().NO }}
                     </div>
                 </button>
-                <button id='gtProcessPmResultsButton13' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes()" attr.title="{{vari[0].OK }}">
+                <button id='gtProcessPmResultsButton13' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes()" attr.title="{{lang().OK }}">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].OK }}
+                        {{lang().OK }}
                     </div>
                 </button>
             </div>
@@ -157,14 +158,14 @@
                 {{warningYesNoMessage2}}
             </div>
             <div class="modal-footer">
-                <button id='gtProcessPmResultsButton14' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo2()" attr.title="{{vari[0].NO }}">
+                <button id='gtProcessPmResultsButton14' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo2()" attr.title="{{lang().NO }}">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].NO }}
+                        {{lang().NO }}
                     </div>
                 </button>
-                <button id='gtProcessPmResultsButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes2()" attr.title="{{vari[0].OK }}">
+                <button id='gtProcessPmResultsButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes2()" attr.title="{{lang().OK }}">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].OK }}
+                        {{lang().OK }}
                     </div>
                 </button>
             </div>
@@ -177,39 +178,39 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].GT_CALIBRATION_STD_TOOL_NUM_HISTORY}}</h5>
+                <h5 class="modal-title">{{lang().GT_CALIBRATION_STD_TOOL_NUM_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                     <div class="row margin-btn-rows">   
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label>{{vari[0].ASSET_NUMBER}}</label>
+                            <label>{{lang().ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input id='gtProcessPmResults1' type="text" name="toolNum" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off">
+                            <input id='gtProcessPmResults1' type="text" name="toolNum" class="form-control" [(ngModel)]="domain.gtSelectRow().toolNum" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <label>{{lang().DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input id='gtProcessPmResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off">
+                            <input id='gtProcessPmResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow().toolNumDesc" readonly name="none" autocomplete="off">
                         </div>
                     </div>  
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid #historyDataGrid
                             [gridContainer]= "historyListGridContainer"
-                            [gridConfig]= "stdToolNumHistoryListGridConfig"
-                            [results]= "historyList"
+                            [gridConfig]= "stdToolNumHistoryListGridConfig()"
+                            [results]= "historyList()"
                             [stateGenericName]= "historyListGenericName"
-                            [lang]= "vari[0]">
+                            [lang]= "lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='gtProcessPmResultsButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                <button id='gtProcessPmResultsButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].OK}}
+                        {{lang().OK}}
                     </div>
                 </button>
             </div>

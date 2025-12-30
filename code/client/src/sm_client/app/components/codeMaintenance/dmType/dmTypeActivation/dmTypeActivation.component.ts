@@ -57,7 +57,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.frequencyTypeList = frequencyTypeList;
         this.domain.validNotificationTemplate = true;
-        this.allowTypeList = getAllowTypeList(this.vari[0]);
+        this.allowTypeList = getAllowTypeList(this.lang());
 
 	}
 
@@ -65,9 +65,6 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 		super.onInit();
         this.manageScreenAccess();
         this.loadHeaderList();
-		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
@@ -85,7 +82,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
 	}
 
     useSecuredFileSystemAccess (): boolean {
-        return (this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
+        return (this.lang().ACTIVATE_SECURED_FILE_SYSTEM_ACCESS === 'TRUE');
     }
 
     lookupAssignedTo(): void {
@@ -141,21 +138,5 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
         if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
     }
 }// Missing CommonModule export

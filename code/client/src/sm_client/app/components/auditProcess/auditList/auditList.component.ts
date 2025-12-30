@@ -133,14 +133,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     ngAfterViewInit(): void {
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
 
-        if (this.vari) {
-            this.setPwAdminAndLoadGridConfig();
-
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.setPwAdminAndLoadGridConfig();
             });
+        } else {
+            this.setPwAdminAndLoadGridConfig();
+
         }
 
         this.activate();
@@ -207,7 +206,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     listGridConfig() {
        // super.activate();
         let gridConfig = this.auditListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
+        gridConfig.columns = this.auditListService.getAuditListGridColumns(this.lang());
         if (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
             gridConfig.export = {
                 "enabled":                 false,
@@ -259,8 +258,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);
 
         gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,  (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent,  (() => this.openPivotGrid())));
 
         return gridConfig;
 
@@ -350,8 +349,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     buildAdditionalGridColumns() {
         let dataGrid = this.auditListGridComponent.getGridInstance();
-        let columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let columns = this.auditListService.getAuditListGridColumns(this.lang());
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,7 +11,7 @@ import * as lodash from 'lodash';
 import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
@@ -22,23 +22,57 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         CommonModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    changed: boolean;
-    isDataLoading: boolean;
-    workOrderAttachSettings: TipAttachmentSettings;
+    // Signal properties (template-reactive properties)
+    workOrderNotesSignal = signal<string>('');
+    workOrderAttachSettingsSignal = signal<TipAttachmentSettings>({} as TipAttachmentSettings);
+    changedSignal = signal<boolean>(false);
+    isDataLoadingSignal = signal<boolean>(false);
+
+    // Backward-compatible getters and setters
+    get workOrderNotes(): string { return this.workOrderNotesSignal(); }
+    set workOrderNotes(value: string) { this.workOrderNotesSignal.set(value); }
+
+    get workOrderAttachSettings(): TipAttachmentSettings { return this.workOrderAttachSettingsSignal(); }
+    set workOrderAttachSettings(value: TipAttachmentSettings) { this.workOrderAttachSettingsSignal.set(value); }
+
+    get changed(): boolean { return this.changedSignal(); }
+    set changed(value: boolean) { this.changedSignal.set(value); }
+
+    get isDataLoading(): boolean { return this.isDataLoadingSignal(); }
+    set isDataLoading(value: boolean) { this.isDataLoadingSignal.set(value); }
+
+    // Non-signal properties
     tabSaved: boolean;
     workOrderData: WorkOrderQueryResultMod = {};
     dataLoading: boolean;
-    workOrderNotes: string;
     prevAttachmentGrp: number;
 
-    @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
- 
-   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
-        super("woOpStepRel", domain, tipSharedService, router);
+    // Signal-based ViewChild
+    workOrderAttachmentComponent = viewChild<TipAttachmentBarComponent>("workOrderAttachment");
 
+    constructor(
+        private readonly woNotesService: WONotesService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
+        super("woOpStepRel", domain, tipSharedService, router);
+    }
+
+    // Helper functions for signal updates
+    updateWorkOrderNotes(value: string): void {
+        this.workOrderNotesSignal.set(value);
+        this.dataChanged();
+    }
+
+    updateWorkOrderAttachSettings(settings: TipAttachmentSettings): void {
+        this.workOrderAttachSettingsSignal.set(settings);
     }
 
     ngOnInit(): void {
@@ -60,7 +94,10 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.domain.allAttachmentBarComponents = [ this.workOrderAttachmentComponent ];
+        const attachComp = this.workOrderAttachmentComponent();
+        if (attachComp) {
+            this.domain.allAttachmentBarComponents = [attachComp];
+        }
     }
 
     ngOnDestroy(): void { 
@@ -104,6 +141,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     saveAttachments (attachmentGrp: number) {
         this.workOrderAttachSettings.attachmentGrp = attachmentGrp;
         this.dataChanged();
+        this.cdr.markForCheck();
     }
 
     getCurrentSelectedWorkOrder() {
@@ -130,7 +168,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     getWorkOrderNotes() {
-        if (!isObjectNullOrEmpty(this.domain.selectedListRow)) {
+        // Don't fetch notes if selectedListRow doesn't exist or workOrder is null/empty (new work order being created)
+        if (!isObjectNullOrEmpty(this.domain.selectedListRow) && !isNullOrEmpty(this.domain.selectedListRow.workOrder)) {
             this.dataLoading = true;
             let request: WorkOrderNotesRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
@@ -147,11 +186,18 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
                         this.prevAttachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
+                        this.cdr.markForCheck();
                     }
                     setTimeout(() => {
                         this.isDataLoading = false;
                     }, 600);
                 });
+        } else {
+            // For new work orders, initialize with empty values
+            this.workOrderNotes = "";
+            this.workOrderAttachSettings.attachmentGrp = 0;
+            this.prevAttachmentGrp = 0;
+            this.cdr.markForCheck();
         }
     }
 
@@ -179,6 +225,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                         this.domain.recordEdited = false;
                         this.domain.selectedListRow.attachmentGrp = data.attachmentGrp;
                         this.domain.selectedListRow.workOrderNoteMtsn = data.notesMtsn;
+                        this.cdr.markForCheck();
                         setTimeout(() => {
                             this.isDataLoading = false;
                         }, 600);
@@ -188,12 +235,15 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     updateDmWhereUsedList(): void {
-        this.workOrderAttachmentComponent.settings.prevAttachGrp = this.prevAttachmentGrp;
-        this.workOrderAttachmentComponent.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
-        this.workOrderAttachmentComponent.settings.whereUsedModule = "WO";
-        this.workOrderAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
-            null, "WO Notes", this.domain.selectedListRow.workOrder);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.workOrderAttachmentComponent]);
+        const attachComp = this.workOrderAttachmentComponent();
+        if (attachComp) {
+            attachComp.settings.prevAttachGrp = this.prevAttachmentGrp;
+            attachComp.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
+            attachComp.settings.whereUsedModule = "WO";
+            attachComp.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
+                null, "WO Notes", this.domain.selectedListRow.workOrder);
+            TipAttachmentBarComponent.updateDmWhereUsedList([attachComp]);
+        }
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -203,7 +253,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

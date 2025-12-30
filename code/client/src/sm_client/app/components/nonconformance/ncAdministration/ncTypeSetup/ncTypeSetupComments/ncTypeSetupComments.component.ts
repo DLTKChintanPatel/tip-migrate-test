@@ -54,10 +54,6 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
         this.suppressSave = false;
         this.hasSavedAttachmentBars = false;
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.commentAttachmentSetting.attachmentGrp = 0;
             this.domain.ncType.isAttachmentModified = "F";
@@ -186,7 +182,6 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            // this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
                             this.navigate([goingToState], goingToStateParams);
                         });
                         

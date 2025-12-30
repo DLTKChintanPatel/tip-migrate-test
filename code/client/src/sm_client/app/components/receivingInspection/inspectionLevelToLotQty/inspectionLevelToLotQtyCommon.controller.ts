@@ -16,7 +16,7 @@ export class InspectionLevelToLotQtyCommonController extends BaseComponentContro
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url]);
         }
     }
 }

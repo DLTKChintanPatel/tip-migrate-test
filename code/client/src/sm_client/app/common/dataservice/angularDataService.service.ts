@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import $log from 'hlog';
 import $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -1038,6 +1038,8 @@ import { NcSerialCreateListDTO } from './dto/ncSerialCreateListDTO.model';
 import { NcSerialClsListDTO } from './dto/ncSerialClsListDTO.model';
 import { ValidatePartNumberRequestDTO } from './dto/validatePartNumberRequestDTO.model';
 import { ValidatePartNumberResponseDTO } from './dto/validatePartNumberResponseDTO.model';
+import { ValidateCustomerPartRelationRequestDTO } from './dto/validateCustomerPartRelationRequestDTO.model';
+import { ValidateCustomerPartRelationResponseDTO } from './dto/validateCustomerPartRelationResponseDTO.model';
 import { ValidateSerialAllotmentResponseDTO } from './dto/validateSerialAllotmentResponseDTO.model';
 import { NcCaCoLetterResponseDTO } from './dto/ncCaCoLetterResponseDTO.model';
 import { NcCaCoLetterRequestDTO } from './dto/ncCaCoLetterRequestDTO.model';
@@ -2862,7 +2864,7 @@ import { AssociatedSubTierListRequestDTO } from './dto/associatedSubTierListRequ
 import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListResponseDTO.model';
 import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
@@ -2947,7 +2949,7 @@ export class AngularDataService {
     systemDelimiter: string;
 
     deleteOnUnload: boolean;
-    languageObject: any;
+    readonly languageObject = signal<any>([{}]);
 
     loadingVisible: boolean;
     pollForLoggedInUsersTimeout: any;
@@ -2960,7 +2962,6 @@ export class AngularDataService {
     savedFiles: any[] = [];
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
-    vari: any;
     listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
@@ -3014,19 +3015,33 @@ export class AngularDataService {
     }
 
     updateLanguage(changes) {
-        let langProperties = this.languageObject[0];
-        if (changes && langProperties) {
-            changes.forEach(({ key, label }) => {
-                if (key && label) {
-                    langProperties[key] = label;
-                }
+        if (changes && changes.length > 0) {
+            this.languageObject.update(currentValue => {
+                if (!currentValue?.[0]) return currentValue;
+
+                // Create a shallow copy of the array
+                const newArray = [...currentValue];
+                // Create a shallow copy of the first element (the Map)
+                const newLangProperties = { ...newArray[0] };
+
+                // Apply changes to the copy
+                changes.forEach(({ key, label }) => {
+                    if (key && label) {
+                        newLangProperties[key] = label;
+                    }
+                });
+
+                // Update the first element with the new copy
+                newArray[0] = newLangProperties;
+
+                return newArray;
             });
         }
     }
 
     setLanguage(lang) {
         // alert("ds  "+lang);
-        this.languageObject = lang;
+        this.languageObject.set(lang);
     }
 
     getLanguageListFromServer() {
@@ -3034,7 +3049,7 @@ export class AngularDataService {
     }
 
     returnLanguage() {
-        return this.languageObject;
+        return this.languageObject();
     }
 
     setUser(user: User) {
@@ -3139,10 +3154,8 @@ export class AngularDataService {
                 console.error('Server Request Error Response: ', response);
                 console.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    let vari = this.getLanguageObject();
-                    if (!vari || !vari[0]) {
-                        vari = [];
-                        vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                        this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
@@ -3150,10 +3163,6 @@ export class AngularDataService {
                 return throwError(response);
             }),
         );
-    }
-
-    getLanguageObject() {
-        return this.languageObject;
     }
 
     getDummyObservable<T>() {
@@ -3337,9 +3346,8 @@ export class AngularDataService {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
                     if (response.status == 401 || response.statusText == 'Unauthorized') {
-                        if (!this.vari || !this.vari[0]) {
-                            this.vari = [];
-                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                            this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                         }
                         showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                     }
@@ -3497,9 +3505,8 @@ export class AngularDataService {
                 $log.error('Server Request Error: ', response);
                 $log.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    if (!this.languageObject || !this.languageObject[0]) {
-                        this.languageObject = [];
-                        this.languageObject.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                        this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
@@ -6848,6 +6855,11 @@ export class AngularDataService {
 
     validatePartNum(params: ValidatePartNumberRequestDTO) {
         return this.doPut<ValidatePartNumberResponseDTO>('validatePn', params);
+    }
+
+    validateCustomerPartRelation(params: ValidateCustomerPartRelationRequestDTO) {
+        debugger
+        return this.doPut<ValidateCustomerPartRelationResponseDTO>('validateCustomerPartRelation', params);
     }
 
     validateSerialAllotment(params: NcBaseDTO) {

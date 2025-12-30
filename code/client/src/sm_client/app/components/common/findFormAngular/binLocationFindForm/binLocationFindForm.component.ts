@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { BinLocationDTO } from 'src/sm_client/app/common/dataservice/domain/binL
 })
 
 export class BinLocationFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() locationCode: string; //Input filter by location code
     @Output() onOkClicked= new EventEmitter<BinLocationFindFormEvent>();
     multiSelect: boolean = false;
@@ -64,12 +64,12 @@ export class BinLocationFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'binLocationCode',
-                caption:   this.lang.BIN_LOCATION
+                caption:   this.lang()?.BIN_LOCATION
             },
             {
                 alignment: 'center',
                 dataField: 'binLocationCodeDesc',
-                caption:   this.lang.DESCRIPTION
+                caption:   this.lang()?.DESCRIPTION
             }
 
         ];
@@ -86,7 +86,7 @@ export class BinLocationFindFormComponent implements OnInit {
         };
         this.angularDataService.findBinLocList( params ).subscribe( data =>{
             if ( data?.message ) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.list;

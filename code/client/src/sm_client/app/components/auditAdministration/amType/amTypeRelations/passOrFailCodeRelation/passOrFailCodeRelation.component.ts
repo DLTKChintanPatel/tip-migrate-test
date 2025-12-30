@@ -71,8 +71,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -222,7 +221,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
     }
 
     openDeleteRelationConfirmation() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -273,7 +272,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.relationDataEdited ) {
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }

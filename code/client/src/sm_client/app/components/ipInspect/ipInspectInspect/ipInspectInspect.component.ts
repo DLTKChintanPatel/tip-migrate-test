@@ -282,7 +282,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 if (reason) {
                     this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
                     then(() => {
-                        if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                        if(reason == this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
                             this.focusSerialNumberColumn();
                         }
                     });
@@ -367,7 +367,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         if(!this.gridConfigInitialized && this?.ipType && this?.inspectionData?.ipRec && this?.domain?.inspectDetails?.ipPwadmin){
-            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+            this.ipInspectInspectionGridConfig = this.getGridConfig( this.lang() );
             this.gridConfigInitialized = true;
         }
     }
@@ -387,7 +387,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipType = this.inspectionData.ipTypeObj;
         this.setMeasurementFailed(this.domain.ipInspectInspectionGridData);
         if(!this.gridConfigInitialized){
-            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+            this.ipInspectInspectionGridConfig = this.getGridConfig( this.lang() );
             this.gridConfigInitialized = true;
         }
         if (this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
@@ -415,88 +415,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
-        }
-    }
-
-    cleanup ( eventType, transitionInfo ) {
-        var doLogout = true;
-        switch ( eventType ) {
-            case "messageHandler":
-                super.cleanup(eventType, transitionInfo );
-                doLogout = false;
-                break;
-            case "stateChange": {
-                if ( transitionInfo ) {
-                    //Need to show warning when user wants to navigate to different screen without saving
-                    if ( this.domain.getFlagChange() ) {
-                        this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        doLogout = false;
-                        let rows = [];
-                        for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk ||
-                                this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
-                                rows.push(this.domain.ipInspectInspectionGridData[i]);
-                            }
-                        }
-                        this.validateCriteria(rows).then(data => {
-                            var saveDefer = this.saveMultiRow(rows,null);
-                            saveDefer.then(() => {
-                                this.changeState();
-                            });
-                        }, reason => {
-                            if (reason) {
-                                this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
-                                then(() => {
-                                    if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
-                                        this.focusSerialNumberColumn();
-                                    }
-                                });
-                            }
-                        });
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.changeState();
-                            }
-                        });
-                        break;
-                    }
-                }
-                super.cleanup(eventType, transitionInfo );
-                let goingTo = transitionInfo.goingToState;//super.getGoingToState();
-                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-                    this.unlockIP(null);
-                    //this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
-                }
-                doLogout = false; //TODO: check
-                break;
-            }
-            case "tip:download":
-                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
-                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                    doLogout = false;
-                }
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler", transitionInfo);
-                break;
-            case "tip:logout":
-                super.cleanup(eventType, transitionInfo );
-                this.unlockIP( true );
-                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
-                }
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
-    changeState () {
-        this.domain.setFlagChange( false );
-        if ( this.goingToStateWithoutSaving ) {
-            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -976,7 +894,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         if (reason) {
                             this.changeSelectedRow();
                             this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                                if(reason == this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
                                     this.focusSerialNumberColumn();
                                 }
                             });
@@ -1005,7 +923,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             this.changeSelectedRow();
                             this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
                             then(() => {
-                                if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
+                                if(reason == this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
                                     this.focusSerialNumberColumn();
                                 }
                             });
@@ -1038,7 +956,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     && this.domain.ipInspectInspectionGridData[i].critType != "X" && this.domain.ipInspectInspectionGridData[i].critType != "I") {
                     result = false;
                     // Don't clear existing serial numbers - just reject the new entry
-                    let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
+                    let message = this.lang().DUPLICATE_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
@@ -1047,7 +965,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     && this.domain.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.domain.ipInspectInspectionGridData[i].serialNumber != ""
                     && this.domain.ipInspectInspectionGridData[i].serialNumber != null  && serialNumber != "" && serialNumber != null && this.domain.selectedRowIndex != i) {
                     result = false;
-                    let message = this.vari[0].INVALID_SN_PIECE_COMBO;
+                    let message = this.lang().INVALID_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
@@ -1166,7 +1084,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (isNullOrEmptyZeroAsNotNull(this.domain.selectedCriteria.serialNumber)) {
                 if ( this.domain.selectedCriteria.measure ) {
                     canContinue = false;
-                    let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                    let message = this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -1255,7 +1173,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 }
 
                 if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.frcDefectCodeFailCrit == "M" ) {
-                    let message = this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData.join() );
+                    let message = this.lang().ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData.join() );
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve( true );
@@ -1264,7 +1182,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         }
                     });
                 } else if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.frcDefectCodeFailCrit == "P" ) {
-                    let message = this.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
+                    let message = this.lang().DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
                     reject( message );
                 } else {
                     resolve( true );
@@ -1300,7 +1218,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             } );
             this.ipInspectInspectWarningData = warningmess;
             if ( this.ipInspectInspectWarningData.length > 0 ) {
-                let message = this.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
+                let message = this.lang().SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
                 reject( message );
             } else {
                 resolve( true );
@@ -1310,7 +1228,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     faiDetailOpen () {
         ($(this.ipFaiDetail.nativeElement) as any).modal('show');
-        this.ipFaiDetailGridConfig = this.getFaiGridConfig( this.vari[0] );
+        this.ipFaiDetailGridConfig = this.getFaiGridConfig( this.lang() );
         this.getFaiDetailList();
     }
 
@@ -1866,7 +1784,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.dataGrid.getGridInstance().refresh();
             this.dataGrid.getGridInstance().selectRowsByIndexes(indexes);
         } else {
-            let warningMessage = this.vari[0].ROW_CAN_NOT_BE_DELETED;
+            let warningMessage = this.lang().ROW_CAN_NOT_BE_DELETED;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -2020,7 +1938,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
 
             if (findingPopulatedWithoutAction) {
-                let message = this.vari[0].PLEASE_ENTER_ACTION;
+                let message = this.lang().PLEASE_ENTER_ACTION;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.reject();
             } else {
@@ -2077,20 +1995,20 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             }
                             let milStd1916Message = "";
                             if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
-                                milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
+                                milStd1916Message = (this.lang().K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
                             }
                             if (result.failedCritList && result.failedCritList.length > 0) {
                                 if (milStd1916Message.length > 0) {
-                                    milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                    milStd1916Message = milStd1916Message.concat(this.lang().FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
                                 } else {
-                                    milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                                    milStd1916Message = (this.lang().FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
                                 }
                             }
                             if (result.passedCritList && result.passedCritList.length > 0) {
                                 if (milStd1916Message.length > 0) {
-                                    milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                                    milStd1916Message = milStd1916Message.concat(this.lang().FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
                                 } else {
-                                    milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                                    milStd1916Message = (this.lang().FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
                                 }
                             }
                             if (milStd1916Message.length > 0) {
@@ -2183,7 +2101,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     manageRows () {
         if (this.domain.selectedCriteria.critIs100PctRequired == "T") {
-            let message = this.vari[0].MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.domain.selectedCriteria.critCode );
+            let message = this.lang().MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.domain.selectedCriteria.critCode );
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.addRemainingMeasureRows();
@@ -2850,7 +2768,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.customDataCalcGridContainer);
-        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         // gridConfig['bindingOptions'] = {
@@ -2900,7 +2818,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             let row = this.customDataCalcGridData[index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
-                    let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
+                    let warningMessage = this.lang().ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
                     return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
@@ -3035,7 +2953,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         } else {
@@ -3240,8 +3158,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     initiateMachineFunction() {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
 
             if (rows && rows.length > 0) {
@@ -3623,7 +3541,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         }
         if(!canContinue) {
-            let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+            let message = this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
             return Promise.reject(message);
         }
 

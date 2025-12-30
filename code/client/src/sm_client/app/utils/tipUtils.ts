@@ -6,15 +6,15 @@ import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponen
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
-export function getVariMessage(vari: any, keyFori18nTranslation: string): string {
+export function getVariMessage(lang: any, keyFori18nTranslation: string): string {
     /** Trim the key first and then
      * if it exists in property file return value  else return key
      **/
     let translatedi18nPropertyValue = "";
     if (keyFori18nTranslation) {
         translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (vari[0][translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = vari[0][translatedi18nPropertyValue];
+        if (lang[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = lang[translatedi18nPropertyValue];
         }
     }
     return translatedi18nPropertyValue;
@@ -275,7 +275,7 @@ export function viewMoreViewLessFeature (container: any, options: any, columnNam
     updateContent();
 }
 
-export function prepareSingularMessage(notFoundFieldLabels: string[], vari: any): string {
+export function prepareSingularMessage(notFoundFieldLabels: string[], lang: any): string {
     let warningMessage = '';
     if (notFoundFieldLabels.length > 1) {
         let fieldList = '';
@@ -283,10 +283,10 @@ export function prepareSingularMessage(notFoundFieldLabels: string[], vari: any)
             fieldList += "\t\t" + fieldLabel + '\n';
         });
         fieldList += '\n';
-        let multiFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
+        let multiFieldMessage = getVariMessage(lang, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");
         warningMessage = multiFieldMessage.replace("%1%", fieldList);
     } else {
-        let singleFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
+        let singleFieldMessage = getVariMessage(lang, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_SINGLE_FIELD");
         warningMessage = singleFieldMessage.replace("%1%", notFoundFieldLabels[0]);
     }
     return warningMessage;

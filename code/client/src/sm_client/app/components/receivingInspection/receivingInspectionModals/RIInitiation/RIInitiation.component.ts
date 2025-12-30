@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -35,17 +35,9 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/ap
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
-import { ToLowerCaseDirective } from 'src/sm_client/app/common/tipAttributeDirectives/toLowerCase/toLowerCase.directive';
-import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
-import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttributeDirectives/makeValidFloatingPointData/makeValidFloatingPointData.directive';
-import { NgInitDirective } from 'src/sm_client/app/common/tipAttributeDirectives/ngInit/ngInit.directive';
-import { AlphabetOnlyDirective } from 'src/sm_client/app/common/tipAttributeDirectives/alphabetOnly/alphabetOnly.directive';
-import { TrimCommaSeparatedDirective } from 'src/sm_client/app/common/tipAttributeDirectives/trimCommaSeparatedString/trimCommaSeparatedString.directive';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -54,7 +46,6 @@ import { TrimCommaSeparatedDirective } from 'src/sm_client/app/common/tipAttribu
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent,
         TipUiSortableComponent,
         TipQaUiComponent,
         FactoryFindFormComponent,
@@ -65,18 +56,10 @@ import { TrimCommaSeparatedDirective } from 'src/sm_client/app/common/tipAttribu
         RISerialNumber,
         ProgramFindFormComponent,
         ProjectFindFormComponent,
-        CapitalizeDirective,
-        TipTrueFalseValueDirective,
-        ToLowerCaseDirective,
-        ValidateNumber,
-        MakeValidFloatingPointData,
-        NgInitDirective,
-        AlphabetOnlyDirective,
-        TrimCommaSeparatedDirective
+        TipTrueFalseValueDirective
     ]
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
     parentScope: RIInitiation;
@@ -686,21 +669,21 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                                 self.cancelChanges();
                                 ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
                             }
-                            self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                            self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
                         });
                     }
-                    self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                    self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
                 });
                 self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
             } else {
                 if (!this.isSourceInspRecord()) {
                     self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
                 }
-                self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
             }
         });
         // });
-        self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+        self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
     }
 
     setInspectParams() {
@@ -721,7 +704,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
-            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
         }
     }
 
@@ -951,7 +934,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     initialFaiMessage (key) {
         if (this.domain.riSetup.notifyFai == 'T') {
-            let msg = this.vari[0][key];
+            let msg = this.lang()[key];
             msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
             this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -966,7 +949,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     this.inspectionParams.iitype = this.oldIiType;
                     $('#iitypeInitiation').focus();
                 }
-                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
             });
         }
     }
@@ -982,23 +965,23 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     inspectionTypeChanged() {
         if (this.oldIitype == 'F' && this.inspectionParams.iitype != 'F' && this.domain.riSetup.notifyFai == 'T') {
-            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            let msg = this.lang().FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.isSourceInspRecord()) {
                         this.inspectionParams.iitype = 'F';
                         this.oldIitype = 'F';
                     }
-                    this.modalHeader = this.vari[0][this.headerList['F']];
+                    this.modalHeader = this.lang()[this.headerList['F']];
                 } else {
                     this.oldIitype = this.inspectionParams.iitype;
-                    this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                    this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
                     $('#iitypeInitiation').focus();
                 }
             });
         } else {
             this.oldIitype = this.inspectionParams.iitype;
-            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
         }
     }
 
@@ -1039,7 +1022,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
+        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
@@ -1266,12 +1249,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             let missingParams = this.getMissingSiRequiredParams();
             if (!isNullOrEmpty(missingParams)) {
                 if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
-                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    let message = this.lang().NON_SERIALIZED_WARN_MSG_PREVENT;
                     message = message.replace("%1%", missingParams);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject();
                 } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
-                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    let message = this.lang().NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", missingParams);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {

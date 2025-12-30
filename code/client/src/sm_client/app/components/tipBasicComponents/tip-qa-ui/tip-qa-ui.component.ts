@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,10 +19,21 @@ import { ValidationSetupComponent } from './validation-setup/validation-setup.co
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
 
+/**
+ * BUG FIX: Part Number Quick Find - Numeric validation error on first character entry
+ *
+ * ISSUE: When changing from "Sequence Number" (numeric field) to "Part Number" (text field)
+ * in Quick Find, typing the first character (e.g., 'f') would trigger error:
+ * "Numeric field has an invalid numeric format"
+
+ * FIX: Added elementType to TipQaUiState interface so ngDoCheck properly detects when
+ * elementType changes and triggers DOM re-rendering via markForCheck().
+ */
 interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
+    elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
 }
 
 @Component({
@@ -47,28 +58,28 @@ interface TipQaUiState {
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     name: string;
     uniqueGroups: string[];
     groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
-    vari: Array<Map<string, string>>
 
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
     private changeTimeout: any;
+    // BUG FIX: Initialize elementType in previousState to enable change detection
     private previousState: TipQaUiState = {
         elementValue: null,
         readOnlyState: null,
-        attachmentLen: null
+        attachmentLen: null,
+        elementType: null  // BUG FIX: Track elementType changes
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
-        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 
@@ -195,11 +206,13 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return isNullOrUndefined(field);
     }
 
+    // BUG FIX: Include elementType in current state snapshot for change detection
     private getCurrentState(): TipQaUiState {
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            elementType: this.element?.elementType  // BUG FIX: Capture elementType for comparison
         };
     }
 
@@ -207,9 +220,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         this.previousState = this.getCurrentState();
     }
 
+    // BUG FIX: Compare elementType to detect when field type changes (e.g., QBinputNumber -> QBinputUpper)
     private hasStateChanged(currentState: TipQaUiState): boolean {
         return currentState.elementValue !== this.previousState.elementValue ||
                currentState.readOnlyState !== this.previousState.readOnlyState ||
-               currentState.attachmentLen !== this.previousState.attachmentLen;
+               currentState.attachmentLen !== this.previousState.attachmentLen ||
+               currentState.elementType !== this.previousState.elementType;  // BUG FIX: Detect elementType changes
     }
 }

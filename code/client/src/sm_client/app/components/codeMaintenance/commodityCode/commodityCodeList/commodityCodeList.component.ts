@@ -26,12 +26,11 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
     commodityCodeListService: CommodityCodeListService;
     domain: CommodityCodeDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo = signal<CodeMaintenanceGridInfo<GCommCode>>({});
     codeMaintenanceListComponent = viewChild<GenericCodeMaintenanceListComponent>(GenericCodeMaintenanceListComponent);
 
     constructor(commodityCodeListService: CommodityCodeListService, angularDataService: AngularDataService,
-        commodityCodeDomain: CommodityCodeDomain, 
+        commodityCodeDomain: CommodityCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("commodityCodeList", angularDataService, navigationService, commodityCodeDomain, tipSharedService, router);
 
@@ -45,9 +44,6 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
 
         this.domain = commodityCodeDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
-
     }
 
     ngOnInit(): void {
@@ -60,7 +56,7 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
             this.angularDataService,
             this.domain,
             this.codeMaintenanceListComponent().changeSelectedRow.bind(this.codeMaintenanceListComponent()),
-            this.commodityCodeListService.getListGridColumns(this.vari[0]),
+            this.commodityCodeListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent().navToTab.bind(this.codeMaintenanceListComponent())
         );
 

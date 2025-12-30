@@ -29,7 +29,6 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     showPartNumberRelation: boolean;
 
     constructor(warehouseService: WarehouseService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
@@ -41,8 +40,6 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.validateUnAuthorizedAccess("MDfrmWarehouse953", "NOT_AUTHORIZED");
         this.domain.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
         this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
@@ -91,13 +88,16 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     }
 
     createNewWarehouse() {
-        this.domain.newRecord = true;
-        this.navToTab('formview');
-        this.domain.dispatchEvent("RECORD_CREATED");
+        this.navToTab('formview').then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.dispatchEvent("RECORD_CREATED");
+            }
+        });
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then((res: string) => {
             if (res == MESSAGE_DIALOG_BOX.YES) this.deleteSelectedRecord();
         })
@@ -118,7 +118,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
         this.warehouseService.deleteOrReactivateWarehouseRecord(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
@@ -149,8 +149,8 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].WAREHOUSE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().WAREHOUSE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -168,7 +168,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                     this.warehouseService.deleteOrReactivateWarehouseRecord(params).subscribe(data => {
                         if (data.message) {
                             let message = data.message;
-                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
                         } else {
                             this.removeFromGrid();
@@ -182,23 +182,4 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
 		return item.url;
 	}
 
-    cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
 }

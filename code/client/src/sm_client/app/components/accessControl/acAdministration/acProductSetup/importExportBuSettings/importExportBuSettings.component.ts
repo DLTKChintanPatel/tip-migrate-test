@@ -55,13 +55,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
+        
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : true;
         this.moduleTypeValidationMapList = [];
         this.isModuleEnabled = {};

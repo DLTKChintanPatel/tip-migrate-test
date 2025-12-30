@@ -1,10 +1,9 @@
-'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import BaseComponentController from '../../../baseComponent.controller';
+import { DmHeaderPageCommonController } from '../dmHeaderPageCommon.controller';
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {TipZoomMemoFormComponent, ZoomElementDataType} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
@@ -30,13 +29,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 
-export class DmHeaderPageGeneral extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class DmHeaderPageGeneral extends DmHeaderPageCommonController implements OnInit, OnDestroy, AfterViewInit {
     dmHeaderPageGeneralService: DmHeaderPageGeneralService;
     angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     headerLoading: boolean;
 
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -47,7 +44,6 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
         super("dmHeaderPageGeneral", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
         this.dmHeaderPageGeneralService = dmHeaderPageGeneralService;
-        this.domain = dmHeaderPageDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
@@ -80,7 +76,7 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
             if (dmHeaderPageHeaderRequestDto.mtsn != null && dmHeaderPageHeaderRequestDto.mtsn != 0) {
                 this.dmHeaderPageGeneralService.getMemoText(dmHeaderPageHeaderRequestDto).subscribe(data => {
                     if (data && data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data) {

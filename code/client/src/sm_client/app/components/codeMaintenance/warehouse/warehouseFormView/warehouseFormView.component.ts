@@ -37,7 +37,6 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: { [key: string]: any };
     isDELTEKMrp: boolean;
     isOracleMrp: boolean;
@@ -53,7 +52,10 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
 
         this.isDELTEKMrp = false;
         this.isOracleMrp = false;
@@ -66,10 +68,6 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-    }
-
-    ngOnInit(): void {
-        super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -112,7 +110,7 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
             return;
         }
         if (this.isNullOrEmpty(this.record.warehouse)) {
-            this.warningMessage = this.vari[0]["PLEASE_ENTER_A_WAREHOUSE_BEFORE_CONTINUING"];
+            this.warningMessage = this.lang()["PLEASE_ENTER_A_WAREHOUSE_BEFORE_CONTINUING"];
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -153,7 +151,7 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
 
         this.warehouseFormViewService.saveOrUpdateWarehouse(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.warehouseRecord) {
                 if (!params.isNew) {

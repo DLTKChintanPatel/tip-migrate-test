@@ -77,7 +77,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
         this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.RevisionHistoryData = data.gtMasterHistList;
@@ -88,7 +88,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.gtMasterRevisionHistoryService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtMasterRevisionHistoryService.getListGridColumns(this.lang());
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

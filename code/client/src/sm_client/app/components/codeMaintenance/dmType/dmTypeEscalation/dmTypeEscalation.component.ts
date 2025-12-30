@@ -43,10 +43,7 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
         this.manageScreenAccess();
         this.domain.validNotificationTemplate = true;
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
@@ -83,21 +80,5 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
             this.dataModified();
             this.validateNotificationTemplate(this.templateFindFormDataField);
         }
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
     }
 }

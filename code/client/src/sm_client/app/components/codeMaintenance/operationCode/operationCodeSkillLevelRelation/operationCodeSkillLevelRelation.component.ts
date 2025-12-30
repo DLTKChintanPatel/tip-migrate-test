@@ -2,12 +2,11 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeSkillLevelRelationService } from './operationCodeSkillLevelRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -19,13 +18,9 @@ import { OperationCodeCommonController } from '../operationCodeCommon.controller
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { map } from 'rxjs/operators';
-import BaseComponentController from '../../../baseComponent.controller';
 import { InspectionSkillLevelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
 import { OperationSkillRelationDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillRelationDTO.model';
 import { ParentChileBuListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/parentChileBuListResponseDTO.model';
-import { FindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.component';
-//import SkillLevelFindFormController from 'src/sm_client/app/common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
@@ -39,13 +34,12 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         GridComponent,
         FormsModule,
-        InspectionSkillLevelFindFormComponent,
-        SkillLevelFindFormComponent
-    ],  })
+        InspectionSkillLevelFindFormComponent
+    ]
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService;
-    vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     navigationService : NavigationService;
@@ -84,7 +78,6 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.deleteDisbaleForSkillLevelBu = true;
         this.domain.createNewDisable = false;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         let self_ = this;
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
@@ -140,7 +133,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
@@ -173,7 +166,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
     skillRelationSetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.operationCodeSkillLevelRelationListGridContainer);
-        gridConfig.columns = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -222,7 +215,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         if ( !this.domain.accessType ) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
             this.navigate(['error'], { "data": this.warningMessage });
         }
     }
@@ -395,7 +388,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -10,12 +10,11 @@ import MessageDialogBoxService from './components/messageDialogBox/messageDialog
 import { TipTreeListComponent } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-// MIGRATION: UI-Router replaced with NavigationService bridge
 import { NavigationService } from './services/navigation.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
-import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
+import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from './utils/objectUtils';
 import { TipSfeClockComponent } from './components/common/tipSfeClockAngular/tipSfeClock.component';
 import { AssetTypeStockRoomSelectComponent } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.component';
 import { LazyLoadedChildHelper } from './sharedTools/LazyLoadedChildHelper';
@@ -28,7 +27,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent, DxLoadPanelModule } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
-import { map } from 'rxjs/operators';
+import { map, filter } from 'rxjs/operators';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 import { DomSanitizer } from "@angular/platform-browser";
 import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
@@ -41,9 +40,17 @@ import { off } from 'devextreme/events';
 import { UserData } from './common/user/user';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
 import { NotificationService } from './common/notification/notification.service';
-import { filter } from 'rxjs/operators';
+import { AboutComponent } from './common/html/admin/about.component';
+import { NewUserDetectAndLogoutComponent } from './common/html/admin/newUserDetectAndLogout.component';
+import { PasswordMgmtComponent } from './common/html/admin/passwordMgmt.component';
+import { ChangeLanguageComponent } from './common/html/admin/userpref/changeLanguage.component';
+import { EnabledModulesComponent } from './common/html/admin/userpref/enabledModules.component';
+import { EnableLanguageComponent } from './common/html/admin/userpref/enableLanguage.component';
+import { UserPreferenceComponent } from './common/html/admin/userpref/userPreference.component';
+import { LicenseVerificationComponent } from './common/html/global/licenseVerification.component';
+import { WarningMessageComponent } from './common/html/global/warningMessage.component';
+import { ClockONOFFhandlerComponent } from './common/html/sfe/clockONOFFhandler.component';
 
  let context1: AppComponent;
 @Component({
@@ -63,7 +70,17 @@ import { filter } from 'rxjs/operators';
         MotdPopUp,
         TipSfeMultiOpClockComponent,
         BusinessUnitComponent,
-        DxLoadPanelModule
+        DxLoadPanelModule,
+        ChangeLanguageComponent,
+        EnableLanguageComponent,
+        PasswordMgmtComponent,
+        AboutComponent,
+        UserPreferenceComponent,
+        NewUserDetectAndLogoutComponent,
+        WarningMessageComponent,
+        LicenseVerificationComponent,
+        ClockONOFFhandlerComponent,
+        EnabledModulesComponent
     ]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
@@ -72,7 +89,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     userData: UserData;
     domain: any
-    vari: any;
     newBU: string;
     frcPasswordChange: boolean = false;
     recursiveSelectionEnabled: boolean = false;
@@ -254,8 +270,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     };
 
     constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService){
-        // MIGRATION: Temporarily comment out super call - will fix BaseComponentController separately
-        // super("app", olddataService, navigationService, appDomain, tipSharedService);
         super("app", olddataService, navigationService, appDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -264,33 +278,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain = appDomain;
         this.context = this;
         context1 = this;
-        this.vari = [{}];
-    }
-
-    protected convertStateToRoute(stateName: string): string {
-        // Use NavigationService for proper state to route conversion
-        return this.navigationService.getRouteForState(stateName);
     }
 
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "CM", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SFE", "SM", "SN", "SPC", "TCM", "TM" ];
         this.selectedModule = this.module[0];
-        this.vari[0].WORK_ORDER = "LOADING...";
-        this.vari[0].PART_NUMBER = "LOADING...";
-        this.vari[0].ORDER_QTY = "LOADING...";
-        this.vari[0].OPERATION = "LOADING...";
-        this.vari[0].STEP = "LOADING...";
-        this.vari[0].SUB_STEP = "LOADING...";
-        this.vari[0].NONCONFORMANCE = "LOADING...";
-        this.vari[0].TRACEABLE_CONFIGURATION = "LOADING...";
-        this.vari[0].IP_INSPECTION = "LOADING...";
-        this.vari[0].WO_STATUS = "LOADING...";
-        this.vari[0].SELECT_LANGUAGE = "LOADING...";
-        this.vari[0].SELECT_BUSINESS_UNIT = "LOADING...";
-        this.vari[0].CHANGE_PASSWORD = "LOADING...";
-        this.vari[0].LOGOUT = "LOADING..";
-        this.vari[0].WORKLIST = "LOADING...";
-        this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.firstUpdatePwAdminForGt = false;
         this.getFavoriteTreeView();
 
@@ -504,9 +496,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                 }
                 this.angularDataService.setLanguage(result);
                 this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode).pipe(map(response => response.body)).subscribe(result => {});
-                this.vari = this.angularDataService.returnLanguage();
                 hideModal("#selectLang");
-                super.updateLanguageListener();
+                this.appDomain.dispatchEvent('UPDATE_LANG');
             });
         }
     }
@@ -718,7 +709,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
                 this.navigate(['/app/dashboard']);
-                // this.router.navigate([this.convertStateToRoute('app.dashboard')], { queryParams: {}, { reload: 'app.dashboard' } });
+                // this.router.navigate(['/app/dashboard'], { queryParams: {}, { reload: 'app.dashboard' } });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
                 // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
@@ -743,7 +734,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         hideModal('#warnEmptySerials');
         this.angularDataService.getUser().getUserData().serials = [];
         // TODO: MIGRATION - app.wostatus not found in stateToRouteMap, needs research for correct route URL
-        this.navigate([this.convertStateToRoute('app.wostatus')]);
+        this.navigate(['/app/wostatus']);
     }
 
     warningNo () {
@@ -786,7 +777,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.newpassword = "";
                 this.confirmpassword = "";
             } else {
-                let messageMap = this.vari[0];
+                let messageMap = this.lang();
                 if (message) {
                     this.error = messageMap[message];
                 }
@@ -822,7 +813,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.hasSerials = false;
             this.hasSelectedSerials = false;
         }
-        this.vari = this.angularDataService.returnLanguage();
         console.log("serialNumbers :" + this.selectedSerialNumbers);
         hideModal("#successUpdatePWD");
         hideModal("#changePassword");
@@ -1112,7 +1102,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N') {
             return true;
         }
-        this.warningMessage = this.vari[0].NO_ACCESS;
+        this.warningMessage = this.lang().NO_ACCESS;
         showModal("#warningMessageAMIAccess");
         return false;
     }
@@ -1168,7 +1158,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.loadUserOnSwitching("TIPQA", fromFavorite);
         } else {
             if (!this.userData.licenseInfo.sfe) {
-                this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
+                this.warningMessage = this.lang().SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
                 showModal("#warningMessageAMIAccess");
             } else {
                 this.loadUserOnSwitching("SFE", fromFavorite);
@@ -1284,6 +1274,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         //         }
         //     }
         // }
+        if (!toState || !toState.name) {
+            return;
+        }
         for (let openItem in this.openItemsArray) {
             if (toState.name.startsWith(this.openItemsArray[openItem].parentName)) {
                 this.openItemsArray[openItem].url = toState.name;
@@ -1364,7 +1357,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     getTreeListGridConfig() {
         let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig['columns'] = this.getFavoriteGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getFavoriteGridColumns(this.lang());
         gridConfig.height = 400;
         gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
@@ -1486,8 +1479,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         if (typeof (this.angularDataService.getUser()) == 'object' || this.angularDataService.getUser() === null) {
             //variable exists, do what you want
             this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
-            this.vari = this.angularDataService.returnLanguage();
-            let languagePromise = this.vari ? Promise.resolve() : this.initLanguage();
+            let languagePromise = isObjectNullOrEmpty(this.lang()) ? this.initLanguage() : Promise.resolve();
             languagePromise.then(() => {
                 this.prepareParamsAndNavigateToTransfer();
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
@@ -1522,9 +1514,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.setMegaColor(this.userData.setupObj.nonProdMegaColor);
                 }
 
-                // console.log("this.vari.length ==> " + this.vari.length);
-                // console.log("this.vari.toString ==> " + this.vari[0].toString());
-                //  console.log("this.vari[0].ENVIRONMENT ==> " + this.vari[0].ENVIRONMENT);
+                // console.log("this.lang().length ==> " + this.lang().length);
+                // console.log("this.lang().toString ==> " + this.lang().toString());
+                //  console.log("this.lang().ENVIRONMENT ==> " + this.lang().ENVIRONMENT);
                 // if (!showSfe) {
                 //     setTimeout(function () {
                 //         $("#sfeMenu").remove();
@@ -1543,7 +1535,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     "gtPwadmin":   null
                 };
                 this.getUserFavorites();
-                if (this.vari) {
+                if (!isObjectNullOrEmpty(this.lang())) {
                     this.updateAssetTypeStockRoom();
                 }
                 this.prepareModuleAccessMap();
@@ -1751,7 +1743,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.selectedFavorite = clickedItem;
         if (clickedItem.moduleName == "GT" && (!this.selectedStockRoom || !this.selectedStockRoom.gtype || !this.selectedStockRoom.stockRoom || !this.userData.gtData || !this.userData.gtData.gtAccessMap)) {
             console.log("Please Select GT Tool Type and Stock Room from GT Mega Menu before continuing");
-            this.warningMessage = this.vari[0].SELECT_GT_TOOL_TYPE_AND_STOCK_ROOM_FROM_GT_MEGA_MENU;
+            this.warningMessage = this.lang().SELECT_GT_TOOL_TYPE_AND_STOCK_ROOM_FROM_GT_MEGA_MENU;
             showModal("#warningMessageAMIAccess");
             return false;
         } else if (clickedItem.moduleName == "GT") {
@@ -1795,7 +1787,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.fmeMenu = this.favorite.gtMenu =
             this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.rskMenu = this.favorite.smMenu = this.favorite.snMenu =
             this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = this.favorite.cmMenu = this.favorite.sfeMenu = [];
-        if (this.vari) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
             this.favorite.caMenu = this.getCAMenu();
@@ -1843,86 +1835,85 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     hasModuleAccess(moduleName: string): boolean {
-        if (this.vari) {
-            let availableMenuItems = [];
-            switch (moduleName) {
-                case 'MD':
-                    availableMenuItems = this.getMDMenu();
-                    break;
-                case 'AM':
-                    availableMenuItems = this.getAMMenu();
-                    break;
-                case 'CA':
-                    availableMenuItems = this.getCAMenu();
-                    break;
-                case 'NC':
-                    availableMenuItems = this.getNCMenu();
-                    break;
-                case 'SM':
-                    availableMenuItems = this.getSMMenu();
-                    break;
-                case 'AC':
-                    availableMenuItems = this.getACMenu();
-                    break;
-                case 'CH':
-                    availableMenuItems = this.getCHMenu();
-                    break;
-                // case 'GT':
-                //     availableMenuItems = this.getGTMenu();
-                //     break;
-                case 'TM':
-                    availableMenuItems = this.getTMMenu();
-                    break;
-                case 'SPC':
-                    availableMenuItems = this.getSPCMenu();
-                    break;
-                case 'DM':
-                    availableMenuItems = this.getDMMenu();
-                    break;
-                case 'FME':
-                    availableMenuItems = this.getFMEMenu();
-                    break;
-                case 'IP':
-                    availableMenuItems = this.getIPMenu();
-                    break;
-                case 'RI':
-                    availableMenuItems = this.getRIMenu();
-                    break;
-                case 'RSK':
-                    availableMenuItems = this.getRSKMenu();
-                    break;
-                case 'SN':
-                    availableMenuItems = this.getSNMenu();
-                    break;
-                case 'SFE':
-                    availableMenuItems = this.getSFEMenu();
-                    break;
-                case 'TCM':
-                    availableMenuItems = this.getTCMMenu();
-                    break;
-                case 'APQ':
-                    availableMenuItems = this.getAPQMenu();
-                    break;
-                case 'CM':
-                    availableMenuItems = this.getCMMenu();
-                    break;
-                default:
-                    availableMenuItems = [];
-                    break;
-            }
-            let menuItemCount = 0;
-            for (let i = 0; i < availableMenuItems.length; i++) {
-                if (availableMenuItems[i].isAMIAccess) {
-                    menuItemCount++;
-                }
-                if (menuItemCount > 0) {
-                    break;
-                }
-            }
-            return menuItemCount > 0;
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             return false;
         }
+        let availableMenuItems = [];
+        switch (moduleName) {
+            case 'MD':
+                availableMenuItems = this.getMDMenu();
+                break;
+            case 'AM':
+                availableMenuItems = this.getAMMenu();
+                break;
+            case 'CA':
+                availableMenuItems = this.getCAMenu();
+                break;
+            case 'NC':
+                availableMenuItems = this.getNCMenu();
+                break;
+            case 'SM':
+                availableMenuItems = this.getSMMenu();
+                break;
+            case 'AC':
+                availableMenuItems = this.getACMenu();
+                break;
+            case 'CH':
+                availableMenuItems = this.getCHMenu();
+                break;
+            // case 'GT':
+            //     availableMenuItems = this.getGTMenu();
+            //     break;
+            case 'TM':
+                availableMenuItems = this.getTMMenu();
+                break;
+            case 'SPC':
+                availableMenuItems = this.getSPCMenu();
+                break;
+            case 'DM':
+                availableMenuItems = this.getDMMenu();
+                break;
+            case 'FME':
+                availableMenuItems = this.getFMEMenu();
+                break;
+            case 'IP':
+                availableMenuItems = this.getIPMenu();
+                break;
+            case 'RI':
+                availableMenuItems = this.getRIMenu();
+                break;
+            case 'RSK':
+                availableMenuItems = this.getRSKMenu();
+                break;
+            case 'SN':
+                availableMenuItems = this.getSNMenu();
+                break;
+            case 'SFE':
+                availableMenuItems = this.getSFEMenu();
+                break;
+            case 'TCM':
+                availableMenuItems = this.getTCMMenu();
+                break;
+            case 'APQ':
+                availableMenuItems = this.getAPQMenu();
+                break;
+            case 'CM':
+                availableMenuItems = this.getCMMenu();
+                break;
+            default:
+                availableMenuItems = [];
+                break;
+        }
+        let menuItemCount = 0;
+        for (const element of availableMenuItems) {
+            if (element.isAMIAccess) {
+                menuItemCount++;
+            }
+            if (menuItemCount > 0) {
+                break;
+            }
+        }
+        return menuItemCount > 0;
     }
 
     megaMenu(menuName, clickedItemIconUri, elemId) {
@@ -1934,53 +1925,53 @@ export default class AppComponent extends BaseComponentController implements OnI
         switch (menuName) {
             case 'MASTER_DATA': {
                 $("#masterDataMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getMasterDataManagement(this.vari[0]);
+                this.megaMenuItem = this.getMasterDataManagement(this.lang());
                 break;
             }
             case 'APQ': {
                 $("#apqMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getAdvProductQuality(this.vari[0]);
+                this.megaMenuItem = this.getAdvProductQuality(this.lang());
                 break;
             }
             case 'AM': {
                 $("#amMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getAuditManagement(this.vari[0]);
+                this.megaMenuItem = this.getAuditManagement(this.lang());
                 break;
             }
             case 'CA': {
                 $("#caMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getCorrectiveAction(this.vari[0]);
+                this.megaMenuItem = this.getCorrectiveAction(this.lang());
                 break;
             }
             case 'CM': {
                 $("#cmMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getChangeManagement(this.vari[0]);
+                this.megaMenuItem = this.getChangeManagement(this.lang());
                 break;
             }
             case 'NC': {
                 $("#ncMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getNonconformance(this.vari[0]);
+                this.megaMenuItem = this.getNonconformance(this.lang());
                 break;
             }
             case 'SM': {
                 $("#smMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getSupplierManagement(this.vari[0]);
+                this.megaMenuItem = this.getSupplierManagement(this.lang());
                 break;
             }
             case 'AC': {
                 $("#acMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getAccessControl(this.vari[0]);
+                this.megaMenuItem = this.getAccessControl(this.lang());
                 break;
             }
             case 'CH': {
                 $("#chMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getComplaintHandling(this.vari[0]);
+                this.megaMenuItem = this.getComplaintHandling(this.lang());
                 break;
             }
             case 'GT': {
                 this.e = {
                     "megaMenu": {
-                        "heading":  this.vari[0].GAGE_AND_TOOL_MANAGEMENT,
+                        "heading":  this.lang().GAGE_AND_TOOL_MANAGEMENT,
                         "menuItem": []
                     }
                 };
@@ -1993,59 +1984,59 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.megaMenuItem = {};
 
                 if (this.selectedStockRoom) {
-                    this.megaMenuItem = this.getGageTool(this.vari[0]);
+                    this.megaMenuItem = this.getGageTool(this.lang());
                 }
                 $("#gtMenuLink").addClass("bold-main-menu");
                 break;
             }
             case 'TM': {
                 $("#tmMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getTrainingManagement(this.vari[0]);
+                this.megaMenuItem = this.getTrainingManagement(this.lang());
                 break;
             }
             case 'SPC': {
                 $("#spcMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getStatisticalProcessControl(this.vari[0]);
+                this.megaMenuItem = this.getStatisticalProcessControl(this.lang());
                 break;
             }
             case 'DM': {
                 $("#dmMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getDocumentManagement(this.vari[0]);
+                this.megaMenuItem = this.getDocumentManagement(this.lang());
                 break;
             }
             case 'FME': {
                 $("#fmeMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getFailureModeEffects(this.vari[0]);
+                this.megaMenuItem = this.getFailureModeEffects(this.lang());
                 break;
             }
             case 'IP': {
                 $("#ipMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getInProcessInspection(this.vari[0]);
+                this.megaMenuItem = this.getInProcessInspection(this.lang());
                 break;
             }
             case 'RI': {
                 $("#" + elemId).addClass("bold-main-menu");
-                this.megaMenuItem = this.getReceivingInspection(this.vari[0]);
+                this.megaMenuItem = this.getReceivingInspection(this.lang());
                 break;
             }
             case 'RSK': {
                 $("#" + elemId).addClass("bold-main-menu");
-                this.megaMenuItem = this.getRiskManagement(this.vari[0]);
+                this.megaMenuItem = this.getRiskManagement(this.lang());
                 break;
             }
             case 'SN': {
                 $("#snMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getConfigurationManagement(this.vari[0]);
+                this.megaMenuItem = this.getConfigurationManagement(this.lang());
                 break;
             }
             case 'SFE': {
                 $("#sfeMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getShopFloorExecution(this.vari[0]);
+                this.megaMenuItem = this.getShopFloorExecution(this.lang());
                 break;
             }
             case 'TCM': {
                 $("#tcmMenuLink").addClass("bold-main-menu");
-                this.megaMenuItem = this.getTemperatureControlledMaterial(this.vari[0]);
+                this.megaMenuItem = this.getTemperatureControlledMaterial(this.lang());
                 break;
             }
             case 'Favorites': {
@@ -2175,12 +2166,12 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     getACMenu() {
-        let acMenu = this.getAccessControl(this.vari[0]).megaMenu.menuItem;
+        let acMenu = this.getAccessControl(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(acMenu, "AC");
     }
 
     getSFEMenu() {
-        let menu = this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getShopFloorExecution(this.lang()).megaMenu.menuItem;
         let favoriteSFEMenuItemList: any[] = this.buildFavoritesMenu(menu, "SFE");
         let sfeMenuItems: string[] = ["Process", "Manufacturing Plan", "Shop Floor", "Serial Number Assignment", "Work Instruction", "Work Order Priority",
             "Reports", "Work Order Traveler", "Data Segment Export", "Code Maintenance", "SFE Work Order Priority"];
@@ -2192,92 +2183,92 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     getRIMenu() {
-        let menu = this.getReceivingInspection(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getReceivingInspection(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "RI");
     }
 
     getTCMMenu() {
-        let menu = this.getTemperatureControlledMaterial(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getTemperatureControlledMaterial(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "TCM");
     }
 
     getMDMenu() {
-        let menu = this.getMasterDataManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getMasterDataManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "MD");
     }
 
     getAPQMenu() {
-        let menu = this.getAdvProductQuality(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getAdvProductQuality(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "APQ");
     }
 
     getTMMenu() {
-        let menu = this.getTrainingManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getTrainingManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "TM");
     }
 
     getSPCMenu() {
-        let menu = this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getStatisticalProcessControl(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "SPC");
     }
 
     getSNMenu() {
-        let menu = this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getConfigurationManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "STI");
     }
 
     getSMMenu() {
-        let menu = this.getSupplierManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getSupplierManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "SM");
     }
 
     getNCMenu() {
-        let menu = this.getNonconformance(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getNonconformance(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "NC");
     }
 
     getIPMenu() {
-        let menu = this.getInProcessInspection(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getInProcessInspection(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "IP");
     }
 
     getGTMenu() {
-        let menu = this.getGageTool(this.vari[0], true).megaMenu.menuItem;
+        let menu = this.getGageTool(this.lang(), true).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "GT");
     }
 
     getDMMenu() {
-        let menu = this.getDocumentManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getDocumentManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "DM");
     }
 
     getFMEMenu() {
-        let menu = this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getFailureModeEffects(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "FME");
     }
 
     getCHMenu() {
-        let menu = this.getComplaintHandling(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getComplaintHandling(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "CH");
     }
 
     getCAMenu() {
-        let menu = this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getCorrectiveAction(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "CA");
     }
 
     getAMMenu() {
-        let menu = this.getAuditManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getAuditManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "AM");
     }
 
     getRSKMenu() {
-        let menu = this.getRiskManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getRiskManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "RSK");
     }
 
     getCMMenu() {
-        let menu = this.getChangeManagement(this.vari[0]).megaMenu.menuItem;
+        let menu = this.getChangeManagement(this.lang()).megaMenu.menuItem;
         return this.buildFavoritesMenu(menu, "CM");
     }
 
@@ -5153,8 +5144,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmNotificationTemplate1124'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
-                                        "url":        "app.rskNotificationTemplate",
-                                        "parentName": "app.rskNotificationTemplate",
+                                        "url":        "app.rsknotificationtemplate",
+                                        "parentName": "app.rsknotificationtemplate",
                                         "accessType": this.getMenuAccessMatch('RSKfrmNotificationTemplate1124')
                                     }
                                 ]
@@ -6504,7 +6495,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 } else {
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;
-                    this.megaMenuItem = this.getGageTool(this.vari[0]);
+                    this.megaMenuItem = this.getGageTool(this.lang());
                     lodash.merge(this.userData.menuAccessMap, this.userData.gtData.gtAccessMap);
                     this.angularDataService.getUser().setUserData(this.userData);
                     this.domain.dispatchEvent("GT_ASSET_TYPE_STOCK_ROOM_COMBO_CHANGED");
@@ -6532,7 +6523,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (this.angularDataService && this.angularDataService.getUser() && this.angularDataService.getUser().getUserData()) {
                 modList = this.angularDataService.getUser().getUserData().motdList;
                 //this.submitLANG();
-                //this.vari = this.angularDataService.returnLanguage();
+                //this.lang() = this.angularDataService.returnLanguage();
             } else {
                 //transefer state return because no data is setup yet
                 return;
@@ -6558,42 +6549,42 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "AC")).length == 0) {
                 modList = modList.filter(row => row.appliesToAc === "T");
                 this.openedModules.push("AC");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "AM")).length == 0) {
                 modList = modList.filter(row => row.appliesToAm === "T");
                 this.openedModules.push("AM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "CA")).length == 0) {
                 modList = modList.filter(row => row.appliesToCa === "T");
                 this.openedModules.push("CA");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "CH")).length == 0) {
                 modList = modList.filter(row => row.appliesToCh === "T");
                 this.openedModules.push("CH");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "DM")).length == 0) {
                 modList = modList.filter(row => row.appliesToDm === "T");
                 this.openedModules.push("DM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
             if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T"
@@ -6603,98 +6594,98 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "IP")).length == 0) {
                 modList = modList.filter(row => row.appliesToIp === "T");
                 this.openedModules.push("IP");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "NC")).length == 0) {
                 modList = modList.filter(row => row.appliesToNc === "T");
                 this.openedModules.push("NC");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "RI")).length == 0) {
                 modList = modList.filter(row => row.appliesToRi === "T");
                 this.openedModules.push("RI");
             } else {
                 modList = [];
             }
-        // } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        // } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getRiskManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
         //     if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
         //         modList = modList.filter(row => row.appliesToRsk === "T");
         //         this.openedModules.push("RSK");
         //     } else {
         //         modList = [];
         //     }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");
                 this.openedModules.push("SFE");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SN")).length == 0) {
                 modList = modList.filter(row => row.appliesToSn === "T");
                 this.openedModules.push("SN");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SPC")).length == 0) {
                 modList = modList.filter(row => row.appliesToSpc === "T");
                 this.openedModules.push("SPC");
             } else {
                 modList = [];
             }
-            // } else if ((this.buildFavoritesMenu(this.(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            // } else if ((this.buildFavoritesMenu(this.(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             //     if ((this.openedModules.filter(row => row === "SPR")).length == 0) {
             //         modList = modList.filter(row => row.appliesToSpr === "T");
             //         this.openedModules.push("SPR");
             //     } else {
             //         modList = [];
             //     }
-        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SR")).length == 0) {
                 modList = modList.filter(row => row.appliesToSr === "T");
                 this.openedModules.push("SR");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
                 this.openedModules.push("APQ");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
                 this.openedModules.push("RSK");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "FME")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToFme === "T");
                 this.openedModules.push("FME");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "TM")).length == 0) {
                 modList = modList.filter(row => row.appliesToTm === "T");
                 this.openedModules.push("TM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "CM")).length == 0) {
                 modList = modList.filter(row => row.gMotdExt.appliesToCm === "T");
                 this.openedModules.push("CM");
@@ -6890,7 +6881,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 export function getSFEMenuList(parentScope) {
     context1.userData = parentScope.userData;
     context1.userData = parentScope.userData;
-    return context1.getShopFloorExecution(parentScope.vari[0]);
+    return context1.getShopFloorExecution(parentScope.lang());
 }
 
 export interface GSetupModuleExt extends GSetupModule {

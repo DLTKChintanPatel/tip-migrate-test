@@ -121,7 +121,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 
 			this.relationService.getRelationRecordList(params).subscribe(data => {
 				if (data.message) {
-					let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+					let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					if (data.caTypeApprGroupRelList != null) {
@@ -135,7 +135,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	}
 
 	getGridConfig() {
-		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+		let gridColumns = this.relationService.getGridColumns(this.lang());
 		if (this.domain.currentSelectedRecord.enableApprovalRelation != "T") {
 			let locationCodeColumnIndex = gridColumns.findIndex(item => item["dataField"] == 'locateCode');
 			if (locationCodeColumnIndex != -1) {
@@ -244,7 +244,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 							};
 							this.relationService.updateSaveRelationRecord(params).subscribe(data => {
 								if (data.message) {
-									let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+									let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
 									this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								} else {
 									this.gridData.push(data.caTypeApprGroupRelRecord);
@@ -328,7 +328,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	}
 
 	openDeleteRelationConfirmation() {
-		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+		this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.deleteRelation();
 			}

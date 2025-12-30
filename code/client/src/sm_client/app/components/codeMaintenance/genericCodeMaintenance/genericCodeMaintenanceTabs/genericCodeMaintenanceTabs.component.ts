@@ -1,7 +1,7 @@
 import { RouterModule, Router } from '@angular/router';
 'use strict';
 
-import { Component, Input, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,10 +18,11 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-    @Input() tabInfoList: TabInfo[] = [];
-	@Input() lang: Map<string, string>;
+    tabInfoList = input<TabInfo[]>([]);
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
     	super("genericCodeMaintenanceTabs", angularDataService, navigationService, tipSharedService, router);
@@ -38,9 +39,4 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
 	showTab(tabInfo) : boolean {
 		return (!tabInfo.isVisible || tabInfo.isVisible());
 	}
-
-	convertStateToRoute(state: string): string {
-		return this.navigationService.getRouteForState(state);
-	}
-
 }

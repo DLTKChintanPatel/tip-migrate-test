@@ -387,15 +387,13 @@ public class NotificationService {
             transport.connect(smtpHost, Integer.parseInt(smtpPort), smtpUserName, smtpPassword);
             transport.close();
         } catch (AuthenticationFailedException e) {
-            e.printStackTrace();
             if (userAuth) {
                 statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
             }
-            logger.error(e);
+            logger.error("SMTP Authentication failed: {}", e.getMessage());
         } catch (MessagingException ex) {
-            ex.printStackTrace();
-            statusMessage = ex.toString();
-            logger.error(ex);
+            statusMessage = ex.getMessage();
+            logger.error("SMTP Connection failed: {}", ex.getMessage());
         }
         return statusMessage;
     }

@@ -356,8 +356,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     openReactivateConfirmModal() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_INSTRUCTION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().SPECIFIC_INSTRUCTION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -585,7 +585,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     checkForEditable () {
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.navigate(['error'], { "data": this.warningMessage });
         } else {
             this.domain.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I"
@@ -680,7 +680,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     listAuditTrailGetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = self.specificInstructionDetailsService.getAuditTrailListGridColumns( self.vari[0] );
+        gridConfig.columns = self.specificInstructionDetailsService.getAuditTrailListGridColumns( self.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -770,7 +770,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     showModal("#operationCustomDataCaptureWarningModal");
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -1018,7 +1018,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).subscribe( data =>{
                     if ( data.message == "DUPLICATE_ACTIVE_SPECIFIC_INSTRUCTION" ) {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                         showModal("#specificInstructionDetailsWarningModal");
                     } else if ( data.message == "NO_DATA_CHANGES" ) {
                         this.domain.isDataModified = false;
@@ -1067,7 +1067,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } );
             }
         } else {
-            this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
+            this.warningMessage = this.lang().ENTER_OPERATION_CODE;
             showModal("#specificInstructionDetailsWarningModal");
         }
     }
@@ -1223,7 +1223,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionDetailsService.updateRecordsToElementsRelation( params ).subscribe( data => {
             let message = data.message;
             if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
                 for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
@@ -1363,7 +1363,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal("#operationCustomDataCaptureWarningModal");
             } else {
                 if (data.customRecordDetail) {
@@ -1519,10 +1519,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     warningModalClickOk () {
-        if ( this.domain.isCreatingNewSpecificInstruction && this.vari[0].ENTER_OPERATION_CODE == this.warningMessage ) {
+        if ( this.domain.isCreatingNewSpecificInstruction && this.lang().ENTER_OPERATION_CODE == this.warningMessage ) {
             $( "#operationCodeField" ).focus();
         }
-        if (this.domain.isCreatingNewSpecificInstruction && this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage) {
+        if (this.domain.isCreatingNewSpecificInstruction && this.lang().PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage) {
             $("#specificInstructionRouteCodeTextField").focus();
         }
     }
@@ -1569,11 +1569,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     setAssetSegmentPromptInputLabel() {
         if (this.segmentRecord.assetInputType === 'assetNumber') {
-            this.assetTypePromtLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
-            this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
+            this.assetTypePromtLabel = this.lang().ASSET_NUMBER_TO_CAPTURE;
+            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-            this.assetTypePromtLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
-            this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
+            this.assetTypePromtLabel = this.lang().ASSET_FAMILY_TO_CAPTURE;
+            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
         } else {
             this.assetTypeLabel = '';
             this.assetTypePromtHeader = '';
@@ -1599,9 +1599,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let label = "";
             let elementAttributes = JSON.parse(elementToView.attributes);
             if (elementAttributes.assetInputType === "assetNumber") {
-                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
+                label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
             } else if (elementAttributes.assetInputType === 'assetFamily') {
-                label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
+                label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
             } else {
                 label = elementToView.label;
             }
@@ -1726,15 +1726,15 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let customElements = null;
             if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id as number)) {
                 customElements = this.customDataCaptureView.filter(element => element.id == elementToView.id);
-                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             } else {
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
-                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+                // html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
             }
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "specificInstructions", this.tinyMceEditor.editor);
             this.isSpecificInstructionCommentUpdated = true;
         } else {
-            this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
+            this.warningMessage = this.lang().DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal("#specificInstructionDetailsWarningModal");
         }
     }
@@ -1764,7 +1764,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['scrolling'] = {
@@ -2123,7 +2123,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = GridComponent.getGridDefaultConfig(selectedRow.timeLapseEventListGridConainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0], this.domain.screenIsViewOnly);
+        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.lang(), this.domain.screenIsViewOnly);
         gridConfig['scrolling'] = {
             "mode": 'virtual',
             "useNative": true,
@@ -2225,7 +2225,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -2310,7 +2310,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     //latest marker
     getRecordAssetGroupsGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
-        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
+        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
@@ -2401,9 +2401,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 elem.drawRedBorder = elem.required;
                 let label;
                 if (this.segmentRecord.assetInputType == 'assetNumber') {
-                    label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                    label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                 } else if (this.segmentRecord.assetInputType == 'assetFamily') {
-                    label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                    label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                 }
                 elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                 elem.id = elementToView.id + '-' + i;

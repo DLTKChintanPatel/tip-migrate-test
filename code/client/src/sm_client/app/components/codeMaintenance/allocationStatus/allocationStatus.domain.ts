@@ -1,6 +1,6 @@
 'use strict';
 
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -15,11 +15,12 @@ export type AllocationStatusDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AllocationStatusDomain extends EventQueueService<AllocationStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TCMAllocationStatus, AllocationStatusDomainEventTypes> {
+    readonly originalGridDataSignal = signal<TCMAllocationStatus[]>([]);
+
     currentRecordIndex: number;
     currentGridResults: (TCMAllocationStatus) [];
     recordEdited: boolean;
     currentSelectedRecord: TCMAllocationStatus;
-    originalGridData: (TCMAllocationStatus) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string;
@@ -30,6 +31,13 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     isDefaultNewCheckBoxReadOnly: boolean;
+
+    get originalGridData() {
+        return this.originalGridDataSignal();
+    }
+    set originalGridData(value: TCMAllocationStatus[]) {
+        this.originalGridDataSignal.set(value);
+    }
 
     constructor () {
         super();
@@ -58,14 +66,14 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
         this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
-        this.originalGridData = [];
+        this.originalGridDataSignal.set([]);
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.isDefaultNewCheckBoxReadOnly = false;
     }
 
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridDataSignal();
     }
 
     getCurrentGridResults() {
@@ -85,7 +93,7 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     }
 
     setOriginalGridData(originalGridData: TCMAllocationStatus[]) {
-        this.originalGridData = originalGridData;
+        this.originalGridDataSignal.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: TCMAllocationStatus[]) {

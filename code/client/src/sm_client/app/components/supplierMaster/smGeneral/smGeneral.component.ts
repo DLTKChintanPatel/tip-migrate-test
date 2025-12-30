@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -135,7 +135,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (!this.domain.accessMap.tsGeneralInfo7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsGeneralInfo7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -168,7 +168,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
         });
@@ -186,7 +186,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
         });
@@ -244,7 +244,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -296,17 +296,13 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsQuantityView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsStandardView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -569,8 +565,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "displayLabelID": "ASSET_MANAGEMENT",
                 "isVisible": true,
                 "dataSource": this.smRecord,
-               "checkBoxGroupOptions": this.assetManagementArray,
-            },
+               "checkBoxGroupOptions": this.assetManagementArray},
             {
                 "id":             "mrp_Status",
                 "elementType":    "input",
@@ -592,8 +587,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.smRecord,
-                "bindValue":      "supplierStatus",
-            },
+                "bindValue":      "supplierStatus"},
             {
                 "id":             "hostLastImportDate",
                 "elementType":    "date",
@@ -673,24 +667,21 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "bindValue": 'calibrationSupplier',
                 "drawRedBorder": false,
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
-                "ngChangeEvent": this.changeCalibrationSupplier.bind(this),
-            },
+                "ngChangeEvent": this.changeCalibrationSupplier.bind(this)},
             {
                 "id": "suppressEscalationEmail",
                 "displayLabelID":'SUPPRESS_ESCALATION_EMAIL',
                 "bindValue": 'suppressEscalationEmail',
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
                 "drawRedBorder": false,
-                "ngChangeEvent": this.dataModified.bind(this),
-            },
+                "ngChangeEvent": this.dataModified.bind(this)},
             {
                 "id": "supplierLimitedToToolManufacturing",
                 "displayLabelID":'ASSET_MANUFACTURER',
                 "bindValue": 'supplierLimitedToToolManufacturing',
                 "drawRedBorder": false,
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
-                "ngChangeEvent": this.dataModified.bind(this),
-            }
+                "ngChangeEvent": this.dataModified.bind(this)}
     ];
     }
 
@@ -878,7 +869,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     }
                 });
             } else {
-                this.warningMessage = this.vari[0].SUPPLIER_NUMBER + " " + this.smRecord.supplier + " " + this.vari[0].SUPPLIER_SUBTIER_TYPE_WARNING;
+                this.warningMessage = this.lang().SUPPLIER_NUMBER + " " + this.smRecord.supplier + " " + this.lang().SUPPLIER_SUBTIER_TYPE_WARNING;
                 this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         } else {
@@ -1272,7 +1263,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     getPreviewListGridConfig(): TipGridConfig<SrQicRanks> {
         let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig(this.smQAContainer);
-        gridConfig['columns'] = this.smGeneralService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smGeneralService.getListGridColumns(this.lang());
         let superOnContentReady: any = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -1600,7 +1591,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

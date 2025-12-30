@@ -89,6 +89,11 @@ export class SmAssociatedSubtiersService {
                 "alignment": 'center',
                 "dataField": 'supplierType',
                 "caption":   lang['SUPPLIER_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang['SITE_CODE']
             }
 
         ];

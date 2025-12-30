@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,8 +22,6 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcMultipleNcsnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -44,7 +41,6 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LoadResultObject } from 'devextreme/common/data';
-import { NcTypeSetupDefectCodeRelation } from '../ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
@@ -56,22 +52,19 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     templateUrl: './ncList.html',
     standalone: true,
     imports: [
-    TipPivotGridComponent,
-    QueryBuilderComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule,
-    TipUiSortableComponent,
-    TipQaUiComponent,
-    GridComponent,
-    TipConditionFormatComponent,
-    LocationFindFormComponent,
-    LoginIdFindFormComponent,
-    MassReassCommForNcCaComponent,
-    CopyMultiNcFormComponent
-  ]
-
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        LoginIdFindFormModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipConditionFormatComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        MassReassCommForNcCaComponent,
+        CopyMultiNcFormComponent
+    ]
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
@@ -247,13 +240,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngAfterViewInit(): void {
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         this.pwAdminLoaded.then(() => {
-			if (this.vari) {
-				this.ncListGridConfig = this.listGetGridConfig();
-			} else {
+			if (isObjectNullOrEmpty(this.lang())) {
 				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-					this.vari = this.tipSharedService.angularDataService.returnLanguage();
 					this.ncListGridConfig = this.listGetGridConfig();
 				});
+			} else {
+				this.ncListGridConfig = this.listGetGridConfig();
 			}
 		})
 
@@ -342,7 +334,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+                this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.ncWhoResp,
                     businessUnit: data.businessUnit
@@ -356,7 +348,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].AUTHOR, {
+                this.showInfoDrillDown(this.lang().AUTHOR, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.ncInspector,
                     businessUnit: data.businessUnit
@@ -370,7 +362,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
+                this.showInfoDrillDown(this.lang().CHECKED_IN_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.checkedInBy,
                     businessUnit: data.businessUnit
@@ -384,7 +376,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
+                this.showInfoDrillDown(this.lang().CHECKED_OUT_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.checkedOutBy,
                     businessUnit: data.businessUnit
@@ -398,7 +390,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
+                this.showInfoDrillDown(this.lang().RELEASED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.releasedBy,
                     businessUnit: data.businessUnit
@@ -421,7 +413,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     listGetGridConfig() {
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncListService.getListGridColumns(this.lang());
 
         gridConfig.export = {
 			"enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
@@ -459,9 +451,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
         gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
 
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -632,7 +624,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                    let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.manageSubscription("NC" + ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
@@ -993,9 +985,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     buildAdditionalGridColumns() {
         const dataGrid = this.ncListGrid.getGridInstance();
-        const columns = this.ncListService.getListGridColumns(this.vari[0]);
+        const columns = this.ncListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }

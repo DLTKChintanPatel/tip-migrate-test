@@ -1,7 +1,7 @@
 'use strict';
 import { RouterModule, Router } from '@angular/router';
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
-import {Component, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy, ChangeDetectorRef} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,7 +20,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeService: WorkOrderTypeService
@@ -28,18 +29,15 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router,
+                private readonly cdr: ChangeDetectorRef) {
         super('workOrderType', angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
         this.workOrderTypeService = workOrderTypeService;
         this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
-
     }
 
     ngOnInit() {
@@ -89,6 +87,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
                     this.domain.saveCancel();
                     this.domain.dispatchEvent('RECORD_CHANGED');
                 }
+                this.cdr.markForCheck();
             } );
     }
 
@@ -139,6 +138,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
                 } else {
                     this.removeFromGrid();
                 }
+                this.cdr.markForCheck();
             } );
     }
 
@@ -163,6 +163,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
                             } else {
                                 this.removeFromGrid();
                             }
+                            this.cdr.markForCheck();
                         } );
                 }
             });

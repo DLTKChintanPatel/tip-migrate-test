@@ -100,7 +100,7 @@ export class ApqTaskPlanService {
     }
 
     getApqTaskPlanGridColumns (self: ApqTaskPlanComponent, apqType: ApqTypeHist) {
-        const lang = self.vari[0];
+        const lang = self.lang();
 
         let columns: TipGridColumn[] = [
             {
@@ -353,5 +353,9 @@ export class ApqTaskPlanService {
 
     getApqTypeTaskPlanTempRelList(request: ApqTypeRequestDTO) {
         return this.angularDataService.getApqTypeTaskPlanTempRelList(request).pipe( map(result => result.body));
+    }
+
+    sendTaskPlanAssignEmails ( request ) {
+        return this.angularDataService.sendTaskPlanAssignEmails( request ).pipe(map(result => result.body));
     }
 }

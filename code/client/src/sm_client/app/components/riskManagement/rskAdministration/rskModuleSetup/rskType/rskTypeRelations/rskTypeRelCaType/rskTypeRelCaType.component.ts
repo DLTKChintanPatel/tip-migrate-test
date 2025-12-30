@@ -76,8 +76,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
         ]
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -160,7 +159,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
     }
 
     getGridConfig(): TipGridConfig<ExtendedRskTypeCaTypeRel> {
-        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.vari[0], this.caTypeList, this.riskImpactList);
+        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.lang(), this.caTypeList, this.riskImpactList);
         let gridConfig: TipGridConfig<ExtendedRskTypeCaTypeRel> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ExtendedRskTypeCaTypeRel,
             RskTypeDomain, RskTypeRelCaTypeService>(this, gridColumns, this.domain);
 

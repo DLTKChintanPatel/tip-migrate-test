@@ -4,22 +4,22 @@
         <div class="col-sm-7 col-md-7">
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT}}">{{vari[0].AGENT}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().AGENT}}">{{lang().AGENT}}</label>
                 </div>
                 <div class="col-md-3">
                     <input id="autoSamplingAgent" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentType"
-                    (focus)="helpModalListener(vari[0].AGENT, 'AGENT', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:0')"/>
+                    (focus)="helpModalListener(lang().AGENT, 'AGENT', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:0')"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().ADMINISTRATOR}}">{{lang().ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
                     <input id="autoSamplingAdministrator" type="text" class="form-control " [disabled]="screenIsViewOnly"
                         [(ngModel)]="interfaceAgentOptionsData.AdminLoginId" (ngModelChange)="valueChanged()" name="none"
                         maxlength="8"
-                        autocomplete="off" (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:2')"><span [hidden]="screenIsViewOnly"
+                        autocomplete="off" (focus)="helpModalListener(lang().ADMINISTRATOR, 'Administrator', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:2')"><span [hidden]="screenIsViewOnly"
                         (click)="lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -28,22 +28,22 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().SCHEDULE_TYPE}}">{{lang().SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
                     <select id="autoSamplingScheduleType" class="form-control" [disabled]="screenIsViewOnly"
                         [(ngModel)]="interfaceAgentOptionsData.ScheduleType" (ngModelChange)="valueChanged()"
-                        (focus)="helpModalListener(vari[0].SCHEDULE_TYPE, 'Schedule_Type', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:3')">
+                        (focus)="helpModalListener(lang().SCHEDULE_TYPE, 'Schedule_Type', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:3')">
                         <option *ngFor="let select of scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].SCHEDULE_INTERVAL}}" >{{vari[0].SCHEDULE_INTERVAL}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().SCHEDULE_INTERVAL}}" >{{lang().SCHEDULE_INTERVAL}}</label>
                 </div>
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <select id='scheduleDropdown1' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDay"
-                            (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:4')">
+                            (ngModelChange)="valueChanged()" (focus)="helpModalListener(lang().SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:4')">
                             <option *ngFor="let select of daysList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -51,7 +51,7 @@
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Monthly'">
                     <div class="col-md-2"  style="padding-left: 0;">   
                         <select id='scheduleDropdown2' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate" (ngModelChange)="valueChanged()"
-                        (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:5')">
+                        (focus)="helpModalListener(lang().SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:5')">
                             <option *ngFor="let select of monthList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -59,66 +59,66 @@
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Minutes' || interfaceAgentOptionsData.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <input id="autoSamplingTimeMinutesHours" [disabled]="screenIsViewOnly" type="text" validate-number class="form-control" (ngModelChange)="hourMinuteTimeValidation()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
-                        (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:6')">
+                        (focus)="helpModalListener(lang().SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:6')">
                     </div>
                 </div>  
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Daily' || interfaceAgentOptionsData.ScheduleType == 'Weekly' || interfaceAgentOptionsData.ScheduleType == 'Monthly'">
                     <div class="col-md-3" style="padding-left: 0;">
                         <input id="autoSamplingDailyWeeklyMonthly" [disabled]="screenIsViewOnly" type="time" class="form-control" [(ngModel)]="ScheduleTime"
                             style="color: rgb(153, 153, 153);" (ngModelChange)="valueChanged()" step="1"
-                            (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:7')">
+                            (focus)="helpModalListener(lang().SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:7')">
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().LOGGING_LEVEL}}">{{lang().LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
                     <select id="autoSamplingLoggingLevel" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName"
-                    (focus)="helpModalListener(vari[0].LOGGING_LEVEL, 'LOGGING_LEVEL', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:8')">
+                    (focus)="helpModalListener(lang().LOGGING_LEVEL, 'LOGGING_LEVEL', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:8')">
                             <option *ngFor="let select of loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PURGE_LOG_ENTRIES_OLDER_THAN}}">{{lang().PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                     <input id="autoSamplingPurgeLogEntries" type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"
-                    (focus)="helpModalListener(vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'PURGE_LOG_ENTRIES_OLDER_THAN', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:9')"></div>
+                    (focus)="helpModalListener(lang().PURGE_LOG_ENTRIES_OLDER_THAN, 'PURGE_LOG_ENTRIES_OLDER_THAN', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:9')"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;">{{vari[0].c}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{lang().c}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{lang().PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                     <input id="autoSamplingPurgeSuccessfulRecord" type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"
-                    (focus)="helpModalListener(vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'PURGE_SUCCESSFUL_RECORDS_OLDER_THAN', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:10')"></div>
+                    (focus)="helpModalListener(lang().PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'PURGE_SUCCESSFUL_RECORDS_OLDER_THAN', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:10')"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{lang().DAYS}}</label>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-8" style="text-align:right;">
-                    {{vari[0].PURGE_IMMEDIATELY}}
+                    {{lang().PURGE_IMMEDIATELY}}
                 </div>
             <!-- </div> -->
         <!-- </div>     -->
         <div class="col-sm-4 col-md-4">
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().AGENT_STATUS}}">{{lang().AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input id="autoSamplingAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:11')"/>    
+                    <input id="autoSamplingAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus" (focus)="helpModalListener(lang().AGENT_STATUS, 'AGENT_STATUS', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:11')"/>    
                 </div>
                 <div class="col-md-2">
                     <button id='scheduleButton1' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
@@ -126,18 +126,18 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().LAST_COMPLETE_TIME}}">{{lang().LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input id="autoSamplingLastCompleteTime" class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime" (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:12')"/>
+                    <input id="autoSamplingLastCompleteTime" class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime" (focus)="helpModalListener(lang().LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:12')"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" attr.title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().NEXT_START_TIME}}">{{lang().NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input id="autoSamplingNextStartTime" class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime" (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:13')" />
+                    <input id="autoSamplingNextStartTime" class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime" (focus)="helpModalListener(lang().NEXT_START_TIME, 'Next_Start_Time', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:13')" />
                 </div>
             </div>
         </div>
@@ -146,12 +146,12 @@
         <button id='scheduleButton2' class="btn btn-default"
             [disabled]="screenIsViewOnly"
             (click)="cancelChanges()"
-            attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
+            attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</button>
         <button id='scheduleButton3' class="btn btn-default"
             [disabled]="screenIsViewOnly || !domain.recordEdited"
             (click)="saveChanges()"
-            attr.title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>
+            attr.title="{{lang().SAVE}}">{{lang().SAVE}}</button>
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

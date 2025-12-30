@@ -33,10 +33,7 @@ export class DmTypeIntegration extends DmTypeCommonController implements OnInit,
         this.nmpOptions = [ 'O', 'A', 'R', 'P' ];
         this.manageScreenAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
@@ -55,22 +52,6 @@ export class DmTypeIntegration extends DmTypeCommonController implements OnInit,
         if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
-                    this.showWarningMessage("SAVE_DATA_WARNING");
-                    return false;
-                }
-            }
-            break;
-        }
-        return true;
     }
 }
 

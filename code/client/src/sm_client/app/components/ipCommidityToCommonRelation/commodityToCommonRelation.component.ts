@@ -32,7 +32,6 @@ import { RouterModule } from '@angular/router';
 export class CommodityToCommonRelation extends IpCommodityToCommonRelationController implements OnInit, OnDestroy{
     commodityToCommonRelationService: CommodityToCommonRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: IpCommodityToCommonRelationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -46,12 +45,9 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.commodityToCommonRelationService = commodityToCommonRelationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

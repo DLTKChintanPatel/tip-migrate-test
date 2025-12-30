@@ -2,6 +2,7 @@ import { QueryList } from '@angular/core';
 import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from '../components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -277,9 +278,12 @@ class UiLayoutUtils {
         }
     }
 
-    getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent>): TipAttachmentBarComponent[] {
+    getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent | TipQaUiSignalComponent> | readonly TipQaUiSignalComponent[] | readonly TipQaUiComponent[]): TipAttachmentBarComponent[] {
         let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
-        elementComponentList.forEach(component => {
+        const components = Array.isArray(elementComponentList)
+            ? elementComponentList
+            : (elementComponentList as QueryList<TipQaUiComponent | TipQaUiSignalComponent>).toArray();
+        components.forEach(component => {
             if (component.getElement().elementType.startsWith("attachmentbar")) {
                 attachmentBarComponentList.push(component.getAttachmentBarComponent());
             }
@@ -287,7 +291,7 @@ class UiLayoutUtils {
         return attachmentBarComponentList;
     }
 
-    getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent>, elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
+    getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent | TipQaUiSignalComponent> | readonly TipQaUiSignalComponent[] | readonly TipQaUiComponent[], elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
         let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
         elementIdList.forEach(elementId => {
             let attachmentBarComponent = this.getAttachmentBarComponentByElementId(elementComponentList, elementId);
@@ -298,8 +302,11 @@ class UiLayoutUtils {
         return attachmentBarComponentList;
     }
 
-    getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent>, elementId: (string|number)): TipAttachmentBarComponent {
-        let elementComponent = elementComponentList.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
+    getAttachmentBarComponentByElementId(elementComponentList: QueryList<TipQaUiComponent | TipQaUiSignalComponent> | readonly TipQaUiSignalComponent[] | readonly TipQaUiComponent[], elementId: (string|number)): TipAttachmentBarComponent {
+        const components = Array.isArray(elementComponentList)
+            ? elementComponentList
+            : (elementComponentList as QueryList<TipQaUiComponent | TipQaUiSignalComponent>).toArray();
+        let elementComponent = components.find(component => component.getElementId() == elementId && component.getElement().elementType.startsWith("attachmentbar") );
         return elementComponent ? elementComponent.getAttachmentBarComponent() : null;
     }
 

@@ -30,7 +30,6 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService
     domain: DmTaskPlanTemplateDomain;
-    vari: any[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     // Subject used to unsubscribe from router events when component is destroyed
@@ -43,7 +42,6 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         const currentModule = this.navigationService.getCurrentParams()?.module;
         this.domain.fromModuleChanged = this.domain.fromModule != currentModule;
     }
@@ -87,8 +85,8 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].DM_TASK_PLAN_TEMPLATE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().DM_TASK_PLAN_TEMPLATE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

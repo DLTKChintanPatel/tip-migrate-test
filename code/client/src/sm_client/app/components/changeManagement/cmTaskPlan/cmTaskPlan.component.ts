@@ -114,6 +114,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 	isGridRowForceSelected: boolean;
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
+    assignToChangedTaskPlanList: any = {cmTaskPlans: []};
+    cmTaskPlanListBeforeSendingEmail: CmTaskPlanDTO[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -558,9 +560,15 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.isModified = false;
                     this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                     this.updateDmWhereUsedList();
+
+                    if(isSaveButtonClick) {
+                        this.sendCmTaskPlanAssigneeEmail();
+                    }
+
                     this.prepareCmTaskPlanGridData(isSaveButtonClick);
+
                     if (data.message){
-                        let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let infoMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
                     }
                     super.unlockCm(this.cmRecord.cmsn);
@@ -745,7 +753,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getCmTaskCodeGridConfig(): TipGridConfig<GTaskCode> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmTaskCodeGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.lang());
         gridConfig.selection = {
             "mode":     "multiple"
         };
@@ -931,7 +939,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getTaskPlanTemplateUpperGridConfig(): TipGridConfig<GTaskPlanTemplateDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.lang());
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.cmTaskTemplateText = '';
@@ -947,7 +955,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getTaskPlanTemplateLowerGridConfig(): TipGridConfig<GTaskPlanTemplateLowerDetailsDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1202,6 +1210,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             row.isResultTextRevised = "F";
         });
         this.taskPlanGridDataCopy = lodash.cloneDeep(this.cmTaskPlanGridData);
+        this.cmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.cmTaskPlanGridData);
     }
 
     getCmTypeTaskPlanTempRelList(): void {
@@ -1262,7 +1271,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             "businessUnit":   this.userData.businessUnit
         }
         this.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, params);
+            element.showInfoDrilldown(this.lang().ASSIGNED_TO, params);
         });
     }
 
@@ -1303,13 +1312,16 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        if (this.cmRecord) {
+            this.sendCmTaskPlanAssigneeEmail();
+        }
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 //add validation here
                 let failedRowData = null;
-                
+
                 if(!isNullOrUndefined(failedRowData)){
                     return false;
                 }
@@ -1325,6 +1337,36 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 break;
         }
         return true;
+    }
+
+    sendCmTaskPlanAssigneeEmail(): void {
+        console.log('🔔 sendCmTaskPlanAssigneeEmail CALLED', new Date().toISOString());
+        console.log('📊 Current grid data count:', this.cmTaskPlanGridData?.length);
+        console.log('📋 Tracking list count:', this.cmTaskPlanListBeforeSendingEmail?.length);
+
+        const changedTaskPlans = this.cmTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.cmTaskPlanListBeforeSendingEmail.find(item2 => item1.cmTaskPlanPk === item2.cmTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        });
+
+        console.log('🔄 Changed task plans count:', changedTaskPlans.length);
+        console.log('📝 Changed tasks:', changedTaskPlans.map(t => ({pk: t.cmTaskPlanPk, assignTo: t.assignTo, taskCode: t.taskCode})));
+
+        this.cmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.cmTaskPlanGridData);
+
+        if(!isNullOrEmpty(changedTaskPlans)) {
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.cmTaskPlans = changedTaskPlans;
+
+            this.cmTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                console.log('✅ Email API call completed');
+            }, (error) => {
+                console.error('❌ Email API call failed:', error);
+            });
+        }
     }
 
     clickComplete(): void {

@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 import { RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -73,7 +73,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
-        this.vari = this.angularDataService.returnLanguage();
         // Fix Bug #2319898: Check SFE Routing permission for Manufacturing Plans (SFE module)
         // Manufacturing Plans are in SFE module, so routing tab should check SFE routing access (SFEfrmGRouting827)
         this.routingAccessType = this.userData.menuAccessMap.SFEfrmGRouting827 ? this.userData.menuAccessMap.SFEfrmGRouting827.accessType : "N";
@@ -93,14 +92,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             this.domain.clearFlags();
             console.log("Inside the stateInfoService condition Here is the recordEdited", this.domain.recordEdited);
         }
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
             this.getSfeSetup();
@@ -253,12 +244,15 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     addNewRecord() {
-        this.domain.recordEdited = true;
-        this.domain.newRecord = true;
-        this.domain.summeryChanges = [];
-        this.getNewManufacturingPlanRecord();
-        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
-        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']).then(success => {
+            if (success) {
+                this.domain.recordEdited = true;
+                this.domain.newRecord = true;
+                this.domain.summeryChanges = [];
+                this.getNewManufacturingPlanRecord();
+                this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
+            }
+        });
     }
 
     getNewManufacturingPlanRecord() {
@@ -292,7 +286,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 this.domain.currentSelectedRecord.partRevision !== this.domain.currentSelectedRecord.routingRevision) {
 
                 // Show PREVENT-UM-0003 message
-                let message = this.getVariMessage('PREVENT_UM_0003')
+                let message = this.getVariMessage('PART_REV_MISMATCH_WITH_ROUTING_REV_PREVENT')
                     .replace('%1%', this.domain.currentSelectedRecord.partRevision)
                     .replace('%2%', this.domain.currentSelectedRecord.routingRevision);
 
@@ -338,7 +332,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message);
                 } else if (data.isValid === true) {
-                    let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+                    let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
                     this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -346,7 +340,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                             }
                         });
                 } else {
-                    let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN;
+                    let warningMessage = this.lang().USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN;
                     this.messageDialogBoxService
                         .show(self.getVariMessage(warningMessage).replace("%1%", data.missingApprovalGroupList.join()),
                             self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -572,7 +566,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 }
             });
         } else {
-            this.showWarningMessage(this.vari[0].SELECT_VALID_WORK_ORDERS, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showWarningMessage(this.lang().SELECT_VALID_WORK_ORDERS, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -600,7 +594,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     // Added not to change tabs but to warn user on create new who are trying to go to a differnt tab that they need to save first
     tabChange() {
         if (this.domain.newRecord == true) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -735,27 +729,27 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
+                "caption":   this.lang().STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
+                "caption":   this.lang().SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
+                "caption":   this.lang().STEP_ORDER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
+                "caption":   this.lang().OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
+                "caption":   this.lang().OPERATION_METHOD
             }
         ];
         mfgPlanReportGridConfig['height'] = 400;

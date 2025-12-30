@@ -31,11 +31,12 @@ export class ChLetterTypeCommonController extends BaseComponentController {
         ];
     }
 
-    navToTab(tabName: string) {
+    navToTab(tabName: string): Promise<boolean> {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigate([this.convertStateToRoute(tab.url)]);
+            return this.navigate([tab.url]);
         }
+        return Promise.resolve(false);
     }
 
     isFieldReadOnly() {
@@ -63,5 +64,21 @@ export class ChLetterTypeCommonController extends BaseComponentController {
         });
         return data;
     }
-    
+
+    cleanup(eventType, transitionInfo?) {
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
 }

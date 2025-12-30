@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, input, output } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,15 +19,15 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	@Input() lang: Map<string, string>;
-    @Input() showActiveCheckBox: boolean = true;
-    @Input() showChildQueryCheckBox: boolean = true;
-    
-    @Output() onQuery = new EventEmitter();
+	showActiveCheckBox = input<boolean>(true);
+    showChildQueryCheckBox = input<boolean>(true);
+
+    onQuery = output<void>();
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("genericQueryButtonRowFormView", angularDataService, navigationService, tipSharedService, router);
@@ -39,5 +39,10 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
 
     queryClicked() {
         this.onQuery.emit();
+    }
+
+    // Query data is a regular property - no signal needed (just filter storage)
+    onQueryDataChange(property: string, event: any) {
+        this.domain.queryData[property] = event.value;
     }
 }

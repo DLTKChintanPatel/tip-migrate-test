@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -922,7 +922,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				}
 			} else {
 				this.setScreenViewOnly();
-				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_CLS;
+				this.warningMessage = this.lang().NOT_AUTHORIZED_CA_CLS;
 				this.navigate(['error'], { "data": this.warningMessage });
 			}
 		}
@@ -1015,23 +1015,18 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							if (message.indexOf("exception") >= 0) {
 								this.warningMessage = message;
 							} else {
-								this.warningMessage = this.vari[0][message];
+								this.warningMessage = this.lang()[message];
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						} else {							
+						} else {
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
-							this.domain.setIsCaCreating(false);
-							this.domain.setIsCaUpdating(false);
-							if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-								this.unlockCa(this.domain.getCaRecord().casn);
-							}
-							
+							this.caDataWasSaved();
+
 							this.saveCAData().then(() => {
 								this.resetMemoTextFlags();
 							});
 							this.updateDmWhereUsedList();
-							this.caDataCopy = lodash.cloneDeep(this.caData);
 							Promise.resolve([]);
 						}
 					});
@@ -1058,21 +1053,17 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			.then( data => {
 				let message = data?.message;
 				if ( message ) {
-					if (this.vari[0][message]) {
-						this.warningMessage = this.vari[0][message];
+					if (this.lang()[message]) {
+						this.warningMessage = this.lang()[message];
 					} else {
 						this.warningMessage = message;
 					}
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.domain.setIsCaCreating( false );
-					this.domain.setIsCaUpdating( false );
 					this.caRecord = this.caData.caResults = lodash.clone( data?.caRecord );
 					this.formatDatesUX(this.caRecord);
 					this.domain.setCaRecord( this.caRecord );
-					if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-						this.unlockCa(this.domain.getCaRecord().casn);
-					}
+					this.caDataWasSaved();
 					if (this.updateHeader) {
 						this.domain.setHeaderInfo( this.caRecord);
 						this.updateViews();
@@ -1107,14 +1098,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
-                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
             } else {
-                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
             }
             if (element.isCustomElement) {
                 this.warningMessage = this.warningMessage.replace("%1%", element.label);
             } else {
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
             }
         } else if (element.isRequired) {
             if (isNullOrEmpty(element.dataSource[element.bindValue])) {
@@ -1132,9 +1123,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	validateCaData() {
         this.warningMessage = "";
         if ( this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
-            this.warningMessage = this.vari[0].EFFECTIVENESS_NOT_CONFIRMED;
+            this.warningMessage = this.lang().EFFECTIVENESS_NOT_CONFIRMED;
         } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
-            this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
+            this.warningMessage = this.lang().ENTER_EFFECTIVENESS_TEXT_WARN;
         }
         this.d7EffectivenessView.forEach((element) => {
             this.isElementValid(element);
@@ -1159,7 +1150,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         this.warningMessage = '';
         for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
             if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
-                this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
+                this.warningMessage = this.lang().CHECK_TEAM_RECOGNITION_WARN;
             }
             this.validData = true;
             /* Custom Element validation starts */
@@ -1194,8 +1185,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
-            "reassignTo":   reassignTo,
-        };
+            "reassignTo":   reassignTo};
 		this.correctiveActionService.processCa( params ).subscribe( data => {
             let message = data?.message;
             if ( message ) {
@@ -1205,18 +1195,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     this.warningMessage = message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.lang()[message];
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.caData.caResults = data?.caRecord;
                 this.caRecord = data?.caRecord;
                 this.setScreenViewOnly();
-                this.domain.setIsCaCreating(false);
-                this.domain.setIsCaUpdating(false);
-                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                    this.unlockCa(this.domain.getCaRecord().casn);
-                }
+                this.caDataWasSaved();
                 this.domain.setHeaderInfo( this.caData.caResults);
             }
         } );
@@ -1349,13 +1335,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setLanguageFromUiConfiguration() {
 		const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
 		if (lang) {
-			this.vari = [lang];
+			this.lang.set(lang);
 		}
 	}
 
 	drilldownRevisedBy (): void {
         if (this.caRecord && this.caLineItem) {
-			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+			this.showInfoDrillDown(this.lang().REVISED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 				drilldownValue: this.caLineItem.revisedBy,
 				businessUnit: this.caRecord.businessUnit
@@ -1365,7 +1351,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     drilldownTeamRecognizedBy (): void {
         if (this.caRecord && this.caLineItem) {
-			this.showInfoDrillDown(this.vari[0].RECOGNITION_PERFORMED_BY, {
+			this.showInfoDrillDown(this.lang().RECOGNITION_PERFORMED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 				drilldownValue: this.caLineItem.teamRecognizedBy,
 				businessUnit: this.caRecord.businessUnit
@@ -1375,7 +1361,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     drilldownEffectVerifiedBy (): void {
         if (this.caRecord) {
-			this.showInfoDrillDown(this.vari[0].EFFECTIVENESS_VERIFIED_BY, {
+			this.showInfoDrillDown(this.lang().EFFECTIVENESS_VERIFIED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 				drilldownValue: this.caLineItem.effectVerifiedBy,
 				businessUnit: this.caRecord.businessUnit
@@ -1487,13 +1473,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						partAssetNum:   this.domain.getCaRecord().caPn,
 						critTaskSerial: null,
 						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
-						attachBarName:  "Closure Comments",
-					};
+						attachBarName:  "Closure Comments"};
 					clsAttachment.settings.dmWhereUsedDTOList.push({
 						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
 						attachmentGrp: savedLine.attachmentGrp ?? 0,
-						...tempObjForDmWhereDTO,
-					});
+						...tempObjForDmWhereDTO});
 					dmAttachmentBarComponents.push(clsAttachment);
 				}
 			}
@@ -1523,8 +1507,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                     if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = event.goingToState;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
+						this.warningMessage = this.lang().WARN_ON_NAVIGATION;
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

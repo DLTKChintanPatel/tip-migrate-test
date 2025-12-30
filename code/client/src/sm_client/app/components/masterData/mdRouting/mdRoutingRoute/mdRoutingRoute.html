@@ -5,100 +5,126 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="row">
-                            <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
-                                <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="50"
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{lang().ROUTE_CODE}}">{{lang().ROUTE_CODE}}</label>
+                                <input id="routeCode" capitalize="true" type="text" class="form-control required-field" maxlength="50"
                                 [disabled]="domain.active == false || domain.screenIsViewOnly || !domain.newRecord" (ngModelChange)="startedEditing()"
                                 [(ngModel)]="routeCode.routeCode" name="routeCode" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:0')" >
+                                (focus)="helpModalListener(lang().ROUTE_CODE, 'Route_Code', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:0')" >
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
-                                <input id='mdRoutingRoute1' type="text" class="form-control"  [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !routeCode" maxlength="60"
-                                (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.routeDesc"  name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:1')" >
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{lang().MRP_TYPE}}">{{lang().MRP_TYPE}}</label>
+                                <input id='mrpTypeField' type="text" class="form-control" [(ngModel)]="routeCode.hostMrpType" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
-                                <input id="routeNumber" type="text" validate-number class="form-control"
+                                <label class="wrap-lablel" attr.title="{{lang().DESCRIPTION}}">{{lang().DESCRIPTION}}</label>
+                                <input id='mdRoutingRoute1' type="text" class="form-control"  [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !routeCode" maxlength="60"
+                                (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.routeDesc"  name="none" autocomplete="off"
+                                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:1')" >
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{lang().HOST_ORGANIZATION}}">{{lang().HOST_ORGANIZATION}}</label>
+                                <select id='hostOrganizationDropdown'
+                                    class="form-control"
+                                    [ngClass]="{'required-field': routeCode.hostManaged === 'T'}"
+                                    [disabled]="routeCode.hostManaged !== 'T' || domain.screenIsViewOnly || domain.isRouteReadOnly"
+                                    (ngModelChange)="onHostOrganizationChange()"
+                                    [(ngModel)]="routeCode.hostOrganization"
+                                    name="hostOrganization">
+                                    <option value=""></option>
+                                    <option *ngFor="let org of hostOrganizationList" [value]="org.name">{{org.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" attr.title="{{lang().ROUTING_NUMBER}}">{{lang().ROUTING_NUMBER}}</label>
+                                <input id="routeNumber" type="text" validate-number class="form-control required-field"
                                 [disabled]="domain.active == false || domain.screenIsViewOnly || !domain.newRecord" max="9999999999" (ngModelChange)="startedEditing()"
                                 [(ngModel)]="routeCode.routeNumber"
-                                (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:2')" >
+                                (focus)="helpModalListener(lang().ROUTING_NUMBER, 'Routing_Number', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:2')" >
                             </div>
-                            <div class="col-md-6" style="padding-top: 20px" [hidden]="isBUOracleERPIntegrated">
+                            <div class="col-md-6" style="padding-top: 20px">
+                                <input id='hostManagedCheckbox' type="checkbox" tipTrueFalseValue (change)="onHostManagedChange($event)"
+                                [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
+                                [(ngModel)]="routeCode.hostManaged" trueValue="T" falseValue="F">
+                                <label attr.title="{{lang().HOST_MANAGED}}">{{lang().HOST_MANAGED}}</label>
+                            </div>
+                        </div>
+                        <div class="row" [hidden]="isBUOracleERPIntegrated">
+                            <div class="col-md-6" style="padding-top: 20px">
                                 <input id='mdRoutingRoute2' type="checkbox" tipTrueFalseValue (ngModelChange)="startedEditing()"
                                 [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
                                 [(ngModel)]="routeCode.routeReleased" trueValue="T" falseValue="F"
-                                (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:3')">
-                                <label>{{vari[0].ROUTING_RELEASED}}</label>
+                                (focus)="helpModalListener(lang().ROUTING_RELEASED, 'Routing_Released_CB', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:3')">
+                                <label>{{lang().ROUTING_RELEASED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().BUSINESS_UNIT}}">{{lang().BUSINESS_UNIT}}</label>
                                 <input id='mdRoutingRoute4' type="text" class="form-control" [(ngModel)]="routeCode.businessUnit" readonly name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:5')" >
+                                (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:5')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().ROUTING_REVISION}}">{{lang().ROUTING_REVISION}}</label>
                                 <input id='mdRoutingRoute5' type="text" capitalize="true" class="form-control"
+                                    [ngClass]="{'required-field': routeCode.hostManaged === 'T'}"
                                     [disabled]="domain.screenIsViewOnly || !domain.newRecord" maxlength="20"
                                     (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.routingRevision" autocomplete="off">
                             </div>
                         </div>
-                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING_TYPE}}" (focus)="helpModalListener(vari[0].ROUTING_TYPE, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:6')" >{{vari[0].ROUTING_TYPE}}</label>
+                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{lang().ROUTING_TYPE}}" (focus)="helpModalListener(lang().ROUTING_TYPE, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:6')" >{{lang().ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
                                 <input id='mdRoutingRoute6' type="radio" (ngModelChange)="startedEditing()" [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
-                                [(ngModel)]="routeCode.routeType" value="P" (focus)="helpModalListener(vari[0].PRIMARY, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:7')" >
-                                <label> {{vari[0].PRIMARY}}</label>
+                                [(ngModel)]="routeCode.routeType" value="P" (focus)="helpModalListener(lang().PRIMARY, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:7')" >
+                                <label> {{lang().PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
                                 <input id='mdRoutingRoute7' type="radio" (ngModelChange)="startedEditing()" [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
-                                [(ngModel)]="routeCode.routeType" value="S" (focus)="helpModalListener(vari[0].STANDARD, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:8')" >
-                                <label> {{vari[0].STANDARD}}</label>
+                                [(ngModel)]="routeCode.routeType" value="S" (focus)="helpModalListener(lang().STANDARD, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:8')" >
+                                <label> {{lang().STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <input id='mdRoutingRoute8' type="radio" (ngModelChange)="startedEditing()" [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
-                                [(ngModel)]="routeCode.routeType" value="R" (focus)="helpModalListener(vari[0].REWORK, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:9')" >
-                                <label> {{vari[0].REWORK}}</label>
+                                [(ngModel)]="routeCode.routeType" value="R" (focus)="helpModalListener(lang().REWORK, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:9')" >
+                                <label> {{lang().REWORK}}</label>
                             </div>
                             <div class="col-md-6">
                                 <input id='mdRoutingRoute9' type="radio" (ngModelChange)="startedEditing()" [disabled]="domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly"
-                                [(ngModel)]="routeCode.routeType" value="O" (focus)="helpModalListener(vari[0].OTHER, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:10')" >
-                                <label> {{vari[0].OTHER}}</label>
+                                [(ngModel)]="routeCode.routeType" value="O" (focus)="helpModalListener(lang().OTHER, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:10')" >
+                                <label> {{lang().OTHER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}}</label>
                                 <input id='mdRoutingRoute10' type="text" class="form-control" [(ngModel)]="routeCode.dateModifiedValue"  readonly name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:11')" >
+                                (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:11')" >
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().REVISED_BY}}">{{lang().REVISED_BY}}</label>
                                 <input id='mdRoutingRoute11' type="text" class="form-control" [(ngModel)]="routeCode.whoModified"  readonly name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:12')" >
+                                (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:12')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].AUDIT_TRAIL_REVISION}}">{{vari[0].AUDIT_TRAIL_REVISION}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().AUDIT_TRAIL_REVISION}}">{{lang().AUDIT_TRAIL_REVISION}}</label>
                                 <input id='mdRoutingRoute12' type="text" class="form-control" [(ngModel)]="routeCode.auditTrailRevision"  readonly name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:13')" >
+                                (focus)="helpModalListener(lang().AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:13')" >
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].APPROVAL_STATUS}}">{{vari[0].APPROVAL_STATUS}}</label>
+                                <label class="wrap-lablel" attr.title="{{lang().APPROVAL_STATUS}}">{{lang().APPROVAL_STATUS}}</label>
                                 <input id='mdRoutingRoute13' type="text" class="form-control" (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.planApprovalStatus" readonly
-                                (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:14')" >
+                                (focus)="helpModalListener(lang().APPROVAL_STATUS, 'APPROVAL_STATUS', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:14')" >
                             </div>
                         </div>
                     </div>
@@ -115,7 +141,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingRouteButton1' type="button" class="btn-sm btn-primary" (click)="genRouteWarnOK()">{{vari[0].OK}}</button>
+                <button id='mdRoutingRouteButton1' type="button" class="btn-sm btn-primary" (click)="genRouteWarnOK()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -129,10 +155,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingRouteButton2' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="routeWarnNo()">{{vari[0].NO}}</button>
-                <button id='mdRoutingRouteButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="usehistory()">{{vari[0].YES}}</button>
+                <button id='mdRoutingRouteButton2' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="routeWarnNo()">{{lang().NO}}</button>
+                <button id='mdRoutingRouteButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="usehistory()">{{lang().YES}}</button>
             </div>
         </div>
     </div>
 </div>
-<sfe-routing-mass-update-work-order [lang]="vari[0]"></sfe-routing-mass-update-work-order>
+<sfe-routing-mass-update-work-order [lang]="lang()"></sfe-routing-mass-update-work-order>

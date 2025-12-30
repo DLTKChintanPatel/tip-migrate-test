@@ -43,7 +43,6 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     navigationService: NavigationService;
     newFactoryToOperationRelationRecord: FactoryOperationRelDTO;
     record: any;
-    vari: any[];
     readOnly: boolean;
     gridListContainer: string;
     gridListGenericName: string;
@@ -127,7 +126,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     }
 
     deleteOperationCodeRelation() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then((res) => {
             if(res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -228,7 +227,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                     params.gFactoryOperationRel.push(FactoryOperationRel);
                     // params.oldRecordKey = this.oldRecord.gfactoryOperationRelPk ? this.oldRecord.gfactoryOperationRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
                     this.multiSelectOperationFindForm = false;
                     break;
@@ -236,7 +235,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 params.factoryCode = this.domain.currentSelectedRecord.factoryCode;
             } else {
                 exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_OPERATION_CODE;
+                this.warningMessage = this.lang().ENTER_VALID_OPERATION_CODE;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         }
@@ -246,7 +245,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             this.factoryToOperationRelationOperationCodeService.saveFactoryToOperationCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_OPERATION_CODE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_OPERATION_CODE;
+                        this.warningMessage = this.lang().ENTER_VALID_OPERATION_CODE;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gfactoryOperationRelPk != 0) {
                             this.loadFactoryToOperationData();
@@ -351,7 +350,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.factoryToOperationRelationOperationCodeService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.factoryToOperationRelationOperationCodeService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -430,7 +429,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

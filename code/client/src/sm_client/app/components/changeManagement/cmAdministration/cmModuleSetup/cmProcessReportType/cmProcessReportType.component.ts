@@ -29,7 +29,6 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -46,7 +45,6 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.cmProcessReportTypeService = cmProcessReportTypeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -149,7 +147,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
+        this.warningMessage = this.lang().DELETE_TYPE_WITH_RELATIONS_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild , input} from '@angular/core';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
 import $log from 'hlog'
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -34,7 +34,7 @@ type TipCameraBarState = {
 })
 export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
-  @Input() vari: any;
+  lang = input<any>();
   @Input() settings: TipAttachmentSettings;
   @Input() uniqueId: string;
   @Input() attachments: ExtendedTipAttachment[];
@@ -311,7 +311,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       null,
       { name: filename, fileData: fileData },
       this.settings,
-      this.vari,
+      this.lang(),
       this.attachments,
       (attachment) => this.saveAttachment.emit(attachment)
     );

@@ -75,12 +75,22 @@ Begin
     End;
 
     SET @Q_FIIELD_ID = @Q_FIIELD_ID + 1;
-	
+
+	-- Conditional logic for renamed column: MRP_ROUTE_REV → ROUTING_REVISION
+	DECLARE @useNewColumnNames bit = 0;
+	DECLARE @dbFieldValue nvarchar(100);
+	IF COL_LENGTH('G_WORK_ORDERS', 'ROUTING_REVISION') IS NOT NULL
+		SET @useNewColumnNames = 1;
+
+	IF @useNewColumnNames = 1
+		SET @dbFieldValue = 'G_WORK_ORDERS.ROUTING_REVISION';
+	ELSE
+		SET @dbFieldValue = 'G_WORK_ORDERS.MRP_ROUTE_REV';
+
 	select @cnt = count(1) from Q_FIELD where ID = @Q_FIIELD_ID;
     if @cnt < 1
     BEGIN
-		INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) 
-		VALUES (@Q_FIIELD_ID, 'MRP_REVISION', 'SFE_DS_EXP_GRP', 'text', 'G_WORK_ORDERS.MRP_ROUTE_REV', 'T');
+		EXEC('INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES (' + CAST(@Q_FIIELD_ID AS nvarchar(10)) + ', ''MRP_REVISION'', ''SFE_DS_EXP_GRP'', ''text'', ''' + @dbFieldValue + ''', ''T'')');
     End;
 
     select @cnt = count(1) from Q_TYPE_FIELDS where Q_TYPE = 'SFE_DS_EXP' and Q_FIELD_ID = @Q_FIIELD_ID;

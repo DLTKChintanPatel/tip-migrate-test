@@ -1,7 +1,7 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { Router } from '@angular/router';
-import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, Output, EventEmitter, ViewChild, ElementRef, Component } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
@@ -26,7 +26,6 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
 })
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() cancelfunction= new EventEmitter<any>();
     riSelectSIListGridContainer: string;
@@ -90,7 +89,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     getRiSelectSIListGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSelectSIListGridContainer);
-        gridConfig.columns = this.riSelectSIService.getRiSelectSIGridColumns(this.vari[0]);
+        gridConfig.columns = this.riSelectSIService.getRiSelectSIGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

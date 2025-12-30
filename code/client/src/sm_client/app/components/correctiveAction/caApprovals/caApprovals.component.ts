@@ -19,7 +19,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import * as lodash from 'lodash';
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -135,10 +135,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 	}
 
-    protected convertStateToRoute(stateName: string): string {
-        return stateName.replace(/\./g, '/');
-    }
-
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -190,13 +186,12 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	ngAfterViewInit(): void {
 		this.setEditorConfig();
-		if (this.vari) {
-			this.caApprovalsGridConfig = this.getApprovalsGridConfig();
-		} else {
+		if (isObjectNullOrEmpty(this.lang())) {
 			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
+		} else {
+			this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 		}
 		this.forceLoginIdApprGridConfig = this.getForceLoginIdApprGridConfig();
 		this.refreshMapSource();
@@ -312,14 +307,14 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			}
 		} else {
 			this.setIsStatusViewOnly(true);
-			this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WA;
+			this.warningMessage = this.lang().NOT_AUTHORIZED_CA_WA;
 			this.navigate(['error'], { "data": this.warningMessage });
 		}
 	}
 
 	getApprovalsGridConfig(): TipGridConfig<CaAppr> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.caApprovalsGridContainer);
-		gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns(this.vari[0]);
+		gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns(this.lang());
 		gridConfig.columnAutoWidth = true;
 		gridConfig.sorting = {
 			"mode": 'multiple'
@@ -407,7 +402,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		};
 		gridConfig.hoverStateEnabled = true;
 		//gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
-		// gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+		// gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.lang(), this.qyeryButton);
 		return gridConfig;
 	}
 
@@ -483,7 +478,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				if (message.indexOf("exception") >= 0) {
 					this.warningMessage = message;
 				} else {
-					this.warningMessage = this.vari[0][message];
+					this.warningMessage = this.lang()[message];
 				}
 				this.showCaApprovalsWarning(this.warningMessage);
 			} else {
@@ -570,7 +565,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				if (message.indexOf("exception") >= 0) {
 					this.warningMessage = message;
 				} else {
-					this.warningMessage = this.vari[0][message];
+					this.warningMessage = this.lang()[message];
 				}
 				this.showCaApprovalsWarning(this.warningMessage)
 			} else {
@@ -673,8 +668,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						};
 						this.forceLoginIdAppr(data.loginIdList);
 					} else {
-						if (this.vari[0][data.message]) {
-							this.warningMessage = this.vari[0][data.message];
+						if (this.lang()[data.message]) {
+							this.warningMessage = this.lang()[data.message];
 							this.showCaApprovalsWarning(this.warningMessage);
 						} else {
 							this.warningMessage = data.message;
@@ -760,7 +755,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						this.showCaApprovalsWarning(this.warningMessage);
 					} else {
 						if (data.isValid == true) {
-							let markAsRejectMsg = this.vari[0].MARK_LINE_AS_REJECT;
+							let markAsRejectMsg = this.lang().MARK_LINE_AS_REJECT;
 							markAsRejectMsg = markAsRejectMsg.replace("%1%", this.selectedRowData.presp);
 							this.showMarkAsRejectMessage(markAsRejectMsg);
 						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
@@ -791,7 +786,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	changeAppr(): void {
         if ( !this.ApprUserName && !this.ApprPassword ) {
 			hideModal('#changeApprovalModel');
-            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
+            this.warningMessage = this.lang().INVALID_LOGIN_CREDENTIAL;
 			this.showCaApprovalsWarning(this.warningMessage);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
@@ -814,7 +809,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                         if ( data.isValid == true ) {
 							hideModal('#changeApprovalModel');
                             if (this.changeApprovalType == "REJ") {
-                                let markAsRejMsg = this.vari[0].MARK_LINE_AS_REJECT;
+                                let markAsRejMsg = this.lang().MARK_LINE_AS_REJECT;
                                 markAsRejMsg = markAsRejMsg.replace("%1%", this.selectedRowData.presp);
 								this.showMarkAsRejectMessage(markAsRejMsg);
                             } else {
@@ -823,7 +818,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                             }
                         } else {
                             hideModal('#changeApprovalModel');
-                            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
+                            this.warningMessage = this.lang().INVALID_LOGIN_CREDENTIAL;
 							this.showCaApprovalsWarning(this.warningMessage);
                             this.apprModelClear();
                         }
@@ -869,8 +864,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 						};
 						this.forceLoginIdAppr(data.loginIdList);
 					} else {
-						if (this.vari[0][data.message]) {
-							this.warningMessage = this.vari[0][data.message];
+						if (this.lang()[data.message]) {
+							this.warningMessage = this.lang()[data.message];
 							this.showCaApprovalsWarning(this.warningMessage);
 						} else {
 							this.warningMessage = data.message;
@@ -1022,7 +1017,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	getForceLoginIdApprGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.forceLoginIdApprContainer);
-		gridConfig.columns = this.caApprovalsService.getLoginIdGridColumns(this.vari[0]);
+		gridConfig.columns = this.caApprovalsService.getLoginIdGridColumns(this.lang());
 		gridConfig.columnAutoWidth = true;
 		gridConfig.wordWrapEnabled = true;
 		let superOnContentReady = gridConfig.onContentReady;
@@ -1136,7 +1131,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
+                this.showInfoDrillDown(this.lang().APPROVED_BY, {
 					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 					drilldownValue: data.approvedby,
 					businessUnit: data.businessUnit
@@ -1150,7 +1145,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].RESP_FOR_APPROVAL, {
+                this.showInfoDrillDown(this.lang().RESP_FOR_APPROVAL, {
 					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 					drilldownValue: data.presp,
 					businessUnit: data.businessUnit

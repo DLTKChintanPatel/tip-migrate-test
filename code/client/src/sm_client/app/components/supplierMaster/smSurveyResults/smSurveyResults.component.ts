@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -114,7 +114,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         if (!this.domain.accessMap.tsSurveyResults7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -194,7 +194,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -237,7 +237,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
                     } else {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                     }
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
@@ -622,7 +622,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.warningMessage = this.lang()[message];
                             }
                             this.showWarningMessage(this.warningMessage);
                         }             
@@ -655,9 +655,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         }
         if (!isValid) {
             if (!this.domain.currentSiteCode) {
-                this.warningMessage = this.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
+                this.warningMessage = this.lang()['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
             } else {
-                this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+                this.warningMessage = this.lang()['ENTER_REQUIRED_FIELDS'];
             }
             this.showWarningMessage(this.warningMessage);
         }
@@ -893,7 +893,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     drilldownSurveyBy(): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.smRecord.surveyBy, this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            element.viewInfoDrilldown(this.smRecord.surveyBy, this.lang().SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
@@ -1039,7 +1039,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     if (this.domain.dataEdited) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

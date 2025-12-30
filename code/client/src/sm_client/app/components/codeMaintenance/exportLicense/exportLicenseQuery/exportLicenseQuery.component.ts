@@ -1,7 +1,6 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { ExportLicenseQueryService } from './exportLicenseQuery.service';
@@ -20,28 +19,25 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { GenericCodeMaintenanceComponent } from '../../genericCodeMaintenance/genericCodeMaintenance.component';
 
 @Component({
 	selector: 'export-license-query',
 	templateUrl: './exportLicenseQuery.html',
     standalone: true,
     imports: [
-    CommonModule,
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule
-  ]
-  })
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule
+    ]
+})
 export class ExportLicenseQuery extends ExportLicenseCommonController {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     domain: ExportLicenseDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -54,7 +50,6 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
     }
 
@@ -92,7 +87,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'exportLicenseList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     for (let exportLicense of data.exportLicenseList) {
