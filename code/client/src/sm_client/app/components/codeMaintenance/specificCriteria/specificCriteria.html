@@ -334,8 +334,7 @@
                 <div id="copyCriteriaResult" class="tabcontent-copywizard white-bk" style="display: none;">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="domain.isCritCreated">{{vari[0].CANCEL}}</button>
-                                <button id='specificCriteriaButton17' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="!domain.isCritCreated">{{vari[0].OK}}</button>
+                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()">{{vari[0].CANCEL}}</button>
                                 <!-- <button id='specificCriteriaButton18' type="button" class="btn btn-default" [disabled]="true" ng-attr-title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button> -->
                                 <button id='specificCriteriaButton19' type="button" class="btn btn-primary" (click)="navBackTab('copyCriteriaResultTab')" (click)="openTab($event, 'newHeader')">{{vari[0].BACK_ARROW }}</button>
                                 <button id='specificCriteriaButton20' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="copyCritDoneClick()">{{vari[0].DONE }}</button>
