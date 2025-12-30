@@ -795,17 +795,30 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
-        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.critRecord.critCode, "Criteria Instructions", null);
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.critRecord.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        const instructionSettings = this.instructionAttachmentBar.settings();
+        this.instructionAttachSettings = {
+            ...instructionSettings,
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.critRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.critRecord.critCode, "Criteria Instructions", null)
+        };
+
+        const templateSettings = this.dmTemplateAttachmentBar.settings();
+        this.dmTemplateAttachmentSettings = {
+            ...templateSettings,
+            prevAttachGrp: templateSettings.attachmentGrp,
+            attachmentGrp: this.critRecord.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.critRecord.critCode, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.instructionAttachSettings, this.dmTemplateAttachmentSettings],
+            this.instructionAttachmentBar.attachmentService,
+            this.instructionAttachmentBar.lang()
+        );
     }
 
     onCritCodeEdited(): void {

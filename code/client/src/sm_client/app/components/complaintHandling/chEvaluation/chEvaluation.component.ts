@@ -2377,23 +2377,70 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     updateDmWhereUsedList(): void {
         let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentsText");
         if (commentAttachment) {
-			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
-            commentAttachment.settings.dmWhereUsedDTOList = [];
+            const commentSettings = commentAttachment.settings();
+            this.commentAttachSettings = {
+                ...commentSettings,
+                prevAttachGrp: commentSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedLine of this.chData.chEvaluation) {
                 let prevLine = this.chDataCopy.chEvaluation?.find(row => row.chEvaluationPk == savedLine.chEvaluationPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
-                    commentAttachment.settings.dmWhereUsedDTOList.push({
+                    this.commentAttachSettings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType:    commentAttachment.settings.moduleType,
-                        businessUnit:  commentAttachment.settings.businessUnit,
+                        moduleType:    this.commentAttachSettings.moduleType,
+                        businessUnit:  this.commentAttachSettings.businessUnit,
                         seqSuppNum:    savedLine.chsn?.toString(),
                         attachBarName: "Evaluation Comments"
                     });
                 }
             };
-            TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
+
+            // Update element references AFTER settings are updated
+            // This ensures tip-qa-ui receives complete data when input signal triggers
+            this.updateElementAttachmentSettings("commentsText", this.commentAttachSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.commentAttachSettings],
+                commentAttachment.attachmentService,
+                commentAttachment.lang()
+            );
         }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through commentView to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.commentView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray().findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray.update(v => {
+                    const updatedView = [...v];
+                    updatedView[elementIndex] = {
+                        ...updatedView[elementIndex],
+                        attachmentSettings: newSettings
+                    };
+                    return updatedView;
+                });
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 }
 

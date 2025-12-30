@@ -35,7 +35,6 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
     // Signal properties
     commentsText = signal<string>("");
     memoLoading = signal<boolean>(false);
-    commentsAttachSettings = signal<TipAttachmentSettings | null>(null);
 
     commentsTextEditor = viewChild.required<DxHtmlEditorComponent>("commentsTextEditor");
     commentsAttachmentBar = viewChild.required<TipAttachmentBarComponent>("commentsAttachment");
@@ -69,19 +68,20 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
     }
 
     setCommentsAttachSettings() {
-        const settings: TipAttachmentSettings = {
+        let user = this.getUser();
+        let userData = user.getUserData();
+
+        this.domain.attachmentSettings = {
             "isViewOnly": this.isFieldReadOnly(),
             "viewingDoc": false,
             "moduleType": "CA",
-            "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
+            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
+            "maxAttachmentSize": userData.setupObj.maxAttachmentSize,
+            "allowProprietary": (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
+            "canShowProprietary": (userData.businessUnitObj.proprietaryAttachments == "T"),
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
         };
-        this.commentsAttachSettings.set(settings);
-        this.setupAttachBars(settings);
         this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar()];
     }
 
@@ -90,9 +90,6 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
         this.domain.recordEdited = true;
     }
 
-    onCommentsAttachSettingsChange(settings: TipAttachmentSettings): void {
-        this.commentsAttachSettings.set(settings);
-    }
 
     updateTcmParamsCommentsText() {
         if (!this.memoLoading() && this.commentsText() != this.domain.currentSelectedRecord.commentsText) {

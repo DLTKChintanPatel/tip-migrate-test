@@ -643,9 +643,19 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     }
 
     updateDmWhereUsedList(): void {
-        this.serialAssignAttachment.settings.prevAttachGrp = this.serialAssignAttachment.settings.attachmentGrp;
-        this.serialAssignAttachment.settings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.serialAssignAttachment]);
+        const currentSettings = this.serialAssignAttachment.settings();
+        this.serialAssignAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.manageIndenturedConfig.custSnAttachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.serialAssignAttachSettings],
+            this.serialAssignAttachment.attachmentService,
+            this.serialAssignAttachment.lang()
+        );
     }
 }
 

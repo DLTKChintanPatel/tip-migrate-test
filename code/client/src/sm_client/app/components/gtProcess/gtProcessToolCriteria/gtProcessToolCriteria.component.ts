@@ -119,6 +119,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     validatingSkillLevelValueSn: any;
     findFormLoaded: any;
     loggedInUserSkillLevels: string[];
+    resultRemarksAttachSettings: TipAttachmentSettings;
+    resultAttachSettings: TipAttachmentSettings;
     gridInstance : dxDataGrid<any, any>;
     validatingSKillLevelValueSn: any;
     validatedCriteria: any;
@@ -1835,21 +1837,29 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     updateDmWhereUsedList(): void {
-        this.instructionEditAttachmentBar.settings.prevAttachGrp = this.instructionEditAttachmentBar.settings.attachmentGrp;
-        this.instructionEditAttachmentBar.settings.attachmentGrp = this.insertCriteriaObj().attachmentGroup;
-        this.instructionEditAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
-            null, "Inserted Criteria Instructions", this.domain.gtSelectRow().gtsn);
+        const instructionSettings = this.instructionEditAttachmentBar.settings();
+        const resultSettings = this.resultRemarksAttachmentBar.settings();
+        this.instructionAttachSettingsSignal.set({
+            ...instructionSettings,
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.insertCriteriaObj().attachmentGroup,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+                null, "Inserted Criteria Instructions", this.domain.gtSelectRow().gtsn)
+        });
 
-        this.resultRemarksAttachmentBar.settings.prevAttachGrp = this.resultRemarksAttachmentBar.settings.attachmentGrp;
-        this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList = [];
+        this.resultAttachSettings = {
+            ...resultSettings,
+            prevAttachGrp: resultSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of this.gtToolCriteriaGridData()) {
             let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-                this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList.push({
+                this.resultAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultRemarksAttachmentBar.settings.moduleType,
-                    businessUnit:  this.resultRemarksAttachmentBar.settings.businessUnit,
+                    moduleType:    this.resultAttachSettings.moduleType,
+                    businessUnit:  this.resultAttachSettings.businessUnit,
                     attachBarName: "Result",
                     critTaskSerial:savedRow.critCode,
                     partAssetNum:  this.domain.gtSelectRow().toolNum,
@@ -1857,7 +1867,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultAttachSettings, this.instructionAttachSettingsSignal()],
+            this.resultRemarksAttachmentBar.attachmentService,
+            this.resultRemarksAttachmentBar.lang()
+        );
     }
 
     async handleSelection(data: gtToolCriteriaDTO[]) {

@@ -914,15 +914,50 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     }
 
     updateDmWhereUsedList(): void {
-        this.ipDefaultCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
-        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "Criteria Instructions", null);
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "DM Template Toolbar", null);
-        this.visibleAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpViewable;
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.ipDefaultCriteriaDomain.allAttachmentBarComponents);
+        if (this.ipDefaultCriteriaDomain.allAttachmentBarComponents && this.ipDefaultCriteriaDomain.allAttachmentBarComponents.length > 0) {
+            // First update all attachment bars with prevAttachGrp
+            this.ipDefaultCriteriaDomain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.ipDefaultCriteriaDomain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
+            });
+
+            // Update specific bars
+            const instructionIdx = this.ipDefaultCriteriaDomain.allAttachmentBarComponents.indexOf(this.instructionAttachmentBar);
+            if (instructionIdx !== -1) {
+                this.ipDefaultCriteriaDomain.allAttachmentBarSettings[instructionIdx] = {
+                    ...this.ipDefaultCriteriaDomain.allAttachmentBarSettings[instructionIdx],
+                    attachmentGrp: this.critRecord.attachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "Criteria Instructions", null)
+                };
+            }
+
+            const dmTemplateIdx = this.ipDefaultCriteriaDomain.allAttachmentBarComponents.indexOf(this.dmTemplateAttachmentBar);
+            if (dmTemplateIdx !== -1) {
+                this.ipDefaultCriteriaDomain.allAttachmentBarSettings[dmTemplateIdx] = {
+                    ...this.ipDefaultCriteriaDomain.allAttachmentBarSettings[dmTemplateIdx],
+                    attachmentGrp: this.critRecord.attachmentGrpTemplate,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "DM Template Toolbar", null)
+                };
+            }
+
+            const visibleIdx = this.ipDefaultCriteriaDomain.allAttachmentBarComponents.indexOf(this.visibleAttachmentBar);
+            if (visibleIdx !== -1) {
+                this.ipDefaultCriteriaDomain.allAttachmentBarSettings[visibleIdx] = {
+                    ...this.ipDefaultCriteriaDomain.allAttachmentBarSettings[visibleIdx],
+                    attachmentGrp: this.critRecord.attachmentGrpViewable
+                };
+            }
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.ipDefaultCriteriaDomain.allAttachmentBarSettings,
+                this.ipDefaultCriteriaDomain.allAttachmentBarComponents[0].attachmentService,
+                this.ipDefaultCriteriaDomain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     cleanup(eventType, transitionInfo?) {

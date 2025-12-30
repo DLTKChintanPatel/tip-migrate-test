@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
 import * as lodash from 'lodash';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
@@ -43,6 +43,7 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     riSetup: RiSetup;
     queryObject: RiCommonCritQueryRequestDTO;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     recordModified: boolean;
     newQueryExecuted: boolean;
     createNewDisable: boolean;

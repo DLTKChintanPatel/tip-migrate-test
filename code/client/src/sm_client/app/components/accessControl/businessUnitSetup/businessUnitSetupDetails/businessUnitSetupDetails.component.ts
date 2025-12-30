@@ -296,11 +296,21 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     }
 
     updateDmWhereUsedList(): void {
-        this.homeScreenAttachmentmentComponent.settings.prevAttachGrp = this.homeScreenAttachmentmentComponent.settings.attachmentGrp;
-        this.homeScreenAttachmentmentComponent.settings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments;
-        this.homeScreenAttachmentmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null,
-            "Home Screen Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.homeScreenAttachmentmentComponent]);
+        const currentSettings = this.homeScreenAttachmentmentComponent.settings();
+        this.homeScreenCommentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.domain.currentBuRecord.attachGrpComments,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null,
+                "Home Screen Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.homeScreenCommentsAttachSettings],
+            this.homeScreenAttachmentmentComponent.attachmentService,
+            this.homeScreenAttachmentmentComponent.lang()
+        );
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

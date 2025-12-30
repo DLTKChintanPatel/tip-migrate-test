@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div id="dmProcessPageContainer">
     <div class="page-bar">
         <ul class="page-breadcrumb">
@@ -22,16 +21,16 @@
                             </span>
                         </div>
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="lang().DM_NUMBER">{{lang().DM_NUMBER}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData.dmRecord.dmsn">{{domain.dmData.dmRecord.dmsn}}</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData().dmRecord.dmsn">{{domain.dmData().dmRecord.dmsn}}</div>
                         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="lang().DM_REVISION">{{lang().DM_REVISION}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData.dmRecord.docRev">{{domain.dmData.dmRecord.docRev}}</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData().dmRecord.docRev">{{domain.dmData().dmRecord.docRev}}</div>
                         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="lang().STATUS">{{lang().STATUS}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 4em; display: inline-block;" [attr.title]="domain.dmData.dmRecord.dmStatus">{{domain.dmData.dmRecord.dmStatus}}</div>
+                        <div class="blue-text" style="max-width: 4em; display: inline-block;" [attr.title]="domain.dmData().dmRecord.dmStatus">{{domain.dmData().dmRecord.dmStatus}}</div>
                         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="lang().ASSIGNED_TO">{{lang().ASSIGNED_TO}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData.dmRecord.whoResp">{{domain.dmData.dmRecord.whoResp}}</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData().dmRecord.whoResp">{{domain.dmData().dmRecord.whoResp}}</div>
                         <div class="hidden-xs" style="display: inline-block;">
                             <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                         </div>
@@ -55,15 +54,15 @@
                             (onNavigation) = "navigateDmRecord($event)"
                         ></tip-nav-bar>
                             <button id='dmProcessButton8' class="btn" title="CREATE" (click)="findDmTypeCodes()" [disabled]="allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button id='dmProcessButton9' class="btn" title="Save" (click)="saveData()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button id='dmProcessButton10' class="btn" title="Cancel" (click)="cancelChanges()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button id='dmProcessButton9' class="btn" title="Save" (click)="saveData()" [disabled]="domain.saveDataDisable()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='dmProcessButton10' class="btn" title="Cancel" (click)="cancelChanges()" [disabled]="domain.saveDataDisable()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
                 <div class="row" style="display:inherit">
                     <div class="col-md-12">
                         <div class="hidden-xs" style="display: inline-block;" [attr.title]="lang().TITLE">{{lang().TITLE}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData.dmRecord.docTitle">{{domain.dmData.dmRecord.docTitle}}</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" [attr.title]="domain.dmData().dmRecord.docTitle">{{domain.dmData().dmRecord.docTitle}}</div>
                         <div class="pull-right">
                             <button id='dmProcessButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="toggleReassign()" [disabled]="disallowReassign()">{{lang().REASSIGN}}</button>
                             <button id='dmProcessButton12' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="disallowReverse()" (click)="toggleReverseDm()">{{lang().REVERSE}}</button>
@@ -134,18 +133,18 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6">
-                        {{lang().DM_NUMBER}}: <span class="blue-text">{{domain.dmData.dmRecord.dmsn}}</span>
+                        {{lang().DM_NUMBER}}: <span class="blue-text">{{domain.dmData().dmRecord.dmsn}}</span>
                     </div>
                     <div class="col-sm-6">
-                        {{lang().DM_REVISION}}: <span class="blue-text">{{domain.dmData.dmRecord.docRev}}</span>
+                        {{lang().DM_REVISION}}: <span class="blue-text">{{domain.dmData().dmRecord.docRev}}</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-6">
-                        {{lang().STATUS}}: <span class="blue-text">{{domain.dmData.dmRecord.dmStatus}}</span>
+                        {{lang().STATUS}}: <span class="blue-text">{{domain.dmData().dmRecord.dmStatus}}</span>
                     </div>
                     <div class="col-sm-6">
-                        {{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.dmData.dmRecord.whoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        {{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.dmData().dmRecord.whoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                     </div>
                 </div>
             </div>
