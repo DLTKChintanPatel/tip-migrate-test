@@ -7,7 +7,7 @@ import { SrPwadmin } from 'src/sm_client/app/common/dataservice/domain/srPwadmin
 import { SrSetup } from 'src/sm_client/app/common/dataservice/domain/srSetup.model';
 import { SupplierListResultDTO } from 'src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model';
 import { QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { PaginatedGridDomain } from 'src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
@@ -51,6 +51,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     viewOnly: boolean;
     qfQuery: QueryBuilderQueryType;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     private readonly KEY_NAME = 'compositeKey';
 
     constructor() {
@@ -74,6 +75,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
         this.isCreating = false;
         this.srSetup = {};
         this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
         this.currentSupplier = {};

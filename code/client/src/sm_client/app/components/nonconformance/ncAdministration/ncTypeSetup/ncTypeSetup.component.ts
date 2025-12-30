@@ -276,9 +276,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     createNewNcType() {
-        this.domain.setDefaults(this.userData);
-        this.dataModified();
-        this.navigate(['/app/nctypesetup/nctypesetupactivation/general'], { "focus": "ncTypeFld" });
+        this.navigate(['/app/nctypesetup/nctypesetupactivation/general'], { "focus": "ncTypeFld" }).then(success => {
+            if (success) {
+                this.domain.setDefaults(this.userData);
+                this.dataModified();
+            }
+        });
     }
 
     deleteRecord() {
@@ -424,13 +427,24 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.ncType.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
-                null, null, "Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
+        if (this.domain.allAttachmentBars && this.domain.allAttachmentBars.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBars[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.ncType.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
+                    null, null, "Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 
     loadPopupCodeSetupData(): void {

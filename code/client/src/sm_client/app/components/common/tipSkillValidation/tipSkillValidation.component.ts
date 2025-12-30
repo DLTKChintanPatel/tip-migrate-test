@@ -443,9 +443,19 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     }
 
     updateDmWhereUsedList(attachmentGrp: number): void {
-        this.skillValidationAttachmentBar.settings.prevAttachGrp = 0;
-        this.skillValidationAttachmentBar.settings.attachmentGrp = attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.skillValidationAttachmentBar]);
+        const settings = this.skillValidationAttachmentBar.settings();
+        this.skillvalidationAttachSettings = {
+            ...settings,
+            prevAttachGrp: 0,
+            attachmentGrp: attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.skillvalidationAttachSettings],
+            this.skillValidationAttachmentBar.attachmentService,
+            this.skillValidationAttachmentBar.lang()
+        );
     }
 }
 

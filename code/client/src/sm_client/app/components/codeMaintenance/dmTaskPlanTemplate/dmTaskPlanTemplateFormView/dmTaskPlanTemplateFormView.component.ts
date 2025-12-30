@@ -918,7 +918,11 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: GTaskPlanTemplateLowerDetailsDTO[]): void {
-        this.instructionAttachment.settings.dmWhereUsedDTOList = [];
+        const instructionSettings = this.instructionAttachment.settings();
+        this.instructionAttachmentSettings = {
+            ...instructionSettings,
+            dmWhereUsedDTOList: []
+        };
         if (this.record.appliesToAPQ === "T") {
             this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.APQ);
         }
@@ -928,19 +932,25 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         if (this.record.appliesToDM === "T") {
             this.addToDmWhereUsedDTOList(savedData, MODULE_NAME.DM);
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.instructionAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.instructionAttachmentSettings],
+            this.instructionAttachment.attachmentService,
+            this.instructionAttachment.lang()
+        );
     }
 
     addToDmWhereUsedDTOList(savedData: GTaskPlanTemplateLowerDetailsDTO[], whereUsedModule: string): void {
         for (let savedRow of savedData) {
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.instructionAttachment.settings.dmWhereUsedDTOList.push({
+                this.instructionAttachmentSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:      this.instructionAttachment.settings.moduleType,
+                    moduleType:      this.instructionAttachmentSettings.moduleType,
                     whereUsedModule: whereUsedModule,
-                    businessUnit:    this.instructionAttachment.settings.businessUnit,
+                    businessUnit:    this.instructionAttachmentSettings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Task Instructions",
                 });

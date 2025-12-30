@@ -1037,11 +1037,21 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentmentComponent.settings.prevAttachGrp = this.commentsAttachmentmentComponent.settings.attachmentGrp;
-        this.commentsAttachmentmentComponent.settings.attachmentGrp = this.selectedSkillRowData?.attachmentGrp;
-        this.commentsAttachmentmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
-          this.selectedSkillRowData?.skillLevel, null, "Personnel to Skill Comments", this.domain.selectedListRow.loginId);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentmentComponent]);
+        const currentSettings = this.commentsAttachmentmentComponent.settings();
+        this.commentAttachmentSetting = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.selectedSkillRowData?.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+                this.selectedSkillRowData?.skillLevel, null, "Personnel to Skill Comments", this.domain.selectedListRow.loginId)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachmentSetting],
+            this.commentsAttachmentmentComponent.attachmentService,
+            this.commentsAttachmentmentComponent.lang()
+        );
     }
 
     validFrequncy(skillLevel: string, businessUnit: string): boolean {

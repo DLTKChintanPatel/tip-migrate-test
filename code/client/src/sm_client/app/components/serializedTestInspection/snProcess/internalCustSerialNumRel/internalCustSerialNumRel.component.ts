@@ -178,11 +178,21 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.internalCustRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.internalCustRelAttachmentBarComponent.settings.attachmentGrp;
-        this.domain.internalCustRelAttachmentBarComponent.settings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
-        this.domain.internalCustRelAttachmentBarComponent.settings.whereUsedModule = MODULE_NAME.SN;
-        this.domain.internalCustRelAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
-            this.domain.selectedListRow.serialnum, "Internal/Customer SN Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.internalCustRelAttachmentBarComponent]);
+        const settings = this.domain.internalCustRelAttachmentBarComponent.settings();
+        this.domain.internalCustRelAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.domain.selectedListRow.custSnAttachmentGrp,
+            whereUsedModule: MODULE_NAME.SN,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
+                this.domain.selectedListRow.serialnum, "Internal/Customer SN Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.domain.internalCustRelAttachSettings],
+            this.domain.internalCustRelAttachmentBarComponent.attachmentService,
+            this.domain.internalCustRelAttachmentBarComponent.lang()
+        );
     }
 }

@@ -38,6 +38,7 @@ import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/re
 import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 import { DomainInterface } from '../interfaces/domain.interface';
 import { linkedSignal } from '@angular/core';
+import { TipQaUiElement, TipQaUiElementId } from './tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -78,7 +79,6 @@ class BaseComponentController {
     config: any;
     tempLayoutArray: any;
     warningMessage: any;
-    deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
@@ -195,7 +195,6 @@ class BaseComponentController {
     }
 
     onInit(): void {
-        this.registerDefaultTransitionStart();
         this.initModal();
         this.addLogoutEventListener();
     }
@@ -204,34 +203,7 @@ class BaseComponentController {
         this.deregisterAllEvents();
     }
 
-    registerDefaultTransitionStart() {
-        // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
-        //     return this.beforeTransitionStart(transition)
-        // });
-    }
-
-    // beforeTransitionStart(transition: Transition) {
-    //     // Update StateInfoService before cleanup to ensure component constructors see correct state
-    //     let stateInfo = {
-    //         currentState: transition.to().name,
-    //         previousState: transition.from().name,
-    //         currentStateParams: transition.targetState().params()
-    //     };
-    //     this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
-
-    //     let stateTransitionInfo: StateTransitionInfo = {
-    //         goingToState: transition.to().name,
-    //         leavingState: transition.from().name,
-    //         goingToStateParams: transition.targetState().params(),
-    //     }
-    //     return this.cleanup("stateChange", stateTransitionInfo);
-    // }
-
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart]
-        deregisterFunctions
-            .filter(func => Boolean(func))
-            .forEach(func => func());
         this.eventQueueServiceSubscriptions
             .filter(subscription => !subscription.closed)
             .forEach(subscription => subscription.unsubscribe());
@@ -2290,12 +2262,18 @@ class BaseComponentController {
      * Uses NavigationService for enterprise-level component reload management
      * @param url Current URL for component path extraction
      */
-    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
+    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = false): Promise<boolean> {
         let currentUrl = this.getURLFromState(urlOrState);
         return this.navigationService.navigateWithReload(currentUrl, queryParams, inherit);
     }
 
-    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
+    /**
+     * Navigate to a route with optional state params
+     * @param urlOrState Route URL array or state object
+     * @param queryParams State params to pass
+     * @param inherit Whether to inherit current state params (default: false)
+     */
+    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = false): Promise<boolean> {
         if (Array.isArray(urlOrState) && urlOrState.length > 0) {
             return this.navigationService.navigate(urlOrState, queryParams, inherit);
         } else if (urlOrState && typeof urlOrState === 'object' && !Array.isArray(urlOrState)) {
@@ -2322,6 +2300,19 @@ class BaseComponentController {
      */
     protected convertStateToRoute(stateName: string): string {
         return this.navigationService.getRouteForState(stateName);
+    }
+
+    /**
+     * TrackBy function for ngFor loops with TipQaUiElement arrays.
+     * Improves performance by tracking elements by their unique ID instead of object reference.
+     * Falls back to elementId if id is not available, and finally to index if neither exists.
+     *
+     * @param index The index of the element in the array
+     * @param element The TipQaUiElement to track
+     * @returns A unique identifier for the element (id, elementId, or index)
+     */
+    trackByElementId(index: number, element: TipQaUiElement): TipQaUiElementId {
+        return element.id ?? element.elementId ?? index;
     }
 }
 

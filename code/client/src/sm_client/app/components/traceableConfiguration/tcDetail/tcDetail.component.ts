@@ -6223,32 +6223,52 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     updateDmWhereUsedListForUpperLevel(): void {
         let upperLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "upperLevelComments");
         if (upperLevelAttachment) {
-            upperLevelAttachment.settings.prevAttachGrp = upperLevelAttachment.settings.attachmentGrp;
-            upperLevelAttachment.settings.attachmentGrp = this.snUpperLevel.attachmentGrp;
-            upperLevelAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.snUpperLevel.ulPartNumber,
-                null, "Upper Level Comments", null);
-            TipAttachmentBarComponent.updateDmWhereUsedList([upperLevelAttachment]);
+            const upperSettings = upperLevelAttachment.settings();
+            this.upperLevelAttachSettings = {
+                ...upperSettings,
+                prevAttachGrp: upperSettings.attachmentGrp,
+                attachmentGrp: this.snUpperLevel.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.snUpperLevel.ulPartNumber,
+                    null, "Upper Level Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.upperLevelAttachSettings],
+                upperLevelAttachment.attachmentService,
+                upperLevelAttachment.lang()
+            );
         }
     }
 
-    updateDmWhereUsedListForLowerLevel(): void {
+    updateDmWhereUsedListForLowerLevel(): void{
         let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "lowerLevelComments");
         if (lowerLevelAttachment) {
-            lowerLevelAttachment.settings.prevAttachGrp = lowerLevelAttachment.settings.attachmentGrp;
-            lowerLevelAttachment.settings.dmWhereUsedDTOList = [];
+            const lowerSettings = lowerLevelAttachment.settings();
+            this.lowerLevelAttachSettings = {
+                ...lowerSettings,
+                prevAttachGrp: lowerSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedLowerLevel of this.domain.tcLowerLevelList) {
                 let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
                 if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
-                    lowerLevelAttachment.settings.dmWhereUsedDTOList.push({
+                    this.lowerLevelAttachSettings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
                         attachmentGrp: savedLowerLevel.attachmentGrp,
-                        moduleType:    lowerLevelAttachment.settings.moduleType,
-                        businessUnit:  lowerLevelAttachment.settings.businessUnit,
+                        moduleType:    this.lowerLevelAttachSettings.moduleType,
+                        businessUnit:  this.lowerLevelAttachSettings.businessUnit,
                         partAssetNum:  savedLowerLevel.llPartNumber,
                         attachBarName: "Lower Level Comments"});
                 }
             }
-            TipAttachmentBarComponent.updateDmWhereUsedList([lowerLevelAttachment]);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.lowerLevelAttachSettings],
+                lowerLevelAttachment.attachmentService,
+                lowerLevelAttachment.lang()
+            );
         }
     }
 

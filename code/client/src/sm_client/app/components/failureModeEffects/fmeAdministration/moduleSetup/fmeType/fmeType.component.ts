@@ -88,12 +88,15 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     createNewFmeType() {
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-        this.domain.isScreenReadOnly = false;
-        this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.navigate(['/app/fmetype/fmetypeactivation']);
+        this.navigate(['/app/fmetype/fmetypeactivation']).then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.saveDataDisable = false;
+                this.domain.isScreenReadOnly = false;
+                this.domain.currentSelectedRecord = this.getNewFmeType();
+            }
+        });
     }
 
     openDeleteConfirmModal() {
@@ -423,12 +426,23 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null, 
-                null, "Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
+                    null, "Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 }// Missing CommonModule export

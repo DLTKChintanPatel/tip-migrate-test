@@ -1,4 +1,3 @@
-'use strict';
 import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -42,17 +41,12 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
         super.onDestroy();
     }
 
-    onQueryDataChange(property: string, value: string): void {
-        this.domain.queryDataSignal.update(q => ({ ...q, [property]: value }));
-    }
-
     runQuery(): void {
-        const queryData = this.domain.queryDataSignal();
         const params: PotentialAreasOfImpactRequestDTO = {
-            "potAreaOfImpactName": queryData.potentialAreasOfImpact,
+            "potAreaOfImpactName": this.domain.queryData.potentialAreasOfImpact,
             "businessUnit":        this.userData.businessUnit,
-            "rStatus":             queryData.active ? "A" : "I",
-            "queryLbu":            queryData.usingChildren
+            "rStatus":             this.domain.queryData.active ? "A" : "I",
+            "queryLbu":            this.domain.queryData.usingChildren
         };
 
         this.potentialAreasOfImpactQueryService.getPotentialAreasOfImpactList(params)

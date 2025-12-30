@@ -13,8 +13,7 @@
             </div>
             <tip-attachment-bar #commentsAttachment
                                 [lang]="lang()"
-                                [settings]="commentsAttachSettings()"
-                                (settingsChange)="onSettingsChange($event)"
+                                [(settings)]="domain.attachmentSettings"
                                 (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)">
             </tip-attachment-bar>
         </div>

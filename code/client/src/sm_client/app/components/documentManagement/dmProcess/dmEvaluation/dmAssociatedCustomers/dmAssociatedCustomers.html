@@ -1,7 +1,6 @@
-<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
-       
+
         <div class="col-md-4">
             <div class="pull-right">
                 <button id='dmAssociatedCustomersButton1' class="btn" attr.title="{{lang().NEW}}"
@@ -28,11 +27,11 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid #dmAssociatedCustomerGrid 
-                [gridContainer]="gridContainer" 
+            <tip-grid #dmAssociatedCustomerGrid
+                [gridContainer]="gridContainer"
                 [gridConfig]="gridConfig"
-                [results]="gridData" 
-                [lang]="lang()" 
+                [results]="gridData"
+                [lang]="lang()"
                 [templates]="[
                     {templateName: 'customerViewTemplate', template: customerViewTemplate},
                     {templateName: 'customerEditTemplate', template: customerEditTemplate},
@@ -45,8 +44,10 @@
 <ng-template #customerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openCustomerFindForm()"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openCustomerFindForm()"></i>
+        }
     </div>
 </ng-template>
 
@@ -55,9 +56,13 @@
         <dx-text-box [value]="selectedRelation.customerNumber"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="customerChanged($event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openCustomerFindForm()"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openCustomerFindForm()"></i>
+        }
     </div>
 </ng-template>
 
-<tip-customer-find-form  [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+@if (customerFindForm.componentLoaded) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
