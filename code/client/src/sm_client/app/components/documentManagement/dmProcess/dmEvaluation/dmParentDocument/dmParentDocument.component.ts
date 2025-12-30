@@ -3309,11 +3309,21 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     updateDmWhereUsedList(dmDocument: DmDocument): void {
         let evaluationCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "evalStringMtsn");
         if (evaluationCommentAttach) {
-            evaluationCommentAttach.settings.prevAttachGrp = evaluationCommentAttach.settings.attachmentGrp;
-            evaluationCommentAttach.settings.attachmentGrp = dmDocument.attachGrpEval;
-            evaluationCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                null, "Evaluation Comments", dmDocument.dmsn);
+            const settings = evaluationCommentAttach.settings();
+            this.commentAttachmentSetting = {
+                ...settings,
+                prevAttachGrp: settings.attachmentGrp,
+                attachmentGrp: dmDocument.attachGrpEval,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    null, "Evaluation Comments", dmDocument.dmsn)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.commentAttachmentSetting],
+                evaluationCommentAttach.attachmentService,
+                evaluationCommentAttach.lang()
+            );
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 }

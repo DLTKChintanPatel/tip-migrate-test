@@ -331,12 +331,24 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.gtType.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
-                null, "Type Comments", null);
+        this.domain.allAttachmentBarComponent.forEach((att, index) => {
+            const currentSettings = att.settings();
+            this.domain.allAttachmentSettings[index] = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.gtType.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
+                    null, "Type Comments", null)
+            };
         });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
+
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponent.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentSettings,
+                this.domain.allAttachmentBarComponent[0].attachmentService,
+                this.domain.allAttachmentBarComponent[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

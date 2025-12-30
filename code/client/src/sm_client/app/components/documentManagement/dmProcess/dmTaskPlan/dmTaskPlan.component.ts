@@ -1283,38 +1283,52 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 	}
 
     updateDmWhereUsedList(): void {
-        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
-        this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
-        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
-        this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+        const taskInsSettings = this.taskInsAttachment.settings();
+        const resultsSettings = this.resultsAttachment.settings();
+        this.dispoTaskInsAttachSettings = {
+            ...taskInsSettings,
+            prevAttachGrp: taskInsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
+        this.taskResultsAttachSettings = {
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of this.dmTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                this.dispoTaskInsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:      this.resultsAttachment.settings.moduleType,
+                    moduleType:      this.taskResultsAttachSettings.moduleType,
                     whereUsedModule: MODULE_NAME.DM,
-                    businessUnit:    this.resultsAttachment.settings.businessUnit,
+                    businessUnit:    this.taskResultsAttachSettings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Disposition Task Instructions",
                     seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString()
                 });
             }
             if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
-                this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                this.taskResultsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp:   prevRow ? prevRow.attachGrpTaskResult : 0,
                     attachmentGrp:   savedRow.attachGrpTaskResult ?? 0,
-                    moduleType:      this.resultsAttachment.settings.moduleType,
+                    moduleType:      this.taskResultsAttachSettings.moduleType,
                     whereUsedModule: MODULE_NAME.DM,
-                    businessUnit:    this.resultsAttachment.settings.businessUnit,
+                    businessUnit:    this.taskResultsAttachSettings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Task Plan Results",
                     seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString()
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.dispoTaskInsAttachSettings, this.taskResultsAttachSettings],
+            this.taskInsAttachment.attachmentService,
+            this.taskInsAttachment.lang()
+        );
     }
 
     taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {

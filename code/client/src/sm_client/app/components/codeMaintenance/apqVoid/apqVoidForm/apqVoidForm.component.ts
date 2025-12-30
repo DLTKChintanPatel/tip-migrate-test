@@ -395,8 +395,18 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar().settings.prevAttachGrp = this.commentsAttachmentBar().settings.attachmentGrp;
-        this.commentsAttachmentBar().settings.attachmentGrp = this.apqVoidRecord().voidAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar()]);
+        const currentSettings = this.commentsAttachmentBar().settings();
+        this.commentsAttachSettings.set({
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.apqVoidRecord().voidAttachmentGrp
+        });
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings()],
+            this.commentsAttachmentBar().attachmentService,
+            this.commentsAttachmentBar().lang()
+        );
     }
 }

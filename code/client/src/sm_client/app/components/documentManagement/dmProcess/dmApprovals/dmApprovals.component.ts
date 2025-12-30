@@ -829,11 +829,21 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     updateDmWhereUsedList(): void {
-        this.approvalCommentsModalAttachmentComponent.settings.prevAttachGrp = this.previousMemoAttachement;
-        this.approvalCommentsModalAttachmentComponent.settings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
-        this.approvalCommentsModalAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            null, "Approval Comments", this.domain.dmData.dmRecord.dmsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.approvalCommentsModalAttachmentComponent]);
+        const settings = this.approvalCommentsModalAttachmentComponent.settings();
+        this.updatecommentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.previousMemoAttachement,
+            attachmentGrp: this.domain.dmData.dmRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                null, "Approval Comments", this.domain.dmData.dmRecord.dmsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updatecommentsAttachSettings],
+            this.approvalCommentsModalAttachmentComponent.attachmentService,
+            this.approvalCommentsModalAttachmentComponent.lang()
+        );
     }
 
     showDmApprovalsWarning(message?: string): void {

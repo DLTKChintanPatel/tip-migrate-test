@@ -99,6 +99,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
 
         this.setupAttachBars( this.commentAttachmentSetting );
         this.domain.allAttachmentBarComponent = [ this.dmTypeCommentsAttachmentComponent ];
+        this.domain.allAttachmentSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData(dmType: ExtendedDmType): void {

@@ -869,9 +869,19 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     updateDmWhereUsedList(): void {
-        this.itemHoldAttachment.settings.prevAttachGrp = this.itemHoldAttachment.settings.attachmentGrp;
-        this.itemHoldAttachment.settings.attachmentGrp = this.currentHoldRecord.attachGrpReason;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.itemHoldAttachment]);
+        const currentSettings = this.itemHoldAttachment.settings();
+        this.itemHoldControlAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.currentHoldRecord.attachGrpReason
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.itemHoldControlAttachSettings],
+            this.itemHoldAttachment.attachmentService,
+            this.itemHoldAttachment.lang()
+        );
     }
 
     checkValidatioinIfTempControlledItemTrue(record): boolean {

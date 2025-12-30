@@ -1,4 +1,4 @@
-import { Component, input, output, viewChild, effect, signal, model, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, effect } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 import * as lodash from 'lodash';
@@ -175,7 +175,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
 })
 export class TipAttachmentBarComponent {
     // ✨ Signal inputs (backward compatible with non-signal parents)
-    settings = model<TipAttachmentSettings>();
+    settings = input<TipAttachmentSettings>();
     lang = input<any>();
 
     // ✨ Signal outputs (backward compatible)
@@ -191,7 +191,7 @@ export class TipAttachmentBarComponent {
 
     angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
+    constructor(angularDataService: AngularDataService, public attachmentService: TipAttachmentBarService) {
       this.angularDataService = angularDataService;
 
       // ✨ Replace ngOnChanges with effect
@@ -215,13 +215,11 @@ export class TipAttachmentBarComponent {
     updateViewingDoc(viewingDoc: boolean) {
       const currentSettings = this.settings();
       if (currentSettings) {
-          // ✨ Update the model signal (immutable update)
+          // ✨ Emit the updated settings (parent is responsible for updating)
           const updatedSettings = {
               ...currentSettings,
               viewingDoc
           };
-          this.settings.set(updatedSettings);
-          // ✨ Emit the updated settings for backward compatibility
           this.settingsChange.emit(updatedSettings);
       }
     }
@@ -296,6 +294,72 @@ export class TipAttachmentBarComponent {
           }
         });
       }
+    }
+
+    /**
+     * Alternative method to update DM Where Used list using settings objects directly
+     * This avoids timing issues with Angular change detection and input signals
+     *
+     * @param settingsArray - Array of TipAttachmentSettings objects with dmWhereUsedDTOList populated
+     * @param service - TipAttachmentBarService instance for API calls
+     * @param langMap - Language map for error messages
+     */
+    static updateDmWhereUsedListFromSettings(
+        settingsArray: TipAttachmentSettings[],
+        service: TipAttachmentBarService,
+        langMap: any
+    ): void {
+        if (!lodash.size(settingsArray)) {
+            return;
+        }
+
+        let dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+
+        // Process each settings object
+        for (let settings of settingsArray) {
+            if (!settings) continue;
+
+            if (lodash.size(settings.dmWhereUsedDTOList)) {
+                // Settings has populated dmWhereUsedDTOList - use it
+                dmWhereUsedDTOList = dmWhereUsedDTOList.concat(settings.dmWhereUsedDTOList);
+            } else {
+                // Settings doesn't have dmWhereUsedDTOList - create single entry
+                dmWhereUsedDTOList.push({
+                    attachmentGrp:   settings.attachmentGrp ?? 0,
+                    prevAttachGrp:   settings.prevAttachGrp ?? 0,
+                    whereUsedModule: settings.whereUsedModule,
+                    moduleType:      settings.moduleType,
+                    businessUnit:    settings.businessUnit,
+                    planNumber:      settings.planNumber,
+                    planRevision:    settings.planRevision,
+                    operationCode:   settings.operationCode,
+                    partAssetNum:    settings.additionalDmWhereUsedData?.partAssetNum,
+                    critTaskSerial:  settings.additionalDmWhereUsedData?.critTaskSerial,
+                    paramTypeCode:   settings.additionalDmWhereUsedData?.paramTypeCode,
+                    attachBarName:   settings.additionalDmWhereUsedData?.attachBarName,
+                    seqSuppNum:      settings.additionalDmWhereUsedData?.seqSuppNum,
+                });
+            }
+        }
+
+        // Set default whereUsedModule if not specified
+        dmWhereUsedDTOList.forEach(dto => dto.whereUsedModule = dto.whereUsedModule ?? dto.moduleType);
+
+        // Filter out unchanged attachments (where attachmentGrp == prevAttachGrp)
+        dmWhereUsedDTOList = dmWhereUsedDTOList.filter(dto => dto.attachmentGrp != dto.prevAttachGrp);
+
+        // Call API if there are changes
+        if (lodash.size(dmWhereUsedDTOList)) {
+            let req: DmWhereUsedRequestDTO = {
+                dmWhereUsedDTOList: dmWhereUsedDTOList
+            };
+            service.updateDmWhereUsedList(req).subscribe(data => {
+                if (data.message) {
+                    let message: string = langMap?.[data.message];
+                    service.showGenericErrorInModal(message ?? data.message, langMap);
+                }
+            });
+        }
     }
 }
 

@@ -185,20 +185,31 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.dmWhereUsedDTOList = [];
-            att.settings.dmWhereUsedDTOList.push({
-                attachmentGrp:    att.settings.attachmentGrp ?? 0,
-                prevAttachGrp:    att.settings.prevAttachGrp ?? 0,
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            const dmWhereUsedDTOList = [{
+                attachmentGrp:    this.domain.currentSelectedRecord.attachmentGrp ?? 0,
+                prevAttachGrp:    currentSettings.attachmentGrp ?? 0,
                 whereUsedModule:  "SPC(CA)",
-                moduleType:       att.settings.moduleType,
-                businessUnit:     att.settings.businessUnit,
+                moduleType:       currentSettings.moduleType,
+                businessUnit:     currentSettings.businessUnit,
                 paramTypeCode:    "SPC",
                 attachBarName:    "SPC Parameter Comments",
-            });
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+            }];
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                dmWhereUsedDTOList: dmWhereUsedDTOList
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 }

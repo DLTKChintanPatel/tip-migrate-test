@@ -692,11 +692,21 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
     updateDmWhereUsedList(): void {
-        this.dmReleaseAttachmentComponent.settings.prevAttachGrp = this.dmReleaseAttachmentComponent.settings.attachmentGrp;
-        this.dmReleaseAttachmentComponent.settings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpRel;
-        this.dmReleaseAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            null, "Release Comments", this.domain.dmData.dmRecord.dmsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmReleaseAttachmentComponent]);
+        const settings = this.dmReleaseAttachmentComponent.settings();
+        this.commentAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.domain.dmData.dmRecord.attachGrpRel,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                null, "Release Comments", this.domain.dmData.dmRecord.dmsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings],
+            this.dmReleaseAttachmentComponent.attachmentService,
+            this.dmReleaseAttachmentComponent.lang()
+        );
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

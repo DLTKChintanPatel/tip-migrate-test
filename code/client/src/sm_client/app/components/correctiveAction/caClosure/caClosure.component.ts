@@ -1462,41 +1462,105 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
 		let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
 		if (clsAttachment) {
-			clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
-			clsAttachment.settings.dmWhereUsedDTOList = [];
+			const clsSettings = clsAttachment.settings();
+			this.closureAttachSettings = {
+				...clsSettings,
+				prevAttachGrp: clsSettings.attachmentGrp,
+				dmWhereUsedDTOList: []
+			};
 			for (let savedLine of this.caData.caClosure) {
 				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
-						moduleType:     clsAttachment.settings.moduleType,
-						businessUnit:   clsAttachment.settings.businessUnit,
+						moduleType:     this.closureAttachSettings.moduleType,
+						businessUnit:   this.closureAttachSettings.businessUnit,
 						partAssetNum:   this.domain.getCaRecord().caPn,
 						critTaskSerial: null,
-						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
+						seqSuppNum:     this.domain.getCaRecord().casn.toString(),
 						attachBarName:  "Closure Comments"};
-					clsAttachment.settings.dmWhereUsedDTOList.push({
+					this.closureAttachSettings.dmWhereUsedDTOList.push({
 						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
 						attachmentGrp: savedLine.attachmentGrp ?? 0,
 						...tempObjForDmWhereDTO});
 					dmAttachmentBarComponents.push(clsAttachment);
 				}
 			}
-			
+
 		}
         let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "effectivenessText");
 		if (effectivenessAttachment) {
-			    let prevAttachGrp = effectivenessAttachment.settings.attachmentGrp;
-				if(prevAttachGrp !=  this.domain.getCaRecord().effectAttachmentGrp) {
-					effectivenessAttachment.settings.prevAttachGrp = prevAttachGrp;
-					effectivenessAttachment.settings.attachmentGrp = this.domain.getCaRecord().effectAttachmentGrp;
-					effectivenessAttachment.settings.dmWhereUsedDTOList = [];
-					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
-					this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
-					dmAttachmentBarComponents.push(effectivenessAttachment);
-				}
+			const effectSettings = effectivenessAttachment.settings();
+			let prevAttachGrp = effectSettings.attachmentGrp;
+			if(prevAttachGrp !=  this.domain.getCaRecord().effectAttachmentGrp) {
+				this.effectivenessAttachSettings = {
+					...effectSettings,
+					prevAttachGrp: prevAttachGrp,
+					attachmentGrp: this.domain.getCaRecord().effectAttachmentGrp,
+					dmWhereUsedDTOList: [],
+					additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+						this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn)
+				};
+				dmAttachmentBarComponents.push(effectivenessAttachment);
+			}
 		}
-		TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+		// Update element references AFTER settings are updated
+		// This ensures tip-qa-ui receives complete data when input signal triggers
+		if (clsAttachment) {
+			this.updateElementAttachmentSettings("closureComment", this.closureAttachSettings);
+		}
+		if (effectivenessAttachment) {
+			this.updateElementAttachmentSettings("effectivenessText", this.effectivenessAttachSettings);
+		}
+
+		// Use new method with settings directly (avoids timing issues)
+		if (dmAttachmentBarComponents.length > 0) {
+			let dmAttachmentSettings: TipAttachmentSettings[] = [];
+			if (clsAttachment && this.closureAttachSettings.dmWhereUsedDTOList.length > 0) {
+				dmAttachmentSettings.push(this.closureAttachSettings);
+			}
+			if (effectivenessAttachment) {
+				dmAttachmentSettings.push(this.effectivenessAttachSettings);
+			}
+
+			TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+				dmAttachmentSettings,
+				dmAttachmentBarComponents[0].attachmentService,
+				dmAttachmentBarComponents[0].lang()
+			);
+		}
     }
+
+	/**
+	 * Helper method to update element's attachmentSettings reference in view arrays
+	 * Searches through all view arrays to find the element
+	 * This handles custom UI layouts where elements can be moved between views
+	 */
+	private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+		const allViews = [
+			this.generalView,
+			this.d7EffectivenessView,
+			this.teamRecognitionView
+		];
+
+		// Search across all view arrays to find the element
+		for (const viewArray of allViews) {
+			if (!viewArray) continue; // Skip null/undefined arrays
+
+			const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+			if (elementIndex !== -1) {
+				// Found the element - update it with new settings
+				viewArray[elementIndex] = {
+					...viewArray[elementIndex],
+					attachmentSettings: newSettings
+				};
+				return; // Element updated, exit
+			}
+		}
+
+		// Element not found in any view - log warning for debugging
+		console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
+	}
 
 	cleanup(eventType?: CleanUpEvents, event?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );

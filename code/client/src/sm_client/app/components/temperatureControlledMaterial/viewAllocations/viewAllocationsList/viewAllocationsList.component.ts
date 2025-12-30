@@ -624,23 +624,33 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     updateDmWhereUsedList(updatedInfo: ViewAllocationDTO[]): void {
         if (lodash.size(updatedInfo) && lodash.size(this.domain.currentGridResults)) {
-            this.viewAllocMassUpdateAttachementComponent.settings.prevAttachGrp = this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp;
-            this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
+            const viewAllocSettings = this.viewAllocMassUpdateAttachementComponent.settings();
+            this.viewAllocMassUpdateAttachmentSettings = {
+                ...viewAllocSettings,
+                prevAttachGrp: viewAllocSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedRow of updatedInfo) {
                 let prevRow = this.domain.currentGridResults.find(row => row.imMaterialAllocationPk == savedRow.imMaterialAllocationPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
-                    this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
+                    this.viewAllocMassUpdateAttachmentSettings.dmWhereUsedDTOList.push({
                         attachmentGrp: savedRow.attachmentGrp ?? 0,
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType:    this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit:  this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
+                        moduleType:    this.viewAllocMassUpdateAttachmentSettings.moduleType,
+                        businessUnit:  this.viewAllocMassUpdateAttachmentSettings.businessUnit,
                         seqSuppNum:    prevRow.inventoryItemNumber,
                         partAssetNum:  prevRow.partNumber,
                         attachBarName: "Change Comments"
                     });
                 }
             }
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.viewAllocMassUpdateAttachementComponent]);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.viewAllocMassUpdateAttachmentSettings],
+                this.viewAllocMassUpdateAttachementComponent.attachmentService,
+                this.viewAllocMassUpdateAttachementComponent.lang()
+            );
         }
     }
 }

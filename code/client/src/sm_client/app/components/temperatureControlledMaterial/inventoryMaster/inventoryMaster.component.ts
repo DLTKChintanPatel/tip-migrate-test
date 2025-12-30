@@ -1345,13 +1345,33 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     updateDmWhereUsedList(requalification: boolean): void {
         if (requalification) {
-            this.requalificationAttachComponent.settings.prevAttachGrp = this.requalificationAttachComponent.settings.attachmentGrp;
-            this.requalificationAttachComponent.settings.attachmentGrp = this.domain.requalificationAttachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.requalificationAttachComponent]);
+            const settings = this.requalificationAttachComponent.settings();
+            this.requalificationAttachSettings = {
+                ...settings,
+                prevAttachGrp: settings.attachmentGrp,
+                attachmentGrp: this.domain.requalificationAttachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.requalificationAttachSettings],
+                this.requalificationAttachComponent.attachmentService,
+                this.requalificationAttachComponent.lang()
+            );
         } else {
-            this.changeStatusAttachmentComponent.settings.prevAttachGrp = this.changeStatusAttachmentComponent.settings.attachmentGrp;
-            this.changeStatusAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedIM.changeStatusAttachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.changeStatusAttachmentComponent]);
+            const settings = this.changeStatusAttachmentComponent.settings();
+            this.changeStatusAttachmentSettings = {
+                ...settings,
+                prevAttachGrp: settings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedIM.changeStatusAttachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.changeStatusAttachmentSettings],
+                this.changeStatusAttachmentComponent.attachmentService,
+                this.changeStatusAttachmentComponent.lang()
+            );
         }
     }
 

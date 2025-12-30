@@ -659,14 +659,40 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     updateDmWhereUsedList(): void {
         if (lodash.size(this.ipCommonCriteriaDomain.allAttachmentBarComponents)) {
-            this.ipCommonCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            // First update all attachment bars with prevAttachGrp
+            this.ipCommonCriteriaDomain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.ipCommonCriteriaDomain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
             });
-            this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp;
-            this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "Criteria Instructions", null);
-            this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrpTemplate;
-            this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
-            TipAttachmentBarComponent.updateDmWhereUsedList(this.ipCommonCriteriaDomain.allAttachmentBarComponents);
+
+            // Update specific bars
+            const instructionIdx = this.ipCommonCriteriaDomain.allAttachmentBarComponents.indexOf(this.ipCommonCriteriaDomain.instructionAttachmentBar);
+            if (instructionIdx !== -1) {
+                this.ipCommonCriteriaDomain.allAttachmentBarSettings[instructionIdx] = {
+                    ...this.ipCommonCriteriaDomain.allAttachmentBarSettings[instructionIdx],
+                    attachmentGrp: this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "Criteria Instructions", null)
+                };
+            }
+
+            const dmTemplateIdx = this.ipCommonCriteriaDomain.allAttachmentBarComponents.indexOf(this.ipCommonCriteriaDomain.dmTemplateAttachmentBar);
+            if (dmTemplateIdx !== -1) {
+                this.ipCommonCriteriaDomain.allAttachmentBarSettings[dmTemplateIdx] = {
+                    ...this.ipCommonCriteriaDomain.allAttachmentBarSettings[dmTemplateIdx],
+                    attachmentGrp: this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrpTemplate,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "DM Template Toolbar", null)
+                };
+            }
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.ipCommonCriteriaDomain.allAttachmentBarSettings,
+                this.ipCommonCriteriaDomain.allAttachmentBarComponents[0].attachmentService,
+                this.ipCommonCriteriaDomain.allAttachmentBarComponents[0].lang()
+            );
         }
     }
 

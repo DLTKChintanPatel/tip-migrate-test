@@ -1317,18 +1317,19 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         let faiScopeAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "faiScope");
 
         if(this.dmWhereUsedValueChanged && faiScopeAttach) {
+            const currentSettings = faiScopeAttach.settings();
             let req: DmWhereUsedRequestDTO = {
                 dmWhereUsedDTOList: [{
                     prevAttachGrp: this.prevAttachGrp,
                     attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
-                    moduleType:    faiScopeAttach.settings.moduleType,
-                    businessUnit:  faiScopeAttach.settings.businessUnit,
+                    moduleType:    currentSettings.moduleType,
+                    businessUnit:  currentSettings.businessUnit,
                     paramTypeCode: null,
                     partAssetNum: this.domain.currentRecord.partNumber,
                     critTaskSerial: null,
                     attachBarName: "Scope of First Article Inspection",
                     seqSuppNum: this.domain.currentRecord.ipsn? this.domain.currentRecord.ipsn.toString(): null,
-                    whereUsedModule: "IP" 
+                    whereUsedModule: "IP"
                 }]
             }
             this.faiInspectService.updateDmWhereUsedList(req).subscribe(data => {
@@ -1340,10 +1341,20 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         }
 
         if(faiScopeAttach) {
-            faiScopeAttach.settings.prevAttachGrp = this.prevAttachGrp;
-            faiScopeAttach.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
-            faiScopeAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([ faiScopeAttach ]);
+            const settings = faiScopeAttach.settings();
+            this.faiScopeAttachSettings = {
+                ...settings,
+                prevAttachGrp: this.prevAttachGrp,
+                attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.faiScopeAttachSettings],
+                faiScopeAttach.attachmentService,
+                faiScopeAttach.lang()
+            );
         }
     }
 
