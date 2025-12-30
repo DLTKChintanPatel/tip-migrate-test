@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PreventionControlFormViewService } from './preventionControlFormView.service';
@@ -19,6 +19,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     selector: 'prevention-control-form-view',
     templateUrl: './preventionControlFormView.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
@@ -33,10 +34,13 @@ export class PreventionControlFormView extends BaseComponentController implement
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newPreventionControlRecord: any;
-    record: any;
-    readOnly: boolean;
-
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    record = signal<FmePreventionControl>({});
+    vari: any[];
+    readOnly = computed(() => {
+        let rec = this.record();
+        return this.domain.viewOnlySignal() || (objectIsEmpty(rec) && !this.domain.newRecordSignal());
+    });
+    codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
 
     constructor(preventionControlFormViewService: PreventionControlFormViewService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -47,7 +51,6 @@ export class PreventionControlFormView extends BaseComponentController implement
         this.domain = preventionControlDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
     }
 
     ngOnInit(): void {
@@ -60,8 +63,8 @@ export class PreventionControlFormView extends BaseComponentController implement
 
     validationCheck() {
         let result = true;
-        if (this.record) {
-            let rec = this.record;
+        if (this.record()) {
+            let rec = this.record();
             rec.preventionControl = rec.preventionControl?.toUpperCase();
             if (!rec.preventionControl) {
                 this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -76,13 +79,13 @@ export class PreventionControlFormView extends BaseComponentController implement
     saveData() {
         if (this.validationCheck()) {
             let params = {
-                "isNew": this.domain.newRecord,
-                "preventionControl": this.record,
+                "isNew": this.domain.newRecordSignal(),
+                "preventionControl": this.record(),
                 "businessUnit": this.userData.businessUnit
             };
 
-            if (this.domain.newRecord && this.record.preventionControl) {
-                this.angularDataService.addMRUEntry('preventionControlMRU', this.record.preventionControl);
+            if (this.domain.newRecordSignal() && this.record().preventionControl) {
+                this.angularDataService.addMRUEntry('preventionControlMRU', this.record().preventionControl);
             }
 
             this.preventionControlFormViewService.saveUpdatePreventionControl(params)
@@ -103,8 +106,8 @@ export class PreventionControlFormView extends BaseComponentController implement
                         }
                     } else {
                         let preventionControlRecord = data?.preventionControl;
-                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(preventionControlRecord, this.filterBy.bind(this));
-                        this.codeMaintenanceFormViewComponent.changeRecordTo(data?.preventionControl);
+                        this.codeMaintenanceFormViewComponent().updateRecordInGrid(preventionControlRecord, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent().changeRecordTo(data?.preventionControl);
                         this.domain.clearFlags();
                     }
                 });
@@ -125,7 +128,7 @@ export class PreventionControlFormView extends BaseComponentController implement
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEditedSignal() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -140,7 +143,6 @@ export class PreventionControlFormView extends BaseComponentController implement
     }
 
     recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.record.set(record);
     }
 }

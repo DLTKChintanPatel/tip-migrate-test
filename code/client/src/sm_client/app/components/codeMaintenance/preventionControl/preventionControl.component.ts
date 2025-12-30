@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -20,6 +20,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'prevention-control',
     templateUrl: './preventionControl.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
@@ -33,7 +34,8 @@ export class PreventionControl extends BaseComponentController implements OnInit
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild<GenericCodeMaintenanceHeaderButtonRowComponent>(GenericCodeMaintenanceHeaderButtonRowComponent);
+
 
     constructor(preventionControlService: PreventionControlService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -50,6 +52,10 @@ export class PreventionControl extends BaseComponentController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
+        // Clear domain state when entering from a different module (not from within prevention control tabs)
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/preventioncontrol")) {
+            this.domain.clear();
+        }
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 
@@ -86,8 +92,8 @@ export class PreventionControl extends BaseComponentController implements OnInit
                 const warningMessage = this.getVariMessage(data.message).replace("%1%", this.lang().PREVENTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.headerButtonRowComponent.removeFromGrid();
-                this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                this.headerButtonRowComponent().removeFromGrid();
+                this.headerButtonRowComponent().navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
     }
