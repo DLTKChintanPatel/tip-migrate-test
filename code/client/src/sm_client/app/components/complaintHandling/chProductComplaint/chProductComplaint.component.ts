@@ -4652,17 +4652,17 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         const closureAttachBar = this.closureAttachmentBarComponent();
         if (closureAttachBar) {
             // Update the local settings object (source) instead of attachment bar's input signal
-            this.closureAttachmentSettings = {
-                ...this.closureAttachmentSettings,
+            this.closureAttachmentSettings.update(settings => ({
+                ...settings,
                 prevAttachGrp: this.prevClsAttachGrp,
                 additionalDmWhereUsedData: getAdditionalDmWhereUsedData(
                     null, null, null, "Closure Comments", this.chRecord.chsn?.toString()
                 )
-            };
+            }));
 
             // Use new method with settings directly (avoids timing issues)
             TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-                [this.closureAttachmentSettings],
+                [this.closureAttachmentSettings()],
                 closureAttachBar.attachmentService,
                 closureAttachBar.lang()
             );
