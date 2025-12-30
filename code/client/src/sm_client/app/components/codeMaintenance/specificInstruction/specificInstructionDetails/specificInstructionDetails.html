@@ -1,12 +1,13 @@
 <!-- --ignore-html-conversion -->
 <br/>
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div *ngIf="displaySpecInstHeader">
-        <div class="row">   
+    @if (displaySpecInstHeader()) {
+        <div>
+            <div class="row">   
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}}</label>
-                    <input id='specificInstructionDetails1' type="text" class="form-control" [(ngModel)]="dateModified" readonly name="dateModified" autocomplete="off"
+                    <input id='specificInstructionDetails1' type="text" class="form-control" [ngModel]="dateModified()" readonly name="dateModified" autocomplete="off"
                     (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:0')" >    
                 </div>
             </div>
@@ -27,8 +28,8 @@
             <div class="col-md-2 col-sm-2">
                 <div class="equal-margin">
                     <label class="wrap-lablel" attr.title="{{lang().DISPLAY_ORDER}}">{{lang().DISPLAY_ORDER}}</label>
-                    <input id='specificInstructionDetails4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" 
-                    [disabled]="domain.screenIsViewOnly || specificInstructionRecord.businessUnit != userData.businessUnit"
+                    <input id='specificInstructionDetails4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
+                    [disabled]="domain.screenIsViewOnly() || specificInstructionRecord.businessUnit != userData.businessUnit"
                     (ngModelChange)="dataModified()" [(ngModel)]="specificInstructionRecord.specInstOrder" class="form-control" name="specInstOrder"
                     (focus)="helpModalListener(lang().DISPLAY_ORDER, 'Display_Order_global', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:3')" >
                 </div>
@@ -57,7 +58,8 @@
                 </div>
             </div>
         </div>
-    </div>
+        </div>
+    }
     <div class="row">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
@@ -71,7 +73,9 @@
             </div>
         </div>
         <div class="col-md-2 col-sm-2">
-                <button id='specificInstructionDetailsButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displaySpecInstHeader == false, 'btn-primary': displaySpecInstHeader == true}" (click)="toggleSpecInstHeader()">{{lang().HEADER}}</button>
+                @if (isInMfgPlanSpecificInstruction()) {
+                    <button id='specificInstructionDetailsButton1' class="btn btn-md" [ngClass]="{'btn-default': displaySpecInstHeader() == false, 'btn-primary': displaySpecInstHeader() == true}" (click)="toggleSpecInstHeader()">{{lang().HEADER}}</button>
+                }
         </div>
     </div>
     <!-- <div class="row">
@@ -85,7 +89,7 @@
     <!--  -->
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{lang().ADD_SEGMENT}}</button>
+            <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly() || domain.isSpecficInstructionAddToPlan() || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{lang().ADD_SEGMENT}}</button>
             <editor #tinyMceEditor 
             [init]="tinyMceConfig"
             [(ngModel)]="specificInstructionRecord.specificInstruction"
@@ -124,9 +128,9 @@
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
                         <tip-grid #specificInstructionAuditListComponent
-                            [gridContainer]="specificInstructionAuditTrailListGridContainer" 
-                            [gridConfig]="specificInstructionAuditTrailListGridConfig" 
-                            [results]="specificInstructionAuditTrailListGridData" 
+                            [gridContainer]="specificInstructionAuditTrailListGridContainer"
+                            [gridConfig]="specificInstructionAuditTrailListGridConfig()"
+                            [results]="specificInstructionAuditTrailListGridData()" 
                             [stateGenericName]="specificInstructionAuditTrailListGenericName"
                             [lang]="lang()"
                             >
@@ -150,7 +154,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}">{{lang().SPECIFIC_INSTRUCTIONS}}</label>
-                            <div id="auditTrialDataSegment" [innerHTML]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
+                            <div id="auditTrialDataSegment" [innerHTML]="specificInstructionAuditTrailSelectedRecord()?.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
                             <tip-attachment-bar #specificInstructionAuditTrailAttachment
                             [lang]="lang()"
                             [(settings)]="specificInstructionAuditTrailAttachmentSettings"
@@ -181,7 +185,7 @@
                     <tip-grid #recordAssetGroupsGridComponent
                         [gridContainer]="recordAssetGroupsGridContainer"
                         [gridConfig]="recordAssetGroupsGridConfig"
-                        [results]="domain.recordAssetGroupsGridData"
+                        [results]="domain.recordAssetGroupsGridData()"
                         [lang]= "lang()"
                         [templates]="[
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
@@ -241,9 +245,15 @@
 </ng-template>
 
 <!-- Data segment find form -->
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form [lang]="lang()" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+@if (dataSegmentFindFormComponent.componentLoaded) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (assetNumberFindFormComponent.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (assetFamilyFindFormComponent.componentLoaded) {
+    <tip-asset-family-find-form [lang]="lang()" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+}
 <tip-operation-update-form [lang]="lang()"></tip-operation-update-form>
 
 
