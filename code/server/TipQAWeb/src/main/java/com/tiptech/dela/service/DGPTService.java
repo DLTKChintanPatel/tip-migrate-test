@@ -149,6 +149,7 @@ public class DGPTService {
         payload.setTimeout(config.getDgptRequestTimeoutSeconds());
         payload.setMaxTokens(4096);
         payload.setTopP(0.0);
+        // FIXED TEMPERATURE POLICY: Hardcoded to 0.0 for maximum accuracy and reduced hallucinations
         payload.setTemperature(0.0);
 
         DGPTCompletionRequest.RequestTag tag = new DGPTCompletionRequest.RequestTag("featureTx", featureTag);

@@ -78,6 +78,7 @@ public class OpenAIProvider implements AIProviderService {
             requestBody.put("messages", openaiMessages);
 
             // Add parameters
+            // Temperature is fixed at 0.0 (from AICompletionRequest default)
             requestBody.put("temperature", request.getTemperature());
             requestBody.put("max_tokens", request.getMaxTokens());
             if (request.getTopP() != null && request.getTopP() > 0) {

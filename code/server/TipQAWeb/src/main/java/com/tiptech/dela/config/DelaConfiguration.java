@@ -15,14 +15,16 @@ public class DelaConfiguration {
     private String llmProvider = "openai";
     private String openaiApiKey;
     private String openaiModel = "gpt-4";
-    private Double openaiTemperature = 0.7;
+    // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
+    private Double openaiTemperature = 0.0;
     private Integer openaiMaxTokens = 2000;
 
     // Azure OpenAI Configuration
     private String azureEndpoint;
     private String azureApiKey;
     private String azureDeploymentName;
-    private Double azureTemperature = 0.7;
+    // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
+    private Double azureTemperature = 0.0;
 
     // Embedding Configuration
     private String embeddingModelPath;
@@ -463,6 +465,7 @@ public class DelaConfiguration {
     private String bedrockSecretAccessKey;
     private String bedrockRegion = "us-east-1";
     private String bedrockModelCompletion = "anthropic.claude-3-5-sonnet-20240620-v1:0";
+    // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
     private Double bedrockTemperature = 0.0;
     private Integer bedrockMaxTokens = 4096;
 
@@ -471,6 +474,7 @@ public class DelaConfiguration {
     private String anthropicApiKey;
     private String anthropicApiVersion = "2023-06-01";
     private String anthropicModelCompletion = "claude-3-5-haiku-20241022";
+    // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
     private Double anthropicTemperature = 0.0;
     private Integer anthropicMaxTokens = 4096;
 
