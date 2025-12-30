@@ -23,11 +23,11 @@ export class SpecificInstructionCommonController extends BaseComponentController
     tipSharedService: TipSharedService;
     messageDialogBoxService: any;
     isFromMfgPlan = signal<boolean>(false);
-    urlNavigateToDetails = signal<any>(null);
-    urlNavigateToQuery = signal<any>(null);
-    urlNavigateToList = signal<any>(null);
-    operationStepsGridContainer = signal<string>('');
-    operationStepsGridGenericName = signal<string>('');
+    urlNavigateToDetails: any;
+    urlNavigateToQuery: any;
+    urlNavigateToList: any;
+    operationStepsGridContainer: string;
+    operationStepsGridGenericName: string;
     operationStepsGridConfig = signal<any>(null);
     specificInstructionListService: SpecificInstructionListService;
     mapSource = signal<DataSource>(null);
@@ -40,8 +40,8 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.specificInstructionListService = specificInstructionListService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.isFromMfgPlan.set(this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions'));
-        this.operationStepsGridContainer.set("specInstSplitScreenOpStepGridContainer");
-        this.operationStepsGridGenericName.set("specInstSplitScreenOpStepGridGenericName");
+        this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
+        this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
         if(this.isFromMfgPlan()) {
             this.operationStepsGridConfig.set(this.getOperationStepsGridConfig());
         }
@@ -284,9 +284,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "planRevision":   false
             });
 
-            this.urlNavigateToQuery.set("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionquery");
-            this.urlNavigateToList.set("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist");
-            this.urlNavigateToDetails.set("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails");
+            this.urlNavigateToQuery = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionquery";
+            this.urlNavigateToList = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist";
+            this.urlNavigateToDetails = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails";
         } else {
             this.domain.hideField.set({
                 "planNumber":     true,
@@ -295,9 +295,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "planRevision":   true
             });
 
-            this.urlNavigateToQuery.set("/app/codemaintenance/specificinstruction/specificinstructionquery");
-            this.urlNavigateToList.set("/app/codemaintenance/specificinstruction/specificinstructionlist");
-            this.urlNavigateToDetails.set("/app/codemaintenance/specificinstruction/specificinstructiondetails");
+            this.urlNavigateToQuery = "/app/codemaintenance/specificinstruction/specificinstructionquery";
+            this.urlNavigateToList = "/app/codemaintenance/specificinstruction/specificinstructionlist";
+            this.urlNavigateToDetails = "/app/codemaintenance/specificinstruction/specificinstructiondetails";
         }
         this.domain.createNewDisable.set(!this.canCreateSpecificInstruction());
     }

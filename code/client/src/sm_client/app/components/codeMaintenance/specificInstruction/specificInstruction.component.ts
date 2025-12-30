@@ -97,8 +97,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
         this.domain.accessType.set(currentAccessVariable && currentAccessVariable.accessType === "E" ? 'E' : 'V');
         this.domain.isNew.set(false);
-        this.operationStepsGridContainer.set("specInstSplitScreenOpStepGridContainer");
-        this.operationStepsGridGenericName.set("specInstSplitScreenOpStepGridGenericName");
+        this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
+        this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
     }
 
     ngOnDestroy(): void {
@@ -284,7 +284,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     prevRecord() {
         if (this.domain.currentSpecificInstructionGridResults() && this.domain.currentSpecificInstructionGridResults().length > 1 && this.domain.currentRecordIndex() > 0) {
-            this.domain.currentRecordIndex.set(this.domain.currentRecordIndex() - 1);
+            this.domain.currentRecordIndex.update(index => index - 1);
             this.domain.syncOperationStepSelection.set(this.isInMfgPlanSpecificInstruction() && !this.domain.showCurrentOperationSelected());
             this.setRecord(this.domain.currentSpecificInstructionGridResults()[this.domain.currentRecordIndex()]);
         }
@@ -292,7 +292,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     nextRecord() {
         if (this.domain.currentSpecificInstructionGridResults() && this.domain.currentSpecificInstructionGridResults().length > 1 && this.domain.currentRecordIndex() < this.domain.currentSpecificInstructionGridResults().length - 1) {
-            this.domain.currentRecordIndex.set(this.domain.currentRecordIndex() + 1);
+            this.domain.currentRecordIndex.update(index => index + 1);
             this.domain.syncOperationStepSelection.set(this.isInMfgPlanSpecificInstruction() && !this.domain.showCurrentOperationSelected());
             this.setRecord(this.domain.currentSpecificInstructionGridResults()[this.domain.currentRecordIndex()]);
         }
