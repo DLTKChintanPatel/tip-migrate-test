@@ -489,6 +489,11 @@
                 <comment>Notification template to be used when sending task completed</comment>
             </column>
         </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTIFI_TEMPLT_ASSIGNED" length="100">
+                <comment>Notification template to be used when task is assigned</comment>
+            </column>
+        </property>
         <property name="notifiTempltReassigned" type="string">
             <column name="NOTIFI_TEMPLT_REASSIGNED" length="100">
                 <comment>Notification template to be used when reassign document</comment>

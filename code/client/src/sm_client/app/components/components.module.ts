@@ -8,7 +8,6 @@ import { ReceivingInspectionModule } from "./receivingInspection/receivingInspec
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
-import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
@@ -123,7 +122,6 @@ import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 import { TransferModule } from "./transfer/transfer.module";
-import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -145,7 +143,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChangeManagementModule,
     AdvProductQualityModule,
     CaVoidModule,
-    ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
     FmeEscalationModule,
@@ -257,7 +254,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
-    GtProcessModule,
     TestInspectModule,
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,

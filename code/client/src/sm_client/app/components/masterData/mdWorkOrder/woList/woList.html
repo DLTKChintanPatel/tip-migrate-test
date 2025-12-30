@@ -10,10 +10,10 @@
         <tip-grid
         #woListGrid
         [gridContainer]="woListGridContainer"
-        [gridConfig]="woListGridConfig"
-        [results]="customStore"
+        [gridConfig]="woListGridConfigSignal()"
+        [results]="customStoreSignal()"
         [stateGenericName]="woListGridGenericName"
-        [gridHelper]="woListGridHelper"
+        [gridHelper]="woListGridHelperSignal()"
         [lang]="lang()"
         [currentGridState]="domain.gridStateInfo"
         >
@@ -32,7 +32,8 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
                         <label class="wrap-label equal-margin" attr.title="{{lang().SFE_WORK_ORDER_PRIORITY}}">{{lang().SFE_WORK_ORDER_PRIORITY}}</label>
-                        <select id="sfeWoPriorityId" [(ngModel)]="sfeWoPriority" (ngModelChange)="updatePrioritySeq()"
+                        <select id="sfeWoPriorityId" [ngModel]="sfeWoPrioritySignal()"
+                         (ngModelChange)="updateSfeWoPriority($event)"
                          class="form-control"
                         (focus)="helpModalListener(lang().SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:0')" >
 
@@ -41,7 +42,8 @@
                     </div>
                     <div class="col-md-4">
                         <label>{{lang().CLEAR_EXISTING}}</label>
-                        <dx-check-box id='woListCheckbox1' [(value)]="clearExisting" class="dx-check-box-font-fix" (onValueChanged)="clearExistingValues()"
+                        <dx-check-box id='woListCheckbox1' [value]="clearExistingSignal()"
+                        (onValueChanged)="updateClearExisting($event.value)" class="dx-check-box-font-fix"
                         (focus)="helpModalListener(lang().CLEAR_EXISTING, 'Clear_Existing', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:1')"
                         ></dx-check-box>
                     </div>
@@ -49,7 +51,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
                         <label>{{lang().PRIORITY_SEQUENCE}}</label>
-                        <input id='woList1' type="text" validate-number [(ngModel)]="prioritySequence" class="form-control" readonly
+                        <input id='woList1' type="text" validate-number [ngModel]="prioritySequenceSignal()" (ngModelChange)="updatePrioritySequence($event)" class="form-control" readonly
                         (focus)="helpModalListener(lang().PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:2')" />
                     </div>
                 </div>

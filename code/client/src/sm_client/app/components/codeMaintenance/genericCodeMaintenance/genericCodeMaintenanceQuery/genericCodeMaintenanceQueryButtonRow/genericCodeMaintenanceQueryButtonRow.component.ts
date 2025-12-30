@@ -41,12 +41,8 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
         this.onQuery.emit();
     }
 
-    // TODO: use signals only, after migrating all code maintenance components to signals
+    // Query data is a regular property - no signal needed (just filter storage)
     onQueryDataChange(property: string, event: any) {
-        if (this.domain.queryDataSignal) {
-            this.domain.queryDataSignal.update(q => ({ ...q, [property]: event.value }));
-        } else {
-            this.domain.queryData[property] = event.value;
-        }
+        this.domain.queryData[property] = event.value;
     }
 }

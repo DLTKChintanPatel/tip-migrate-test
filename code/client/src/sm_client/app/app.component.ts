@@ -280,11 +280,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         context1 = this;
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        // Use NavigationService for proper state to route conversion
-        return this.navigationService.getRouteForState(stateName);
-    }
-
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "CM", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SFE", "SM", "SN", "SPC", "TCM", "TM" ];
         this.selectedModule = this.module[0];
@@ -389,7 +384,7 @@ export default class AppComponent extends BaseComponentController implements OnI
           ).subscribe((event: NavigationEnd) => {
               console.log('toState ' + event.urlAfterRedirects);
               // Need to extract state info from NavigationService or ActivatedRoute
-              const currentStateInfo = this.tipSharedService.stateInfoService.getCurrentState();
+              const currentStateInfo = this.navigationService.getCurrentState();
               const previousStateInfo = this.tipSharedService.stateInfoService.getPreviousState();
 
               this.checkMotd(currentStateInfo, previousStateInfo);
@@ -5149,8 +5144,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('RSKfrmNotificationTemplate1124'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
-                                        "url":        "app.rskNotificationTemplate",
-                                        "parentName": "app.rskNotificationTemplate",
+                                        "url":        "app.rsknotificationtemplate",
+                                        "parentName": "app.rsknotificationtemplate",
                                         "accessType": this.getMenuAccessMatch('RSKfrmNotificationTemplate1124')
                                     }
                                 ]
@@ -6540,7 +6535,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         modList = this.updateMotdStockRoomList(modList);
 
         // extract list of going to state
-        if (toState.name == "/app/dashboard" || fromState.name == "/app/transfer") {
+        if (toState.name == "/app/dashboard" || fromState == "/app/transfer") {
             if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
                 modList = modList.filter(row => row.readEveryLogin === "T");
                 this.openedModules.push("DASH");
