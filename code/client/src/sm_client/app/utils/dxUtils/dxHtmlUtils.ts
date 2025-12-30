@@ -241,8 +241,14 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
  * @param link The anchor element to normalize
  */
 function normalizeLinkHref(link: HTMLAnchorElement) {
-    const hrefValue = link.getAttribute('href');
-    if (hrefValue && !/^([a-z][a-z0-9+.-]*):/.test(hrefValue)) {
+    const hrefValue = link.getAttribute('href')?.trim();
+
+    // Don't modify fragment identifiers, empty strings, or javascript: URLs
+    if (!hrefValue || hrefValue.startsWith('#') || hrefValue.startsWith('javascript:')) {
+        return;
+    }
+
+    if (!/^([a-z][a-z0-9+.-]*):/.test(hrefValue)) {
         // No protocol found, add https://
         link.setAttribute('href', 'https://' + hrefValue);
     }
@@ -268,13 +274,20 @@ export function setupEditorLinkHandlers(editorContent: Element, getReadOnlyState
         normalizeAllLinks(editorContent);
 
         // Debounced normalization to avoid excessive calls during mouse movement
-        let normalizeTimeout: number | null = null;
+        // Use proper type for timeout handle
+        let normalizeTimeout: ReturnType<typeof setTimeout> | null = null;
+        let isNormalizing = false;
         const debouncedNormalize = () => {
+            // Skip if already normalizing to prevent race conditions
+            if (isNormalizing) return;
+
             if (normalizeTimeout) {
                 clearTimeout(normalizeTimeout);
             }
-            normalizeTimeout = window.setTimeout(() => {
+            normalizeTimeout = setTimeout(() => {
+                isNormalizing = true;
                 normalizeAllLinks(editorContent);
+                isNormalizing = false;
                 normalizeTimeout = null;
             }, 100);
         };
