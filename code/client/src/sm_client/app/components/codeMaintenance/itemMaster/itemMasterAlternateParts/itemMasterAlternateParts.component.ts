@@ -59,7 +59,6 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         super.onInit();
         this.alternatePartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.alternatePartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
-        this.alternatePartsList.set([]);
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.isDataModified = false;

@@ -37,6 +37,7 @@ import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipPro
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
 import { Subscription } from 'rxjs';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipNavigationBarComponent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'item-master',
@@ -52,7 +53,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
         TipAuditTrailComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipNavigationBarComponent
     ]
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
