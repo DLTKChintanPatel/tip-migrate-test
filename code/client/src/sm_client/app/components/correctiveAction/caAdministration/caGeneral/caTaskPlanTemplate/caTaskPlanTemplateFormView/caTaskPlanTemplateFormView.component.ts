@@ -6,7 +6,6 @@ import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -37,6 +36,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { MessageDialogBoxService } from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 @Component({
     selector: 'ca-task-plan-template-form-view',
     templateUrl: './caTaskPlanTemplateFormView.html',
@@ -867,11 +867,11 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     updateDmWhereUsedList(savedData: CaTaskPlanTemplateLowerDTO[]): void {
         const caCodeSettings = this.caCodeAttachment().settings();
-        this.caCodeAttachmentSettings = {
+        this.caCodeAttachmentSettings.set({
             ...caCodeSettings,
             prevAttachGrp: caCodeSettings.attachmentGrp,
             dmWhereUsedDTOList: []
-        };
+        });
         for (let savedRow of savedData) {
             let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
