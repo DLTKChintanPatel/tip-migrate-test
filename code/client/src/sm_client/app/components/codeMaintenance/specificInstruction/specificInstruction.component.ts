@@ -151,7 +151,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     ngAfterViewInit(): void {
         const operationStepsGridComponent = this.operationStepsGridComponent();
         if (operationStepsGridComponent) {
-            this.operationStepsGridHelper = new GridHelper(this.angularDataService, this.operationStepsGridContainer(), this.operationStepsGridGenericName(), operationStepsGridComponent.getGridInstance());
+            this.operationStepsGridHelper = new GridHelper(this.angularDataService, this.operationStepsGridContainer, this.operationStepsGridGenericName, operationStepsGridComponent.getGridInstance());
             this.domain.operationStepsGridComponent.set(operationStepsGridComponent);
         }
         if(this.isFromMfgPlan()) {

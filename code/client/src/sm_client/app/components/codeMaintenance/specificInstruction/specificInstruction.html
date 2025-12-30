@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div #specificInstruction id="specificInstruction">
-@if (urlNavigateToQuery() == '/app/codemaintenance/specificinstruction/specificinstructionquery') {
+@if (urlNavigateToQuery == '/app/codemaintenance/specificinstruction/specificinstructionquery') {
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
@@ -178,11 +178,11 @@
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                 <tip-grid #operationStepsGridComponent
-                    [gridContainer]="operationStepsGridContainer()"
+                    [gridContainer]="operationStepsGridContainer"
                     [gridHelper]="operationStepsGridHelper"
                     [gridConfig]="operationStepsGridConfig()"
                     [results]="domain.operationStepsGridData()"
-                    [stateGenericName]="operationStepsGridGenericName()"
+                    [stateGenericName]="operationStepsGridGenericName"
                     [lang]="lang()"
                     >
                 </tip-grid>
@@ -193,19 +193,19 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" routerLinkActive="active" role="presentation" style="max-width:6em">
-                    <a id="tab_0" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToQuery()]"
+                    <a id="tab_0" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToQuery]"
                         aria-controls="" role="tab">
                             {{lang().QUERY}}
                         </a>
                 </li>
                 <li id="list" routerLinkActive="active" role="presentation" style="max-width:6em">
-                    <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToList()]"
+                    <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToList]"
                         aria-controls="" role="tab">
                             {{lang().LIST}}
                         </a>
                 </li>
                 <li id="specificinstruction" routerLinkActive="active" role="presentation" style="max-width:12em">
-                    <a id="tab_2_spec" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToDetails()]"
+                    <a id="tab_2_spec" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToDetails]"
                         aria-controls="" role="tab">
                             {{lang().SPECIFIC_INSTRUCTIONS}}
                         </a>
