@@ -866,19 +866,20 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: CaTaskPlanTemplateLowerDTO[]): void {
-        const attachmentBar = this.caCodeAttachment();
-        if (!attachmentBar) return;
-
-        attachmentBar.settings.prevAttachGrp = attachmentBar.settings.attachmentGrp;
-        attachmentBar.settings.dmWhereUsedDTOList = [];
+        const caCodeSettings = this.caCodeAttachment().settings();
+        this.caCodeAttachmentSettings = {
+            ...caCodeSettings,
+            prevAttachGrp: caCodeSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of savedData) {
             let prevRow = this.domain.caTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                attachmentBar.settings.dmWhereUsedDTOList.push({
+                this.caCodeAttachmentSettings().dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:    attachmentBar.settings.moduleType,
-                    businessUnit:  attachmentBar.settings.businessUnit,
+                    moduleType:    this.caCodeAttachmentSettings().moduleType,
+                    businessUnit:  this.caCodeAttachmentSettings().businessUnit,
                     paramTypeCode: null,
                     partAssetNum: null,
                     critTaskSerial: savedRow.correctCode,
@@ -892,14 +893,14 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                         dmWhereUsedDTOList: [{
                             prevAttachGrp: prevRow.attachGrpTaskPlan,
                             attachmentGrp: savedRow.attachGrpTaskPlan,
-                            moduleType:    this.caCodeAttachment().settings.moduleType,
-                            businessUnit:  this.caCodeAttachment().settings.businessUnit,
+                            moduleType:    this.caCodeAttachmentSettings().moduleType,
+                            businessUnit:  this.caCodeAttachmentSettings().businessUnit,
                             paramTypeCode: null,
                             partAssetNum: null,
                             critTaskSerial: savedRow.correctCode,
                             attachBarName: "Corrective Action/Preventive Action",
                             seqSuppNum: null   ,
-                            whereUsedModule: "CA" 
+                            whereUsedModule: "CA"
                         }]
                     }
                     this.caTaskPlanTemplateFormViewService.updateDmWhereUsedList(req).subscribe(data => {
@@ -909,6 +910,12 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                     });
                 }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([attachmentBar]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.caCodeAttachmentSettings()],
+            this.caCodeAttachment().attachmentService,
+            this.caCodeAttachment().lang()
+        );
     }
 }

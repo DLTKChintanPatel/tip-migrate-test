@@ -200,7 +200,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                                 this.setRecord({});
                             }
                             this.domain.saveCancel();
-                            this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], {} );
+                            this.navigate(['/app/tmcoursetemplate/tmcoursetemplatelist'], {} );
                         }
                     });
                 }
@@ -230,7 +230,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
             } else {
                 this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
                 this.domain.saveCancel();
-                this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
+                this.navigate(['/app/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
             }
         });
     }
@@ -255,15 +255,26 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
         this.domain.memoText = "";
-        this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatecourse'], { queryParams: {} });
+        this.navigate(['/app/tmcoursetemplate/tmcoursetemplatecourse'], { queryParams: {} });
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Course Purpose", this.domain.currentSelectedRecord.courseId);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
+        if (this.domain.allAttachmentBarComponent && this.domain.allAttachmentBarComponent.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponent[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null, "Course Purpose", this.domain.currentSelectedRecord.courseId)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 }// Missing CommonModule export

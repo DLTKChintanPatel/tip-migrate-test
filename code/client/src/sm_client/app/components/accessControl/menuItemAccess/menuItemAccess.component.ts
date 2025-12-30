@@ -1,5 +1,4 @@
 import { Router, RouterModule } from '@angular/router';
-'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +6,6 @@ import { MenuItemAccessCommonController } from './menuItemAccessCommon.controlle
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MenuItemAccessService } from './menuItemAccess.service';
 import { MenuItemAccessDomain } from './menuItemAccess.domain';
-import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 
 @Component({
@@ -214,37 +212,6 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         return !this.domain.currentSecurityGroupGridResults ||
                this.domain.currentSecurityGroupGridResults.length <= 1 ||
                this.domain.currentRecordIndex === this.domain.currentSecurityGroupGridResults.length - 1;
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        switch (eventType) {
-            // case "messageHandler":
-            //     super.cleanup();
-            //     doLogout = false;
-            //     break;
-            case "stateChange":
-                if (transitionInfo.goingToState.includes("/menuitemaccessdetails") && !this.domain.currentSelectedModule) {
-                    return false;
-                }
-                if (transitionInfo.goingToState.includes("/securitygrouplist") && this.domain.accessTypeChanged) {
-                    return false;
-                }
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                
-                break;
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
-                break;
-            }
-            case "tip:logout":
-                super.cleanup();
-                break;
-        }
-
-        return doLogout;
     }
 
     downloadReportClicked() {

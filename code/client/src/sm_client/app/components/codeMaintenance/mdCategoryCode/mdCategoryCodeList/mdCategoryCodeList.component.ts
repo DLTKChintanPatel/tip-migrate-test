@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -35,7 +35,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     originalGridData: any[];
     originalGridDataSource: TipGridDataSource<any>;
     domain: MDCategoryCodeDomain;
-    mdCategoryCodeListGridConfig: TipGridConfig<any>;
+    mdCategoryCodeListGridConfig = signal<TipGridConfig<any> | null>(null);
     mdCategoryCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
@@ -51,15 +51,19 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.setAccess();
+
+        effect(() => {
+            this.lang();
+            if (this.mdCategoryCodeGridHelper) {
+                this.mdCategoryCodeListGridConfig.set(this.listGetGridConfig());
+            }
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
-        });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
@@ -86,7 +90,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             this.originalGridData = [];
             this.domain.originalGridData = [];
         }
-        this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
+        this.mdCategoryCodeListGridConfig.set(this.listGetGridConfig());
     }
 
     listGetGridConfig() {

@@ -406,48 +406,25 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         return isValidationPassed;
     }
 
-    checkShouldPreventStateChange(transitionInfo: StateTransitionInfo): boolean {
-        let shouldPreventStateChange = false;
-        let leavingState = transitionInfo.leavingState;
-        let goingToState = transitionInfo.goingToState;
-        let allowedState = [ '/app/dmtype/dmtypeactivation', '/app/dmtype/dmtypecodeusage', '/app/dmtype/dmtypecomments', '/app/dmtype/dmtypeescalation', '/app/dmtype/dmtypeintegration', '/app/dmtype/dmtypevalidation', '/app/dmtype/dmtypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/dmtype/dmtypeuiconfig'));
-        return shouldPreventStateChange;
-    }
-
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.dmType.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
-                null, "Type Comments", null);
+        this.domain.allAttachmentBarComponent.forEach((att, index) => {
+            const currentSettings = att.settings();
+            this.domain.allAttachmentSettings[index] = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.dmType.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
+                    null, "Type Comments", null)
+            };
         });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
-    }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
-                if (shouldPreventStateChange) {
-                    if (!transitionInfo.leavingState.startsWith('/app/dmtype/dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.showWarningMessage("SAVE_DATA_WARNING").then(() => {
-                            this.domain.saveDataWarningModalActive = false
-                        });
-                    }
-                    return false;
-                }
-            }
-            break;
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponent.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentSettings,
+                this.domain.allAttachmentBarComponent[0].attachmentService,
+                this.domain.allAttachmentBarComponent[0].lang()
+            );
         }
-        return true;
-    }
-
-    isLanguageEdited(): boolean {
-        return this.domain.localizationService && this.domain.localizationService.edited;
     }
 }// Missing CommonModule export

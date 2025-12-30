@@ -1,11 +1,12 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import {StockroomService} from './stockroom.service';
+import { Router } from '@angular/router';
+import {StockroomService} from './stockroom.service';
 import {StockroomDomain} from './stockroom.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -25,27 +26,18 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-  ]
-  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
-    stockroomService: StockroomService;
-    angularDataService: AngularDataService;
-    domain: StockroomDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
-    constructor(stockroomService: StockroomService, angularDataService: AngularDataService,
-        stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("stockroom", angularDataService, navigationService, stockroomDomain, tipSharedService, router);
+    constructor(readonly stockroomService: StockroomService, readonly angularDataService: AngularDataService,
+        readonly domain: StockroomDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("stockroom", angularDataService, navigationService, domain, tipSharedService, router);
 
-        this.domain = stockroomDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.stockroomService = stockroomService;
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -94,8 +86,11 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
                     this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.headerButtonRowComponent.removeFromGrid();
-                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const headerComp = this.headerButtonRowComponent();
+                    if (headerComp) {
+                        headerComp.removeFromGrid();
+                        headerComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             } );
     }

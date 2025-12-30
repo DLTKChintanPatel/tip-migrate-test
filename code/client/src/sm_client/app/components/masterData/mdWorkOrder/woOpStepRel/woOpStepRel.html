@@ -7,7 +7,10 @@
         </div>
         <div class="col-sm-12 col-md-3 col-lg-3">
             <label for="mdRoutingNum">{{lang().AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input id='woOpStepRel2' type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="true" (ngModelChange)="getRouteCodeData(true)" min="1" max="{{maxRouteRev}}" (focus)="helpModalListener(lang().AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+            <input id='woOpStepRel2' type="text" validate-number class="form-control input-sm"
+                [ngModel]="auditTrailRouteRevSignal()"
+                (ngModelChange)="updateAuditTrailRouteRev($event); getRouteCodeData(true)"
+                [disabled]="true" min="1" max="{{maxRouteRevSignal()}}" (focus)="helpModalListener(lang().AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
         </div>  
         <div class="col-sm-12 col-md-6 col-lg-6">
             <div style="padding-bottom: 10px" class="pull-right">
@@ -23,29 +26,29 @@
                 <button id='woOpStepRelButton11' class="btn" title="{{lang().CURRENT_REVISION}}" [disabled]="!allowNextAndLast()" (click)="getWoOpRelDataForSpecificRouteRevision('last')">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
-                <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{lang().APPLY}}</button>
-				<button id='woOpStepRelButton3' class="btn" attr.title="{{lang().NEW}}" 
-                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
-                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.auditTrailRevision" 
+                <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="opRecordedEditedSignal() == true || isAppliedSignal() == true || domain.active == false || domain.screenIsViewOnly == true || viewOnlySignal()" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
+                <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEditedSignal() == true || isAppliedSignal() == true || domain.active == false || domain.screenIsViewOnly == true || viewOnlySignal()" (click)="applyRequest()">{{lang().APPLY}}</button>
+				<button id='woOpStepRelButton3' class="btn" attr.title="{{lang().NEW}}"
+                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEditedSignal() == true
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnlySignal() || viewOnlySignal() || auditTrailRouteRevSignal() != domain.selectedListRow.auditTrailRevision"
                     (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton4' class="btn" attr.title="{{lang().DELETE}}" 
-                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true || !selectedStep 
-                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.auditTrailRevision"
+                <button id='woOpStepRelButton4' class="btn" attr.title="{{lang().DELETE}}"
+                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEditedSignal() == true || !selectedStepSignal()
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnlySignal() || viewOnlySignal() || auditTrailRouteRevSignal() != domain.selectedListRow.auditTrailRevision"
                     (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                <button id='woOpStepRelButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="opRecordedEditedSignal() == false || domain.active == false || domain.screenIsViewOnly == true || viewOnlySignal()"
                     (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                <button id='woOpStepRelButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="opRecordedEditedSignal() == false || domain.active == false || domain.screenIsViewOnly == true || viewOnlySignal()"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button id='woOpStepRelButton12' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="showWoOpStepRelAuditTrailWarningModal()" [disabled]="opStepListGridData.length == 0">
+                <button id='woOpStepRelButton12' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="showWoOpStepRelAuditTrailWarningModal()" [disabled]="opStepListGridDataSignal().length == 0">
                     <i class="fa fa-history"></i>
                 </button>
             </div>
@@ -56,9 +59,9 @@
           
             <tip-grid #woOpStepGridComponent
             [gridContainer]="workOrderStepGridContainer"
-            [gridConfig]="gridListConfig"
-            [results]="opStepListGridData"
-            [gridHelper]="workOrderStepGridHelper"
+            [gridConfig]="gridListConfigSignal()"
+            [results]="opStepListGridDataSignal()"
+            [gridHelper]="workOrderStepGridHelperSignal()"
             [stateGenericName]="workOrderStepGridGenericName"
             [templates]="[
              {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
@@ -75,8 +78,9 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <textarea [disabled]="isStepOrderNotesDisable()" id="instructionsMemo" class="form-control textarea-smaller" rows="7" 
-                      [(ngModel)]="operationNotes" (ngModelChange)="updateText()" 
+            <textarea [disabled]="isStepOrderNotesDisable()" id="instructionsMemo" class="form-control textarea-smaller" rows="7"
+                      [ngModel]="operationNotesSignal()"
+                      (ngModelChange)="updateOperationNotes($event)"
                       (focus)="helpModalListener(lang().STEP_ORDER_NOTES, 'Step_Order_Notes')">
             </textarea>
         </div>
@@ -85,9 +89,9 @@
         <div class="col-sm-12 col-md-12 col-lg-12">
             <tip-attachment-bar #stepOrderAttachment
             [lang]="lang()"
-            [(settings)]="stepOrderAttachSettings"
+            [settings]="stepOrderAttachSettingsSignal()"
+            (settingsChange)="updateStepOrderAttachSettings($event)"
             (saveAttachmentGrp)="saveAttachments($event)"
-            
            ></tip-attachment-bar>
         </div>
     </div>

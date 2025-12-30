@@ -18,13 +18,15 @@
     <div class="col-sm-12 col-md-6 col-lg-6">
         <div class="pull-right" id="navbar">
 
-        <tip-nav-bar *ngIf = "!isHidden()"
-                [lang]= "lang()"
-                [currentGridState] = "domain.gridStateInfo" 
-                [allowPrevious] = "allowPrev()"
-                [allowNext] = "allowNext()"
-                (onNavigation) = "navigationClicked($event)"
-        ></tip-nav-bar>
+        @if (!isHidden()) {
+            <tip-nav-bar
+                    [lang]= "lang()"
+                    [currentGridState] = "domain.gridStateInfo"
+                    [allowPrevious] = "allowPrev()"
+                    [allowNext] = "allowNext()"
+                    (onNavigation) = "navigationClicked($event)"
+            ></tip-nav-bar>
+        }
             <button id='mdWorkOrderButton5' class="btn" attr.title="{{lang().NEW}}" [disabled]="!allowCreate() || domain.screenIsViewOnly == true" [hidden]="!domain.active" (click)="createWorkOrder()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
@@ -114,14 +116,18 @@
                 {{lang().OPERATION_STEP_RELATION}}
             </a>
         </li>
-        <li *ngIf="allowApprovalTab()" id="mdWoAppr" role="presentation" routerLinkActive="active" style="max-width:15em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_8" attr.title="{{lang().WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/masterdata/mdworkorder/mdworkorderapprovals']"
-               aria-controls="tab_disposition" role="tab">
-                {{lang().WORK_ORDER_APPROVAL}}
-            </a>
-        </li>
+        @if (allowApprovalTab()) {
+            <li id="mdWoAppr" role="presentation" routerLinkActive="active" style="max-width:15em" [hidden]="domain.fromSfeWoPriorty">
+                <a id="tab_8" attr.title="{{lang().WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/masterdata/mdworkorder/mdworkorderapprovals']"
+                   aria-controls="tab_disposition" role="tab">
+                    {{lang().WORK_ORDER_APPROVAL}}
+                </a>
+            </li>
+        }
     </ul>
     <router-outlet></router-outlet>
 </div>
 
-<tip-audit-trail [lang]="lang()" *ngIf="domain.auditTrailComponent.componentLoaded"></tip-audit-trail>
+@if (domain.auditTrailComponent.componentLoaded) {
+    <tip-audit-trail [lang]="lang()"></tip-audit-trail>
+}

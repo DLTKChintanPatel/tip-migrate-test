@@ -37,7 +37,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
@@ -1316,21 +1316,41 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
+
         if (this.domain.commentAttachment) {
-            this.domain.commentAttachment.settings.prevAttachGrp = this.domain.commentAttachment.settings.attachmentGrp;
-            this.domain.commentAttachment.settings.attachmentGrp = this.domain.gtMaster.attachmentGrp;
-            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
-                null, "Identification Comments", null);
+            const commentSettings = this.domain.commentAttachment.settings();
+            this.domain.commentAttachmentSettings = {
+                ...commentSettings,
+                prevAttachGrp: commentSettings.attachmentGrp,
+                attachmentGrp: this.domain.gtMaster.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
+                    null, "Identification Comments", null)
+            };
             dmAttachmentBarComponents.push(this.domain.commentAttachment);
+            dmAttachmentSettings.push(this.domain.commentAttachmentSettings);
         }
         if (this.domain.toolLimitationAttachment) {
-            this.domain.toolLimitationAttachment.settings.prevAttachGrp = this.domain.toolLimitationAttachment.settings.attachmentGrp;
-            this.domain.toolLimitationAttachment.settings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
-            this.domain.toolLimitationAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
-                null, "Asset Limitation Comments", null);
+            const toolLimitationSettings = this.domain.toolLimitationAttachment.settings();
+            this.domain.toolLimitationAttachmentSettings = {
+                ...toolLimitationSettings,
+                prevAttachGrp: toolLimitationSettings.attachmentGrp,
+                attachmentGrp: this.domain.gtMaster.toolLimitationAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtMaster.toolNum,
+                    null, "Asset Limitation Comments", null)
+            };
             dmAttachmentBarComponents.push(this.domain.toolLimitationAttachment);
+            dmAttachmentSettings.push(this.domain.toolLimitationAttachmentSettings);
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Use new method with settings directly (avoids timing issues)
+        if (dmAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     //update selected row after unlock from another user.

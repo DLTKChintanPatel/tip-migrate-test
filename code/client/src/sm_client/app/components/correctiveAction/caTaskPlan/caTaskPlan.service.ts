@@ -46,6 +46,10 @@ export class CaTaskPlanService {
         return this.angularDataService.validateAssignToData(request);
     }
 
+    sendTaskPlanAssignEmails ( request ) {
+        return this.angularDataService.sendTaskPlanAssignEmails( request ).pipe(map(result => result.body));
+    }
+
     getTaskPlanGridColumns(lang: Map<string, string>, caData: CaData, caPwAdmin: CaPwadmin, caRecord): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
