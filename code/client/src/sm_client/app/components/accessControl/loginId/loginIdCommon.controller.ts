@@ -1078,11 +1078,23 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        this.domain.allAttachmentBarComponents.forEach((att, index) => {
+            const currentSettings = att.settings();
+            this.domain.allAttachmentSettings[index] = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
+            };
         });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {

@@ -531,8 +531,18 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        this.attachmentsComponent.settings.prevAttachGrp = this.attachmentsComponent.settings.attachmentGrp;
-        this.attachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentsComponent]);
+        const settings = this.attachmentsComponent.settings();
+        this.attachmentSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.attachmentSettings],
+            this.attachmentsComponent.attachmentService,
+            this.attachmentsComponent.lang()
+        );
     }
 }

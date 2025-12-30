@@ -1967,9 +1967,19 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     updateDmWhereUsedList(): void {
-        this.commentAttachment.settings.prevAttachGrp = this.prevAttachmentGrp;
-        this.commentAttachment.settings.attachmentGrp = this.commentAttachSettings.attachmentGrp;
-        this.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.srCategorySpecificData.supplierCategory.srCategory, null, null, "Supplier Category Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentAttachment]);
+        const settings = this.commentAttachment.settings();
+        this.commentAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.prevAttachmentGrp,
+            attachmentGrp: this.commentAttachSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.srCategorySpecificData.supplierCategory.srCategory, null, null, "Supplier Category Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings],
+            this.commentAttachment.attachmentService,
+            this.commentAttachment.lang()
+        );
     }
 }

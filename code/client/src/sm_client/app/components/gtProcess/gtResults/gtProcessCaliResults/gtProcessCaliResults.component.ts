@@ -1536,8 +1536,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 });
         }
     }
-    
-    /* 
+
+    /*
     * TODO: There are 10 functions commented out below which were previously used to Pring labels and download certificates.
     * New functions to download labels and certificates are also provided afterwards
     */
@@ -1804,10 +1804,20 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        this.inspectorRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
-        this.inspectorRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
-            null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarksAttachmentBarComponent]);
+        const settings = this.inspectorRemarksAttachmentBarComponent.settings();
+        this.inspectorsRemarksSettingsSignal.set({
+            ...settings,
+            prevAttachGrp: this.prevAttachGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
+                null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn)
+        });
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.inspectorsRemarksSettingsSignal()],
+            this.inspectorRemarksAttachmentBarComponent.attachmentService,
+            this.inspectorRemarksAttachmentBarComponent.lang()
+        );
     }
 }
 
