@@ -132,6 +132,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     supplierMRUValues: string[];
     amsn: number;
     standardAuditObjectiveAttachSettings: TipAttachmentSettings;
+    objCommentAttachmentSettings: TipAttachmentSettings;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     receiving: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
@@ -3222,11 +3223,55 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     updateDmWhereUsedList(amRecord: AmRecordAndDescriptionDTO): void {
         let objCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "objCommentText");
         if (objCommentAttach) {
-            objCommentAttach.settings.prevAttachGrp = objCommentAttach.settings.attachmentGrp;
-            objCommentAttach.settings.attachmentGrp = amRecord.attachmentGrp2;
-            objCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                null, "Audit Objective", amRecord.amsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([objCommentAttach]);
+            const objCommentSettings = objCommentAttach.settings();
+            this.objCommentAttachmentSettings = {
+                ...objCommentSettings,
+                prevAttachGrp: objCommentSettings.attachmentGrp,
+                attachmentGrp: amRecord.attachmentGrp2,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    null, "Audit Objective", amRecord.amsn)
+            };
+
+            // Update element reference with complete settings
+            // This ensures tip-qa-ui receives updated data when input signal triggers
+            this.updateElementAttachmentSettings("objCommentText", this.objCommentAttachmentSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.objCommentAttachmentSettings],
+                objCommentAttach.attachmentService,
+                objCommentAttach.lang()
+            );
         }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through criticalView and standardView to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.criticalView,
+            this.standardView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 }

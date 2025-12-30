@@ -6377,50 +6377,91 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	}
 	
 	updateDmWhereUsedListForNcDescAttach(): void {
-		this.ncDescriptionAttachment.settings.prevAttachGrp = this.previousNcDescriptionAttachmentGrp;
-        this.ncDescriptionAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Nonconformance Description", this.ncRecord.ncsn);
-        this.addLetterNcDescriptionAttachSettings.prevAttachGrp = 0;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncDescriptionAttachment, this.addLetterNcDescriptionAttachment]);
+        const ncDescSettings = this.ncDescriptionAttachment.settings();
+        this.ncDescriptionAttachSettings = {
+            ...ncDescSettings,
+            prevAttachGrp: this.previousNcDescriptionAttachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Nonconformance Description", this.ncRecord.ncsn)
+        };
+        this.addLetterNcDescriptionAttachSettings = {
+            ...this.addLetterNcDescriptionAttachSettings,
+            prevAttachGrp: 0
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.ncDescriptionAttachSettings, this.addLetterNcDescriptionAttachSettings],
+            this.ncDescriptionAttachment.attachmentService,
+            this.ncDescriptionAttachment.lang()
+        );
     }
 	
 	updateDmWhereUsedListForDispositionManager(): void {
-		this.actionNeededAttachment.settings.prevAttachGrp = this.previousActionNeededAttachmentGrp;
-		this.actionTakenAttachment.settings.prevAttachGrp = this.previousActionTakenAttachmentGrp;
-        this.actionNeededAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Action Needed", this.ncRecord.ncsn);
-		this.actionTakenAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Action Taken", this.ncRecord.ncsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionNeededAttachment, this.actionTakenAttachment]);
+        const actionNeededSettings = this.actionNeededAttachment.settings();
+        const actionTakenSettings = this.actionTakenAttachment.settings();
+
+        this.actionNeededAttachSettings = {
+            ...actionNeededSettings,
+            prevAttachGrp: this.previousActionNeededAttachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Action Needed", this.ncRecord.ncsn)
+        };
+        this.actionTakenAttachSettings = {
+            ...actionTakenSettings,
+            prevAttachGrp: this.previousActionTakenAttachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Action Taken", this.ncRecord.ncsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.actionNeededAttachSettings, this.actionTakenAttachSettings],
+            this.actionNeededAttachment.attachmentService,
+            this.actionNeededAttachment.lang()
+        );
     }
 
     updateDmWhereUsedListForNonDispositionManager(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         if (this.ncLineItem.closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
-            this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
-            this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Closure Comments", this.ncRecord.ncsn);
+            const closureSettings = this.closureAttachment.settings();
+            this.closureAttachmentSettings = {
+                ...closureSettings,
+                prevAttachGrp: this.prevClsAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Closure Comments", this.ncRecord.ncsn)
+            };
         }
         let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
+        let dispositionAttachmentSettings: TipAttachmentSettings;
         if (dispositionAttachment) {
             dmAttachmentBarComponents.push(dispositionAttachment);
-            dispositionAttachment.settings.dmWhereUsedDTOList = [];
-            dispositionAttachment.settings.prevAttachGrp = dispositionAttachment.settings.attachmentGrp;
+            const dispSettings = dispositionAttachment.settings();
+            dispositionAttachmentSettings = {
+                ...dispSettings,
+                dmWhereUsedDTOList: [],
+                prevAttachGrp: dispSettings.attachmentGrp
+            };
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {
             dmAttachmentBarComponents.push(investigationAttachment);
-            investigationAttachment.settings.dmWhereUsedDTOList = [];
-            investigationAttachment.settings.prevAttachGrp = investigationAttachment.settings.attachmentGrp;
+            const investSettings = investigationAttachment.settings();
+            this.investigationAttachSettings = {
+                ...investSettings,
+                dmWhereUsedDTOList: [],
+                prevAttachGrp: investSettings.attachmentGrp
+            };
         }
         for (let savedLine of this.ncData.nclinesD) {
             let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
-            if (dispositionAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
+            if (dispositionAttachment && dispositionAttachmentSettings && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     dispositionAttachment.settings.moduleType,
-                    businessUnit:   dispositionAttachment.settings.businessUnit,
+                    moduleType:     dispositionAttachmentSettings.moduleType,
+                    businessUnit:   dispositionAttachmentSettings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,
-                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Instruction"};
-                dispositionAttachment.settings.dmWhereUsedDTOList.push({
+                dispositionAttachmentSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
                     ...tempObjForDmWhereDTO
@@ -6428,32 +6469,65 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     investigationAttachment.settings.moduleType,
-                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    moduleType:     this.investigationAttachSettings.moduleType,
+                    businessUnit:   this.investigationAttachSettings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,
-                    seqSuppNum:     this.ncRecord.ncsn.toString(), 
+                    seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Disposition Investigation"};
-                investigationAttachment.settings.dmWhereUsedDTOList.push({
+                this.investigationAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
                     ...tempObjForDmWhereDTO
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        if (dispositionAttachment && dispositionAttachmentSettings) {
+            this.dispositionAttachSettings = dispositionAttachmentSettings;
+        }
+
+        // Build settings array
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
+        if (this.ncLineItem.closureCommentsEdited) {
+            dmAttachmentSettings.push(this.closureAttachmentSettings);
+        }
+        if (dispositionAttachment && dispositionAttachmentSettings) {
+            dmAttachmentSettings.push(dispositionAttachmentSettings);
+        }
+        if (investigationAttachment) {
+            dmAttachmentSettings.push(this.investigationAttachSettings);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        if (dmAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {
-        this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList = [];
+        const taskPlanSettings = this.ncTaskPlanTemplateAttachment.settings();
+        this.ncTaskTemplateCodeAttachSettings = {
+            ...taskPlanSettings,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of ncTaskPlanGridData) {
-            this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList.push({
+            this.ncTaskTemplateCodeAttachSettings.dmWhereUsedDTOList.push({
                 prevAttachGrp: 0,
                 attachmentGrp: savedRow.attachGrpTaskPlan,
-                moduleType:    this.ncTaskPlanTemplateAttachment.settings.moduleType,
-                businessUnit:  this.ncTaskPlanTemplateAttachment.settings.businessUnit});
+                moduleType:    taskPlanSettings.moduleType,
+                businessUnit:  taskPlanSettings.businessUnit});
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskPlanTemplateAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.ncTaskTemplateCodeAttachSettings],
+            this.ncTaskPlanTemplateAttachment.attachmentService,
+            this.ncTaskPlanTemplateAttachment.lang()
+        );
     }
 
     getNcDescText() {

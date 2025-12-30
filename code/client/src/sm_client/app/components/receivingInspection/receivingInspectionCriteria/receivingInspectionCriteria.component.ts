@@ -91,6 +91,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     instructionAttachSettings: TipAttachmentSettings;
     faiAttachSettings: TipAttachmentSettings;
     instructionEditAttachSettings: TipAttachmentSettings;
+    resultsCommentsAttachSettings: TipAttachmentSettings;
     receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     receivingInspectionCriteriaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     riToolUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -3298,20 +3299,28 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     updateDmWhereUsedList(): void {
-        this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
-        this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
-        this.instructionEditAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
-            null, "Inserted Criteria Instructions", this.domain.currentSelectedRI.risn);
-        this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
-        this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
+        const instructionSettings = this.instructionEditAttachment.settings();
+        const resultsSettings = this.resultsCommentsAttachment.settings();
+        this.instructionAttachSettings = {
+            ...instructionSettings,
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.insertCriteriaObj.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+                null, "Inserted Criteria Instructions", this.domain.currentSelectedRI.risn)
+        };
+        this.resultsCommentsAttachSettings = {
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of this.domain.RICriteriaListData) {
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                this.resultsCommentsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp:  savedRow.resultAttachmentGrp,
-                    moduleType:     this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                    moduleType:     this.resultsCommentsAttachSettings.moduleType,
+                    businessUnit:   this.resultsCommentsAttachSettings.businessUnit,
                     partAssetNum:   this.domain.currentSelectedRI.partNumber,
                     critTaskSerial: savedRow.critCode,
                     seqSuppNum:     this.domain.currentSelectedRI.risn?.toString(),
@@ -3320,15 +3329,21 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
-                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                this.resultsCommentsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,
                     attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    moduleType:    this.resultsCommentsAttachSettings.moduleType,
+                    businessUnit:  this.resultsCommentsAttachSettings.businessUnit,
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsCommentsAttachment, this.instructionEditAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultsCommentsAttachSettings, this.instructionAttachSettings],
+            this.resultsCommentsAttachment.attachmentService,
+            this.resultsCommentsAttachment.lang()
+        );
     }
 }
 

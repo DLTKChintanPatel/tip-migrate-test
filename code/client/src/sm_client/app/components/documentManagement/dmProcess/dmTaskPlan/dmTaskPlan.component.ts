@@ -423,7 +423,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 );
             }
         }
-        
+
         gridConfig.onCellClick = (clickedCell) =>{
             // TODO: Fix hlog usage - $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
@@ -437,7 +437,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.editableColumns.set(GridHelper.getEditableColumns(params.columns));
             GridHelper.addRemoveReadOnly(clickedCell, this.editableColumns(), (data) => this.isTaskCompleted(data));
         };
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -521,7 +521,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 }
             }
         }
-        
+
         return gridConfig;
     }
 
@@ -740,7 +740,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     });
             }
         });
-        
+
     }
 
     dateExtendedValidation (): Promise<boolean> {
@@ -978,7 +978,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
         for (var i = 0; i < selectedRows.length; i++) {
             // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence;
             let taskObject = {
                 "index":                   0,
                 "assignTo":                null,
@@ -1225,7 +1225,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             }
         });
     }
-    
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         switch (eventType) {
             case "stateChange":
@@ -1341,39 +1341,52 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 	}
 
     updateDmWhereUsedList(): void {
-        const dmData = this.domain.dmData();
-        this.taskInsAttachment().settings.prevAttachGrp = this.taskInsAttachment().settings.attachmentGrp;
-        this.resultsAttachment().settings.prevAttachGrp = this.resultsAttachment().settings.attachmentGrp;
-        this.taskInsAttachment().settings.dmWhereUsedDTOList = [];
-        this.resultsAttachment().settings.dmWhereUsedDTOList = [];
+        const taskInsSettings = this.taskInsAttachment().settings();
+        const resultsSettings = this.resultsAttachment().settings();
+        this.dispoTaskInsAttachSettings.set({
+            ...taskInsSettings,
+            prevAttachGrp: taskInsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        });
+        this.taskResultsAttachSettings.set({
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        });
         for (let savedRow of this.dmTaskPlanGridData()) {
             let prevRow = this.taskPlanGridDataCopy()?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.taskInsAttachment().settings.dmWhereUsedDTOList.push({
+                this.dispoTaskInsAttachSettings().dmWhereUsedDTOList.push({
                     prevAttachGrp:   prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:   savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:      this.resultsAttachment().settings.moduleType,
+                    moduleType:      this.taskResultsAttachSettings().moduleType,
                     whereUsedModule: MODULE_NAME.DM,
-                    businessUnit:    this.resultsAttachment().settings.businessUnit,
+                    businessUnit:    this.taskResultsAttachSettings().businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Disposition Task Instructions",
-                    seqSuppNum:      dmData.dmRecord.dmsn?.toString()
+                    seqSuppNum:      this.domain.dmData().dmRecord.dmsn?.toString()
                 });
             }
             if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
-                this.resultsAttachment().settings.dmWhereUsedDTOList.push({
+                this.taskResultsAttachSettings().dmWhereUsedDTOList.push({
                     prevAttachGrp:   prevRow ? prevRow.attachGrpTaskResult : 0,
                     attachmentGrp:   savedRow.attachGrpTaskResult ?? 0,
-                    moduleType:      this.resultsAttachment().settings.moduleType,
+                    moduleType:      this.taskResultsAttachSettings().moduleType,
                     whereUsedModule: MODULE_NAME.DM,
-                    businessUnit:    this.resultsAttachment().settings.businessUnit,
+                    businessUnit:    this.taskResultsAttachSettings().businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Task Plan Results",
-                    seqSuppNum:      dmData.dmRecord.dmsn?.toString()
+                    seqSuppNum:      this.domain.dmData().dmRecord.dmsn?.toString()
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment(), this.resultsAttachment()]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.dispoTaskInsAttachSettings(), this.taskResultsAttachSettings()],
+            this.taskInsAttachment().attachmentService,
+            this.taskInsAttachment().lang()
+        );
     }
 
     taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
@@ -1413,7 +1426,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
         return TaskPlanUtil.isDeleteDisabledForMultiple(this.dmTaskPlanGrid(), this.addDeleteDisable(), (row) => this.isTaskCompleted(row));
     }
-    
+
     isSelectedTaskViewOnly(): boolean {
         // Guard: Check if grid is initialized
         if (!this.dmTaskPlanGrid()?.dataGrid) {
