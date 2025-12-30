@@ -133,7 +133,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord.set(true);
-            this.navigate([this.urlNavigateToDetails()], {});
+            this.navigate([this.urlNavigateToDetails], {});
         });
     }
 

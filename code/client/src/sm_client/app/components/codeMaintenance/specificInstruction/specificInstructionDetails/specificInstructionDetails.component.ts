@@ -1534,7 +1534,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus() == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord.set({});
                 this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
-                this.navigate([this.urlNavigateToList()], {});
+                this.navigate([this.urlNavigateToList], {});
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus() ) {
