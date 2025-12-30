@@ -1,6 +1,6 @@
 'use strict';
 
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -15,75 +15,24 @@ export type PreventionControlDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class PreventionControlDomain extends EventQueueService<PreventionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmePreventionControl, PreventionControlDomainEventTypes> {
-    readonly queryDataSignal = signal<{ active: boolean; usingChildren: boolean; preventionControl: string;}>({} as any);
-    readonly originalGridDataSignal = signal<FmePreventionControl[]>([]);
-    readonly currentSelectedRecordSignal = signal<FmePreventionControl>(null);
-    readonly currentRecordIndexSignal = signal<number>(0);
-    readonly currentGridResultsSignal = signal<FmePreventionControl[]>([]);
-    readonly recordEditedSignal = signal<boolean>(false);
-    readonly viewOnlySignal = signal<boolean>(false);
-    readonly newRecordSignal = signal<boolean>(false);
-
+    currentRecordIndex: number;
+    currentGridResults: (FmePreventionControl) [];
+    recordEdited: boolean;
+    currentSelectedRecord: FmePreventionControl;
+    originalGridData: (FmePreventionControl) [];
+    newRecord: boolean;
+    queryData: {
+        usingChildren: boolean,
+        active: boolean,
+        [key: string]: any;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-
-    get queryData() {
-        return this.queryDataSignal();
-    }
-    set queryData(value: { active: boolean; usingChildren: boolean; preventionControl: string;}) {
-        this.queryDataSignal.set(value);
-    }
-
-    get originalGridData() {
-        return this.originalGridDataSignal();
-    }
-    set originalGridData(value: FmePreventionControl[]) {
-        this.originalGridDataSignal.set(value);
-    }
-
-    get currentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
-    }
-    set currentSelectedRecord(value: FmePreventionControl) {
-        this.currentSelectedRecordSignal.set(value);
-    }
-
-    get currentRecordIndex() {
-        return this.currentRecordIndexSignal();
-    }
-    set currentRecordIndex(value: number) {
-        this.currentRecordIndexSignal.set(value);
-    }
-
-    get currentGridResults() {
-        return this.currentGridResultsSignal();
-    }
-    set currentGridResults(value: FmePreventionControl[]) {
-        this.currentGridResultsSignal.set(value);
-    }
-
-    get recordEdited() {
-        return this.recordEditedSignal();
-    }
-    set recordEdited(value: boolean) {
-        this.recordEditedSignal.set(value);
-    }
-
-    get viewOnly() {
-        return this.viewOnlySignal();
-    }
-    set viewOnly(value: boolean) {
-        this.viewOnlySignal.set(value);
-    }
-
-
-    set newRecord(value: boolean) {
-        this.newRecordSignal.set(value);
-    }
+    viewOnly: boolean;
 
     constructor () {
         super();
@@ -102,34 +51,31 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     clear () {
-        this.queryDataSignal.set({
-            active: true,
+        this.queryData = {
             usingChildren: false,
-            preventionControl: ""
-        });
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
-        this.originalGridDataSignal.set([]);
-        this.currentGridResultsSignal.set([]);
-        this.currentSelectedRecordSignal.set(null);
-        this.currentRecordIndexSignal.set(0);
-        this.viewOnlySignal.set(false);
+            active: true,
+            preventionControl: null
+        };
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
     getOriginalGridData() {
-        return this.originalGridDataSignal();
+        return this.originalGridData;
     }
 
     getCurrentGridResults() {
-        return this.currentGridResultsSignal();
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecordSignal();
+        return this.currentSelectedRecord;
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndexSignal();
+        return this.currentRecordIndex;
     }
 
     getGridSetting() {
@@ -137,19 +83,19 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     setOriginalGridData(originalGridData: FmePreventionControl[]) {
-        this.originalGridDataSignal.set(originalGridData);
+        this.originalGridData = originalGridData;
     }
 
     setCurrentGridResults(currentGridResults: FmePreventionControl[]) {
-        this.currentGridResultsSignal.set(currentGridResults);
+        this.currentGridResults = currentGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: FmePreventionControl) {
-        this.currentSelectedRecordSignal.set(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndexSignal.set(currentRecordIndex);
+        this.currentRecordIndex = currentRecordIndex;
     }
 
     setGridSetting(gridSetting) {
@@ -169,8 +115,8 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     clearFlags() {
-        this.recordEditedSignal.set(false);
-        this.newRecordSignal.set(false);
+        this.recordEdited = false;
+        this.newRecord = false;
     }
 
     getNewRecord(userData: any) {
@@ -190,35 +136,35 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnlySignal.set(viewOnly);
+        this.viewOnly = viewOnly;
     }
 
     isViewOnly() {
-        return this.viewOnlySignal();
+        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEditedSignal.set(recordEdited);
+        this.recordEdited = recordEdited;
     }
 
     isRecordEdited() {
-        return this.recordEditedSignal();
+        return this.recordEdited;
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecordSignal.set(newRecord);
+        this.newRecord = newRecord;
     }
 
     isNewRecord() {
-        return this.newRecordSignal();
+        return this.newRecord;
     }
 
     clearQueryData(){
-        this.queryDataSignal.set({
+        this.queryData = {
+            usingChildren: false,
             active: true,
-            usingChildren : false,
-            preventionControl: ""
-        });
+            preventionControl: null
+        };
     }
 
 }

@@ -37,7 +37,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 import { DomainInterface } from '../interfaces/domain.interface';
-import { linkedSignal, computed } from '@angular/core';
+import { linkedSignal } from '@angular/core';
 
 export type StateTransitionInfo = {
     leavingState: string,
