@@ -973,13 +973,33 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     updateDmWhereUsedList(itemRemarks: boolean): void {
         if (itemRemarks) {
-            this.itemRemarksAttachmentComponent.settings.prevAttachGrp = this.itemRemarksAttachmentComponent.settings.attachmentGrp;
-            this.itemRemarksAttachmentComponent.settings.attachmentGrp = this.selectedRecord.itemAttachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.itemRemarksAttachmentComponent]);
+            const itemSettings = this.itemRemarksAttachmentComponent.settings();
+            this.itemRemarksAttachmentSettings = {
+                ...itemSettings,
+                prevAttachGrp: itemSettings.attachmentGrp,
+                attachmentGrp: this.selectedRecord.itemAttachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.itemRemarksAttachmentSettings],
+                this.itemRemarksAttachmentComponent.attachmentService,
+                this.itemRemarksAttachmentComponent.lang()
+            );
         } else {
-            this.summaryRemarksAttachmentComponent.settings.prevAttachGrp = this.summaryRemarksAttachmentComponent.settings.attachmentGrp;
-            this.summaryRemarksAttachmentComponent.settings.attachmentGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.summaryRemarksAttachmentComponent]);
+            const summarySettings = this.summaryRemarksAttachmentComponent.settings();
+            this.summaryRemarksAttachmentSettings = {
+                ...summarySettings,
+                prevAttachGrp: summarySettings.attachmentGrp,
+                attachmentGrp: this.caSupplierRecoveryPopupData.summaryAttachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.summaryRemarksAttachmentSettings],
+                this.summaryRemarksAttachmentComponent.attachmentService,
+                this.summaryRemarksAttachmentComponent.lang()
+            );
         }
     }
 }

@@ -216,6 +216,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         }
         this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
         this.domain.allAttachmentBarComponents = [ this.digSignatureAttachmentComponent ];
+        this.domain.allAttachmentSettings = [ this.domain.digitalSignatureAttachmentSettings ];
     }
 
     saveDigitalSignatureAttachment(attachmentGrp: number) {

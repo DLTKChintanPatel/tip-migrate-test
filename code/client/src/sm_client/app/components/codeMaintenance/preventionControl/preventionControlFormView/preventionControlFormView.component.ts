@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PreventionControlFormViewService } from './preventionControlFormView.service';
@@ -19,6 +19,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     selector: 'prevention-control-form-view',
     templateUrl: './preventionControlFormView.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,

@@ -1,6 +1,4 @@
-'use strict';
-
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PreventionControlListService } from './preventionControlList.service';
@@ -18,6 +16,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'prevention-control-list',
 	templateUrl: './preventionControlList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericCodeMaintenanceListComponent

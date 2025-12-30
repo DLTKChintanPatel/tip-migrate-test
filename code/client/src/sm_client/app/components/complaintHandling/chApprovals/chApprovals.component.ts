@@ -110,7 +110,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
-    
+
     constructor(public chApprovalsService: ChApprovalsService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService, router: Router) {
         super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain, router);
 
@@ -187,7 +187,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
+
     ngAfterViewInit(): void {
         const approvalsGrid = this.chApprovalsDataGrid();
         const loginIdGrid = this.loginIdDataGrid();
@@ -1110,7 +1110,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 doLogout = false;
                 break;
         }
-        return true; 
+        return true;
     }
 
     getDefaultContacts (): void {
@@ -1165,7 +1165,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     drilldownApprovedBy(index: number): void {
         let datagrid: dxDataGrid  = getGridInstance(this.chApprovalsGridContainer);
-        
+
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -1176,7 +1176,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 });
             });
         }
-                
+
     }
 
     setInstructionsMemoEditorConfig(): void {
@@ -1227,15 +1227,25 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     updateDmWhereUsedList(): void {
         const commentsAttachment = this.commentsAttachmentFormModalComponent();
         if (commentsAttachment) {
-            commentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp();
-            commentsAttachment.settings.attachmentGrp = this.chRecord.attachGrpAppr;
-            commentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                null, "Approval Comments", this.chRecord.chsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([commentsAttachment]);
+            const settings = commentsAttachment.settings();
+            this.updatecommentsAttachSettings = {
+                ...settings,
+                prevAttachGrp: this.previousAttachmentGrp(),
+                attachmentGrp: this.chRecord.attachGrpAppr,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    null, "Approval Comments", this.chRecord.chsn)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.updatecommentsAttachSettings],
+                commentsAttachment.attachmentService,
+                commentsAttachment.lang()
+            );
         }
     }
 
-    
+
 }
 
 export { ChApprovalsComponent as ChApprovals };

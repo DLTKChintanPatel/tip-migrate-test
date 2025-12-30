@@ -753,29 +753,43 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.ulAttachmentBar];
-        this.ulAttachmentBar.settings.prevAttachGrp = this.ulAttachmentBar.settings.attachmentGrp;
-        this.ulAttachmentBar.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        this.ulAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRecord.ulPartNumber,
-            null, "BOM Upper Level Comments", null);
+        let settingsArray = [this.domain.ulCommentsAttachSettings];
+        const ulSettings = this.ulAttachmentBar.settings();
+        this.domain.ulCommentsAttachSettings = {
+            ...ulSettings,
+            prevAttachGrp: ulSettings.attachmentGrp,
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRecord.ulPartNumber,
+                null, "BOM Upper Level Comments", null)
+        };
         if (this.domain.lowerRelAttachmentBarComponent) {
-            dmAttachmentBarComponents.push(this.domain.lowerRelAttachmentBarComponent);
-            this.domain.lowerRelAttachmentBarComponent.settings.prevAttachGrp = this.domain.lowerRelAttachmentBarComponent.settings.attachmentGrp;
-            this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList = [];
+            const lowerSettings = this.domain.lowerRelAttachmentBarComponent.settings();
+            this.domain.lowerRelAttachSettings = {
+                ...lowerSettings,
+                prevAttachGrp: lowerSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedBOMLower of this.domain.traceableBOMLowerRelGridData) {
                 let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);
                 if (!prevBOMLower || savedBOMLower.attachmentGrp != prevBOMLower.attachmentGrp) {
-                    this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
+                    this.domain.lowerRelAttachSettings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
                         attachmentGrp: savedBOMLower.attachmentGrp,
-                        moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
-                        businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
+                        moduleType:    this.domain.lowerRelAttachSettings.moduleType,
+                        businessUnit:  this.domain.lowerRelAttachSettings.businessUnit,
                         partAssetNum:  savedBOMLower.llPartNumber,
                         attachBarName: "BOM Lower Level Comments",
                     });
                 }
             }
+            settingsArray.push(this.domain.lowerRelAttachSettings);
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            settingsArray,
+            this.ulAttachmentBar.attachmentService,
+            this.ulAttachmentBar.lang()
+        );
     }
 }

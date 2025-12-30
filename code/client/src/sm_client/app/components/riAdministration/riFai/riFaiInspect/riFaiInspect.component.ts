@@ -529,11 +529,21 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     updateDmWhereUsedList(): void {
-        this.faiScopeAttachmentComponent.settings.prevAttachGrp = this.faiScopeAttachmentComponent.settings.attachmentGrp;
-        this.faiScopeAttachmentComponent.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
-        this.faiScopeAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber,
-            null, "Scope of First Article Inspection", this.domain.currentRecord.risn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.faiScopeAttachmentComponent]);
+        const settings = this.faiScopeAttachmentComponent.settings();
+        this.faiScopeAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber,
+                null, "Scope of First Article Inspection", this.domain.currentRecord.risn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.faiScopeAttachSettings],
+            this.faiScopeAttachmentComponent.attachmentService,
+            this.faiScopeAttachmentComponent.lang()
+        );
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
