@@ -588,10 +588,20 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-        this.updateCommentsAttachment.settings.attachmentGrp = this.cmRecord.attachGrpAppr;
-        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
-            null, "Approval Comments", this.cmRecord.cmsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
+        const updateCommentsSettings = this.updateCommentsAttachment.settings();
+        this.updateCommentsAttachSettings = {
+            ...updateCommentsSettings,
+            prevAttachGrp: this.previousAttachmentGrp,
+            attachmentGrp: this.cmRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                null, "Approval Comments", this.cmRecord.cmsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updateCommentsAttachSettings],
+            this.updateCommentsAttachment.attachmentService,
+            this.updateCommentsAttachment.lang()
+        );
     }
 }// Missing CommonModule export

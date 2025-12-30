@@ -338,41 +338,6 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         });
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                const goingToState = transitionInfo.goingToState; 
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
-                    (!goingToState.startsWith('/app/amtype') || goingToState === '/app/amtype/amtypelist');
-                if ( shouldPreventStateChange ) {
-                    if (!this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
-                    }
-                    doLogout = false;
-                }
-                break;
-            }
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");  
-                break;
-            case "tip:logout":
-                // TODO: Fix hlog usage - $log.info("unloadHandler");
-                super.cleanup(eventType);     
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
     disablePrevRecord() {
         return this.domain.currentRecordIndex == 0 || this.domain.amTypeGridResults.length == 0;
     }
@@ -382,12 +347,23 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
-                , null, null, "AM Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
+                    , null, null, "AM Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

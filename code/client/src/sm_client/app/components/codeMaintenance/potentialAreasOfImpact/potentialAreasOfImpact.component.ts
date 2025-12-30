@@ -1,4 +1,3 @@
-'use strict';
 import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -59,7 +58,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
             "rskPotAreaOfImpact": {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.getCurrentSelectedRecord(),
                 "RStatus" : isReactivating ? "A" : "I"
             },
             "businessUnit":         this.userData.businessUnit,

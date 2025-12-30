@@ -3558,10 +3558,20 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        this.resultAttachmentComponent.settings.prevAttachGrp = 0;
-        this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
-            null, "Test & Insp Result Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
+        const settings = this.resultAttachmentComponent.settings();
+        this.resultAttachSettings = {
+            ...settings,
+            prevAttachGrp: 0,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
+                null, "Test & Insp Result Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultAttachSettings],
+            this.resultAttachmentComponent.attachmentService,
+            this.resultAttachmentComponent.lang()
+        );
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

@@ -988,15 +988,30 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.instAttachmentBar, this.dmTemplateToolBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
-        this.dmTemplateToolBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-        this.instAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.critRecord.critCode, "Criteria Instructions", null);
-        this.dmTemplateToolBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.critRecord.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        const instSettings = this.instAttachmentBar.settings();
+        this.instructionAttachSettings = {
+            ...instSettings,
+            prevAttachGrp: instSettings.attachmentGrp,
+            attachmentGrp: this.critRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.critRecord.critCode, "Criteria Instructions", null)
+        };
+
+        const dmTemplateSettings = this.dmTemplateToolBar.settings();
+        this.dmTemplateAttachmentSettings = {
+            ...dmTemplateSettings,
+            prevAttachGrp: dmTemplateSettings.attachmentGrp,
+            attachmentGrp: this.critRecord.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.critRecord.critCode, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.instructionAttachSettings, this.dmTemplateAttachmentSettings],
+            this.instAttachmentBar.attachmentService,
+            this.instAttachmentBar.lang()
+        );
     }
 }

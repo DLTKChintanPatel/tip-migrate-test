@@ -227,8 +227,18 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     updateDmWhereUsedList(): void {
-        this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
-        this.attachmentBarComponent.settings.attachmentGrp = this.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
+        const currentSettings = this.attachmentBarComponent.settings();
+        this.commentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.attachmentBarComponent.attachmentService,
+            this.attachmentBarComponent.lang()
+        );
     }
 }

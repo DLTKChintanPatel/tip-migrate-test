@@ -1834,11 +1834,57 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     updateDmWhereUsedList(): void {
         let followupAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "followupText");
         if (followupAttachment) {
-            followupAttachment.settings.prevAttachGrp = this.prevFollowUpAttachGrp;
-            followupAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-            null, "Follow Up Comments", this.domain.getCaRecord().casn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
+            const settings = followupAttachment.settings();
+            this.followupAttachSettings = {
+                ...settings,
+                prevAttachGrp: this.prevFollowUpAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+                    null, "Follow Up Comments", this.domain.getCaRecord().casn)
+            };
+
+            // Update element references AFTER settings are updated
+            // This ensures tip-qa-ui receives complete data when input signal triggers
+            this.updateElementAttachmentSettings("followupText", this.followupAttachSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.followupAttachSettings],
+                followupAttachment.attachmentService,
+                followupAttachment.lang()
+            );
         }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through all view arrays to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.followUpView,
+            this.reinspectionResultView,
+            this.effectivityView,
+            this.d6PermanentCorrectiveView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 
     tipPopupOkClicked() {

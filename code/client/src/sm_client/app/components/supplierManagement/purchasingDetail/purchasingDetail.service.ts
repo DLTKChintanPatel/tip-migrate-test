@@ -25,7 +25,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { InspectionPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionPlanRequestDTO.model';
 import { GRouteCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model';
 import { PurchasingDetailUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailUpdateResponseDTO.model';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -82,7 +82,8 @@ export class PurchasingDetailService {
     currentPOLine: any;
     newRouteCode: any;
     newPlanningStatus: any;
-    poLineNoteAttachment: TipAttachmentBarComponent; 
+    poLineNoteAttachment: TipAttachmentBarComponent;
+    poLineNoteAttachSettings: TipAttachmentSettings;
     navigationService: NavigationService;
   
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
@@ -689,9 +690,19 @@ export class PurchasingDetailService {
 
     updateDmWhereUsedList(): void {
         if (this.poLineNoteAttachment) {
-            this.poLineNoteAttachment.settings.prevAttachGrp = this.poLineNoteAttachment.settings.attachmentGrp;
-            this.poLineNoteAttachment.settings.attachmentGrp = this.currentPOLine.attachmentGrp;
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.poLineNoteAttachment]);
+            const settings = this.poLineNoteAttachment.settings();
+            this.poLineNoteAttachSettings = {
+                ...settings,
+                prevAttachGrp: settings.attachmentGrp,
+                attachmentGrp: this.currentPOLine.attachmentGrp
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.poLineNoteAttachSettings],
+                this.poLineNoteAttachment.attachmentService,
+                this.poLineNoteAttachment.lang()
+            );
         }
     }
 

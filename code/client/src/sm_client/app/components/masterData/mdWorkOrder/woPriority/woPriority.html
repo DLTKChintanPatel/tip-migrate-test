@@ -16,7 +16,8 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().SFE_WORK_ORDER_PRIORITY}}"> {{lang().SFE_WORK_ORDER_PRIORITY}} </label>
                 <select id='woPriorityDropdown1' class="form-control input-sm" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || (!isSfePriorityExist() && !recordEdited )"
-                [(ngModel)]="sfePriority.priority" (ngModelChange)="dataChanged()" 
+                [ngModel]="sfePrioritySignal().priority"
+                (ngModelChange)="onSfePriorityChange('priority', $event)"
                 (focus)="helpModalListener(lang().SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:0')" >
              <option *ngFor="let sfeWOPriority of domain.sfeWorkOrderPriorityList">{{sfeWOPriority}}</option>
             </select>
@@ -24,7 +25,7 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel">{{lang().HOST_WORK_ORDER_PRIORITY}}</label>
-            <input id='woPriority1' type="text" validate-number readonly class="form-control input-sm"  [(ngModel)]="workOrderData.hostWorkOrderPriority"
+            <input id='woPriority1' type="text" validate-number readonly class="form-control input-sm" [ngModel]="workOrderDataSignal().hostWorkOrderPriority"
             (focus)="helpModalListener(lang().HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:1')" >
         </div>
     </div>
@@ -32,13 +33,13 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().PRIORITY_SEQ}}" >{{lang().PRIORITY_SEQ}}</label>
-                <input id='woPriority2' type="text" validate-number readonly class="form-control" [(ngModel)]="prioritySequence"
+                <input id='woPriority2' type="text" validate-number readonly class="form-control" [ngModel]="prioritySequenceSignal()"
                 (focus)="helpModalListener(lang().PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:2')">
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel" >{{lang().PROJECT_PRIORITY_RATING}}</label>
-            <input id='woPriority3' type="text" readonly class="form-control input-sm"  [(ngModel)]="workOrderData.projectPriorityRating"
+            <input id='woPriority3' type="text" readonly class="form-control input-sm" [ngModel]="workOrderDataSignal().projectPriorityRating"
             (focus)="helpModalListener(lang().PROJECT_PRIORITY_RATING, 'PROJECT_PRIORITY_RATING', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:3')">
         </div>
     </div>
@@ -46,14 +47,16 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().DATE_ADDED_TO_SYSTEM}}">{{lang().DATE_ADDED_TO_SYSTEM}}</label>
-                <input id='woPriority4' type="text" class="form-control" [(ngModel)]="sfePriority.dateAdded" readonly
+                <input id='woPriority4' type="text" class="form-control" [ngModel]="sfePrioritySignal().dateAdded" readonly
                 (focus)="helpModalListener(lang().DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:4')" >
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().WORK_ORDER_PRIORITY}}">{{lang().WORK_ORDER_PRIORITY}}</label>
-                <input id='woPriority5' type="text"  maxlength="20" class="form-control" [disabled]="isViewOnlyWorkOrder()" (ngModelChange)="dataChangedForWO()" [(ngModel)]="workOrderData.woPriority" capitalize="true"/>
+                <input id='woPriority5' type="text"  maxlength="20" class="form-control" [disabled]="isViewOnlyWorkOrder()"
+                [ngModel]="workOrderDataSignal().woPriority"
+                (ngModelChange)="onWorkOrderDataChange('woPriority', $event)" capitalize="true"/>
             </div>
         </div>
     </div>
@@ -63,7 +66,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{lang().ADDED_BY}}">{{lang().ADDED_BY}}</label>
-                        <input id='woPriority6' type="text" readonly class="form-control" [(ngModel)]="sfePriority.addedBy" capitalize="true"
+                        <input id='woPriority6' type="text" readonly class="form-control" [ngModel]="sfePrioritySignal().addedBy" capitalize="true"
                                (focus)="helpModalListener(lang().ADDED_BY, 'Added_By', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:5')" >
                     </div>
                 </div>
@@ -72,7 +75,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{lang().REVISED_BY}}">{{lang().REVISED_BY}}</label>
-                        <input id='woPriority7' type="text" readonly maxlength="20" class="form-control" [(ngModel)]="sfePriority.whoModified" capitalize="true"
+                        <input id='woPriority7' type="text" readonly maxlength="20" class="form-control" [ngModel]="sfePrioritySignal().whoModified" capitalize="true"
                                (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:7')" >
                     </div>
                 </div>
@@ -81,7 +84,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}}</label>
-                        <input id='woPriority8' type="text" class="form-control" [(ngModel)]="sfePriority.dateModified" readonly name="none"
+                        <input id='woPriority8' type="text" class="form-control" [ngModel]="sfePrioritySignal().dateModified" readonly name="none"
                                (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:6')" >
                     </div>
                 </div>
@@ -94,8 +97,10 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="project">{{lang().PROJECT}}</label>
-                            <input id='woPriority9' class="form-control input-sm" maxlength="50" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="isViewOnlyWorkOrder()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
+                            <input id='woPriority9' class="form-control input-sm" maxlength="50"
+                                   [disabled]="isViewOnlyWorkOrder()" (blur)="getProjectData(true)"
+                                   [ngModel]="workOrderDataSignal().project"
+                                   (ngModelChange)="onWorkOrderDataChange('project', $event)"/>
                             <span [hidden]="isViewOnlyWorkOrder()" (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -105,15 +110,17 @@
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <div class="equal-margin has-feedback">
                                 <label for="projectDesc">{{lang().PROJECT_DESC}}</label>
-                                <input id='woPriority10' type="text" readonly maxlength="50" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.projectDesc"/>
+                                <input id='woPriority10' type="text" readonly maxlength="50" class="form-control input-sm" [disabled]="true" [ngModel]="workOrderDataSignal().projectDesc"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="contract">{{lang().CONTRACT}}</label>
-                            <input id='woPriority11' class="form-control  input-sm" maxlength="130" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="isViewOnlyWorkOrder()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
+                            <input id='woPriority11' class="form-control  input-sm" maxlength="130"
+                                   [disabled]="isViewOnlyWorkOrder()"
+                                   [ngModel]="workOrderDataSignal().contract"
+                                   (ngModelChange)="onWorkOrderDataChange('contract', $event)" capitalize="true"/>
                             <span [hidden]="isViewOnlyWorkOrder()" (click)="openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -123,7 +130,7 @@
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <div class="equal-margin has-feedback">
                                 <label class="wrap-lablel" attr.title="{{lang().PROJECT_ABBREV}}">{{lang().PROJECT_ABBREV}}</label>
-                                <input id='woPriority12' type="text" readonly class="form-control" [(ngModel)]="workOrderData.bldProjAbbvr" capitalize="true"/>
+                                <input id='woPriority12' type="text" readonly class="form-control" [ngModel]="workOrderDataSignal().bldProjAbbvr" capitalize="true"/>
                             </div>
                         </div>
                     </div>
@@ -135,7 +142,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" attr.title="{{lang().DEFAULT_BUILD}}">{{lang().DEFAULT_BUILD}}</label>
-                                    <input id='woPriority13' type="text" readonly class="form-control" [(ngModel)]="workOrderData.bldInvtAbbrv" capitalize="true"/>
+                                    <input id='woPriority13' type="text" readonly class="form-control" [ngModel]="workOrderDataSignal().bldInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -143,7 +150,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" attr.title="{{lang().SUBASSEMBLY}}">{{lang().SUBASSEMBLY}}</label>
-                                    <input id='woPriority14' type="text" readonly class="form-control" [(ngModel)]="workOrderData.sasyInvtAbbrv" capitalize="true"/>
+                                    <input id='woPriority14' type="text" readonly class="form-control" [ngModel]="workOrderDataSignal().sasyInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -151,7 +158,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" attr.title="{{lang().RAW_MATERIAL}}">{{lang().RAW_MATERIAL}}</label>
-                                    <input id='woPriority15' type="text" readonly class="form-control" [(ngModel)]="workOrderData.rmInvtAbbrv" capitalize="true"/>
+                                    <input id='woPriority15' type="text" readonly class="form-control" [ngModel]="workOrderDataSignal().rmInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>
@@ -159,7 +166,7 @@
                             <div class="col-sm-12 col-md-12 col-lg-12">
                                 <div class="equal-margin has-feedback">
                                     <label class="wrap-lablel" attr.title="{{lang().COMMON_STOCK}}">{{lang().COMMON_STOCK}}</label>
-                                    <input id='woPriority16' type="text" readonly class="form-control" [(ngModel)]="workOrderData.csInvtAbbrv" capitalize="true"/>
+                                    <input id='woPriority16' type="text" readonly class="form-control" [ngModel]="workOrderDataSignal().csInvtAbbrv" capitalize="true"/>
                                 </div>
                             </div>
                         </div>

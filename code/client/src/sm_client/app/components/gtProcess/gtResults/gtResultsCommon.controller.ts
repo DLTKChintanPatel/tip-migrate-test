@@ -2,6 +2,7 @@
 
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
@@ -29,21 +30,24 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 // For handling the common functionality
 
 export class GtResultsCommonController extends GtProcessCommonController {
-    auditListGridConfig: TipGridConfig<any>;
+    // Signals
+    auditListGridConfig = signal<TipGridConfig<any>>(null);
+    stdToolNumGridData = signal<StandardToolUsedObj[]>([]);
+    gridDataModified = signal<boolean>(false);
+    stdToolNumGridHelper = signal<GridHelper>(null);
+    auditListGridHelper = signal<GridHelper>(null);
+    stdToolNumGridConfig = signal<TipGridConfig<any>>(null);
+    stdToolNumHistoryListGridConfig = signal<TipGridConfig<any>>(null);
+
+    // Non-signal properties
     currentPrevMaintRec: any;
     currentCalibRec: any;
-    stdToolNumGridData: StandardToolUsedObj[];
     origStdToolNumGridData: StandardToolUsedObj[];
-    gridDataModified: boolean;
     gtCalResultList: GtCalResultExt[];
     stdToolNumGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
     stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES;
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGridHelper: GridHelper;
-    auditListGridHelper: GridHelper;
-    stdToolNumGridConfig: TipGridConfig<any>;
-    stdToolNumHistoryListGridConfig: TipGridConfig<any>;
     parentScope: any;
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, protected router: Router) {
@@ -53,7 +57,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     enableDisableShowHideFields(lookUpUIElementById: any, gtMasterRec: any, recordType: string, pmSchedList: GtPreventMaintenance[]): void {
         let gtTypeObj = this.domain.gtType;
-        if (this.domain.gtSelectRow && (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C")) {
+        if (this.domain.gtSelectRow() && (this.domain.gtSelectRow().inspStatus == "S" || this.domain.gtSelectRow().inspStatus == "C")) {
             if (gtTypeObj) {
                 lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
                 lookUpUIElementById["supplier"].isRequiredIconVisible = gtTypeObj.supValidate == "V" && gtMasterRec.calIntOrExt == "E";
@@ -62,30 +66,30 @@ export class GtResultsCommonController extends GtProcessCommonController {
                 if (recordType == "C") {
                     //40820 - Removed condition to check for Completed By and Completed Date regardless of internal or external
                     lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
-                    lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal != 'T');
-                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal != 'T');
-                    lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal == 'F');
-                    lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal == 'F');
+                    lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal != 'T');
+                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal != 'T');
+                    lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal == 'F');
+                    lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal == 'F');
                 } else {
-                    lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T" || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm != 'T');
-                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm != 'T');
-                    lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm != 'T');
+                    lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T" || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm != 'T');
+                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm != 'T');
+                    lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm != 'T');
                 }
             }
             if (recordType == "C") {
-                lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal != 'T';
-                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal != 'T';
+                lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal != 'T';
+                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal != 'T';
                 lookUpUIElementById["supplier"].isReadOnly = gtMasterRec.calIntOrExt == "I";
                 lookUpUIElementById["siteCode"].isReadOnly = gtMasterRec.calIntOrExt == "I";
-                lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal == 'F');
-                lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal != 'T';
-                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);
+                lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'W' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal == 'F');
+                lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal != 'T';
+                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal != 'T' ? true : (this.domain.gtSelectRow().inspStatus != 'C' ? true : false);
             } else {
-                lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm != 'T';
-                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm != 'T';
+                lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm != 'T';
+                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm != 'T';
                 lookUpUIElementById["supplier"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
                 lookUpUIElementById["siteCode"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
-                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);
+                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.allowEditClosedPm != 'T' ? true : (this.domain.gtSelectRow().inspStatus != 'C' ? true : false);
             }
         } else {
             lookUpUIElementById["startDate"].isReadOnly = true;
@@ -168,25 +172,25 @@ export class GtResultsCommonController extends GtProcessCommonController {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
-        gridConfig.stateStoring = self.auditListGridHelper.initGridStateStoring();
-        gridConfig.toolbar = self.auditListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = self.auditListGridHelper().initGridStateStoring();
+        gridConfig.toolbar = self.auditListGridHelper().getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    openStdToolNumAuditTrail(self): void { 
-        if (self.domain.gtSelectRow && self.domain.gtSelectRow.toolNum) {
+    openStdToolNumAuditTrail(self): void {
+        if (self.domain.gtSelectRow() && self.domain.gtSelectRow().toolNum) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         self.domain.gtSelectRow.gtsn,
-                "businessUnit": self.domain.gtSelectRow.businessUnit
+                "gtsn":         self.domain.gtSelectRow().gtsn,
+                "businessUnit": self.domain.gtSelectRow().businessUnit
             };
             this.gtResultsService.getGtStdToolsUsedHistoryList(params).subscribe(data =>{
                 if (data.message) {
                     self.warningMessage = this.getVariMessage(data.message);
                     showModal('#gtCalibResultsWarningModal');
                 } else {
-                    self.historyList = data.standardToolUsedHistoryList || [];
+                    self.historyList.set(data.standardToolUsedHistoryList || []);
                     showModal('#stdToolUsageAuditModal');
-                    self.stdToolNumHistoryListGridConfig = self.getAuditListGridConfig(self);
+                    self.stdToolNumHistoryListGridConfig.set(self.getAuditListGridConfig(self));
                 }
             });
         }
@@ -194,7 +198,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     screenIsReadOnly(): boolean {
         let isReadOnly = false;
-        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther || this.domain.viewOnlyUser) {
+        if (!this.domain.gtSelectRow() || !this.domain.gtSelectRow().gtsn || this.domain.gtSelectRow().inspStatus == "W" || this.domain.lockedByOther || this.domain.viewOnlyUser()) {
             isReadOnly = true;
         }
         return isReadOnly;
@@ -233,29 +237,29 @@ export class GtResultsCommonController extends GtProcessCommonController {
     }
 
     getStandardToolNumbers(): void {
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": this.domain.gtSelectRow.businessUnit
+                "gtsn":         this.domain.gtSelectRow().gtsn,
+                "businessUnit": this.domain.gtSelectRow().businessUnit
             };
             this.gtResultsService.getGtStdToolsUsed(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal('#gtCalibResultsWarningModal');
                 } else {
-                    this.stdToolNumGridData = data.standardToolUsedList || [];
-                    this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData);
-                    this.gridDataModified = false;
+                    this.stdToolNumGridData.set(data.standardToolUsedList || []);
+                    this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData());
+                    this.gridDataModified.set(false);
                 }
             });
         }
     }
 
     loadCalResults(): void {
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-            let bu: string = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
+        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+            let bu: string = this.domain.gtSelectRow().businessUnit ? this.domain.gtSelectRow().businessUnit : this.userData.businessUnit;
             let params: GtCalResultRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "gtsn":         this.domain.gtSelectRow().gtsn,
                 "businessUnit": bu
             };
             this.gtResultsService.getGtCalResultList(params).subscribe(data => {
@@ -274,7 +278,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     onAssetNumberValueChanged(e: ValueChangedEvent, options): void {
 		options.data.toolNum = lodash.toUpper(e.value);
-        this.gridDataModified = true;
+        this.gridDataModified.set(true);
 	}
     
     getResultsText(calResult: any): Promise<void> {

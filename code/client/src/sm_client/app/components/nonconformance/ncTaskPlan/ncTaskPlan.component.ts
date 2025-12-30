@@ -1867,22 +1867,32 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
-        this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
-        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
-        this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+        const taskInsSettings = this.taskInsAttachment.settings();
+        const resultsSettings = this.resultsAttachment.settings();
+
+        this.dispoTaskInsAttachSettings = {
+            ...taskInsSettings,
+            prevAttachGrp: taskInsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
+        this.resultsAttachSettings = {
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
+
         for (let savedRow of this.ncTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     this.taskInsAttachment.settings.moduleType,
-                    businessUnit:   this.taskInsAttachment.settings.businessUnit,
+                    moduleType:     taskInsSettings.moduleType,
+                    businessUnit:   taskInsSettings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: savedRow.taskCode,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Disposition Task Instructions",
                 };
-                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                this.dispoTaskInsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
                     ...tempObjForDmWhereDTO
@@ -1890,21 +1900,27 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     this.resultsAttachment.settings.moduleType,
-                    businessUnit:   this.resultsAttachment.settings.businessUnit,
+                    moduleType:     resultsSettings.moduleType,
+                    businessUnit:   resultsSettings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: savedRow.taskCode,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Task Plan Results",
                 };
-                this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+                this.resultsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
                     attachmentGrp: savedRow.attachGrpResult ?? 0,
                     ...tempObjForDmWhereDTO
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.resultsAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.dispoTaskInsAttachSettings, this.resultsAttachSettings],
+            this.taskInsAttachment.attachmentService,
+            this.taskInsAttachment.lang()
+        );
     }
 
     checkInspectionCompleteViewOnly(selectedRow: NcTaskPlanExtended): boolean {

@@ -1203,8 +1203,18 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     updateDmWhereUsedList(): void {
-        this.resultsAttachments.settings.prevAttachGrp = 0;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachments]);
+        const settings = this.resultsAttachments.settings();
+        this.resultsAttachSettings = {
+            ...settings,
+            prevAttachGrp: 0
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultsAttachSettings],
+            this.resultsAttachments.attachmentService,
+            this.resultsAttachments.lang()
+        );
     }
 
     shouldSelectFirstRowInLowerGrid(lastSelectedRow: ExtdMaterialAllocationDTO): boolean {

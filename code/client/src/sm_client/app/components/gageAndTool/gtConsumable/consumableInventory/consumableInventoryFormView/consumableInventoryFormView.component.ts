@@ -354,10 +354,20 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.consumableAttachmentsComponent.settings.prevAttachGrp = this.consumableAttachmentsComponent.settings.attachmentGrp;
-        this.consumableAttachmentsComponent.settings.attachmentGrp = this.record.attachmentGrp;
-        this.consumableAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.record.itemNumber,
-            null, "Consumable Inventory Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.consumableAttachmentsComponent]);
+        const settings = this.consumableAttachmentsComponent.settings();
+        this.consumableAttachmentSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.record.itemNumber,
+                null, "Consumable Inventory Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.consumableAttachmentSettings],
+            this.consumableAttachmentsComponent.attachmentService,
+            this.consumableAttachmentsComponent.lang()
+        );
     }
 }

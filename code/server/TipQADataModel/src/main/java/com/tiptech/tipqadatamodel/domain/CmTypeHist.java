@@ -53,6 +53,7 @@ public class CmTypeHist extends DomainBase {
     private String sendTaskEmailPrior;
     private String useEmailForCm;
     private String notifiTempltTaskCompleted;
+    private String notiTempltAssigned;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
     private String requireCommentOnDateExtended;
@@ -784,6 +785,14 @@ public class CmTypeHist extends DomainBase {
 
     public void setNotifiTempltTaskCompleted(String notifiTempltTaskCompleted) {
         this.notifiTempltTaskCompleted = notifiTempltTaskCompleted;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
     }
 
     public String getNotifiTempltReassigned() {

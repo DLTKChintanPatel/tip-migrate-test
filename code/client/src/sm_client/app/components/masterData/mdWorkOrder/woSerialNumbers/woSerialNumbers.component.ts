@@ -1,4 +1,4 @@
-import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import { AfterViewInit, OnInit, OnDestroy, Component, viewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,20 +22,44 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
-    
+
     woSerialNumbersGridContainer: string;
-    woSerialNumbersGridCanEdit: boolean;
-    woSerialNumbersGridConfig: TipGridConfig<SnTransCurr>;
-    woSerialNumbersGridData: SnTransCurr[];
-    gridCanEdit: boolean;
-    woSerialNumbersGridHelper: GridHelper;
     woSerialNumbersGridGenericName: string;
+    woSerialNumbersGridCanEditSignal = signal<boolean>(false);
+    woSerialNumbersGridConfigSignal = signal<TipGridConfig<SnTransCurr>>(null);
+    woSerialNumbersGridDataSignal = signal<SnTransCurr[]>([]);
+    gridCanEditSignal = signal<boolean>(false);
+    woSerialNumbersGridHelperSignal = signal<GridHelper>(null);
 
-    @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;
+    woSerialNumbersGridComponent = viewChild(GridComponent);
 
-    constructor(private woSerialNumbersService: WOSerialNumbersService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+    // Getters for backward compatibility
+    get woSerialNumbersGridCanEdit(): boolean { return this.woSerialNumbersGridCanEditSignal(); }
+    set woSerialNumbersGridCanEdit(value: boolean) { this.woSerialNumbersGridCanEditSignal.set(value); }
+
+    get woSerialNumbersGridConfig(): TipGridConfig<SnTransCurr> { return this.woSerialNumbersGridConfigSignal(); }
+    set woSerialNumbersGridConfig(value: TipGridConfig<SnTransCurr>) { this.woSerialNumbersGridConfigSignal.set(value); }
+
+    get woSerialNumbersGridData(): SnTransCurr[] { return this.woSerialNumbersGridDataSignal(); }
+    set woSerialNumbersGridData(value: SnTransCurr[]) { this.woSerialNumbersGridDataSignal.set(value); }
+
+    get gridCanEdit(): boolean { return this.gridCanEditSignal(); }
+    set gridCanEdit(value: boolean) { this.gridCanEditSignal.set(value); }
+
+    get woSerialNumbersGridHelper(): GridHelper { return this.woSerialNumbersGridHelperSignal(); }
+    set woSerialNumbersGridHelper(value: GridHelper) { this.woSerialNumbersGridHelperSignal.set(value); }
+
+    constructor(
+        private readonly woSerialNumbersService: WOSerialNumbersService,
+        readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super("woSerialNumbers", domain, tipSharedService, router);
     }
     
@@ -55,13 +79,23 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
     }
 
     ngAfterViewInit(): void {
-        this.woSerialNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woSerialNumbersGridContainer, this.woSerialNumbersGridGenericName, this.woSerialNumbersGridComponent.getGridInstance());
+        const gridComp = this.woSerialNumbersGridComponent();
+        if (gridComp) {
+            this.woSerialNumbersGridHelperSignal.set(
+                new GridHelper(
+                    this.tipSharedService.angularDataService,
+                    this.woSerialNumbersGridContainer,
+                    this.woSerialNumbersGridGenericName,
+                    gridComp.getGridInstance()
+                )
+            );
+        }
         if (isObjectNullOrEmpty(this.lang())) {
            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.woSerialNumbersGridConfig = this.listGetGridConfig( );
-            } );
+                this.woSerialNumbersGridConfigSignal.set(this.listGetGridConfig());
+            });
         } else {
-            this.woSerialNumbersGridConfig = this.listGetGridConfig();
+            this.woSerialNumbersGridConfigSignal.set(this.listGetGridConfig());
         }
     }
 
@@ -134,7 +168,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
                     if (data.message && data.messageType == 'ERROR') {
                         this.navigate(['error'], { "data": data.message });
                     } else {
-                        this.woSerialNumbersGridData = data.snTransCurrList;
+                        this.woSerialNumbersGridDataSignal.set(data.snTransCurrList);
                     }
                 });
         }
