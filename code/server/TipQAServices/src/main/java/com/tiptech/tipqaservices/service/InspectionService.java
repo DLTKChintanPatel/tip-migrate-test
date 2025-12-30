@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
@@ -417,6 +418,9 @@ public class InspectionService {
     private GClassCodeDAO gClassCodeDAO;
 
     @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
+
+    @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
 
     @Autowired
@@ -671,7 +675,8 @@ public class InspectionService {
         response.setDefectCodeList( defectCodeSubsetDTOList );
 
         // Load cause codes for IP Inspection
-        List<GCauseCodes> gCauseCodeList = inspectionDAO.getCauseCodeList( businessUnits );
+        // Bug 2528645: Use existing GCauseCodesDAO.getCauseCodeList() instead of duplicate method
+        List<GCauseCodes> gCauseCodeList = gCauseCodesDAO.getCauseCodeList( businessUnits, null, null, null );
 
         List<CauseCodeSubsetDTO> causeCodeSubsetDTOList = new ArrayList<>();
         for ( GCauseCodes dto : gCauseCodeList ) {
