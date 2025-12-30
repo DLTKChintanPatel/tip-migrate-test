@@ -1115,6 +1115,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             GManufacturingPlan plan = getManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, null, session);
             if(!"APPROVED".equals(plan.getPlanApprovalStatus())) {
                 plan.setPlanApprovalStatus("APPROVED");
+                plan.setPriorPlanOnHold("F");  // Clear the hold flag when plan is approved
                 plan.setWhoModified(whoModified);
                 plan.setDateModified(now);
                 plan.setAuditRevision(plan.getAuditRevision() + 1);

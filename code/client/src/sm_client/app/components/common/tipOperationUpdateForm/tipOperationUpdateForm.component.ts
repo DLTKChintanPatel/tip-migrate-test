@@ -460,10 +460,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   routeCodeTemplateUnselectAll () {
       this.routeCodeTemplateListGridData.forEach( function ( obj ) {
-          // Check for both string "F" and boolean false to handle different grid state formats
-          if ( obj.updated == "F" || (obj.updated as any) === false ) {
-              obj.selected = "F";
-          }
+          // Unselect all rows, regardless of update status
+          // Users should be able to unselect everything including already-updated rows
+          obj.selected = "F";
       } );
   }
 
@@ -515,10 +514,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   openWOUnselectAll () {
     this.openWorkOrderListGridData.forEach( obj => {
-        // Check for both string "F" and boolean false to handle different grid state formats
-        if ( obj.updated == "F" || (obj.updated as any) === false ) {
-            obj.selected = "F";
-        }
+        // Unselect all rows, regardless of update status
+        // Users should be able to unselect everything including already-updated rows
+        obj.selected = "F";
     });
   }
 
