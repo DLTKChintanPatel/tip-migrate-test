@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -47,7 +47,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     isScreenReadOnly: boolean;
     alternatePartGridSetting: any;
 
-    @ViewChild(GridComponent) alternatePartsDataGrid: GridComponent;
+    alternatePartsDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(itemMasterAlternatePartsService: ItemMasterAlternatePartsService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterAlternateParts", itemMasterDomain, tipSharedService, router);
@@ -81,14 +81,14 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid().getGridInstance());
         this.alternatePartsListGridConfig.set(this.listGetGridConfig());
     }
 
     loadDataOnScreen(): void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadAlternatePartsData();
         }
@@ -130,7 +130,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.alternatePartsDataGrid.getGridInstance();
+            let dataGrid = this.alternatePartsDataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);

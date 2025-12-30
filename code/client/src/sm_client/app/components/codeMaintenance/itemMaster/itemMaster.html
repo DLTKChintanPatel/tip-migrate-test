@@ -9,16 +9,16 @@
                 </div>
                 <div class="col-md-5 col-sm-4">
                     <input id='itemMaster1' type="text" [(ngModel)]="domain.headerData.partNumber" class="form-control"
-                           [ngClass]="{'tip-red-background': domain.currentSelectedRecord?.partIsOnHold == 'T' && !domain.recordCreationInProcess}"
+                           [ngClass]="{'tip-red-background': domain.currentSelectedRecord()?.partIsOnHold == 'T' && !domain.recordCreationInProcess}"
                            readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '94ce69856a0e6adb1b413e0c188bd7a89a6776934413b7a210731d41217d6afd:0')">
                 </div>
                 <div class="col-md-5 col-sm-5">
                     <button id='itemMasterButton1' *ngIf="showHoldButton()"
-                            [disabled]="userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || domain.accessType != 'E' || !domain.currentSelectedRecord || userData.businessUnit != domain.currentSelectedRecord.businessUnit  || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus == 'I'"
+                            [disabled]="userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || domain.accessType != 'E' || !domain.currentSelectedRecord() || userData.businessUnit != domain.currentSelectedRecord().businessUnit  || !(domain.currentSelectedRecord().gitemMasterPk > 0) || domain.currentSelectedRecord().RStatus == 'I'"
                             class="btn btn-default" (click)="holdPart()">{{lang().HOLD_PART}}</button>
                     <button id='itemMasterButton2' *ngIf="showReleaseButton()"
-                            [disabled]="userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || domain.accessType != 'E' || !domain.currentSelectedRecord || userData.businessUnit != domain.currentSelectedRecord.businessUnit  || !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus == 'I'"
+                            [disabled]="userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || domain.accessType != 'E' || !domain.currentSelectedRecord() || userData.businessUnit != domain.currentSelectedRecord().businessUnit  || !(domain.currentSelectedRecord().gitemMasterPk > 0) || domain.currentSelectedRecord().RStatus == 'I'"
                             class="btn btn-default"
                             (click)="saveItemControlData(null, 'RELEASE')">{{lang().RELEASE_PART}}</button>
                 </div>
@@ -44,23 +44,23 @@
                 (onNavigation) = "navigationClicked($event)"
                  ></tip-nav-bar> 
                 <button id='itemMasterButton7' class="btn" title="New" (click)="createNewRecord()" [disabled]="domain.createNewDisable"
-                        [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"><i
+                        [hidden]="domain.currentSelectedRecord()?.RStatus == 'I'"><i
                         class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button id='itemMasterButton8' class="btn" title="Delete" (click)="deleteSelectedRecord()"
-                        [disabled]="domain.headerData == {} || domain.deleteDisable || !domain.currentSelectedRecord || !(domain.currentSelectedRecord?.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'A' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
-                        [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"><i
+                        [disabled]="domain.headerData == {} || domain.deleteDisable || !domain.currentSelectedRecord() || !(domain.currentSelectedRecord()?.gitemMasterPk > 0) || domain.currentSelectedRecord().RStatus != 'A' || domain.currentSelectedRecord().businessUnit != userData.businessUnit"
+                        [hidden]="domain.currentSelectedRecord()?.RStatus == 'I'"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='itemMasterButton9' class="btn" title="Save" (click)="saveRecord()"
                         [disabled]="isSaveCancelDisabled()"
-                        [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"><i
+                        [hidden]="domain.currentSelectedRecord()?.RStatus == 'I'"><i
                         class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button id='itemMasterButton10' class="btn" title="Cancel" (mousedown)="cancelEdit()"
                         [disabled]="isSaveCancelDisabled()"
-                        [hidden]="domain.currentSelectedRecord?.RStatus == 'I'"><i
+                        [hidden]="domain.currentSelectedRecord()?.RStatus == 'I'"><i
                         class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='itemMasterButton11' [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord ||  !(domain.currentSelectedRecord.gitemMasterPk > 0) || domain.currentSelectedRecord.RStatus != 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit "
-                        [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" class="btn btn-primary"
+                <button id='itemMasterButton11' [disabled]="domain.accessType != 'E' || !domain.currentSelectedRecord() ||  !(domain.currentSelectedRecord().gitemMasterPk > 0) || domain.currentSelectedRecord().RStatus != 'I' || domain.currentSelectedRecord().businessUnit != userData.businessUnit "
+                        [hidden]="domain.currentSelectedRecord()?.RStatus != 'I'" class="btn btn-primary"
                         (click)="reactivateSelectedRecord()">{{lang().REACTIVATE}}</button>
                 <button id='itemMasterButton21' class="btn" title="{{lang().AUDIT_TRAIL}}" (click)="showAuditTrails()"
                     [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" >
@@ -459,7 +459,7 @@
             <div class="modal-body">
                 <div class="row">
                     <p class="text-center">{{lang().YOU_ARE_CHANGING_TC_REQUIREMENTS_FOR_THIS_PART}}
-                        : {{domain.currentSelectedRecord?.partNumber}}</p>
+                        : {{domain.currentSelectedRecord()?.partNumber}}</p>
                     <p class="text-center">{{lang().PRESS_OK_TO_UPDATE_SN_TC_BOM_TO_MATCH_TC_CHANGES}}</p>
                     <p class="text-center font-weight-bold"
                        style="color:red">{{lang().LOCKED_BOM_REC_WILL_NOT_BE_UPDATED}}</p>
