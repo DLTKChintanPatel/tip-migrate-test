@@ -2510,6 +2510,11 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 "APPROVED");
 
+        logger.debug("applyPriorReleasedManufacturingPlan - Current Plan: {} Rev: {}, Prior Plan: {} Rev: {}",
+                currentPlan.getPlanNumber(), currentPlan.getPlanRevision(),
+                priorPlan != null ? priorPlan.getPlanNumber() : "null",
+                priorPlan != null ? priorPlan.getPlanRevision() : "null");
+
         if(priorPlan != null) {
             List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(request.getWorkOrders(), "A", businessUnitList);
             
@@ -2539,24 +2544,43 @@ public class ManufacturingPlanService {
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
-                    
+
                     //WR-2019-MFG-PLAN-0022.32
                     //TODO: Need to get confirmation from badri for From Host
                     workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                     workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
                     //TODO:From Host
-                    
+
                     workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
-                    workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
-                    workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
+                    workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+                    workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                     workOrder.setPlanNumber(priorPlan.getPlanNumber());
                     workOrder.setPlanRevision(priorPlan.getPlanRevision());
-                    
+
+                    logger.debug("applyPriorReleasedManufacturingPlan - WO: {} - Setting PlanNumber: {} PlanRevision: {}, Current RouteRev: {}",
+                            workOrder.getWorkOrder(), workOrder.getPlanNumber(), workOrder.getPlanRevision(), workOrder.getRouteRev());
+
+                    // Increment route revision to avoid duplicate key errors when inserting new operation steps
+                    // This follows the pattern at line 3068 in this same file for applying plans to work orders
+                    // The old operation steps remain with the old ROUTE_REV for audit history
+                    // New operation steps get the new ROUTE_REV with higher STEP_SN values
+                    // Queries using MAX(STEP_SN) grouped by GROUP_ID will automatically fetch the latest steps
+                    if(workOrder.getRouteRev() == null) {
+                        workOrder.setRouteRev(0L);
+                    }
+                    workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                    workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+
                     objectsToSaveOrUpdate.add(workOrder);
-                    
+
+                    // Create audit record for work order revision history
+                    GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+                    copyProperties(workOrder, gWorkOrdersAudit);
+                    objectsToSaveOrUpdate.add(gWorkOrdersAudit);
+
                     for(GRouteOperationSteps operationStep : priorRouteSteps) {
                         GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(operationStep, workOrderOperationSteps);
@@ -4369,12 +4393,28 @@ public class ManufacturingPlanService {
                     workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
-                    workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
-                    workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
+                    workOrder.setWhoModifiedRouting(userInfo.getLoginId());
+                    workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
                     workOrder.setPlanNumber(priorPlan.getPlanNumber());
                     workOrder.setPlanRevision(priorPlan.getPlanRevision());
 
+                    // Increment route revision to avoid duplicate key errors when inserting new operation steps
+                    // This follows the pattern at line 3068 in this same file for applying plans to work orders
+                    // The old operation steps remain with the old ROUTE_REV for audit history
+                    // New operation steps get the new ROUTE_REV with higher STEP_SN values
+                    // Queries using MAX(STEP_SN) grouped by GROUP_ID will automatically fetch the latest steps
+                    if(workOrder.getRouteRev() == null) {
+                        workOrder.setRouteRev(0L);
+                    }
+                    workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                    workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
+
                     objectsToSaveOrUpdate.add(workOrder);
+
+                    // Create audit record for work order revision history
+                    GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+                    copyProperties(workOrder, gWorkOrdersAudit);
+                    objectsToSaveOrUpdate.add(gWorkOrdersAudit);
 
                     for(GRouteOperationSteps operationStep : priorRouteSteps) {
                         GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();
