@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 	selector: 'commodity-code',
     templateUrl: './commodityCode.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         FormsModule,
         GenericCodeMaintenanceComponent,
@@ -31,7 +32,7 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild<GenericCodeMaintenanceHeaderButtonRowComponent>(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(commodityCodeService: CommodityCodeService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -87,7 +88,7 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
                     this.messageDialogBoxService.show(warningMessageParent, MESSAGE_DIALOG_BOX.OK);
 
                 } else {
-                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent().removeFromGrid();
                 }
             } );
        
