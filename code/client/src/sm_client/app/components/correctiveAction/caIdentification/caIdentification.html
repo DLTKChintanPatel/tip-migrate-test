@@ -289,7 +289,7 @@
         {{options.data.modLinkSn > 0 ? options.data.modLinkSn : null}}
         <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0 0.5px 0 0.5px; margin-right: 5px;"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
+        <i *ngIf="options.data.modLinkSn && caRecord?.casn && options.data.caLinkedDocumentsPk > 0" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -301,7 +301,7 @@
         </dx-text-box>
         <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0  0.5px 0 0.5px; margin-right: 5px;"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
+        <i *ngIf="options.data.modLinkSn && caRecord?.casn && options.data.caLinkedDocumentsPk > 0" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>

@@ -6,6 +6,7 @@ export const cmIdentificationState: Ng2StateDeclaration = {
   url: "/cmidentification",
   component: CmIdentificationComponent,
   params: {
-    "cmsn": null
+    "cmsn": null,
+    "stateToReturn": null
   }
 };
