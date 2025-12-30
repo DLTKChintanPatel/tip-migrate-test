@@ -384,7 +384,7 @@ export default class AppComponent extends BaseComponentController implements OnI
           ).subscribe((event: NavigationEnd) => {
               console.log('toState ' + event.urlAfterRedirects);
               // Need to extract state info from NavigationService or ActivatedRoute
-              const currentStateInfo = this.tipSharedService.stateInfoService.getCurrentState();
+              const currentStateInfo = this.navigationService.getCurrentState();
               const previousStateInfo = this.tipSharedService.stateInfoService.getPreviousState();
 
               this.checkMotd(currentStateInfo, previousStateInfo);
@@ -6535,7 +6535,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         modList = this.updateMotdStockRoomList(modList);
 
         // extract list of going to state
-        if (toState.name == "/app/dashboard" || fromState.name == "/app/transfer") {
+        if (toState.name == "/app/dashboard" || fromState == "/app/transfer") {
             if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
                 modList = modList.filter(row => row.readEveryLogin === "T");
                 this.openedModules.push("DASH");
