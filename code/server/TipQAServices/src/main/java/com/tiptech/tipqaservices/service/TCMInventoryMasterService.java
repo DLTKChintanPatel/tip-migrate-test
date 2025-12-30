@@ -730,11 +730,17 @@ public class TCMInventoryMasterService {
     private void calculateRemainingContainerQtyForExistingInventory(TCMInventorySaveOrUpdateRequestDTO req,
                                                                     TcmInventory inventory) {
         TcmInventory reqInventory = req.getInventory();
-        // Remaining Container Quantity update
         List<TcmTransaction> tcmTransactionOutList =
                 temperatureControlledMaterialDAO.getTcmOutTransactionListByInventoryNumber(reqInventory.getInventoryItemNumber(),
                         Arrays.asList(reqInventory.getBusinessUnit()));
-        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) && (isNullorEmpty(inventory.getReasonForAdjustment()) && isNullorEmpty(req.getReasonForAdjustmentText()))) {
+
+        boolean initialContainerQtyChanged = !isNull(inventory.getInitialContainerQty()) &&
+                                             !isNull(reqInventory.getInitialContainerQty()) &&
+                                             inventory.getInitialContainerQty().compareTo(reqInventory.getInitialContainerQty()) != 0;
+
+        if ((isNull(tcmTransactionOutList) || tcmTransactionOutList.size() == 0) &&
+            (isNullorEmpty(inventory.getReasonForAdjustment()) && isNullorEmpty(req.getReasonForAdjustmentText())) &&
+            initialContainerQtyChanged) {
             inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
         } else {
             inventory.setRemainingContainerQty(reqInventory.getRemainingContainerQty());

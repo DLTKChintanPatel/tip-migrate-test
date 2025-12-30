@@ -1,16 +1,13 @@
-import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, Input, input, output, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import * as lodash from 'lodash';
+import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',
@@ -19,31 +16,19 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
     imports: [
         CommonModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
+export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	@Input() lang: Map<string, string>;
-	@Input() record: any;
-	@Input() subscribeEvents: boolean = true;
+	record = input<any>(); // TODO: Remove - no usage
+	subscribeEvents = input<boolean>(true);
 
-    @Output() onSave = new EventEmitter();
-    @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
-    
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRecord: any;
-    readOnly: boolean;
+    onSave = output<void>();
+    recordChange = output<any>();
 
-    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("genericCodeMaintenanceFormView", angularDataService, navigationService, tipSharedService, router);
-
-        this.angularDataService = angularDataService;
-
-        this.navigationService = navigationService;
-        this.messageDialogBoxService = messageDialogBoxService;
-
     }
 
     ngOnInit(): void {
@@ -55,8 +40,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
             this.changeRecordTo(this.domain.getCurrentSelectedRecord());
         }
 
-        if(this.subscribeEvents) {
-            
+        if(this.subscribeEvents()) {
             this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
                 this.changeRecordTo(this.domain.getCurrentSelectedRecord());
             });
@@ -80,7 +64,7 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     }
 
     changeRecordTo(record) {
-        this.record = record ? lodash.cloneDeep(record) : {};
+        this.record = record ? structuredClone(record) : {};
         this.recordChange.emit(this.record);
     }
 

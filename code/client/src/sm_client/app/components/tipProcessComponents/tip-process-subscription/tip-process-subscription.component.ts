@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from "@angular/core";
+import { Component, Input, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -41,7 +41,7 @@ export type SubscriptionParentInfo = {
     ]
 })
 export class TipProcessSubscriptionComponent implements OnInit {
-    @Input() vari: any;
+    lang = input<any>();
     @Input() headerTitle: string;
     @Input() gridContainer: string;
     @Input() gridGenericName: string;
@@ -234,7 +234,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
     getSubscriptionGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.getSubscriptionGridColumns( this.vari[0], this.subscriptionIdentifiers );
+        gridConfig.columns = this.getSubscriptionGridColumns( this.lang(), this.subscriptionIdentifiers );
         if(this.dataSource) {
             gridConfig.columns = this.dataSource.processColumns(gridConfig.columns);
         }
@@ -628,12 +628,12 @@ export class TipProcessSubscriptionComponent implements OnInit {
     }
 
     showMessageBox(message, option) {
-        this.messageDialogBoxService.show(getVariMessage(this.vari, message), option);
+        this.messageDialogBoxService.show(getVariMessage(this.lang(), message), option);
     }
 
     subscriptionClickOk() {
         if (this.modified) {
-            this.messageDialogBoxService.show(getVariMessage(this.vari, "SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(getVariMessage(this.lang(), "SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             hideModal('#processSubscriptionModal')
         }

@@ -158,7 +158,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
     getPartGroupToCommonCritGridConfig() {
         const self = this;
         let gridConfig =  GridComponent.getGridDefaultConfig<RiPgrpToComCritDTO>(this.riPartGroupToCommonCritListGridContainer)
-        gridConfig['columns'] = this.riPartGroupToCommonCritService.getPartGroupToCommonCritListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.riPartGroupToCommonCritService.getPartGroupToCommonCritListGridColumns(this.lang());
         gridConfig['paging'] = {
             "pageSize": 10
         };
@@ -228,7 +228,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                     // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
                     if (currentCritCodes.includes(args.value)) {
-                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                         this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         e.row.data.critCode = args.value;
@@ -373,7 +373,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -463,7 +463,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let value = e.component.option('value').toUpperCase();
         const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
         if (currentCritCodes.includes(value)) {
-            this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
             this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (options.data.critCode != value && (options.data.critCode != null && value != "")) {

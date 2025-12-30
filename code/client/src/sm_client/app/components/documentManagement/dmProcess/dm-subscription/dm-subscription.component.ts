@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from "@angular/core";
+import { Component, input, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -21,7 +21,7 @@ export class DmSubscriptionComponent {
     dmSubscriptionGridContainer: string;
     dmSubscriptionGridGenericName: string;
     userData: any;
-    @Input() vari: any;
+    lang = input<any>();
     parentInfo: DmSubscriptionParentInfo;
     dmProcessSubscriptionDataSource: DmSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;

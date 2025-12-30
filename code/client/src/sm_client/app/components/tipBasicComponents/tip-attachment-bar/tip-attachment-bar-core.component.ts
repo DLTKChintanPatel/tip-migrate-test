@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild , input} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
@@ -74,7 +74,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   @Input() requirePagesForPdfFiles?: TipAttachmentSettings["requirePagesForPdfFiles"];
   @Input() reuseAttachGrp?: TipAttachmentSettings["reuseAttachGrp"];
   @Input() useDmTemplate?: TipAttachmentSettings["useDmTemplate"];
-  @Input() vari: any;
+  lang = input<any>();
   @Input() validateAttachmentDimension?: TipAttachmentSettings["validateAttachmentDimension"];
   @Input() viewingDoc?: TipAttachmentSettings["viewingDoc"];
 
@@ -264,19 +264,19 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   doesApplicationSupportSecureFileSystem() {
     return (window as any).showDirectoryPicker
-      && (this.vari && this.vari[0] && this.vari[0].ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
+      && (this.lang()?.ACTIVATE_SECURED_FILE_SYSTEM_ACCESS == 'TRUE');
   }
 
   async downloadAttachment(attachment: ExtendedTipAttachment) {
     let att = lodash.cloneDeep(attachment);
     this.maintenanceComponent.closeMaintenanceMenu();
     if (attachment.storeDoc != 'T' && attachment.storeFile != 'T' && !attachment.dmsn) {
-      this.tipAttachmentBarService.redirectToUrl(attachment, this.vari)
-    } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, this.vari)) {
+      this.tipAttachmentBarService.redirectToUrl(attachment, this.lang())
+    } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, this.lang())) {
       if (attachment.storeDoc == 'T' && attachment.storeFile == 'T') {
         att.dmsn = 0; // setting dmsn to 0 so that attachment is downloaded from the CRIT_ATTACH table instead of the DM_REPOSITORY
         if (!this.settings.isViewOnly) {
-          await this.tipAttachmentBarService.warmDmTemplate(this.vari);
+          await this.tipAttachmentBarService.warmDmTemplate(this.lang());
         }
       }
       if (attachment.page || this.moduleTypeUsesLegacy() || !this.doesApplicationSupportSecureFileSystem()) {

@@ -147,7 +147,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
                     } else if (data.isLocked && this.domain.currentRecordLockedByOther) {
                         // this.setScreenViewOnly(true);
                         if (data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                             this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.unlockCm(this.cmRecord.cmsn);
                             });
@@ -495,7 +495,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
 
     getApprovalsGridConfig(): TipGridConfig<CmAppr> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmApprovalsGridContainer);
-        gridConfig.columns = this.cmApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.cmApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
             "mode": 'multiple'

@@ -41,13 +41,10 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
@@ -56,38 +53,33 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 	templateUrl: './documentViewerQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormComponent,
-    TipDateFieldComponent,
-    FormsModule,
-    CommonModule,
-    TipDateFieldModule,
-    DxCheckBoxModule,
-    GridComponent,
-    PartNumberFindFormComponent,
-    CustomerFindFormComponent,
-    SupplierFindFormComponent,
-    ProjectFindFormComponent,
-    ContractFindFormComponent,
-    ProgramFindFormComponent,
-    LocationFindFormComponent,
-    DepartmentFindFormComponent,
-    FactoryFindFormComponent,
-    DmTypeFindFormComponent,
-    DmCategoryFindFormComponent,
-    KeywordFindFormComponent,
-    LanguageOptionsComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    GenericCodeMaintenanceQueryComponent,
-    CapitalizeDirective,
-    ValidateNumber
-  ],
-
-  })
+        LoginIdFindFormComponent,
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        ProgramFindFormComponent,
+        LocationFindFormComponent,
+        DepartmentFindFormComponent,
+        FactoryFindFormComponent,
+        DmTypeFindFormComponent,
+        DmCategoryFindFormComponent,
+        KeywordFindFormComponent,
+        GenericCodeMaintenanceQueryComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -162,7 +154,6 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
 
     }
@@ -535,7 +526,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     getBusinessUnitGridConfig(): TipGridConfig<BusinessUnitDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmViewerBusinessUnitListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.documentViewerQueryService.getBusinessUnitListGridColumns(this.vari[0]);
+        gridConfig.columns = this.documentViewerQueryService.getBusinessUnitListGridColumns(this.lang());
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
             "mode": "multiple"

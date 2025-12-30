@@ -9,7 +9,6 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
@@ -58,7 +57,6 @@ import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotReque
 import { SiCreateResponseDTO } from '../../common/dataservice/dto/siCreateResponseDTO.model';
 import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 @Component({
     selector: 'receiving-inspection',
@@ -81,8 +79,6 @@ import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip
         SupplierFindFormComponent,
         ManufacturerFindFormComponent,
         PartFamilyFindFormComponent,
-        DataSegmentFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent,
         TipEmailReportComponent,
         RIInitiation,
         RISerialNumber,
@@ -337,7 +333,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     areNavigationButtonsHidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/receivinginspection/receivinginspectionlist';
     }
 
     navigationClicked(data: TipNavigationEvent): void {
@@ -517,13 +513,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
         return new Promise((resolve, reject) => {
             if (qtySnError) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
             // } else if (invalidRows.length > 0) {
             //     self.invalidInventories = invalidRows;
             //     self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
             //     angular.element('#riinvalidinventories').modal('show');
             } else if (lessInventoryWarning) {
-                self.tipSharedService.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                self.tipSharedService.messageDialogBoxService.show(this.lang().SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve(groupedInventories);
@@ -1020,7 +1016,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         this.navigate(['/app/receivinginspection/receivinginspectioncriteria']);
                     }
                 } else {
-                    this.warningMessage = this.vari[0].NO_CRIT_FOUND;
+                    this.warningMessage = this.lang().NO_CRIT_FOUND;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                     if(res.OK){
                         this.warningClickOk();
@@ -1104,10 +1100,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             }
         }
         if (fromHost) {
-            this.warningMessage = this.vari[0].FROM_HOST_WARNING;
+            this.warningMessage = this.lang().FROM_HOST_WARNING;
             this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipShardService.messageDialogBoxService.show(this.lang().PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.saveKeyDataToDb();
                         hideModal(this.modifyKeyDataModal.nativeElement);
                     });
@@ -1116,7 +1112,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 }
             });
         } else {
-            this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipShardService.messageDialogBoxService.show(this.lang().PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.saveKeyDataToDb();
                 hideModal(this.modifyKeyDataModal.nativeElement);
             });
@@ -1126,7 +1122,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     getKeyDataGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
         let self = this;
-        gridConfig.columns = this.receivingInspectionService.getModifyKeyDataColumns(this.vari[0]);
+        gridConfig.columns = this.receivingInspectionService.getModifyKeyDataColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1425,7 +1421,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     getPurchasingDetailGridConfig() {
         let gridConfig =GridComponent.getGridDefaultConfig(this.RIPurchasingDetailsGridContainer);
-        gridConfig.columns = this.receivingInspectionService.getPurchasingDetailsColumns(this.vari[0]);
+        gridConfig.columns = this.receivingInspectionService.getPurchasingDetailsColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.onContentReady = (e) => {
             let dataGrid = e.component.instance();
@@ -1551,7 +1547,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
                     this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).subscribe(data => {
                         if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            rej(this.lang()[data.message] ? this.lang()[data.message] : data.message);
                         } else {
                             res(data.memoHtml);
                         }

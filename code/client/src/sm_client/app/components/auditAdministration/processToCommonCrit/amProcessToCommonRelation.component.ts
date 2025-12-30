@@ -13,7 +13,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
-	selector: 'process-to-common-relation',
+	selector: 'am-process-to-common-relation',
     templateUrl: './amProcessToCommonRelation.html',
     standalone: true,
     imports: [
@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     processToCommonRelationService: AmProcessToCommonRelationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.processToCommonRelationService = processToCommonRelationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

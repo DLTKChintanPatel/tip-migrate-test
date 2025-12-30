@@ -125,7 +125,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === 'USE_AM_TYPE_HISTORY') {
-                            this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
+                            this.warningYesNoMessage = this.lang().USE_AM_TYPE_HISTORY;
                             this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.softWarningMessageClickYes();
@@ -134,7 +134,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                                 }
                             })
                         } else {
-                            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         if (this.domain.newRecord) {
@@ -175,7 +175,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     openDeleteConfirmModal() {
         if ( !this.domain.newRecord && this.domain.currentSelectedRecord ) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.softWarningMessageClickYes();
@@ -188,10 +188,10 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     softWarningMessageClickYes() {
         switch (this.warningYesNoMessage) {
-            case this.vari[0].DELETE_RECORD_CONFIRM:
+            case this.lang().DELETE_RECORD_CONFIRM:
                 this.deleteAmTypeRecord();
                 break;
-            case this.vari[0].USE_AM_TYPE_HISTORY:
+            case this.lang().USE_AM_TYPE_HISTORY:
                 this.updateSaveAmTypeRecord("true");
                 break;
         }
@@ -199,7 +199,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     softWarningMessageClickNo() {
         switch ( this.warningYesNoMessage ) {
-            case this.vari[0].USE_AM_TYPE_HISTORY:
+            case this.lang().USE_AM_TYPE_HISTORY:
                 this.updateSaveAmTypeRecord("false");
                 break;
             default:
@@ -220,7 +220,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             .updateSaveAmTypeRecord(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.amTypeGridData.splice(this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord), 1);
                     this.domain.amTypeGridResults.splice(this.domain.amTypeGridResults.indexOf(this.domain.currentSelectedRecord), 1);
@@ -336,41 +336,6 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.loadAuditTypeListGridData().then(() => {
             this.domain.dispatchEvent("AM_SHOW_HISTORY_CHANGED");
         });
-    }
-
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                const goingToState = transitionInfo.goingToState; 
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
-                    (!goingToState.startsWith('/app/amtype') || goingToState === '/app/amtype/amtypelist');
-                if ( shouldPreventStateChange ) {
-                    if (!this.domain.saveDataWarningModalActive) {
-                        this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
-                    }
-                    doLogout = false;
-                }
-                break;
-            }
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");  
-                break;
-            case "tip:logout":
-                // TODO: Fix hlog usage - $log.info("unloadHandler");
-                super.cleanup(eventType);     
-                doLogout = false;
-                break;
-        }
-        return doLogout;
     }
 
     disablePrevRecord() {

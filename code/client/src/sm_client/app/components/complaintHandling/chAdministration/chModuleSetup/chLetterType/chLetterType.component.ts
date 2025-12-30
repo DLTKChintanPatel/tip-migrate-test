@@ -28,8 +28,6 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(chLetterTypeService: ChLetterTypeService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("chLetterType", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
@@ -39,8 +37,6 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.domain.screenReadOnly = true;
         if (this.userData.menuAccessMap["CHfrmChStandardLetter506"].accessType == 'E') {
             this.domain.screenReadOnly = false;
@@ -193,12 +189,15 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     }
 
     createNewChLetterType() {
-        this.navToTab('general');
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.modifiedIntroductionText = "";
-        this.domain.modifiedClosingText = "";
-        this.domain.modifiedRecord = this.defaultValues();
+        this.navToTab('general').then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.modifiedIntroductionText = "";
+                this.domain.modifiedClosingText = "";
+                this.domain.modifiedRecord = this.defaultValues();
+            }
+        });
     }
 
     defaultValues() {
@@ -211,7 +210,7 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
@@ -259,27 +258,6 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }
         this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
-    }
-
-    cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                // if(!transitionInfo.goingToState.includes('app.chlettertype')) this.domain.clear();
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
     }
 }
 

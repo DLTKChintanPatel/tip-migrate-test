@@ -45,7 +45,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     commodityCodeLoginIdRelationListData = signal<CommCodeLoginIdRelationDTO[]>([]);;
     originalLoginIdRelationData = signal<CommCodeLoginIdRelationDTO[]>([]);
     newRelation = signal<boolean>(false);
@@ -57,7 +56,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     gridListGenericName: string;
     gridListHelper: GridHelper;
     gridListConfig: TipGridConfig<CommCodeLoginIdRelationDTO>;
-    currentSelectedRecord = signal<GCommCode>({});  
+    currentSelectedRecord = signal<GCommCode>({});
 
     screenIsViewOnly = computed(() => {
             const record = this.currentSelectedRecord();
@@ -67,7 +66,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                    (record.businessUnit != null && record.businessUnit != this.userData.businessUnit) ||
                    this.userData.menuAccessMap.MDfrmCommodity953.accessType == "V";
         });
-    
+
     dataGrid = viewChild<GridComponent>(GridComponent);
     codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
     loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
@@ -123,7 +122,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
 
     commodityCodeLoginIdRelationSetGridConfig ( ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.commodityCodeLoginIdRelationService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.commodityCodeLoginIdRelationService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -148,7 +147,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                 e.component.selectRowsByIndexes( [0] );
             }
         };
-       
+
         gridConfig.onEditingStart = (e) => {
             let index = this.commodityCodeLoginIdRelationListData().indexOf(e.data);
             console.log(`relationDataEdit: ${JSON.stringify(this.relationDataEdit())} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(this.selectedRelationKey())} e.key != selectedRelationKey: ${JSON.stringify(e.key != this.selectedRelationKey())}`);
@@ -180,7 +179,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                 this.selectedRelationKey.set(key);
             }
         };
-       
+
         return gridConfig;
     }
 
@@ -219,7 +218,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                 };
                 this.commodityCodeLoginIdRelationService.getLoginIdList(params).subscribe(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.showOkWarning(warningMessage);
                     } else {
                         let found = false;
@@ -234,7 +233,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                                 if (count === 1) {
                                     this.saveData();
                                 } else if (count > 1) {
-                                    let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_RELATION;
+                                    let warningMessage = this.lang().DUPLICATE_LOGIN_ID_RELATION;
                                     this.showOkWarning(warningMessage).then(() => {
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey());
                                         dataGrid.editCell(rowIndex, "loginId");
@@ -245,7 +244,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                             }
                         }
                         if (!found) {
-                            this.warningMessage = this.vari[0].INVALID_LOGINID;
+                            this.warningMessage = this.lang().INVALID_LOGINID;
                             this.showOkWarning(this.warningMessage).then(() => {
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey());
                                 dataGrid.editCell(rowIndex, "loginId");
@@ -253,7 +252,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                         }
                     }
                 });
-               
+
             });
         }
     }
@@ -273,7 +272,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                 };
                 this.commodityCodeLoginIdRelationService.saveUpdateCommodityCodeLoginIdRelation(params).subscribe(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.showOkWarning(warningMessage);
                     } else {
                         for (let field of Object.getOwnPropertyNames(data.relation)) {
@@ -290,7 +289,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     }
 
     triggerDelete() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -310,7 +309,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
             };
             this.commodityCodeLoginIdRelationService.saveUpdateCommodityCodeLoginIdRelation(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.showOkWarning(warningMessage);
                 } else {
                     this.setRelationDataEdit(false);
@@ -393,7 +392,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdit() && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -46,20 +46,18 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
+    selector: 'ca-list',
     templateUrl: './caList.html',
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
         TipPivotGridComponent,
         QueryBuilderComponent,
         GridComponent,
         TipConditionFormatComponent,
         MassReassCommForNcCaComponent
-    ],
-    selector: 'ca-list',
-
+    ]
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
@@ -152,13 +150,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             this.caListConfigGenericName, this.caListGrid.getGridInstance());
 
         this.domain.pwadminLoaded.then(() => {
-            if (this.vari) {
-                this.caListGridConfig = this.getListGridConfig(this.vari);
-            } else {
+            if (isObjectNullOrEmpty(this.lang())) {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.vari = this.angularDataService.returnLanguage();
-                    this.caListGridConfig = this.getListGridConfig(this.vari);
+                    this.caListGridConfig = this.getListGridConfig();
                 });
+            } else {
+                this.caListGridConfig = this.getListGridConfig();
             }
         });
 
@@ -196,7 +193,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 this.domain.userHasEditAccess = true;
             }
         } else {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_CA_NEW;
             this.navigate(['error'], { "data": this.warningMessage });
         }
     }
@@ -224,10 +221,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         });
     }
 
-    getListGridConfig(vari) {
+    getListGridConfig() {
         let self = this;
         let gridConfig = this.caListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.caListService.getListGridColumns(vari[0]);
+        gridConfig.columns = this.caListService.getListGridColumns(this.lang());
         gridConfig.export = {
             "enabled": this.domain.getCaPwadmin()?.alwProcessGridExport == 'T',
             "allowExportSelectedData": this.domain.getCaPwadmin()?.alwProcessGridExport == 'T'
@@ -235,7 +232,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
-            let detailedColumns = self.caListService.getDetailedPartListGridColumns(vari[0]);
+            let detailedColumns = self.caListService.getDetailedPartListGridColumns(this.lang());
             if (columns) {
                 for (let column of columns) {
                     for (let detailedColumn of detailedColumns) {
@@ -255,9 +252,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
 
         gridConfig.toolbar = this.caListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -344,9 +341,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     buildAdditionalGridColumns() {
         let dataGrid = this.caListGrid.getGridInstance();
-        let columns = this.caListService.getListGridColumns(this.vari[0]);
+        let columns = this.caListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid,
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid,
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;

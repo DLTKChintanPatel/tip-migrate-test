@@ -31,7 +31,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -50,7 +49,6 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
         this.domain = rskVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -176,7 +174,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     runQuery() {
         let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.rskStatus.length <= 0) {
-            let warningMessage = this.vari[0].MUST_SELECT_STATUS;
+            let warningMessage = this.lang().MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }

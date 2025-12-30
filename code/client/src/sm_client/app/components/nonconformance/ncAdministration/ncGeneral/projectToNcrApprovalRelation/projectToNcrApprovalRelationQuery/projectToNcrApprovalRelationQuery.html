@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -12,20 +12,20 @@
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-12 has-feedback">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().PROJECT}}">{{lang().PROJECT}}</label>
                                     <input id='projectToNcrApprovalRelationQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.project" name="none" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '878369ae9272c67210b1e86327147f5d110bde15d6620bca0c73efdb25d9fb23:0')" >
+                                    (focus)="helpModalListener(lang().PROJECT, 'Project_Number', '878369ae9272c67210b1e86327147f5d110bde15d6620bca0c73efdb25d9fb23:0')" >
                                     <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().CONTRACT}}">{{lang().CONTRACT}}</label>
                                     <input id='projectToNcrApprovalRelationQuery2' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.contract" name="none" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '878369ae9272c67210b1e86327147f5d110bde15d6620bca0c73efdb25d9fb23:1')" >
+                                    (focus)="helpModalListener(lang().CONTRACT, 'Contract', '878369ae9272c67210b1e86327147f5d110bde15d6620bca0c73efdb25d9fb23:1')" >
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].PRIORITY_RATING}}">{{vari[0].PRIORITY_RATING}}</label>
+                                    <label class="wrap-lablel" attr.title="{{lang().PRIORITY_RATING}}">{{lang().PRIORITY_RATING}}</label>
                                     <input id='projectToNcrApprovalRelationQuery3' type="text" class="form-control" [(ngModel)]="domain.queryData.priorityRating" name="none" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', '878369ae9272c67210b1e86327147f5d110bde15d6620bca0c73efdb25d9fb23:2')" >
+                                    (focus)="helpModalListener(lang().PRIORITY_RATING, 'Priority_Rating', '878369ae9272c67210b1e86327147f5d110bde15d6620bca0c73efdb25d9fb23:2')" >
                                 </div>
                             </div>
                         </div>
@@ -39,4 +39,4 @@
     
 </tip-code-maintenance-query>
 
-<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-project-find-form [lang]="lang()" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>

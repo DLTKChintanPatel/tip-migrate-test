@@ -87,12 +87,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
         this.isSerialized = this.siRecordData?.isSerialized; //view is not shown if isSerialized is false.
 
-        if (!this.vari) {
-			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-            });
-        }
-
         if(this.stateParams.ncNumber != null && this.stateParams.ncsn != null) {
             this.getNcRecord(this.stateParams.ncNumber, this.stateParams.ncsn);
         }
@@ -155,7 +149,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     getGridConfiguration(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sourceNcGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.lang());
         gridConfig['editing'] = {
             "mode": 'row',
             "allowUpdating": this.sourceNcgridCanEdit,
@@ -204,7 +198,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.navigate(['error'], { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList.filter( (obj) => {
-                        if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.testinspect')) {
+                        if (this.tipSharedService.stateInfoService.getPreviousState().includes('/app/testinspect')) {
                             if (obj.appliesToSn == 'T') {
                                 return obj;
                             }
@@ -219,7 +213,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     getNcTypeListGridConfigs(): TipGridConfig<NcTypeExtDTO> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getNcTypeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getNcTypeListGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = {
@@ -412,10 +406,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 let valType: string = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                      this.validData = false;
-                    str =  this.vari[0].ENTER_VALID_VARIABLE;
+                    str =  this.lang().ENTER_VALID_VARIABLE;
                     errorMsg += ( str.replace( "%1%", key ) + '\n' );
                 } else {
-                    str =  this.vari[0].YES_NO_VARIABLE;
+                    str =  this.lang().YES_NO_VARIABLE;
                     str = str.replace("%1%", key);
                     let pair = [ key, str ];
                      this.domain.savedDataWarningMsgs.push( pair );
@@ -463,10 +457,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     softWarningMessageClickYes(): void {
         switch ( this.warningYesNoMessage ) {
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 // this.saveDataToDb(); //! TODO Migration No function definition Need to test
                 break;
-            case this.vari[0].DELETE_RECORD_CONFIRM:
+            case this.lang().DELETE_RECORD_CONFIRM:
                 // this.deleteDataFromDb(); //! TODO Migration No function definition Need to test
                 break;
             default:
@@ -488,7 +482,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     softWarningMessageClickNo(): void {
         switch ( this.warningMessage ) {
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
                 this.doFocus('#' + this.domain.focusId);

@@ -1,0 +1,41 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .module-setup {
+        margin: 0px 15px;
+    }
+    .module-setup fieldset {
+        padding: 15px;
+    }
+</style>
+<div class="modal" id="masterDataModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{ lang().MASTER_DATA_SETUP }}</h5>
+            </div>
+            <div class="modal-body module-setup" *ngIf='accessControl'>
+                <div class="row equal-margin">
+                    <dx-check-box id='alwManageHostRoutings'
+                        [(value)]='accessControl.alwManageHostRouting'
+                        [disabled]="viewOnlyUser"
+                    ></dx-check-box>
+                    <label for="alwManageHostRoutings">{{ lang().ALLOW_USER_TO_MANAGE_HOST_ROUTINGS }}</label>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" class="btn btn-primary"
+                            (click)="performUpdate()"
+                            [disabled]="viewOnlyUser"
+                            attr.title="{{lang().OK}}"
+                        >{{ lang().OK }}</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button id='masterDataModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{lang().CANCEL}}">{{lang().CANCEL }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

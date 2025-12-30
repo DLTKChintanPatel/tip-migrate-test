@@ -1,10 +1,9 @@
-import {AfterViewInit, Component, EventEmitter, Inject, Input, Output, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Output, ViewChild } from "@angular/core";
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -17,7 +16,6 @@ import {FindFormLoginIdRequestDTO} from "src/sm_client/app/common/dataservice/dt
 import BaseComponentController from "../../../baseComponent.controller";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 import { firstValueFrom } from 'rxjs';
 import CustomStore from 'devextreme/data/custom_store';
 import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
@@ -32,13 +30,10 @@ import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow
         FormsModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormTextAttachmentComponent,
         TipInfoDrilldownComponent
     ]
 })
-
 export class LoginIdFindFormComponent extends BaseComponentController implements AfterViewInit {
-	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter();
     multiSelect: boolean = false;
@@ -100,55 +95,55 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
             {
                 "alignment":    'center',
                 "dataField":    'loginId',
-                "caption":      this.lang.LOGIN_ID,
+                "caption":      this.lang()?.LOGIN_ID,
                 "cellTemplate": "loginIdViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   this.lang.FIRST_NAME
+                "caption":   this.lang()?.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   this.lang.LAST_NAME
+                "caption":   this.lang()?.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspStamp',
-                "caption":   this.lang.INSPECTION_STAMP
+                "caption":   this.lang()?.INSPECTION_STAMP
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   this.lang.PHONE_NUMBER
+                "caption":   this.lang()?.PHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   this.lang.PHONE_EXTENSION
+                "caption":   this.lang()?.PHONE_EXTENSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   this.lang.EMAIL_ADDRESS
+                "caption":   this.lang()?.EMAIL_ADDRESS
             },
             {
                 "alignment":    'center',
                 "dataField":    'partBuyer',
-                "caption":      this.lang.BUYER,
+                "caption":      this.lang()?.BUYER,
                 "cellTemplate": "partBuyerViewTemplate"
             },
             {
                 "alignment":    'center',
                 "dataField":    'partPlanner',
-                "caption":      this.lang.PLANNER,
+                "caption":      this.lang()?.PLANNER,
                 "cellTemplate": "partPlannerViewTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   this.lang.DEPARTMENT_NUMBER
+                "caption":   this.lang()?.DEPARTMENT_NUMBER
             }
     ];
 
@@ -224,19 +219,19 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     drilldownLoginId(value) {
-        this.infoDrilldown.viewInfoDrilldown(value, this.lang.LOGIN_ID, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang()?.LOGIN_ID, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownBuyer(value) {
-        this.infoDrilldown.viewInfoDrilldown(value, this.lang.BUYER, new Enums().INFO_DRILLDOWN_TYPE.BUYER);
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang()?.BUYER, new Enums().INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner(value) {
-        this.infoDrilldown.viewInfoDrilldown(value, this.lang.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang()?.PLANNER, new Enums().INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     drilldownSupervisor() {
-        this.infoDrilldown.viewInfoDrilldown(this.findFormData.supervisor, this.lang.SUPERVISOR, new Enums().INFO_DRILLDOWN_TYPE.SUPERVISOR);
+        this.infoDrilldown.viewInfoDrilldown(this.findFormData.supervisor, this.lang()?.SUPERVISOR, new Enums().INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
     getCustomStoreForLoginIdQuery(params: FindFormLoginIdRequestDTO): CustomStore {
@@ -247,7 +242,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     performLoginIdQuery(params: FindFormLoginIdRequestDTO) {
 		return firstValueFrom(this.angularDataService.getLoginIdListWithPagination(params)).then((data) => {
 			if (data.message) {
-				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
 			}
 

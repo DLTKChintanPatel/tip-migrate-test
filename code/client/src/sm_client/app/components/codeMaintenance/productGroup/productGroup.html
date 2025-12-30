@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].PRODUCT_GROUP}}</h4>
+            <h4>{{ lang().PRODUCT_GROUP}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -14,7 +14,7 @@
                 <button id='productGroupButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!isRecordInactive()"   (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='productGroupButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()"   (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='productGroupButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!isRecordInactive()"  (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button id='productGroupButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()"   (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }}</button>                  
+                <button id='productGroupButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="isRecordInactive()"   (click)="reactivateSegment()"> {{ lang().REACTIVATE }}</button>                  
             </div>
         </div>
     </div>
@@ -24,17 +24,17 @@
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/productgroup/productgroupquery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/productgroup/productgrouplist']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7"  class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/productgroup/productgroupformview']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].PRODUCT_GROUP}}
+                    {{lang().PRODUCT_GROUP}}
                 </a>
             </li>
         </ul>
@@ -51,8 +51,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='productGroupButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='productGroupButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
+                <button id='productGroupButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='productGroupButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{lang().YES}}</button>
             </div>
         </div>
     </div>

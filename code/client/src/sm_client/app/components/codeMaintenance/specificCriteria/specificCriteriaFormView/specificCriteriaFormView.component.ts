@@ -77,7 +77,6 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     domain: SpecificCriteriaDomain;
     navigationService: NavigationService;
-    vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -398,7 +397,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (rows.selectedRows && rows.selectedRows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === rows.selectedRows[0].toolNum;}).length > 0) {
-                    let warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                    let warningMessage = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
             }
@@ -419,7 +418,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (rows && rows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === rows[0].toolFamily;}).length > 0) {
-                    let warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                    let warningMessage = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
             }
@@ -572,7 +571,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         };
         return firstValueFrom(this.specificCriteriaFormViewService.getDescriptionListsData(params)).then( data =>{
             if ( (data as any).message ) {
-                let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
+                let warningMessage = this.lang()[(data as any).message] ? this.lang()[(data as any).message] : (data as any).message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else {
@@ -620,7 +619,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     methodChanged () {
         if ( this.domain.record.planCode == "1916" ) {
             if ( !this.domain.record.classification || !this.getFieldValue( "classification", this.domain.record.classification, "classification", this.classCodeList ) ) {
-                let warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                let warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -785,7 +784,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             };
             this.specificCriteriaFormViewService.getAqlSampleList( params ).subscribe( data =>{
                 if ( (data as any).message ) {
-                    let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
+                    let warningMessage = this.lang()[(data as any).message] ? this.lang()[(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let initAqlArrayList = [];
@@ -1139,7 +1138,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             };
             this.specificCriteriaFormViewService.getIpCriteriaHistory(params).subscribe(data =>{
                 if ((data as any).message) {
-                    let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
+                    let warningMessage = this.lang()[(data as any).message] ? this.lang()[(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     showModal('#criteriaAuditTrailModal');
@@ -1156,7 +1155,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     getSpecificCriteriaHistoryGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificCriteriaHistoryListGridContainer);
-        gridConfig.columns = this.specificCriteriaFormViewService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.specificCriteriaFormViewService.getListGridColumns( this.lang() );
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
@@ -1191,12 +1190,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     showInfoDrilldownFrom (spcCritSn: string) {
-        this.tipInfoDrilldownComponent.viewInfoDrilldown(spcCritSn, this.vari[0].SPC_CRITERIA_SN, INFO_DRILLDOWN_TYPE.SPCCRITERIA);
+        this.tipInfoDrilldownComponent.viewInfoDrilldown(spcCritSn, this.lang().SPC_CRITERIA_SN, INFO_DRILLDOWN_TYPE.SPCCRITERIA);
     }
 
     requiredToolsListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer);
-        gridConfig.columns = this.specificCriteriaFormViewService.getrequiredToolsGridColumns( this.vari[0] );
+        gridConfig.columns = this.specificCriteriaFormViewService.getrequiredToolsGridColumns( this.lang() );
         gridConfig.height = 300;
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1312,7 +1311,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 this.domain.segmentRecord = {};
                 this.customDataCalcGridData = [];
                 if ((data as any).message) {
-                    let warningMessage = this.vari[0][(data as any).message] ? this.vari[0][(data as any).message] : (data as any).message;
+                    let warningMessage = this.lang()[(data as any).message] ? this.lang()[(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -1366,7 +1365,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.specificCriteriaFormViewService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
+        gridConfig.columns = this.specificCriteriaFormViewService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.filterRow = {
@@ -1424,7 +1423,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             hideModal('#customDataCalcModal');
@@ -1465,7 +1464,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         let rowKeys = this.customDataGrid.getGridInstance().getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1500,12 +1499,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 for (; index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
-                        let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                        let warningMessage = this.lang().A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
-                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        let warningMessage = this.lang().PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
                             if (rowIndex != -1) {
@@ -1539,8 +1538,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     testConnection() {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let params: any = {
                 "deviceId":      this.domain.record.machineDataDeviceId ? this.domain.record.machineDataDeviceId : "",
                 "testName":      this.domain.record.machineDataTestName ? this.domain.record.machineDataTestName : "",
@@ -1549,12 +1548,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             };
             this.specificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if ((data as any).message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }, response => {
-                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
@@ -1603,7 +1602,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

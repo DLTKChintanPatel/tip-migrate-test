@@ -193,7 +193,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     getPreventiveMaintenanceGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.preventiveMaintenanceGridContainer, true); //Load default config from Grid Component
-        gridConfig.columns = this.gtMasterPreventiveMaintenanceService.getListGridColumns(this.vari[0], this);
+        gridConfig.columns = this.gtMasterPreventiveMaintenanceService.getListGridColumns(this.lang(), this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

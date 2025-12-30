@@ -141,7 +141,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.tcmWorkOrderRelationListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcmWorkOrderRelationListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

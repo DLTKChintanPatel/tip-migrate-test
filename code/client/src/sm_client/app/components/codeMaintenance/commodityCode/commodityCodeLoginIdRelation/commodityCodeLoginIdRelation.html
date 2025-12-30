@@ -27,7 +27,7 @@
                 {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                 {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
             ]"
-            [lang]="vari[0]">
+            [lang]="lang()">
         </tip-grid>
         </div>
     </div>
@@ -58,5 +58,5 @@
 </ng-template>
 
 <!-- Reassign and Find Skill Level model -->
-<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)" ></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()"  (onOkClicked)="loginIdFindFormGridClickOK($event)" ></tip-login-id-find-form>
 

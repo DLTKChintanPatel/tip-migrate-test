@@ -81,7 +81,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                 this.internalcustserialnumrelservice.updateInternalCustSerialNumRel( params ).subscribe( data =>{
                     // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.updateDmWhereUsedList();

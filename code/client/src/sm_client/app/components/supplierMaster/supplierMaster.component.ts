@@ -1,4 +1,4 @@
-import * as lodash from 'lodash';
+﻿import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -64,10 +64,6 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.userData = this.angularDataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         super.activate();
@@ -75,9 +71,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnDestroy(): void {
@@ -185,7 +179,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     triggerDelete(): void {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         showModal('#smWarningDelete');
     }
 

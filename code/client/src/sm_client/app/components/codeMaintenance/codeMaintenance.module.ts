@@ -12,7 +12,6 @@ import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
 import { FactoryCodeModule } from "./factoryCode/factoryCode.module";
 import { FracasModule } from "./fracas/fracas.module";
-import { BinLocationModule } from "./binLocation/binLocation.module";
 import { ProductGroupModule} from "./productGroup/productGroup.module"
 import { WorkCenterModule } from "./workCenter/workCenter.module";
 import { DefectLocationModule} from "./defectLocation/defectLocation.module";
@@ -47,7 +46,6 @@ import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./preventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
-import { StockroomModule } from './stockRoom/stockroom.module';
 import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
@@ -63,15 +61,12 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
-import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
-import { AssetCriticalityCodeModule } from "./assetCriticalitycode/assetCriticalityCode.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 import { SfeWorkOrderPriorityModule } from "./sfeWorkOrderPriority/sfeWorkOrderPriority.module";
-import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
 import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
 import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
 import { SupplierTypeModule } from "./supplierType/supplierType.module";
@@ -92,7 +87,6 @@ import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
 import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
-import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
@@ -104,7 +98,6 @@ import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
 import { GtassetscurrentlyinuseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
 import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertificationLetter.module";
-import { GtReprintReceipts } from "./gtReprintReceipts/gtReprintReceipts.component";
 import { GtreprintreceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
 import { GtpmscheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
 import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
@@ -123,7 +116,6 @@ import { ProgramToNotificationRelationModule } from "./programToNotificationRela
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
-import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 import { EventsModule } from "./events/events.module";
 import { DataSegmentModule } from "./dataSegment/dataSegment.module";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -151,7 +143,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         FactoryCodeModule,
         FracasModule,
         WarehouseModule,
-        BinLocationModule,
         ProductGroupModule,
         WorkCenterModule,
         DefectLocationModule,
@@ -186,7 +177,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         ChangeClassificationModule,
         PreventionControlModule,
         EnvironmentModule,
-        StockroomModule,
         StockRoomLocationModule,
         PreventionControlModule,
         ChangePriorityModule,
@@ -203,15 +193,12 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         TmRoomSetupModule,
         TmTrainingTypeModule,
         ChangeDispositionModule,
-        AssetCategoryModule,
         AssetClassificationModule,
-        AssetCriticalityCodeModule,
         FederalSupplyCodeModule,
         IntervalTypeModule,
         ProcedureCodeModule,
         TmEscalationModule,
         SfeWorkOrderPriorityModule,
-        PotentialAreasOfImpactModule,
         CapabilityCodeModule,
         QualitativeIndicatorModule,
         SupplierTypeModule,
@@ -231,7 +218,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         SupplierStatusModule,
         KeyWordModule,
         AssetStatusModule,
-        ApqVoidModule,
         FmeVoidModule,
         AllocationStatusModule,
         InventoryStatusModule,
@@ -260,7 +246,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         EventsModule,
         CustomerMasterModule,
         PartGroupModule,
-        SpecificInstructionModule,
         DataSegmentModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

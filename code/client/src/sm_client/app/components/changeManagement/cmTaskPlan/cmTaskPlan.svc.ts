@@ -47,6 +47,10 @@ export class CmTaskPlanService {
         return this.angularDataService.getCmTypeTaskPlanTempRelList(params).pipe(map(response => response.body));
     }
 
+    sendTaskPlanAssignEmails(request) {
+        return this.angularDataService.sendTaskPlanAssignEmails(request).pipe(map(response => response.body));
+    }
+
     getCmTaskCodeGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -127,7 +131,7 @@ export class CmTaskPlanService {
     }
 
     getCmTaskPlanGridColumns(self: CmTaskPlanComponent): TipGridColumn[] {
-        const lang: Map<string, string> = self.vari[0];
+        const lang: Map<string, string> = self.lang();
         let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',

@@ -57,10 +57,6 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
         this.preventDispUseIfReworkArray = [ "N", "M", "P" ];
         this.manageScreenAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });

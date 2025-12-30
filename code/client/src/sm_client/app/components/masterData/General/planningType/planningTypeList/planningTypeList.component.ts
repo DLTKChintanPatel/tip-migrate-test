@@ -37,7 +37,6 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
     planningTypeListGridConfig: TipGridConfig<any>;
     planningTypeGridHelper: GridHelper;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(planningTypeListService: PlanningTypeListService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
         super("planningTypeList", planningTypeListService, messageDialogBoxService,navigationService, planningTypeDomain, tipSharedService, router);
@@ -48,7 +47,6 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         this.domain = planningTypeDomain;
         this.navigationService = navigationService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {
@@ -95,7 +93,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.planningTypeListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.planningTypeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.planningTypeListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

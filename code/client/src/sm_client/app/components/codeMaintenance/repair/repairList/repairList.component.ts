@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RepairListService } from './repairList.service';
@@ -19,46 +19,46 @@ import { GtRepairCdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         GenericCodeMaintenanceListComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RepairList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    repairListService: RepairListService;
-    domain: RepairDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<GtRepairCdResponseDTO> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    gridInfoSignal = signal<CodeMaintenanceGridInfo<GtRepairCdResponseDTO>>({});
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
-    constructor(repairListService: RepairListService, angularDataService: AngularDataService,
-        repairDomain: RepairDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("repairList", angularDataService, navigationService, repairDomain, tipSharedService, router);
-
-        this.repairListService = repairListService;
-
-        // Add your grid container and generic name.
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.REPAIR_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REPAIR_GRID_GENERIC_NAME;
-
-        this.domain = repairDomain;
-        this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
+    constructor(readonly repairListService: RepairListService, readonly angularDataService: AngularDataService,
+        readonly domain: RepairDomain, readonly navigationService : NavigationService,
+        readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("repairList", angularDataService, navigationService, domain, tipSharedService, router);
     }
-    
+
     ngOnInit(): void {
         super.onInit();
+        this.gridInfoSignal.update(info => ({
+            ...info,
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.REPAIR_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.REPAIR_GRID_GENERIC_NAME
+        }));
+        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
+            this.prepareGridInfo();
+        });
     }
-    
+
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtRepairCdResponseDTO, RepairDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.repairListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.prepareGridInfo();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    prepareGridInfo(): void {
+        const listComp = this.codeMaintenanceListComponent();
+        if (listComp) {
+            this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtRepairCdResponseDTO, RepairDomainEventTypes>(this.gridInfoSignal(), this.angularDataService, this.domain,
+                listComp.changeSelectedRow.bind(listComp),
+                this.repairListService.getListGridColumns(this.lang()),
+                listComp.navToTab.bind(listComp)));
+        }
     }
 }

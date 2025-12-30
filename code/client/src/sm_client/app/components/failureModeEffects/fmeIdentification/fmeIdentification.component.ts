@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
@@ -46,9 +46,6 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
@@ -74,9 +71,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         LoginIdFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
-        TipAttachmentBarComponent,
-    ],
+        TipQaUiComponent
+    ]
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {
@@ -242,7 +238,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -470,7 +466,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -993,50 +989,50 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     drilldownSupervisor() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.fmeRecord.workSupervisor, this.lang().WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
     drilldownBuyer() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.fmeBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+            this.viewInfoDrilldown(this.fmeRecord.fmeBuyer, this.lang().PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
         }
     }
 
     drilldownPlanner() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+            this.viewInfoDrilldown(this.fmeRecord.planner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
         }
     }
 
     supplierDrillDownOpen() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.fmeSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.fmeRecord.siteCode);
+            this.viewInfoDrilldown(this.fmeRecord.fmeSupplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.fmeRecord.siteCode);
         }
     }
 
     partNumberDrillDownOpen() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.fmePn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+            this.viewInfoDrilldown(this.fmeRecord.fmePn, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
         }
     }
 
     ownerDrillDownOpen() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.fmeRecord.owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
     //Author
     drilldownFmeInspector() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.fmeInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.fmeRecord.fmeInspector, this.lang().AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
     drilldownRevisedBy() {
         if (this.fmeRecord) {
-            this.viewInfoDrilldown(this.fmeRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.fmeRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 

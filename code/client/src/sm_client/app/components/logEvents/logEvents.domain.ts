@@ -90,17 +90,17 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         return [
             {
                 "name": "query",
-                "url": "app.logevents.logeventsquery",
+                "url": "/app/logevents/logeventsquery",
                 "title": "QUERY"
             },
             {
                 "name": "list",
-                "url": "app.logevents.logeventslist",
+                "url": "/app/logevents/logeventslist",
                 "title": "LIST"
             },
             {
                 "name": "logEvents",
-                "url": "app.logevents.logeventslogevent",
+                "url": "/app/logevents/logeventslogevent",
                 "title": "LOG_EVENTS"
             }]
     }

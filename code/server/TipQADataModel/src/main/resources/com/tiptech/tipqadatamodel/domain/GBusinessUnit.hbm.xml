@@ -700,6 +700,13 @@
                 <comment>Allow an user to clock on multiple operation at the same time</comment>
             </column>
         </property>
+        <property name="createOutboundHostRoutingRecords" type="string">
+            <column name="CREATE_OUTBOUND_HOST_ROUTING_RECORDS" default="'F'" length="1" not-null="true">
+                <comment>
+                    This parameter combined with MdPwAdmin.alwManageHostRouting, indicates if Outbound Routing records should be created from Routing > Operation Step Relations.
+                </comment>
+            </column>
+        </property>
         <one-to-one name="gBusinessUnitExt" cascade="all"/>
      </class>
 

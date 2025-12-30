@@ -6,10 +6,10 @@
                 <div class="pull-right">
                     <button id='cmProcessingButton1' class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton" 
                         (click)="openTaskPlanning()"
-                        [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
+                        [hidden]="isFromUIConfig">{{lang().TASK_PLANNING}}</button>
                     <button id='cmProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"
-                        (click)="openAddDataSegment(cmTypeDomain.isStyleEngineering)">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="openAddDataSegment(cmTypeDomain.isStyleEngineering)">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -18,7 +18,7 @@
             connectWith="#CMProcessingParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
@@ -33,7 +33,7 @@
                 <div *ngFor="let element of standardView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -47,7 +47,7 @@
                 <div *ngFor="let element of engineeringSectionView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -57,16 +57,16 @@
             <br>
             <div class="row">
                 &nbsp; &nbsp;
-                <button id='cmProcessingButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.processingGridDataEdited == true || !canEditCmProcessingGrid()" (click)="addNewRecordIntoProcessingGrid()">
+                <button id='cmProcessingButton3' class="btn" attr.title="{{lang().NEW}}" [disabled]="domain.processingGridDataEdited == true || !canEditCmProcessingGrid()" (click)="addNewRecordIntoProcessingGrid()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='cmProcessingButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.processingGridDataEdited == true  || !canEditCmProcessingGrid() || cmProcessingGridData.length == 0 || !currentProcessingGridRecord" (click)="openDeleteRelationConfirmation()">
+                <button id='cmProcessingButton4' class="btn" attr.title="{{lang().DELETE}}" [disabled]="domain.processingGridDataEdited == true  || !canEditCmProcessingGrid() || cmProcessingGridData.length == 0 || !currentProcessingGridRecord" (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='cmProcessingButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.processingGridDataEdited == false" (click)="saveCmProcessingRelationChanges()">
+                <button id='cmProcessingButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="domain.processingGridDataEdited == false" (click)="saveCmProcessingRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='cmProcessingButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.processingGridDataEdited == false" (click)="cancelProcessingGridChanges()">
+                <button id='cmProcessingButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="domain.processingGridDataEdited == false" (click)="cancelProcessingGridChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -80,7 +80,7 @@
                         [results]="cmProcessingGridData" 
                         [stateGenericName]="cmProcessingGridGenericName"
                         [gridHelper]="cmProcessingGridHelper"
-                        [lang]="vari[0]"
+                        [lang]="lang()"
                         [templates]="[
                             {templateName: 'partNumberTemplate', template: partNumberTemplate},
                             {templateName: 'dmNumberTemplate', template: dmNumberTemplate},
@@ -94,7 +94,7 @@
             </div>
         </div>
         
-        <tip-validation-type-info [vari]="vari" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        <tip-validation-type-info [lang]="lang()" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 
@@ -145,16 +145,16 @@
     </div>
 </ng-template>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-<tip-dm-number-find-form  [lang]="vari[0]" *ngIf="dmNumberFindForm.componentLoaded" [customQueryParams]="dmNumberFindFormParams" (onOkClicked)="dmNumberFindFormGridClickOK($event)" ></tip-dm-number-find-form>
-<tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
-<tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
-<tip-complaint-find-form [lang]="vari[0]" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
-<tip-change-management-find-form [lang]="vari[0]" *ngIf="changeManagementFindForm.componentLoaded" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
+<tip-dm-number-find-form  [lang]="lang()" *ngIf="dmNumberFindForm.componentLoaded" [customQueryParams]="dmNumberFindFormParams" (onOkClicked)="dmNumberFindFormGridClickOK($event)" ></tip-dm-number-find-form>
+<tip-nonconformance-find-form [lang]="lang()" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+<tip-corrective-action-find-form [lang]="lang()" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
+<tip-complaint-find-form [lang]="lang()" *ngIf="complaintFindForm.componentLoaded" (onOkClicked)="complaintFindFormGridClickOK($event)"></tip-complaint-find-form>
+<tip-change-management-find-form [lang]="lang()" *ngIf="changeManagementFindForm.componentLoaded" (onOkClicked)="changeManagementFindFormGridClickOK($event)"></tip-change-management-find-form>
 
 

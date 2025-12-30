@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
+import { Component, OnInit, Input, input, output} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -20,23 +20,25 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ],
+    // TODO: enable change detection after migrating all code maintenance components to signals
+    // changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	@Input() lang: Map<string, string>;
-    @Input() statusFieldName: string = "rstatus";
-    @Input() tabMoveTo: string = "formView";
-    @Input() sampleType: string = "";
-    @Input() showNewButton: boolean = true;
-    @Input() showDeleteButton: boolean = true;
-    @Input() showSaveCancelButton: boolean = true;
-    @Input() showReactivateButton: boolean = true; 
-    @Input() disableNavigation: boolean = false;
-    @Input() disableNewButton: boolean = false;
-    @Input() disableDeleteButton: boolean = false;
-    @Input() disalbeSaveCancelButton: boolean = false;
-    @Output() onDelete = new EventEmitter();
-    @Output() onReactivate = new EventEmitter();
+    statusFieldName = input<string>("rstatus");
+    tabMoveTo = input<string>("formView");
+    sampleType = input<string>("");
+    showNewButton = input<boolean>(true);
+    showDeleteButton = input<boolean>(true);
+    showSaveCancelButton = input<boolean>(true);
+    showReactivateButton = input<boolean>(true);
+    disableNavigation = input<boolean>(false);
+    disableNewButton = input<boolean>(false);
+    disableDeleteButton = input<boolean>(false);
+    disalbeSaveCancelButton = input<boolean>(false);
+    onDelete = output<void>();
+    onReactivate = output<void>();
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -50,27 +52,33 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         super.onInit(this.domain);
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     checkBusinessUnit() {
         return (!this.domain.isBuIndependent() && this.domain?.getCurrentSelectedRecord()?.businessUnit && this.domain?.getCurrentSelectedRecord()?.businessUnit != this.userData?.businessUnit);
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.disableNewButton || this.domain.isViewOnly() || this.isDisabledForSampling();
+        return this.domain.isRecordEdited() || this.disableNewButton() || this.domain.isViewOnly() || this.isDisabledForSampling();
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isDeleteDisable() {
-        return this.domain.isRecordEdited() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+        return this.domain.isRecordEdited() || this.disableDeleteButton() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
             || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isSaveDisable() {
-        return !this.domain.isRecordEdited() || this.domain.isViewOnly() || this.disalbeSaveCancelButton;
+        return !this.domain.isRecordEdited() || this.domain.isViewOnly() || this.disalbeSaveCancelButton();
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isCancelDisable() {
-        return !this.domain.isRecordEdited() || this.disalbeSaveCancelButton;
+        return !this.domain.isRecordEdited() || this.disalbeSaveCancelButton();
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isReactiveDisable() {
         return this.domain.isViewOnly() || this.checkBusinessUnit();
     }
@@ -95,17 +103,19 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     allowPrev() {
-        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
+        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation() && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && !this.disableNavigation() && this.domain.getCurrentGridResults()
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
     deleteClicked() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -134,10 +144,13 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     createNewRecord() {
-        this.domain.setRecordEdited(true);
-        this.domain.setNewRecord(true);
-        this.navToTab(this.tabMoveTo);
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+        this.navToTab(this.tabMoveTo()).then(success => {
+            if (success) {
+                this.domain.setRecordEdited(true);
+                this.domain.setNewRecord(true);
+                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
+            }
+        });
     }
 
     cancelChanges() {
@@ -149,15 +162,17 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.SAVE_CHANGES);
     }
 
+    // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isStatusInactive() {
-        if (this.domain && this.domain.getCurrentSelectedRecord()) {
-            return this.domain.getCurrentSelectedRecord()[this.statusFieldName] == "I";
+        if (this.domain?.getCurrentSelectedRecord()) {
+            return this.domain.getCurrentSelectedRecord()[this.statusFieldName()] == "I";
         }
         return false;
     }
 
     isDisabledForSampling() {
-        if (this.domain && this.sampleType && this.domain[this.sampleType] != 'AUTO') {
+        const sampleType = this.sampleType();
+        if (this.domain && sampleType && this.domain[sampleType] != 'AUTO') {
             return true;
         }
         return false;

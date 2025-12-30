@@ -39,9 +39,7 @@ export class IpCommonCriteria extends IpCommonCriteriaController implements OnIn
         this.ipCommonCriteriaDomain.requiredToolChanged = false;
         this.ipCommonCriteriaDomain.allAttachmentBarComponents = [];
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
     }
 

@@ -89,7 +89,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     }
                 }
                 if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!params.riRecord.riComment || (params.riRecord.riComment == this.domain.riCommentOld))) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusIdentificationField('riComment');
                         }, 100);
@@ -185,7 +185,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     deleteRecord () {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteOrReactivateRecord(false);
             }
@@ -234,8 +234,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 isJson = false;
             }
             if (message.indexOf("exception") >= 0 || !isJson) {
-                if (this.vari[0][message]) {
-                    this.warningMessage = this.vari[0][message];
+                if (this.lang()[message]) {
+                    this.warningMessage = this.lang()[message];
                 } else {
                     this.warningMessage = message;
                 }
@@ -259,9 +259,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (valType == 'V' || valType == 'N') {
                         this.validData = false;
                         ekey = errors[key][1];
-                        str = this.vari[0][ekey];
+                        str = this.lang()[ekey];
                         dkey = key;
-                        errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                        errorMsg += (str.replace("%1%", this.lang()[dkey]) + '\n');
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
@@ -300,8 +300,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 let dkey = key;
 
                 this.domain.focusId = key;
-                let createWarningMessage = this.vari[0][ekey];
-                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                let createWarningMessage = this.lang()[ekey];
+                createWarningMessage = createWarningMessage.replace("%1%", this.lang()[dkey]);
                 this.confirmMessage = createWarningMessage;
                 this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -319,8 +319,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     reactivateSelectedRecord () {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].RECEIVING_INSPECTION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().RECEIVING_INSPECTION);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteOrReactivateRecord(true);
@@ -338,7 +338,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             this.riMaintenanceService.deleteOrReactivateRiRecord(params).subscribe(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let visibleIndex = this.domain.currentRiMaintenanceGridResults.indexOf(this.domain.currentSelectedRI);
                     let index = this.domain.riMaintenanceListData.indexOf(this.domain.currentSelectedRI);
@@ -476,7 +476,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
     
     focusIdentificationField(id) {
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState == 'app.rimaintenance.rimaintenanceidentification') {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState == '/app/rimaintenance/rimaintenanceidentification') {
             setTimeout(() => {
                 $(`#${id}`).focus();
             }, 100);
@@ -486,7 +486,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     focusDateDetailField(id) {
-        if (this.tipSharedService.stateInfoService.stateInfo.currentState == 'app.rimaintenance.rimaintenancedatedetail') {
+        if (this.tipSharedService.stateInfoService.stateInfo.currentState == '/app/rimaintenance/rimaintenancedatedetail') {
             setTimeout(() => {
                 $(`#${id}`).focus();
             }, 100);
@@ -497,27 +497,27 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     handleSaveError(data) {
         if (data.message == 'LOT_QUANTITY_CANNOT_BE_ZERO' || data.message == 'SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('lotQty');
             });
         } else if (data.message == 'PLEASE_ENTER_A_RECEIVER_NUMBER' || data.message == 'DUPLICATE_INSPECTION_RECORD') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('receiverNum');
             });
         } else if (data.message == 'ENTER_VALID_PART_NUMBER') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('partNumber');
             });
         } else if (data.message == 'SUPPLIER_CAN_NOT_BE_LEFT_BLANK') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('supplier');
             });
         } else if (data.message == 'PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusDateDetailField('dateRec');
             });
         } else if (data.message == 'PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusDateDetailField('dueDate');
             });
         } else {
@@ -537,8 +537,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             isJson = false;
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
-            if (this.vari[0][message]) {
-                this.warningMessage = this.vari[0][message];
+            if (this.lang()[message]) {
+                this.warningMessage = this.lang()[message];
             } else {
                 this.warningMessage = message;
             }
@@ -560,9 +560,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     self.validData = false;
                     self.domain.drawRedBorderRiIdent[key] = true;
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.lang()[ekey];
                     dkey = self.domain.displayLabelID[key];
-                    errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                    errorMsg += (str.replace("%1%", self.lang()[dkey]) + '\n');
                     if (self.domain.focusId == "") {
                         self.domain.focusId = key;
                     }
@@ -597,8 +597,8 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             let dkey = this.domain.displayLabelID[key];
 
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            let createWarningMessage = this.lang()[ekey];
+            createWarningMessage = createWarningMessage.replace("%1%", this.lang()[dkey]);
             this.confirmMessage = createWarningMessage;
         } else {
             ($(this.domain.riconfirmmodal.nativeElement) as any).modal('hide');
@@ -668,13 +668,13 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     this.domain.previewCriteria = true;
                     this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData =lodash.cloneDeep(data.riCriteriaRecords);
-                    if (this.tipSharedService.stateInfoService.stateInfo.currentState == "app.rimaintenance.rimaintenancecriteria") {
+                    if (this.tipSharedService.stateInfoService.stateInfo.currentState == "/app/rimaintenance/rimaintenancecriteria") {
                         this.domain.dispatchEvent('RELOAD_CRITERIA_TAB');
                     } else {
                         this.navigate(['/app/rimaintenance/rimaintenancecriteria']);
                     }
                 } else {
-                    this.warningMessage = this.vari[0].NO_CRIT_FOUND;
+                    this.warningMessage = this.lang().NO_CRIT_FOUND;
                    
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -731,10 +731,10 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             }
         }
         if (fromHost) {
-            this.warningMessage = this.vari[0].FROM_HOST_WARNING;
+            this.warningMessage = this.lang().FROM_HOST_WARNING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
                         if (res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             this.saveKeyDataToDb();
                             
@@ -743,7 +743,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.saveKeyDataToDb();
                     
@@ -755,7 +755,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     getKeyDataGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
         let self = this;
-        gridConfig.columns = this.riMaintenanceService.getModifyKeyDataColumns(this.vari[0]);
+        gridConfig.columns = this.riMaintenanceService.getModifyKeyDataColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1100,7 +1100,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     getPurchasingDetailGridConfig() {
         
         let gridConfig = GridComponent.getGridDefaultConfig(this.RIPurchasingDetailsGridContainer); 
-        gridConfig.columns = this.riMaintenanceService.getPurchasingDetailsColumns(this.vari[0]);
+        gridConfig.columns = this.riMaintenanceService.getPurchasingDetailsColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.onContentReady = (e) => {
           
@@ -1166,7 +1166,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
                     this.riMaintenanceService.getMemoText(riMemoTextRequestDTO).subscribe(data => {
                         if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            rej(this.lang()[data.message] ? this.lang()[data.message] : data.message);
                         } else {
                             res(data.memoHtml);
                         }
@@ -1246,6 +1246,41 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.domain.poLineHeaderTextHtmlEditorComponent, editorConfig);
+    }
+
+    checkNavigationValidity(transitionInfo?: any) {
+        let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
+        for (let tab of tabs) {
+
+         if (transitionInfo.goingToState.includes(tab)) {
+                 return true;
+            }
+        }
+        return !this.domain.recordIsEdited;
+    }
+
+    cleanup(eventType?: string, transitionInfo?: any): boolean {
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if (!this.checkNavigationValidity(transitionInfo) || this.domain.subrecordIsEdited) {
+                    doLogout = false;
+                    this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

@@ -3,21 +3,21 @@
     <div class="row ">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn" attr.title="{{vari[0].NEW}}"
+                <button class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].DELETE}}"
+                <button class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || domain.isScreenReadOnly || domain.showHistory || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].SAVE}}"
+                <button class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -33,7 +33,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>

@@ -48,7 +48,7 @@ import {listNullOrEmpty} from "../../../../utils/listUtils";
 import lodash from 'lodash';
 import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
-import { isNullOrUndefined } from "../../../../utils/objectUtils";
+import { isNullOrUndefined, isObjectNullOrEmpty } from "../../../../utils/objectUtils";
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import dxDataGrid, { Grouping, Sorting } from "devextreme/ui/data_grid";
@@ -119,7 +119,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     @ViewChild('routeNumberModal', {static: false}) routeNumberModal: ElementRef;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    vari: any;
     optionsApplied: boolean;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
@@ -196,15 +195,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        if(this.vari){
-           // this.activate();
-            this.gridConfig =  this.getItemListGridConfig();
-        }else{
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-              //  this.activate();
                 this.gridConfig =  this.getItemListGridConfig();
             });
+        }else{
+            this.gridConfig =  this.getItemListGridConfig();
         }
         this.setupGrid();
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
@@ -213,7 +209,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     getItemListGridConfig(): TipGridConfig<GetItemMasterQueryResponseObject> {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         this.firstLoad = true;
-        gridConfig.columns = this.itemMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterListService.getListGridColumns(this.lang());
         gridConfig.export = {
             "enabled": true,
             "allowExportSelectedData": false
@@ -252,8 +248,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
 
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -450,7 +446,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 this.initializeMassUpdatePrompt();
                 showModal(this.massUpdateModal.nativeElement);
             } else {
-                this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+                this.warningMessage = this.lang().SELECT_MORE_THAN_ONE_RECORDS;
                 this.showWarningMessage(this.warningMessage);
             }
         }
@@ -482,7 +478,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         if (this.routeNumber > 0) {
             showModal(this.massUpdateModal.nativeElement);
         } else {
-            this.messageDialogBoxService.show(this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 showModal(this.routeNumberModal.nativeElement);
             });
         }
@@ -519,7 +515,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             this.itemMasterListService.massUpdateItemMaster(params).subscribe(data => {
                 if (data.message) {
                     if (data.message.includes("_")) {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                     } else {
                         this.warningMessage = data.message;
                     }
@@ -589,9 +585,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.itemMasterListService.getListGridColumns(this.vari[0]);
+        let columns = this.itemMasterListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }

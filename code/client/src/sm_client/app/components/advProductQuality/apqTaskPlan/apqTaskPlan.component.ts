@@ -18,6 +18,7 @@ import { AdvProductQualityCommonController } from "../advProductQualityCommon.co
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
 import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -132,6 +133,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
+    assignToChangedTaskPlanList: any = {apqTaskPlans: []};
+    apqTaskPlanListBeforeSendingEmail: ApqTaskPlanDTO[] = [];
     
     zoomDataSource: any = {
         "taskDescText": ""
@@ -203,15 +206,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.setEditorConfigForTaskResults();
         this.initializeScreen(false);
         
-        // Check if vari exists before using it in grid configuration
-        if (this.vari) {
-            this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
-        } else {
+        // Check if lang exists before using it in grid configuration
+        if (isObjectNullOrEmpty(this.lang())) {
             // Wait for language to be ready, then initialize
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
             });
+        } else {
+            this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
         }
     }
 
@@ -745,6 +747,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<boolean> {
         this.updateTaskDataBeforeSave();
+
+        if(isSaveButtonClicked) {
+            this.sendApqTaskPlanAssigneeEmail();
+        }
+
         return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             let request: ApqTaskPlanSaveRequestDTO = {
                 "apqsn":              this.apqRecord.apqsn,
@@ -950,9 +957,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (gridConfig) {
             this.apqTaskCodeGridConfig = gridConfig;
             showModal('#ApqTaskCodeModal');
-        } else {
-            console.warn('Unable to open APQ Task Code Modal - language variables not loaded');
-            return;
         }
         if (this.apqTaskCodeGridData && this.apqTaskCodeGridData.length > 0) {
             dataGrid.selectRows([this.apqTaskCodeGridData[0]], false ).then(() => {
@@ -966,13 +970,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     getApqTaskCodeGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTaskCodeGridContainer);
         
-        // Safety check to prevent errors if vari is not yet loaded
-        if (!this.vari || !this.vari[0]) {
-            console.warn('Language variables not loaded yet for APQ Task Code Grid');
-            return null;
-        }
-        
-        gridConfig.columns = this.apqTaskPlanService.getApqTaskCodeGridColumns(this.vari[0]);
+        gridConfig.columns = this.apqTaskPlanService.getApqTaskCodeGridColumns(this.lang());
         gridConfig.selection = {
             "mode": "multiple",
         };
@@ -1150,11 +1148,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             const upperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
             const lowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
             
-            if (!upperGridConfig || !lowerGridConfig) {
-                console.warn('Unable to initialize Task Plan Template Grid - language variables not loaded');
-                return;
-            }
-            
             this.taskPlanTemplateUpperGridConfig = upperGridConfig;
             this.taskPlanTemplateLowerGridConfig = lowerGridConfig;
             let params: GTaskPLanTemplateListRequestDTO = {
@@ -1178,13 +1171,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     getTaskPlanTemplateUpperGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
         
-        // Safety check to prevent errors if vari is not yet loaded
-        if (!this.vari || !this.vari[0]) {
-            console.warn('Language variables not loaded yet for Task Plan Template Upper Grid');
-            return null;
-        }
-        
-        gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+        gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.lang());
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.apqTaskTemplateText = '';
@@ -1201,13 +1188,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     getTaskPlanTemplateLowerGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
         
-        // Safety check to prevent errors if vari is not yet loaded
-        if (!this.vari || !this.vari[0]) {
-            console.warn('Language variables not loaded yet for Task Plan Template Lower Grid');
-            return null;
-        }
-        
-        gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+        gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.lang());
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1533,6 +1514,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.isResultTextRevised = "F";
         });
         this.taskPlanGridDataCopy = lodash.cloneDeep(this.apqTaskPlanGridData);
+        this.apqTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.apqTaskPlanGridData);
     }
 
     isAssociatedTaskPlansOfHeaderCompleted(headerRow: ApqTaskPlanDTO) {
@@ -1645,14 +1627,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let allDateFields = this.getTaskPlanDateFields();
             taskPlanList.forEach(taskPlan => {
                 allDateFields.forEach(dateField => {
-                    taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY hh:mm:ss') : null;
+                    taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY') : null;
                 });
             });
         }
     }
 
     drilldownAssignedTo(value) {
-        this.showInfoDrilldownFrom(value, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(value, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
@@ -1707,6 +1689,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        if (this.apqRecord) {
+            this.sendApqTaskPlanAssigneeEmail();
+        }
         if (eventType != "stateChange") {
             super.cleanup(eventType, transitionInfo);
         } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -1752,6 +1737,32 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.zoomResultDataSource.readOnly = isReadOnly;
             this.taskDescriptionAttachSettings.isViewOnly = isReadOnly;
             this.taskResultsAttachSettings.isViewOnly= isReadOnly;
+        }
+    }
+
+    sendApqTaskPlanAssigneeEmail(): void {
+        const changedTaskPlans = this.apqTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.apqTaskPlanListBeforeSendingEmail.find(item2 => item1.apqTaskPlanPk === item2.apqTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        });
+
+        this.apqTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.apqTaskPlanGridData);
+
+        if(!isNullOrEmpty(changedTaskPlans)) {
+            // Clone the task plans to avoid modifying grid data
+            const clonedTaskPlans = lodash.cloneDeep(changedTaskPlans);
+
+            // Format dates to MM/DD/YYYY before sending email
+            this.formatDatesToStringTaskPlan(clonedTaskPlans);
+
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.apqTaskPlans = clonedTaskPlans;
+
+            this.apqTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 }

@@ -61,7 +61,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.apqtype.apqtypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/apqtype/apqtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -126,12 +126,15 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     createNewApqType() {
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-        this.domain.isScreenReadOnly = false;
-        this.domain.currentSelectedRecord = this.getNewApqType();
-        this.navigate(['/app/apqtype/apqtypeactivation']);
+        this.navigate(['/app/apqtype/apqtypeactivation']).then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.saveDataDisable = false;
+                this.domain.isScreenReadOnly = false;
+                this.domain.currentSelectedRecord = this.getNewApqType();
+            }
+        });
     }
 
     openDeleteConfirmModal() {
@@ -215,7 +218,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
                                 this.saveChanges();
                             });
                     } else if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.useHistory = null;

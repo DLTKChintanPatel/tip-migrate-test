@@ -41,7 +41,6 @@ import { RiNcHistoryModule } from "./receivingInspectionModals/RiNcHistory/RiNcH
 import { RISkipLotModule } from "./receivingInspectionModals/RISkipLot/RISkipLot.module";
 import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.module";
 import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
-import { InspectionleveltolotqtyModule } from "./inspectionLevelToLotQty/inspectionLevelToLotQty.module";
 import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
@@ -89,7 +88,6 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         RiNcHistoryModule,
         RIInventoryMasterModule,
         SourceCreateModule,
-        InspectionleveltolotqtyModule,
         RiTraceableElementSelectModule,
         TipAttributeDirectivesModule,
         ReceivingInspection

@@ -113,7 +113,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 
 			this.relationService.getRelationRecordList(params).subscribe(data => {
 				if (data.message) {
-					let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+					let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					if (data.caTypeCauseCdRelList != null) {
@@ -127,7 +127,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 	}
 
 	getGridConfig() {
-		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+		let gridColumns = this.relationService.getGridColumns(this.lang());
 		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCauseCdRelDTO,
 			CaTypeDomain, CaTypeRelCauseCodeService>(this, gridColumns, this.domain);
 
@@ -171,7 +171,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 			if (selectedRows && selectedRows.length > 0) {
 				let exist = selectedRows.some(item => this.gridData.some(item2 => item2.causeCode == item.causeCode));
 				if (exist) {
-					let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
+					let warningMessage = this.lang().DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					let self = this;
@@ -189,7 +189,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 
 							self.relationService.updateSaveRelationRecord(params).subscribe(data => {
 								if (data.message) {
-									let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+									let warningMessage = self.lang()[data.message] ? self.lang()[data.message] : data.message;
 									self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
 								} else {
 									self.gridData.push(data.caTypeCauseCdRelRecord);
@@ -259,7 +259,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 		if (params.caTypeCauseCdRelRecord.causeCode) {
 			this.relationService.updateSaveRelationRecord(params).subscribe(data => {
 				if (data.message) {
-					let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+					let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					let index = this.gridData.indexOf(this.selectedRelation);
@@ -271,13 +271,13 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 				}
 			});
 		} else {
-			let warningMessage = this.vari[0].ENTER_VALID_CAUSE_CODE;
+			let warningMessage = this.lang().ENTER_VALID_CAUSE_CODE;
 			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
 	}
 
 	openDeleteRelationConfirmation() {
-		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+		this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 			.then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.deleteRelation();
@@ -294,7 +294,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 
 		this.relationService.deleteRelationRecord(params).subscribe(data => {
 			if (data.message) {
-				let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+				let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
 				this.removeFromRelationGrid();

@@ -80,6 +80,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import jakarta.validation.constraints.Null;
 import org.apache.commons.collections4.map.HashedMap;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -3907,7 +3908,18 @@ public class InterfaceToTipQaDataService {
                         routeCode.getRoutingRevision(), routeCode.getAlternate()));
                 logger.debug("MFGDEBUG =>Done associating WO Operation Steps " + gOperationSteps);
             }
+            int totalSteps = gOperationSteps.size();
+            int includedSteps = 0;
+
             for (GRouteOperationSteps opSp : gOperationSteps) {
+                // TFS-2093935-JMW-0017: Skip future-dated or expired routing steps
+                if(opSp.getStartDate() != null && opSp.getStartDate().after(now)) {
+                    continue;
+                }
+                if(opSp.getEndDate() != null && opSp.getEndDate().before(now)) {
+                    continue;
+                }
+                includedSteps++;
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 String[] skipProperties = {"auditTrailRevision"};
                 copyProperties(workOrder, gWorkOrderOperationSteps, skipProperties);
@@ -3942,6 +3954,10 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            }
+            if(includedSteps < totalSteps) {
+                logger.debug("TFS-2093935: WO {} date filtering: included {}/{} routing steps",
+                        workOrder.getWorkOrder(), includedSteps, totalSteps);
             }
         } else if (!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
             logger.debug("MFGDEBUG =>The WO did not have Template Route Code SET ");
@@ -6109,6 +6125,8 @@ public class InterfaceToTipQaDataService {
                                 // will only come here if route code is new, since we are searching route code by routeNumber 1
                                 gRouting.setRouteNumber(1);
                             }
+                            // TFS-2093935-JMW-0016.01: Mark routing as Host Managed for all interface imports (agnostic)
+                            gRouting.setHostManaged("T");
                             gRouting.setDateModified(currentDate);
                             gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             Boolean saveResult = true;
@@ -6182,7 +6200,11 @@ public class InterfaceToTipQaDataService {
                             op.setAlternate(stgRouting.getAlternate());
                             op.setWorkCenter(stgRouting.getWorkCenter());
                             op.setOperationHours(stgRouting.getOperationHours());
-
+                            // TFS-2093935-JMW-0015.01: Transfer date effectiveness fields (agnostic for all interfaces
+                            if(stgRouting.getStartDate() != null) op.setStartDate(stgRouting.getStartDate());
+                            else {
+                                logger.warn("START_DATE is NULL in staging for route: {}", stgRouting.getRouteCode());
+                            }op.setEndDate(stgRouting.getEndDate()); // NULL is valid for END_DATE
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {
@@ -7482,7 +7504,7 @@ public class InterfaceToTipQaDataService {
             if (!isNullorEmpty(stgReceiver.getWarehouse())) {
                 warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
             }
-            if(warehouseList != null && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+            if(warehouseList != null && !warehouseList.isEmpty() && !isNullorEmpty(warehouseList.get(0).getCountry())) {
                 riRecord.setCountry(warehouseList.get(0).getCountry());
             } else {
                 RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
@@ -10898,6 +10920,7 @@ stgSpecificCriteria.getSiteCode() : null,
             if(stgClauseCodes != null) {
                 agentRecordProcessCount = stgClauseCodes.size();
             }
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
             try {
                 for (StgClauseCode stgClauseCode : stgClauseCodes) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -10909,7 +10932,25 @@ stgSpecificCriteria.getSiteCode() : null,
 
                     GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
                     Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
+
+                    if (newRecord) {
+                        GClauseCode existingClauseInHierarchy = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode(), businessUnitList);
+                        if (existingClauseInHierarchy != null && existingClauseInHierarchy.getGClauseCodePk() > 0L
+                            && !businessUnit.equals(existingClauseInHierarchy.getBusinessUnit())) {
+                            errorMessage = "Clause Code '" + stgClauseCode.getClauseCode() + "' already exists in " +
+                                    (existingClauseInHierarchy.getBusinessUnit().equals(businessUnit) ? "current" :
+                                    "parent or child") + " business unit: " + existingClauseInHierarchy.getBusinessUnit() +
+                                    ". Cannot create duplicate clause in business unit: " + businessUnit;
+                            stgClauseCode.setrStatus("E");
+                            ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessage, stgClauseCode);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgClauseCode, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                            stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, errorMessage, logs);
+                            continue;
+                        }
+                    }
                     if ("A".equals(gClauseCode.getRStatus())) {
+                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
                         if ("D".equals(stgClauseCode.getTransType()) && !newRecord) {
                             gClauseCode.setRStatus("I");
                         }
@@ -10959,7 +11000,6 @@ stgSpecificCriteria.getSiteCode() : null,
                             gClauseCode.setAttachmentGrp(0);
                         }
 
-                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
                         gClauseCode.setDateRevised(dateUtils.getCurrentUTCDate());
                         gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         Boolean saveResult = true;

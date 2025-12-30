@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 })
 
 export class StockRoomLocFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<StockRoomLocFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -66,12 +66,12 @@ export class StockRoomLocFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption":   this.lang()?.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             }
     ];
 
@@ -91,7 +91,7 @@ export class StockRoomLocFindFormComponent implements OnInit {
 
         this.angularDataService.listStockRoomLocation(params).subscribe(data => {
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data?.gtLocationList;

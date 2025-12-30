@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,12 +33,13 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 })
 
 export class PartNumberFindFormComponent implements AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<PartNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     params: any = {};
     customerNumberOverride: string = null; // Stores customer number from complaint/context
+    useCustomerToPartRel: boolean = false; // Controls whether to apply customer-part relation filtering
     partNumberMRUValues: string[] = [];
     commodityCodeMRUValues: string[] = [];
     disableTraceBySerialNumber: boolean;
@@ -106,87 +107,87 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption":   this.lang()?.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   this.lang.PART_DESC
+                "caption":   this.lang()?.PART_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   this.lang.COMMODITY_CODE
+                "caption":   this.lang()?.COMMODITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'classCode',
-                "caption":   this.lang.ITEM_CLASS_CODE
+                "caption":   this.lang()?.ITEM_CLASS_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'invCode',
-                "caption":   this.lang.INVENTORY_CODE
+                "caption":   this.lang()?.INVENTORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partBuyer',
-                "caption":   this.lang.PART_BUYER
+                "caption":   this.lang()?.PART_BUYER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partCriticalityCode',
-                "caption":   this.lang.PART_CRITICALITY_CODE
+                "caption":   this.lang()?.PART_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partPlanner',
-                "caption":   this.lang.PART_PLANNER
+                "caption":   this.lang()?.PART_PLANNER
             },
             {
                 "alignment": 'center',
                 "dataField": 'rStatus',
-                "caption":   this.lang.RECORD_STATUS
+                "caption":   this.lang()?.RECORD_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'prodGroup',
-                "caption":   this.lang.PRODUCT_GROUP
+                "caption":   this.lang()?.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'routCodeSn',
-                "caption":   this.lang.SN_ROUTE_CODE
+                "caption":   this.lang()?.SN_ROUTE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLife',
-                "caption":   this.lang.SHELF_LIFE_DAYS
+                "caption":   this.lang()?.SHELF_LIFE_DAYS
             },
             {
                 "alignment": 'center',
                 "dataField": 'snPatternNumber',
-                "caption":   this.lang.PATTERN_NUMBER
+                "caption":   this.lang()?.PATTERN_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'tarrifCode',
-                "caption":   this.lang.TARRIF_CODE
+                "caption":   this.lang()?.TARRIF_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   this.lang.PART_GROUP
+                "caption":   this.lang()?.PART_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION
+                "caption":   this.lang()?.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemMake',
-                "caption":   this.lang.ITEM_MAKE,
+                "caption":   this.lang()?.ITEM_MAKE,
                 "dataType":  'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.itemMake == 'T' || data.itemMake == true) ? true : false;
@@ -204,7 +205,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'itemBuy',
-                "caption":   this.lang.ITEM_BUY,
+                "caption":   this.lang()?.ITEM_BUY,
                 "dataType":  'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.itemBuy == 'T' || data.itemBuy == true) ? true : false;
@@ -222,7 +223,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'inspRequired',
-                "caption":   this.lang.INSP_REQUIRED,
+                "caption":   this.lang()?.INSP_REQUIRED,
                 "dataType":  'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.inspRequired == 'T' || data.inspRequired == true) ? true : false;
@@ -240,7 +241,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'riPlanningRequired',
-                "caption":   this.lang.RI_PLANNING_REQUIRED,
+                "caption":   this.lang()?.RI_PLANNING_REQUIRED,
                 "dataType":  'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.riPlanningRequired == 'T' || data.riPlanningRequired == true) ? true : false;
@@ -259,12 +260,12 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'itemType',
-                "caption":   this.lang.ITEM_TYPE
+                "caption":   this.lang()?.ITEM_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerReportable',
-                "caption":   this.lang.CUSTOMER_REPORTABLE,
+                "caption":   this.lang()?.CUSTOMER_REPORTABLE,
                 "dataType":  'boolean',
                 "calculateCellValue": function(data) {
                     let cellvalue = (data.customerReportable == 'T' || data.customerReportable == true) ? true : false;
@@ -282,7 +283,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -298,6 +299,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             this.angularDataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
         }
 
+        
         const params = this.getFindPartNumberQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
         this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
@@ -307,9 +309,12 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
     getFindPartNumberQueryParams (): FindPartNumberRequestDTO {
-        // Priority: 1) Context override (complaint customer), 2) null
-        // DO NOT use user restriction - only use customer from CH record
-        let customerNumber = this.customerNumberOverride || null;
+        // Apply customer filtering only if useCustomerToPartRel is enabled
+        // If parameter is OFF, pass null to skip customer-based filtering
+        let customerNumber = null;
+        if (this.useCustomerToPartRel && this.customerNumberOverride) {
+            customerNumber = this.customerNumberOverride;
+        }
 
         const params: FindPartNumberRequestDTO = {
             "partNumber":             this.findFormData.partNumber,
@@ -329,7 +334,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             "itemType":               this.findFormData.itemType,
             "businessUnit":           this.userData.businessUnit,
             "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap,
-            "customerNumber":         customerNumber, // Uses CH record customer only (no user restriction)
+            "customerNumber":         customerNumber, // Applied only if useCustomerToPartRel is enabled
 			"exportingData":		  this.isExporting
         };
 
@@ -345,7 +350,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
 	performPartNumberQuery(params: FindPartNumberRequestDTO) {
 		return firstValueFrom(this.angularDataService.getPartNumberListWithPagination(params)).then((data) => {
 			if (data.message) {
-				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
 			}
 
@@ -384,12 +389,15 @@ export class PartNumberFindFormComponent implements AfterViewInit {
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};
 
-        // Store customerNumber from params if provided (for complaint-level filtering)
+        // Store customerNumber and useCustomerToPartRel flag from params
         if (params?.customerNumber) {
             this.customerNumberOverride = params.customerNumber;
         } else {
             this.customerNumberOverride = null;
         }
+
+        // Store the useCustomerToPartRel flag to control filtering behavior
+        this.useCustomerToPartRel = params?.useCustomerToPartRel === true;
 
         this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.handleParameterConditions(this.params);

@@ -1,4 +1,4 @@
-import { Router } from '@angular/router';
+﻿import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
 import { BusinessUnitSetupService } from "./businessUnitSetup.service";
 import { BusinessUnitDTOExt, BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
@@ -31,7 +31,6 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarComponents = [];
      
         super.activate();
@@ -134,7 +133,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     }
 
     deleteBuConfirm() {
-        let warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE;
+        let warningYesNoMessage = this.lang().CONFIRM_BU_DELETE;
         this.softWarningMessageClickYes = this.deleteRecord;
         this.softWarningMessageClickNo = null;
         this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -180,7 +179,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     autoClockOnPromptBeforeSave() {
         if (this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt == 'F' && this.domain.toggledAutoClock) {
-            this.warningMessage = this.vari[0].SFE_AUTO_CLOCK_DISABLED;
+            this.warningMessage = this.lang().SFE_AUTO_CLOCK_DISABLED;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveData();
@@ -314,7 +313,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     validateCreateBu() {
         if (this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != "") {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
-                let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
+                let warningMessage = this.lang().PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.addBusinessUnit.buType != "MASTER") {
                 hideModal("#buCreateModal");
@@ -324,7 +323,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 this.createBusinessUnit();
             }
         } else {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -349,13 +348,16 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     }
 
     createBusinessUnit() {
-        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']);
-        this.domain.createNewRecord(this.addBusinessUnit);
+        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']).then(success => {
+            if (success) {
+                this.domain.createNewRecord(this.addBusinessUnit);
+            }
+        });
     }
 
     getGtGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridGtContainer); //Load default config from Grid Component
-        gridConfig.columns = this.businessUnitSetupService.getGtGridColumns( this.vari[0] );
+        gridConfig.columns = this.businessUnitSetupService.getGtGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.columnMinWidth = 200; 
@@ -467,9 +469,9 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     validateBURecordBeforeSave(): boolean {
         let validationMessage: string; 
         if (!this.domain.currentBuRecord.businessUnit || (this.domain.newRec && this.domain.currentBuRecord.businessUnit.length < 3)) {
-            validationMessage = this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT;
+            validationMessage = this.lang().PLEASE_ENTER_VALID_BUSINESS_UNIT;
         } else if(this.domain.currentBuRecord.activateSnSpecialChars == 'T' && isNullOrEmptyZeroAsNotNull(this.domain.currentBuRecord.specialCharacters)) {
-            validationMessage = this.vari[0].PLEASE_ENTER_ONE_OR_MORE_COMMA_DELIMITED_SPECIAL_CHARACTERS_BEFORE_CONTINUING;
+            validationMessage = this.lang().PLEASE_ENTER_ONE_OR_MORE_COMMA_DELIMITED_SPECIAL_CHARACTERS_BEFORE_CONTINUING;
         } else {
             return true;
         }

@@ -3,18 +3,18 @@
     <div class="row">
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button id='mdRoutingOpStepButton1' class="btn btn-md btn-primary" [disabled]=" !opStepListGridData || domain.active == false || !domain.applyOrCancelShow" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
-                <button id='mdRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!domain.applyOrCancelShow || !opStepListGridData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
-                <button id='mdRoutingOpStepButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(isNullOrEmpty(domain.routingData?.routeCode) || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly) || opRecordedEdited" (click)="addStepRelation()">
+                <button id='mdRoutingOpStepButton1' class="btn btn-md btn-primary" [disabled]=" !opStepListGridData || domain.active == false || !domain.applyOrCancelShow" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
+                <button id='mdRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!domain.applyOrCancelShow || !opStepListGridData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="applyRequest()">{{lang().APPLY}}</button>
+                <button id='mdRoutingOpStepButton3' class="btn" attr.title="{{lang().NEW}}" [disabled]="(isNullOrEmpty(domain.routingData?.routeCode) || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly) || opRecordedEdited" (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='mdRoutingOpStepButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!selectedStep || (!domain.routingData) || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !canEditOpStep(selectedStep))" (click)="deleteStepRelation()">
+                <button id='mdRoutingOpStepButton4' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!selectedStep || (!domain.routingData) || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !canEditOpStep(selectedStep))" (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='mdRoutingOpStepButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="saveStepRelation()">
+                <button id='mdRoutingOpStepButton5' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='mdRoutingOpStepButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="rowCancelChanges()">
+                <button id='mdRoutingOpStepButton6' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -28,7 +28,7 @@
             [gridHelper]="opStepGridHelper"
             [results]="opStepListGridData"
             [stateGenericName]= "opStepListGenericName"
-            [lang]= "vari[0]"
+            [lang]= "lang()"
             [templates]="[
                     {templateName: 'operationCodeViewTemplate', template: operationCodeViewTemplate},
                     {templateName: 'operationCodeEditTemplate', template: operationCodeEditTemplate},
@@ -53,7 +53,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingOpStepButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdRoutingOpStepButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -66,8 +66,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingOpStepButton8' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='mdRoutingOpStepButton9' type="button" class="btn-sm btn-primary" (click)="deleteStepRelation(true)" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='mdRoutingOpStepButton8' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='mdRoutingOpStepButton9' type="button" class="btn-sm btn-primary" (click)="deleteStepRelation(true)" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -80,8 +80,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingOpStepButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='mdRoutingOpStepButton11' type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='mdRoutingOpStepButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='mdRoutingOpStepButton11' type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -162,7 +162,7 @@
 </ng-template>
 
 
-<sfe-routing-mass-update-work-order [lang]="vari[0]"></sfe-routing-mass-update-work-order>
-<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lang]="vari[0]" [lookupParams]="opFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-department-find-form *ngIf="departmentFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<sfe-routing-mass-update-work-order [lang]="lang()"></sfe-routing-mass-update-work-order>
+<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lang]="lang()" [lookupParams]="opFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-department-find-form *ngIf="departmentFindFormComponent.componentLoaded" [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>

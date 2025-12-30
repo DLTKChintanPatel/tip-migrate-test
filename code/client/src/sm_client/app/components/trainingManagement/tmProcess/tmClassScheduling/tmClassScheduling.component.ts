@@ -177,9 +177,12 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.navigate(['/app/trainingmanagement/tmclassscheduling/tmclass']);
-        this.domain.createRecord();
-        this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+        this.navToFormViewTab().then(success => {
+            if (success) {
+                this.domain.createRecord();
+                this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+            }
+        });
     }
 
     triggerDelete(): void {
@@ -357,7 +360,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     getTrainingClassAuditGridConfig(): TipGridConfig<TmTrainingClassHist> {
         let gridConfig: TipGridConfig<TmTrainingClassHist> = GridComponent.getGridDefaultConfig(this.tmTrainingClassAuditContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmClassSchedulingService.getClassAuditColumns(this.vari[0]);
+        gridConfig.columns = this.tmClassSchedulingService.getClassAuditColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;

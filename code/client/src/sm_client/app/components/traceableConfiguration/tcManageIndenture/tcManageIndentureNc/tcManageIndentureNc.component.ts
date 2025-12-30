@@ -70,7 +70,7 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
 
     getIpListGridConfig () : TipGridConfig<Nonconform>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureNcService.getTcNcListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcManageIndentureNcService.getTcNcListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

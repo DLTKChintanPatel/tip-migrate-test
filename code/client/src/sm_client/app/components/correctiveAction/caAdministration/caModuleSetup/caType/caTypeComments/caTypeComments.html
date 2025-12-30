@@ -6,7 +6,7 @@
                     [(value)]="domain.currentSelectedRecord.caTypeCommentsText"
             ></dx-html-editor>
             <tip-attachment-bar #caTypeCommentsAttachments
-                [vari]="vari"
+                [lang]="lang()"
                 [(settings)]="caTypeAttachmentSettings"
                 (saveAttachmentGrp)="saveCaTypeAttachment($event)">
             </tip-attachment-bar>

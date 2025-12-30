@@ -65,7 +65,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.router.navigate(['/app/ripartgrouptocommonrelation/ripartgrouplist']);
+                this.navigate(['/app/ripartgrouptocommonrelation/ripartgrouplist']);
             }
         });
     }

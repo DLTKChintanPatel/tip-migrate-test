@@ -8,7 +8,6 @@ import { ReceivingInspectionModule } from "./receivingInspection/receivingInspec
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
-import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
@@ -32,7 +31,6 @@ import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CareportsactionpendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
-
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
 import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.module";
@@ -52,10 +50,8 @@ import { TemperatureControllerMaterialModule } from "./temperatureControlledMate
 import { ErrorModule } from "./error/error.module";
 import { TcsessionvariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
-import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
 import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.module";
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
-import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
 import { ProcessToCommonRelationModule } from "./processToCommonRelation/processToCommonRelation.module";
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
@@ -75,9 +71,7 @@ import { TmSkillLevelModule } from "./trainingManagement/tmProcess/tmSkillLevel/
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
-
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
-import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
@@ -104,9 +98,7 @@ import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
 import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
-
 import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
-
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { LogEventsModule } from "./logEvents/logEvents.module";
@@ -122,18 +114,14 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
-//import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParams/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
-// MIGRATION: SupplierMasterModule removed - migrated to standalone components
-// import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 import { TransferModule } from "./transfer/transfer.module";
-import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.module";
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -155,7 +143,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChangeManagementModule,
     AdvProductQualityModule,
     CaVoidModule,
-    ApqVoidModule,
     FmeVoidModule,
     RskVoidModule,
     FmeEscalationModule,
@@ -195,9 +182,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ErrorModule,
     TcsessionvariablesModule,
     FailureModeEffectsModule,
-    NcTypeSetupModule,
     RepairOrderModule,
-    RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
     ProcessToCommonRelationModule,
@@ -246,12 +231,10 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
-    WorkInstructionModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
     ConfigurationInterfaceModule,
-    ShopFloorExecutionModule,
     DefaultCalibrationModule,
     DmHeaderPageModule,
     ProgramToNcrApprovalRelationModule,
@@ -271,7 +254,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
-    GtProcessModule,
     TestInspectModule,
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,

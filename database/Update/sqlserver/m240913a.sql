@@ -30,8 +30,19 @@ BEGIN
     DECLARE @critTable NVARCHAR(40);
     DECLARE @grpTable NVARCHAR(40);
     DECLARE @sqlStmt NVARCHAR(4000);
+    DECLARE @useNewColumnNames bit = 0;
+    DECLARE @routeRevColumn NVARCHAR(50);
 
     SET NOCOUNT ON;
+
+    -- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+    IF COL_LENGTH('G_WORK_ORDERS', 'AUDIT_TRAIL_REVISION') IS NOT NULL
+        SET @useNewColumnNames = 1;
+
+    IF @useNewColumnNames = 1
+        SET @routeRevColumn = 'AUDIT_TRAIL_REVISION';
+    ELSE
+        SET @routeRevColumn = 'ROUTE_REV';
 
     SET @critTable = @attachmentModule + '_CRIT_ATTACH';
     SET @grpTable = @attachmentModule + '_GRP_TO_ATTACH';
@@ -89,7 +100,7 @@ BEGIN
             ON src.WORK_ORDER = src3.WORK_ORDER
                 AND src.STEP_ORDER = src3.STEP_ORDER
                 AND src.STEP_ORDER_SUB = src3.STEP_ORDER_SUB
-                AND src2.ROUTE_REV = src3.ROUTE_REV
+                AND src2.' + @routeRevColumn + ' = src3.' + @routeRevColumn + '
                 AND src.BUSINESS_UNIT = src3.BUSINESS_UNIT'
             ELSE ''
         END + '

@@ -135,13 +135,8 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         this.showInventoryItemNumber = false;
         this.visibleItems = [];
         this.tcmSetup = {};
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         this.nextId = 1;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
@@ -298,7 +293,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
 
     getTcmFilteredWorkOrderBomGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcmFilteredWorkOrderBomGridContainer);
-        gridConfig.columns = this.tcmTransactionOutService.getTcmFilteredWorkOrderBomGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcmTransactionOutService.getTcmFilteredWorkOrderBomGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -351,7 +346,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
 
     getAvailableMaterialGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.availableMaterialGridContainer);
-        gridConfig.columns = this.tcmTransactionOutService.getAvailableMaterialGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcmTransactionOutService.getAvailableMaterialGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -528,7 +523,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcmTransactionOutGridContainer);
-        gridConfig.columns = this.tcmTransactionOutService.getGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcmTransactionOutService.getGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

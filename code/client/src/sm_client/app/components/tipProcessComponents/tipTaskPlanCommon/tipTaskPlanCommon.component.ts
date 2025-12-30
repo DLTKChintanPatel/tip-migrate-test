@@ -1,4 +1,4 @@
-import { Component, model, output } from "@angular/core";
+import { Component, input, model, output } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -16,12 +16,11 @@ import { Enums } from "src/sm_client/app/components/common/enums-angular";
     ],    
 })
 export class TipTaskPlanCommonComponent {
-    vari?: any;
+    lang = input<any>();
     reasonDateExtended = model<string>('');
     onReasonDateExtendedModalClosed = output<ReasonDateExtendedModalClosedEvent>();
 
     constructor (public tipSharedService: TipSharedService) {
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
 	}
 
     showReasonDateExtendedCommentModal (): void {
@@ -57,7 +56,7 @@ export class TipTaskPlanCommonComponent {
     }
 
     getVariMessage (message: string): string {
-        return getVariMessage(this.vari, message);
+        return getVariMessage(this.lang(), message);
     }
 
     showPreventWarningMessage (message: string): Promise<string> {

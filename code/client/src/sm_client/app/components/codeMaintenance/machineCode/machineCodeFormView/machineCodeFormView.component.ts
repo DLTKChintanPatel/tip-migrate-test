@@ -32,8 +32,6 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any = {};
-    vari: any[];
-
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -48,8 +46,6 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
-
-        this.vari = this.angularDataService.languageObject;
         this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
@@ -94,7 +90,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     validationCheck() {
         let isValid = true;
         if (!this.record.machine) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING';
+            let warningMessage = this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             isValid = false;
         }
@@ -114,8 +110,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         this.machineCodeFormViewService.saveOrUpdateSpcMachine(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.lang().MACHINE_CODE);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.spcMachine) {
                 this.domain.currentSelectedRecord = data.spcMachine;
@@ -147,7 +143,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

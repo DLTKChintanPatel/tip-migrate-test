@@ -2,7 +2,6 @@
 import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { InventoryMasterCommonController, keyValueType } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
@@ -10,7 +9,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
-import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType, ValueSourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -18,7 +17,6 @@ import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMm
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { KeyPressEvent } from 'devextreme/ui/text_box';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
@@ -43,18 +41,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     styleUrls: ['./revised-modal.css'],
     standalone: true,
     imports: [
-    QueryBuilderComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule,
-    GridComponent,
-    TipAttachmentBarComponent,
-    TipConditionFormatComponent,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule
-  ],
-
+        QueryBuilderComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipConditionFormatComponent,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     inventoryMasterListGridContainer: string;
@@ -301,7 +297,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inventoryMasterListGridContainer);
-        gridConfig.columns = this.inventoryMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.inventoryMasterListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -373,7 +369,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
         gridConfig.stateStoring = this.inventoryMasterListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.inventoryMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
         }));
 
@@ -489,7 +485,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     getInventoryMasterMassUpdateListGridConfig(self) {
         //Load default config from Grid Component
         let inventoryMasterMassUpdateListGridConfig = GridComponent.getGridDefaultConfig(this.inventoryMasterMassListGridContainer);
-        inventoryMasterMassUpdateListGridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(self.vari[0]);
+        inventoryMasterMassUpdateListGridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(self.lang());
         inventoryMasterMassUpdateListGridConfig.wordWrapEnabled = true;
         inventoryMasterMassUpdateListGridConfig.height = 400;
         inventoryMasterMassUpdateListGridConfig.scrolling = {
@@ -586,7 +582,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 showModal("#inventoryMassUpdateModal");
             } else {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("MIXED_STATUS_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
