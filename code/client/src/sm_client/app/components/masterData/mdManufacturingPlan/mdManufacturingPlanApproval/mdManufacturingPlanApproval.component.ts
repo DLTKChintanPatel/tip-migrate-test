@@ -735,11 +735,21 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachmentBar.settings.prevAttachGrp = this.originalCommentAttachmentGrpAppr;
-        this.updateCommentsAttachmentBar.settings.attachmentGrp = this.parentObject.attachGrpAppr;
-        this.updateCommentsAttachmentBar.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
-        this.updateCommentsAttachmentBar.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachmentBar]);
+        const settings = this.updateCommentsAttachmentBar.settings();
+        this.updatecommentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.originalCommentAttachmentGrpAppr,
+            attachmentGrp: this.parentObject.attachGrpAppr,
+            planNumber: this.domain.currentSelectedRecord.planNumber,
+            planRevision: this.domain.currentSelectedRecord.planRevision
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updatecommentsAttachSettings],
+            this.updateCommentsAttachmentBar.attachmentService,
+            this.updateCommentsAttachmentBar.lang()
+        );
     }
 
     setWithUpdatedValue(data) {

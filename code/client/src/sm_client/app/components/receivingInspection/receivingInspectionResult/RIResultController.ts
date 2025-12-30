@@ -2126,13 +2126,28 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        this.inspectorsRemarksAttachment.settings.prevAttachGrp = this.prevInspectorsAttachGrp;
-        this.inspectorsRemarksAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
-            null, "Inspector Remarks", this.domain.currentSelectedRI.risn);
-        this.faiScopeAttachment.settings.prevAttachGrp = this.faiScopeAttachment.settings.attachmentGrp;
-        this.faiScopeAttachment.settings.attachmentGrp = this.riFirstArticle?.faiScopeAttachGrp;
-        this.faiScopeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
-            null, "Scope of First Article Inspection", this.domain.currentSelectedRI.risn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorsRemarksAttachment, this.faiScopeAttachment]);
+        const inspectorsSettings = this.inspectorsRemarksAttachment.settings();
+        this.inspectorsRemarksSettings = {
+            ...inspectorsSettings,
+            prevAttachGrp: this.prevInspectorsAttachGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+                null, "Inspector Remarks", this.domain.currentSelectedRI.risn)
+        };
+
+        const faiSettings = this.faiScopeAttachment.settings();
+        this.faiScopeSettings = {
+            ...faiSettings,
+            prevAttachGrp: faiSettings.attachmentGrp,
+            attachmentGrp: this.riFirstArticle?.faiScopeAttachGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+                null, "Scope of First Article Inspection", this.domain.currentSelectedRI.risn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.inspectorsRemarksSettings, this.faiScopeSettings],
+            this.inspectorsRemarksAttachment.attachmentService,
+            this.inspectorsRemarksAttachment.lang()
+        );
     }
 }

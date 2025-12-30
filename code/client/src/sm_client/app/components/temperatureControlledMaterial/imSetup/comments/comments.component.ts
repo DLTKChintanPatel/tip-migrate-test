@@ -28,9 +28,9 @@ import {CommentsService} from "./comments.service";
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;
-    commentsAttachSettings = signal<TipAttachmentSettings | null>(null);
     commentsService: CommentsService;
     memoLoading = signal<boolean>(false);
+    commentsAttachSettings = signal<TipAttachmentSettings>({} as TipAttachmentSettings);
 
     commentsTextEditor = viewChild<DxHtmlEditorComponent>("commentsTextEditor");
     commentsAttachmentBar = viewChild<TipAttachmentBarComponent>("commentsAttachment");
@@ -110,19 +110,21 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
         // Update read-only signal before creating settings
         this.updateIsFieldReadOnlySignal();
 
-        const settings: TipAttachmentSettings = {
+        let user = this.getUser();
+        let userData = user.getUserData();
+
+        this.domain.attachmentSettings = {
             "isViewOnly": this.isFieldReadOnlySignal(),
             "moduleType": "TCM",
-            "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
+            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
+            "maxAttachmentSize": userData.setupObj.maxAttachmentSize,
+            "allowProprietary": (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
+            "canShowProprietary": (userData.businessUnitObj.proprietaryAttachments == "T"),
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "attachmentGrp": this.domain.currentSelectedRecord.commentsAttachmentGrp,
             "viewingDoc": false,
         };
-        this.commentsAttachSettings.set(settings);
-        this.setupAttachBars(settings);
+
         const attachmentBar = this.commentsAttachmentBar();
         if (attachmentBar) {
             this.domain.allAttachmentBarComponents = [attachmentBar];

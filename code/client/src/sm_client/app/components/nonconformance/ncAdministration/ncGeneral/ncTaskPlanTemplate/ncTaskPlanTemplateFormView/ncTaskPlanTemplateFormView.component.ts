@@ -849,21 +849,31 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: TaskPlanTemplateLowerDTO[]): void {
-        this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
-        this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList = [];
+        const taskCodeSettings = this.ncTaskCodeAttachment.settings();
+        this.ncTaskCodeAttachmentSettings = {
+            ...taskCodeSettings,
+            prevAttachGrp: taskCodeSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of savedData) {
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
+                this.ncTaskCodeAttachmentSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:     this.ncTaskCodeAttachment.settings.moduleType,
+                    moduleType:     this.ncTaskCodeAttachmentSettings.moduleType,
                     businessUnit:   savedRow.businessUnit,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Corrective Action/Preventive Action Description",
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskCodeAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.ncTaskCodeAttachmentSettings],
+            this.ncTaskCodeAttachment.attachmentService,
+            this.ncTaskCodeAttachment.lang()
+        );
     }
 }

@@ -1401,9 +1401,19 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachment.settings.prevAttachGrp = this.updateCommentsAttachment.settings.attachmentGrp;
-        this.updateCommentsAttachment.settings.attachmentGrp = this.ncRecord.attachGrpAppr;
-        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
+        const settings = this.updateCommentsAttachment.settings();
+        this.updateCommentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.ncRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updateCommentsAttachSettings],
+            this.updateCommentsAttachment.attachmentService,
+            this.updateCommentsAttachment.lang()
+        );
     }
 }// Missing CommonModule export

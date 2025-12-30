@@ -2110,25 +2110,35 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     updateDmWhereUsedList(): void {
         let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
         if (clsAttachment) {
-            clsAttachment.settings.prevAttachGrp = clsAttachment.settings.attachmentGrp;
-            clsAttachment.settings.dmWhereUsedDTOList = [];
+            const clsSettings = clsAttachment.settings();
+            this.clsAttachSettings = {
+                ...clsSettings,
+                prevAttachGrp: clsSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedLine of this.ncData.nclinesCls) {
                 let prevLine = this.ncDataCopy.nclinesCls?.find(row => row.nclineClsPk == savedLine.nclineClsPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
                     let tempObjForDmWhereDTO = {
-                        moduleType:     clsAttachment.settings.moduleType,
-                        businessUnit:   clsAttachment.settings.businessUnit,
+                        moduleType:     this.clsAttachSettings.moduleType,
+                        businessUnit:   this.clsAttachSettings.businessUnit,
                         partAssetNum:   this.domain.ncData.ncPn,
                         critTaskSerial: null,
                         seqSuppNum:     this.ncRecord.ncsn.toString(),
                         attachBarName:  "Closure Comments"};
-                    clsAttachment.settings.dmWhereUsedDTOList.push({
+                    this.clsAttachSettings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         ...tempObjForDmWhereDTO});
                 }
             };
-            TipAttachmentBarComponent.updateDmWhereUsedList([clsAttachment]);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.clsAttachSettings],
+                clsAttachment.attachmentService,
+                clsAttachment.lang()
+            );
         }
     }
 
