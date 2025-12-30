@@ -1276,18 +1276,20 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     updateDmWhereUsedList(): void {
-        this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = this.taskDescriptionAttachmentComponent.settings.attachmentGrp;
-        this.taskResultAttachmentComponent.settings.prevAttachGrp = this.taskResultAttachmentComponent.settings.attachmentGrp;
-        this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList = [];
-        this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        const taskDescCurrentSettings = this.taskDescriptionAttachmentComponent.settings();
+        const taskResultCurrentSettings = this.taskResultAttachmentComponent.settings();
+
+        const taskDescDmWhereUsedDTOList = [];
+        const taskResultDmWhereUsedDTOList = [];
+
         for (let savedRow of this.cmTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                taskDescDmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:     this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
+                    moduleType:     taskDescCurrentSettings.moduleType,
+                    businessUnit:   taskDescCurrentSettings.businessUnit,
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Task Instructions",
@@ -1295,11 +1297,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
-                this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                taskResultDmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.attachGrpResult : 0,
                     attachmentGrp:  savedRow.attachGrpResult ?? 0,
-                    moduleType:     this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit:   this.taskResultAttachmentComponent.settings.businessUnit,
+                    moduleType:     taskResultCurrentSettings.moduleType,
+                    businessUnit:   taskResultCurrentSettings.businessUnit,
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Results/Action Taken",
@@ -1307,7 +1309,24 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent]);
+
+        this.taskDescriptionAttachSettings = {
+            ...taskDescCurrentSettings,
+            prevAttachGrp: taskDescCurrentSettings.attachmentGrp,
+            dmWhereUsedDTOList: taskDescDmWhereUsedDTOList
+        };
+        this.taskResultsAttachSettings = {
+            ...taskResultCurrentSettings,
+            prevAttachGrp: taskResultCurrentSettings.attachmentGrp,
+            dmWhereUsedDTOList: taskResultDmWhereUsedDTOList
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.taskDescriptionAttachSettings, this.taskResultsAttachSettings],
+            this.taskDescriptionAttachmentComponent.attachmentService,
+            this.taskDescriptionAttachmentComponent.lang()
+        );
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

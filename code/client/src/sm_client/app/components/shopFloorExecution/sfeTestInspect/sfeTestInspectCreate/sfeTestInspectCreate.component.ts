@@ -2726,10 +2726,21 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     updateDmWhereUsedList(): void {
-        this.resultAttachmentComponent.settings.prevAttachGrp = 0;
-        this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
-            null, "Test & Insp Result Comments", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
+        const resultSettings = this.resultAttachmentComponent.settings();
+        this.resultAttachSettings = {
+            ...resultSettings,
+            prevAttachGrp: resultSettings.attachmentGrp,
+            attachmentGrp: this.resultAttachSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
+                null, "Test & Insp Result Comments", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultAttachSettings],
+            this.resultAttachmentComponent.attachmentService,
+            this.resultAttachmentComponent.lang()
+        );
     }
 
     isSerialNumberScrapped(options) {

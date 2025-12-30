@@ -3238,21 +3238,49 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     updateDmWhereUsedListForAmRecord(): void {
         let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "auditorsRemarks");
         if (dmAttachmentBarComponent) {
-            this.auditorsRemarksAttachSettings.prevAttachGrp = this.domain.amRecord.attachmentGrp;
+            const currentSettings = dmAttachmentBarComponent.settings();
+            this.auditorsRemarksAttachSettings = {
+                ...this.auditorsRemarksAttachSettings,
+                prevAttachGrp: this.domain.amRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    null, "Auditor's Remarks", this.domain.amRecord.amsn)
+            };
             this.domain.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp;
-            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
-            null, "Auditor's Remarks", this.domain.amRecord.amsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+
+            // Update element reference with complete settings
+            // This ensures tip-qa-ui receives updated data when input signal triggers
+            this.updateElementAttachmentSettings("auditorsRemarks", this.auditorsRemarksAttachSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.auditorsRemarksAttachSettings],
+                dmAttachmentBarComponent.attachmentService,
+                dmAttachmentBarComponent.lang()
+            );
         }
     }
 
     updateDmWhereUsedListForCriteria(prevResultAttachmentGrp: number): void {
         let dmAttachmentBarComponent = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "resultText");
         if (dmAttachmentBarComponent) {
-            this.resultAttachSettings.prevAttachGrp = prevResultAttachmentGrp;
-            dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
-            this.selRowData.amResult.critCode, "Results", this.domain.amRecord.amsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+            const currentSettings = dmAttachmentBarComponent.settings();
+            this.resultAttachSettings = {
+                ...this.resultAttachSettings,
+                prevAttachGrp: prevResultAttachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    this.selRowData.amResult.critCode, "Results", this.domain.amRecord.amsn)
+            };
+
+            // Update element reference with complete settings
+            // This ensures tip-qa-ui receives updated data when input signal triggers
+            this.updateElementAttachmentSettings("resultText", this.resultAttachSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.resultAttachSettings],
+                dmAttachmentBarComponent.attachmentService,
+                dmAttachmentBarComponent.lang()
+            );
         }
     }
 
@@ -3336,8 +3364,38 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     canEditPopup(): boolean {
-        return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S" 
+        return !this.isRecordViewOnly && (this.domain.amRecord.auditStatus == "S"
                 || (this.domain.amRecord.auditStatus == "C" && this.domain.amPwadmin.alwCompleteAudit == "T"));
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through criteriaSectionElements and resultSectionElements to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.criteriaSectionElements,
+            this.resultSectionElements
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 
 }

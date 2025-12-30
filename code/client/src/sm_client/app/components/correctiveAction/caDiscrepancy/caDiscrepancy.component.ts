@@ -1810,6 +1810,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 									if (data.caLineCls) {
 										this.domain.caData.caClosure = data.caLineCls;
 									}
+									this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 									if (!this.caLineItem.riskInitiated) {
 										this.caDiscrepancyData.calineD = data.caLineDList;
 										this.loadContainmentTexts().then(element => {
@@ -2765,79 +2766,171 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         if (this.caLineItem.closureCommentsEdited) {
             dmAttachmentBarComponents = [this.closureAttachment];
-            this.closureAttachment.settings.prevAttachGrp = this.prevClsAttachGrp;
-			this.closureAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
-			 this.domain.getCaRecord().caPn, null, "Closure Comments", this.domain.getCaRecord().casn);
+            const closureSettings = this.closureAttachment.settings();
+            this.closureAttachmentSettings = {
+                ...closureSettings,
+                prevAttachGrp: this.prevClsAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+                    this.domain.getCaRecord().caPn, null, "Closure Comments", this.domain.getCaRecord().casn)
+            };
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
-			discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
-			discrepancyAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-			 null, "Discrepancy Description", this.domain.getCaRecord().casn);
+            const discSettings = discrepancyAttachment.settings();
+            this.discrepancyAttachSettings = {
+                ...discSettings,
+                prevAttachGrp: discSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+                    null, "Discrepancy Description", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
         let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
         if (eraAttachment) {
             dmAttachmentBarComponents.push(eraAttachment);
-			eraAttachment.settings.prevAttachGrp = eraAttachment.settings.attachmentGrp;
-			eraAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-			 null, "ERA Comments", this.domain.getCaRecord().casn);
+            const eraSettings = eraAttachment.settings();
+            this.eraAttachSettings = {
+                ...eraSettings,
+                prevAttachGrp: eraSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+                    null, "ERA Comments", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
-			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
-			containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-			 null, "Containment Comments", this.domain.getCaRecord().casn);
+            const containSettings = containmentAttachment.settings();
+            this.containmentAttachSettings = {
+                ...containSettings,
+                prevAttachGrp: containSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+                    null, "Containment Comments", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
         let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
         if (riskAssessmentAttachment) {
             dmAttachmentBarComponents.push(riskAssessmentAttachment);
-			riskAssessmentAttachment.settings.prevAttachGrp = riskAssessmentAttachment.settings.attachmentGrp;
-			riskAssessmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-			 null, "Risk Assessment Comments", this.domain.getCaRecord().casn);
+            const riskSettings = riskAssessmentAttachment.settings();
+            this.riskAssessmentAttachSettings = {
+                ...riskSettings,
+                prevAttachGrp: riskSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
+                    null, "Risk Assessment Comments", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
-        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineD) {
             let prevLine = this.caDataCopy.calineD?.find(row => row.calineDPk == savedLine.calineDPk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
-                discrepancyAttachment.settings.dmWhereUsedDTOList.push({
+                this.discrepancyAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
 					attachmentGrp: savedLine.attachmentGrp ?? 0,
-					moduleType:    discrepancyAttachment.settings.moduleType,
-					businessUnit:  discrepancyAttachment.settings.businessUnit,
-					...discrepancyAttachment.settings.additionalDmWhereUsedData
+					moduleType:    this.discrepancyAttachSettings.moduleType,
+					businessUnit:  this.discrepancyAttachSettings.businessUnit,
+					...this.discrepancyAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (eraAttachment && (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp)) {
-                eraAttachment.settings.dmWhereUsedDTOList.push({
+                this.eraAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0,
 					attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
-					moduleType:    eraAttachment.settings.moduleType,
-					businessUnit:  eraAttachment.settings.businessUnit,
-					...eraAttachment.settings.additionalDmWhereUsedData
+					moduleType:    this.eraAttachSettings.moduleType,
+					businessUnit:  this.eraAttachSettings.businessUnit,
+					...this.eraAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
-                containmentAttachment.settings.dmWhereUsedDTOList.push({
+                this.containmentAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
 					attachmentGrp: savedLine.containAttachmentGrp ?? 0,
-					moduleType:    containmentAttachment.settings.moduleType,
-					businessUnit:  containmentAttachment.settings.businessUnit,
-					...containmentAttachment.settings.additionalDmWhereUsedData
+					moduleType:    this.containmentAttachSettings.moduleType,
+					businessUnit:  this.containmentAttachSettings.businessUnit,
+					...this.containmentAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (riskAssessmentAttachment && (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp)) {
-                riskAssessmentAttachment.settings.dmWhereUsedDTOList.push({
+                this.riskAssessmentAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0,
 					attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
-					moduleType:    riskAssessmentAttachment.settings.moduleType,
-					businessUnit:  riskAssessmentAttachment.settings.businessUnit,
-					...riskAssessmentAttachment.settings.additionalDmWhereUsedData
+					moduleType:    this.riskAssessmentAttachSettings.moduleType,
+					businessUnit:  this.riskAssessmentAttachSettings.businessUnit,
+					...this.riskAssessmentAttachSettings.additionalDmWhereUsedData
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+		// Update element references AFTER API call
+        // This ensures tip-qa-ui receives complete data when input signal triggers
+        // Method now searches across ALL view arrays (handles custom UI layouts)
+        if (discrepancyAttachment) {
+            this.updateElementAttachmentSettings("descriptionText", this.discrepancyAttachSettings);
+        }
+        if (eraAttachment) {
+            this.updateElementAttachmentSettings("eraText", this.eraAttachSettings);
+        }
+        if (containmentAttachment) {
+            this.updateElementAttachmentSettings("containmentText", this.containmentAttachSettings);
+        }
+        if (riskAssessmentAttachment) {
+            this.updateElementAttachmentSettings("riskAssessmentText", this.riskAssessmentAttachSettings);
+        }
+
+        // Build settings array from parent settings (not component settings)
+        // This avoids timing issues with Angular change detection
+        const settingsArray = [
+            discrepancyAttachment ? this.discrepancyAttachSettings : null,
+            eraAttachment ? this.eraAttachSettings : null,
+            containmentAttachment ? this.containmentAttachSettings : null,
+            riskAssessmentAttachment ? this.riskAssessmentAttachSettings : null
+        ].filter(s => s !== null) as TipAttachmentSettings[];
+
+        // Call new static method with settings directly
+        if (settingsArray.length > 0 && dmAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                settingsArray,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
+
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference across all view arrays
+     * Searches through all views (generalView, responseActionView, containmentActionView,
+     * riskAssessmentView, adminDrawerView, popupView) to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.generalView,
+            this.responseActionView,
+            this.containmentActionView,
+            this.riskAssessmentView,
+            this.adminDrawerView,
+            this.popupView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 
 	cleanup(eventType, event) {

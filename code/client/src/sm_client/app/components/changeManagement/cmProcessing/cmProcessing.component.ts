@@ -1984,23 +1984,117 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "processingComment");
-        if (processingCommentAttach) {
-            processingCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
-                null, "Processing Comments", this.cmRecord.cmsn);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            // First update all attachment bars with prevAttachGrp
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
+            });
+
+            // Then update specific bars with additionalDmWhereUsedData
+            let processingCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "processingComment");
+            if (processingCommentAttach) {
+                const idx = this.domain.allAttachmentBarComponents.indexOf(processingCommentAttach);
+                if (idx !== -1) {
+                    this.domain.allAttachmentBarSettings[idx] = {
+                        ...this.domain.allAttachmentBarSettings[idx],
+                        attachmentGrp: this.cmRecord.processingAttachGrp,
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                            null, "Processing Comments", this.cmRecord.cmsn)
+                    };
+                }
+            }
+
+            let changeDescCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "changeDescComment");
+            if (changeDescCommentAttach) {
+                const idx = this.domain.allAttachmentBarComponents.indexOf(changeDescCommentAttach);
+                if (idx !== -1) {
+                    this.domain.allAttachmentBarSettings[idx] = {
+                        ...this.domain.allAttachmentBarSettings[idx],
+                        attachmentGrp: this.cmRecord.changeDescAttachGrp,
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                            null, "Change Description", this.cmRecord.cmsn)
+                    };
+                }
+            }
+
+            let reasonForChangeCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "reasonForChangeComment");
+            if (reasonForChangeCommentAttach) {
+                const idx = this.domain.allAttachmentBarComponents.indexOf(reasonForChangeCommentAttach);
+                if (idx !== -1) {
+                    this.domain.allAttachmentBarSettings[idx] = {
+                        ...this.domain.allAttachmentBarSettings[idx],
+                        attachmentGrp: this.cmRecord.reasonChangeAttachGrp,
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                            null, "Reason For Change", this.cmRecord.cmsn)
+                    };
+                }
+            }
+
+            this.getAllAttachments();
+
+            // Update element references with complete settings
+            // This ensures tip-qa-ui receives updated data when input signal triggers
+            if (processingCommentAttach) {
+                const idx = this.domain.allAttachmentBarComponents.indexOf(processingCommentAttach);
+                if (idx !== -1) {
+                    this.updateElementAttachmentSettings("processingComment", this.domain.allAttachmentBarSettings[idx]);
+                }
+            }
+            if (changeDescCommentAttach) {
+                const idx = this.domain.allAttachmentBarComponents.indexOf(changeDescCommentAttach);
+                if (idx !== -1) {
+                    this.updateElementAttachmentSettings("changeDescComment", this.domain.allAttachmentBarSettings[idx]);
+                }
+            }
+            if (reasonForChangeCommentAttach) {
+                const idx = this.domain.allAttachmentBarComponents.indexOf(reasonForChangeCommentAttach);
+                if (idx !== -1) {
+                    this.updateElementAttachmentSettings("reasonForChangeComment", this.domain.allAttachmentBarSettings[idx]);
+                }
+            }
+
+            // Use new method with settings directly (avoids timing issues)
+            if (this.domain.allAttachmentBarSettings.length > 0) {
+                TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                    this.domain.allAttachmentBarSettings,
+                    this.domain.allAttachmentBarComponents[0].attachmentService,
+                    this.domain.allAttachmentBarComponents[0].lang()
+                );
+            }
         }
-        let changeDescCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "changeDescComment");
-        if (changeDescCommentAttach) {
-            changeDescCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
-                null, "Change Description", this.cmRecord.cmsn);
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through engineeringSectionView and standardView to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.engineeringSectionView,
+            this.standardView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
         }
-        let reasonForChangeCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "reasonForChangeComment");
-        if (reasonForChangeCommentAttach) {
-            reasonForChangeCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
-                null, "Reason For Change", this.cmRecord.cmsn);
-        }
-        this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 }

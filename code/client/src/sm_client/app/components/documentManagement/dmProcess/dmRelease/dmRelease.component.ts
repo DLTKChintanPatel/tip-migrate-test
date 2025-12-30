@@ -79,7 +79,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     customerFindFormRef = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     supplierFindFormRef = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
-	
+
 	constructor(private dmReleaseService: DmReleaseService, tipSharedService: TipSharedService, domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService, router: Router) {
 		super('dmRelease', domain, tipSharedService, dmProcessService, notificationService, router);
         this.notificationService = notificationService;
@@ -147,11 +147,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 	}
-	
+
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
-	
+
 	ngAfterViewInit(): void {
 		if (!isObjectNullOrEmpty(this.lang())) {
 			this.dmReleaseGridConfig.set(this.getDmReleaseGridConfig());
@@ -741,12 +741,21 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
     updateDmWhereUsedList(): void {
-        const dmData = this.domain.dmData();
-        this.dmReleaseAttachmentComponent().settings.prevAttachGrp = this.dmReleaseAttachmentComponent().settings.attachmentGrp;
-        this.dmReleaseAttachmentComponent().settings.attachmentGrp = dmData.dmRecord.attachGrpRel;
-        this.dmReleaseAttachmentComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            null, "Release Comments", dmData.dmRecord.dmsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmReleaseAttachmentComponent()]);
+        const settings = this.dmReleaseAttachmentComponent().settings();
+        this.commentAttachSettings.set({
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.domain.dmData().dmRecord.attachGrpRel,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                null, "Release Comments", this.domain.dmData().dmRecord.dmsn)
+        });
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachSettings()],
+            this.dmReleaseAttachmentComponent().attachmentService,
+            this.dmReleaseAttachmentComponent().lang()
+        );
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

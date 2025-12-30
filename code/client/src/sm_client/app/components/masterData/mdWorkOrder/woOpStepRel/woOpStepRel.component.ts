@@ -18,6 +18,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "s
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
+import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
@@ -1148,21 +1149,36 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
      }
 
     updateDmWhereUsedList(): void {
-        this.stepOrderAttachComponent().settings.prevAttachGrp = this.stepOrderAttachComponent().settings.attachmentGrp;
-        this.stepOrderAttachComponent().settings.dmWhereUsedDTOList = [];
+        // Get current settings by calling the signal function
+        const currentSettings = this.stepOrderAttachComponent().settings();
+        const dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+
         for (let savedOpStep of this.updatedOpSteps) {
             let prevOpStep = this.opStepListGridDataCopy?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
-                this.stepOrderAttachComponent().settings.dmWhereUsedDTOList.push({
+                dmWhereUsedDTOList.push({
                     prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType:    this.stepOrderAttachComponent().settings.moduleType,
-                    businessUnit:  this.stepOrderAttachComponent().settings.businessUnit,
+                    moduleType:    currentSettings.moduleType,
+                    businessUnit:  currentSettings.businessUnit,
                     operationCode: savedOpStep.operationCode,
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent()]);
+
+        // Update the local settings object (source) instead of attachment bar's input signal
+        this.stepOrderAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            dmWhereUsedDTOList: dmWhereUsedDTOList
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.stepOrderAttachSettings],
+            this.stepOrderAttachComponent().attachmentService,
+            this.stepOrderAttachComponent().lang()
+        );
     }
      
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
