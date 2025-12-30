@@ -65,10 +65,10 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     domain: SpecificInstructionDomain;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     customDataCaptureView: any[];
-    customElementData = signal<any>(null);
-    buildElementsList = signal<any>(null);
+    customElementData = signal<any>({});
+    buildElementsList = signal<any>({});
     originalTimeLapseEvents = signal<any[]>([]);
-    displaySpecInstHeader = signal<boolean | null>(null);
+    displaySpecInstHeader = signal<boolean>(true);
     stateParams: any;
     navigationService: NavigationService;
     recordAssetGroupsGridContainer: string;
@@ -88,7 +88,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     specificInstructionAuditTrailListGenericName: string;
     specificInstructionAuditTrailListGridData = signal<any[]>([]);
     specificInstructionAuditTrailListGridCanEdit = signal<boolean>(false);
-    specificInstructionAuditTrailSelectedRecord = signal<any>(null);
+    specificInstructionAuditTrailSelectedRecord = signal<any>({});
     currentSpecificInstructionAuditTrailGridResults = signal<any[]>([]);
     qyeryButton = signal<boolean>(false);
     auditTrailFirstLoad = signal<boolean>(false);
@@ -177,22 +177,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.customDataCaptureView = [];
         this.elementRef = elementRef;
-        this.customElementData.set({});
-        this.buildElementsList.set({});
-        this.originalTimeLapseEvents.set([]);
-        this.specificInstructionAuditTrailSelectedRecord.set({});
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
         this.stateParams = this.navigationService.getCurrentParams();
         this.tinyMceLoaded = false;
         this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinymceFirstLoad = true;
-        this.isAuditTrailGridContentReady.set(false);
-        this.isAuditTrailScreen.set(false);
-
-        if (this.displaySpecInstHeader() == null) {
-            this.displaySpecInstHeader.set(true);
-        }
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             self.saveData();
@@ -748,15 +738,15 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 const mapSource = self.mapSource();
                 mapSource.filter( filter ? filter : null );
                 mapSource.sort( sortOptions ? sortOptions : null );
-                self.currentSpecificInstructionAuditTrailGridResults = mapSource.store()._array;
+                self.currentSpecificInstructionAuditTrailGridResults.set(mapSource.store()._array);
                 if ( filter || sortOptions ) {
                     mapSource.load()
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
-                            self.currentSpecificInstructionAuditTrailGridResults = items;
+                            self.currentSpecificInstructionAuditTrailGridResults.set(items);
                             if ( !self.auditTrailFirstLoad() ) {
                                 self.currentRecordIndex.set(0);
-                                self.specificInstructionAuditTrailSelectedRecord = self.currentSpecificInstructionAuditTrailGridResults[self.currentRecordIndex()];
+                                self.specificInstructionAuditTrailSelectedRecord.set(self.currentSpecificInstructionAuditTrailGridResults()[self.currentRecordIndex()]);
                                 self.changeAuditTrailSelectedRow();
                             } else {
                                 self.auditTrailFirstLoad.set(false);
