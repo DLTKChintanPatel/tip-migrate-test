@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12 text-center">
@@ -16,7 +15,7 @@
                                 <label>{{lang().NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation1' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyNew"
+                                <input id='rskTypeEscalation1' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escNotifyNew" (ngModelChange)="updateRecordField('escNotifyNew', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().NEW_ONLY, 'Warn_User')" />
                             </div>
                         </div>
@@ -27,7 +26,7 @@
                                 <label>{{lang().WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation2' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWp"
+                                <input id='rskTypeEscalation2' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escNotifyWp" (ngModelChange)="updateRecordField('escNotifyWp', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().WP_STAR, 'Warn_User')" />
                             </div>
                         </div>
@@ -40,7 +39,7 @@
                                 <label>{{lang().WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation3' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa"
+                                <input id='rskTypeEscalation3' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escNotifyWa" (ngModelChange)="updateRecordField('escNotifyWa', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().WA_ONLY, 'Warn_User')" />
                             </div>
                         </div>
@@ -53,7 +52,7 @@
                                 <label>{{lang().WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation4' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl"
+                                <input id='rskTypeEscalation4' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escNotifyWcl" (ngModelChange)="updateRecordField('escNotifyWcl', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().WCL_ONLY, 'Warn_User')" />
                             </div>
                         </div>
@@ -64,10 +63,9 @@
                         <label>{{lang().WARN_USER_NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <input id="notifiTempltWarnUser" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltWarnUser"
-                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltWarnUser')" (focus)="helpModalListener(lang().NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                        <input id="notifiTempltWarnUser" type="text" maxlength="100" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().notifiTempltWarnUser" (ngModelChange)="updateRecordField('notifiTempltWarnUser', $event)" [disabled]="domain.isScreenReadOnly()" (blur)="validateNotificationTemplate('notifiTempltWarnUser')" (focus)="helpModalListener(lang().NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                         <span (click)="openNotificationTemplateFindForm('notifiTempltWarnUser')"
-                            [hidden]="domain.isScreenReadOnly"
+                            [hidden]="domain.isScreenReadOnly()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -84,7 +82,7 @@
                                 <label>{{lang().NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation5' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueNew"
+                                <input id='rskTypeEscalation5' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escOverdueNew" (ngModelChange)="updateRecordField('escOverdueNew', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().NEW_ONLY, 'Escalation')" />
                             </div>
                         </div>
@@ -95,7 +93,7 @@
                                 <label>{{lang().WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation6' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWp"
+                                <input id='rskTypeEscalation6' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escOverdueWp" (ngModelChange)="updateRecordField('escOverdueWp', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().WP_STAR, 'Escalation')" />
                             </div>
                         </div>
@@ -108,7 +106,7 @@
                                 <label>{{lang().WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation7' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa"
+                                <input id='rskTypeEscalation7' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escOverdueWa" (ngModelChange)="updateRecordField('escOverdueWa', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().WA_ONLY,'Escalation')" />
                             </div>
                         </div>
@@ -121,7 +119,7 @@
                                 <label>{{lang().WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='rskTypeEscalation8' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl"
+                                <input id='rskTypeEscalation8' type="text" validate-number class="form-control" [disabled]="domain.isScreenReadOnly()" [ngModel]="domain.getCurrentSelectedRecord().escOverdueWcl" (ngModelChange)="updateRecordField('escOverdueWcl', $event)"
                                 max="999" min="-999" (focus)="helpModalListener(lang().WCL_ONLY, 'Escalation')" />
                             </div>
                         </div>
@@ -132,10 +130,9 @@
                         <label>{{lang().ESCALATATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <input id="notifiTempltEscalation" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltEscalation"
-                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltEscalation')" (focus)="helpModalListener(lang().ESCALATION_TEMPLATE, 'Escalation_Template')" />
+                        <input id="notifiTempltEscalation" type="text" maxlength="100" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().notifiTempltEscalation" (ngModelChange)="updateRecordField('notifiTempltEscalation', $event)" [disabled]="domain.isScreenReadOnly()" (blur)="validateNotificationTemplate('notifiTempltEscalation')" (focus)="helpModalListener(lang().ESCALATION_TEMPLATE, 'Escalation_Template')" />
                         <span (click)="openNotificationTemplateFindForm('notifiTempltEscalation')"
-                            [hidden]="domain.isScreenReadOnly"
+                            [hidden]="domain.isScreenReadOnly()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -152,7 +149,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-xs-12 col-sm-12">
                                         <div>
-                                            <input id='rskTypeEscalation9' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.reqTaskActionDueDate" (ngModelChange)="dataModified()"
+                                            <input id='rskTypeEscalation9' type="checkbox" [disabled]="domain.isScreenReadOnly()" tipTrueFalseValue trueValue="T" falseValue="F" [ngModel]="domain.getCurrentSelectedRecord().reqTaskActionDueDate" (ngModelChange)="updateRecordField('reqTaskActionDueDate', $event)"
                                             (focus)="helpModalListener(lang().REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For')" />
                                             <label>{{lang().REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
                                         </div>
@@ -166,15 +163,15 @@
                                                 <div class="col-md-12 col-xs-12 col-sm-12">
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input id='rskTypeEscalation10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailAssigned" (ngModelChange)="dataModified()"
+                                                            <input id='rskTypeEscalation10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly()"  [ngModel]="domain.getCurrentSelectedRecord().sendTaskEmailAssigned" (ngModelChange)="updateRecordField('sendTaskEmailAssigned', $event)"
                                                             (focus)="helpModalListener(lang().SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned')" />
                                                             <label>{{lang().SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                         </div>
                                                     </div>
                                                     <div class="row margin-btn-rows">
                                                         <div class="col-md-6 col-sm-6">
-                                                            <input id='rskTypeEscalation11' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.newRecord || (domain.currentSelectedRecord.statusForTaskEmail == 'P')" 
-                                                            [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailPrior" (ngModelChange)="dataModified()"
+                                                            <input id='rskTypeEscalation11' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly() || domain.newRecord() || (domain.getCurrentSelectedRecord().statusForTaskEmail == 'P')" 
+                                                            [ngModel]="domain.getCurrentSelectedRecord().sendTaskEmailPrior" (ngModelChange)="updateRecordField('sendTaskEmailPrior', $event)"
                                                             (focus)="helpModalListener(lang().SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Prev_Task_In_Sequence_Is_Completed')" />
                                                             <label>{{lang().SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
                                                         </div>
@@ -192,10 +189,9 @@
                             <label>{{lang().TASK_PLAN_TEMPLATE}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input id="notifiTempltTaskCompleted" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltTaskCompleted"
-                                (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE, 'Task_Plan_Template')" />
+                            <input id="notifiTempltTaskCompleted" type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().notifiTempltTaskCompleted" (ngModelChange)="updateRecordField('notifiTempltTaskCompleted', $event)" [disabled]="domain.isScreenReadOnly()" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE, 'Task_Plan_Template')" />
                             <span (click)="openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
-                                [hidden]="domain.isScreenReadOnly"
+                                [hidden]="domain.isScreenReadOnly()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -211,8 +207,10 @@
     </div>
 </div>
 
-<tip-notification-template-find-form *ngIf="notificationTemplateFindForm.componentLoaded"
-    [lang]="lang()"
-    moduleType="RSK"
-    (onOkClicked)="notificationTemplateGridClickOK($event)">
-</tip-notification-template-find-form>
+@if (notificationTemplateFindForm.isComponentLoaded()) {
+    <tip-notification-template-find-form
+        [lang]="lang()"
+        moduleType="RSK"
+        (onOkClicked)="notificationTemplateGridClickOK($event)">
+    </tip-notification-template-find-form>
+}
