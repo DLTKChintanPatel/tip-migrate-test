@@ -1,14 +1,15 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CAClosureParentId" class="white-bk">
-    <tip-admin-ui-drawer 
+    @if (isFromCaUIConfig && userData.isWebAdmin) {
+    <tip-admin-ui-drawer
          connectWith="#CAClosureParentId .tipitem"
          [elementsArray]="adminDrawerView"
          [isVisible]="true"
          [lang]="lang()"
-         *ngIf="isFromCaUIConfig && userData.isWebAdmin"
          [sortableOptions]="sortableOptionsAdminDrawer">
      </tip-admin-ui-drawer>
+     }
 
         <div class="row">
             <div class="col-sm-4">
@@ -24,7 +25,7 @@
                 <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickCancel()" [disabled]="isCaViewOnly" attr.title="{{lang().CANCEL}}">
+                <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickCancel()" [disabled]="isCaViewOnly()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -36,49 +37,64 @@
             </div>
         </div>
 
+        @if (isFromCaUIConfig || (generalView() && generalView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CAClosureParentId .tipitem" 
+            connectWith="#CAClosureParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="generalView"
-            [options]="sortableOptionsGeneralView"
-            *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
-            <div *ngFor="let element of generalView"
+            [options]="sortableOptionsGeneralView">
+            @for (element of generalView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
+        @if (caType?.effectiveness === 'T' && (isFromCaUIConfig || ( d7EffectivenessView() && d7EffectivenessView().length > 0))) {
         <tip-ui-sortable
-        connectWith="#CAClosureParentId .tipitem" 
+        connectWith="#CAClosureParentId .tipitem"
         className="row tipitem margin-betn-divs"
         [(list)]="d7EffectivenessView"
-        [options]="sortableOptionsD7EffectivenessView"
-        *ngIf="caType?.effectiveness === 'T' && (isFromCaUIConfig || ( d7EffectivenessView && d7EffectivenessView.length > 0))">
-        <b><span *ngIf="caType?.typeStyle === 'T'">D7 </span>{{lang().EFFECTIVENESS}}</b><br/><br/>
-        <div *ngFor="let element of d7EffectivenessView"
+        [options]="sortableOptionsD7EffectivenessView">
+        <b>
+        @if (caType?.typeStyle === 'T') {
+        <span>D7 </span>
+        }
+        {{lang().EFFECTIVENESS}}</b><br/><br/>
+        @for (element of d7EffectivenessView(); track element.id) {
+        <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
+        @if (caType?.typeStyle === 'T' && (isFromCaUIConfig || ( teamRecognitionView() && teamRecognitionView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAClosureParentId .tipitem" 
+            connectWith="#CAClosureParentId .tipitem"
             className="row tipitem margin-betn-divs"
             [(list)]="teamRecognitionView"
-            [options]="sortableOptionsTeamRecognitionView"
-            *ngIf="caType?.typeStyle === 'T' && (isFromCaUIConfig || ( teamRecognitionView && teamRecognitionView.length > 0))">
+            [options]="sortableOptionsTeamRecognitionView">
             <b>{{lang().D8_TEAM_RECOGNITION}}</b><br/><br/>
-            <div *ngFor="let element of teamRecognitionView"
+            @for (element of teamRecognitionView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
-        <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 
@@ -110,4 +126,6 @@
 </div>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}

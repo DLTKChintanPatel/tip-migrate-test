@@ -15,10 +15,10 @@
                 <button id='caDiscrepancyButton4' class="btn btn-default" [disabled]= "!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='caDiscrepancyButton5' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
+                <button id='caDiscrepancyButton5' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord()?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='caDiscrepancyButton6' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
+                <button id='caDiscrepancyButton6' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord()?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button id='caDiscrepancyButton7' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{lang().CANCEL}}">
@@ -28,101 +28,132 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        @if (!isFromCaUIConfig) {
                         <button
                             id='caDiscrepancyButton8' class="btn btn-primary btn-md has-feedback" type="button" name="button"
                             (click)="showDisPopUp()"
-                            [ngClass]="{'required-field': caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0 && caData?.caTypes?.frcCmpltDisPop == 'T'}"
-                            [disabled]="!(caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0) || caLineItem?.caLetter == null"
-                            *ngIf="!isFromCaUIConfig"
+                            [ngClass]="{'required-field': caData()?.caTypes?.typeDisPopup != null && caData()?.caTypes?.typeDisPopup > 0 && caData()?.caTypes?.frcCmpltDisPop == 'T'}"
+                            [disabled]="!(caData()?.caTypes?.typeDisPopup != null && caData()?.caTypes?.typeDisPopup > 0) || caLineItem()?.caLetter == null"
                         >{{lang().POP_UP}}</button>
-                        <button id='caDiscrepancyButton9' class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord?.caStatus == 'NEW'">{{lang().STANDARD_TEXT}}</button>
-                        <button id='caDiscrepancyButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord?.caStatus =='NEW'">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        }
+                        @if (!isStatusViewOnly && caRecord()?.caStatus == 'NEW') {
+                        <button id='caDiscrepancyButton9' class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()">{{lang().STANDARD_TEXT}}</button>
+                        }
+                        @if (!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord()?.caStatus =='NEW') {
+                        <button id='caDiscrepancyButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        }
                         <button id='caDiscrepancyButton11' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || (caTypeDomain && caTypeDomain.isScreenReadOnly == true)"
                                 (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                     </div>
                 </div>
             </div>
         </div>
-        <tip-admin-ui-drawer 
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-admin-ui-drawer
             connectWith="#CADiscrepancyParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromCaUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
+        }
+        @if (isFromCaUIConfig || (generalView() && generalView().length > 0)) {
         <tip-ui-sortable
-            connectWith="#CADiscrepancyParentId .tipitem" 
+            connectWith="#CADiscrepancyParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="generalView"
-            [options]="sortableOptionsGeneralView"
-            *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
+            [list]="generalView()"
+            [options]="sortableOptionsGeneralView">
             <b>{{lang().GENERAL}}</b><br/><br/>
-            <div *ngFor="let element of generalView"
+            @for (element of generalView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caType?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView() && responseActionView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CADiscrepancyParentId .tipitem" 
+            connectWith="#CADiscrepancyParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="responseActionView"
-            [options]="sortableOptionsResponseActionView"
-            *ngIf="caType?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D0 </span>{{lang().EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
-            <div *ngFor="let element of responseActionView"
+            [list]="responseActionView()"
+            [options]="sortableOptionsResponseActionView">
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D0 </span>
+            }
+            {{lang().EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
+            @for (element of responseActionView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
+        @if (caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'D' && (isFromCaUIConfig || ( containmentActionView() && containmentActionView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CADiscrepancyParentId .tipitem" 
+            connectWith="#CADiscrepancyParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="containmentActionView"
-            [options]="sortableOptionsContainmentActionView"
-            *ngIf="caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'D' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{lang().CONTAINMENT_ACTION}}</b><br/><br/>
-            <div *ngFor="let element of containmentActionView"
+            [list]="containmentActionView()"
+            [options]="sortableOptionsContainmentActionView">
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D3 </span>
+            }
+            {{lang().CONTAINMENT_ACTION}}</b><br/><br/>
+            @for (element of containmentActionView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
+        @if (caType?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView() && riskAssessmentView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CADiscrepancyParentId .tipitem" 
+            connectWith="#CADiscrepancyParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="riskAssessmentView"
-            [options]="sortableOptionsRiskAssessmentView"
-            *ngIf="caType?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView && riskAssessmentView.length > 0))">
+            [list]="riskAssessmentView()"
+            [options]="sortableOptionsRiskAssessmentView">
             <b>{{lang().RISK_ASSESSMENT}}</b><br/><br/>
-            <div *ngFor="let element of riskAssessmentView"
+            @for (element of riskAssessmentView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (popupView && popupView.length > 0) {
         <tip-ui-sortable
-        connectWith="#CADiscrepancyParentId .tipitem" 
+        connectWith="#CADiscrepancyParentId .tipitem"
         className="row tipitem margin-betn-divs"
         [(list)]="popupView"
-        [options]="sortableOptionsPopupView"
-        *ngIf="( popupView && popupView.length > 0)">
-        <div *ngFor="let element of popupView"
+        [options]="sortableOptionsPopupView">
+        @for (element of popupView; track element.id) {
+        <div
             class="tip-ui-sortable-item {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >
             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
+        }
     <div style="clear: both;"></div>
     </tip-ui-sortable>
-    <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+    }
+    @if (isFromCaUIConfig && userData.isWebAdmin) {
+    <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+    }
     </div>
 </div>
 
@@ -154,8 +185,8 @@
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
                             <button id='caDiscrepancyButton16' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button id='caDiscrepancyButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal" 
-                                [disabled]="!standardTextGridData?.length" (click)="appendStandardText()">OK</button>
+                            <button id='caDiscrepancyButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                                [disabled]="!standardTextGridData()?.length" (click)="appendStandardText()">OK</button>
                         </div>
                     </div>
                 </div>
@@ -168,7 +199,7 @@
                                 [gridContainer]="standardTextGridContainer"
                                 [gridConfig]="standardTextGridConfig"
                                 [lang]="lang()"
-                                [results]="standardTextGridData"
+                                [results]="standardTextGridData()"
                             ></tip-grid>
                             </div>
                         </div>
@@ -220,8 +251,8 @@
                                 <tip-grid #caTypeUpdateListGrid
                                     [gridContainer]="caTypeListGridContainer"
                                     [gridConfig]="caTypeListGridConfig"
-                                    [results]="caTypeListGridData"
-                                    [stateGenericName]="caTypeListConfigGenericName" 
+                                    [results]="caTypeListGridData()"
+                                    [stateGenericName]="caTypeListConfigGenericName"
                                     [gridHelper]="caTypeListGridHelper"
                                     [lang]="lang()">
                                 </tip-grid>
@@ -251,7 +282,7 @@
                         <tip-grid #forceLoginIdListGrid
                         [gridContainer]="loginIdContainer"
                         [gridConfig]="loginIdGridConfig"
-                        [results]="loginIdGridData"
+                        [results]="loginIdGridData()"
                         [lang]="lang()">
                     </tip-grid>
                     </div>
@@ -315,9 +346,12 @@
 
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
 
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
+@if (reassignFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -325,6 +359,9 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
+}
 
-<tip-ca6m-popup [lang]="lang()" (onOkClicked)="popupDataOkclicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
+@if (ca6mPopUpFindForm.componentLoaded) {
+<tip-ca6m-popup [lang]="lang()" (onOkClicked)="popupDataOkclicked()"></tip-ca6m-popup>
+}
 <ca-supplier-recovery-popUp (onOkClicked)="popupDataOkclicked()"></ca-supplier-recovery-popUp>
