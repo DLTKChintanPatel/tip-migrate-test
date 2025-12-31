@@ -44,7 +44,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
-        this.queryData = signal({
+        this.queryData.set({
             "allowQueryLbu": false,
             "active":        true,
             "machine": null,

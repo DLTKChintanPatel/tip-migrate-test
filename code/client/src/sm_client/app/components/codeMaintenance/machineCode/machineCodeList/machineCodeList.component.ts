@@ -1,6 +1,6 @@
 'use strict';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -38,7 +38,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     machineCodeGridConfig = signal<TipGridConfig<any> | null>(null);
     machineCodeGridContainer: string;
     machineCodeGridGenericName: string;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
     machineCodeGridHelper: GridHelper;
     machineCodeGridDataSource: TipGridDataSource<any>;
 
@@ -66,8 +66,8 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     }
 
     ngAfterViewInit(): void {
-        this.domain.dataGrid = this.dataGrid;
-        this.machineCodeGridHelper = new GridHelper(this.angularDataService, this.machineCodeGridContainer, this.machineCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.domain.dataGrid = this.dataGrid();
+        this.machineCodeGridHelper = new GridHelper(this.angularDataService, this.machineCodeGridContainer, this.machineCodeGridGenericName, this.dataGrid().getGridInstance());
         this.machineCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),
