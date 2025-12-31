@@ -745,14 +745,31 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.changeCommentsAttachmentComponent, this.planCommentsAttachmentComponent];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
-            att.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
-        });
-        this.changeCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.changeCommentsAttachmentGrp;
-        this.planCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.planCommentsAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        const changeSettings = this.changeCommentsAttachmentComponent.settings();
+        this.changeCommentsAttachmentSettings = {
+            ...changeSettings,
+            prevAttachGrp: changeSettings.attachmentGrp,
+            planNumber: this.domain.currentSelectedRecord.planNumber,
+            planRevision: this.domain.currentSelectedRecord.planRevision,
+            attachmentGrp: this.domain.currentSelectedRecord.changeCommentsAttachmentGrp
+        };
+
+        const planSettings = this.planCommentsAttachmentComponent.settings();
+        this.planCommentsAttachmentSettings = {
+            ...planSettings,
+            prevAttachGrp: planSettings.attachmentGrp,
+            planNumber: this.domain.currentSelectedRecord.planNumber,
+            planRevision: this.domain.currentSelectedRecord.planRevision,
+            attachmentGrp: this.domain.currentSelectedRecord.planCommentsAttachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.changeCommentsAttachmentSettings, this.planCommentsAttachmentSettings],
+            this.changeCommentsAttachmentComponent.attachmentService,
+            this.changeCommentsAttachmentComponent.lang()
+        );
     }
 
     setScreenViewOnly(): void {

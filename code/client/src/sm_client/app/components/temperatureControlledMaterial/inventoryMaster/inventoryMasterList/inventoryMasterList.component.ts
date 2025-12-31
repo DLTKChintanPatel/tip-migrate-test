@@ -65,6 +65,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     queryArg: QueryBuilderConfig;
     currentDate: Date;
     attachmentSettings: TipAttachmentSettings;
+    inventoryMassUpdateAttachSettings: TipAttachmentSettings;
     valsrc: any;
     colsrc: any;
     requalificationEnabled: boolean;
@@ -828,23 +829,33 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     updateDmWhereUsedList(updatedInfo: TcmInventoryMassUpdateRespObj[]): void {
         if (lodash.size(updatedInfo)) {
-            this.inventoryMassUpdateAttachementComponent.settings.prevAttachGrp = this.inventoryMassUpdateAttachementComponent.settings.attachmentGrp;
-            this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
+            const inventoryMassSettings = this.inventoryMassUpdateAttachementComponent.settings();
+            this.inventoryMassUpdateAttachSettings = {
+                ...inventoryMassSettings,
+                prevAttachGrp: inventoryMassSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedRow of updatedInfo) {
                 let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
-                    this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
+                    this.inventoryMassUpdateAttachSettings.dmWhereUsedDTOList.push({
                         attachmentGrp: savedRow.attachmentGrp ?? 0,
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                        moduleType:    this.inventoryMassUpdateAttachSettings.moduleType,
+                        businessUnit:  this.inventoryMassUpdateAttachSettings.businessUnit,
                         seqSuppNum:    prevRow.inventoryItemNumber,
                         partAssetNum:  prevRow.partNumber,
                         attachBarName: "Requal/Mass Update Comments"
                     });
                 }
             }
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMassUpdateAttachementComponent]);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.inventoryMassUpdateAttachSettings],
+                this.inventoryMassUpdateAttachementComponent.attachmentService,
+                this.inventoryMassUpdateAttachementComponent.lang()
+            );
         }
     }
 

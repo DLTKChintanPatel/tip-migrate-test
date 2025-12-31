@@ -544,16 +544,32 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.domain.instructionsAttachmentComponent, this.domain.dmTemplateAttachmentComponent];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
-        this.domain.instructionsAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.domain.modifiedCritRecord.critCode, "Criteria Instructions", null);
-        this.domain.dmTemplateAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        this.domain.dmTemplateAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.domain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        const instructionsCurrentSettings = this.domain.instructionsAttachmentComponent.settings();
+        const dmTemplateCurrentSettings = this.domain.dmTemplateAttachmentComponent.settings();
+
+        this.domain.instructionsAttachSettings = {
+            ...instructionsCurrentSettings,
+            prevAttachGrp: instructionsCurrentSettings.attachmentGrp,
+            attachmentGrp: this.domain.modifiedCritRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.domain.modifiedCritRecord.critCode, "Criteria Instructions", null)
+        };
+
+        this.domain.dmTemplateAttachSettings = {
+            ...dmTemplateCurrentSettings,
+            prevAttachGrp: dmTemplateCurrentSettings.attachmentGrp,
+            attachmentGrp: this.domain.modifiedCritRecord.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.domain.modifiedCritRecord.critCode, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.domain.instructionsAttachSettings, this.domain.dmTemplateAttachSettings],
+            dmAttachmentBarComponents[0].attachmentService,
+            dmAttachmentBarComponents[0].lang()
+        );
     }
 
     isReactiveDisable(): boolean {

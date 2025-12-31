@@ -241,8 +241,18 @@ export class GenericHistory implements AfterViewInit {
     }
 
     updateDmWhereUsedList(updatedAttachmentGrp: number): void {
-        this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
-        this.attachmentBar.settings.attachmentGrp = updatedAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar]);
+        const currentSettings = this.attachmentBar.settings();
+        this.commentAttachmentSetting = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: updatedAttachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachmentSetting],
+            this.attachmentBar.attachmentService,
+            this.attachmentBar.lang()
+        );
     }
 }

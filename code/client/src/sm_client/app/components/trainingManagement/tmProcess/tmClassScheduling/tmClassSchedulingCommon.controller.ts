@@ -9,7 +9,7 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/compon
 import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
@@ -271,16 +271,46 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.classPurposeAttachment.settings.prevAttachGrp = this.prevClassPurposeAttachGrp;
-        this.domain.classPurposeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
-        null, null, "Class Purpose", this.domain.currentSelectedRecord.trainingClassSn);
-        let attachmentList = [this.domain.classPurposeAttachment];
-        if (this.domain.canViewInstructorComment) {
-            this.domain.instructorCommentsAttachment.settings.prevAttachGrp = this.prevInstructorAttachGrp;
-            this.domain.instructorCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
-                null, null, "Instructor Comments", this.domain.currentSelectedRecord.trainingClassSn);
+        let attachmentList = [];
+        if (this.domain.classPurposeAttachment && this.domain.classPurposeAttachSettings) {
+            const classPurposeSettings = this.domain.classPurposeAttachment.settings();
+            this.domain.classPurposeAttachSettings = {
+                ...classPurposeSettings,
+                prevAttachGrp: this.prevClassPurposeAttachGrp,
+                attachmentGrp: classPurposeSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+                    null, null, "Class Purpose", this.domain.currentSelectedRecord.trainingClassSn)
+            };
+            attachmentList.push(this.domain.classPurposeAttachment);
+        }
+        if (this.domain.canViewInstructorComment && this.domain.instructorCommentsAttachment && this.domain.instructorCommentsAttachSettings) {
+            const instructorSettings = this.domain.instructorCommentsAttachment.settings();
+            this.domain.instructorCommentsAttachSettings = {
+                ...instructorSettings,
+                prevAttachGrp: this.prevInstructorAttachGrp,
+                attachmentGrp: instructorSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null,
+                    null, null, "Instructor Comments", this.domain.currentSelectedRecord.trainingClassSn)
+            };
             attachmentList.push(this.domain.instructorCommentsAttachment);
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(attachmentList);
+
+        // Build settings array
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
+        if (this.domain.classPurposeAttachment && this.domain.classPurposeAttachSettings) {
+            dmAttachmentSettings.push(this.domain.classPurposeAttachSettings);
+        }
+        if (this.domain.canViewInstructorComment && this.domain.instructorCommentsAttachment && this.domain.instructorCommentsAttachSettings) {
+            dmAttachmentSettings.push(this.domain.instructorCommentsAttachSettings);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        if (attachmentList.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                attachmentList[0].attachmentService,
+                attachmentList[0].lang()
+            );
+        }
     }
 }

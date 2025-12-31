@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -44,7 +44,8 @@ import { DxTextBoxModule } from 'devextreme-angular';
         OperationFindFormComponent,
         ProcessFindFormComponent,
         LoginIdFindFormComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -77,30 +78,43 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     };
 
     processCodeFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-
-    @ViewChild(ProcessFindFormComponent) set processCodeFindFormInit(e: ProcessFindFormComponent) {
-        this.processCodeFindForm.componentSetter(e);
-    }
+    processCodeFindFormRef = viewChild<ProcessFindFormComponent>(ProcessFindFormComponent);
 
     operationCodeFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-
-    @ViewChild(OperationFindFormComponent) set operationCodeFindFormInit(e: OperationFindFormComponent) {
-        this.operationCodeFindForm.componentSetter(e);
-    }
+    operationCodeFindFormRef = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    loginIdFindFormRef = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(itemMasterOpportunityCountService: ItemMasterOpportunityCountService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterOpportunityCount", itemMasterDomain, tipSharedService, router);
         this.itemMasterOpportunityCountService = itemMasterOpportunityCountService;
         this.domain = itemMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            const processCodeForm = this.processCodeFindFormRef();
+            if (processCodeForm) {
+                this.processCodeFindForm.componentSetter(processCodeForm);
+            }
+        });
+
+        effect(() => {
+            const operationCodeForm = this.operationCodeFindFormRef();
+            if (operationCodeForm) {
+                this.operationCodeFindForm.componentSetter(operationCodeForm);
+            }
+        });
+
+        effect(() => {
+            const loginIdForm = this.loginIdFindFormRef();
+            if (loginIdForm) {
+                this.loginIdFindForm.componentSetter(loginIdForm);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -138,14 +152,14 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.opportunityCountListGridContainer, this.opportunityCountListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.opportunityCountListGridContainer, this.opportunityCountListGenericName, this.dataGrid().getGridInstance());
         this.opportunityCountListGridConfig = this.listGetGridConfig();
     }
 
     loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         if (!isObjectNullOrEmpty(this.itemMasterRecord)) {
             this.loadOpportunityCountData();
         }
@@ -211,7 +225,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && !this.newRecIndex) {
                 this.selectedRelationIndex = 0;
@@ -323,7 +337,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     cancelChange() : void {
         this.opportunityCountList = lodash.cloneDeep(this.orignalGridData);
-        this.dataGrid.getGridInstance().refresh();
+        this.dataGrid().getGridInstance().refresh();
         this.isDataModified = false;
     }
 
@@ -347,13 +361,13 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         this.opportunityCountList.push(row);
         this.selectedRelationIndex = this.opportunityCountList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
         this.dataChanged();
     }
 
     deleteData(): void {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             let rowKeys = dataGrid.getSelectedRowKeys();
@@ -411,7 +425,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                     this.showWarningMessage(this.warningMessage);
                 } else {
                     this.loadOpportunityCountData();
-                    this.dataGrid.getGridInstance().refresh();
+                    this.dataGrid().getGridInstance().refresh();
                     this.isDataModified = false;
                 }
             });
@@ -434,7 +448,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                     e.cancel();
                 } else {
                     defer.resolve();
-                    this.orignalGridData.splice(this.dataGrid.getGridInstance().getRowIndexByKey(row), 1);
+                    this.orignalGridData.splice(this.dataGrid().getGridInstance().getRowIndexByKey(row), 1);
                 }
             });
         } else {
@@ -445,7 +459,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     //Find Form Start
     openGridProcessCodeFindForm(index) : void {
-        let datagrid = this.dataGrid.getGridInstance();
+        let datagrid = this.dataGrid().getGridInstance();
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         if (this.gridDataKey.isNew) {
             setTimeout(() => {
@@ -464,7 +478,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     openGridOperationCodeFindForm(index) : void {
-        let datagrid = this.dataGrid.getGridInstance();
+        let datagrid = this.dataGrid().getGridInstance();
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         if (this.gridDataKey.isNew) {
             let params =
@@ -484,7 +498,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     openLoginIdForm(index) : void {
-        let datagrid = this.dataGrid.getGridInstance();
+        let datagrid = this.dataGrid().getGridInstance();
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
         setTimeout(() => {
             this.loginIdFindForm.loadComponent().then(component => {

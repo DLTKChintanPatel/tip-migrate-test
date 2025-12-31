@@ -283,14 +283,29 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
-        this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
-        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
-            null, "Standard Disposition Comment", null);
-        this.toolbarAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
-            null, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
+        const commentsSettings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...commentsSettings,
+            prevAttachGrp: commentsSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.record.shortDesc, null,
+                null, "Standard Disposition Comment", null)
+        };
+
+        const toolbarSettings = this.toolbarAttachmentBar.settings();
+        this.toolbarAttachSettings = {
+            ...toolbarSettings,
+            prevAttachGrp: toolbarSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.record.shortDesc, null,
+                null, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings, this.toolbarAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }

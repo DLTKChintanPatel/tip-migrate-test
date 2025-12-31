@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row">
         <div class="{{chartWidth}}">
@@ -9,13 +8,13 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="row" id="radioset">
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (focus)="helpModalListener(lang().SHOW_NODE_VIEW, 'Show_Node_View')"
-                                            (ngModelChange)="viewChanged()" value="true" checked>
+                                        <input type="radio" id="showTreeView" name="switchView" [ngModel]="showChartView()" (focus)="helpModalListener(lang().SHOW_NODE_VIEW, 'Show_Node_View')"
+                                            (ngModelChange)="showChartView.set($event); viewChanged()" value="true" checked>
                                         <label for="showTreeView">{{lang().SHOW_TREE_VIEW}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView"
-                                            value="false" (ngModelChange)="viewChanged()" [disabled]="!releasedRow.dmsn" (focus)="helpModalListener(lang().SHOW_TREE_VIEW, 'Show_Tree_View')">
+                                        <input type="radio" id="showNodeView" name="switchView" [ngModel]="showChartView()"
+                                            value="false" (ngModelChange)="showChartView.set($event); viewChanged()" [disabled]="!releasedRow().dmsn" (focus)="helpModalListener(lang().SHOW_TREE_VIEW, 'Show_Tree_View')">
                                         <label for="showNodeView">{{lang().SHOW_NODE_VIEW}}</label>
                                     </div>
                                 </div>
@@ -23,23 +22,25 @@
                         </fieldset>
                     </div>
                     <div class="col-md-6">
-                        <div class="col-md-4 pull-right" style="font-size:18px; margin-right: 20%" *ngIf="showChartView != 'true'"><b> {{lang().REVISION}}  : &nbsp; {{parentDmDocRevList[currentNodeViewRecIndex]}} </b></div>
+                        @if (showChartView() != 'true') {
+                            <div class="col-md-4 pull-right" style="font-size:18px; margin-right: 20%"><b> {{lang().REVISION}}  : &nbsp; {{parentDmDocRevList()[currentNodeViewRecIndex()]}} </b></div>
+                        }
                     </div>
                 </div>
                 <hr />
-                <div id="showChart" [hidden]="showChartView == 'false'">
+                <div id="showChart" [hidden]="showChartView() == 'false'">
                     <tip-tree-list
                         [lang]="lang()"
-                        [treeListConfig]="treeListOptions"
+                        [treeListConfig]="treeListOptions()"
                         [treeListContainer]="treeViewListGridContainer"
-                        [results]="dmTreeGridList"
+                        [results]="dmTreeGridList()"
                         [templates]="[{
                             templateName: 'downloadCellTemplate',
                             template: downloadCellTemplate
                         }]">
                     </tip-tree-list>
                 </div>
-                <div id="showNode" [hidden]="showChartView == 'true'">
+                <div id="showNode" [hidden]="showChartView() == 'true'">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="pull-right">
@@ -54,7 +55,7 @@
                     </div>
                     <div class="row" style="margin-top: 30px;">
                         <div class="row text-center" >
-                            <label>{{nodeViewPage}}</label>
+                            <label>{{nodeViewPage()}}</label>
                         </div>
                         <div style="margin-top: 10px;">
                             <tip-node-view></tip-node-view>

@@ -1,5 +1,5 @@
-'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -20,6 +20,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'prevention-control',
     templateUrl: './preventionControl.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,

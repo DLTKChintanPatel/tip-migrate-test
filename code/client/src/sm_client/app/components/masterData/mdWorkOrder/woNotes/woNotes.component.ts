@@ -237,12 +237,22 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     updateDmWhereUsedList(): void {
         const attachComp = this.workOrderAttachmentComponent();
         if (attachComp) {
-            attachComp.settings.prevAttachGrp = this.prevAttachmentGrp;
-            attachComp.settings.attachmentGrp = this.workOrderAttachSettings.attachmentGrp;
-            attachComp.settings.whereUsedModule = "WO";
-            attachComp.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
-                null, "WO Notes", this.domain.selectedListRow.workOrder);
-            TipAttachmentBarComponent.updateDmWhereUsedList([attachComp]);
+            const settings = attachComp.settings();
+            this.workOrderAttachSettings = {
+                ...settings,
+                prevAttachGrp: this.prevAttachmentGrp,
+                attachmentGrp: this.workOrderAttachSettings.attachmentGrp,
+                whereUsedModule: "WO",
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedListRow.partNumber,
+                    null, "WO Notes", this.domain.selectedListRow.workOrder)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.workOrderAttachSettings],
+                attachComp.attachmentService,
+                attachComp.lang()
+            );
         }
     }
 

@@ -343,14 +343,24 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
     }
 
     updateDmWhereUsedList(): void {
-        const allBars = this.domain.getAllAttachmentBars();
-        const currentRecord = this.domain.getCurrentSelectedRecord();
-        allBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = currentRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(currentRecord.type, null,
-                null, "Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(allBars);
+        if (this.domain.allAttachmentBars && this.domain.allAttachmentBars.length > 0) {
+            const currentRecord = this.domain.getCurrentSelectedRecord();
+            const firstAttachment = this.domain.allAttachmentBars[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: currentRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(currentRecord.type, null,
+                    null, "Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                firstAttachment.attachmentService,
+                firstAttachment.lang()
+            );
+        }
     }
 }

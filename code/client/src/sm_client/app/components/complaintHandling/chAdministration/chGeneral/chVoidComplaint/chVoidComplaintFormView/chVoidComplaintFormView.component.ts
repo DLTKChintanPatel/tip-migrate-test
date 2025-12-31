@@ -171,8 +171,18 @@ export class ChVoidComplaintFormView extends BaseComponentController {
     }
 
     updateDmWhereUsedList(): void {
-        this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
-        this.attachmentBarComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
+        const settings = this.attachmentBarComponent.settings();
+        this.commentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.attachmentBarComponent.attachmentService,
+            this.attachmentBarComponent.lang()
+        );
     }
 }

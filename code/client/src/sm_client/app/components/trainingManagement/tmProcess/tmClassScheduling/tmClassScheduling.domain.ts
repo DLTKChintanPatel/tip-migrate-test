@@ -7,7 +7,7 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
 import { QueryBuilderField, QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { TmPersonnelMasterQueryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
@@ -59,6 +59,8 @@ export class TmClassSchedulingDomain extends EventQueueService<TmClassScheduling
     followUpFrequencyList: string[];
     classPurposeAttachment: TipAttachmentBarComponent;
     instructorCommentsAttachment: TipAttachmentBarComponent;
+    classPurposeAttachSettings: TipAttachmentSettings;
+    instructorCommentsAttachSettings: TipAttachmentSettings;
     canViewInstructorComment: boolean;
     userPersonnelInfo: TmPersonnelMasterQueryListResponseDTO;
     
