@@ -1,5 +1,4 @@
-'use strict';
-import { Component, viewChild, ChangeDetectionStrategy, signal, ChangeDetectorRef} from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
@@ -9,14 +8,13 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import * as lodash from 'lodash';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
 	selector: 'ca-escalation-query',
@@ -24,7 +22,7 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        TipDateFieldModule,
+        TipDateFieldComponent,
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
@@ -40,8 +38,7 @@ export class CaEscalationQuery extends BaseComponentController {
 
     constructor(private caEscalationQueryService: CaEscalationQueryService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
-        private cdr: ChangeDetectorRef) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caEscalationQuery",  tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -64,96 +61,91 @@ export class CaEscalationQuery extends BaseComponentController {
     }
 
     getCaTypeList() {
-        if (!lodash.get(this.domain, 'caTypeList.length')) {
+        if (!this.domain.caTypeList().length) {
             let request = {
                 "businessUnit": this.userData.businessUnit
             };
             this.caEscalationQueryService.getCaTypeCurrentList(request)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.caTypeList = data.caTypeList ? data.caTypeList : [];
-                        this.cdr.markForCheck();
+                        this.domain.caTypeList.set(data.caTypeList ? data.caTypeList : []);
                     }
                 });
         }
     }
 
     queryDataClicked(){
-        if (!this.domain.queryData.selectedStatus) {
+        const queryData = this.domain.queryData;
+        if (!queryData.selectedStatus) {
             let warningMessage = this.lang().SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (this.domain.queryData.canumber) {
-            this.angularDataService.addMRUEntry('caNumberMRU', this.domain.queryData.canumber);
+        if (queryData.canumber) {
+            this.angularDataService.addMRUEntry('caNumberMRU', queryData.canumber);
         }
         let params = {
-            "selectedCaType":      this.domain.queryData.caType ? this.domain.queryData.caType : null,
-            "canumber":            this.domain.queryData.canumber ? this.domain.queryData.canumber : null,
-            "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+            "selectedCaType":      queryData.caType ? queryData.caType : null,
+            "canumber":            queryData.canumber ? queryData.canumber : null,
+            "nextEscDate":         queryData.nextEscDate ? dateToFrmtDate(queryData.nextEscDate) : null,
             "businessUnit":        this.userData.businessUnit,
-            "selectedNcStatus":    this.domain.queryData.selectedStatus,
+            "selectedNcStatus":    queryData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.caEscalationQueryService.getCaListForEsca(params)
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'caEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.caList;
-                    this.domain.currentGridResults = data.caList;
+                    this.domain.setCurrentGridResults(data.caList);
                     this.prepareDateFieldsForUi();
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.setCurrentRecordIndex(0);
+                    this.domain.setCurrentSelectedRecord({});
                     this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-                this.cdr.markForCheck();
             });
     }
 
     prepareDateFieldsForUi() {
-        this.domain.originalGridData.forEach(record => {
+        const gridData = this.domain.originalGridData;
+        gridData.forEach(record => {
             this.domain.dateFields.forEach(dateField => {
                 record[dateField] = dateToFrmtDateYyyyMmDd(record[dateField]);
             });
         });
+        this.domain.originalGridData = gridData;
     }
 
     selectAllOpenStatus() {
-        if (!this.domain.allOpenStatusSelected) {
+        if (!this.domain.allOpenStatusSelected()) {
             this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
-            this.domain.allOpenStatusSelected = true;
+            this.domain.allOpenStatusSelected.set(true);
         } else {
             this.domain.queryData.selectedStatus = [];
-            this.domain.allOpenStatusSelected = false;
+            this.domain.allOpenStatusSelected.set(false);
         }
-        this.cdr.markForCheck();
     }
 
     openCaFindForm() {
         this.correctiveActionFindFormComponent()?.showFindForm();
-     }
+    }
 
-     findFormOkClicked(rows) {
+    findFormOkClicked(rows) {
         this.domain.queryData.canumber = rows[0].canumber;
-        this.cdr.markForCheck();
-     }
+    }
 
-     // Generic update function for query data
-     onQueryDataChange(property: string, event: any): void {
+    // Generic update function for query data
+    onQueryDataChange(property: string, event: any): void {
         this.domain.queryData[property] = event;
-        this.cdr.markForCheck();
-     }
+    }
 
-     // Update for date field value changes
-     onDateValueChange(property: string, event: any): void {
+    // Update for date field value changes
+    onDateValueChange(property: string, event: any): void {
         this.domain.queryData[property] = event;
-        this.cdr.markForCheck();
-     }
+    }
 }

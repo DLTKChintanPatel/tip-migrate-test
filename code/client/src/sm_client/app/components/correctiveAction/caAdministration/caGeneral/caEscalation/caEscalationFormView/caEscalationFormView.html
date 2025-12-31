@@ -1,5 +1,4 @@
-<!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record()" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     
     <div class="white-bk">
         <div class="row">
@@ -78,7 +77,7 @@
                             max="9999-12-31"
                             [showMessageInModal]="true"
                             [value]="record().nextEscDate"
-                            (onValueChanged)="onRecordDateChange('nextEscDate', $event)"
+                            (valueChange)="onRecordDateChange('nextEscDate', $event)"
                             [readOnly]="readOnly()">
                         </tip-date-field>
                     </div>
@@ -98,7 +97,7 @@
                                 (ngModelChange)="onRecordPropertyChange('lastEscLoginid', $event)"
                                 [disabled]="readOnly()" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().LAST_ESC_ID, 'Last_Escalation_ID', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:8')" >
-                            <span (click)="openLoginIdFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
+                            <span (click)="openLoginIdFindForm()" *ngIf="!domain.isViewOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationId()"><i
                                     class="glyphicon glyphicon-info-sign"></i></span>
