@@ -1,26 +1,25 @@
-<!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveData()" [subscribeEvents]="false">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
         <div class="row">
             <div class="col-sm-6 col-md-2 col-lg-2">
                 <label>{{lang().TASK_PLAN_TEMPLATE_NAME}}</label>
             </div>
             <div class="col-sm-6 col-md-3 col-lg-3">
-                <input id="templateName" type="text" class="form-control" [(ngModel)]="record.templateName" [disabled]="!domain.isNewRecord() || relationDataEdited" capitalize="true" name="none" autocomplete="off"
+                <input id="templateName" type="text" class="form-control" [ngModel]="record().templateName" (ngModelChange)="record().templateName = $event" [disabled]="!domain.isNewRecord() || relationDataEdited()" capitalize="true" name="none" autocomplete="off"
                 maxlength="30" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '5dd9117823ce45bbe111b3d9d6553da98a05a10a5fbc68fe99a86498c7cf4fe9:0')" />
             </div>
             <div class="col-sm-6 col-md-1 col-lg-1">
                 <label>{{lang().REVISED_BY}}</label>
             </div>
             <div class="col-sm-6 col-md-2 col-lg-2">
-                <input id='caTaskPlanTemplateFormView1' type="text" class="form-control" [ngModel]="record.whoModified" readonly name="none" autocomplete="off"
+                <input id='caTaskPlanTemplateFormView1' type="text" class="form-control" [ngModel]="record().whoModified" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '5dd9117823ce45bbe111b3d9d6553da98a05a10a5fbc68fe99a86498c7cf4fe9:1')" >
             </div>
             <div class="col-sm-6 col-md-1 col-lg-1">
                 <label>{{lang().DATE_REVISED}}</label>
             </div>
             <div class="col-sm-6 col-md-2 col-lg-2">
-                <input id='caTaskPlanTemplateFormView2' type="text" class="form-control" [ngModel]="record.dateModified" readonly name="none" autocomplete="off"
+                <input id='caTaskPlanTemplateFormView2' type="text" class="form-control" [ngModel]="record().dateModified" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5dd9117823ce45bbe111b3d9d6553da98a05a10a5fbc68fe99a86498c7cf4fe9:2')" >
             </div>
         </div>
@@ -29,15 +28,15 @@
                 <label>{{lang().DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9 col-md-6 col-lg-6">
-                <input id='caTaskPlanTemplateFormView3' type="text" class="form-control" [disabled]="readOnly || relationDataEdited" [(ngModel)]="record.templateDesc" name="none" autocomplete="off"
-                (ngModelChange)="descriptionChanged()" maxlength="80" 
+                <input id='caTaskPlanTemplateFormView3' type="text" class="form-control" [disabled]="readOnly() || relationDataEdited()" [ngModel]="record().templateDesc" (ngModelChange)="record().templateDesc = $event; descriptionChanged()" name="none" autocomplete="off"
+                maxlength="80"
                 (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '5dd9117823ce45bbe111b3d9d6553da98a05a10a5fbc68fe99a86498c7cf4fe9:3')" />
             </div>
         </div>
         <hr />
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='caTaskPlanTemplateFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly || relationDataEdited || domain.isRecordEdited()" (click)="openCaCodeFindForm()">{{lang().INSERT_MULTIPLE}}</button>
+                <button id='caTaskPlanTemplateFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="readOnly() || relationDataEdited() || domain.isRecordEdited()" (click)="openCaCodeFindForm()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
@@ -54,10 +53,10 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <tip-grid 
+                <tip-grid
                     [gridContainer]="caTaskPlanTemplateLowerGridContainer"
-                    [gridConfig]="caTaskPlanTemplateLowerGridConfig"
-                    [results]="caTaskPlanTemplateRelationGridData"
+                    [gridConfig]="caTaskPlanTemplateLowerGridConfig()"
+                    [results]="caTaskPlanTemplateRelationGridData()"
                     [stateGenericName]="caTaskPlanTemplateLowerGridGenericName"
                     [gridHelper]="caTaskPlanTemplateLowerGridHelper"
                     [templates]="[
@@ -74,15 +73,16 @@
             <legend class="scheduler-border">{{lang().CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION}}</legend>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                    <dx-html-editor id='caTaskPlanTemplateFormViewHTMLEditor1' #caTaskCodeHtmlEditor [(value)]="memoText" [readOnly]="readOnly || !selectedRelation || record.businessUnit != userData.businessUnit || this.domain.isRecordEdited()"></dx-html-editor>
+                    <dx-html-editor id='caTaskPlanTemplateFormViewHTMLEditor1' #caTaskCodeHtmlEditor [value]="memoText()" (valueChange)="memoText.set($event)" [readOnly]="readOnly() || !selectedRelation() || record().businessUnit != userData.businessUnit || this.domain.isRecordEdited()"></dx-html-editor>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
-                    <tip-attachment-bar 
+                    <tip-attachment-bar
                         #caCodeAttachment
                         [lang]="lang()"
-                        [(settings)]="caCodeAttachmentSettings"
+                        [settings]="caCodeAttachmentSettings()"
+                        (settingsChange)="caCodeAttachmentSettings.set($event)"
                         (saveAttachmentGrp)="caCodeAttachmentSaveEvent($event)"
                     ></tip-attachment-bar>
                 </div>
@@ -94,44 +94,52 @@
 <ng-template #correctiveActionViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openCaCodeFindForm(options.rowIndex, $event)">
         </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #correctiveActionEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation?.correctCode" [maxLength]="3" (onValueChanged)="onCaCodeValueChanged($event)" >
+        <dx-text-box [value]="selectedRelation()?.correctCode" [maxLength]="3" (onValueChanged)="onCaCodeValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openCaCodeFindForm(options.rowIndex, $event)">
         </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openAssignToFindForm(options.rowIndex)">
         </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #assignToEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="selectedRelation.assignTo" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event)" >
+        <dx-text-box [value]="selectedRelation().assignTo" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event)" >
         </dx-text-box>
-        <i *ngIf="!readOnly && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        @if (!readOnly() && (options.data.businessUnit == userData.businessUnit) && !this.domain.isRecordEdited()) {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openAssignToFindForm(options.rowIndex)">
         </i>
+        }
     </div>
 </ng-template>
 
-<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
-<tip-ca-code-find-form *ngIf="caCodeFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="caCodeGridClickOK($event)"></tip-ca-code-find-form>
+@if (reassigneeFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
+}
+@if (caCodeFindForm.componentLoaded) {
+<tip-ca-code-find-form [lang]="lang()" (onOkClicked)="caCodeGridClickOK($event)"></tip-ca-code-find-form>
+}

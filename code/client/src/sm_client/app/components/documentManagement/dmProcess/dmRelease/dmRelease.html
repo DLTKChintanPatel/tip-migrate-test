@@ -1,10 +1,9 @@
-<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-5">
                 <label>{{ lang().DOCUMENT_REVISION}}</label>
-                <input type="text" id="docRev" [value]="domain.dmData.dmRecord.docRev" class="form-control" [disabled]="true"  name="docRev" autocomplete="off"
+                <input type="text" id="docRev" [value]="domain.dmData().dmRecord.docRev" class="form-control" [disabled]="true"  name="docRev" autocomplete="off"
                 (focus)="helpModalListener(lang().DOCUMENT_REVISION, 'Document_Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:0')" />
             </div>
             <div class="col-sm-3">
@@ -21,7 +20,7 @@
                         <label for="programCode">{{lang().REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input id='dmRelease1' class="form-control input-sm" [disabled]="true" [value]="domain.dmData.dmRecord.revision" 
+                                <input id='dmRelease1' class="form-control input-sm" [disabled]="true" [value]="domain.dmData().dmRecord.revision"
                                 (focus)="helpModalListener(lang().REVISION, 'Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:1')" >
                             </div>
                             <div class="col-md-6">
@@ -34,14 +33,14 @@
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{lang().REVISED_BY}}</label>
-                        <input id='dmRelease2' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.whoModified"
+                        <input id='dmRelease2' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData().dmRecord.whoModified"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:2')" >
-                            <span (click)="drilldownAssignedTo(domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            <span (click)="drilldownAssignedTo(domain.dmData().dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{lang().DATE_REVISED}}</label>
-                        <input id='dmRelease3' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateModified"
+                        <input id='dmRelease3' type="text" class="form-control input-sm" [value]="domain.dmData().dmRecord.dateModified"
                             readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:3')" >
                     </div>
@@ -55,8 +54,8 @@
                     <legend class="scheduler-border" [attr.title]="lang().DOCUMENT_REVIEW_REVISION">{{lang().DOCUMENT_REVIEW_REVISION}}</legend>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
-                            <input id='dmRelease4' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData.dmRecord.revSupersedesPreRev"
-                                [disabled]="readOnlyDmDocument() || domain.dmType?.lockSupersededFld === 'T' || domain.selectedListRow?.dmStatus === 'VD'"
+                            <input id='dmRelease4' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData().dmRecord.revSupersedesPreRev"
+                                [disabled]="readOnlyDmDocument() || domain.dmType()?.lockSupersededFld === 'T' || domain.selectedListRow()?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" name="revSupersedesPreRev"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(lang().REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:4')" />
@@ -65,12 +64,12 @@
                     </div>
                     <div class="col-md-4">
                         <label for="docReviewDate">{{lang().DATE_PERIODIC_REVIEW_DUE}}</label>
-                        <tip-date-field type="date" 
+                        <tip-date-field type="date"
                             class-name="form-control input-sm"
                             [elementId]="'docReviewDateElementId'"
                             [inputId]="'docReviewDateInputId'"
-                            [readOnly]="readOnlyDmDocument() || domain.dmType?.alwEditPeriodicReview === 'P' || domain.selectedListRow?.dmStatus === 'VD'"
-                            [(value)]="domain.dmData.dmRecord.docReviewDate" (onValueChanged)="dataUpdated()" 
+                            [readOnly]="readOnlyDmDocument() || domain.dmType()?.alwEditPeriodicReview === 'P' || domain.selectedListRow()?.dmStatus === 'VD'"
+                            [(value)]="domain.dmData().dmRecord.docReviewDate" (onValueChanged)="dataUpdated()"
                             [min]="currentDate"
                             max="9999-12-31"
                             [showMessageInModal]="true"
@@ -79,8 +78,8 @@
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
-                            <input id='dmRelease5' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
-                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.isVerified" name="isVerified"
+                            <input id='dmRelease5' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow()?.dmStatus === 'VD'"
+                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData().dmRecord.isVerified" name="isVerified"
                                 (ngModelChange)="verifyNoUpdate()"
                                 (focus)="helpModalListener(lang().VERIFIED_NO_UPDATE_NEEDED, 'Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:6')" />
                             {{lang().VERIFIED_NO_UPDATE_NEEDED}}
@@ -88,28 +87,38 @@
                     </div>
                     <div class="col-md-4">
                         <label for="verifiedBy">{{lang().VERIFIED_BY}}</label>
-                        <input id='dmRelease6' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.verifiedBy"
+                        <input id='dmRelease6' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData().dmRecord.verifiedBy"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().VERIFIED_BY, 'Verified_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:7')" >
-                            <span (click)="drilldownAssignedTo(domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                        <span (click)="drilldownAssignedTo(domain.dmData().dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 
                     </div>
                     <div class="col-md-4">
                         <label for="dateVerified">{{lang().DATE_VERIFIED}}</label>
-                        <input id='dmRelease7' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateVerified"
-                            readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(lang().DATE_VERIFIED, 'Date_Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:8')" >
+                        <tip-date-field type="date"
+                            class-name="form-control input-sm"
+                            [elementId]="'dmRelease7ElementId'"
+                            [inputId]="'dmRelease7InputId'"
+                            [readOnly]="true"
+                            [value]="domain.dmData().dmRecord.dateVerified"
+                            (onFocusIn)="helpModalListener(lang().DATE_VERIFIED, 'Date_Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:8')">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{lang().DATE_LAST_RELEASED}}</label>
-                        <input id='dmRelease8' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateReleased"
-                            readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(lang().DATE_LAST_RELEASED, 'Date_Last_Released', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:9')" >
+                        <tip-date-field type="date"
+                            class-name="form-control input-sm"
+                            [elementId]="'dmRelease8ElementId'"
+                            [inputId]="'dmRelease8InputId'"
+                            [readOnly]="true"
+                            [value]="domain.dmData().dmRecord.dateReleased"
+                            (onFocusIn)="helpModalListener(lang().DATE_LAST_RELEASED, 'Date_Last_Released', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:9')">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input id='dmRelease9' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
-                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.allowViewFromPortal" name="allowViewFromPortal"
+                            <input id='dmRelease9' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow()?.dmStatus === 'VD'"
+                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData().dmRecord.allowViewFromPortal" name="allowViewFromPortal"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(lang().ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Released_Document_To_Be_Viewed_By_All_Portal_Users', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:10')" />
                             {{lang().ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL}}
@@ -117,8 +126,8 @@
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input id='dmRelease10' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || (domain.dmData.dmType?.lockReleaseSecdOnly === 'T' && domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow?.dmStatus === 'VD'"
-                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.alwReleaseSecdOnly" name="alwReleaseSecdOnly"
+                            <input id='dmRelease10' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || (domain.dmData().dmType?.lockReleaseSecdOnly === 'T' && domain.dmData().dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow()?.dmStatus === 'VD'"
+                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData().dmRecord.alwReleaseSecdOnly" name="alwReleaseSecdOnly"
                                 (ngModelChange)="dataUpdated()"
                                 (focus)="helpModalListener(lang().RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:11')" />
                             {{lang().RELEASE_THE_SECONDARY_INSTEAD}}
@@ -136,16 +145,16 @@
                             <div class="pull-right">
                                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                                     <div class="col-sm-12">
-                                        <button id='dmReleaseButton3' class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="addNotification()">
+                                        <button id='dmReleaseButton3' class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited() || domain.selectedListRow()?.dmStatus === 'VD'" (click)="addNotification()">
                                             <span class="glyphicon glyphicon-plus"></span>
                                         </button>
-                                        <button id='dmReleaseButton4' class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited || domain.selectedListRow?.dmStatus === 'VD'" (click)="deleteNotification()">
+                                        <button id='dmReleaseButton4' class="btn btn-default" [disabled]="readOnlyDmDocument() || notificationEdited() || domain.selectedListRow()?.dmStatus === 'VD'" (click)="deleteNotification()">
                                             <span class="glyphicon glyphicon-minus"></span>
                                         </button>
-                                        <button id='dmReleaseButton5' class="btn btn-default" title="Save" [disabled]="!notificationEdited" (click)="saveDmNotifications()">
+                                        <button id='dmReleaseButton5' class="btn btn-default" title="Save" [disabled]="!notificationEdited()" (click)="saveDmNotifications()">
                                             <span class="glyphicon glyphicon-ok noMargin"></span>
                                         </button>
-                                        <button id='dmReleaseButton6' class="btn btn-default" [disabled]="!notificationEdited" (mousedown)="cancelNotification()">
+                                        <button id='dmReleaseButton6' class="btn btn-default" [disabled]="!notificationEdited()" (mousedown)="cancelNotification()">
                                             <span class="glyphicon glyphicon-remove"></span>
                                         </button>
                                     </div>
@@ -154,10 +163,10 @@
                             </div>
                         </div>
                     </div>
-                    <tip-grid #dmReleaseGrid 
-                        [gridContainer]="dmReleaseGridContainer" 
-                        [gridConfig]="dmReleaseGridConfig"
-                        [results]="dmReleaseGridData"
+                    <tip-grid #dmReleaseGrid
+                        [gridContainer]="dmReleaseGridContainer"
+                        [gridConfig]="dmReleaseGridConfig()"
+                        [results]="dmReleaseGridData()"
                         [lang]="lang()"
                         [templates]="[{
                                 templateName: 'approvalGroupLoginIdViewTemplate',
@@ -189,12 +198,12 @@
             <div class=" col-sm-6 col-md-6 col-xs-12">
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" [attr.title]="lang().COMMENTS">{{lang().COMMENTS}}</legend>
-                    <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="domain.dmData.dmRecord.relStringMtsn" name="relStringMtsn"
-                    (ngModelChange)="commentChanged()" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
+                    <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="domain.dmData().dmRecord.relStringMtsn" name="relStringMtsn"
+                    (ngModelChange)="commentChanged()" [disabled]="readOnlyDmDocument() || domain.selectedListRow()?.dmStatus === 'VD'"
                     (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:12')" ></textarea>
                     <tip-attachment-bar #dmReleaseAttachment
                         [lang]="lang()"
-                        [(settings)]="commentAttachSettings"
+                        [settings]="commentAttachSettings()"
                         (saveAttachmentGrp)="saveCommentAttachments($event)">
                     </tip-attachment-bar>
                 </fieldset>
@@ -205,31 +214,43 @@
 </div>
 
 <!-- audit trail -->
-<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+@if (auditTrailComponent.componentLoaded) {
+    <tip-audit-trail [lang]="lang()"></tip-audit-trail>
+}
 
 <ng-template #approvalGroupLoginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvalGroup}}
-        <i *ngIf="isFromCurrentRelease(options.data.docRev)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openDmCategoryFormView(options.data)"></i>
+        @if (isFromCurrentRelease(options.data.docRev)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openDmCategoryFormView(options.data)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #approvalGroupLoginIdEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <span *ngIf="!isFromCurrentRelease(options.data.docRev)">{{options.data.approvalGroup}}</span>
-        <dx-text-box *ngIf="isFromCurrentRelease(options.data.docRev)" [value]="options.data.approvalGroup" (onValueChanged)="onCellValueChanged(options, $event)">
-        </dx-text-box>
-        <i *ngIf="isFromCurrentRelease(options.data.docRev)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openDmCategoryFormView(options.data)"></i>
+        @if (!isFromCurrentRelease(options.data.docRev)) {
+            <span>{{options.data.approvalGroup}}</span>
+        }
+        @if (isFromCurrentRelease(options.data.docRev)) {
+            <dx-text-box [value]="options.data.approvalGroup" (onValueChanged)="onCellValueChanged(options, $event)">
+            </dx-text-box>
+        }
+        @if (isFromCurrentRelease(options.data.docRev)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openDmCategoryFormView(options.data)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #customerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.customer}}
-        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openCustomerFindForm(options.rowIndex)"></i>
+        @if (isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisCustomer(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openCustomerFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -238,16 +259,20 @@
         <dx-text-box [value]="options.data.customer"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openCustomerFindForm(options.rowIndex)"></i>
+        @if (isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisCustomer(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openCustomerFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #supplierViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.supplier}}
-        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openSupplierFindForm(options.rowIndex)"></i>
+        @if (isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisSupplier(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openSupplierFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -256,14 +281,20 @@
         <dx-text-box [value]="options.data.supplier"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i *ngIf="isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openSupplierFindForm(options.rowIndex)"></i>
+        @if (isFromCurrentRelease(options.data.docRev) && showFindFormEllipsisSupplier(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openSupplierFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
 
-<tip-customer-find-form  [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+@if (customerFindForm.componentLoaded) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
 
 <tip-reassignee-find-form
     [lang]="lang()" (onOkClicked)="approvalGroupClickOk($event)" [parentScope]="this">

@@ -1725,7 +1725,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                             }
                         }
                     });
-                    //this.router.navigate([this.convertStateToRoute('app.correctiveaction.cacausecorrectiveaction')], { queryParams: {} });
                 }
             }
         } );
@@ -2756,72 +2755,159 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         let causeAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "causeDescription");
         if (causeAttachment) {
             dmAttachmentBarComponents.push(causeAttachment);
-			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
-            causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
-            "Root Cause Analysis", this.domain.getCaRecord().casn);
+            const causeSettings = causeAttachment.settings();
+            this.causeAttachSettings = {
+                ...causeSettings,
+                prevAttachGrp: causeSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
+                    "Root Cause Analysis", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
         let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
         if (correctiveAttachment) {
             dmAttachmentBarComponents.push(correctiveAttachment);
-			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
-            correctiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
-            "Corrective Action Description", this.domain.getCaRecord().casn);
+            const correctiveSettings = correctiveAttachment.settings();
+            this.correctiveActionAttachSettings = {
+                ...correctiveSettings,
+                prevAttachGrp: correctiveSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
+                    "Corrective Action Description", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
         let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
         if (preventiveAttachment) {
             dmAttachmentBarComponents.push(preventiveAttachment);
-			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
-            preventiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
-            "Preventive Action Description", this.domain.getCaRecord().casn);
+            const preventiveSettings = preventiveAttachment.settings();
+            this.preventiveActionAttachSettings = {
+                ...preventiveSettings,
+                prevAttachGrp: preventiveSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
+                    "Preventive Action Description", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
-			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
-            containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
-            "Containment Comments", this.domain.getCaRecord().casn);
+            const containmentSettings = containmentAttachment.settings();
+            this.containmentAttachSettings = {
+                ...containmentSettings,
+                prevAttachGrp: containmentSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
+                    "Containment Comments", this.domain.getCaRecord().casn),
+                dmWhereUsedDTOList: []
+            };
         }
-        dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);
         for (let savedLine of this.caData.calineCaCo) {
             let prevLine = this.caDataCopy.calineCaCo?.find(row => row.calineCaCoPk == savedLine.calineCaCoPk);
             if (causeAttachment && (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause)) {
-                causeAttachment.settings.dmWhereUsedDTOList.push({
+                this.causeAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
-                    moduleType:    causeAttachment.settings.moduleType,
-                    businessUnit:  causeAttachment.settings.businessUnit,
-                    ...causeAttachment.settings.additionalDmWhereUsedData
+                    moduleType:    this.causeAttachSettings.moduleType,
+                    businessUnit:  this.causeAttachSettings.businessUnit,
+                    ...this.causeAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (correctiveAttachment && (!prevLine || savedLine.attachGrpCa != prevLine.attachGrpCa)) {
-                correctiveAttachment.settings.dmWhereUsedDTOList.push({
+                this.correctiveActionAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachGrpCa : 0,
                     attachmentGrp: savedLine.attachGrpCa ?? 0,
-                    moduleType:    correctiveAttachment.settings.moduleType,
-                    businessUnit:  correctiveAttachment.settings.businessUnit,
-                    ...correctiveAttachment.settings.additionalDmWhereUsedData
+                    moduleType:    this.correctiveActionAttachSettings.moduleType,
+                    businessUnit:  this.correctiveActionAttachSettings.businessUnit,
+                    ...this.correctiveActionAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (preventiveAttachment && (!prevLine || savedLine.attachGrpPa != prevLine.attachGrpPa)) {
-                preventiveAttachment.settings.dmWhereUsedDTOList.push({
+                this.preventiveActionAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachGrpPa : 0,
                     attachmentGrp: savedLine.attachGrpPa ?? 0,
-                    moduleType:    preventiveAttachment.settings.moduleType,
-                    businessUnit:  preventiveAttachment.settings.businessUnit,
-                    ...preventiveAttachment.settings.additionalDmWhereUsedData
+                    moduleType:    this.preventiveActionAttachSettings.moduleType,
+                    businessUnit:  this.preventiveActionAttachSettings.businessUnit,
+                    ...this.preventiveActionAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
-                containmentAttachment.settings.dmWhereUsedDTOList.push({
+                this.containmentAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
                     attachmentGrp: savedLine.containAttachmentGrp ?? 0,
-                    moduleType:    containmentAttachment.settings.moduleType,
-                    businessUnit:  containmentAttachment.settings.businessUnit,
-                    ...containmentAttachment.settings.additionalDmWhereUsedData
+                    moduleType:    this.containmentAttachSettings.moduleType,
+                    businessUnit:  this.containmentAttachSettings.businessUnit,
+                    ...this.containmentAttachSettings.additionalDmWhereUsedData
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Update element references AFTER settings are updated
+        // This ensures tip-qa-ui receives complete data when input signal triggers
+        if (causeAttachment) {
+            this.updateElementAttachmentSettings("causeDescription", this.causeAttachSettings);
+        }
+        if (correctiveAttachment) {
+            this.updateElementAttachmentSettings("correctiveActionDescription", this.correctiveActionAttachSettings);
+        }
+        if (preventiveAttachment) {
+            this.updateElementAttachmentSettings("preventiveActionDescription", this.preventiveActionAttachSettings);
+        }
+        if (containmentAttachment) {
+            this.updateElementAttachmentSettings("containmentActionDescription", this.containmentAttachSettings);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        if (dmAttachmentBarComponents.length > 0) {
+            let dmAttachmentSettings: TipAttachmentSettings[] = [];
+            if (causeAttachment) dmAttachmentSettings.push(this.causeAttachSettings);
+            if (correctiveAttachment) dmAttachmentSettings.push(this.correctiveActionAttachSettings);
+            if (preventiveAttachment) dmAttachmentSettings.push(this.preventiveActionAttachSettings);
+            if (containmentAttachment) dmAttachmentSettings.push(this.containmentAttachSettings);
+
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through all view arrays to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.generalView,
+            this.subTierSupplierView,
+            this.causeDescriptionView,
+            this.correctiveActionDescView,
+            this.preventiveActionDescView,
+            this.containmentActionView,
+            this.firstPassYieldView,
+            this.rootCauseView,
+            this.humanFactorView,
+            this.permanentView,
+            this.popupView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 
 	popupDataOkclicked(): void {

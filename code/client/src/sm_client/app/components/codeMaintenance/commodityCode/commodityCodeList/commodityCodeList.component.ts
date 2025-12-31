@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CommodityCodeListService } from './commodityCodeList.service';
@@ -17,6 +17,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
 	selector: 'commodity-code-list',
 	templateUrl: './commodityCodeList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceListComponent
     ]
@@ -25,33 +26,42 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
     commodityCodeListService: CommodityCodeListService;
     domain: CommodityCodeDomain;
     angularDataService: AngularDataService;
-    gridInfo: CodeMaintenanceGridInfo<GCommCode> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    gridInfo = signal<CodeMaintenanceGridInfo<GCommCode>>({});
+    codeMaintenanceListComponent = viewChild<GenericCodeMaintenanceListComponent>(GenericCodeMaintenanceListComponent);
 
     constructor(commodityCodeListService: CommodityCodeListService, angularDataService: AngularDataService,
-        commodityCodeDomain: CommodityCodeDomain, 
+        commodityCodeDomain: CommodityCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("commodityCodeList", angularDataService, navigationService, commodityCodeDomain, tipSharedService, router);
 
         this.commodityCodeListService = commodityCodeListService;
 
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LIST_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LIST_GRID_GENERIC_NAME;
+        this.gridInfo.update(info => ({
+            ...info,
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LIST_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LIST_GRID_GENERIC_NAME
+        }));
 
         this.domain = commodityCodeDomain;
         this.angularDataService = angularDataService;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
     }
-    
+
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCommCode, CommodityCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.commodityCodeListService.getListGridColumns(this.lang()), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        const prepared = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCommCode, CommodityCodeDomainEventTypes>(
+            this.gridInfo(),
+            this.angularDataService,
+            this.domain,
+            this.codeMaintenanceListComponent().changeSelectedRow.bind(this.codeMaintenanceListComponent()),
+            this.commodityCodeListService.getListGridColumns(this.lang()),
+            this.codeMaintenanceListComponent().navToTab.bind(this.codeMaintenanceListComponent())
+        );
+
+       // Update signal
+        this.gridInfo.set(prepared);
     }
 
     ngOnDestroy(): void {

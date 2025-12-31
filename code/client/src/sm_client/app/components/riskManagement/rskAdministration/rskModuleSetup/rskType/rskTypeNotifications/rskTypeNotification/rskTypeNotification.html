@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-6 col-sm-12">
@@ -7,10 +6,10 @@
                     <label>{{lang().NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id="notifiTempltReassigned" type="text" class="form-control" [disabled]="domain.isScreenReadOnly" 
-                        [(ngModel)]="domain.currentSelectedRecord.notifiTempltReassigned" (ngModelChange)="dataModified()" 
+                    <input id="notifiTempltReassigned" type="text" class="form-control" [disabled]="domain.isScreenReadOnly()" 
+                        [ngModel]="domain.getCurrentSelectedRecord().notifiTempltReassigned" (ngModelChange)="updateRecordField('notifiTempltReassigned', $event)" 
                         (focus)="helpModalListener(lang().NOTIFICATION_TEMPLATE, 'Notification_Template')" (blur)="validateNotificationTemplate('notifiTempltReassigned')"/>
-                    <span (click)="openNotificationTemplateFindForm()" [hidden]="domain.isScreenReadOnly" 
+                    <span (click)="openNotificationTemplateFindForm()" [hidden]="domain.isScreenReadOnly()" 
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -18,8 +17,8 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <input id='rskTypeNotification1' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" 
-                        [(ngModel)]="domain.currentSelectedRecord.useEmailForRsk" (ngModelChange)="dataModified()" 
+                    <input id='rskTypeNotification1' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly()" 
+                        [ngModel]="domain.getCurrentSelectedRecord().useEmailForRsk" (ngModelChange)="updateRecordField('useEmailForRsk', $event)" 
                         (focus)="helpModalListener(lang().SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
                     <label attr.title="{{lang().SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
                         {{lang().SEND_EMAILS_WITH_RSK_REASSIGNMENTS}}
@@ -30,8 +29,10 @@
     </div>
 </div>
 
-<tip-notification-template-find-form *ngIf="notificationTemplateFindForm.componentLoaded"
-    [lang]="lang()"
-    moduleType="RSK"
-    (onOkClicked)="notificationTemplateGridClickOK($event)">
-</tip-notification-template-find-form>
+@if (notificationTemplateFindForm.isComponentLoaded()) {
+    <tip-notification-template-find-form
+        [lang]="lang()"
+        moduleType="RSK"
+        (onOkClicked)="notificationTemplateGridClickOK($event)">
+    </tip-notification-template-find-form>
+}

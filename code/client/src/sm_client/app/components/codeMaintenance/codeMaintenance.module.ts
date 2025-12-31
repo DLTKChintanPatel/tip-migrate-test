@@ -44,7 +44,6 @@ import { DetectionControlModule } from "./detectionControl/detectionControl.modu
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
-import { PreventionControlModule } from "./preventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
@@ -61,7 +60,6 @@ import { TmTrainingMethodModule } from "./tmTrainingMethod/tmTrainingMethod.modu
 import { TmRoomSetupModule } from "./tmRoomSetup/tmRoomSetup.module";
 import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
-import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
@@ -176,10 +174,8 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         DetectionControlModule,
         FailureModeModule,
         ChangeClassificationModule,
-        PreventionControlModule,
         EnvironmentModule,
         StockRoomLocationModule,
-        PreventionControlModule,
         ChangePriorityModule,
         EventLocationModule,
         ManufacturerSiteModule,
@@ -194,7 +190,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         TmRoomSetupModule,
         TmTrainingTypeModule,
         ChangeDispositionModule,
-        AssetCategoryModule,
         AssetClassificationModule,
         FederalSupplyCodeModule,
         IntervalTypeModule,

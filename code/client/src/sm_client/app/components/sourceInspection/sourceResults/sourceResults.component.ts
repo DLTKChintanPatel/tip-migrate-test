@@ -2896,22 +2896,36 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
    }
 
    updateDmWhereUsedList(): void {
-       this.instructionMemoAttachment.settings.prevAttachGrp = this.instructionMemoAttachment.settings.attachmentGrp;
-       this.instructionMemoAttachment.settings.attachmentGrp = this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp;
-       this.resultsAttachment.settings.prevAttachGrp = this.resultsAttachment.settings.attachmentGrp;
-       this.resultsAttachment.settings.dmWhereUsedDTOList = [];
+       const instructionSettings = this.instructionMemoAttachment.settings();
+       const resultsSettings = this.resultsAttachment.settings();
+       this.instructionAttachSettings = {
+           ...instructionSettings,
+           prevAttachGrp: instructionSettings.attachmentGrp,
+           attachmentGrp: this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp
+       };
+       this.resultAttachSettings = {
+           ...resultsSettings,
+           prevAttachGrp: resultsSettings.attachmentGrp,
+           dmWhereUsedDTOList: []
+       };
        for (let savedRow of this.siCritGridData) {
            let prevRow = this.originalSiCritGridData?.find(row => row.pk == savedRow.pk);
            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-               this.resultsAttachment.settings.dmWhereUsedDTOList.push({
+               this.resultAttachSettings.dmWhereUsedDTOList.push({
                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                    attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
-                   moduleType:    this.resultsAttachment.settings.moduleType,
-                   businessUnit:  this.resultsAttachment.settings.businessUnit,
+                   moduleType:    this.resultAttachSettings.moduleType,
+                   businessUnit:  this.resultAttachSettings.businessUnit,
                });
            }
        }
-       TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachment, this.instructionMemoAttachment]);
+
+       // Use new method with settings directly (avoids timing issues)
+       TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+           [this.resultAttachSettings, this.instructionAttachSettings],
+           this.resultsAttachment.attachmentService,
+           this.resultsAttachment.lang()
+       );
    }
 
    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

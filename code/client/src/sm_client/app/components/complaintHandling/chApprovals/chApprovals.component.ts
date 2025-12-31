@@ -1,6 +1,6 @@
 'use strict';
 
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, ViewChild, effect, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, ViewChild, effect, viewChild, signal, WritableSignal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -66,14 +66,14 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     stateParams: any;
     fromState: string;
     siState: string;
-    processClick: boolean;
+    processClick = signal<boolean>(false);
     chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chApprovalsGridData: ChAppr[];
-    currentRevision: string;
+    chApprovalsGridData = signal<ChAppr[]>([]);
+    currentRevision = signal<string>("");
     parentScope: ChApprovalsComponent;
     internalUser: boolean;
-    chApprovalsGridCanEdit: boolean;
+    chApprovalsGridCanEdit = signal<boolean>(false);
     chApprovalsGridConfig: TipGridConfig<ChAppr>;
     messageDialogBoxService: MessageDialogBoxService;
     chApprovalsGridHelper: GridHelper;
@@ -82,27 +82,27 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     loginIdDataGrid = viewChild<GridComponent>('loginIdGrid');
     chPwAdmin: ChPwadmin;
     chApprovalsDataSource: TipGridDataSource<ChAppr>;
-    apprUserName: string;
+    apprUserName = signal<string>("");
     commentsAttachSettings: TipAttachmentSettings;
     updatecommentsAttachSettings: TipAttachmentSettings;
-    addApprovalGrp: boolean;
-    isStatusViewOnly: boolean;
+    addApprovalGrp = signal<boolean>(false);
+    isStatusViewOnly = signal<boolean>(false);
     selectedRowData: ChAppr;
     chRowData: ChAppr;
     navigationService: NavigationService;
-    descriptionText: string;
+    descriptionText = signal<string>("");
     nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridData = signal<GApprGroupsToLoginRel[]>([]);
     loginIdGridConfig: TipGridConfig<any>;
     loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    doProcessToNextStatus: boolean;
+    doProcessToNextStatus = signal<boolean>(false);
     nextOrder: number;
-    infoMessage: string;
-    markAsApprovalMsg: string;
-    assignToTemp: string;
-    apprPassword: string;
-    previousAttachmentGrp: number;
+    infoMessage = signal<string>("");
+    markAsApprovalMsg = signal<string>("");
+    assignToTemp = signal<string>("");
+    apprPassword = signal<string>("");
+    previousAttachmentGrp = signal<number>(0);
     instructionsMemoComponent = viewChild<DxHtmlEditorComponent>("instructionsMemo");
     instructionsMemoForModalComponent = viewChild<DxHtmlEditorComponent>("instructionsMemoForModal");
     commentsAttachmentComponent = viewChild<TipAttachmentBarComponent>("commentsAttachment");
@@ -110,7 +110,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
-    
+
     constructor(public chApprovalsService: ChApprovalsService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService, router: Router) {
         super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain, router);
 
@@ -142,16 +142,16 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.fromState = this.tipSharedService.stateInfoService.getTransitionInfo().previousState;
         this.siState = this.domain.getSiStateData();
-        this.processClick = false;
+        this.processClick.set(false);
         this.chApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_APPROVALS_GRID_CONTAINER;
         this.chApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_APPROVALS_GRID_GENERIC_NAME;
         this.loginIdGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GRID_CONTAINER;
         this.loginIdGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GENERIC_NAME;
-        this.chApprovalsGridData = [];
-        this.currentRevision = "";
+        this.chApprovalsGridData.set([]);
+        this.currentRevision.set("");
         this.parentScope = this;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
-        this.chApprovalsGridCanEdit = false;
+        this.chApprovalsGridCanEdit.set(false);
         this.setIsStatusViewOnly( false );
         this.domain.sName = this.lastDotName(this.currentStateName);
 
@@ -187,7 +187,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
+
     ngAfterViewInit(): void {
         const approvalsGrid = this.chApprovalsDataGrid();
         const loginIdGrid = this.loginIdDataGrid();
@@ -235,7 +235,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     activate (): void {
         super.activate();
         this.initAttachmentBars();
-        this.apprUserName = this.userData.loginId;
+        this.apprUserName.set(this.userData.loginId);
 
         if ( this.chRecord ) {
             this.loadCHApprovalsGrid();
@@ -257,7 +257,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 }
             });
         }
-        this.addApprovalGrp = false;
+        this.addApprovalGrp.set(false);
         if ( !isNullOrEmpty(this.chRecord) ) {
             this.allowAccess();
             if ( this.chRecord.approvalMtsn ) {
@@ -316,9 +316,9 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     setIsStatusViewOnly ( disabled: boolean ): void {
-        this.isStatusViewOnly = disabled;
+        this.isStatusViewOnly.set(disabled);
         this.domain.setProcessEnabled( !disabled );
-        if (this.isStatusViewOnly) {
+        if (this.isStatusViewOnly()) {
             if (this.chRecord && this.chRecord.chsn > 0) {
                 super.unlockCh(this.chRecord.chsn);
             }
@@ -326,7 +326,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     getIsStatusViewOnly (): boolean {
-        return this.isStatusViewOnly;
+        return this.isStatusViewOnly();
     }
 
     getApprovalsGridConfig (): TipGridConfig<ChAppr> {
@@ -362,8 +362,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 }
             }
 
-            if ( !isObjectNullOrEmpty(this.chApprovalsGridData) ) {
-                if ( lodash.size(this.chApprovalsGridData) > 0 && this.chRecord.chStatus == "WA" ) {
+            if ( !isObjectNullOrEmpty(this.chApprovalsGridData()) ) {
+                if ( lodash.size(this.chApprovalsGridData()) > 0 && this.chRecord.chStatus == "WA" ) {
                     let canAutoProcess: boolean = lodash.get(this, "stateParams.canAutoProcess", false);
                     this.process(canAutoProcess);
                 }
@@ -388,24 +388,26 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     handleApprovalReorder(e: RowDraggingReorderEvent) {
         const visibleRows = e.component.getVisibleRows();
-        const targetIndex:number = this.chApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
-        const draggingIndex: number = this.chApprovalsGridData.indexOf(e.itemData);
-        const draggingRowKey = this.chApprovalsGridData[draggingIndex];
-        const targetRowKey = this.chApprovalsGridData[targetIndex];
-        if (draggingRowKey.revision == this.currentRevision && targetRowKey.revision == this.currentRevision) {
+        const targetIndex:number = this.chApprovalsGridData().indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex: number = this.chApprovalsGridData().indexOf(e.itemData);
+        const draggingRowKey = this.chApprovalsGridData()[draggingIndex];
+        const targetRowKey = this.chApprovalsGridData()[targetIndex];
+        if (draggingRowKey.revision == this.currentRevision() && targetRowKey.revision == this.currentRevision()) {
             let draggingSequence: number = draggingRowKey.asmntOrder;
             let targetSequence: number = targetRowKey.asmntOrder;
             let draggingDirection: number = ( targetSequence < draggingSequence ) ? 1 : -1;
             let moveTo: ChAppr = lodash.cloneDeep( targetRowKey );
-            this.chApprovalsGridData.forEach(row => {
+            const updatedData = this.chApprovalsGridData();
+            updatedData.forEach(row => {
                 if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
                     row.asmntOrder += draggingDirection;
                 }
             });
-            this.chApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-            this.chApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-            this.chApprovalsGridData.splice(draggingIndex, 1);
-            this.chApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+            updatedData[targetIndex].asmntOrder += draggingDirection;
+            updatedData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+            updatedData.splice(draggingIndex, 1);
+            updatedData.splice(targetIndex, 0, draggingRowKey);
+            this.chApprovalsGridData.set(updatedData);
             const approvalsGrid = this.chApprovalsDataGrid();
             if (approvalsGrid) {
                 approvalsGrid.getGridInstance().refresh();
@@ -425,9 +427,9 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 if ( data.message ) {
                     this.navigate(['error'], { "data": data.message } );
                 } else {
-                    this.chApprovalsGridData = data.approvalsResponseDTO;
-                    this.getCurruntRevision( this.chApprovalsGridData );
-                    this.domain.setProcessEnabled(!this.isStatusViewOnly && this.checkAllApproved());
+                    this.chApprovalsGridData.set(data.approvalsResponseDTO);
+                    this.getCurruntRevision( this.chApprovalsGridData() );
+                    this.domain.setProcessEnabled(!this.isStatusViewOnly() && this.checkAllApproved());
                 }
             } );
     }
@@ -439,7 +441,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         }
         revisions.sort();
         let result: string = revisions[revisions.length - 1];
-        this.currentRevision = result;
+        this.currentRevision.set(result);
     }
 
     loadCommentMemoText (): void {
@@ -451,16 +453,16 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         };
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             this.chApprovalsService.getMemoText( descriptionMemoReqDto ).subscribe( data => {
-                    this.descriptionText = data.text;
+                    this.descriptionText.set(data.text);
                 } );
         } else {
-            this.descriptionText = '';
+            this.descriptionText.set('');
         }
     }
 
     addMemoText (): void {
         this.updatecommentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
-        this.previousAttachmentGrp = this.chRecord.attachGrpAppr;
+        this.previousAttachmentGrp.set(this.chRecord.attachGrpAppr);
         showModal('#approvalCommentsModel')
     }
 
@@ -471,7 +473,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             coRecordParams.chDateReq = coRecordParams.chDateReq ? dateToFrmtDate( coRecordParams.chDateReq ) : null;
             let descriptionMemoReqDto: CHApprovalCommentsRequestDTO = {
                 "chsn":                this.chRecord.chsn,
-                "approvalDescription": this.descriptionText,
+                "approvalDescription": this.descriptionText(),
                 "approvalMtsn":        this.chRecord.approvalMtsn,
                 "businessUnit":        this.userData.businessUnit,
                 "chRecord":            coRecordParams
@@ -494,7 +496,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     addRequirement (): void {
-        this.addApprovalGrp = true;
+        this.addApprovalGrp.set(true);
         this.domain.thisContext = this;
         this.domain.reassignFindFormSettings = {
             fromModule: "CH_APPROVALS",
@@ -543,10 +545,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                                     this.warningMessage = this.lang()[result.message];
                                     showModal('#warningMessChAppr');
                                 } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
+                                    this.loginIdGridData.set(result.loginIdList);
+                                    if ( this.loginIdGridData() && this.loginIdGridData().length > 0 ) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        this.doProcessToNextStatus = true;
+                                        this.doProcessToNextStatus.set(true);
                                         showModal('#loginIdModal');
                                     } else {
                                         this.chRecord.chWhoResp = result.approvalGroup;
@@ -605,15 +607,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     changeState (): void {
         if ( this.chRecord.chStatus == 'WA' ) {
             super.navigateToPage( 'chapprovals' );
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chclosure')]);
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chcausecorrectiveaction')]);
         }
     }
 
@@ -626,7 +625,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
             "asmntOrder":                 this.nextOrder,
             "isCreateApprovalGroup":      true,
-            "markNoNaAppr":               this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T"
+            "markNoNaAppr":               this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T"
         };
         this.chApprovalsService.createOrUpdateChApproval(params).subscribe( data => {
             let message: string = data.message;
@@ -648,8 +647,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     incrementOrd (): void {
         let orders: number[] = [];
-        for ( var i = 0; i < this.chApprovalsGridData.length; i++ ) {
-            orders.push( this.chApprovalsGridData[i].asmntOrder );
+        for ( var i = 0; i < this.chApprovalsGridData().length; i++ ) {
+            orders.push( this.chApprovalsGridData()[i].asmntOrder );
         }
         orders.sort();
         let lastOrder: number = orders.slice( -1 ).pop();
@@ -660,7 +659,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         let sortApprovalsReqDto: ChSortApprovalRequestDTO = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "chApprList":   this.chApprovalsGridData
+            "chApprList":   this.chApprovalsGridData()
         };
         this.chApprovalsService.sortApprovals( sortApprovalsReqDto ).subscribe( () => {
                 this.loadCHApprovalsGrid();
@@ -670,7 +669,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     markNotApplicable ( markedTrue?: boolean, approvalGroup?: string ): void {
         if ( !markedTrue ) {
-            this.infoMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN").replace("%1%", this.selectedRowData.presp);
+            this.infoMessage.set(this.getVariMessage("MARK_NOT_APPLICABLE_WARN").replace("%1%", this.selectedRowData.presp));
             showModal('#infoMess');
         } else {
             let params: ChProcessToNextStatusRequestDTO = {
@@ -683,7 +682,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 "chApprPk":       this.selectedRowData.chApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "markNoNaAppr":   this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T",
                 "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
@@ -725,19 +724,19 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             showModal('#warningMessChAppr');
                         } else {
                             if ( data.isValid == true ) {
-                                this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
+                                this.markAsApprovalMsg.set(this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp));
                                 showModal('#markAsApproval');
                             } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
                                 window.localStorage.setItem('chType', this.chTypeObject.chType);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                window.localStorage.setItem('chWhoResp', this.apprUserName ? this.apprUserName : this.userData.loginId);
+                                window.localStorage.setItem('chWhoResp', this.apprUserName() ? this.apprUserName() : this.userData.loginId);
                                 window.localStorage.setItem('approvalStatus', "ACC");
                                 window.localStorage.setItem('chApprPk', this.selectedRowData.chApprPk.toString());
                                 window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder.toString());
                                 window.localStorage.setItem('revision', this.selectedRowData.revision);
-                                window.localStorage.setItem('markNoNaAppr', this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T");
+                                window.localStorage.setItem('markNoNaAppr', this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T");
                                 window.localStorage.setItem('isInsert', 'false');
                                 window.localStorage.setItem('moduleName', 'CH');
                                 window.localStorage.setItem('userChanged', 'true');
@@ -756,12 +755,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 "chType":         this.chTypeObject.chType,
                 "businessUnit":   this.userData.businessUnit,
                 "groupId":        this.selectedRowData.presp,
-                "chWhoResp":      this.apprUserName ? this.apprUserName : this.userData.loginId,
+                "chWhoResp":      this.apprUserName() ? this.apprUserName() : this.userData.loginId,
                 "approvalStatus": "ACC",
                 "chApprPk":       this.selectedRowData.chApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "markNoNaAppr":   this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T",
                 "apprGroup":      approvalGroup ? approvalGroup : ""
             };
             this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
@@ -803,19 +802,19 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             showModal('#warningMessChAppr');
                         } else {
                             if ( data.isValid == true ) {
-                                this.markAsApprovalMsg = this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp );
+                                this.markAsApprovalMsg.set(this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp ));
                                 showModal('#markAsReject');
                             } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
                                 window.localStorage.setItem('chType', this.chTypeObject.chType);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                window.localStorage.setItem('chWhoResp', this.apprUserName ? this.apprUserName : this.userData.loginId);
+                                window.localStorage.setItem('chWhoResp', this.apprUserName() ? this.apprUserName() : this.userData.loginId);
                                 window.localStorage.setItem('approvalStatus', "REJ");
                                 window.localStorage.setItem('chApprPk', this.selectedRowData.chApprPk.toString());
                                 window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder.toString());
                                 window.localStorage.setItem('revision', this.selectedRowData.revision);
-                                window.localStorage.setItem('markNoNaAppr', this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T");
+                                window.localStorage.setItem('markNoNaAppr', this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T");
                                 window.localStorage.setItem('isInsert', 'false');
                                 window.localStorage.setItem('moduleName', 'CH');
                                 window.localStorage.setItem('userChanged', 'true');
@@ -834,12 +833,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 "chType":         this.chTypeObject.chType,
                 "businessUnit":   this.userData.businessUnit,
                 "groupId":        this.selectedRowData.presp,
-                "chWhoResp":      this.apprUserName ? this.apprUserName : this.userData.loginId,
+                "chWhoResp":      this.apprUserName() ? this.apprUserName() : this.userData.loginId,
                 "approvalStatus": "REJ",
                 "chApprPk":       this.selectedRowData.chApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "markNoNaAppr":   this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T",
                 "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
@@ -871,8 +870,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     this.warningMessage = this.getVariMessage(appData.message);
                     showModal('#warningMessNcAppr');
                 } else {
-                    this.loginIdGridData = appData.loginIdList;
-                    if ( this.loginIdGridData && lodash.size(this.loginIdGridData) > 0 ) {
+                    this.loginIdGridData.set(appData.loginIdList);
+                    if ( this.loginIdGridData() && lodash.size(this.loginIdGridData()) > 0 ) {
                         this.loginIdGridConfig = this.getLoginIdGridConfig();
                         if (status === "ACC") {
                             showModal('#forceLoginIdModal');
@@ -937,14 +936,14 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     setData ( data: any ): void {
         if ( !isObjectNullOrEmpty(data) ) {
-            this.assignToTemp = data.loginid;
+            this.assignToTemp.set(data.loginid);
         }
     }
 
     loginIdModalClickOk (): void {
-        this.chRecord.chWhoResp = this.assignToTemp;
+        this.chRecord.chWhoResp = this.assignToTemp();
         hideModal('#loginIdModal');
-        if (this.doProcessToNextStatus) {
+        if (this.doProcessToNextStatus()) {
             this.processToNextStatus();
         } else {
             super.setHeaderInfo( this.chRecord );
@@ -970,7 +969,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     forceLoginIdModalClickOk(): void {
         hideModal('#forceLoginIdModal');
-        this.markAsApprove(true, this.assignToTemp);
+        this.markAsApprove(true, this.assignToTemp());
     }
 
     forceLoginIdModalRejClickCancel(): void {
@@ -981,7 +980,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     forceLoginIdModalRejClickOk(): void {
         hideModal('#forceLoginIdModalRej');
-        this.markAsReject(true, this.assignToTemp);
+        this.markAsReject(true, this.assignToTemp());
     }
 
     forceLoginIdModalNaClickCancel(): void {
@@ -992,17 +991,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     forceLoginIdModalNaClickOk(): void {
         hideModal('#forceLoginIdModalNa');
-        this.markNotApplicable(true, this.assignToTemp);
+        this.markNotApplicable(true, this.assignToTemp());
     }
 
     changeAppr (): void {
-        if ( !this.apprUserName && !this.apprPassword ) {
+        if ( !this.apprUserName() && !this.apprPassword() ) {
             this.warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING");
             showModal('#warningMessChAppr');
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.apprUserName,
-                "passwd":             this.apprPassword,
+                "loginid":            this.apprUserName(),
+                "passwd":             this.apprPassword(),
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
                 "userChanged":        true,
@@ -1018,7 +1017,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     } else {
                         if ( data.isValid == true ) {
                             hideModal('#changeApprovalModel');
-                            this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
+                            this.markAsApprovalMsg.set(this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp));
                             showModal('#markAsApproval');
                         } else {
                             this.warningMessage = this.getVariMessage('PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION');
@@ -1033,13 +1032,13 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     changeRej (): void {
-        if ( !this.apprUserName && !this.apprPassword ) {
+        if ( !this.apprUserName() && !this.apprPassword() ) {
             this.warningMessage = this.getVariMessage('ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING');
             showModal('#warningMessChAppr');
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.apprUserName,
-                "passwd":             this.apprPassword,
+                "loginid":            this.apprUserName(),
+                "passwd":             this.apprPassword(),
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
                 "userChanged":        true,
@@ -1055,7 +1054,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     } else {
                         if ( data.isValid == true ) {
                             hideModal('#changeRejectModel');
-                            this.markAsApprovalMsg = this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp );
+                            this.markAsApprovalMsg.set(this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp ));
                             showModal('#markAsReject');
                         } else {
                             this.apprModelClear();
@@ -1068,14 +1067,13 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     apprModelClear (): void {
-        this.apprUserName = null;
-        this.apprPassword = null;
+        this.apprUserName.set(null);
+        this.apprPassword.set(null);
     }
 
     clickOkWarnModal (): void {
         hideModal('#warningMessChAppr');
         if ( this.warningMessage == this.getVariMessage('SAVE_IDENTIFICATION_FIRST') ) {
-            // this.navigate([this.convertStateToRoute('app.complainthandling.chidentification')]);
             super.navigateToPage( 'chidentification' );
         }
     }
@@ -1112,7 +1110,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 doLogout = false;
                 break;
         }
-        return true; 
+        return true;
     }
 
     getDefaultContacts (): void {
@@ -1167,7 +1165,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     drilldownApprovedBy(index: number): void {
         let datagrid: dxDataGrid  = getGridInstance(this.chApprovalsGridContainer);
-        
+
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -1178,7 +1176,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 });
             });
         }
-                
+
     }
 
     setInstructionsMemoEditorConfig(): void {
@@ -1222,22 +1220,32 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     checkAllApproved(): boolean {
-        return this.chApprovalsGridData.every(record =>
+        return this.chApprovalsGridData().every(record =>
             !(record.revision == this.chRecord.chRev && isNullOrEmpty(record.datetimeAppr)));
     }
 
     updateDmWhereUsedList(): void {
         const commentsAttachment = this.commentsAttachmentFormModalComponent();
         if (commentsAttachment) {
-            commentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-            commentsAttachment.settings.attachmentGrp = this.chRecord.attachGrpAppr;
-            commentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                null, "Approval Comments", this.chRecord.chsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([commentsAttachment]);
+            const settings = commentsAttachment.settings();
+            this.updatecommentsAttachSettings = {
+                ...settings,
+                prevAttachGrp: this.previousAttachmentGrp(),
+                attachmentGrp: this.chRecord.attachGrpAppr,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                    null, "Approval Comments", this.chRecord.chsn)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.updatecommentsAttachSettings],
+                commentsAttachment.attachmentService,
+                commentsAttachment.lang()
+            );
         }
     }
 
-    
+
 }
 
 export { ChApprovalsComponent as ChApprovals };

@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -38,7 +38,8 @@ type tcmOverConsumptionValidationType = {
         LocationFindFormComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterIntegrationService: ItemMasterIntegrationService;
@@ -55,22 +56,13 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     tcmOverConsumptionValidationArray: tcmOverConsumptionValidationType[];
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
-
-    @ViewChild(CountryCodeFindFormComponent) set countryCodeFindFormInit(element: CountryCodeFindFormComponent) {
-        this.countryCodeFindForm.componentSetter(element);
-    }
+    countryCodeFindFormRef = viewChild<CountryCodeFindFormComponent>(CountryCodeFindFormComponent);
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
+    locationFindFormRef = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
 
     designAuthorityFindForm = new LazyLoadedChildHelper<DesignAuthorityFindFormComponent>();
-
-    @ViewChild(DesignAuthorityFindFormComponent) set designAuthorityFindFormInit(element: DesignAuthorityFindFormComponent) {
-        this.designAuthorityFindForm.componentSetter(element);
-    }
+    designAuthorityFindFormRef = viewChild<DesignAuthorityFindFormComponent>(DesignAuthorityFindFormComponent);
 
     constructor(itemMasterIntegrationService: ItemMasterIntegrationService,
                 domain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
@@ -78,6 +70,28 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
 
         this.itemMasterIntegrationService = itemMasterIntegrationService;
         this.domain = domain;
+
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            const countryCodeForm = this.countryCodeFindFormRef();
+            if (countryCodeForm) {
+                this.countryCodeFindForm.componentSetter(countryCodeForm);
+            }
+        });
+
+        effect(() => {
+            const locationForm = this.locationFindFormRef();
+            if (locationForm) {
+                this.locationFindForm.componentSetter(locationForm);
+            }
+        });
+
+        effect(() => {
+            const designAuthorityForm = this.designAuthorityFindFormRef();
+            if (designAuthorityForm) {
+                this.designAuthorityFindForm.componentSetter(designAuthorityForm);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -118,7 +132,7 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
     loadDataOnScreen(): void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         this.manageScreenAccess();
         setTimeout(function () {
             self.dataLoading = false;

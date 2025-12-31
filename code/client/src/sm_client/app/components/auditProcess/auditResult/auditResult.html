@@ -1,20 +1,19 @@
-<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="parentId">
         <div  class="white-bk">
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button id='auditResultButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly || this.params?.auditApproved == 'T'" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
+                    <button id='auditResultButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit() || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly() || this.params?.auditApproved == 'T'" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
                     <button id='auditResultButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin"
                         (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
-            <div [hidden]="domain.isFromUIConfiguration" class="row">
+            <div [hidden]="domain.isFromUIConfiguration()" class="row">
                 <div class="col-sm-12">
                     <tip-grid #auditCriteriaGrid
                         [gridContainer]="gridContainer"
                         [gridConfig]="gridConfig"
-                        [results]="auditCriteriaGridData"
+                        [results]="auditCriteriaGridData()"
                         [stateGenericName]="auditResultGenericName"
                         [gridHelper]="auditCriteriaGridHelper"
                         [lang]="lang()"
@@ -28,12 +27,12 @@
                     </tip-grid>
                 </div>
             </div>
-            <tip-admin-ui-drawer 
+            <tip-admin-ui-drawer
                 connectWith="#parentId .tipitem"
-                [elementsArray]="adminDrawerView"
+                [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
-                *ngIf="domain.isFromUIConfiguration && userData.isWebAdmin"
+                *ngIf="domain.isFromUIConfiguration() && userData.isWebAdmin"
                 [sortableOptions]="sortableObptions">
             </tip-admin-ui-drawer>
 
@@ -51,7 +50,7 @@
                             className="row tipitem margin-betn-divs"
                             [(list)]="criteriaSectionElements"
                             [options]="sortableObptions2">
-                            <div *ngFor="let element of criteriaSectionElements"
+                            <div *ngFor="let element of criteriaSectionElements()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -72,11 +71,12 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <tip-ui-sortable
-                            connectWith="#parentId .tipitem" 
+                            connectWith="#parentId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="resultSectionElements"
+                            [list]="resultSectionElements()"
+                            (listChange)="resultSectionElements.set($event)"
                             [options]="sortableObptions3">
-                            <div *ngFor="let element of resultSectionElements"
+                            <div *ngFor="let element of resultSectionElements()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -233,12 +233,12 @@
                         </div>
                     </div>
                 </div>
-                <div [hidden]="domain.isFromUIConfiguration" class="row" style="margin-bottom: 72px">
+                <div [hidden]="domain.isFromUIConfiguration()" class="row" style="margin-bottom: 72px">
                     <div class="col-sm-12">
                         <tip-grid #auditToCaListGrid
                             [gridContainer]="auditToCaListGridContainer"
                             [gridConfig]="gridConfigForAuditToCaList"
-                            [results]="auditToCaListGridData"
+                            [results]="auditToCaListGridData()"
                             [stateGenericName]="auditToCaListGeneraicName"
                             [gridHelper]="auditToCaListGridHelper"
                             [lang]="lang()">
@@ -246,7 +246,7 @@
                     </div>
                 </div>
             </div>            
-            <div class="margin-betn-divs" *ngIf="domain.isFromUIConfiguration">
+            <div class="margin-betn-divs" *ngIf="domain.isFromUIConfiguration()">
                 <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
                 <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
                 <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
@@ -303,7 +303,7 @@
                                 <tip-grid #generatingCaSelectListGrid
                                     [gridContainer]="generatingCaSelectListGridContainer"
                                     [gridConfig]="generatingCaSelectListGridConfig"
-                                    [results]="generatingCaSelectListGridData"
+                                    [results]="generatingCaSelectListGridData()"
                                     [lang]="lang()">
                                 </tip-grid>
                             </div>
@@ -334,7 +334,7 @@
                                 <tip-grid #caTypeListGrid
                                     [gridContainer]="caTypeListGridContainer"
                                     [gridConfig]="caTypeListGridConfig"
-                                    [results]="caTypeListGridData"
+                                    [results]="caTypeListGridData()"
                                     [stateGenericName]="caTypeListGridGenericName"
                                     [gridHelper]="caTypeListGridHelper"
                                     [lang]="lang()">
@@ -346,8 +346,8 @@
             </div>
             <div class="modal-footer">
                 <button id='auditResultButton11' type="button" class="btn btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
-                <button id='auditResultButton12' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" 
-                    [disabled]="!caTypeListGridData?.length" (click)="caTypeSelectOKClick()">{{lang().OK}}</button>
+                <button id='auditResultButton12' type="button" class="btn btn-sm btn-primary" data-dismiss="modal"
+                    [disabled]="!caTypeListGridData()?.length" (click)="caTypeSelectOKClick()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

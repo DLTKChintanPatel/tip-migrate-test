@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-4">
@@ -7,40 +6,40 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{lang().NEW_ONLY}}</label>
-                        <input id='rskTypeVoidRevisionReassignment1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromNew" 
+                        <input id='rskTypeVoidRevisionReassignment1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()"
+                            [ngModel]="domain.getCurrentSelectedRecord().alwVdFromNew" (ngModelChange)="updateRecordField('alwVdFromNew', $event)"
                             (focus)="helpModalListener(lang().NEW_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{lang().WP_ONLY}}</label>
-                        <input id='rskTypeVoidRevisionReassignment2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWp" 
+                        <input id='rskTypeVoidRevisionReassignment2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                            [ngModel]="domain.getCurrentSelectedRecord().alwVdFromWp" (ngModelChange)="updateRecordField('alwVdFromWp', $event)" 
                             (focus)="helpModalListener(lang().WP_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:2')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{lang().WA_ONLY}}</label>
-                        <input id='rskTypeVoidRevisionReassignment3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWa" 
+                        <input id='rskTypeVoidRevisionReassignment3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                            [ngModel]="domain.getCurrentSelectedRecord().alwVdFromWa" (ngModelChange)="updateRecordField('alwVdFromWa', $event)" 
                             (focus)="helpModalListener(lang().WA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:3')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{lang().WCL_ONLY}}</label>
-                        <input id='rskTypeVoidRevisionReassignment4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWcl" 
+                        <input id='rskTypeVoidRevisionReassignment4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                            [ngModel]="domain.getCurrentSelectedRecord().alwVdFromWcl" (ngModelChange)="updateRecordField('alwVdFromWcl', $event)" 
                             (focus)="helpModalListener(lang().WCL_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:4')"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
                         <label>{{lang().CLS_ONLY}}</label>
-                        <input id='rskTypeVoidRevisionReassignment5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromCls" 
+                        <input id='rskTypeVoidRevisionReassignment5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                            [ngModel]="domain.getCurrentSelectedRecord().alwVdFromCls" (ngModelChange)="updateRecordField('alwVdFromCls', $event)" 
                             (focus)="helpModalListener(lang().CLS_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:5')"/>
                     </div>
                 </div>
@@ -54,32 +53,32 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
-                                <input id='rskTypeVoidRevisionReassignment6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictCls" 
+                                <input id='rskTypeVoidRevisionReassignment6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                                    [ngModel]="domain.getCurrentSelectedRecord().restrictCls" (ngModelChange)="updateRecordField('restrictCls', $event)" 
                                     (focus)="helpModalListener(lang().RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:6')"/>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().ALLOW_REVERSE_FROM_CLOSE}}</label>
-                                <input id='rskTypeVoidRevisionReassignment7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwRvrsFromCls" 
+                                <input id='rskTypeVoidRevisionReassignment7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                                    [ngModel]="domain.getCurrentSelectedRecord().alwRvrsFromCls" (ngModelChange)="updateRecordField('alwRvrsFromCls', $event)" 
                                     (focus)="helpModalListener(lang().ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_from_Close', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:7')"/>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <input id='rskTypeVoidRevisionReassignment8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" 
+                                <input id='rskTypeVoidRevisionReassignment8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                                    (ngModelChange)="rvrsCmntPrmptValueModified()" [ngModel]="domain.getCurrentSelectedRecord().rvrsCmntPrmpt" (ngModelChange)="updateRecordField('rvrsCmntPrmpt', $event)" 
                                     (focus)="helpModalListener(lang().WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:8')"/>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().FORCE_REVERSAL_COMMENT}}</label>
-                                <input id='rskTypeVoidRevisionReassignment9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly || domain.currentSelectedRecord.rvrsCmntPrmpt == 'F'" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReverseComment" 
+                                <input id='rskTypeVoidRevisionReassignment9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly() || domain.getCurrentSelectedRecord().rvrsCmntPrmpt == 'F'" 
+                                    [ngModel]="domain.getCurrentSelectedRecord().forceReverseComment" (ngModelChange)="updateRecordField('forceReverseComment', $event)" 
                                     (focus)="helpModalListener(lang().FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:9')"/>
                             </div>
                         </div>
@@ -93,32 +92,32 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <input id='rskTypeVoidRevisionReassignment10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="reasCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmpt" 
+                                <input id='rskTypeVoidRevisionReassignment10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                                    (ngModelChange)="reasCmntPrmptValueModified()" [ngModel]="domain.getCurrentSelectedRecord().reasCmntPrmpt" (ngModelChange)="updateRecordField('reasCmntPrmpt', $event)" 
                                     (focus)="helpModalListener(lang().WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning')"/>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <input id='rskTypeVoidRevisionReassignment11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.reasCmntPrmpt == 'F'" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReassignComment" 
+                                <input id='rskTypeVoidRevisionReassignment11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly() || domain.getCurrentSelectedRecord().reasCmntPrmpt == 'F'" 
+                                    [ngModel]="domain.getCurrentSelectedRecord().forceReassignComment" (ngModelChange)="updateRecordField('forceReassignComment', $event)" 
                                     (focus)="helpModalListener(lang().FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment')"/>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <input id='rskTypeVoidRevisionReassignment12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.resetEscIfReassign" 
+                                <input id='rskTypeVoidRevisionReassignment12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                                    [ngModel]="domain.getCurrentSelectedRecord().resetEscIfReassign" (ngModelChange)="updateRecordField('resetEscIfReassign', $event)" 
                                     (focus)="helpModalListener(lang().WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation')"/>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{lang().LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <input id='rskTypeVoidRevisionReassignment13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
-                                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.limitReassignToAuthor" 
+                                <input id='rskTypeVoidRevisionReassignment13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly()" 
+                                    [ngModel]="domain.getCurrentSelectedRecord().limitReassignToAuthor" (ngModelChange)="updateRecordField('limitReassignToAuthor', $event)" 
                                     (focus)="helpModalListener(lang().LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign')"/>
                             </div>
                         </div>

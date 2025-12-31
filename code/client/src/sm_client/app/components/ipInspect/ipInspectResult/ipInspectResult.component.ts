@@ -4433,12 +4433,20 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     updateDmWhereUsedList(): void {
         let attachmentBarComponent = this.traceableRecord() ? this.inspectorRemarksAttach() : this.inspectorRemarks();
-        if (attachmentBarComponent) {
-            attachmentBarComponent.settings.prevAttachGrp = this.prevInspectorsAttachGrp;
-            attachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
-            attachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber, null, "Inspector Remarks", this.domain.ipSelectRow().ipsn);
-            TipAttachmentBarComponent.updateDmWhereUsedList([attachmentBarComponent]);
-        }
+        const settings = attachmentBarComponent.settings();
+        this.inspectorRemarksAttachSettings.update(() => ({
+            ...settings,
+            prevAttachGrp: this.prevInspectorsAttachGrp,
+            attachmentGrp: this.inspectionData.ipRec.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber, null, "Inspector Remarks", this.domain.ipSelectRow().ipsn)
+        }));
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.inspectorRemarksAttachSettings()],
+            attachmentBarComponent.attachmentService,
+            attachmentBarComponent.lang()
+        );
     }
 
     resetTraceableIpQuantitiesAndActionCode(): void {

@@ -331,6 +331,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.tipUiDataModified();
+        // ✨ Trigger UI refresh for attachment bar (attachment saved/modified)
+        this.refreshDataSource.update(val => !val);
     }
 
     getAttachmentSettings(isReadOnly: boolean) {
@@ -538,12 +540,18 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                         this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                             "APQ", this.userData.businessUnit).then(data => {
                                             element.attachmentSettings.attachmentGrp = data;
+                                            // ✨ Trigger UI refresh for attachment bar (async copy on navigation)
+                                            this.refreshDataSource.update(val => !val);
                                         });
                                     } else {
                                         element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        // ✨ Trigger UI refresh for attachment bar (loaded on navigation)
+                                        this.refreshDataSource.update(val => !val);
                                     }
                                 } else if(element.attachmentSettings) {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    // ✨ Trigger UI refresh for attachment bar (loaded on navigation)
+                                    this.refreshDataSource.update(val => !val);
                                 }
                                 break;
                             case 'number':
@@ -592,6 +600,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 // ✨ Trigger signal to notify effects of changes
                 this.customElementData.set(data);
             }
+            this.refreshDataSource.update(val => !val);
         }
     }
 

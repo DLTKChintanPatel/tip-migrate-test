@@ -1,16 +1,14 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, viewChild, signal, computed, effect, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { RskTrackingReportService } from "./rskTrackingReport.service";
+import { Router } from '@angular/router';
+import { RskTrackingReportService } from "./rskTrackingReport.service";
 import { RskReportsDomain } from "../rskReports.domain";
 import { RskReportsCommonController } from "../rskReportsCommon.controller";
-import {RskReportsService} from "../rskReports.service";
-import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import {TipDownloadFileComponent} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { RskReportsService } from "../rskReports.service";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
 import { RskTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTrackingReportRequestDTO.model';
 import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
@@ -82,14 +80,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
         ReassigneeFindFormComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
+export class RskTrackingReport extends RskReportsCommonController implements OnInit, OnDestroy {
+    readonly record = signal<QueryValues>({} as any);
+    readonly rskTypes = signal<string[]>([]);
+    readonly siteCodeList = signal<string[]>([]);
 
-export class RskTrackingReport extends RskReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues;
-    rskTypes: string[] = [];
-    rskStatuses: (RskStatus)[] = [];
-    siteCodeList: string[] = [];
+    readonly rskStatuses = computed<RskStatus[]>(() => [
+        { "value": 'NEW', "text": this.lang().RSK_NEW_MULTI_SELECT },
+        { "value": 'WP', "text": this.lang().WP_MULTI_SELECT },
+        { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
+        { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
+        { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT }
+    ]);
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
@@ -104,61 +109,78 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    readonly tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+    readonly partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    readonly commodityFindFormComponent = viewChild<CommodityFindFormComponent>(CommodityFindFormComponent);
+    readonly supplierFindFormComponent = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
+    readonly poNumberFindFormComponent = viewChild<PoNumberFindFormComponent>(PoNumberFindFormComponent);
+    readonly customerFindFormComponent = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
+    readonly modelNumberFindFormComponent = viewChild<ModelNumberFindFormComponent>(ModelNumberFindFormComponent);
+    readonly projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
+    readonly reassigneeFindFormComponent = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
+    readonly partCriticalityFindFormComponent = viewChild<PartCriticalityFindFormComponent>(PartCriticalityFindFormComponent);
+    readonly contractFindFormComponent = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
+    readonly programFindFormComponent = viewChild<ProgramFindFormComponent>(ProgramFindFormComponent);
+    readonly productGroupFindFormComponent = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
 
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
+    constructor(
+        readonly rskTrackingReportService: RskTrackingReportService,
+        rskReportsService: RskReportsService,
+        readonly domain: RskReportsDomain,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskTrackingReport", rskReportsService, navigationService, domain, tipSharedService, router);
 
-    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(e: CommodityFindFormComponent) {
-        this.commodityFindForm.componentSetter(e);
-    }
-
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(e: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(e);
-    }
-
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(e: PoNumberFindFormComponent) {
-        this.poNumberFindForm.componentSetter(e);
-    }
-
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(e);
-    }
-
-    @ViewChild(ModelNumberFindFormComponent) set modelNumberFindFormInit(e: ModelNumberFindFormComponent) {
-        this.modelNumberFindForm.componentSetter(e);
-    }
-
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(e: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(e);
-    }
-
-    @ViewChild(ReassigneeFindFormComponent) set reassigneFindFormInit(e: ReassigneeFindFormComponent) {
-        this.reassigneeFindForm.componentSetter(e);
-    }
-
-    @ViewChild(PartCriticalityFindFormComponent) set partCriticalityFindFormInit(e: PartCriticalityFindFormComponent) {
-        this.partCriticalityFindForm.componentSetter(e);
-    }
-
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(e: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(e);
-    }
-
-    @ViewChild(ProgramFindFormComponent) set pogramFindFormInit(e: ProgramFindFormComponent) {
-        this.programFindForm.componentSetter(e);
-    }
-
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(e: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(e);
-    }
-
-    constructor(private rskTrackingReportService: RskTrackingReportService, rskReportsService: RskReportsService,
-        rskReportsDomain: RskReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTrackingReport", rskReportsService, navigationService, rskReportsDomain, tipSharedService, router);
-
-        this.domain = rskReportsDomain;
+        effect(() => {
+            const component = this.partNumberFindFormComponent();
+            if (component) this.partNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.commodityFindFormComponent();
+            if (component) this.commodityFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.poNumberFindFormComponent();
+            if (component) this.poNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.supplierFindFormComponent();
+            if (component) this.supplierFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.customerFindFormComponent();
+            if (component) this.customerFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.projectFindFormComponent();
+            if (component) this.projectFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.contractFindFormComponent();
+            if (component) this.contractFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.programFindFormComponent();
+            if (component) this.programFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.modelNumberFindFormComponent();
+            if (component) this.modelNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partCriticalityFindFormComponent();
+            if (component) this.partCriticalityFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.productGroupFindFormComponent();
+            if (component) this.productGroupFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.reassigneeFindFormComponent();
+            if (component) this.reassigneeFindForm.componentSetter(component);
+        });
     }
 
     ngOnInit(): void {
@@ -172,35 +194,28 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     }
 
     activate() {
-        this.record = {};
+        this.record.set({});
         this.resetFields();
-        this.rskTypes = [];
+        this.rskTypes.set([]);
         this.getRskTypes().then((success) => {
             if(success) {
-                this.rskTypes = lodash.cloneDeep(this.domain.activeRskTypes);
-                this.record.rskType = lodash.cloneDeep(this.rskTypes);
+                this.rskTypes.set(structuredClone(this.domain.activeRskTypes()));
+                this.record.update(r => ({ ...r, rskType: structuredClone(this.rskTypes()) }));
                 this.includeExcludeInactiveRskTypes();
             }
         });
-
-        this.rskStatuses = [
-            { "value": 'NEW', "text": this.lang().RSK_NEW_MULTI_SELECT },
-            { "value": 'WP', "text": this.lang().WP_MULTI_SELECT },
-            { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
-            { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
-            { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT }
-        ];
 
         this.setRskStatus();
     }
 
     includeExcludeInactiveRskTypes() {
-        if (this.record.includeInactive) {
-            this.rskTypes = lodash.cloneDeep(this.domain.allRskTypes);
-            this.record.rskType = lodash.cloneDeep(this.rskTypes);
+        const record = this.record();
+        if (record.includeInactive) {
+            this.rskTypes.set(structuredClone(this.domain.allRskTypes()));
+            this.record.update(r => ({ ...r, rskType: structuredClone(this.rskTypes()) }));
         } else {
-            this.rskTypes = lodash.cloneDeep(this.domain.activeRskTypes);
-            this.record.rskType = lodash.cloneDeep(this.rskTypes);
+            this.rskTypes.set(structuredClone(this.domain.activeRskTypes()));
+            this.record.update(r => ({ ...r, rskType: structuredClone(this.rskTypes()) }));
         }
     }
 
@@ -210,32 +225,33 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
             this.downloadReport();
         } else {
             let warningMessage = res.messages.join("\n");
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     validate() {
+        const record = this.record();
         let result = {
             "success":  true,
             "messages": []
         };
 
-        if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo) < 0) {
+        if (this.validateDates(record.dateCreatedFrom, record.dateCreatedTo) < 0) {
             result.success = false;
             result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
         }
 
-        if (this.validateDates(this.record.dateDueFrom, this.record.dateDueTo) < 0) {
+        if (this.validateDates(record.dateDueFrom, record.dateDueTo) < 0) {
             result.success = false;
             result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
         }
 
-        if (!this.record.rskType || this.record.rskType.length < 1) {
+        if (!record.rskType || record.rskType.length < 1) {
             result.success = false;
             result.messages.push(this.lang().PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
         }
 
-        if (!this.record.rskStatus || this.record.rskStatus.length < 1) {
+        if (!record.rskStatus || record.rskStatus.length < 1) {
             result.success = false;
             result.messages.push(this.lang().PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
         }
@@ -255,10 +271,14 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
     }
 
     downloadReport() {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'rsk/getRskTrackingReport', fields: this.prepareParamsForReport()});
+        const downloadComponent = this.tipDownloadFileComponent();
+        if (downloadComponent) {
+            downloadComponent.downloadFileFromServer({method: "PUT", name: 'rsk/getRskTrackingReport', fields: this.prepareParamsForReport()});
+        }
     }
 
     prepareParamsForReport() {
+        const record = this.record();
         let upperCaseFields = [
             "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "rskPriority", "rskDrawNum"
         ];
@@ -268,21 +288,21 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
         ];
 
         let params: RskTrackingReportRequestDTO = {
-            "rskStatusList":       this.record.rskStatus,
-            "rskTypeList":         this.record.rskType,
-            "owner":               this.record.owner ? this.record.owner : null,
-            "poLine":              this.record.poLine ? this.record.poLine : null,
-            "groupBy":             this.record.groupBy,
+            "rskStatusList":       record.rskStatus,
+            "rskTypeList":         record.rskType,
+            "owner":               record.owner ? record.owner : null,
+            "poLine":              record.poLine ? record.poLine : null,
+            "groupBy":             record.groupBy,
             "businessUnit":        this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
         upperCaseFields.forEach(fieldName => {
-            params[fieldName] = this.record[fieldName] ? this.record[fieldName].toUpperCase() : null;
+            params[fieldName] = record[fieldName] ? record[fieldName].toUpperCase() : null;
         });
 
         dateFields.forEach(fieldName => {
-            params[fieldName] = this.record[fieldName] ? dateToFrmtDate(this.record[fieldName]) : null;
+            params[fieldName] = record[fieldName] ? dateToFrmtDate(record[fieldName]) : null;
         });
 
         return params;
@@ -293,47 +313,51 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
             "rskType", "partBuyer", "planner", "partNumber", "modelNumber", "owner", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "rskDrawNum"
         ];
 
-        nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+        this.record.update(r => {
+            const updated = { ...r };
+            nullableFields.forEach(fieldName => {
+                updated[fieldName] = null;
+            });
+            updated.groupBy = "rskType";
+            updated.includeInactive = false;
+            return updated;
         });
 
-        this.record.groupBy = "rskType";
-        this.record.includeInactive = false;
-        this.siteCodeList = [];
+        this.siteCodeList.set([]);
 
         this.setRskStatus();
         this.includeExcludeInactiveRskTypes();
     }
 
     setRskStatus() {
-        this.record.rskStatus = [];
-        this.rskStatuses.forEach((status) => {
-            if (status.value != 'CLS') {
-                this.record.rskStatus.push(status.value);
-            }
-        });
+        const statuses = this.rskStatuses();
+        const openStatuses = statuses.filter(status => status.value !== 'CLS').map(status => status.value);
+        this.record.update(r => ({ ...r, rskStatus: openStatuses }));
     }
 
     clearRskStatus() {
-        this.record.rskStatus = [];
+        this.record.update(r => ({ ...r, rskStatus: [] }));
     }
 
     getSiteCodeList() {
+        const record = this.record();
         let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplierNumber
+            "supplier":     record.supplierNumber
         };
         this.rskTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-            this.siteCodeList.sort();
-            if (this.siteCodeList && this.siteCodeList.length > 0) {
-                if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
-                    this.record.siteCode = "";
-                } else if (isNullOrEmpty(this.record.siteCode)) {
-                    this.record.siteCode = this.siteCodeList[0];
+            const siteList = data.siteCodeList ? data.siteCodeList : [];
+            siteList.sort();
+            this.siteCodeList.set(siteList);
+
+            if (siteList && siteList.length > 0) {
+                if (!isNullOrEmpty(record.siteCode) && siteList.indexOf(record.siteCode) < 0) {
+                    this.record.update(r => ({ ...r, siteCode: "" }));
+                } else if (isNullOrEmpty(record.siteCode)) {
+                    this.record.update(r => ({ ...r, siteCode: siteList[0] }));
                 }
             } else {
-                this.record.siteCode = "";
+                this.record.update(r => ({ ...r, siteCode: "" }));
             }
         });
     }
@@ -346,8 +370,11 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
         if (rowData && rowData[0].partNumber) {
-            this.record.partNumber = rowData[0].partNumber;
-            this.record.partBuyer = rowData[0].partBuyer;
+            this.record.update(r => ({
+                ...r,
+                partNumber: rowData[0].partNumber,
+                partBuyer: rowData[0].partBuyer
+            }));
         }
     }
 
@@ -359,7 +386,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     programFindFormGridClickOK(selectedRow: ProgramFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.programCode = selectedRow[0].programCode;
+            this.record.update(r => ({ ...r, programCode: selectedRow[0].programCode }));
         }
     }
 
@@ -371,9 +398,12 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     projectFindFormGridClickOK(selectedRow: ProjectFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.project = selectedRow[0].project;
-            this.record.rskPriority = selectedRow[0].priorityRating;
-            this.record.contract = selectedRow[0].contract;
+            this.record.update(r => ({
+                ...r,
+                project: selectedRow[0].project,
+                rskPriority: selectedRow[0].priorityRating,
+                contract: selectedRow[0].contract
+            }));
         }
     }
 
@@ -385,9 +415,12 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     contractFindFormGridClickOK(selectedRow: ContractFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.project = selectedRow[0].project;
-            this.record.rskPriority = selectedRow[0].priorityRating;
-            this.record.contract = selectedRow[0].contract;
+            this.record.update(r => ({
+                ...r,
+                project: selectedRow[0].project,
+                rskPriority: selectedRow[0].priorityRating,
+                contract: selectedRow[0].contract
+            }));
         }
     }
 
@@ -399,7 +432,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     commodityFindFormGridClickOK(selectedRow: CommodityFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.commRefNum = selectedRow[0].commRefNum;
+            this.record.update(r => ({ ...r, commRefNum: selectedRow[0].commRefNum }));
         }
     }
 
@@ -411,8 +444,11 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.poNumber = selectedRow[0].poNumber;
-            this.record.poLine = selectedRow[0].poLine;
+            this.record.update(r => ({
+                ...r,
+                poNumber: selectedRow[0].poNumber,
+                poLine: selectedRow[0].poLine
+            }));
         }
     }
 
@@ -424,8 +460,11 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.supplierNumber = selectedRow[0].supplierNumber;
-            this.record.siteCode = selectedRow[0].siteCode;
+            this.record.update(r => ({
+                ...r,
+                supplierNumber: selectedRow[0].supplierNumber,
+                siteCode: selectedRow[0].siteCode
+            }));
             this.getSiteCodeList();
         }
     }
@@ -438,7 +477,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.customer = selectedRow[0].customer;
+            this.record.update(r => ({ ...r, customer: selectedRow[0].customer }));
         }
     }
 
@@ -450,10 +489,9 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     approvalGroupFindFormGridClickOK(selectedRows: AssigneeRecordDataDTO) {
         if (selectedRows && selectedRows[0]) {
-            if (selectedRows[0].apprGrp) {
-                this.record.owner = selectedRows[0].apprGrp;
-            } else if (selectedRows[0].loginId) {
-                this.record.owner = selectedRows[0].loginId;
+            const owner = selectedRows[0].apprGrp || selectedRows[0].loginId;
+            if (owner) {
+                this.record.update(r => ({ ...r, owner }));
             }
         }
     }
@@ -466,7 +504,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     modelNumberFindFormGridClickOK(row: GModelNumber[]) {
         if (row && row.length > 0) {
-            this.record.modelNumber = row[0].modelNumber;
+            this.record.update(r => ({ ...r, modelNumber: row[0].modelNumber }));
         }
     }
 
@@ -478,7 +516,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     partCriticalityFindFormGridClickOK(selectedRow: PartCriticalityFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.partCriticalityCode = selectedRow[0].partCriticalityCode;
+            this.record.update(r => ({ ...r, partCriticalityCode: selectedRow[0].partCriticalityCode }));
         }
     }
 
@@ -490,20 +528,26 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
 
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.record.productGroup = selectedRow[0].productGroup;
+            this.record.update(r => ({ ...r, productGroup: selectedRow[0].productGroup }));
         }
     }
 
     loadPartNumberDetails(partNumber: string): void {
-        if (lodash.size(partNumber)) {
+        if (partNumber && partNumber.length > 0) {
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-           this.rskTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer;
+            this.rskTrackingReportService.getItemMaster(params).subscribe(data => {
+                if (data?.itemMaster?.partBuyer) {
+                    this.record.update(r => ({ ...r, partBuyer: data.itemMaster.partBuyer }));
+                }
             });
         }
+    }
+
+    updateRecordField<K extends keyof QueryValues>(field: K, value: QueryValues[K]): void {
+        this.record.update(record => ({ ...record, [field]: value }));
     }
 }
 

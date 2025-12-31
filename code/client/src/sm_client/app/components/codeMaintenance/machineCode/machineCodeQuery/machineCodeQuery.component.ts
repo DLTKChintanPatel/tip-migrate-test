@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeQueryService: MachineCodeQueryService;
@@ -35,6 +36,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+
     constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService, router);
 
@@ -56,13 +58,30 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         super.onDestroy();
     }
 
+    // Signal update helper methods
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.checkBoxToggled(event);
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
+    }
+
+    updateQueryDataProperty(property: string, value: any): void {
+        this.domain.queryData.update(q => {
+            q[property] = value;
+            return q;
+        });
+    }
+
     clearQuery() {
-        this.domain.queryData = {
+        this.domain.queryData.set({
             "allowQueryLbu": false,
             "active":        true,
             "machine": '',
             "machineDesc": '',
-        };
+        });
     }
 
     showChildBUCheckBox() {
@@ -70,12 +89,13 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     }
 
     queryData() {
+        const queryDataValue = this.domain.queryData();
         let params : SpcMachineListRequestDTO = {
-            machine:      this.domain.queryData.machine,
-            machineDesc:  this.domain.queryData.machineDesc,
-            RStatus:      this.domain.queryData.active == true ? "A" : "I",
+            machine:      queryDataValue.machine,
+            machineDesc:  queryDataValue.machineDesc,
+            RStatus:      queryDataValue.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.queryData.allowQueryLbu
+            queryLbu:     queryDataValue.allowQueryLbu
         };
         this.machineCodeQueryService.listSpcMachines( params )
             .subscribe( data => {

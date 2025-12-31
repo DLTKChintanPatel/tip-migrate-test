@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
@@ -8,16 +7,16 @@
                         <label>{{lang().RSK_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='rskType1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().RSK_TYPE, 'RSK_Type')" />
+                        <input id='rskType1' type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().type" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().RSK_TYPE, 'RSK_Type')" />
                     </div>
                     <div class="col-sm-4">
-                        <input id='rskType2' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().RSK_TYPE, 'RSK_Type')" />
+                        <input id='rskType2' type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().typeDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().RSK_TYPE, 'RSK_Type')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{lang().BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='rskType3' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                        <input id='rskType3' type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().businessUnit" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit')" />
                     </div>
                 </div>
@@ -26,40 +25,40 @@
                         <label>{{lang().REVISION}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='rskType4' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
+                        <input id='rskType4' type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().typeRev" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().REVISION, 'Revision')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{lang().REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='rskType5' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
+                        <input id='rskType5' type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().whoModified" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_Or_Reviewed_By')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{lang().DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='rskType6' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
+                        <input id='rskType6' type="text" class="form-control" [ngModel]="domain.getCurrentSelectedRecord().dateModified" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
                     </div>
                     <div class="col-sm-2">
-                        <button id='rskTypeButton1' class="btn btn-default" [hidden]="domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{lang().HISTORY}}" (click)="toggleHistory()">{{lang().HISTORY}}</button>
-                        <button id='rskTypeButton2' class="btn btn-primary" [hidden]="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{lang().CURRENT}}" (click)="toggleHistory()">{{lang().CURRENT}}</button>
+                        <button id='rskTypeButton1' class="btn btn-default" [hidden]="domain.showHistory() || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited() || domain.recordEdited()" title="{{lang().HISTORY}}" (click)="toggleHistory()">{{lang().HISTORY}}</button>
+                        <button id='rskTypeButton2' class="btn btn-primary" [hidden]="!domain.showHistory() || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{lang().CURRENT}}" (click)="toggleHistory()">{{lang().CURRENT}}</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button id='rskTypeButton3' class="btn" title="Beginning" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disablePrevRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='rskTypeButton4' class="btn" title="Back" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disablePrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button id='rskTypeButton5' class="btn" title="Forward" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disableNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button id='rskTypeButton6' class="btn" title="End" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || disableNextRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='rskTypeButton7' class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || userData?.menuAccessMap?.RSKfrmRskType1124?.accessType != 'E' || domain.showHistory" (click)="createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='rskTypeButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory || domain.rskTypeGridResults.length == 0" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='rskTypeButton9' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='rskTypeButton10' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='rskTypeButton3' class="btn" title="Beginning" [disabled]="!domain.saveDataDisable() || isLanguageEdited() || domain.relationDataEdited() || disablePrevRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='rskTypeButton4' class="btn" title="Back" [disabled]="!domain.saveDataDisable() || isLanguageEdited() || domain.relationDataEdited() || disablePrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='rskTypeButton5' class="btn" title="Forward" [disabled]="!domain.saveDataDisable() || isLanguageEdited() || domain.relationDataEdited() || disableNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='rskTypeButton6' class="btn" title="End" [disabled]="!domain.saveDataDisable() || isLanguageEdited() || domain.relationDataEdited() || disableNextRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='rskTypeButton7' class="btn" title="New" [disabled]="!domain.saveDataDisable() || isLanguageEdited() || domain.relationDataEdited() || userData?.menuAccessMap?.RSKfrmRskType1124?.accessType != 'E' || domain.showHistory()" (click)="createNewRskType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='rskTypeButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable() || isLanguageEdited() || domain.relationDataEdited() || domain.isScreenReadOnly() || domain.showHistory() || domain.getRskTypeGridResults().length == 0" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='rskTypeButton9' class="btn" title="Save" [disabled]="(domain.saveDataDisable() && !isLanguageEdited()) || domain.isScreenReadOnly() || domain.showHistory()" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='rskTypeButton10' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable() && !isLanguageEdited()) || domain.isScreenReadOnly() || domain.showHistory()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -68,9 +67,9 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_rsk_type_list" attr.title="{{domain.showHistory ? lang().HISTORY : lang().RSK_TYPE_LIST}}" class="inner_tab wrap-label" 
+                <a id="nav_tab_rsk_type_list" attr.title="{{domain.showHistory() ? lang().HISTORY : lang().RSK_TYPE_LIST}}" class="inner_tab wrap-label"
                     [routerLink]="['/app/rsktype/rsktypelist']" aria-controls="tab_disposition" role="tab">
-                    {{domain.showHistory ? lang().HISTORY : lang().RSK_TYPE_LIST}}
+                    {{domain.showHistory() ? lang().HISTORY : lang().RSK_TYPE_LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
