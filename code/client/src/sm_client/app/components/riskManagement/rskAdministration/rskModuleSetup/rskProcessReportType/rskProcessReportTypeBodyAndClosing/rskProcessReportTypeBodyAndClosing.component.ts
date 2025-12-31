@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -30,26 +30,23 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipZoomMemoFormComponent,
         TipAttributeDirectivesModule
     ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService;
-    angularDataService: AngularDataService;
-    domain: RskProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;
-    @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
-                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskProcessReportTypeBodyAndClosing", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
+    readonly closeHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("closeHtmlEditor");
+    readonly footerHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("footerHtmlEditor");
+    readonly closeZoomMemoFormComponent = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    readonly footerZoomMemoFormComponent = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 
-        this.rskProcessReportTypeBodyAndClosingService = rskProcessReportTypeBodyAndClosingService;
-        this.domain = rskProcessReportTypeDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+    constructor(
+        readonly rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService,
+        angularDataService: AngularDataService,
+        readonly domain: RskProcessReportTypeDomain,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskProcessReportTypeBodyAndClosing", angularDataService, domain, navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -59,8 +56,10 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
             this.loadRskProcessReportIntroductionMemoText();
         });
 
-        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
-            this.setRecord(this.domain.currentSelectedRecord);
+        const currentSelectedRecord = this.domain.getCurrentSelectedRecord();
+        const newRecord = this.domain.isNewRecord();
+        if(isObjectNullOrEmpty(currentSelectedRecord) && !newRecord) {
+            this.setRecord(currentSelectedRecord);
         }
     }
 
@@ -74,15 +73,19 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     }
 
     loadRskProcessReportIntroductionMemoText() {
-        if (this.domain.record && !this.domain.record.closeTextUpdated) {
-            this.loadRskProcessReportTypeMemoText('closeText', this.domain.record.closeMtsn);
+        const record = this.domain.getRecord();
+        if (record && !record.closeTextUpdated) {
+            this.loadRskProcessReportTypeMemoText('closeText', record.closeMtsn);
         }
-        if (this.domain.record && !this.domain.record.pageFooterTextUpdated) {
-            this.loadRskProcessReportTypeMemoText('footerText', this.domain.record.pageFooterMtsn);
+        if (record && !record.pageFooterTextUpdated) {
+            this.loadRskProcessReportTypeMemoText('footerText', record.pageFooterMtsn);
         }
     }
 
     setEditorConfigForClose() {
+        const closeEditor = this.closeHtmlEditorComponent();
+        if (!closeEditor) return;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -95,10 +98,13 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.closeHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(closeEditor, editorConfig);
     }
 
     getEditorConfigForFooter() {
+        const footerEditor = this.footerHtmlEditorComponent();
+        if (!footerEditor) return;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -111,40 +117,68 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.footerHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(footerEditor, editorConfig);
     }
 
     openZoomMemoClosing( ) {
         let closeTextElement : ZoomElementDataType = {
             "id":            "pageHeader",
             "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
+            "dataSource":    this.domain.record,  // Pass the signal, not the value
             "bindValue":     'closeText',
             "ngChangeEvent": this.closeTextEdit.bind(this),
         };
 
-        this.closeZoomMemoFormComponent.openZoomMemoForm( closeTextElement );
+        const closeZoomComp = this.closeZoomMemoFormComponent();
+        if (closeZoomComp) {
+            closeZoomComp.openZoomMemoForm( closeTextElement );
+        }
     }
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
             "id":            "pageIntro",
             "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
+            "dataSource":    this.domain.record,  // Pass the signal, not the value
             "bindValue":     'pageFooterText',
             "ngChangeEvent": this.pageFooterTextEdit.bind(this),
         };
 
-        this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );
+        const footerZoomComp = this.footerZoomMemoFormComponent();
+        if (footerZoomComp) {
+            footerZoomComp.openZoomMemoForm( pageFooterElement );
+        }
     }
 
     closeTextEdit() {
-        this.domain.record.closeTextUpdated = true;
+        this.domain.record.update(r => ({
+            ...r,
+            closeTextUpdated: true
+        }));
         this.domain.recordIsEdited();
     }
 
     pageFooterTextEdit() {
-        this.domain.record.pageFooterTextUpdated = true;
+        this.domain.record.update(r => ({
+            ...r,
+            pageFooterTextUpdated: true,
+        }));
+        this.domain.recordIsEdited();
+    }
+
+    memoTextChanged(field: 'closeText' | 'pageFooterText', e: any) {
+        // Only update on user interaction (ignore programmatic changes like record switching)
+        if (e?.event) {
+            this.domain.record.update(r => ({
+                ...r,
+                [field]: e.value
+            }));
+        }
+    }
+
+    // Helper method to update record fields (for split ngModel bindings)
+    updateRecordField(field: string, value: any) {
+        this.domain.record.update(r => ({...r, [field]: value}));
         this.domain.recordIsEdited();
     }
 }

@@ -106,6 +106,8 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     enablePrintLable: boolean;
     gtMaster: ExtendedGtMaster;
     allAttachmentBarSettings: TipAttachmentSettings[];
+    commentAttachmentSettings: TipAttachmentSettings;
+    toolLimitationAttachmentSettings: TipAttachmentSettings;
     commentUpdated: boolean;
     attachmentUpdated: boolean;
     lookUpField: {[key: string]: string};

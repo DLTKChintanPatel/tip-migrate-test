@@ -427,6 +427,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     categoryCodeList: BasicDropdownElement[];
     stepAndSubStep: string;
     actionItemAttachSettings: TipAttachmentSettings;
+    operationNoteAttachSettings: TipAttachmentSettings;
     resolutionAttachSettings: TipAttachmentSettings;
     actionItemCurrentTab: string;
     modalYesEvent: Function;
@@ -12594,64 +12595,108 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateDmWhereUsedListFromOperationNotesTab(): void {
-        this.operationNoteAttachmentComponent.settings.prevAttachGrp = this.operationNoteAttachmentComponent.settings.attachmentGrp;
-        this.operationNoteAttachmentComponent.settings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
-        this.operationNoteAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
-        this.operationNoteAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
-        this.operationNoteAttachmentComponent.settings.operationCode = this.getOpStepKey(this.domain.currentOperationInfo.woOperationStepRecord);
-        this.operationNoteAttachmentComponent.settings.whereUsedModule = "WO";
-        this.operationNoteAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
-            null, "Operation Notes", this.domain.selectedWorkOrderData.workOrder);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.operationNoteAttachmentComponent]);
+        const operationNoteSettings = this.operationNoteAttachmentComponent.settings();
+        this.operationNoteAttachSettings = {
+            ...operationNoteSettings,
+            prevAttachGrp: operationNoteSettings.attachmentGrp,
+            attachmentGrp: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp,
+            planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
+            planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
+            operationCode: this.getOpStepKey(this.domain.currentOperationInfo.woOperationStepRecord),
+            whereUsedModule: "WO",
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+                null, "Operation Notes", this.domain.selectedWorkOrderData.workOrder)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.operationNoteAttachSettings],
+            this.operationNoteAttachmentComponent.attachmentService,
+            this.operationNoteAttachmentComponent.lang()
+        );
     }
 
     updateDmWhereUsedListFromActionItemsTab(): void {
-        this.actionItemAttachmentComponent.settings.prevAttachGrp = this.actionItemAttachmentComponent.settings.attachmentGrp;
-        this.actionItemAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.actionItemAttachmentGrp;
-        this.actionItemAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
-        this.actionItemAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
-        this.actionItemAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
-        this.actionItemAttachmentComponent.settings.whereUsedModule = "WO";
-        this.actionItemAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
-            this.selectedActionItem.actionItemNumber, "Action Item", this.domain.selectedWorkOrderData.workOrder);
+        const actionItemSettings = this.actionItemAttachmentComponent.settings();
+        this.actionItemAttachSettings = {
+            ...actionItemSettings,
+            prevAttachGrp: actionItemSettings.attachmentGrp,
+            attachmentGrp: this.selectedActionItem.actionItemAttachmentGrp,
+            planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
+            planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
+            operationCode: this.getOpStepKey(this.selectedActionItem),
+            whereUsedModule: "WO",
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+                this.selectedActionItem.actionItemNumber, "Action Item", this.domain.selectedWorkOrderData.workOrder)
+        };
 
-        this.resolutionAttachmentComponent.settings.prevAttachGrp = this.resolutionAttachmentComponent.settings.attachmentGrp;
-        this.resolutionAttachmentComponent.settings.attachmentGrp = this.selectedActionItem.resolutionAttachmentGrp;
-        this.resolutionAttachmentComponent.settings.planNumber = this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString();
-        this.resolutionAttachmentComponent.settings.planRevision = this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString();
-        this.resolutionAttachmentComponent.settings.operationCode = this.getOpStepKey(this.selectedActionItem);
-        this.resolutionAttachmentComponent.settings.whereUsedModule = "WO";
-        this.resolutionAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
-            this.selectedActionItem.actionItemNumber, "Resolution", this.domain.selectedWorkOrderData.workOrder);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.actionItemAttachmentComponent, this.resolutionAttachmentComponent]);
+        const resolutionSettings = this.resolutionAttachmentComponent.settings();
+        this.resolutionAttachSettings = {
+            ...resolutionSettings,
+            prevAttachGrp: resolutionSettings.attachmentGrp,
+            attachmentGrp: this.selectedActionItem.resolutionAttachmentGrp,
+            planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
+            planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
+            operationCode: this.getOpStepKey(this.selectedActionItem),
+            whereUsedModule: "WO",
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+                this.selectedActionItem.actionItemNumber, "Resolution", this.domain.selectedWorkOrderData.workOrder)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.actionItemAttachSettings, this.resolutionAttachSettings],
+            this.actionItemAttachmentComponent.attachmentService,
+            this.actionItemAttachmentComponent.lang()
+        );
     }
 
     updateDmWhereUsedListFromGroupNotesModal(row: OperationStepBatchDTO): void {
-        this.groupNoteAttachmentComponent.settings.prevAttachGrp = this.groupNoteAttachmentComponent.settings.attachmentGrp;
-        this.groupNoteAttachmentComponent.settings.attachmentGrp = row.groupNoteAttachGrp;
-        this.groupNoteAttachmentComponent.settings.planNumber = row.planNumber?.toString();
-        this.groupNoteAttachmentComponent.settings.planRevision = row.planRevision?.toString();
-        this.groupNoteAttachmentComponent.settings.operationCode = row.operationCode;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.groupNoteAttachmentComponent]);
+        const groupNoteSettings = this.groupNoteAttachmentComponent.settings();
+        this.groupNoteAttachSettings = {
+            ...groupNoteSettings,
+            prevAttachGrp: groupNoteSettings.attachmentGrp,
+            attachmentGrp: row.groupNoteAttachGrp,
+            planNumber: row.planNumber?.toString(),
+            planRevision: row.planRevision?.toString(),
+            operationCode: row.operationCode
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.groupNoteAttachSettings],
+            this.groupNoteAttachmentComponent.attachmentService,
+            this.groupNoteAttachmentComponent.lang()
+        );
     }
 
     updateDmWhereUsedListFromTraceabiltyModal(uppelevel?: TraceableConfigurationUpdateLowerLevelRequestDTO): void {
-        this.lowerLevelAttachmentComponent.settings.prevAttachGrp = this.lowerLevelAttachmentComponent.settings.attachmentGrp;
-        this.lowerLevelAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        const lowerLevelSettings = this.lowerLevelAttachmentComponent.settings();
+        this.lowerLevelAttachSettings = {
+            ...lowerLevelSettings,
+            prevAttachGrp: lowerLevelSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedLowerLevel of uppelevel.lowerConfigurationList) {
             let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
             if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
-                this.lowerLevelAttachmentComponent.settings.dmWhereUsedDTOList.push({
+                this.lowerLevelAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
                     attachmentGrp: savedLowerLevel.attachmentGrp,
-                    moduleType:    this.lowerLevelAttachmentComponent.settings.moduleType,
-                    businessUnit:  this.lowerLevelAttachmentComponent.settings.businessUnit,
+                    moduleType:    this.lowerLevelAttachSettings.moduleType,
+                    businessUnit:  this.lowerLevelAttachSettings.businessUnit,
                     partAssetNum:  savedLowerLevel.llPartNumber,
                     attachBarName: "Lower Level Comments",
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.lowerLevelAttachmentComponent]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.lowerLevelAttachSettings],
+            this.lowerLevelAttachmentComponent.attachmentService,
+            this.lowerLevelAttachmentComponent.lang()
+        );
     }
 
     updateTransactMaterialModalTransactionQuantity(updatedValue: number): void {

@@ -630,10 +630,20 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentsAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-        this.updateCommentsAttachment.settings.attachmentGrp = this.rskRecord.attachGrpAppr;
-        this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
-            null, "Approval Comments", this.rskRecord.rsksn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
+        const settings = this.updateCommentsAttachment.settings();
+        this.updateCommentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.previousAttachmentGrp,
+            attachmentGrp: this.rskRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                null, "Approval Comments", this.rskRecord.rsksn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updateCommentsAttachSettings],
+            this.updateCommentsAttachment.attachmentService,
+            this.updateCommentsAttachment.lang()
+        );
     }
 }// Missing CommonModule export

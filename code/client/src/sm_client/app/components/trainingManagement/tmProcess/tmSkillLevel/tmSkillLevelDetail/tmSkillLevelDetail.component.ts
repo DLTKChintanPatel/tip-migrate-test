@@ -108,6 +108,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.setupAttachBars( this.commentAttachmentSetting );
         this.domain.allAttachmentBarComponents = [this.commentTextAttachComponent];
         this.domain.commentTextAttachComponent = this.commentTextAttachComponent;
+        this.domain.commentAttachmentSetting = this.commentAttachmentSetting;
     }
 
     loadCommentData (): void {

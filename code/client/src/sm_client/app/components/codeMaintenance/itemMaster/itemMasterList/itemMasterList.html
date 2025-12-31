@@ -10,7 +10,7 @@
         <div class="col-md-12 col-sm-12 col-xs-12">
             <tip-grid #itemMasterGrid
                     [gridContainer]="gridContainer"
-                    [gridConfig]="gridConfig"
+                    [gridConfig]="gridConfig()"
                     [results]="customStore"
                     [lang]="lang()"
                     [stateGenericName]="gridGenericName"
@@ -181,8 +181,8 @@
 <tip-pivot-grid
         [pivotGridContainer]="pivotContainer"
         [stateGenericName]="pivotGenericName"
-        [pivotGridConfig]="pivotGridConfig"
-        [results]="pivotDataSource"
+        [pivotGridConfig]="pivotGridConfig()"
+        [results]="pivotDataSource()"
         [pivotGridHelper]="pivotGridHelper"
         [lang]="lang()"
 ></tip-pivot-grid>

@@ -272,6 +272,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         this.setupAttachBars( this.trainingCommentAttachmentSetting );
         this.domain.allAttachmentBarComponents = [ this.trainingCommentAttachmentComponet ];
         this.domain.trainingCommentAttachmentComponet = this.trainingCommentAttachmentComponet;
+        this.domain.trainingCommentAttachmentSetting = this.trainingCommentAttachmentSetting;
     }
 
     loadCommentData (): void {

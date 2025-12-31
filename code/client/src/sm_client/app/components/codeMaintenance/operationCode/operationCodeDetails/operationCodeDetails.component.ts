@@ -29,7 +29,7 @@ import { AssetFamilyFindFormComponent } from 'src/sm_client/app/components/commo
 import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/common/tipOperationUpdateForm/tipOperationUpdateForm.component';
@@ -81,7 +81,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     originalOperationRecord: GOperation;
     screenIsViewOnly: boolean;
     viewOnlyBasedOnBuOnly: boolean;
-    dmTemplateAttachmentSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; useDmTemplate: boolean; excludeDocRev: boolean; };
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
     isNew: boolean;
     customDataCapture: CustomElementDTO[];
     messageDialogBoxService : MessageDialogBoxService;
@@ -1101,10 +1101,20 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     updateDmWhereUsedList(): void {
-        this.dmTemplateAttachments.settings.prevAttachGrp = this.dmTemplateAttachments.settings.attachmentGrp;
-        this.dmTemplateAttachments.settings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
-        this.dmTemplateAttachments.settings.operationCode = this.operationRecord.operationCode;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateAttachments]);
+        const currentSettings = this.dmTemplateAttachments.settings();
+        this.dmTemplateAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.operationRecord.attachmentGrpTemplate,
+            operationCode: this.operationRecord.operationCode
+        } as TipAttachmentSettings;
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.dmTemplateAttachmentSettings],
+            this.dmTemplateAttachments.attachmentService,
+            this.dmTemplateAttachments.lang()
+        );
     }
 
     getSfeWitnessDropdown() {

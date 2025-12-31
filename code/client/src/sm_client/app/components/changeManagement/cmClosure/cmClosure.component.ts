@@ -48,6 +48,7 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmClosureApqRecord;
     closureAttachSettings: TipAttachmentSettings;
+    closureCommentAttachmentSettings: TipAttachmentSettings;
     generalView: TipQaUiElement[] = [];
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
@@ -550,11 +551,59 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     updateDmWhereUsedList(): void {
         let closureCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
         if (closureCommentAttach) {
-            closureCommentAttach.settings.prevAttachGrp = closureCommentAttach.settings.attachmentGrp;
-            closureCommentAttach.settings.attachmentGrp = this.cmRecord.closureAttachmentGrp;
-            closureCommentAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
-                null, "Closure Comments", this.cmRecord.cmsn);
+            const closureCommentSettings = closureCommentAttach.settings();
+            this.closureCommentAttachmentSettings = {
+                ...closureCommentSettings,
+                prevAttachGrp: closureCommentSettings.attachmentGrp,
+                attachmentGrp: this.cmRecord.closureAttachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.cmRecord.cmPn,
+                    null, "Closure Comments", this.cmRecord.cmsn)
+            };
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+
+        // Update element reference with complete settings
+        // This ensures tip-qa-ui receives updated data when input signal triggers
+        if (closureCommentAttach) {
+            this.updateElementAttachmentSettings("closureComment", this.closureCommentAttachmentSettings);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        const settingsArray = closureCommentAttach ? [this.closureCommentAttachmentSettings] : [];
+        if (settingsArray.length > 0 && this.domain.allAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                settingsArray,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view array
+     * Searches through generalView to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.generalView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray.findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray[elementIndex] = {
+                    ...viewArray[elementIndex],
+                    attachmentSettings: newSettings
+                };
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 }
