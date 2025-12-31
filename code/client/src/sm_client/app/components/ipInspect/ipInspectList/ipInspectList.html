@@ -1,20 +1,19 @@
-<!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk" >
-    <div id="" class="white-bk" *ngIf="domain.locus == 'IP'">
+    <div id="" class="white-bk" *ngIf="domain.locus() == 'IP'">
         <div class="row">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row">
                     <div class="col-md-4">
                         <label>{{lang().WAITING_INSPECTION}}</label>
-                        <dx-check-box id='ipInspectListCheckbox1' [(value)]="domain.queryCheckBoxData.waitingInspection"></dx-check-box>
+                        <dx-check-box id='ipInspectListCheckbox1' [value]="domain.queryCheckBoxData().waitingInspection" (valueChange)="updateWaitingInspection($event)"></dx-check-box>
                     </div>
                     <div class="col-md-4">
                         <label>{{lang().STARTED_INSPECTION}}</label>
-                        <dx-check-box id='ipInspectListCheckbox2' [(value)]="domain.queryCheckBoxData.startedInspection"></dx-check-box>
+                        <dx-check-box id='ipInspectListCheckbox2' [value]="domain.queryCheckBoxData().startedInspection" (valueChange)="updateStartedInspection($event)"></dx-check-box>
                     </div>
                     <div class="col-md-4">
                         <label>{{lang().COMPLETED_INSPECTION}}</label>
-                        <dx-check-box id='ipInspectListCheckbox3' [(value)]="domain.queryCheckBoxData.completedInspection"></dx-check-box>
+                        <dx-check-box id='ipInspectListCheckbox3' [value]="domain.queryCheckBoxData().completedInspection" (valueChange)="updateCompletedInspection($event)"></dx-check-box>
                     </div>
                 </div>
             </div>

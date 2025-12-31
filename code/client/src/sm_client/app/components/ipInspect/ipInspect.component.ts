@@ -1,7 +1,6 @@
-'use strict';
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList, computed, effect, signal, viewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -129,8 +128,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     keyDataGridContainer: string;
     currentKeyDataResults: any[];
     traceBySerialGridContainer: string;
-    disableProcessCodeDelete:boolean;
-    findFormLoaded: any;
+    readonly disableProcessCodeDelete = signal<boolean>(false);
     navigationService: NavigationService;
     stateInfoService: StateInfoService;
     disableIncludeInspectionCriteria: boolean;
@@ -140,176 +138,109 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     ipTraceGenericName: string;
     gridContainer: string;
     ipTraceGridCanEdit: boolean;
-    ipTraceGridConfig: TipGridConfig<any>;
+    readonly ipTraceGridConfig = signal<TipGridConfig<any>>(null);
     adminDrawerView: any;
     lookUpCreateElementById: any;
     myType: any;
     lookUpUIElementById: any;
     customElementData: any;
     validData: any;
-    failedOpCodeList: any[];
-    hasCustomElement: boolean;
+    readonly failedOpCodeList = signal<any[]>([]);
     isCustomElementUpdated: boolean;
-    inspectionProcessCodeGridConfig: TipGridConfig<any>;
-    traceBySerialGridConfig: TipGridConfig<any>;
+    readonly inspectionProcessCodeGridConfig = signal<TipGridConfig<any>>(null);
+    readonly traceBySerialGridConfig = signal<TipGridConfig<any>>(null);
     faiRecs: IpFirstReceipt[];
     createFail: boolean;
     incompleteOpCodeGridId: string;
     zoomElement: any;
-    invalidSerialRange: boolean;
-    invalidSerialRangeMessage: string;
+    readonly invalidSerialRange = signal<boolean>(false);
+    readonly invalidSerialRangeMessage = signal<string>('');
     additionalDataMessage: string;
     ipInspectIdent: any;
-    partNumber: string;
-    numberOfSn: number;
-    serialPattern: any;
-    startSerialNum: string;
-    endSerialNum: string;
+    readonly partNumber = signal<string>('');
+    readonly numberOfSn = signal<number>(0);
+    readonly serialPattern = signal<any>('');
+    readonly startSerialNum = signal<string>('');
+    readonly endSerialNum = signal<string>('');
     traceBySerialGridSelectedData: string;
     selectedRowIndex: number;
-    processReport: any = {};
-    customDataDivArray: any[];
+    readonly processReport = signal<any>({});
 
-    disOkRemoveSerialBtn: boolean;
-    warningMessForSerial: string;
+    readonly disOkRemoveSerialBtn = signal<boolean>(false);
+    readonly warningMessForSerial = signal<string>('');
     warningMessForSerialRequired: string;
 
-    keyDataList: any[];
+    readonly keyDataList = signal<any[]>([]);
     currentSelectedKeyData: any;
     currentSelectedKeyDataIndex: number;
     keyDataModified: boolean;
     firstKeyResultLoad: boolean;
     keyDataMapSource: DataSource;
-    keyDataGridConfig: TipGridConfig<any>;
+    readonly keyDataGridConfig = signal<TipGridConfig<any>>(null);
     ipTabUrlMap: Map<string, string> = new Map();
     documentReversalAskComments: boolean;
-    documentReversalCommentModel: string;
-    documentReversalWarning: string;
-    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    readonly documentReversalCommentModel = signal<string>('');
+    readonly documentReversalWarning = signal<string>('');
+    readonly documentReversalCommentsContainer = viewChild<DxHtmlEditorComponent>('documentReversalCommentsContainer');
     changeStatusTo: string;
-    documentEditClosedCommentModel: string;
+    readonly documentEditClosedCommentModel = signal<string>('');
 
-    @ViewChild('historyModal') historyModal: ElementRef;
-    @ViewChild('inspectionProcessCodeModal') inspectionProcessCodeModal: ElementRef;
-    // @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
-    @ViewChild('ipInspectWarnWithGrid') ipInspectWarnWithGrid: ElementRef;
-    @ViewChild('ipTraceabilityModal') ipTraceabilityModal: ElementRef;
-    @ViewChild('traceBySerial') traceBySerial: ElementRef;
-    @ViewChild('warningMessForSerialModal') warningMessForSerialModal: ElementRef;
-    @ViewChild('processReportModal') processReportModal: ElementRef;
-    @ViewChild('modifyKeyDataModal') modifyKeyDataModal: ElementRef;
-    @ViewChild('ipSkipLotModal') ipSkipLotModal: ElementRef;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(TipTwoPaneFormComponent) twoPaneForm: TipTwoPaneFormComponent;
-    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
+    readonly historyModal = viewChild<ElementRef>('historyModal');
+    readonly inspectionProcessCodeModal = viewChild<ElementRef>('inspectionProcessCodeModal');
+    readonly ipInspectWarnWithGrid = viewChild<ElementRef>('ipInspectWarnWithGrid');
+    readonly ipTraceabilityModal = viewChild<ElementRef>('ipTraceabilityModal');
+    readonly traceBySerial = viewChild<ElementRef>('traceBySerial');
+    readonly warningMessForSerialModal = viewChild<ElementRef>('warningMessForSerialModal');
+    readonly processReportModal = viewChild<ElementRef>('processReportModal');
+    readonly modifyKeyDataModal = viewChild<ElementRef>('modifyKeyDataModal');
+    readonly ipSkipLotModal = viewChild<ElementRef>('ipSkipLotModal');
+    readonly tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+    readonly zoomMemoForm = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    readonly twoPaneForm = viewChild<TipTwoPaneFormComponent>(TipTwoPaneFormComponent);
+    readonly tipEmailReportComponent = viewChild<TipEmailReportComponent>(TipEmailReportComponent);
 
-    @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
-    @ViewChild('ipTraceGrid') ipTraceGrid: GridComponent;
-    @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
+    readonly ipCreateModal = viewChild<ElementRef>('ipCreateModal');
+    readonly ipTraceGrid = viewChild<GridComponent>('ipTraceGrid');
+    readonly documentEditClosedCommentsContainer = viewChild<DxHtmlEditorComponent>('documentEditClosedCommentsContainer');
 
-    @ViewChild('keyDataGrid') keyDataGridComponent: GridComponent;
-    @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
-    @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
+    readonly keyDataGridComponent = viewChild<GridComponent>('keyDataGrid');
+    readonly traceBySerialGrid = viewChild<GridComponent>('traceBySerialGrid');
+    readonly ncHistoryListGrid = viewChild<GridComponent>('ncHistoryListGrid');
 
-    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
-        this.domain.processFindForm.componentSetter(element);
-    }
-
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.domain.partNumberFindForm.componentSetter(element);
-    }
-
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.domain.factoryFindForm.componentSetter(element);
-    }
-
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.domain.locationFindForm.componentSetter(element);
-    }
-
-    @ViewChild(WarehouseFindFormComponent) set warehouseFindFormInit(element: WarehouseFindFormComponent) {
-        this.domain.warehouseFindForm.componentSetter(element);
-    }
-
-    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(element: PartGroupFindFormComponent) {
-        this.domain.partGroupFindForm.componentSetter(element);
-    }
-
-    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
-        this.domain.commodityFindForm.componentSetter(element);
-    }
-
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.domain.projectFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.domain.workOrderFindForm.componentSetter(element);
-    }
-
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.domain.operationFindForm.componentSetter(element);
-    }
-
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.domain.workCenterFindForm.componentSetter(element);
-    }
-
-    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.domain.programFindForm.componentSetter(element);
-    }
-
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.domain.contractFindForm.componentSetter(element);
-    }
-    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
-        this.domain.ncWorkFlowStatus.componentSetter(element);
-    }
-
-    @ViewChild(StepOrderFindFormComponent) set stepOrderFindFormInit(element: StepOrderFindFormComponent) {
-        this.domain.stepOrderFindForm.componentSetter(element);
-    }
-    @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
-        this.domain.itemMasterControlForm.componentSetter(element);
-    }
-    @ViewChild(PartCriticalityFindFormComponent) set PartCriticalityFindFormInit(e:PartCriticalityFindFormComponent) {
-        this.domain.partCriticalityCodeFindForm.componentSetter(e);
-    }
-    @ViewChild(ProductGroupFindFormComponent) set ProductGroupFindFormInit(e:ProductGroupFindFormComponent) {
-        this.domain.productGroupFindForm.componentSetter(e);
-    }
-    @ViewChild(ProductSubGroupFindFormComponent) set ProductSubGroupFindFormInit(e:ProductSubGroupFindFormComponent) {
-        this.domain.productSubGroupFindForm.componentSetter(e);
-    }
-    @ViewChild(CustomerFindFormComponent) set CustomerFindFormInit(e:CustomerFindFormComponent) {
-        this.domain.customerFindForm.componentSetter(e);
-    }
-    @ViewChild(FracasIdentifierFindFormComponent) set FracasIndentifierFindFormInit(e:FracasIdentifierFindFormComponent) {
-        this.domain.fracasIndentifierFindForm.componentSetter(e);
-    }
-    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.domain.loginIdFindForm.componentSetter(e);
-    }
-    @ViewChild(AlternatePartFindFormComponent) set AlternatePartFindFormInit(e:AlternatePartFindFormComponent) {
-        this.domain.alternatePartFindForm.componentSetter(e);
-    }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
-        this.domain.tipSfeClockComponent.componentSetter(element);
-    }
-    @ViewChild(IpTypeFindFormComponent) set ipTypeFindFormInit(element: IpTypeFindFormComponent) {
-        this.domain.ipTypeFindForm.componentSetter(element);
-    }
+    readonly processFindFormRef = viewChild<ProcessFindFormComponent>(ProcessFindFormComponent);
+    readonly partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    readonly factoryFindFormRef = viewChild<FactoryFindFormComponent>(FactoryFindFormComponent);
+    readonly locationFindFormRef = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
+    readonly warehouseFindFormRef = viewChild<WarehouseFindFormComponent>(WarehouseFindFormComponent);
+    readonly partGroupFindFormRef = viewChild<PartGroupFindFormComponent>(PartGroupFindFormComponent);
+    readonly commodityFindFormRef = viewChild<CommodityFindFormComponent>(CommodityFindFormComponent);
+    readonly projectFindFormRef = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
+    readonly workOrderFindFormRef = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
+    readonly operationFindFormRef = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
+    readonly workCenterFindFormRef = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
+    readonly programFindFormRef = viewChild<ProgramFindFormComponent>(ProgramFindFormComponent);
+    readonly contractFindFormRef = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
+    readonly ncWorkFlowStatusRef = viewChild<NcWorkFlowHoldStatusPromptComponent>(NcWorkFlowHoldStatusPromptComponent);
+    readonly stepOrderFindFormRef = viewChild<StepOrderFindFormComponent>(StepOrderFindFormComponent);
+    readonly itemMasterControlFormRef = viewChild<ItemMasterControlFindFormComponent>(ItemMasterControlFindFormComponent);
+    readonly partCriticalityFindFormRef = viewChild<PartCriticalityFindFormComponent>(PartCriticalityFindFormComponent);
+    readonly productGroupFindFormRef = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
+    readonly productSubGroupFindFormRef = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
+    readonly customerFindFormRef = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
+    readonly fracasIdentifierFindFormRef = viewChild<FracasIdentifierFindFormComponent>(FracasIdentifierFindFormComponent);
+    readonly loginIdFindFormRef = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+    readonly alternatePartFindFormRef = viewChild<AlternatePartFindFormComponent>(AlternatePartFindFormComponent);
+    readonly infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    readonly tipSfeClockRef = viewChild<TipSfeClockComponent>(TipSfeClockComponent);
+    readonly ipTypeFindFormRef = viewChild<IpTypeFindFormComponent>(IpTypeFindFormComponent);
     @ViewChildren(TipQaUiComponent) localCreateElementComponentList!: QueryList<TipQaUiComponent>;
     assigned: string[];
 
-    @ViewChild('inspectionProcessCodeGridComponent') inspectionProcessCodeGridComponent: GridComponent;
+    readonly inspectionProcessCodeGridComponent = viewChild<GridComponent>('inspectionProcessCodeGridComponent');
 
-    constructor(public domain: IpInspectDomain, public ipInspectService: IpInspectService, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+    constructor(readonly domain: IpInspectDomain, ipInspectService: IpInspectService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
 		super('ipInspect', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
+        this.setupLazyLoadedHelpers();
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -318,22 +249,128 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.updateIpTabUrls();
     }
 
+    private setupLazyLoadedHelpers() {
+        effect(() => {
+            const component = this.processFindFormRef();
+            if (component) this.domain.processFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partNumberFindFormRef();
+            if (component) this.domain.partNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.factoryFindFormRef();
+            if (component) this.domain.factoryFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.locationFindFormRef();
+            if (component) this.domain.locationFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.warehouseFindFormRef();
+            if (component) this.domain.warehouseFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partGroupFindFormRef();
+            if (component) this.domain.partGroupFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.commodityFindFormRef();
+            if (component) this.domain.commodityFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.projectFindFormRef();
+            if (component) this.domain.projectFindFormComponent.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.workOrderFindFormRef();
+            if (component) this.domain.workOrderFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.operationFindFormRef();
+            if (component) this.domain.operationFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.workCenterFindFormRef();
+            if (component) this.domain.workCenterFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.programFindFormRef();
+            if (component) this.domain.programFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.contractFindFormRef();
+            if (component) this.domain.contractFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.ncWorkFlowStatusRef();
+            if (component) this.domain.ncWorkFlowStatus.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.stepOrderFindFormRef();
+            if (component) this.domain.stepOrderFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.itemMasterControlFormRef();
+            if (component) this.domain.itemMasterControlForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partCriticalityFindFormRef();
+            if (component) this.domain.partCriticalityCodeFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.productGroupFindFormRef();
+            if (component) this.domain.productGroupFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.productSubGroupFindFormRef();
+            if (component) this.domain.productSubGroupFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.customerFindFormRef();
+            if (component) this.domain.customerFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.fracasIdentifierFindFormRef();
+            if (component) this.domain.fracasIndentifierFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.loginIdFindFormRef();
+            if (component) this.domain.loginIdFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.alternatePartFindFormRef();
+            if (component) this.domain.alternatePartFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.infoDrillDownRef();
+            if (component) this.domain.infoDrillDown.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.tipSfeClockRef();
+            if (component) this.domain.tipSfeClockComponent.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.ipTypeFindFormRef();
+            if (component) this.domain.ipTypeFindForm.componentSetter(component);
+        });
+    }
+
     ngOnInit(): void {
         super.onInit();
-        this.ipSkipLotRecord = {};
+        this.ipSkipLotRecord.set({});
         this.incompleteOpCodeGridId = "ipInspectWarnWithGrid";
         this.performNextOperation = null;
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
         this.keyDataGridContainer = "IpModifyKeyDataListGridContainer";
         this.currentKeyDataResults = [];
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
-        this.inspectionProcessCodeGridData = [];
-        this.disableProcessCodeDelete = true;
+        this.inspectionProcessCodeGridData.set([]);
+        this.disableProcessCodeDelete.set(true);
         this.domain.showIpInspectHeader = true;
         this.savingNewIpRecord = false;
-        this.findFormLoaded = {};
-        this.domain.isShopFloorIP = ( this.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
-        if (this.domain.isShopFloorIP) {
+        this.domain.isShopFloorIP.set(this.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ));
+        if (this.domain.isShopFloorIP()) {
             this.updateIpTabUrls(true);
         }
         this.domain.IPAccess = lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
@@ -341,9 +378,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
         this.workOrderLotInteg = false;
-        this.showLimitedRecord = true;
+        this.showLimitedRecord.set(true);
         this.domain.allAttachmentBars = [];
-        this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
 
         this.setFlagOfIpCreationValidation(true);
 
@@ -370,22 +406,22 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipStatus.set("C", this.lang().COMPLETED);
 
         if ((this.stateInfoService.getCurrentState() as any).ipSelectRow) {
-            this.domain.ipSelectRow = (this.stateInfoService.getCurrentState() as any).ipSelectRow;
-            this.domain.inspectDetails = {};
+            this.domain.ipSelectRow.set((this.stateInfoService.getCurrentState() as any).ipSelectRow);
+            this.domain.inspectDetails.set({});
         }
-        this.newRec = {};
-        this.banner = "";
+        this.newRec.set({});
+        this.banner.set("");
 
-        this.domain.flagChange = false;
+        this.domain.flagChange.set(false);
 
         this.ipInspectGridContainer = 'ipInspectGridContainer';
-        this.ipInspectGridConfig = null;
+        this.ipInspectGridConfig.set(null);
 
         this.ncGridContainer = 'ncGridContainer';
-        this.ncGridConfig = null;
+        this.ncGridConfig.set(null);
 
-        this.displayIPInspectList = true;
-        this.displayNCList = true;
+        this.displayIPInspectList.set(true);
+        this.displayNCList.set(true);
         this.previousOpCode = null;
         this.getIpPwAdmin();
 
@@ -417,9 +453,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
         this.subscribeToEventQueueService(this.domain, "TRACEABILITY_CLICK", () => {
 			let isSerializedData = this.isSerialized();
-            this.traceabilityTitle = isSerializedData ? this.lang().SERIALIZED_TRACEABLE_TITLE : this.lang().NONSERIAL_TRACEABLE_TITLE;
-            this.ipTraceGridConfig = this.getTraceGridConfig( this.lang(), isSerializedData );
-            this.ipTraceGridData = this.domain.ipDto && this.domain.ipDto.serialList ? lodash.cloneDeep( this.domain.ipDto.serialList ) : [];
+            this.traceabilityTitle.set(isSerializedData ? this.lang().SERIALIZED_TRACEABLE_TITLE : this.lang().NONSERIAL_TRACEABLE_TITLE);
+            this.ipTraceGridConfig.set(this.getTraceGridConfig( this.lang(), isSerializedData ));
+            this.ipTraceGridData.set(this.domain.ipDto && this.domain.ipDto.serialList ? structuredClone( this.domain.ipDto.serialList ) : []);
 		});
 
         this.subscribeToEventQueueService(this.domain, "INITIATE_IP", () => {
@@ -428,12 +464,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     ngAfterViewInit(): void {
-        this.domain.historyModal = this.historyModal;
-        this.domain.ipCreateModal = this.ipCreateModal;
-        this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
-        this.domain.ipSkipLotModal = this.ipSkipLotModal;
+        this.domain.historyModal = this.historyModal();
+        this.domain.ipCreateModal = this.ipCreateModal();
+        this.domain.ipTraceabilityModal = this.ipTraceabilityModal();
+        this.domain.ipSkipLotModal = this.ipSkipLotModal();
         this.domain.createElementComponentList = this.localCreateElementComponentList;
-        this.domain.ipTraceGrid = this.ipTraceGrid;
+        this.domain.ipTraceGrid = this.ipTraceGrid();
         this.setEditorConfigDocRev();
         this.setEditorConfigDocEdit();
     }
@@ -456,9 +492,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     getIpPwAdmin () {
-        if (lodash.isEqual(this.domain.ipPwadmin, {}) || !this.domain.ipPwadmin) {
+        if (lodash.isEqual(this.domain.ipPwadmin(), {}) || !this.domain.ipPwadmin()) {
             this.ipInspectService.getIPPwAdmin().subscribe( data => {
-                this.domain.ipPwadmin = lodash.cloneDeep(data.ipPwadmin);
+                this.domain.ipPwadmin.set(structuredClone(data.ipPwadmin));
             } );
         }
     }
@@ -484,7 +520,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             if ( data.message ) {
                 this.navigate(['error'], { "data": data.message });
             } else {
-                this.domain.ipSetup = data.ipSetup;
+                this.domain.ipSetup.set(data.ipSetup);
             }
         });
     }
@@ -504,40 +540,32 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     saveIpChanges () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
-            this.saveFunc = this.saveIpChanges;
-            if(this.domain.inspectDetails.ipRec.inspStatus === 'C') {
-                this.showEditClosedCommentModal();
-            } else {
-                this.domain.dispatchEvent('IP_RECORD_SAVE');
-            }
-        });
+        this.saveFunc = this.saveIpChanges;
+        if(this.domain.inspectDetails().ipRec.inspStatus === 'C') {
+            this.showEditClosedCommentModal();
+        } else {
+            this.domain.dispatchEvent('IP_RECORD_SAVE');
+        }
     }
 
     cancelIpChanges () {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
-            this.isInitiating = false;
-            this.domain.dispatchEvent( 'IP_RECORD_CANCEL' );
-        });
+        this.isInitiating = false;
+        this.domain.dispatchEvent( 'IP_RECORD_CANCEL' );
     }
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
-    }
-
-    dataModified() {
-        //create update
+        this.zoomMemoForm()?.openZoomMemoForm(element);
     }
 
     getAllHistory(self) {
-        this.showLimitedRecord = false;
-        this.loadNcIpHistoryData(this.showLimitedRecord, self);
+        this.showLimitedRecord.set(false);
+        this.loadNcIpHistoryData(this.showLimitedRecord(), self);
     }
 
     getLimitedHistory(self) {
-        this.showLimitedRecord = true;
-        this.loadNcIpHistoryData(this.showLimitedRecord, self);
+        this.showLimitedRecord.set(true);
+        this.loadNcIpHistoryData(this.showLimitedRecord(), self);
     }
 
     // Handle user selected row.
@@ -711,67 +739,80 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let woInfo;
         let step;
         this.domain.processCodeByOperationStep = null;
-        this.inspectionProcessCodeGridData = [];
+        this.inspectionProcessCodeGridData.set([]);
         this.domain.assigned = [];
         this.domain.unassigned = [];
         this.previousOpCode = null;
         this.preventIpTypeValiadtion = false;
-        if ( this.domain.locus == 'SFE' ) {
-            woInfo = this.domain.woInfo;
-            step = this.domain.step;
+        if ( this.domain.locus() == 'SFE' ) {
+            woInfo = this.domain.woInfo();
+            step = this.domain.step();
             if (!isPriorStepOrdersIncompleteChecked) {
                 let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
                 if ( failedOpCodeList ) {
                     this.setIpInspectMessage( this.lang().WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
-                    this.failedOpCodeList =  failedOpCodeList;
-                    showModal(this.ipInspectWarnWithGrid.nativeElement);
+                    this.failedOpCodeList.set(failedOpCodeList);
+                    showModal(this.ipInspectWarnWithGrid()?.nativeElement);
                     return;
                 }
             }
 
-            this.banner = "";
+            this.banner.set("");
 
             this.domain.ipDto = {};
             this.domain.ipDto.serialList = [];
-            this.newRec = {};
-            this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
-            this.newRec.eventScope = "ipCreateModal";
-            this.domain.ipDto.ipRec = this.newRec;
+            this.newRec.set({
+                ipTypeMRUValues: this.angularDataService.getMRUList("ipTypeMRU"),
+                eventScope: "ipCreateModal"
+            });
+            this.domain.ipDto.ipRec = this.newRec();
             this.domain.ipDto.userAcceptedWarnings = [];
 
-            this.newRec.workOrder = step.workOrder;
-            this.newRec.operationCode = step.operationCode;
-            this.newRec.stepOrder = step.stepOrder;
-            this.newRec.stepOrderSub = step.stepOrderSub;
-            this.newRec.workCenter = step.workCenter;
-            this.newRec.lotCode = woInfo.lotCode;
+            this.newRec.update(rec => ({
+                ...rec,
+                workOrder: step.workOrder,
+                operationCode: step.operationCode,
+                stepOrder: step.stepOrder,
+                stepOrderSub: step.stepOrderSub,
+                workCenter: step.workCenter,
+                lotCode: woInfo.lotCode
+            }));
             let opStepPromise = this.operationStepChanged();
 
-            this.newRec.contract = woInfo.contract;
-            this.newRec.partNumber = woInfo.partNumber;
-            this.newRec.warehouse = woInfo.warehouse;
-            this.newRec.project = woInfo.project;
-            this.newRec.businessUnit = this.userData.businessUnit;
-            this.newRec.lotQty = 0;
-            this.newRec.reinspect = 'F';
-            this.newRec.qtyAccepted = 0;
-            this.newRec.qtyRejected = 0;
-            this.newRec.qtyMrb = 0;
-            this.newRec.inspStatus = 'S';
-            this.newRec.startedBy = this.userData.loginId;
-            this.newRec.inspBy = this.userData.loginId;
+            this.newRec.update(rec => ({
+                ...rec,
+                contract: woInfo.contract,
+                partNumber: woInfo.partNumber,
+                warehouse: woInfo.warehouse,
+                project: woInfo.project,
+                businessUnit: this.userData.businessUnit,
+                lotQty: 0,
+                reinspect: 'F',
+                qtyAccepted: 0,
+                qtyRejected: 0,
+                qtyMrb: 0,
+                inspStatus: 'S',
+                startedBy: this.userData.loginId,
+                inspBy: this.userData.loginId
+            }));
 
-            this.newRec.ipTypes = [];
+            let ipTypes = [];
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
-                this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
+                ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
-            this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            this.newRec.update(rec => ({...rec, ipTypes}));
+
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
-                this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
-                this.myType = this.getIPType( this.newRec.typeCode );
+                const typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
+                this.myType = this.getIPType(typeCode);
                 if (this.myType) {
-                    this.newRec.iptype = this.myType.dfltNewInspType;
+                    this.newRec.update(rec => ({
+                        ...rec,
+                        typeCode,
+                        iptype: this.myType.dfltNewInspType
+                    }));
                 }
             }
 
@@ -781,21 +822,21 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
             let ipHistPromise = Promise.resolve();
             let ncHistPromise = Promise.resolve();
-            if (this.domain.woInfo) {
-                ipHistPromise = firstValueFrom(this.ipInspectService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber)).then(data => {
-                    this.ipInspectGridData = data.records;
+            if (this.domain.woInfo()) {
+                ipHistPromise = firstValueFrom(this.ipInspectService.getIPInspectListForPartNumber( this.domain.woInfo().partNumber)).then(data => {
+                    this.ipInspectGridData.set(data.records);
                 }, data => {
-                    this.ipInspectGridData = [];
+                    this.ipInspectGridData.set([]);
                 });
 
-                ncHistPromise = firstValueFrom(this.ipInspectService.getNCListForPartNumber( this.domain.woInfo.partNumber)).then(data => {
-                    this.ncGridData = data.nonconformanceList;
+                ncHistPromise = firstValueFrom(this.ipInspectService.getNCListForPartNumber( this.domain.woInfo().partNumber)).then(data => {
+                    this.ncGridData.set(data.nonconformanceList);
                 }, data => {
-                    this.ncGridData = [];
+                    this.ncGridData.set([]);
                 });
             } else {
-                this.ipInspectGridData = [];
-                this.ncGridData = [];
+                this.ipInspectGridData.set([]);
+                this.ncGridData.set([]);
             }
 
             await Promise.all([opStepPromise, pnPromise, opCodePromise, ipHistPromise, ncHistPromise]);
@@ -822,10 +863,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } else {
                 if (this.domain.externalDomain &&
                     this.domain.externalDomain.currentOperationInfo && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) {
-                    this.newRec.lotQty = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepQty;
+                    this.newRec.update(rec => ({...rec, lotQty: this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepQty}));
                     this.domain.stepQty = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepQty;
                 } else {
-                    this.newRec.lotQty = woInfo.orderQty;
+                    this.newRec.update(rec => ({...rec, lotQty: woInfo.orderQty}));
                     this.domain.stepQty = woInfo.orderQty;
                 }
                 if (this.ipCreationResolveFunc) {
@@ -881,89 +922,95 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     async setDataForNewRecord(isInitiating?) {
-        this.invalidSerialRangeMessage = "";
-        this.invalidSerialRange = false;
-        this.banner = "";
-        this.domain.ipDtoOrig = lodash.cloneDeep(this.domain.ipDto);
+        this.invalidSerialRangeMessage.set("");
+        this.invalidSerialRange.set(false);
+        this.banner.set("");
+        this.domain.ipDtoOrig = structuredClone(this.domain.ipDto);
         this.domain.ipDto = {};
         this.domain.ipDto.serialList = [];
 
-        this.newRec = {};
-        this.newRec.ipTypeMRUValues = this.angularDataService.getMRUList("ipTypeMRU");
-        this.newRec.ipTypes = [];
-        this.newRec.enumTypes = this.domain.defaultIptype;
         if (isInitiating) {
-            this.newRec = this.domain.ipSelectRow;
-            this.newRec.enumTypes = this.domain.defaultIptype;
+            this.newRec.set({
+                ...this.domain.ipSelectRow(),
+                enumTypes: this.domain.defaultIptype
+            });
             if (this.domain.ipDtoOrig) {
-                this.domain.ipDto = lodash.cloneDeep(this.domain.ipDtoOrig);
+                this.domain.ipDto = structuredClone(this.domain.ipDtoOrig);
             }
-            this.domain.ipDto.ipRec = this.newRec;
+            this.domain.ipDto.ipRec = this.newRec();
         } else {
-            this.domain.ipDto.ipRec = this.newRec;
-            this.domain.ipDto.userAcceptedWarnings = [];
-
-            this.newRec.workOrder = "";
-            this.newRec.operationCode = "";
-            this.newRec.stepOrder = null;
-            this.newRec.stepOrderSub = null;
-            this.newRec.workCenter = null;
-
-            this.newRec.contract = null;
-            this.newRec.partNumber = "";
-            this.newRec.partDesc = "";
-            this.newRec.partRevision = "";
-            this.newRec.factoryCode = "";
-            this.newRec.warehouse = "";
-            this.newRec.project = "";
-            this.newRec.lotQty = 0;
-            this.newRec.reinspect = 'F';
-            this.newRec.qtyAccepted = 0;
-            this.newRec.qtyRejected = 0;
-            this.newRec.qtyMrb = 0;
-            this.newRec.inspStatus = 'S';
-            this.newRec.startedBy = this.userData.loginId;
-            this.newRec.inspBy = this.userData.loginId;
-            this.newRec.businessUnit = this.userData.businessUnit;
+            let ipTypes = [];
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
-                this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
+                ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeDesc ? (this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc) : this.domain.ipTypes[i].typeCode } );
             }
-            this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
-            if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
-                this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
-            }
+            ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
+
+            this.newRec.set({
+                ipTypeMRUValues: this.angularDataService.getMRUList("ipTypeMRU"),
+                ipTypes,
+                enumTypes: this.domain.defaultIptype,
+                workOrder: "",
+                operationCode: "",
+                stepOrder: null,
+                stepOrderSub: null,
+                workCenter: null,
+                contract: null,
+                partNumber: "",
+                partDesc: "",
+                partRevision: "",
+                factoryCode: "",
+                warehouse: "",
+                project: "",
+                lotQty: 0,
+                reinspect: 'F',
+                qtyAccepted: 0,
+                qtyRejected: 0,
+                qtyMrb: 0,
+                inspStatus: 'S',
+                startedBy: this.userData.loginId,
+                inspBy: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                typeCode: this.userData.businessUnitObj.ipTypeCodeDefault || null
+            });
+
+            this.domain.ipDto.ipRec = this.newRec();
+            this.domain.ipDto.userAcceptedWarnings = [];
 
             if (this.userData.userParameters != null && !objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
+                let updates: any = {};
                 for (let key in this.userData.userParameters) {
                     if (key == 'serials') {
-                        this.newRec.serialList = this.userData.userParameters[key].split(";");
+                        updates.serialList = this.userData.userParameters[key].split(";");
                     } else if (key == 'processCodes') {
-                        this.newRec.processCodes = this.userData.userParameters[key].split(";");
+                        updates.processCodes = this.userData.userParameters[key].split(";");
                     } else {
-                        this.newRec[key] = this.userData.userParameters[key];
+                        updates[key] = this.userData.userParameters[key];
                     }
                 }
-                if (this.newRec.serialList && this.newRec.serialList.length) {
-                    this.newRec.lotQty = this.newRec.serialList.length;
+                if (updates.serialList && updates.serialList.length) {
+                    updates.lotQty = updates.serialList.length;
                 }
+                updates.autoCreateIp = true; //creation from external system
+                this.newRec.update(rec => ({...rec, ...updates}));
                 this.userData.userParameters = {};
-                this.newRec.autoCreateIp = true; //creation from external system
             }
 
-            let ipType = this.getIPType( this.newRec.typeCode );
+            let ipType = this.getIPType( this.newRec().typeCode );
             if ( ipType ) {
-                this.newRec.iptype = ipType.dfltNewInspType;
+                this.newRec.update(rec => ({...rec, iptype: ipType.dfltNewInspType}));
             }
         }
-        this.myType = this.getIPType(this.newRec.typeCode);
-        this.newRec.enumTypes.sort();
-        this.traceBySerialGridData = [];
+        this.myType = this.getIPType(this.newRec().typeCode);
+        let enumTypes = [...this.newRec().enumTypes];
+        enumTypes.sort();
+        this.newRec.update(rec => ({...rec, enumTypes}));
+        this.traceBySerialGridData.set([]);
         this.workOrderModified = false;
         this.partNumberModified = false;
         this.iptypeChange();
-        this.newRec.eventScope = "ipCreateModal";
-        if (this.newRec.partNumber) {
+        this.newRec.update(rec => ({...rec, eventScope: "ipCreateModal"}));
+        if (this.newRec().partNumber) {
            await this.getPartNumberData();
         }
     }
@@ -978,11 +1025,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.isInitiating = false;
         await this.setDataForNewRecord();
         let uiLoadPromise = Promise.resolve();
-        if (!this.newRec.autoCreateIp) {
+        if (!this.newRec().autoCreateIp) {
             uiLoadPromise = this.loadHeaderAndLayout();
         } else {
             this.createUiFields();
-            let combinedArrayOfAllSection = [ this.createView ];
+            let combinedArrayOfAllSection = [ this.createView() ];
             this.lookUpCreateElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
             this.allCreateAttachmentBars = [];
         }
@@ -1001,7 +1048,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     serialNum () {
         if ( ( this.domain.unassigned && this.domain.unassigned.length > 0 ) ||
                 ( this.domain.assigned && this.domain.assigned.length > 0 ) ) {
-            this.newRec.lotQty = null;
+            this.newRec.update(rec => ({...rec, lotQty: null}));
             this.domain.assigned.sort();
             this.domain.unassigned.sort();
             let minLeft = 0;
@@ -1009,9 +1056,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             let lrparams = {
                 "title":               this.lang().ALLOCATED_SN_FROM_WO,
                 "itemOneTitle":        this.lang().PART_NUMBER,
-                "itemOne":             this.newRec.partNumber,
+                "itemOne":             this.newRec().partNumber,
                 "itemTwoTitle":        this.lang().WORK_ORDER,
-                "itemTwo":             this.newRec.workOrder,
+                "itemTwo":             this.newRec().workOrder,
                 "leftTitle":           this.lang().UNASSIGNED,
                 "leftItems":           this.domain.unassigned,
                 "rightTitle":          this.lang().ASSIGNED,
@@ -1020,10 +1067,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 "minRight":            minRight,
                 "scrapStatusBySerial": this.scrapStatusBySerial
             };
-            this.twoPaneForm.openTwoPaneForm(lrparams);
+            this.twoPaneForm()?.openTwoPaneForm(lrparams);
 
         } else {
-            if (this.domain.locus == "SFE") {
+            if (this.domain.locus() == "SFE") {
                 this.setIpInspectMessage( this.lang().NO_SERIALNUM_FOR_YOU );
                 this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                     this.warningClickOk();
@@ -1213,7 +1260,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType === 'dataRow') {
                 if (e.dataField === 'lotCode') {
-                    if (!isNullOrEmpty(this.newRec) && !isNullOrEmpty(this.newRec.lotCode) && (e.row.data.lotCode == this.newRec.lotCode)) {
+                    if (!isNullOrEmpty(this.newRec()) && !isNullOrEmpty(this.newRec().lotCode) && (e.row.data.lotCode == this.newRec().lotCode)) {
                         e.editorOptions.readOnly = true;
                     }
                 }
@@ -1229,8 +1276,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             return;
         }
 
-        showModal(this.inspectionProcessCodeModal.nativeElement);
-        this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig();
+        showModal(this.inspectionProcessCodeModal()?.nativeElement);
+        this.inspectionProcessCodeGridConfig.set(this.getInspectionProcessCodeConfig());
     }
 
     openProcessCodeFindFormModal () {
@@ -1239,7 +1286,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
 
         this.domain.processFindForm.loadComponent().then(element => {
-            this.findFormLoaded.processCode = true;
             element.showFindForm(params, true);
         });
     }
@@ -1248,7 +1294,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         await this.addProcessCodesToInspectionProcessCode( selectedProcessCodeRows );
     }
     removeProcessCode () {
-        let dataGrid = this.inspectionProcessCodeGridComponent.getGridInstance();
+        let dataGrid = this.inspectionProcessCodeGridComponent()?.getGridInstance();
         let rowKeys = dataGrid.getSelectedRowKeys();
 
         rowKeys.forEach(( row, key ) => {
@@ -1280,12 +1326,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     canDeleteProcessCode ( processCodeRowData ) {
         if ( processCodeRowData ) {
             if ( processCodeRowData.canDelete == true ) {
-                this.disableProcessCodeDelete = false;
+                this.disableProcessCodeDelete.set(false);
             } else {
-                this.disableProcessCodeDelete = true;
+                this.disableProcessCodeDelete.set(true);
             }
         } else {
-            this.disableProcessCodeDelete = true;
+            this.disableProcessCodeDelete.set(true);
         }
     }
 
@@ -1334,7 +1380,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     navigateToListTab () {
         let params = {};
-        if ( this.domain.locus === 'SFE' ) {
+        if ( this.domain.locus() === 'SFE' ) {
             this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist'], params);
         } else {
             this.navigate(['/app/ipinspect/ipinspectlist'], params);
@@ -1343,7 +1389,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     navigateToInspTab () {
         let params = {};
-        if ( this.domain.locus === 'SFE' ) {
+        if ( this.domain.locus() === 'SFE' ) {
             this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect'], params);
         } else {
             this.navigate(['/app/ipinspect/ipinspectinspect'], params);
@@ -1365,12 +1411,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     ipCreateSfeClockOnCheck () {
-        if ( this.domain.locus == 'SFE' ) {
+        if ( this.domain.locus() == 'SFE' ) {
             let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
             if ( failedOpCodeList ) {
                 this.setIpInspectMessage( this.lang().WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
-                this.failedOpCodeList =  failedOpCodeList;
-                showModal(this.ipInspectWarnWithGrid.nativeElement);
+                this.failedOpCodeList.set(failedOpCodeList);
+                showModal(this.ipInspectWarnWithGrid()?.nativeElement);
                 return;
             }
         }
@@ -1429,23 +1475,23 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     reverseIP() {
-        if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
-            if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
-                this.documentReversalWarning = this.getVariMessage("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS");
+        if (this.domain.inspectDetails()?.ipRec && this.domain.inspectDetails().ipRec.ipRecordPk) {
+            if (this.domain.inspectDetails().ipRec.inspStatus == "C") {
+                this.documentReversalWarning.set(this.getVariMessage("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS"));
                 this.changeStatusTo = "S";
                 this.showReversalCommentModalAndChangeStatus();
                 return;
-            } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
-                if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
+            } else if (this.domain.inspectDetails().ipRec.inspStatus == "S") {
+                if (this.domain.inspectDetails().ipRec.qtyAccepted > 0 || this.domain.inspectDetails().ipRec.qtyScrap > 0 || this.domain.inspectDetails().ipRec.qtyMrb > 0) {
                     this.domain.ipInspectMessage = this.lang().QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
                     this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(()=> {
                     this.warningClickOk();
                 });
                     return;
-                } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
+                } else if (this.domain.inspectDetails().ipRec.qtyAccepted == 0 && this.domain.inspectDetails().ipRec.qtyScrap == 0 && this.domain.inspectDetails().ipRec.qtyMrb == 0) {
                     this.domain.ipInspectYesNoMessage = this.lang().REVERSE_TO_W_WARNING;
-                    this.documentReversalWarning = this.getVariMessage("REVERSE_TO_W_WARNING");
+                    this.documentReversalWarning.set(this.getVariMessage("REVERSE_TO_W_WARNING"));
                     this.changeStatusTo = "W";
                     this.showReversalCommentModalAndChangeStatus();
                     return;
@@ -1455,11 +1501,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     statusChange(ipStatusChange, reversalComment?: string) {
-        if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
+        if (this.domain.inspectDetails()?.ipRec && this.domain.inspectDetails().ipRec.ipRecordPk) {
             let params: IpReverseRequestDTO= {
                 "ipRecordNewStatus": ipStatusChange,
-                "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit,
+                "ipsn":              this.domain.inspectDetails().ipRec.ipsn,
+                "businessUnit":      this.domain.inspectDetails().ipRec.businessUnit,
                 "reversalComment":   reversalComment
             };
         
@@ -1475,7 +1521,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], {});
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect")) {
-                        this.domain.ipSelectRow.inspStatus = ipStatusChange;
+                        this.domain.ipSelectRow.update(row => ({...row, inspStatus: ipStatusChange}));
                         this.navigate(['/app/ipinspect/ipinspectident'], {});
                     }
                 }
@@ -1487,101 +1533,99 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     createSerialModalOpen() {
         //Modal for Serial Number generation
-        this.disOkRemoveSerialBtn = true;
-        showModal(this.traceBySerial.nativeElement);
-        this.partNumber = this.newRec.partNumber;
+        this.disOkRemoveSerialBtn.set(true);
+        showModal(this.traceBySerial()?.nativeElement);
+        this.partNumber.set(this.newRec().partNumber);
         this.clearTraceBySerialFields();
         this.loadTraceBySerialGrid();
         if(this.isInitiating) {
             this.loadIpTransactSerialNum();
         }
-        this.numberOfSn = this.traceBySerialGridData.length;
-        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
+        this.numberOfSn.set(this.traceBySerialGridData().length);
+        this.disOkRemoveSerialBtn.set(this.numberOfSn() == 0);
     }
 
     addSerialsFromFile () {
-        this.invalidSerialRange = false;
+        this.invalidSerialRange.set(false);
         getSerialsFromFile().then((serials: string[]) => {
             if (serials.length) {
                 let params = {
                     "serialNumbers":         serials,
-                    "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNum),
-                    "serialPattern":         this.serialPattern,
-                    "quantity":              this.newRec.lotQty,
+                    "preexistSerialNumbers": this.traceBySerialGridData().map(item => item.serialNum),
+                    "serialPattern":         this.serialPattern(),
+                    "quantity":              this.newRec().lotQty,
                     "moduleType":            'IP',
                     "businessUnit":          this.userData.businessUnit
                 };
                 this.ipInspectService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
-                        this.invalidSerialRange = true;
-                        this.invalidSerialRangeMessage = this.getVariMessage(data.message);
+                        this.invalidSerialRange.set(true);
+                        this.invalidSerialRangeMessage.set(this.getVariMessage(data.message));
                         if (data.message == 'SERIAL_IS_TOO_LONG') {
-                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
+                            this.invalidSerialRangeMessage.set(this.invalidSerialRangeMessage().replace('%1%', data.errorSerial));
                         } else if (data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
-                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
-                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
+                            let msg = this.invalidSerialRangeMessage().replace('%1%', data.errorSerial);
+                            this.invalidSerialRangeMessage.set(msg.replace('%2%', data.errorPattern));
                         }
-                    } else if (this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData.length)) {
-                        this.invalidSerialRange = true;
-                        this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                    } else if (this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData().length)) {
+                        this.invalidSerialRange.set(true);
+                        this.invalidSerialRangeMessage.set(this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY'));
                     }
                     else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData().map(item => ({serialNumber: item.serialNum}));
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
-                            this.traceBySerialGridData.push({
-                                "serialNum": serial
-                            });
-                            this.disOkRemoveSerialBtn = false;
+                            this.traceBySerialGridData.update(data => [...data, {"serialNum": serial}]);
+                            this.disOkRemoveSerialBtn.set(false);
                         }
-                        this.numberOfSn = this.traceBySerialGridData.length;
+                        this.numberOfSn.set(this.traceBySerialGridData().length);
                     }
                 });
             }
         }, (message) => {
-            this.invalidSerialRange = true;
-            this.invalidSerialRangeMessage = this.getVariMessage(message);
+            this.invalidSerialRange.set(true);
+            this.invalidSerialRangeMessage.set(this.getVariMessage(message));
         });
     }
 
     generateSerialNums() {
         let params = {
-            "serialPattern":  this.serialPattern,
-            "startingSerial": this.startSerialNum,
-            "endingSerial":   this.endSerialNum,
-            "quantity":       this.newRec.lotQty - this.traceBySerialGridData.length
+            "serialPattern":  this.serialPattern(),
+            "startingSerial": this.startSerialNum(),
+            "endingSerial":   this.endSerialNum(),
+            "quantity":       this.newRec().lotQty - this.traceBySerialGridData().length
         };
 
         this.ipInspectService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
-            this.invalidSerialRangeMessage = '';
+            this.invalidSerialRange.set(false);
+            this.invalidSerialRangeMessage.set('');
 
             if (data.message) {
-                this.invalidSerialRange = true;
+                this.invalidSerialRange.set(true);
                 switch (data.messageCode) {
                     case 1: {
                         let msg = this.lang().SN_END_MATCH_EXPECTED;
-                        this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
+                        this.invalidSerialRangeMessage.set(msg.replace("%1%", data.messageText));
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage.set(this.lang().SN_START_MATCH_PATTERN);
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage.set(this.lang().SN_END_MATCH_PATTERN);
                         break;
                     case 5:
-                        this.invalidSerialRangeMessage = data.message + " " + data.messageText;
+                        this.invalidSerialRangeMessage.set(data.message + " " + data.messageText);
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage.set(this.lang()[data.message] + " " + data.messageText);
                         break;
                     default:
-                        this.invalidSerialRangeMessage = this.getVariMessage(data.message);
+                        this.invalidSerialRangeMessage.set(this.getVariMessage(data.message));
                 }
             } else {
-                if (!this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData.length)) {
-                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                if (!this.isSerialNumberExceedsLotQty(data.serialNumbers.length , this.traceBySerialGridData().length)) {
+                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData().map(item => ({serialNumber: item.serialNum}));
                     this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                     let serialNum = '';
                     for (let i = 0; i < data.serialNumbers.length; i++) {
@@ -1589,13 +1633,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         let serialNumObj = {
                             "serialNum": serialNum
                         };
-                        this.traceBySerialGridData.push(serialNumObj);
-                        this.disOkRemoveSerialBtn = false;
+                        this.traceBySerialGridData.update(data => [...data, serialNumObj]);
+                        this.disOkRemoveSerialBtn.set(false);
                     }
-                    this.numberOfSn = this.traceBySerialGridData.length;
+                    this.numberOfSn.set(this.traceBySerialGridData().length);
                 } else {
-                    this.invalidSerialRange = true;
-                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                    this.invalidSerialRange.set(true);
+                    this.invalidSerialRangeMessage.set(this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY'));
                 }
             }
         });
@@ -1603,13 +1647,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
-                if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
-                }
-            }
-            this.numberOfSn = this.traceBySerialGridData.length;
-            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
+            this.traceBySerialGridData.update(data =>
+                data.filter(item => item.serialNum !== this.traceBySerialGridSelectedData)
+            );
+            this.numberOfSn.set(this.traceBySerialGridData().length);
+            this.disOkRemoveSerialBtn.set(this.numberOfSn() == 0);
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.lang().PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -1619,32 +1661,32 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     validateTraceBySerial() {
-        if (this.traceBySerialGridData.length < this.newRec.lotQty) {
-            this.warningMessForSerial = this.lang().SERIAL_NUMS_LESS_THAN_LOT;
-            hideModal(this.traceBySerial.nativeElement);
-            showModal(this.warningMessForSerialModal.nativeElement);
+        if (this.traceBySerialGridData().length < this.newRec().lotQty) {
+            this.warningMessForSerial.set(this.lang().SERIAL_NUMS_LESS_THAN_LOT);
+            hideModal(this.traceBySerial()?.nativeElement);
+            showModal(this.warningMessForSerialModal()?.nativeElement);
             return false;
-        } else if (this.traceBySerialGridData.length > this.newRec.lotQty) {
-            this.warningMessForSerial = this.lang().SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
-            hideModal(this.traceBySerial.nativeElement);
-            showModal(this.warningMessForSerialModal.nativeElement);
+        } else if (this.traceBySerialGridData().length > this.newRec().lotQty) {
+            this.warningMessForSerial.set(this.lang().SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY);
+            hideModal(this.traceBySerial()?.nativeElement);
+            showModal(this.warningMessForSerialModal()?.nativeElement);
             return false;
         }
         return true;
     }
 
     warningMessForSerialClickCancel() {
-        hideModal(this.warningMessForSerialModal.nativeElement);
-        showModal(this.traceBySerial.nativeElement);
+        hideModal(this.warningMessForSerialModal()?.nativeElement);
+        showModal(this.traceBySerial()?.nativeElement);
 
     }
 
     warningMessForSerialClickOk() {
-        if (this.traceBySerialGridData.length > this.newRec.lotQty) {
-            hideModal(this.warningMessForSerialModal.nativeElement);
-            showModal(this.traceBySerial.nativeElement);
-        } else if (this.traceBySerialGridData.length < this.newRec.lotQty) {
-            hideModal(this.warningMessForSerialModal.nativeElement);
+        if (this.traceBySerialGridData.length > this.newRec().lotQty) {
+            hideModal(this.warningMessForSerialModal()?.nativeElement);
+            showModal(this.traceBySerial()?.nativeElement);
+        } else if (this.traceBySerialGridData.length < this.newRec().lotQty) {
+            hideModal(this.warningMessForSerialModal()?.nativeElement);
             if (this.traceBySerialGridData.length == 0) {
                 this.warningMessForSerialRequired = this.lang().SERIAL_REQUIRED;
                 this.messageDialogBoxService.show(this.warningMessForSerialRequired, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1664,28 +1706,28 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 };
                 this.domain.ipDto.serialList.push( obj );
             }
-            this.newRec.lotQty = this.domain.ipDto.serialList.length;
+            this.newRec.update(rec => ({...rec, lotQty: this.domain.ipDto.serialList.length}));
         } else {
-            this.newRec.lotQty = null;
+            this.newRec.update(rec => ({...rec, lotQty: null}));
         }
     }
 
     traceBySerialOk() {
         // validation
         if (this.validateTraceBySerial()) {
-            hideModal(this.traceBySerial.nativeElement);
+            hideModal(this.traceBySerial()?.nativeElement);
             this.setSerialNumbersForCreateIP();
         }
     }
 
     clearTraceBySerialFields() {
-        this.serialPattern = "";
-        this.startSerialNum = "";
-        this.endSerialNum = "";
+        this.serialPattern.set("");
+        this.startSerialNum.set("");
+        this.endSerialNum.set("");
     }
 
     loadTraceBySerialGrid() {
-        this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
+        this.traceBySerialGridConfig.set(this.getTraceBySerialGridConfig());
         // this.traceBySerialGridData = [];
     }
 
@@ -1700,7 +1742,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         //     "dataSource": 'vm.results'
         // };
         gridConfig.onEditingStart = (e) => {
-            let currentRow = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.key);
+            let currentRow = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid()?.getGridInstance(), e.key);
             if (this.selectedRowIndex !== currentRow) {
                 // gridSelectRows(this.traceBySerialGridContainer, e.key, false);
                 e.component.selectRows([e.key], false);
@@ -1709,10 +1751,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         gridConfig.onSelectionChanged = (e) => {
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowsData.length > 0) {
-                let currentRow = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.selectedRowsData[0]);
+                let currentRow = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid()?.getGridInstance(), e.selectedRowsData[0]);
                 if (this.selectedRowIndex !== currentRow) {
-                    this.traceBySerialGrid.getGridInstance().saveEditData();
-                    this.selectedRowIndex = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid.getGridInstance(), e.selectedRowsData[0]);
+                    this.traceBySerialGrid()?.getGridInstance().saveEditData();
+                    this.selectedRowIndex = GridHelper.gridGetRowIndexByKey(this.traceBySerialGrid()?.getGridInstance(), e.selectedRowsData[0]);
                 }
                 this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             } 
@@ -1754,29 +1796,25 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     processIPInitiate() {
-         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
-            this.domain.processCodeByOperationStep = null;
-            this.inspectionProcessCodeGridData = lodash.cloneDeep(this.domain.inspectDetails.processCodeRel);
-            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn);
-            this.isInitiating =  true;
-            this.setDataForNewRecord(true);
-            this.loadHeaderAndLayout();
-            this.getSerialNumbersData();
-        });
+        this.domain.processCodeByOperationStep = null;
+        this.inspectionProcessCodeGridData.set(structuredClone(this.domain.inspectDetails().processCodeRel));
+        this.lockRecord(this.domain.inspectDetails().ipRec.ipsn);
+        this.isInitiating =  true;
+        this.setDataForNewRecord(true);
+        this.loadHeaderAndLayout();
+        this.getSerialNumbersData();
     }
 
     loadIpTransactSerialNum() {
-        if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipsn > 0) {
-            this.traceBySerialGridData = this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : [];
-        }       
+        if (this.domain.ipSelectRow()?.ipsn > 0) {
+            this.traceBySerialGridData.set(this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : []);
+        }
     }
 
     createIpCancel(event: MouseEvent): void {
         if (event.button === 0) {
             this.preventIpTypeValiadtion = true;
-            TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.isInitiating = false;
-            });
+            this.isInitiating = false;
         }
     }
 
@@ -1817,12 +1855,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     /**Save custom element data in DB*/
     saveCustomElementsData (ipsn) {
         let dataToSave = this.createCustomElemenetDataDto();
-            if ((this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn) || ipsn) {
+            if ((this.domain.inspectDetails() && this.domain.inspectDetails().ipRec && this.domain.inspectDetails().ipRec.ipsn) || ipsn) {
                 let params = {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
-                    "ipsn":               ipsn ? ipsn : this.domain.inspectDetails.ipRec.ipsn,
+                    "ipsn":               ipsn ? ipsn : this.domain.inspectDetails().ipRec.ipsn,
                     "screenName":         'ipInspectIdent'
                 };
                 return firstValueFrom(this.ipInspectService.saveCustomElementDataForIp(params)).then(data => {
@@ -1842,19 +1880,20 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     /**Creat custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
-        if ( this.customElementData ) {
+        const customElementData = this.customElementData();
+        if ( customElementData ) {
             //TODO: Time duration element for IP
-            for ( let key in this.customElementData ) {
-                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+            for ( let key in customElementData ) {
+                if ( key.includes('ev2') && !customElementData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
-                    this.customElementData[newKey] = "";
+                    customElementData[newKey] = "";
                 }
-                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if ( key.includes('ev3') && !customElementData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
-                    this.customElementData[newKey] = "";
+                    customElementData[newKey] = "";
                 }
             }
-            for ( let key in this.customElementData ) {
+            for ( let key in customElementData ) {
                 if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(+key)) {
                     let data: NcCustomElementDataDTO = {};
                     data.elementId = +key;
@@ -1863,14 +1902,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[+key];
+                            data.textValue = customElementData[+key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[+key] == "T") ? "T" : "F";
+                            data.textValue = (customElementData[+key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[+key];
+                            data.memoText = customElementData[+key];
                             if (data.memoText != this.lookUpUIElementById.get(+key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -1879,17 +1918,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[+key] );
+                            data.numberValue = Number( customElementData[+key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[+key], true )) : null;
+                            data.dateValue = customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(customElementData[+key], true )) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.startTime = customElementData[key + 'ev2']? this.frmtDateDetailedToDate( customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = customElementData[key + 'ev3']? this.frmtDateDetailedToDate( customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = customElementData[key]? this.frmtDateDetailedToDate( customElementData[key], true ) : null;
                             break;
                         default:
                             break;
@@ -1912,7 +1951,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     doDeleteRecord () {
         // if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
         let params = {
-            "ipsn":         this.domain.ipSelectRow.ipsn,
+            "ipsn":         this.domain.ipSelectRow().ipsn,
             "businessUnit": this.userData.businessUnit
         };
         this.ipInspectService.deleteIpRecord(params).subscribe(data => {
@@ -1920,15 +1959,15 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // deal with real result list here
-                this.domain.setDeletionPerformed(true, this.domain.ipSelectRow.ipsn);
+                this.domain.setDeletionPerformed(true, this.domain.ipSelectRow().ipsn);
                 let index = this.domain.ipInspectListGridData.findIndex( item => {
-                    return item.ipsn == this.domain.ipSelectRow.ipsn;
+                    return item.ipsn == this.domain.ipSelectRow().ipsn;
                 });
                 if (index >= 0) {
                     this.domain.ipInspectListGridData.splice(index, 1);
                 }
                 let visibleIndex = this.domain.currentIpGridResults.findIndex( item => {
-                    return item.ipsn == this.domain.ipSelectRow.ipsn;
+                    return item.ipsn == this.domain.ipSelectRow().ipsn;
                 });
                 if (visibleIndex >= 0) {
                     this.domain.currentIpGridResults.splice(visibleIndex, 1);
@@ -1936,12 +1975,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.domain.dispatchEvent("RECORD_REFRESHED");
                 if (this.domain.currentIpGridResults.length) {
                     this.domain.currentIpRecordIndex--;
-                    this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+                    this.domain.ipSelectRow.set(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex]);
                 } else {
                     this.domain.currentIpRecordIndex = 0;
-                    this.domain.ipSelectRow = null;
-                    this.domain.inspectDetails = {};
-                    this.domain.inspectDetails.ipRec = {};
+                    this.domain.ipSelectRow.set(null);
+                    this.domain.inspectDetails.set({ ipRec: {} });
                     this.navigateToListTab();
                 }
             }
@@ -1949,21 +1987,24 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     setRecord(record) {
-        this.domain.ipSelectRow = record;
+        this.domain.ipSelectRow.set(record);
     }
 
     stepOrderFindFormGridClickOK(selectedRow) {
         if (selectedRow.length > 0 && selectedRow[0].workOrder) {
-            this.newRec.stepOrder = selectedRow[0].stepOrder;
-            this.newRec.operationCode = selectedRow[0].operationCode;
-            this.newRec.stepOrderSub = selectedRow[0].stepOrderSub;
-            if ( this.newRec && (this.newRec.lotQty == 0 || this.newRec.lotQty == null) ) {
-                this.newRec.lotQty = selectedRow[0].stepQty;
-            } else if (this.newRec && this.newRec.lotQty && selectedRow[0].stepQty && (this.newRec.lotQty > selectedRow[0].stepQty)) {
-                this.newRec.lotQty = selectedRow[0].stepQty;
+            this.newRec.update(rec => ({
+                ...rec,
+                stepOrder: selectedRow[0].stepOrder,
+                operationCode: selectedRow[0].operationCode,
+                stepOrderSub: selectedRow[0].stepOrderSub
+            }));
+            if ( this.newRec() && (this.newRec().lotQty == 0 || this.newRec().lotQty == null) ) {
+                this.newRec.update(rec => ({...rec, lotQty: selectedRow[0].stepQty}));
+            } else if (this.newRec() && this.newRec().lotQty && selectedRow[0].stepQty && (this.newRec().lotQty > selectedRow[0].stepQty)) {
+                this.newRec.update(rec => ({...rec, lotQty: selectedRow[0].stepQty}));
             }
-            if (this.newRec && this.newRec.lotQty) {
-                this.setStepQty(this.newRec.lotQty);
+            if (this.newRec() && this.newRec().lotQty) {
+                this.setStepQty(this.newRec().lotQty);
             }
             this.operationStepChanged();
         }
@@ -1981,40 +2022,58 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     reportLayoutSet() {
-        if (this.processReport.reportLayout == 'abbreviatedSummeryReport') {
-            this.processReport.includeInspectionCriteria = false;
-            this.processReport.includeDetailedManagementResult = false;
+        if (this.processReport().reportLayout == 'abbreviatedSummeryReport') {
+            this.processReport.update(report => ({
+                ...report,
+                includeInspectionCriteria: false,
+                includeDetailedManagementResult: false
+            }));
         } else {
-            this.processReport.includeInspectionCriteria = true;
+            this.processReport.update(report => ({
+                ...report,
+                includeInspectionCriteria: true
+            }));
         }
     }
 
     measurementOptionChange(printOption) {
         if (printOption == 'criteria') {
-            this.processReport.printAsCompleteList = false;
-            this.processReport.printWithCriteria = true;
+            this.processReport.update(report => ({
+                ...report,
+                printAsCompleteList: false,
+                printWithCriteria: true
+            }));
         } else if (printOption == 'completeList') {
-            this.processReport.printAsCompleteList = true;
-            this.processReport.printWithCriteria = false;
+            this.processReport.update(report => ({
+                ...report,
+                printAsCompleteList: true,
+                printWithCriteria: false
+            }));
         }
     }
 
     printAll() {
-        this.processReport.includeInspectionCriteria = false;
-        this.processReport.includeDetailedManagementResult = false;
-        this.processReport.includeGraphicImageOnHeader = false;
-        this.processReport.includeToolNumberList = false;
-        this.processReport.showSqlQueryOnReport = false;
+        this.processReport.update(report => ({
+            ...report,
+            includeInspectionCriteria: false,
+            includeDetailedManagementResult: false,
+            includeGraphicImageOnHeader: false,
+            includeToolNumberList: false,
+            showSqlQueryOnReport: false
+        }));
     }
 
     criteriaCheckboxChnage() {
-        if (!this.processReport.includeInspectionCriteria) {
-            this.processReport.includeDetailedManagementResult = false;
+        if (!this.processReport().includeInspectionCriteria) {
+            this.processReport.update(report => ({
+                ...report,
+                includeDetailedManagementResult: false
+            }));
         }
     }
 
     getDefaultRepoprtLayoutOption(): string {
-        let typeCode = this.getIPType(this.domain?.ipSelectRow?.typeCode);
+        let typeCode = this.getIPType(this.domain?.ipSelectRow()?.typeCode);
         return typeCode?.defaultReportLayout === "A" ? "abbreviatedSummeryReport" : "standardInspectionReport";
     }
 
@@ -2022,7 +2081,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = true;
-        this.processReport = {
+        this.processReport.set({
             'reportOption':                    'selectedCurIp',
             'reportLayout':                    this.getDefaultRepoprtLayoutOption(),
             'includeInspectionCriteria':       true,
@@ -2035,26 +2094,26 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             'includeGraphicImageOnHeader':     true,
             'includeToolNumberList':           true,
             'showSqlQueryOnReport':            false
-        };
-        showModal(this.processReportModal.nativeElement);
+        });
+        showModal(this.processReportModal()?.nativeElement);
     }
 
     async downloadReport(type): Promise<void> {
         if (type == 'Report' && this.isReportRequestValid()) {
             const params = await this.prepParamsForReport();
             const listContainer = (params.reportOption != "listOfAllIp") ? "ipsnList" : null;
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params, listContainer: listContainer});
+            this.tipDownloadFileComponent()?.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params, listContainer: listContainer});
         }
     }
 
     isReportRequestValid(): boolean {
-        const reportOption = this.processReport.reportOption;
+        const reportOption = this.processReport().reportOption;
         const isPrintCurrentRecord = reportOption == "selectedCurIp";
         const isPrintSelectedRecords = reportOption == "selectedIp";
         const isPrintAllRecords =
             reportOption == "allIpInCq" ||
             reportOption == "listOfAllIp";
-        const noCurrentRecord = !this.domain?.ipSelectRow?.ipsn;
+        const noCurrentRecord = !this.domain?.ipSelectRow().ipsn;
         const noSelectedRows = !this.domain?.gridStateInfo?.allSelectedRows?.length;
         const noGridData = !this.domain.gridStateInfo?.totalCount;
 
@@ -2071,17 +2130,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     async emailReport() {
         const emailParams = await this.prepParamsForReport();
         const listContainer = (emailParams.reportOption != "listOfAllIp") ? "ipsnList" : null;
-        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
+        this.tipEmailReportComponent()?.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
     }
 
     async prepParamsForReport(): Promise<IpReportRequestDTO> {
         let ipsnList = [];
-        if (this.processReport.reportOption === "selectedCurIp") {
-            if (!this.domain.ipSelectRow) {
+        if (this.processReport().reportOption === "selectedCurIp") {
+            if (!this.domain.ipSelectRow()) {
                 return;
             }
-            ipsnList.push(this.domain.ipSelectRow.ipsn);
-        } else if ( this.processReport.reportOption === "selectedIp") {
+            ipsnList.push(this.domain.ipSelectRow().ipsn);
+        } else if ( this.processReport().reportOption === "selectedIp") {
             let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
             ipsnList = selectedRows.map(item => item.rowData.ipsn);
         } else {
@@ -2092,15 +2151,15 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
         let params: IpReportRequestDTO = {
             'businessUnit':          this.userData.businessUnit,
-            'reportOption':          this.processReport.reportOption,
-            'reportLayout':          this.processReport.reportLayout,
-            'includeCriteria':       this.processReport.includeInspectionCriteria,
-            'includeMeasurement':    this.processReport.includeDetailedManagementResult,
-            'measurementInCriteria': this.processReport.printWithCriteria,
-            'printAttachment':       this.processReport.printRelatedAttachments,
-            'includeGraphicImage':   this.processReport.includeGraphicImageOnHeader,
-            'includeToolNumberList': this.processReport.includeToolNumberList,
-            'showSqlQuery':          this.processReport.showSqlQueryOnReport,
+            'reportOption':          this.processReport().reportOption,
+            'reportLayout':          this.processReport().reportLayout,
+            'includeCriteria':       this.processReport().includeInspectionCriteria,
+            'includeMeasurement':    this.processReport().includeDetailedManagementResult,
+            'measurementInCriteria': this.processReport().printWithCriteria,
+            'printAttachment':       this.processReport().printRelatedAttachments,
+            'includeGraphicImage':   this.processReport().includeGraphicImageOnHeader,
+            'includeToolNumberList': this.processReport().includeToolNumberList,
+            'showSqlQuery':          this.processReport().showSqlQueryOnReport,
             'ipsnList':              ipsnList
         };
         return params;
@@ -2108,7 +2167,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     async loadListForIpReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
         if (!isNullOrUndefined(qsource) && qsource == 'QF') {
-            this.domain.qfQuery = lodash.cloneDeep(params);
+            this.domain.qfQuery = structuredClone(params);
         } 
         this.domain.lastQuery = params;
         if (params) {       
@@ -2289,7 +2348,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     changeSelectedKeyData() {
-        let dataGrid = this.keyDataGridComponent.getGridInstance();
+        let dataGrid = this.keyDataGridComponent()?.getGridInstance();
         dataGrid.selectRows(this.currentSelectedKeyData, false);
     }
 
@@ -2326,18 +2385,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     showModifyKeyData() {
-        this.keyDataList = lodash.cloneDeep(this.domain.inspectDetails.serialList);
+        this.keyDataList.set(structuredClone(this.domain.inspectDetails().serialList));
         this.firstKeyResultLoad = true;
 
-        if ( this.keyDataList && this.keyDataList.length > 0) {
-            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn).then(data => {
-                if (this.domain.lockedSn == this.domain.inspectDetails.ipRec.ipsn) {
+        if ( this.keyDataList() && this.keyDataList().length > 0) {
+            this.lockRecord(this.domain.inspectDetails().ipRec.ipsn).then(data => {
+                if (this.domain.lockedSn() == this.domain.inspectDetails().ipRec.ipsn) {
                     this.keyDataMapSource = new DataSource({
-                        "store": this.keyDataList,
+                        "store": this.keyDataList(),
                         "paginate": false
                     });
-                    this.keyDataGridConfig = this.getKeyDataGridConfig();
-                    showModal(this.modifyKeyDataModal.nativeElement);
+                    this.keyDataGridConfig.set(this.getKeyDataGridConfig());
+                    showModal(this.modifyKeyDataModal()?.nativeElement);
                 } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2350,11 +2409,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     modifyKeyDataClickOk() {
-        hideModal(this.modifyKeyDataModal.nativeElement);
-        let dataGrid = this.keyDataGridComponent.getGridInstance();
+        hideModal(this.modifyKeyDataModal()?.nativeElement);
+        let dataGrid = this.keyDataGridComponent()?.getGridInstance();
         dataGrid.saveEditData().then( () => {
             let params: IpModifyKeyDataRequestDTO = {
-                "serialNums": this.keyDataList
+                "serialNums": this.keyDataList()
             };
             this.ipInspectService.updateIpKeyData(params).subscribe( result => {  
                 let data = result;
@@ -2412,14 +2471,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     ncWorkFlowHoldStatusPromptOkClicked() {
         let flag = $('#ipCreateModal').is(':visible');
         if (!flag) {
-            this.domain.ncHoldStatusWorkflow = true;
+            this.domain.ncHoldStatusWorkflow.set(true);
         }
         if (!flag && this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect/ipinspectident")) {
             this.domain.dispatchEvent('IP_RECORD_CHANGED');
         }
-        setTimeout(() => {
-            this.findFormLoaded.ncWorkflow = false;
-        }, 0);
     }
 
     startStampClickEvent(element) {
@@ -2454,22 +2510,22 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     showReversalCommentModalAndChangeStatus() {
-        this.documentReversalCommentModel = "";
-        this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T';
+        this.documentReversalCommentModel.set("");
+        this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow().typeCode).ipTypeExt.promptUserForComInpRev === 'T';
         showModal('#ipDocumentReversalMess');
     }
 
     isReversalCommentValid() {
-        return this.documentReversalCommentModel && this.documentReversalCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
+        return this.documentReversalCommentModel() && this.documentReversalCommentModel().replace(/(<([^>]+)>)/ig, '').trim();
     }
 
     documentReversalClickOk() {
-        let reversalComment = this.documentReversalCommentModel;
-        if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T') {
-            if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
+        let reversalComment = this.documentReversalCommentModel();
+        if (this.getIPType(this.domain.ipSelectRow().typeCode).ipTypeExt.promptUserForComInpRev === 'T') {
+            if (this.getIPType(this.domain.ipSelectRow().typeCode).ipTypeExt.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
                 this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(()=>{
-                        this.documentReversalCommentsContainer.instance.focus();
+                        this.documentReversalCommentsContainer()?.instance.focus();
                     });
                 return;
             } else {
@@ -2485,7 +2541,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
     
     documentReversalClickRestore() {
-        this.documentReversalCommentModel = "";
+        this.documentReversalCommentModel.set("");
     }
     
     setEditorConfigDocRev(): void {
@@ -2497,28 +2553,28 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer(), editorConfig);
     }
 
     isEditClosedCommentValid() {
-        return this.documentEditClosedCommentModel && this.documentEditClosedCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
+        return this.documentEditClosedCommentModel() && this.documentEditClosedCommentModel().replace(/(<([^>]+)>)/ig, '').trim();
     }
 
     showEditClosedCommentModal() {
-        this.documentEditClosedCommentModel = "";
+        this.documentEditClosedCommentModel.set("");
         showModal('#ipDocumentEditClosedMess');
     }
 
     documentEditClosedClickOk() {
         if(this.isEditClosedCommentValid()) {
-            this.domain.editClosedComment = this.documentEditClosedCommentModel;
+            this.domain.editClosedComment = this.documentEditClosedCommentModel();
             hideModal('#ipDocumentEditClosedMess');
             this.domain.dispatchEvent('IP_RECORD_SAVE');
         }
     }
 
     documentEditClosedClickRestore() {
-        this.documentEditClosedCommentModel = "";
+        this.documentEditClosedCommentModel.set("");
     }
 
     setEditorConfigDocEdit(): void {
@@ -2530,11 +2586,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
+        setHtmlConfigToComponent(this.documentEditClosedCommentsContainer(), editorConfig);
     }
 
     isSerialNumberExceedsLotQty(existingTrcBySrDataLen: number, newlyAddedDataLen: number) : boolean {
-        if (existingTrcBySrDataLen + newlyAddedDataLen <= +this.newRec.lotQty) {
+        if (existingTrcBySrDataLen + newlyAddedDataLen <= +this.newRec().lotQty) {
             return false;
         } else {
             return true;
@@ -2551,7 +2607,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.navigate([routePath], {"sessionSn": this.domain.sessionSn});
             this.domain.stateToReturn = null;
             this.domain.ipsn = null;
-            this.domain.ipSelectRow = null;
+            this.domain.ipSelectRow.set(null);
             this.domain.sessionSn = null;
         }
     }
@@ -2559,7 +2615,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     navigateToLinkedDocument(row: NonconformanceListDTO) {
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            hideModal(this.historyModal.nativeElement);
+            hideModal(this.historyModal()?.nativeElement);
             setTimeout(() => {
                 this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "isHistoryModalOpen": true });
             }, 0);
@@ -2573,8 +2629,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     traceBySerialCancel(): void {
-        this.traceBySerialGridData = this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : [];
-        this.numberOfSn = this.traceBySerialGridData.length;
+        this.traceBySerialGridData.set(this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : []);
+        this.numberOfSn.set(this.traceBySerialGridData().length);
     }
 
     hidden(): boolean {
@@ -2598,9 +2654,42 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     getStatus() {
         let state = this.stateInfoService.getCurrentState();
         if(!state.includes("ipinspectlist")) {
-          return this.domain.inspectDetails?.ipRec?.inspStatus ?  this.domain.ipStatus.get(this.domain.inspectDetails.ipRec.inspStatus)
-                 : this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus)
-        } 
-        return this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus);
+          return this.domain.inspectDetails()?.ipRec?.inspStatus ?  this.domain.ipStatus.get(this.domain.inspectDetails().ipRec.inspStatus)
+                 : this.domain.ipStatus.get(this.domain.ipSelectRow()?.inspStatus)
+        }
+        return this.domain.ipStatus.get(this.domain.ipSelectRow()?.inspStatus);
+    }
+
+    // Signal update helper methods for ngModel bindings
+    updatePartNumber(value: string) {
+        this.partNumber.set(value);
+    }
+
+    updateNumberOfSn(value: number) {
+        this.numberOfSn.set(value);
+    }
+
+    updateSerialPattern(value: any) {
+        this.serialPattern.set(value);
+    }
+
+    updateStartSerialNum(value: string) {
+        this.startSerialNum.set(value);
+    }
+
+    updateEndSerialNum(value: string) {
+        this.endSerialNum.set(value);
+    }
+
+    updateProcessReportField(field: string, value: any) {
+        this.processReport.update(report => ({...report, [field]: value}));
+    }
+
+    updateDocumentReversalCommentModel(value: string) {
+        this.documentReversalCommentModel.set(value);
+    }
+
+    updateDocumentEditClosedCommentModel(value: string) {
+        this.documentEditClosedCommentModel.set(value);
     }
 }
