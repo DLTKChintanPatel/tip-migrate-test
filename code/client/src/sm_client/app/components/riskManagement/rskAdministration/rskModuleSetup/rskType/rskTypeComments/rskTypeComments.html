@@ -1,10 +1,10 @@
-<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
             <dx-html-editor id='rskTypeCommentsHTMLEditor1' #rskTypeCommentsEditor
-                [(value)]="domain.comments"
-                [readOnly]="domain.isScreenReadOnly">
+                [value]="domain.comments()"
+                (onValueChanged)="commentsChanged($event)"
+                [readOnly]="domain.isScreenReadOnly()">
             </dx-html-editor>
             <tip-attachment-bar #rskTypeCommentsAttachments
                 [lang]="lang()"
