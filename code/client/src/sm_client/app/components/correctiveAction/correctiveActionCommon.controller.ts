@@ -108,7 +108,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     isCustomElementUpdated = signal<boolean>(false);
     customElementData: any;
     goingToStateWithoutSaving: string;
-    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomMemoForm = signal<TipZoomMemoFormComponent>(null);
     zoomElement: TipQaUiElement;
     customDataDivArray: any[];
     popupView: any;
@@ -1090,7 +1090,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm().openZoomMemoForm(element)
     }
 
     getAttachmentSettings(isReadOnly: boolean) {

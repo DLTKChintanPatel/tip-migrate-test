@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, effect, signal, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -157,7 +157,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     this.loginIdFindForm.componentSetter(element);
     }
 
-	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+	private zoomMemoFormSignal = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	loginIdFindFormClickIndex: any;
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -187,6 +187,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.caLineItem.set({});
 		this.thisContext = this;
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
+		effect(() => {
+			const element = this.zoomMemoFormSignal();
+			if (element) {
+				this.zoomMemoForm.set(element);
+			}
+		});
 	}
 
 	ngOnInit(): void {
@@ -1257,7 +1263,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	openZoomMemoFormTaskPlan: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
 		this.setZoomElementReadOnlyState();
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm().openZoomMemoForm(element);
     }
 
 	openPersonApprovalGroupModal(rowIndex: number) {

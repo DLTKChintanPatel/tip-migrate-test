@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, untracked} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, untracked, viewChild, viewChildren} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -81,13 +81,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	caLineItemOrig = signal<CaLineItem>({});
 	updateHeader = signal<boolean>(true);
 
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
-	}
-	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
+	elementComponentList = viewChildren(TipQaUiComponent);
+	adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+	private zoomMemoFormSignal = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+	dataSegmentFindFormSignal = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+	forceLoginIdListGrid = viewChild<GridComponent>('forceLoginIdListGrid');
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caClosureService: CaClosureService, router: Router, private cdr: ChangeDetectorRef) {
         super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -148,9 +146,23 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 		effect(() => {
 			const record = this.currentLetterScope();
-			this.generalView.update(elements => 
+			this.generalView.update(elements =>
 				elements.map(el => el.isCustomElement  ? el : el.id == 'letterHighest' ? {...el, dataSource: record} : el)
 			);
+		});
+
+		effect(() => {
+			const element = this.dataSegmentFindFormSignal();
+			if (element) {
+				this.dataSegmentFindForm.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.zoomMemoFormSignal();
+			if (element) {
+				this.zoomMemoForm.set(element);
+			}
 		});
 	}
 
@@ -234,7 +246,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	ngAfterViewInit(): void {
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
-			this.adminUiDrawer.handleAdminUIPaneOpenClose("CAFollowUpParentId", false);
+			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CAFollowUpParentId", false);
 		}
 		this.populateDateEffectivenessDueVaule();
 		this.activate();
@@ -1464,13 +1476,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     openZoomMemoFormCaClosure: TipQaUiEvent = (e, element) => {
         if (this.caRecord()) {
             this.zoomElement = element;
-			this.zoomMemoForm.openZoomMemoForm(element)
+			this.zoomMemoForm()?.openZoomMemoForm(element)
         }
     }
 
 	forceLoginIdOpen(loginList) {
         this.loginIdContainer = 'loginIdContainer';
-        this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid);
+        this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
         this.loginIdGridData = loginList;
         showModal('#forceLoginIdModal');
     }
@@ -1481,7 +1493,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     }
 
     forceLoginIdModalClickOk() {
-        let dataGrid = this.forceLoginIdListGrid.getGridInstance();
+        let dataGrid = this.forceLoginIdListGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
@@ -1537,7 +1549,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     updateDmWhereUsedList(): void {
 		let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-		let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
+		let clsAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "closureComment");
 		if (clsAttachment) {
 			const clsSettings = clsAttachment.settings();
 			this.closureAttachSettings = {
@@ -1564,7 +1576,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			}
 
 		}
-        let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "effectivenessText");
+        let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "effectivenessText");
 		if (effectivenessAttachment) {
 			const effectSettings = effectivenessAttachment.settings();
 			let prevAttachGrp = effectSettings.attachmentGrp;
