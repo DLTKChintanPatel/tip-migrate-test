@@ -3,25 +3,28 @@
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='caFollowUpButton1' 
+                @if (!shouldHidePopUpDetailsButton()) {
+                <button id='caFollowUpButton1'
                     class="btn btn-primary btn-sm has-feedback" type="button"
-                    name="button" 
-                    (click)="showFlwPopUp()" 
-                    [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" 
-                    [disabled]="shouldDisablePopUpDetailsButton()"
-                    *ngIf="!shouldHidePopUpDetailsButton()">{{lang().POP_UP}}</button>
-                <button id='caFollowUpButton2' 
+                    name="button"
+                    (click)="showFlwPopUp()"
+                    [ngClass]="{'required-field': caData()?.caTypes?.typeFlwPopup != null && caData()?.caTypes?.typeFlwPopup > 0 && caData()?.caTypes?.frcCmpltFlwPop == 'T'}"
+                    [disabled]="shouldDisablePopUpDetailsButton()">{{lang().POP_UP}}</button>
+                }
+                @if (!shouldHideStandardTextButton()) {
+                <button id='caFollowUpButton2'
                     class="btn btn-primary btn-sm"
-                    type="button" name="button" 
-                    (click)="showStandardText()" 
-                    [disabled]="shouldDisableStandardTextButton()" 
-                    *ngIf="!shouldHideStandardTextButton()">{{lang().STANDARD_TEXT}}</button>
-                <button id='caFollowUpButton3' 
-                    class="btn btn-primary btn-sm" 
-                    type="button" name="button" 
-                    (click)="openTaskPlanning()" 
-                    *ngIf="!shouldHideTaskPlanningButton()" 
-                    [disabled]="!hasTaskPlans">{{lang().TASK_PLANNING}}</button>
+                    type="button" name="button"
+                    (click)="showStandardText()"
+                    [disabled]="shouldDisableStandardTextButton()">{{lang().STANDARD_TEXT}}</button>
+                }
+                @if (!shouldHideTaskPlanningButton()) {
+                <button id='caFollowUpButton3'
+                    class="btn btn-primary btn-sm"
+                    type="button" name="button"
+                    (click)="openTaskPlanning()"
+                    [disabled]="!hasTaskPlans()">{{lang().TASK_PLANNING}}</button>
+                }
                 <button id='caFollowUpButton4' 
                     class="btn btn-sm btn-primary" 
                     type="button" name="button" 
@@ -30,91 +33,117 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-admin-ui-drawer
             connectWith="#CAFollowUpParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromCaUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
+        }
 
+        @if (followUpView() && (isFromCaUIConfig || ( followUpView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="followUpView"
-            [options]="sortableOptionsFollowUpView"
-            *ngIf="followUpView && (isFromCaUIConfig || ( followUpView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D7 </span>{{lang().FOLLOW_UP}}</b><br/><br/>
-            <div *ngFor="let element of followUpView"
+            [list]="followUpView()"
+            [options]="sortableOptionsFollowUpView">
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D7 </span>
+            }
+            {{lang().FOLLOW_UP}}</b><br/><br/>
+            @for (element of followUpView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (reinspectionResultView() && (isFromCaUIConfig || ( reinspectionResultView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="reinspectionResultView"
-            [options]="sortableOptionsReinspectionResultView"
-            *ngIf="reinspectionResultView && (isFromCaUIConfig || ( reinspectionResultView.length > 0))">
+            [list]="reinspectionResultView()"
+            [options]="sortableOptionsReinspectionResultView">
             <b>{{lang().REINSPECTION_RESULTS}}</b><br/><br/>
-            <div *ngFor="let element of reinspectionResultView"
+            @for (element of reinspectionResultView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (effectivityView() && (isFromCaUIConfig || ( effectivityView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="effectivityView"
-            [options]="sortableOptionsEffectivityView"
-            *ngIf="effectivityView && (isFromCaUIConfig || ( effectivityView.length > 0))">
+            [list]="effectivityView()"
+            [options]="sortableOptionsEffectivityView">
             <b>{{lang().EFFECTIVITY}}</b><br/><br/>
-            <div *ngFor="let element of effectivityView"
+            @for (element of effectivityView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView() && (isFromCaUIConfig || ( d6PermanentCorrectiveView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="d6PermanentCorrectiveView"
-            [options]="sortableOptionsD6PermanentCorrectiveView"
-            *ngIf="caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView && (isFromCaUIConfig || ( d6PermanentCorrectiveView.length > 0))">
+            [list]="d6PermanentCorrectiveView()"
+            [options]="sortableOptionsD6PermanentCorrectiveView">
             <b>{{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
-            <b><span *ngIf="caType?.typeStyle === 'T'">D6 </span>{{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
-            <div *ngFor="let element of d6PermanentCorrectiveView"
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D6 </span>
+            }
+            {{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
+            @for (element of d6PermanentCorrectiveView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (popupView() && popupView().length > 0) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="popupView"
-            [options]="sortableOptionsPopupView"
-            *ngIf="popupView && popupView.length > 0">
-            <div *ngFor="let element of popupView"
+            [list]="popupView()"
+            [options]="sortableOptionsPopupView">
+            @for (element of popupView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
-        <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 
@@ -145,8 +174,8 @@
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
                             <button id='caFollowUpButton8' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" 
-                                [disabled]="!standardTextGridData?.length" (click)="appendStandardText()">{{lang().OK }}</button>
+                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                                [disabled]="!standardTextGridData()?.length" (click)="appendStandardText()">{{lang().OK }}</button>
                         </div>
                     </div>
                 </div>
@@ -159,7 +188,7 @@
                                 [gridContainer]="standardTextGridContainer"
                                 [gridConfig]="standardTextGridConfig"
                                 [lang]="lang()"
-                                [results]="standardTextGridData"
+                                [results]="standardTextGridData()"
                             ></tip-grid>
                             </div>
                         </div>
@@ -259,5 +288,9 @@
 </div>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-ca6m-popup [lang]="lang()" (onOkClicked)="tipPopupOkClicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (ca6mPopUpFindForm.componentLoaded) {
+<tip-ca6m-popup [lang]="lang()" (onOkClicked)="tipPopupOkClicked()"></tip-ca6m-popup>
+}

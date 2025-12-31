@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, viewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -36,7 +36,7 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	stateParams: any;
-	caRecord: ExtendedCaRecord;
+	//caRecord: ExtendedCaRecord;
 	caRecordRec: ExtendedCaRecord;
 	caActionHistoryGridContainer: string;
 	caActionHistoryGenericName: string;
@@ -53,7 +53,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	userAcceptedClientWarnings: boolean = false;
 	savedDataWarningMsgs: any[];
 
-	@ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
+	genericHistoryComponent = viewChild<GenericHistory>(GenericHistory);
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caActionHistoryService: CaActionHistoryService, router: Router) {
         super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -68,9 +68,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.caData = this.domain.getCaData();
+		this.caData.set(this.domain.getCaData());
 		this.caPwadmin = this.domain.getCaPwadmin();
-		this.caRecordRec = this.caData ? this.caData.caResults : {};
+		this.caRecordRec = this.caData ? this.caData().caResults : {};
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
@@ -117,15 +117,15 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	applyMenuItemAccess() {
-		this.domain.userHasEditAccess = false;
+		this.domain.userHasEditAccess.set(false);
 		if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
-			this.domain.userHasEditAccess = true;
+			this.domain.userHasEditAccess.set(true);
 		}
 	}
 
 	activate() {
-		this.caData = this.domain.getCaData();
-		this.caRecordRec = this.caData ? this.caData.caResults : {};
+		this.caData.set(this.domain.getCaData());
+		this.caRecordRec = this.caData ? this.caData().caResults : {};
 		if (isObjectNullOrEmpty(this.lang())) {
 			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
@@ -137,9 +137,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	loadData(): void {
-		if (this.domain.caData?.caResults) {
+		if (this.domain.caData()?.caResults) {
 			let params = {
-				"casn": this.domain.caData.caResults.casn,
+				"casn": this.domain.caData().caResults.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caActionHistoryService.getActionHistoryList(params).subscribe(data => {
@@ -230,15 +230,15 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			}
 		};
 
-		gridConfig.stateStoring = this.genericHistoryComponent.gridHelper.initGridStateStoring();
-		gridConfig.toolbar = this.genericHistoryComponent.gridHelper.getToolBarConfig(gridConfig.columns);
+		gridConfig.stateStoring = this.genericHistoryComponent().gridHelper.initGridStateStoring();
+		gridConfig.toolbar = this.genericHistoryComponent().gridHelper.getToolBarConfig(gridConfig.columns);
 		return gridConfig;
 	}
 
 	setSelectedRow(record: CaAging): void {
 		this.selectedActionHistory = record;
 		this.setCanEditActionHistory();
-		this.genericHistoryComponent.loadHistoryData(this.selectedActionHistory);
+		this.genericHistoryComponent().loadHistoryData(this.selectedActionHistory);
 	}
 
 	setLatestActionHistoryRecord(actionHistoryList: CaAging[]): void {
@@ -257,7 +257,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.canEditActionHistory = (this.domain.userHasEditAccess
 			&& this.selectedActionHistory
 			&& this.latestActionHistoryRecord
-			&& this.domain.caData?.caResults?.caStatus != 'CLS'
+			&& this.domain.caData()?.caResults?.caStatus != 'CLS'
 			&& this.latestActionHistoryRecord.afterResp == this.userData.loginId
 			&& this.latestActionHistoryRecord.caAgingPk == this.selectedActionHistory.caAgingPk);
 	}
@@ -266,13 +266,13 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		let params = {
 			"caAging": this.selectedActionHistory,
 			"businessUnit": this.userData.businessUnit,
-			"actionHistoryComments": this.genericHistoryComponent.getComments(),
+			"actionHistoryComments": this.genericHistoryComponent().getComments(),
 		};
 		this.caActionHistoryService.updateActionHistory(params).subscribe(data => {
 			if (data?.message) {
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
-				this.genericHistoryComponent.updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
+				this.genericHistoryComponent().updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
 				this.domain.setIsCaUpdating(false);
 				this.latestActionHistoryRecord = lodash.cloneDeep(data.caAging);
 				this.selectedActionHistory.agingMtsn = data?.caAging?.agingMtsn;
@@ -293,8 +293,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				// this.saveData();
 				if ((!transitionInfo.goingToState.includes("/app/correctiveaction")
 					|| transitionInfo.goingToState.includes("/app/correctiveaction/calist"))
-					&& this.domain.caData?.caResults?.casn) {
-					super.unlockCa(this.domain.caData.caResults.casn);
+					&& this.domain.caData()?.caResults?.casn) {
+					super.unlockCa(this.domain.caData()?.caResults?.casn);
 					this.domain.setCaReturnState(null);
 				}
 				break;
@@ -303,8 +303,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				break;
 			case "tip:logout":
 				super.cleanup();
-				if (this.domain.caData?.caResults?.casn) {
-					super.unlockCa(this.domain.caData.caResults.casn, true);
+				if (this.domain.caData()?.caResults?.casn) {
+					super.unlockCa(this.domain.caData().caResults.casn, true);
 				}
 				break;
 		}

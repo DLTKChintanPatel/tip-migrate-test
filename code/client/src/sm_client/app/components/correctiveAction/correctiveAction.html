@@ -19,16 +19,16 @@
         </div>
         <div class="hidden-xs" style="display: inline-block;" title="{{lang().CA_NUMBER}}">{{lang().CA_NUMBER}} :
             &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{canumber}}">{{domain.headerInfo.canumber}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{canumber}}">{{domain.headerInfo().canumber}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" title="{{lang().STATUS}}">{{lang().STATUS}} : &nbsp;
         </div>
-        <div class="blue-text" style="max-width: 4em; display: inline-block;" title="{{lang()[caStatus]}}">{{domain.headerInfo.caStatus}}
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" title="{{lang()[caStatus]}}">{{domain.headerInfo().caStatus}}
         </div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" title="{{lang().ASSIGNED_TO}}">{{lang().ASSIGNED_TO}} :
             &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{caWhoResp}}">{{domain.headerInfo.caWhoResp}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{caWhoResp}}">{{domain.headerInfo().caWhoResp}}</div>
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
         </div>
@@ -45,20 +45,21 @@
 
 
         <div class="pull-right">
-            <button id='correctiveActionButton2' class="btn btn-primary" [disabled]="isEditingRecord()" title="{{domain.recordLockStatusMessage}}"
-                 [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i
+            <button id='correctiveActionButton2' class="btn btn-primary" [disabled]="isEditingRecord()" title="{{domain.recordLockStatusMessage()}}"
+                 [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()"><i
                     class="fa fa-lock fa-lg"></i></button>
-            <button id='correctiveActionButton3' class="btn" title="{{lang().RECORD_IS_NOT_LOCKED}}" 
-                [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+            <button id='correctiveActionButton3' class="btn" title="{{lang().RECORD_IS_NOT_LOCKED}}"
+                [hidden]="domain.lockedSn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>
 
-            <tip-nav-bar 
-                *ngIf = "!hidden()"
+            @if (!hidden()) {
+            <tip-nav-bar
                 [lang]= "lang()"
                 [currentGridState] = "domain.gridStateInfo"
                 [allowPrevious] = "!isEditingRecord()"
                 [allowNext] = "!isEditingRecord()"
                 (onNavigation) = "navigationClicked($event)"
             ></tip-nav-bar>
+            }
 
             <button id='correctiveActionButton8' class="btn" title="New" [disabled]="!canCreateCorrectiveAction()"
                  (click)="createCorrectiveAction()"><i
@@ -81,40 +82,47 @@
     </h4>
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            @if (domain.allowPreviousModule) {
             <button id='correctiveActionButton14' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToModule()"
-                *ngIf="domain.allowPreviousModule" [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{lang().DONE}}</button>
+                [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{lang().DONE}}</button>
+            }
+            @if (domain.userHasEditAccess()) {
             <button id='correctiveActionButton15' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignCaPrompt()"
-                [disabled]="!canReassign() || !domain.relatedCaTypeAllowsEdit"
-                *ngIf="domain.userHasEditAccess">{{lang().REASSIGN}}</button>
+                [disabled]="!canReassign() || !domain.relatedCaTypeAllowsEdit()">{{lang().REASSIGN}}</button>
+            }
+            @if (domain.userHasEditAccess()) {
             <button id='correctiveActionButton16' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}"
-                [disabled]="!allowReverse() || !domain.relatedCaTypeAllowsEdit" (click)="reverseCa()"
-                *ngIf="domain.userHasEditAccess">{{lang().REVERSE}}</button>
+                [disabled]="!allowReverse() || !domain.relatedCaTypeAllowsEdit()" (click)="reverseCa()">{{lang().REVERSE}}</button>
+            }
             <button id='correctiveActionButton17' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}"
-                [disabled]="!domain.headerInfo?.caSubscriptionCasn || caStatus == 'VD'"
+                [disabled]="!domain.headerInfo()?.caSubscriptionCasn || caStatus == 'VD'"
                 (click)="showCaSubscription()">{{lang().SUBSCRIPTION}}</button>
+            @if (domain.userHasEditAccess()) {
             <button id='correctiveActionButton18' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()"
-                [disabled]="!isProcessEnabled() || !isRelatedCATypeAllowsToProcess()"
-                *ngIf="domain.userHasEditAccess">{{lang().PROCESS}}</button>
+                [disabled]="!isProcessEnabled() || !isRelatedCATypeAllowsToProcess()">{{lang().PROCESS}}</button>
+            }
+            @if (domain.getCaReturnState()) {
             <button id='correctiveActionButton19' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToParent()"
-                *ngIf="domain.getCaReturnState()" [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{lang().DONE}}</button>
+                [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{lang().DONE}}</button>
+            }
         </div>
     </div>
 
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{lang().SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.casn}}</span></p>
-            <p>{{lang().REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span></p>
-            <p>{{lang().REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo.caRev}}</span></p>
-            <p>{{lang().STATUS}}: <span class="blue-text">{{domain.headerInfo.caStatus}}</span></p>
-            <p>{{lang().REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><i
+            <p>{{lang().SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo().casn}}</span></p>
+            <p>{{lang().REVISION}}: <span class="blue-text">{{domain.headerInfo().revision}}</span></p>
+            <p>{{lang().REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo().caRev}}</span></p>
+            <p>{{lang().STATUS}}: <span class="blue-text">{{domain.headerInfo().caStatus}}</span></p>
+            <p>{{lang().REVISED_BY}}: <span class="blue-text">{{domain.headerInfo().whoModified}}</span><i
                     class="glyphicon glyphicon-info-sign" (click)="drilldownRevisedBy()"></i></p>
-            <p>{{lang().DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified}}</span></p>
-            <p>{{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.caWhoResp}}</span><i
+            <p>{{lang().DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo().dateModified}}</span></p>
+            <p>{{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo().caWhoResp}}</span><i
                     class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
-            <p>{{lang().SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo.caSupplier}}</span></p>
-            <p>{{lang().SITE_CODE}}: <span class="blue-text">{{domain.headerInfo.siteCode}}</span></p>
-            <p>{{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span></p>
-            <p>{{lang().GENERATED_FROM}}: <span class="blue-text">{{domain.headerInfo.modLinkFrom}}</span></p>
+            <p>{{lang().SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo().caSupplier}}</span></p>
+            <p>{{lang().SITE_CODE}}: <span class="blue-text">{{domain.headerInfo().siteCode}}</span></p>
+            <p>{{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo().businessUnit}}</span></p>
+            <p>{{lang().GENERATED_FROM}}: <span class="blue-text">{{domain.headerInfo().modLinkFrom}}</span></p>
         </div>
     </div>
     <div class="Header-drawable-wrapper">
@@ -132,41 +140,46 @@
                     {{lang().IDENTIFICATION}}
                 </a>
             </li>
-            <li id="caDiscrepancy" role="presentation" routerLinkActive="active" style="max-width:11em"
-                *ngIf="getMenuAccessMatch('CAtsDiscrepancy336') != 'N'">
+            @if (getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
+            <li id="caDiscrepancy" role="presentation" routerLinkActive="active" style="max-width:11em">
                 <a id="tab_2" title="{{lang().DISCREPANCY}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/correctiveaction/cadiscrepancy']" aria-controls="tab_disposition" role="tab">
                     {{lang().DISCREPANCY}}
                 </a>
             </li>
-            <li id="caCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em"
-                *ngIf="getMenuAccessMatch('CAtsCauseCorrect336') != 'N'">
+            }
+            @if (getMenuAccessMatch('CAtsCauseCorrect336') != 'N') {
+            <li id="caCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em">
                 <a id="tab_3" title="{{lang().CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/correctiveaction/cacausecorrectiveaction']" aria-controls="tab_disposition" role="tab">
                     {{lang().CAUSE_CORRECTIVE_ACTION}}
                 </a>
             </li>
-            <li id="caApprovals" role="presentation" routerLinkActive="active" style="max-width:19em"
-                *ngIf="getMenuAccessMatch('CAtsApprovals336') != 'N'">
+            }
+            @if (getMenuAccessMatch('CAtsApprovals336') != 'N') {
+            <li id="caApprovals" role="presentation" routerLinkActive="active" style="max-width:19em">
                 <a id="tab_4" title="{{lang().CA_APPROVALS}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/correctiveaction/caapprovals']" aria-controls="tab_disposition" role="tab">
                     {{lang().CA_APPROVALS}}
                 </a>
             </li>
-            <li id="caFollowUp" role="presentation" routerLinkActive="active" style="max-width:12em"
-                *ngIf="getMenuAccessMatch('CAtsFollowup336') != 'N'">
+            }
+            @if (getMenuAccessMatch('CAtsFollowup336') != 'N') {
+            <li id="caFollowUp" role="presentation" routerLinkActive="active" style="max-width:12em">
                 <a id="tab_5" title="{{lang().FOLLOW_UP}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/correctiveaction/cafollowup']" aria-controls="tab_disposition" role="tab">
                     {{lang().FOLLOW_UP}}
                 </a>
             </li>
-            <li id="caClosure" role="presentation" routerLinkActive="active" style="max-width:8em"
-                *ngIf="getMenuAccessMatch('CAtsClosure336') != 'N'">
+            }
+            @if (getMenuAccessMatch('CAtsClosure336') != 'N') {
+            <li id="caClosure" role="presentation" routerLinkActive="active" style="max-width:8em">
                 <a id="tab_6" title="{{lang().CLOSURE}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/correctiveaction/caclosure']" aria-controls="tab_disposition" role="tab">
                     {{lang().CLOSURE}}
                 </a>
             </li>
+            }
             <li id="caActionHistory" role="presentation" routerLinkActive="active" style="max-width:14em">
                 <a id="tab_6" title="{{lang().ACTION_HISTORY}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/correctiveaction/caactionhistory']" aria-controls="tab_disposition" role="tab">
@@ -191,7 +204,7 @@
                                     <tip-grid #caTypeGrid [gridContainer]="caTypeListGridContainer"
                                         [stateGenericName]="caTypeListConfigGenericName"
                                         [gridConfig]="caTypeListGridConfig" [gridHelper]="caTypeListGridHelper"
-                                        [lang]="lang()" [results]="caTypeListGridData"></tip-grid>
+                                        [lang]="lang()" [results]="caTypeListGridData()"></tip-grid>
 
                                 </div>
                             </div>
@@ -237,7 +250,7 @@
                 <div class="row"[hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
-                    <dx-html-editor id='correctiveActionHTMLEditor1' #documentReversalCommentsContainer [(value)]="documentReversalCommentModel"></dx-html-editor>
+                    <dx-html-editor id='correctiveActionHTMLEditor1' #documentReversalCommentsContainer [value]="documentReversalCommentModel()" (valueChange)="documentReversalCommentModel.set($event)"></dx-html-editor>
                 </div>
             </div>
             <div class="modal-footer">
@@ -261,7 +274,7 @@
                         <label for="caSubscriptionCasn" title="{{lang().CASN}}">{{lang().CASN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="caSubscriptionCasn" class="form-control input-sm" [(ngModel)]="domain.headerInfo.caSubscriptionCasn" readonly name="caSubscriptionCasn" name="caSubscriptionCasn" autocomplete="off"/>
+                        <input type="text" id="caSubscriptionCasn" class="form-control input-sm" [(ngModel)]="domain.headerInfo().caSubscriptionCasn" readonly name="caSubscriptionCasn" name="caSubscriptionCasn" autocomplete="off"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
@@ -278,7 +291,7 @@
                 </div>
                 <div class="row">
                 <tip-grid #caSubscriptionGrid [gridContainer]="caSubscriptionGridContainer" [gridConfig]="caSubscriptionGridConfig"
-                    [results]="caSubscriptionGridData" [stateGenericName]="caSubscriptionGridGenericName" [gridHelper]="caSubscriptionListGridHelper"
+                    [results]="caSubscriptionGridData()" [stateGenericName]="caSubscriptionGridGenericName" [gridHelper]="caSubscriptionListGridHelper"
                     [templates]="[
                             {templateName: 'loginViewTemplate', template: loginViewTemplate},
                             {templateName: 'loginEditTemplate', template: loginEditTemplate},
@@ -299,7 +312,9 @@
 <ng-template #loginViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="domain.getCaPwadmin() && domain.getCaPwadmin().allowSubscribeAllLogin == 'T'" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+        @if (domain.getCaPwadmin() && domain.getCaPwadmin().allowSubscribeAllLogin == 'T') {
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -321,7 +336,7 @@
                 <div class="modal-title text-right">    
                     <button id='correctiveActionButton36' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                     <button id='correctiveActionButton37' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button id='correctiveActionButton38' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='correctiveActionButton38' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport().useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -332,7 +347,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
+                                        <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="selectedCurCa"
                                             (focus)="helpModalListener(lang().PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
                                         {{lang().PRINT_CURRENT_RECORD}}
                                     </label>
@@ -341,7 +356,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
+                                        <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="selectedCa"
                                             (focus)="helpModalListener(lang().PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
                                         {{lang().PRINT_SELECTED_CORRECTIVE_ACTIONS}}
                                     </label>
@@ -350,7 +365,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
+                                        <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="allCaInCq"
                                             (focus)="helpModalListener(lang().PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
                                         {{lang().PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}
                                     </label>
@@ -359,7 +374,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
+                                        <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [ngModel]="processReport().reportOption"  value="listOfAllCa"
                                             (focus)="helpModalListener(lang().PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
                                         {{lang().PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}
                                     </label>
@@ -374,10 +389,12 @@
                                     <label>{{lang().REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-7">
-                                <select id='correctiveActionDropdown1' [disabled]="reportTypeDisable || processReport.reportOption == 'listOfAllCa'" class="form-control" [(ngModel)]="processReport.reportTypeObj" ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
+                                <select id='correctiveActionDropdown1' [disabled]="reportTypeDisable() || processReport().reportOption == 'listOfAllCa'" class="form-control" [ngModel]="processReport().reportTypeObj"  ng-options="x as (x.caRptType + ' - '+ x.businessUnit) for x in reportTypeList"
                                     (change)="caProcessReportTypeChanged()"
                                     (focus)="helpModalListener(lang().REPORT_SETUP_TYPE, 'Report_Setup_Type', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" >
-                                    <option *ngFor="let type of reportTypeList" [ngValue]="type"> {{type.caRptType + ' - ' + type.businessUnit}} </option>
+                                    @for (type of reportTypeList(); track type) {
+                                    <option [ngValue]="type"> {{type.caRptType + ' - ' + type.businessUnit}} </option>
+                                    }
                                 </select>
                                 </div>
                             </div>
@@ -385,7 +402,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input id='correctiveAction5'  type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                        <input id='correctiveAction5'  type="checkbox" [ngModel]="processReport().includePopUpInformation" />
                                     </div>
                                 </div>
                             </div>
@@ -393,7 +410,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input id='correctiveAction6' [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        <input id='correctiveAction6' [disabled]="printRelAttachDisable()" type="checkbox" [ngModel]="processReport().printRelatedAttachments" 
                                         (focus)="helpModalListener(lang().PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
                                     </div>
                                 </div>
@@ -402,7 +419,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input id='correctiveAction7' [disabled]="useSupEmailDisable()" type="checkbox" [(ngModel)]="processReport.useEmail"
+                                        <input id='correctiveAction7' [disabled]="useSupEmailDisable()" type="checkbox" [ngModel]="processReport().useEmail" 
                                         (focus)="helpModalListener(lang().USE_SUPPLIER_EMAIL_DESTINATION, 'Show_SQL_Query', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:6')" />
                                     </div>
                                 </div>
@@ -411,7 +428,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input id='correctiveAction8' type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        <input id='correctiveAction8' type="checkbox" [ngModel]="processReport().headerImage" 
                                         (focus)="helpModalListener(lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
                                     </div>
                                 </div>
@@ -424,11 +441,16 @@
     </div>
 </div>
 
-<tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="lang()"></tip-info-drill-down>
+@if (loginFindForm.componentLoaded) {
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (domain.infoDrillDown.componentLoaded) {
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 <tip-download-file [lang]="lang()"></tip-download-file>
 <tip-email-report [lang]="lang()"></tip-email-report>
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
+@if (reassignFindForm.componentLoaded) {
+<tip-reassignee-find-form [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -436,6 +458,11 @@
     [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
+}
 
-<tip-5why-popup [lang]="lang()" [modalTitle]="fiveWhyPopUpTitle" (onOkClicked)="tipPopupOkClicked()" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
-<tip-popup [lang]="lang()" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="tipPopupOkClicked($event)"></tip-popup>
+@if (domain.popup5WhyComponent.componentLoaded) {
+<tip-5why-popup [lang]="lang()" [modalTitle]="fiveWhyPopUpTitle" (onOkClicked)="tipPopupOkClicked()" [moduleType]="moduleName"></tip-5why-popup>
+}
+@if (domain.tipPopupComponent.componentLoaded) {
+<tip-popup [lang]="lang()" [moduleType]="moduleName" (onOkClicked)="tipPopupOkClicked($event)"></tip-popup>
+}
