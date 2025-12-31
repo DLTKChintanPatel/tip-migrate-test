@@ -2643,6 +2643,16 @@ public class InspectionService {
                     inspectionCriteriaDTO.getBusinessUnit();
             if (criteriaMap.containsKey(sb)) {
                 inspectionCriteriaDTO.setCritType("M");
+                // Keep the existing one if it has display order and the new one doesn't
+                InspectionCriteriaDTO existing = criteriaMap.get(sb);
+                Long existingOrder = existing.getCritCodeOrder();
+                Long newOrder = inspectionCriteriaDTO.getCritCodeOrder();
+
+                // Prefer criteria with non-zero display order
+                if (existingOrder != null && existingOrder > 0 && (newOrder == null || newOrder == 0)) {
+                    // Keep existing (has display order), skip new one
+                    continue;
+                }
             }
             criteriaMap.put(sb, inspectionCriteriaDTO );
         }
