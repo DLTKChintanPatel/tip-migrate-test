@@ -64,7 +64,7 @@
             [list]="generalView()"
             [options]="sortableOptionsGeneralView">
             <b>{{lang().GENERAL}}</b><br/><br/>
-            @for (element of generalView(); track element) {
+            @for (element of generalView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -86,7 +86,7 @@
             <span>D0 </span>
             }
             {{lang().EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
-            @for (element of responseActionView(); track element) {
+            @for (element of responseActionView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -107,7 +107,7 @@
             <span>D3 </span>
             }
             {{lang().CONTAINMENT_ACTION}}</b><br/><br/>
-            @for (element of containmentActionView(); track element) {
+            @for (element of containmentActionView(); track element.id) {
             <div
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
@@ -124,7 +124,7 @@
             [list]="riskAssessmentView()"
             [options]="sortableOptionsRiskAssessmentView">
             <b>{{lang().RISK_ASSESSMENT}}</b><br/><br/>
-            @for (element of riskAssessmentView(); track element) {
+            @for (element of riskAssessmentView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -141,7 +141,7 @@
         className="row tipitem margin-betn-divs"
         [(list)]="popupView"
         [options]="sortableOptionsPopupView">
-        @for (element of popupView; track element) {
+        @for (element of popupView; track element.id) {
         <div
             class="tip-ui-sortable-item {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >

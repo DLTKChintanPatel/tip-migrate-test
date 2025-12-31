@@ -61,7 +61,7 @@
             className="row tipitem margin-betn-divs"
             [list]="generalView()"
             [options]="sortableOptionsGeneralView">
-            @for (element of generalView(); track element) {
+            @for (element of generalView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -78,7 +78,7 @@
             className="row tipitem margin-betn-divs"
             [list]="subTierSupplierView()"
             [options]="sortableOptionsSubTierSupplierView">
-            @for (element of subTierSupplierView(); track element) {
+            @for (element of subTierSupplierView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -95,7 +95,7 @@
             className="row tipitem margin-betn-divs"
             [list]="causeDescriptionView()"
             [options]="sortableOptionsCauseDescriptionView">
-            @for (element of causeDescriptionView(); track element) {
+            @for (element of causeDescriptionView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -112,7 +112,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="correctiveActionDescView"
             [options]="sortableOptionsCorrectiveActionDescView">
-        @for (element of correctiveActionDescView(); track element) {
+        @for (element of correctiveActionDescView(); track element.id) {
         <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -129,7 +129,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="preventiveActionDescView"
             [options]="sortableOptionsPreventiveActionDescView">
-        @for (element of preventiveActionDescView(); track element) {
+        @for (element of preventiveActionDescView(); track element.id) {
         <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -146,7 +146,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="firstPassYieldView"
             [options]="sortableOptionsFirstPassYieldView">
-        @for (element of firstPassYieldView(); track element) {
+        @for (element of firstPassYieldView(); track element.id) {
         <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -168,7 +168,7 @@
             <span>D3 </span>
             }
             {{lang().CONTAINMENT_ACTION}}</b><br/><br/>
-            @for (element of containmentActionView(); track element) {
+            @for (element of containmentActionView(); track element.id) {
             <div
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
@@ -190,7 +190,7 @@
             <span>D4 </span>
             }
             {{lang().ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
-            @for (element of rootCauseView(); track element) {
+            @for (element of rootCauseView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -212,7 +212,7 @@
             <span>{{lang().HUMAN_FACTOR}}</span>
             }
             </b><br/><br/>
-            @for (element of humanFactorView(); track element) {
+            @for (element of humanFactorView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -234,7 +234,7 @@
             <span>D5 </span>
             }
             {{lang().CORRECTIVE_ACTION}}</b><br/><br/>
-            @for (element of permanentView(); track element) {
+            @for (element of permanentView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
@@ -251,7 +251,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="popupView"
             [options]="sortableOptionsPopupView">
-        @for (element of popupView; track element) {
+        @for (element of popupView; track element.id) {
         <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">

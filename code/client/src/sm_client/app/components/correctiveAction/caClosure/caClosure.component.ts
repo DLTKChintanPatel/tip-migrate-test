@@ -139,8 +139,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 		effect(() => {
 			const record = this.caRecord();
+
+			// Update dataSource with reference equality check to prevent unnecessary object recreation
 			this.d7EffectivenessView.update(elements =>
-				elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
 			);
 		});
 

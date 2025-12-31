@@ -158,48 +158,106 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         effect(() => {
             const record = this.caLineItem();
             console.log('Effect triggered - caLineItem changed:', record);
+
+            // Update dataSource with reference equality check to prevent unnecessary object recreation
             this.subTierSupplierView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.generalView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : el.id == 'letterHighest' ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    if (el.id === 'letterHighest') return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.causeDescriptionView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.correctiveActionDescView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.preventiveActionDescView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.firstPassYieldView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.adminDrawerView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.containmentActionView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.rootCauseView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.humanFactorView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.permanentView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             // Sync caLineItem changes back to caData.calineCaCo array

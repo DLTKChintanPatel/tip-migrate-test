@@ -134,28 +134,60 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
          // ✨ Effect: Update dataSource for non-custom elements when caRecord changes - SIGNAL FRIENDLY
         effect(() => {
             const record = this.caRecord();
+
+            // Update dataSource with reference equality check to prevent unnecessary object recreation
             this.followUpView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.reinspectionResultView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.effectivityView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.popupView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.d6PermanentCorrectiveView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
 
             this.adminDrawerView.update(elements =>
-                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                elements.map(el => {
+                    if (el.isCustomElement) return el;
+                    // Only create new object if dataSource actually changed
+                    if (el.dataSource === record) return el;
+                    return {...el, dataSource: record};
+                })
             );
         });
 
