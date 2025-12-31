@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +24,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         TipAttributeDirectivesModule,
         TipTrimSpaceModule,
         PartNumberFindFormComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
@@ -35,15 +36,20 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
 
     constructor(itemMasterSnControlService: ItemMasterSnControlService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("itemMasterSnControl", itemMasterDomain, tipSharedService, router);
         this.itemMasterSnControlService = itemMasterSnControlService;
         this.domain = itemMasterDomain;
+
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            const partNumberForm = this.partNumberFindFormRef();
+            if (partNumberForm) {
+                this.partNumberFindForm.componentSetter(partNumberForm);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -75,7 +81,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         this.manageScreenAccess();
         setTimeout(function () {
             self.dataLoading = false;

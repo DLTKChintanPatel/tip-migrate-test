@@ -463,8 +463,18 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     updateDmWhereUsedList(): void {
-        this.inspectorRemarks.settings.prevAttachGrp = this.inspectorRemarks.settings.attachmentGrp;
-        this.inspectorRemarks.settings.attachmentGrp = this.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarks]);
+        const settings = this.inspectorRemarks.settings();
+        this.inspectorsRemarksSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.inspectorsRemarksSettings],
+            this.inspectorRemarks.attachmentService,
+            this.inspectorRemarks.lang()
+        );
     }
 }

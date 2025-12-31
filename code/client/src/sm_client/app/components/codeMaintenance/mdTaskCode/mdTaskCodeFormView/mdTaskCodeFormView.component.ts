@@ -344,12 +344,22 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     }
 
     updateDmWhereUsedList(): void {
-        this.taskAttachmentsComponent.settings.prevAttachGrp = this.taskAttachmentsComponent.settings.attachmentGrp;
-        this.taskAttachmentsComponent.settings.attachmentGrp = this.record.attachGrpTaskPlan;
-        this.taskAttachmentsComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.record.taskCode, "Task Instructions", null);
-        this.taskAttachmentsComponent.settings.whereUsedModule = this.record.appliesToAPQ === "T" ? MODULE_NAME.APQ : 
-                                                                 this.record.appliesToCM === "T" ? MODULE_NAME.CM : MODULE_NAME.DM;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskAttachmentsComponent]);
+        const currentSettings = this.taskAttachmentsComponent.settings();
+        this.tasksAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.record.attachGrpTaskPlan,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.record.taskCode, "Task Instructions", null),
+            whereUsedModule: this.record.appliesToAPQ === "T" ? MODULE_NAME.APQ :
+                             this.record.appliesToCM === "T" ? MODULE_NAME.CM : MODULE_NAME.DM
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.tasksAttachSettings],
+            this.taskAttachmentsComponent.attachmentService,
+            this.taskAttachmentsComponent.lang()
+        );
     }
 }

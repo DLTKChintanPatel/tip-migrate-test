@@ -1,7 +1,6 @@
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
-'use strict';
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,15 +13,16 @@ import { RskTypeRelationsService } from "./rskTypeRelations.svc";
     selector: 'rsk-type-relations',
     templateUrl: './rskTypeRelations.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ],
 })
 export class RskTypeRelationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    constructor(public rskTypeRelationsService: RskTypeRelationsService, RskTypeDomain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTypeRelations", RskTypeDomain, RskTypeService, tipSharedService, router);
+    constructor(readonly rskTypeRelationsService: RskTypeRelationsService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelations", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

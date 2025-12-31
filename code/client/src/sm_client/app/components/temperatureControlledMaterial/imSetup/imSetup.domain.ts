@@ -42,6 +42,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
     isRevisionNew: boolean;
     latestRevisionSn?: number;
     activeSelectedRevision?: number;
+    attachmentSettings: TipAttachmentSettings;
 
     constructor() {
         super();

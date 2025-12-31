@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { DmReleasedDocumentService } from './dmReleasedDocument.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -26,34 +26,35 @@ import { Router } from '@angular/router';
     templateUrl: './dmReleasedDocument.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
-    FormsModule,
-    CommonModule,
-    TipNodeViewComponent,
-    TipDownloadFileComponent
-  ]
+        TipTreeListComponent,
+        FormsModule,
+        CommonModule,
+        TipNodeViewComponent,
+        TipDownloadFileComponent
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     chartWidth: string = "col-md-12";
     stateName: string;
     treeViewListGridContainer: string = "treeViewListGridContainer";
-    showChartView: string = "true";
+    showChartView = signal<string>("true");
     treeView: boolean = true;
-    releasedRow: DocumentFamilyTreeView = {};
-    dmTreeGridList: DocumentFamilyTreeView[];
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    dmNodeViewList: DocumentFamilyNodeView[] = [];
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
+    releasedRow = signal<DocumentFamilyTreeView>({});
+    dmTreeGridList = signal<DocumentFamilyTreeView[]>([]);
+    treeListOptions = signal<TipTreeListConfig<DocumentFamilyTreeView>>(null);
+    dmNodeViewList = signal<DocumentFamilyNodeView[]>([]);
+    treeListComponent = viewChild<TipTreeListComponent>(TipTreeListComponent);
+    tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+    tipNodeViewComponent = viewChild<TipNodeViewComponent>(TipNodeViewComponent);
     angularDataService: AngularDataService;
-    isDmNodeViewDataUpdated: boolean = true;
-    currentNodeViewRecIndex: number = 0;
-    parentDmDocRevList: string[] = [];
-    nodeViewPage: string = "";
+    isDmNodeViewDataUpdated = signal<boolean>(true);
+    currentNodeViewRecIndex = signal<number>(0);
+    parentDmDocRevList = signal<string[]>([]);
+    nodeViewPage = signal<string>("");
 
-    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService, protected router: Router) {
+    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService, router: Router) {
         super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = dmProcessDomain;
         this.notificationService = notificationService;
@@ -65,7 +66,17 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.sName = this.stateName;
         this.disObsoleteBtn(true);
-        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+        this.showChartView.set("true");
+        this.releasedRow.set({});
+        this.dmTreeGridList.set([]);
+        this.dmNodeViewList.set([]);
+        this.isDmNodeViewDataUpdated.set(true);
+        this.currentNodeViewRecIndex.set(0);
+        this.parentDmDocRevList.set([""]);
+        this.nodeViewPage.set("");
+
+        const dmData = this.domain.dmData();
+        this.checkRecordLockStatus(dmData.dmRecord.dmsn).then( data => {
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -76,7 +87,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                         this.showWarningMessage(warningMessage);
                     }
                 } else {
-                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                    this.subscribeRecordLockUpdate(dmData.dmRecord);
                 }
             }
         });
@@ -85,8 +96,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
-        this.parentDmDocRevList = [""];
-        
     }
 
     ngOnDestroy(): void {
@@ -98,9 +107,10 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     viewDocFamily(): void {
+        const dmData = this.domain.dmData();
         let params: DocumentFamilyViewRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
+            "dmsn":         dmData.dmRecord.dmsn
         };
 
         this.dmReleasedDocumentService.getDMFamilyViewerListAll(params)
@@ -108,8 +118,8 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.dmTreeGridList = data.documentFamilyTreeView;
-                    this.treeListOptions = this.getTreeListGridConfig();
+                    this.dmTreeGridList.set(data.documentFamilyTreeView);
+                    this.treeListOptions.set(this.getTreeListGridConfig());
                 }
             });
     }
@@ -129,7 +139,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         gridConfig['onRowClick'] = (e) => {
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.releasedRow = e.data;
+                this.releasedRow.set(e.data);
             }
         };
         gridConfig['onCellClick'] = (e) =>{
@@ -150,7 +160,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     viewChanged(): void {
         let params: DocumentFamilyViewRequestDTO = {
             "businessUnit":         this.userData.businessUnit,
-            "dmsn":                 this.releasedRow.dmsn,
+            "dmsn":                 this.releasedRow().dmsn,
             "fromRelDocScreen":   true
         };
         this.dmReleasedDocumentService.getDMFamilyViewerList(params)
@@ -158,13 +168,13 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.dmNodeViewList = data.documentFamilyNodeViewList;
-                    this.treeListOptions = this.getTreeListGridConfig();
-                    this.isDmNodeViewDataUpdated = false;
-                    this.parentDmDocRevList = data.parentDmDocRevList;
-                    if(this.dmNodeViewList.length > 0) {
-                        this.currentNodeViewRecIndex = 0;
-                        this.updateNodeViewData(this.currentNodeViewRecIndex);
+                    this.dmNodeViewList.set(data.documentFamilyNodeViewList);
+                    this.treeListOptions.set(this.getTreeListGridConfig());
+                    this.isDmNodeViewDataUpdated.set(false);
+                    this.parentDmDocRevList.set(data.parentDmDocRevList);
+                    if(this.dmNodeViewList().length > 0) {
+                        this.currentNodeViewRecIndex.set(0);
+                        this.updateNodeViewData(this.currentNodeViewRecIndex());
                     }
                 }
             });
@@ -201,49 +211,52 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "dmsn":  data.dmsn,
             "businessUnit": data.businessUnit
         }
-        let promise1 = this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
+        let promise1 = this.tipDownloadFileComponent().downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         Promise.all( [ promise1 ] ).then( () => {
             this.angularDataService.getDmNotificationList(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 }else{
-                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
-                } 
+                    this.domain.dmData.update(dmData => {
+                        dmData.dmNotoficationsList = data.dmNotifications;
+                        return dmData;
+                    });
+                }
             });
         });
-        
+
     }
 
     updateNodeViewData(index: number): void {
-        this.nodeViewPage = this.lang().REVISION_OF.replace('%1%', this.currentNodeViewRecIndex + 1).replace('%2%', this.dmNodeViewList.length);
-        this.tipNodeViewComponent.updateChart(this.dmNodeViewList[this.currentNodeViewRecIndex] as TipChartNode);
+        this.nodeViewPage.set(this.lang().REVISION_OF.replace('%1%', this.currentNodeViewRecIndex() + 1).replace('%2%', this.dmNodeViewList().length));
+        this.tipNodeViewComponent().updateChart(this.dmNodeViewList()[this.currentNodeViewRecIndex()] as TipChartNode);
     }
 
     allowPrev(): boolean {
-        return this.dmNodeViewList && this.dmNodeViewList.length > 0 && this.currentNodeViewRecIndex > 0;
+        return this.dmNodeViewList() && this.dmNodeViewList().length > 0 && this.currentNodeViewRecIndex() > 0;
     }
 
     allowNext(): boolean {
-        return this.dmNodeViewList && this.dmNodeViewList.length > 0 && this.currentNodeViewRecIndex < (this.dmNodeViewList.length -1);
+        return this.dmNodeViewList() && this.dmNodeViewList().length > 0 && this.currentNodeViewRecIndex() < (this.dmNodeViewList().length -1);
     }
 
     prevRecord(): void {
-        this.currentNodeViewRecIndex--;
-        this.updateNodeViewData(this.currentNodeViewRecIndex);
+        this.currentNodeViewRecIndex.update(i => i - 1);
+        this.updateNodeViewData(this.currentNodeViewRecIndex());
     }
 
     nextRecord(): void {
-        this.currentNodeViewRecIndex++;
-        this.updateNodeViewData(this.currentNodeViewRecIndex);
+        this.currentNodeViewRecIndex.update(i => i + 1);
+        this.updateNodeViewData(this.currentNodeViewRecIndex());
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
+                    const dmData = this.domain.dmData();
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable() && dmData.dmRecord && dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.lang().WARN_ON_NAVIGATION;
@@ -251,7 +264,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.saveDataDisable = true;
+                                        this.domain.saveDataDisable.set(true);
                                         this.domain.resetDmData();
                                         this.navigate([this.goingToStateWithoutSaving]);
                                     }
@@ -261,7 +274,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                     }
                 }
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }

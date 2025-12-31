@@ -1,7 +1,7 @@
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { DomainInterface } from "../../../interfaces/domain.interface";
@@ -39,6 +39,7 @@ export class AmTypeDomain extends EventQueueService<AmTypeDomainEventType, any> 
     previouslySelectedRecordIndex: number;
     firstLoad: boolean;
     memoText: string;
+    attachmentSettings: TipAttachmentSettings;
 
     constructor () {
         super();

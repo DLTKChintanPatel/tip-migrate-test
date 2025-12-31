@@ -5760,65 +5760,112 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         if (this.ncLineItem.wcaCommentsEdited) {
             dmAttachmentBarComponents = [this.causeAttachment, this.caAttachment];
-            this.causeAttachment.settings.prevAttachGrp = this.prevCauseAttachGrp;
-            this.caAttachment.settings.prevAttachGrp = this.prevCaAttachGrp;
-            this.causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
-            this.caAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
+            const causeSettings = this.causeAttachment.settings();
+            const caSettings = this.caAttachment.settings();
+
+            this.causeAttachmentSettings = {
+                ...causeSettings,
+                prevAttachGrp: this.prevCauseAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn)
+            };
+            this.caAttachmentSettings = {
+                ...caSettings,
+                prevAttachGrp: this.prevCaAttachGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
+            };
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
-            discrepancyAttachment.settings.prevAttachGrp = discrepancyAttachment.settings.attachmentGrp;
-            discrepancyAttachment.settings.dmWhereUsedDTOList = [];
+            const discSettings = discrepancyAttachment.settings();
+            this.discrepancyAttachSettings = {
+                ...discSettings,
+                prevAttachGrp: discSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
         }
         let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
         if (investigationAttachment) {
             dmAttachmentBarComponents.push(investigationAttachment);
-            investigationAttachment.settings.prevAttachGrp = investigationAttachment.settings.attachmentGrp;
-            investigationAttachment.settings.dmWhereUsedDTOList = [];
+            const investSettings = investigationAttachment.settings();
+            this.investigationAttachSettings = {
+                ...investSettings,
+                prevAttachGrp: investSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
         }
         for (let savedLine of this.ncData.nclines) {
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     discrepancyAttachment.settings.moduleType,
-                    businessUnit:   discrepancyAttachment.settings.businessUnit,
+                    moduleType:     this.discrepancyAttachSettings.moduleType,
+                    businessUnit:   this.discrepancyAttachSettings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Nonconformance Description"};
-                discrepancyAttachment.settings.dmWhereUsedDTOList.push({
+                this.discrepancyAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
                     ...tempObjForDmWhereDTO});
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     investigationAttachment.settings.moduleType,
-                    businessUnit:   investigationAttachment.settings.businessUnit,
+                    moduleType:     this.investigationAttachSettings.moduleType,
+                    businessUnit:   this.investigationAttachSettings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Discrepancy Investigation"};
-                investigationAttachment.settings.dmWhereUsedDTOList.push({
+                this.investigationAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
                     ...tempObjForDmWhereDTO});
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        // Build settings array
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
+        if (this.ncLineItem.wcaCommentsEdited) {
+            dmAttachmentSettings.push(this.causeAttachmentSettings, this.caAttachmentSettings);
+        }
+        if (discrepancyAttachment) {
+            dmAttachmentSettings.push(this.discrepancyAttachSettings);
+        }
+        if (investigationAttachment) {
+            dmAttachmentSettings.push(this.investigationAttachSettings);
+        }
+
+        // Use new method with settings directly (avoids timing issues)
+        if (dmAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                dmAttachmentBarComponents[0].attachmentService,
+                dmAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {
-        this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList = [];
+        const taskPlanSettings = this.ncTaskTemplateCodeAttach.settings();
+        this.ncTaskTemplateCodeAttachSettings = {
+            ...taskPlanSettings,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of ncTaskPlanGridData) {
-            this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList.push({
+            this.ncTaskTemplateCodeAttachSettings.dmWhereUsedDTOList.push({
                 prevAttachGrp: 0,
                 attachmentGrp: savedRow.attachGrpTaskPlan,
-                moduleType:    this.ncTaskTemplateCodeAttach.settings.moduleType,
-                businessUnit:  this.ncTaskTemplateCodeAttach.settings.businessUnit});
+                moduleType:    taskPlanSettings.moduleType,
+                businessUnit:  taskPlanSettings.businessUnit});
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskTemplateCodeAttach]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.ncTaskTemplateCodeAttachSettings],
+            this.ncTaskTemplateCodeAttach.attachmentService,
+            this.ncTaskTemplateCodeAttach.lang()
+        );
     }
 
     getNcDescText() {

@@ -629,11 +629,21 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-        this.updateCommentAttachment.settings.attachmentGrp = this.apqRecord.attachGrpAppr;
-        this.updateCommentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
-            null, "Approval Comments", this.apqRecord.apqsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
+        const currentSettings = this.updateCommentAttachment.settings();
+        this.updateCommentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: this.previousAttachmentGrp,
+            attachmentGrp: this.apqRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
+                null, "Approval Comments", this.apqRecord.apqsn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updateCommentsAttachSettings],
+            this.updateCommentAttachment.attachmentService,
+            this.updateCommentAttachment.lang()
+        );
     }
 
     canAddApprovalGroup(): boolean {

@@ -224,11 +224,21 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.dmTemplateAttachmentBar.settings.prevAttachGrp = this.domain.dmTemplateAttachmentBar.settings.attachmentGrp;
-        this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        this.domain.dmTemplateAttachmentBar.settings.whereUsedModule = "GT";
-        this.domain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.modifiedCritRecord.critCode,
-            null, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.dmTemplateAttachmentBar]);
+        const currentSettings = this.domain.dmTemplateAttachmentBar.settings();
+        this.domain.dmTemplateAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.domain.modifiedCritRecord.attachmentGrpTemplate,
+            whereUsedModule: "GT",
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.modifiedCritRecord.critCode,
+                null, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.domain.dmTemplateAttachmentSettings],
+            this.domain.dmTemplateAttachmentBar.attachmentService,
+            this.domain.dmTemplateAttachmentBar.lang()
+        );
     }
 }

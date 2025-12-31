@@ -1,228 +1,146 @@
-'use strict';
-
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskVoidQueryService } from './rskVoidQuery.service';
 import {RskVoidDomain} from '../rskVoid.domain';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RskVoidDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDataRequestDTO.model';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
+
 @Component({
 	selector: 'rsk-void-query',
 	templateUrl: './rskVoidQuery.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipQaUiComponent, 
+        TipQaUiSignalComponent,
         PartNumberFindFormComponent,
         GenericCodeMaintenanceQueryComponent,
         TipTrimSpaceModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    rskVoidQueryService: RskVoidQueryService;
-    angularDataService: AngularDataService;
-    domain: RskVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    readonly queryComponent = viewChild<GenericCodeMaintenanceQueryComponent>(GenericCodeMaintenanceQueryComponent);
+    readonly partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    readonly queryData = signal<RskVoidDataRequestDTO>({});
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
-    query: any;
-    criticalView: TipQaUiElement[];
-    lookUpUIElementById: any;
+    // Computed signal that rebuilds when lang() changes
+    readonly statusList = computed<BasicDropdownElement[]>(() => [
+        { id: "NEW", name: this.getVariMessage('NEW') },
+        { id: "WP", name: this.getVariMessage('WP') },
+        { id: "WA", name: this.getVariMessage('WA') },
+        { id: "WCL", name: this.getVariMessage('WCL') },
+        { id: "CLS", name: this.getVariMessage('CLS') }
+    ]);
 
-    constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskVoidQuery", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
-        
-        this.rskVoidQueryService = rskVoidQueryService;
-        this.angularDataService = angularDataService;
-        this.domain = rskVoidDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
+    readonly criticalView = computed<TipQaUiElement[]>(() => {
+        const queryData = this.queryData();
+        const statusList = this.statusList();
+
+        return this.rskVoidQueryService.getQueryFields(queryData, statusList, {
+            allOpenEvent: this.allOpenRSKStatus.bind(this),
+            clearEvent: this.clearRSKStatus.bind(this),
+            insertPartNumber: this.insertPartNumber.bind(this)
+        });
+    });
+
+    constructor(
+        readonly rskVoidQueryService: RskVoidQueryService,
+        readonly domain: RskVoidDomain,
+        angularDataService: AngularDataService,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskVoidQuery", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.query = this.newQuery();
-        this.query.rskStatus = this.query.statusList.map(item => item.id);
-        this.initializeUi();
+        this.clearQuery();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    initializeUi() {
-        this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView ];
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-    }
-
-    newQuery() {
-        let obj :any = {};
-        obj.statusList = this.buildStatusList();
-        return obj;
-    }
-
-    buildStatusList() {
-        let list = [
-            { "id": "NEW", "name": this.getVariMessage('NEW') },
-            { "id": "WA", "name": this.getVariMessage('WA') },
-            { "id": "WP", "name": this.getVariMessage('WP') },
-            { "id": "WCL", "name": this.getVariMessage('WCL') },
-            { "id": "CLS", "name": this.getVariMessage('CLS') }
-        ];
-        return list;
-    }
-
-    defaultUiFields() {
-        this.criticalView = [
-            {
-                "id":             "rskNumber",
-                "elementType":    "input",
-                "displayLabelID": "RSK_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource": this.query,
-                "bindValue":      "rskNumber",
-                "maxlength":      10,
-                "helpdoc_key":    "RSK_Number"
-            },
-            {
-                "id":                "rskStatus",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "RSK_STATUS",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":    this.query,
-                "dropdownselection": "statusList",
-                "bindValue":         "rskStatus",
-                "allOpenEvent":  this.allOpenRSKStatus.bind(this),
-                "maxlength":         3,
-                "clearEvent":    this.clearRSKStatus.bind(this)
-            },
-            {
-                "id":             "rskPo",
-                "elementType":    "input",
-                "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "rskPo",
-                "helpdoc_key":    "PO_NUMBER"
-            },
-            {
-                "id":             "rskLn",
-                "elementType":    "number",
-                "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "rskLn",
-                "helpdoc_key":    "PO_LINE_NUMBER"
-            },
-            {
-                "id":               "partNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "showLabel":        true,
-                "dataSource":   this.query,
-                "bindValue":        "partNumber",
-                "ngClickEvent": this.insertPartNumber.bind(this),
-                "maxlength":        50
-            }
-        ];
+    clearQuery() {
+        const statusList = this.statusList();
+        this.queryData.set({
+            rskStatus: statusList.map(item => item.id)
+        });
     }
 
     insertPartNumber() {
-        this.partNumberFindFormComponent.showFindForm();
+        const partNumberFindForm = this.partNumberFindFormComponent();
+        if (partNumberFindForm) {
+            partNumberFindForm.showFindForm();
+        }
     }
 
-    clickPartNumberOkFunction(selectedRow) {
-        this.query.partNumber = selectedRow[0].partNumber;
+    clickPartNumberOkFunction(selectedRows: PartNumberFindFormEvent) {
+        this.updateQueryField('partNumber', selectedRows[0].partNumber);
+    }
+
+    allOpenRSKStatus(): void {
+        const statusList = this.statusList();
+        const rskStatus = statusList.map(item => item.id);
+        const index = rskStatus.indexOf('CLS');
+        rskStatus.splice(index, 1);
+        this.updateQueryField('rskStatus', rskStatus);
+    }
+
+    clearRSKStatus(): void {
+        this.updateQueryField('rskStatus', []);
+    }
+
+    updateQueryField<K extends keyof RskVoidDataRequestDTO>(field: K, value: RskVoidDataRequestDTO[K]): void {
+        this.queryData.update(query => ({...query, [field]: value}));
     }
 
     runQuery() {
-        let params = Object.assign({}, this.query, { "statusList": undefined });
-        if (this.query.rskStatus.length <= 0) {
-            let warningMessage = this.lang().MUST_SELECT_STATUS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        const query = this.queryData();
+        if (!query.rskStatus?.length) {
+            this.showMessageBox('MUST_SELECT_STATUS', this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
-        var self = this;
+        const params: RskVoidDataRequestDTO = { 
+            ...query,
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap
+        };
+
         this.rskVoidQueryService.runQuery(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.originalGridData = data.list;
-                if ( data.list.length > 0 ) {
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
+                this.domain.setOriginalGridData(data.list);
+                if (data.list.length > 0) {
+                    this.domain.setCurrentRecordIndex(0);
+                    this.domain.setCurrentSelectedRecord(data.list[0]);
                 } else {
-                    self.domain.currentRecordIndex = -1;
-                    self.domain.currentSelectedRecord = null;
+                    this.domain.setCurrentRecordIndex(-1);
+                    this.domain.setCurrentSelectedRecord(null);
                 }
-                self.navigateToPage("rskvoidlist", null, false);
+                this.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
     }
 
-    navigateToPage(pageName, params, reloadPage) {
-        let pagePath = `/app/rskvoid/${pageName}`;
-        if (reloadPage) {
-            this.navigateWithReload(pagePath, params);
-        } else {
-            this.navigate([pagePath], params);
+    navToTab(tabName: string): void {
+        let tab = this.domain.getTabInfoList().find((tab) => tab.name == tabName);
+        if (tab) {
+            this.navigate([tab.url]);
         }
     }
-
-    clearQuery() {
-        this.query = this.newQuery();
-        this.query.rskStatus = this.query.statusList.map(item => item.id);
-        this.initializeUi();
-    }
-
-    allOpenRSKStatus(element) {
-        this.query.rskStatus = this.query.statusList.map(item => item.id);
-        let index = this.query.rskStatus.indexOf('CLS');
-        this.query.rskStatus.splice(index, 1);
-    }
-
-    clearRSKStatus(element) {
-        this.query.rskStatus = [];
-    }
-
 }

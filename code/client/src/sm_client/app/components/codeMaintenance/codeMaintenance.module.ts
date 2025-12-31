@@ -44,7 +44,6 @@ import { DetectionControlModule } from "./detectionControl/detectionControl.modu
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
-import { PreventionControlModule } from "./preventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
 import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
@@ -175,10 +174,8 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         DetectionControlModule,
         FailureModeModule,
         ChangeClassificationModule,
-        PreventionControlModule,
         EnvironmentModule,
         StockRoomLocationModule,
-        PreventionControlModule,
         ChangePriorityModule,
         EventLocationModule,
         ManufacturerSiteModule,

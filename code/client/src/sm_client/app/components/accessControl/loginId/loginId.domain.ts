@@ -66,6 +66,7 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
     associationDataModified: boolean;
     personnelIdLocked: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentSettings: TipAttachmentSettings[];
     addOrDeleteProgramCodeAccessList: GProgramCode[];
     currentSelectedProgramCodeAccessRecordIndex: number;
     isScreenReadOnly: boolean;
@@ -160,6 +161,7 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.associationDataModified = false;
         this.personnelIdLocked = true;
         this.allAttachmentBarComponents = [];
+        this.allAttachmentSettings = [];
         this.addOrDeleteProgramCodeAccessList = [];
         this.currentSelectedProgramCodeAccessRecordIndex = -1;
     }
