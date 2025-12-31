@@ -97,7 +97,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	responseActionView = signal<TipQaUiElement[]>([]);
 	containmentActionView = signal<TipQaUiElement[]>([]);
 	riskAssessmentView = signal<TipQaUiElement[]>([]);
-	popupView: TipQaUiElement[] = [];
+	popupView = signal<TipQaUiElement[]>([]);
 	sortableOptionsGeneralView: TipUiSortableOptions;
 	sortableOptionsResponseActionView: TipUiSortableOptions;
 	sortableOptionsContainmentActionView: TipUiSortableOptions;
@@ -327,7 +327,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.sortableOptionsResponseActionView = this.getSortableOptionsProperties(this.responseActionView(), this.updatecaType.bind(this));
 		this.sortableOptionsContainmentActionView = this.getSortableOptionsProperties(this.containmentActionView(), this.updatecaType.bind(this));
 		this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties(this.riskAssessmentView(), this.updatecaType.bind(this));
-		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updatecaType.bind(this));
+		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView(), this.updatecaType.bind(this));
 
 		this.sortableOptionsResponseActionView = {
 			"disabled": true
@@ -522,7 +522,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					if (uiLayoutObj) {
 						// TODO: Fix hlog usage - $log.info("Loading custom layout from server");
 						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
-						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView]);
+						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()]);
 						if (uiLayoutObj.generalView) {
 							this.generalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements));
 						}
@@ -539,7 +539,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.popupView) {
-							this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+							this.popupView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView(), allSavedElements, allDefaultElements));
 						}
 					}
 				} else {
@@ -550,9 +550,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				}
 
 				this.applyMenuItemAccess();
-				this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
-				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
-				let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
+				this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
+				let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
@@ -600,7 +600,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					uiLayoutUtils.disableValidationIcons(this.responseActionView());
 					uiLayoutUtils.disableValidationIcons(this.containmentActionView());
 					uiLayoutUtils.disableValidationIcons(this.riskAssessmentView());
-					uiLayoutUtils.disableValidationIcons(this.popupView);
+					uiLayoutUtils.disableValidationIcons(this.popupView());
 				}
 				if (this.caRecord() && this.caRecord().casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -640,9 +640,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.eraAttachSettings.attachmentGrp = this.caLineItem().eraAttachmentGrp;
 		this.containmentAttachSettings.attachmentGrp = this.caLineItem().containAttachmentGrp;
 		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem().riskAttachmentGrp;
-		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 		// this.updateUiElementDataSource();
-		this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
+		this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		setTimeout(() => {
 			this.loadMemoTextForLetter(this.caLineItem());
@@ -658,8 +658,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.formatDate();
 		this.populateCodes();
         this.getAllAttachments();
-		this.assingViewDataSources( this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView );
-		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView);
+		this.assingViewDataSources( this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView() );
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 		// this.updateUiElementDataSource();
 		// this.loadMemoTextForLetter( this.caLineItem() );
 	}
@@ -697,7 +697,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	updateUiElementDataSource(): void {
-		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -707,13 +707,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.responseActionView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		this.containmentActionView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		this.riskAssessmentView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-		this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.popupView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		return attachmentSettingsArray.filter(settings => settings);
 	}
 
 	defaultUiFields(caTypeObj?: CaTypeHist) {
 		this.adminDrawerView.set([]);
-		this.popupView = [];
+		this.popupView.set([]);
 		this.generalView.set([
 			{
 				"id": "caLetter",
@@ -1353,9 +1353,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.riskAssessmentView.update(view => view.filter((el) => {
 					return el.id != element;
 				}));
-				this.popupView = this.popupView.filter((el) => {
+				this.popupView.set(this.popupView().filter((el) => {
 					return el.id != element;
-				});
+				}));
 				this.adminDrawerView.update(view => [...view, elmentToMove]);
 				this.lookUpUIElementById().set(elmentToMove.id, elmentToMove);
 			}
@@ -1418,13 +1418,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup(): void {
-		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
-		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updatecaType.bind(this));
 	}
 
@@ -1477,7 +1477,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		//         });
 		//     }
 		// });
-		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView];
+		let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
@@ -1662,7 +1662,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             this.riskAssessmentView().forEach(element =>  {
                 this.addWarningMessageToList(this.isCustomElementValidReturn(element, this.caDiscrepancyData.calineD[i].caLetter));
             });
-            this.popupView.forEach(element =>  {
+            this.popupView().forEach(element =>  {
                 this.addWarningMessageToList(this.isCustomElementValidReturn(element, this.caDiscrepancyData.calineD[i].caLetter));
             });
             if (!this.validData()) {
@@ -1779,7 +1779,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView(), true);
 		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView(), true);
 		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView(), true);
 
 		let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -3025,12 +3025,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
      */
     private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
         const allViews = [
-            this.generalView,
-            this.responseActionView,
-            this.containmentActionView,
-            this.riskAssessmentView,
-            this.adminDrawerView,
-            this.popupView
+            this.generalView(),
+            this.responseActionView(),
+            this.containmentActionView(),
+            this.riskAssessmentView(),
+            this.adminDrawerView(),
+            this.popupView()
         ];
 
         // Search across all view arrays to find the element
