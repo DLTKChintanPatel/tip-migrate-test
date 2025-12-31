@@ -10,7 +10,6 @@ import { CaVoidModule } from "./caVoid/caVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
-import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
 import { ChAdministrationModule } from "./complaintHandling/chAdministration/chAdministration.module";
 import { CmVoidModule } from "./codeMaintenance/cmVoid/cmVoid.module";
@@ -141,7 +140,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     FmeVoidModule,
     FmeEscalationModule,
     ApqEscalationModule,
-    CaEscalationModule,
     ContractToLocationRelationModule,
     CmVoidModule,
     GtEscalationModule,
