@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
     machineCodeService: MachineCodeService;
