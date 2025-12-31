@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
     <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryDataClicked()">
@@ -13,7 +12,7 @@
                 <select id='caEscalationQueryDropdown1' multiple class="form-control" [ngModel]="domain.queryData.caType"
                 (ngModelChange)="onQueryDataChange('caType', $event)"
                 (focus)="helpModalListener(lang().CA_TYPE, 'CA_Type', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:0')" >
-                    <option *ngFor="let item of domain.caTypeList" [value]="item.type">{{ getfullDescription(item) }}</option>
+                    <option *ngFor="let item of domain.caTypeList()" [value]="item.type">{{ getfullDescription(item) }}</option>
                 </select>
             </div>
         </div>
@@ -51,7 +50,7 @@
         <div class="row">
             <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
                 <label for="multipleSelect">{{lang().STATUS_SELECTED}}</label><br/>
-                <button id='caEscalationQueryButton1' type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.allOpenStatusSelected ? this.lang().CLEAR : this.lang().ALL_OPEN}}</button><br/>
+                <button id='caEscalationQueryButton1' type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.allOpenStatusSelected() ? this.lang().CLEAR : this.lang().ALL_OPEN}}</button><br/>
                 <select multiple name="multipleSelect" id="multipleSelect" [ngModel]="domain.queryData.selectedStatus"
                 (ngModelChange)="onQueryDataChange('selectedStatus', $event)"
                 (focus)="helpModalListener(lang().STATUS_SELECTED, 'Status_Selection', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:3')">
