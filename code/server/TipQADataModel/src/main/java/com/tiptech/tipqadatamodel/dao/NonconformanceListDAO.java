@@ -1065,8 +1065,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("  NONCONFORM.CHECKED_STATUS, \n"); //57
         // Use NC_TYPE_HIST join for PHYSICAL_ACCOUNTABILITY instead of scalar subquery
         sql.append("  NC_TYPE_HIST.PHYSICAL_ACCOUNTABILITY, \n"); //58
-        // Use materialized view for DELAY_MIN (pre-aggregated from 4M NC_AGING rows)
-        sql.append("  COALESCE(MV_NC_AGING_SUMMARY.TOTAL_DELAY_MIN, 0) AS DELAY_MIN, \n");
+        // Use LEFT JOIN aggregate for DELAY_MIN instead of scalar subquery
+        sql.append("  COALESCE(NC_AGING_AGG.DELAY_MIN, 0) AS DELAY_MIN, \n");
         sql.append("  NC_TYPE_HIST.TYPE_SR_RATE, \n"); //60
         sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
         sql.append("NONCONFORM.NC_PN_COST, \n");
@@ -1158,10 +1158,13 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
         sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
         sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
-        // Use materialized view for NC_AGING aggregation (pre-aggregated from 4M rows)
-        sql.append("LEFT JOIN MV_NC_AGING_SUMMARY " + lockString + " ON \n");
-        sql.append("        MV_NC_AGING_SUMMARY.NCSN = NONCONFORM.NCSN \n");
-        sql.append("        AND MV_NC_AGING_SUMMARY.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        // Add LEFT JOIN for NC_AGING aggregation - filter by BUSINESS_UNIT to reduce from 4M to subset
+        sql.append("LEFT JOIN (SELECT NCSN, BUSINESS_UNIT, SUM(DELAY_MIN) AS DELAY_MIN \n");
+        sql.append("           FROM NC_AGING " + lockString + " \n");
+        sql.append("           WHERE BUSINESS_UNIT IN (:buList) \n");
+        sql.append("           GROUP BY NCSN, BUSINESS_UNIT) NC_AGING_AGG \n");
+        sql.append("        ON NC_AGING_AGG.NCSN = NONCONFORM.NCSN \n");
+        sql.append("        AND NC_AGING_AGG.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
             sql.append("LEFT JOIN NCLINE_D " + lockString + " ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         }
