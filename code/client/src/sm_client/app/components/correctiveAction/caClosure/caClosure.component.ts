@@ -1615,9 +1615,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	 */
 	private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
 		const allViews = [
-			this.generalView,
-			this.d7EffectivenessView,
-			this.teamRecognitionView
+			this.generalView(),
+			this.d7EffectivenessView(),
+			this.teamRecognitionView()
 		];
 
 		// Search across all view arrays to find the element

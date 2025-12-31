@@ -1911,10 +1911,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
      */
     private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
         const allViews = [
-            this.followUpView,
-            this.reinspectionResultView,
-            this.effectivityView,
-            this.d6PermanentCorrectiveView
+            this.followUpView(),
+            this.reinspectionResultView(),
+            this.effectivityView(),
+            this.d6PermanentCorrectiveView()
         ];
 
         // Search across all view arrays to find the element

@@ -97,7 +97,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	rootCauseView = signal<TipQaUiElement[]>([]);
 	humanFactorView = signal<TipQaUiElement[]>([]);
 	permanentView = signal<TipQaUiElement[]>([]);
-	popupView: TipQaUiElement[] = [];
+    popupView = signal<TipQaUiElement[]>([]);
+	//popupView: TipQaUiElement[] = [];
 	sortableOptionsGeneralView: TipUiSortableOptions;
 	sortableOptionsSubTierSupplierView: TipUiSortableOptions;
 	sortableOptionsCauseDescriptionView: TipUiSortableOptions;
@@ -455,7 +456,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.sortableOptionsHumanFactorView = this.getSortableOptionsProperties(this.humanFactorView(), this.updateCaType.bind(this));
 		this.sortableOptionsFirstPassYieldView = this.getSortableOptionsProperties(this.firstPassYieldView(), this.updateCaType.bind(this));
 		this.sortableOptionsPermanentView = this.getSortableOptionsProperties(this.permanentView(), this.updateCaType.bind(this));
-		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateCaType.bind(this));
+		this.sortableOptionsPopupView = this.getSortableOptionsProperties((this.popupView()), this.updateCaType.bind(this));
 
 		/*this.sortableOptionsSubTierSupplierView = {
 			"disabled": true
@@ -572,7 +573,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					if (uiLayoutObj) {
 						// TODO: Fix hlog usage - $log.info("Loading custom layout from server");
 						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.containmentActionView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.firstPassYieldView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
-						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView]);
+						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView()]);
 						if (uiLayoutObj.adminDrawerView) {
 							this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
 						}
@@ -604,7 +605,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							this.permanentView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.permanentView, this.permanentView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.popupView) {
-							this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+							this.popupView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView(), allSavedElements, allDefaultElements));
 						}
                         if (uiLayoutObj.containmentActionView) {
 							this.containmentActionView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.containmentActionView, this.containmentActionView(), allSavedElements, allDefaultElements));
@@ -618,9 +619,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				}
 
 				this.applyMenuItemAccess();
-				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView);
-                this.assingViewDataSources(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView);
-                let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView];
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView());
+                this.assingViewDataSources(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView());
+                let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
@@ -672,7 +673,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					uiLayoutUtils.disableValidationIcons(this.rootCauseView());
 					uiLayoutUtils.disableValidationIcons(this.humanFactorView());
 					uiLayoutUtils.disableValidationIcons(this.permanentView());
-					uiLayoutUtils.disableValidationIcons(this.popupView);
+					uiLayoutUtils.disableValidationIcons(this.popupView());
 					uiLayoutUtils.disableValidationIcons(this.containmentActionView());
 				}
 				if (this.caRecord() && this.caRecord().casn > 0) {
@@ -714,10 +715,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (this.caLineItem().detailTaskPlanReq == 'T') {
             this.activateTaskPlanning();
         }
-        // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView );
+        // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView() );
         // this.updateUiElementDataSource();
         this.assingViewDataSources(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(),
-            this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView);
+            this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView());
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
@@ -737,7 +738,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
 	updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView, this.containmentActionView()];
+        let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView(), this.containmentActionView()];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -749,13 +750,13 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup(): void {
-		let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView, this.containmentActionView()];
+		let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView(), this.containmentActionView()];
 		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
-		let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView, this.containmentActionView()];
+		let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView(), this.containmentActionView()];
 		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
@@ -879,9 +880,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				this.permanentView.update(view => view.filter(function (el) {
 					return el.id != element;
 				}));
-				this.popupView = this.popupView.filter(function (el) {
+				this.popupView.set(this.popupView().filter(function (el) {
 					return el.id != element;
-				});
+				}));
 				this.containmentActionView.update(view => view.filter((el) => {
 					return el.id != element;
 				}));
@@ -912,7 +913,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.adminDrawerView.set([
 
         ]);
-        this.popupView = [];
+        this.popupView.set([]);
         this.generalView.set([
             {
                 "id":                      "caLetter",
@@ -1705,7 +1706,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.humanFactorView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.firstPassYieldView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.permanentView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.popupView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		this.containmentActionView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
@@ -1727,7 +1728,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		let humanFactorView = uiLayoutUtils.getViewWithoutDataSources(this.humanFactorView(), true);
 		let firstPassYieldView = uiLayoutUtils.getViewWithoutDataSources(this.firstPassYieldView(), true);
 		let permanentView = uiLayoutUtils.getViewWithoutDataSources(this.permanentView(), true);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView(), true);
 		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView(), true);
 
 		let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "firstPassYieldView": firstPassYieldView, "permanentView": permanentView, "popupView": popupView, "containmentActionView": containmentActionView };
@@ -1929,7 +1930,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.permanentView().forEach((element) => {
                 self.isCustomElementValid(element, self.caData().calineCaCo[i].caLetter);
             });
-            this.popupView.forEach((element) => {
+            this.popupView().forEach((element) => {
                 self.isCustomElementValid(element, self.caData().calineCaCo[i].caLetter);
             });
             this.containmentActionView().forEach(element =>  {
@@ -2081,7 +2082,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		//         });
 		//     }
 		// });
-		let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView, this.containmentActionView()];
+		let combinedArrayOfAllSection = [this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView(), this.containmentActionView()];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
@@ -3066,17 +3067,17 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
      */
     private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
         const allViews = [
-            this.generalView,
-            this.subTierSupplierView,
-            this.causeDescriptionView,
-            this.correctiveActionDescView,
-            this.preventiveActionDescView,
-            this.containmentActionView,
-            this.firstPassYieldView,
-            this.rootCauseView,
-            this.humanFactorView,
-            this.permanentView,
-            this.popupView
+            this.generalView(),
+            this.subTierSupplierView(),
+            this.causeDescriptionView(),
+            this.correctiveActionDescView(),
+            this.preventiveActionDescView(),
+            this.containmentActionView(),
+            this.firstPassYieldView(),
+            this.rootCauseView(),
+            this.humanFactorView(),
+            this.permanentView(),
+            this.popupView()
         ];
 
         // Search across all view arrays to find the element
