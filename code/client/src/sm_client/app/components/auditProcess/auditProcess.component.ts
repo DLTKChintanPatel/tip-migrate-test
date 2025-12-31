@@ -1,6 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuditProcessCommonController } from "./auditProcessCommon.controller";
@@ -66,10 +66,10 @@ type ProcessReportOption = {
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;
-    amTypeListGridConfig: TipGridConfig<AmType>;
-    amTypeListGridData: AmType[];
-    processReport: ProcessReportOption;
-    isSubscribed: boolean = false;
+
+    amTypeListGridConfig = signal<TipGridConfig<AmType> | null>(null);
+    amTypeListGridData = signal<AmType[]>([]);
+    processReport = signal<ProcessReportOption>({});
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -95,28 +95,28 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.amTypeListGridContainer = 'amTypeListGridContainer';
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
-        this.processReport = {
+
+        this.processReport.set({
             useEmail: false,
             headerImage: true,
             reportOption: "selectedAm",
             printRelatedAttachments: false,
             businessUnit: this.userData.businessUnit
-        };
-        
+        });
 
-        this.domain.isAuditReadOnly = true;
-        this.domain.hasEdit = false;
+        this.domain.isAuditReadOnly.set(true);
+        this.domain.hasEdit.set(false);
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
-                this.domain.isAuditReadOnly = false;
-                this.domain.hasEdit = true;
+                this.domain.isAuditReadOnly.set(false);
+                this.domain.hasEdit.set(true);
             }
         }
 
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
-            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
+            this.domain.userHasViewAccessAmType.set(this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false);
         } else {
-            this.domain.userHasViewAccessAmType = true;
+            this.domain.userHasViewAccessAmType.set(true);
         }
     }
     
@@ -138,10 +138,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     canDeleteAudit() {
-        if (this.domain.recordChanged) {
+        if (this.domain.recordChanged()) {
             return true;
         }
-        if ((this.domain.isAuditReadOnly)) {
+        if ((this.domain.isAuditReadOnly())) {
             return true;
         }
         let disableDelete = true;
@@ -206,17 +206,17 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         return false; // Row selected and not approved, button should be enabled
     }
     canCancelAudits() {
-        return this.domain.recordChanged;
+        return this.domain.recordChanged();
     }
 
     canSaveOrCancelAudits() {
         let res = false;
-        if (!this.domain.recordChanged) {
+        if (!this.domain.recordChanged()) {
             return false;
         }
-        if (this.navigationService.getCurrentState().name == '/app/auditprocess/auditresult' || 
+        if (this.navigationService.getCurrentState().name == '/app/auditprocess/auditresult' ||
             (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
-            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly  && this.canEditThisRecord) { //TWJ-9568
+            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly()  && this.canEditThisRecord) { //TWJ-9568
                 if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
                         res = true;
@@ -241,7 +241,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     canEditAudits() {
         let allowScheduling = false;
-        if (!this.domain.recordChanged && (!this.domain.isAuditReadOnly) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (!this.domain.recordChanged() && (!this.domain.isAuditReadOnly()) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -256,11 +256,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     allowPrev(): boolean {
-        return !this.domain.recordChanged;
+        return !this.domain.recordChanged();
     }
 
     allowNext(): boolean {
-        return !this.domain.recordChanged;
+        return !this.domain.recordChanged();
     }
 
     saveChanges() {
@@ -310,14 +310,14 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.domain.setAuditList(data.auditResponseDTO);
         this.domain.setCurrentGridResults(data.auditResponseDTO);
 
-        if (data.auditResponseDTO.length > 0 && data.auditResponseDTO.length - 1 > this.domain.currentAuditRecordIndex - 1) {
-            this.domain.currentAuditRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+        if (data.auditResponseDTO.length > 0 && data.auditResponseDTO.length - 1 > this.domain.currentAuditRecordIndex() - 1) {
+            this.domain.currentAuditRecordIndex.update(val => val - 1);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex()]);
         } else if (data.auditResponseDTO.length == 1) {
-            this.domain.currentAuditRecordIndex == 0;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+            this.domain.currentAuditRecordIndex.set(0);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex()]);
         } else {
-            this.domain.currentAuditRecordIndex = 0;
+            this.domain.currentAuditRecordIndex.set(0);
         }
 
         this.domain.dispatchEvent("AM_RELOAD");       
@@ -325,7 +325,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     //Schedule Audit
     scheduleAudit() {
-        this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
+        this.amTypeListGridConfig.set(this.getAmTypeListGridConfigs());
         let params: AuditSchedulingTypeRequestDTO = {
             "loginID":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
@@ -333,7 +333,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.auditProcessService.getAuditSchedulingTypeSelect(params)
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
-                this.amTypeListGridData = data;
+                this.amTypeListGridData.set(data);
                 showModal('#AmTypeSelect');
             });
     }
@@ -448,7 +448,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         };
 
         this.setHeaderInfo(header);
-        this.domain.isFromUIConfiguration = false;
+        this.domain.isFromUIConfiguration.set(false);
         if(!isNullOrEmptyString(newAuditParams.auditDTO.customerNumber)) {
             getCustomerName(newAuditParams.auditDTO.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
                 newAuditParams.auditDTO.customerName = customerName;
@@ -469,7 +469,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     //unlockAudit
     unlockAudit() {
-        if (this.domain.selectedListRow.amsn != 0 && !this.domain.lockedByOther) {
+        if (this.domain.selectedListRow.amsn != 0 && !this.domain.lockedByOther()) {
             let params = {
                 "amSn":         this.domain.selectedListRow.amsn,
                 "businessUnit": this.domain.getSelectedListRow().businessUnit,
@@ -493,8 +493,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (
             (this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
-            && !this.domain.isAuditReadOnly
-            && !this.domain.lockedByOther
+            && !this.domain.isAuditReadOnly()
+            && !this.domain.lockedByOther()
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
         }
@@ -515,7 +515,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             //
         }
         if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditidentification') {
-            if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
+            if (this.domain.amRecord && !this.domain.isAuditReadOnly() && !this.isAmSchedulingDisabled && !this.domain.lockedByOther()) {
                 canView = true;
             } else {
                 canView = false;
@@ -533,7 +533,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewGenerateCAButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && this.domain.caRequired) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && this.domain.caRequired()) {
             canView = true;
         }
         return canView;
@@ -549,7 +549,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewOfflineButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration() && !this.domain.isAuditReadOnly()) {
             canView = true;
         }
         return canView;
@@ -561,14 +561,14 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewCompleteButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration()) {
             canView = true;
         }
         return canView;
     }
 
     isCompleteEnabled () {
-        return  (!this.domain.isAuditReadOnly && !this.domain.lockedByOther &&
+        return  (!this.domain.isAuditReadOnly() && !this.domain.lockedByOther() &&
                 this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
                 this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
     }
@@ -621,7 +621,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.navigate(['/error'], {"data": data.message});
                 } else {
                     let auditList = this.domain.getAuditList();
-                    auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
+                    auditList[this.domain.currentAuditRecordIndex()] = data.amRecord;
                     this.domain.setAuditList(auditList);
                     this.domain.setSelectedListRow(data.amRecord);
                     this.setRecord(data.amRecord);
@@ -633,7 +633,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     cancelChanges() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
-                this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+                this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex()]);
                 this.domain.dispatchEvent('AM_RECORD_CHANGED');
                 this.unlockAudit();
                 this.clearRecordChanged();
@@ -659,10 +659,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     printRelAttachDisable() {
         let result = true;
-        if (this.processReport.reportOption != 'listOfAllAm') {
+        const report = this.processReport();
+        if (report.reportOption != 'listOfAllAm') {
             result = false;
         } else {
-            this.processReport.printRelatedAttachments = false;
+            this.processReport.update(r => ({...r, printRelatedAttachments: false}));
         }
         return result;
     }
@@ -694,20 +695,21 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     async prepParamsForReport() {
         let params: AmReportRequestDTO = {};
+        const report = this.processReport();
         params.amsn = this.domain.sequenceNumber;
         params.amNumber = "";
         params.amBusinessUnit = this.domain.businessUnit
         params.reportBusinessUnit = ((this.domain.amRecord && this.domain.amRecord.businessUnit) ? this.domain.amRecord.businessUnit : this.userData.businessUnit);
         params.amsnList = [];
-        params.reportOption = this.processReport.reportOption;
-        params.printRelatedAttachments = this.processReport.printRelatedAttachments;
-        params.headerImage = this.processReport.headerImage;
-        if(this.processReport.reportOption == "selectedAm") {
+        params.reportOption = report.reportOption;
+        params.printRelatedAttachments = report.printRelatedAttachments;
+        params.headerImage = report.headerImage;
+        if(report.reportOption == "selectedAm") {
             let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
-            params.amsnList = selectedRows.map(item => item.rowData.amsn);  
-        } else if(this.processReport.reportOption == "selectedHeaderAm") {
+            params.amsnList = selectedRows.map(item => item.rowData.amsn);
+        } else if(report.reportOption == "selectedHeaderAm") {
             params.amsnList = [this.domain.sequenceNumber];
-        } else if(!this.processReport || !this.processReport.reportOption) {
+        } else if(!report || !report.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
             if(this.domain.lastQuery) {
@@ -850,12 +852,15 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     selectGridRow(data): void {
         if (data.index > -1) {
             // this.unlockNc(this.domain.ncData.ncsn);
-            this.domain.currentAuditRecordIndex = data.index;
+            this.domain.currentAuditRecordIndex.set(data.index);
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
                 this.domain.dispatchEvent("AM_RECORD_CHANGED");
             }
         }
     }
-   
+
+    onProcessReportChange(property: string, value: any): void {
+        this.processReport.update(r => ({...r, [property]: value}));
+    }
 }
