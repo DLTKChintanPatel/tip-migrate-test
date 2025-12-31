@@ -43,7 +43,7 @@
             className="row tipitem margin-betn-divs"
             [(list)]="generalView"
             [options]="sortableOptionsGeneralView">
-            @for (element of generalView(); track element) {
+            @for (element of generalView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
@@ -64,7 +64,7 @@
         <span>D7 </span>
         }
         {{lang().EFFECTIVENESS}}</b><br/><br/>
-        @for (element of d7EffectivenessView(); track element) {
+        @for (element of d7EffectivenessView(); track element.id) {
         <div
             class="tip-ui-sortable-item  {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
@@ -81,7 +81,7 @@
             [(list)]="teamRecognitionView"
             [options]="sortableOptionsTeamRecognitionView">
             <b>{{lang().D8_TEAM_RECOGNITION}}</b><br/><br/>
-            @for (element of teamRecognitionView(); track element) {
+            @for (element of teamRecognitionView(); track element.id) {
             <div
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">

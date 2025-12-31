@@ -155,24 +155,52 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		effect(() => {
 			const record = this.caLineItem();
+
+			// Update dataSource with reference equality check to prevent unnecessary object recreation
 			this.generalView.update(elements =>
-			elements.map(el => el.isCustomElement ? el : el.id == 'letterHighest' ? el : {...el, dataSource: record})
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					if (el.id === 'letterHighest') return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
 			);
 
 			this.riskAssessmentView.update(elements =>
-			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
 			);
 
 			this.containmentActionView.update(elements =>
-			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
 			);
 
 			this.responseActionView.update(elements =>
-			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
 			);
 
 			this.adminDrawerView.update(elements =>
-			elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
 			);
 
 			// Sync caLineItem changes back to caDiscrepancyData.calineD array
@@ -736,6 +764,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	defaultUiFields(caTypeObj?: CaTypeHist) {
+		const calineC = this.caLineItem();
 		this.adminDrawerView.set([]);
 		this.popupView.set([]);
 		this.generalView.set([
@@ -746,7 +775,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": true,
 				"width": 'col-xs-6 col-sm-3 col-md-2',
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "caLetter",
 				"isLockIconVisible": false,
@@ -779,7 +808,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "REVISED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "revisedBy",
 				"isDrilldown": true,
@@ -797,7 +826,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATE_REVISED",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "revisedDate",
 				"isLockIconVisible": false,
@@ -813,7 +842,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CATEGORY_CODE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"dropdownselection": "caCategoryCode",
 				"bindValue": "caCategory",
@@ -834,7 +863,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "PROCESS_CODE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"dropdownselection": "caProcessCode",
 				"bindValue": "processCode",
@@ -855,7 +884,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DEFECT_LOCATION",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "defectLocation",
 				"dropdownselection": "caLocationCode",
@@ -875,7 +904,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DISCREPANCY_DEFINED",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "d2ProblemDefined",
 				"ngChangeEvent": this.dataModified.bind(this),
@@ -891,7 +920,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": !lodash.isEmpty(caTypeObj) && caTypeObj.typeStyle == "T"? "D2_DISCREPANCY_DESCRIPTION" : "DISCREPANCY_DESCRIPTION",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "descriptionText",
 				"width": "col-xs-12 col-sm-12 col-md-12",
@@ -916,7 +945,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "ERA_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraText",
 				"attachmentSettings": this.eraAttachSettings,
@@ -936,7 +965,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATA_ERA_COMPLETE",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateEraComplete",
 				"isLockIconVisible": false,
@@ -952,7 +981,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": false,
 				"isRequired": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraImplemented",
 				"ngChangeEvent": this.setResetEra.bind(this),
@@ -968,7 +997,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "ERA_PERFORMED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraPerformedBy",
 				"isDrilldown": true,
@@ -987,7 +1016,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CONTAINMENT_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "containmentText",
 				"attachmentSettings": this.containmentAttachSettings,
@@ -1008,7 +1037,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATE_CONTAINMENT_DUE",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainmentDue",
 				"ngChangeEvent": () => this.dataModified(),
@@ -1025,7 +1054,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CONTAINMENT_PERFORMED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "containPerformedBy",
 				"isDrilldown": true,
@@ -1043,7 +1072,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATE_CONTAINMENT_COMPLETE",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainComplete",
 				"isLockIconVisible": false,
@@ -1060,7 +1089,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isVisible": true,
 				"isReadOnly": false,
 				"isRequired": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "containImplemented",
 				"ngChangeEvent": this.setResetContainment.bind(this),
@@ -1080,7 +1109,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "RISK_ASSESSMENT_COMMENTS",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "riskAssessmentText",
 				"attachmentSettings": this.riskAssessmentAttachSettings,
@@ -1101,7 +1130,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "RISK_ASSESSMENT_COMPLETED_BY",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "riskCompletedBy",
 				"isDrilldown": true,
@@ -1119,7 +1148,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "RISK_ASSESSMENT_LEVEL",
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"dropdownselection": "riskAssessmentList",
 				"codePropertyName": "id",
@@ -1139,7 +1168,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "DATA_RISK_ASSESSMENT_COMPLETED",
 				"isVisible": true,
 				"isReadOnly": true,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateRiskCompleted",
 				"isLockIconVisible": false,
@@ -1156,7 +1185,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isRequired": true,
 				"isVisible": true,
 				"isReadOnly": false,
-				"dataSource": this.caLineItem(),
+				"dataSource": calineC,
 				"dataSourceName": "caLineItem",
 				"bindValue": "riskCompleted",
 				"ngChangeEvent": this.setResetRiskAssessment.bind(this),
@@ -2483,22 +2512,34 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	updateDiscrepancyText(): void {
 		console.log("updateDiscrepancyText");
-		this.caLineItem().isTextRevised = 'T';
+		this.caLineItem.update(current => ({
+			...current,
+			isTextRevised: 'T'
+		}));
 		this.dataModified();
 	}
 
 	updateEraText(): void {
-		this.caLineItem().isEraTextRevised = 'T';
+		this.caLineItem.update(current => ({
+			...current,
+			isEraTextRevised: 'T'
+		}));
 		this.dataModified();
 	}
 
 	updateContainmentText(): void {
-		this.caLineItem().isContainTextRevised = 'T';
+		this.caLineItem.update(current => ({
+			...current,
+			isContainTextRevised: 'T'
+		}));
 		this.dataModified();
 	}
 
 	updateRiskAssessmentText(): void {
-		this.caLineItem().isRiskTextRevised = 'T';
+		this.caLineItem.update(current => ({
+			...current,
+			isRiskTextRevised: 'T'
+		}));
 		this.dataModified();
 	}
 

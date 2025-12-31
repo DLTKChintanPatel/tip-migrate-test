@@ -54,7 +54,7 @@
             <span>D7 </span>
             }
             {{lang().FOLLOW_UP}}</b><br/><br/>
-            @for (element of followUpView(); track element) {
+            @for (element of followUpView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -72,7 +72,7 @@
             [list]="reinspectionResultView()"
             [options]="sortableOptionsReinspectionResultView">
             <b>{{lang().REINSPECTION_RESULTS}}</b><br/><br/>
-            @for (element of reinspectionResultView(); track element) {
+            @for (element of reinspectionResultView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -90,7 +90,7 @@
             [list]="effectivityView()"
             [options]="sortableOptionsEffectivityView">
             <b>{{lang().EFFECTIVITY}}</b><br/><br/>
-            @for (element of effectivityView(); track element) {
+            @for (element of effectivityView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -113,7 +113,7 @@
             <span>D6 </span>
             }
             {{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
-            @for (element of d6PermanentCorrectiveView(); track element) {
+            @for (element of d6PermanentCorrectiveView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
@@ -130,7 +130,7 @@
             className="row tipitem margin-betn-divs"
             [list]="popupView()"
             [options]="sortableOptionsPopupView">
-            @for (element of popupView(); track element) {
+            @for (element of popupView(); track element.id) {
             <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
