@@ -1,12 +1,9 @@
-'use strict';
-
-import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import {Component, OnInit, OnDestroy, viewChild, AfterViewInit, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskProcessReportTypeIntroductionService } from './rskProcessReportTypeIntroduction.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
@@ -33,27 +30,23 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipZoomMemoFormComponent,
         TipAttributeDirectivesModule
     ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;
-    angularDataService: AngularDataService;
-    domain: RskProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    readonly introHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("introHtmlEditor");
+    readonly headerHtmlEditorComponent = viewChild<DxHtmlEditorComponent>("headerHtmlEditor");
+    readonly introZoomMemoFormComponent = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    readonly headerZoomMemoFormComponent = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 
-    @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
-    @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
-        
-        this.rskProcessReportTypeIntroductionService = rskProcessReportTypeIntroductionService;
-        this.angularDataService = angularDataService;
-        this.domain = rskProcessReportTypeDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
+    constructor(
+        readonly rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService,
+        angularDataService: AngularDataService,
+        readonly domain: RskProcessReportTypeDomain,
+        navigationService: NavigationService,
+        tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("rskProcessReportTypeIntroduction", angularDataService, domain, navigationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -63,15 +56,16 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
             this.loadRskProcessReportIntroductionMemoText();
         });
 
-        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
-            this.setRecord(this.domain.currentSelectedRecord);
+        const currentSelectedRecord = this.domain.getCurrentSelectedRecord();
+        const newRecord = this.domain.isNewRecord();
+        if(isObjectNullOrEmpty(currentSelectedRecord) && !newRecord) {
+            this.setRecord(currentSelectedRecord);
         }
     }
 
     ngAfterViewInit(): void {
         this.setEditorConfigForIntro();
         this.setEditorConfigForHeader();
-
     }
 
     ngOnDestroy(): void {
@@ -79,15 +73,19 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
     }
 
     loadRskProcessReportIntroductionMemoText() {
-        if (this.domain.record && !this.domain.record.pageHeaderTextUpdated) {
-            this.loadRskProcessReportTypeMemoText('headerText', this.domain.record.pageHeaderMtsn);
+        const record = this.domain.getRecord();
+        if (record && !record.pageHeaderTextUpdated) {
+            this.loadRskProcessReportTypeMemoText('headerText', record.pageHeaderMtsn);
         }
-        if (this.domain.record && !this.domain.record.introTextUpdated) {
-            this.loadRskProcessReportTypeMemoText('introText', this.domain.record.introMtsn);
+        if (record && !record.introTextUpdated) {
+            this.loadRskProcessReportTypeMemoText('introText', record.introMtsn);
         }
     }
 
     setEditorConfigForIntro() {
+        const introEditor = this.introHtmlEditorComponent();
+        if (!introEditor) return;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -100,10 +98,13 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.introHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(introEditor, editorConfig);
     }
 
     setEditorConfigForHeader() {
+        const headerEditor = this.headerHtmlEditorComponent();
+        if (!headerEditor) return;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -116,38 +117,66 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.headerHtmlEditorComponent, editorConfig);
+        setHtmlConfigToComponent(headerEditor, editorConfig);
     }
 
     openZoomMemoPageHeader( ) {
         let pageHeaderElement : ZoomElementDataType = {
             "id":            "pageHeader",
             "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
+            "dataSource":    this.domain.record,  // Pass the signal, not the value
             "bindValue":     'pageHeaderText',
             "ngChangeEvent": this.pageHeaderTextEdit.bind(this),
         };
-        this.headerZoomMemoFormComponent.openZoomMemoForm( pageHeaderElement );
+        const headerZoomComp = this.headerZoomMemoFormComponent();
+        if (headerZoomComp) {
+            headerZoomComp.openZoomMemoForm( pageHeaderElement );
+        }
     }
 
     openZoomMemoIntroduction( ) {
         let pageIntroElement : ZoomElementDataType = {
             "id":            "pageIntro",
             "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
+            "dataSource":    this.domain.record,  // Pass the signal, not the value
             "bindValue":     'introText',
             "ngChangeEvent": this.introTextEdit.bind(this),
         };
-        this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
+        const introZoomComp = this.introZoomMemoFormComponent();
+        if (introZoomComp) {
+            introZoomComp.openZoomMemoForm( pageIntroElement );
+        }
     }
 
     introTextEdit() {
-        this.domain.record.introTextUpdated = true;
+        this.domain.record.update(r => ({
+            ...r,
+            introTextUpdated: true
+        }));
         this.domain.recordIsEdited();
     }
 
     pageHeaderTextEdit() {
-        this.domain.record.pageHeaderTextUpdated = true;
+        this.domain.record.update(r => ({
+            ...r,
+            pageHeaderTextUpdated: true,
+        }));
+        this.domain.recordIsEdited();
+    }
+
+    memoTextChanged(field: 'introText' | 'pageHeaderText', e: any) {
+        // Only update on user interaction (ignore programmatic changes like record switching)
+        if (e?.event) {
+            this.domain.record.update(r => ({
+                ...r,
+                [field]: e.value
+            }));
+        }
+    }
+
+    // Helper method to update record fields (for split ngModel bindings)
+    updateRecordField(field: string, value: any) {
+        this.domain.record.update(r => ({...r, [field]: value}));
         this.domain.recordIsEdited();
     }
 }

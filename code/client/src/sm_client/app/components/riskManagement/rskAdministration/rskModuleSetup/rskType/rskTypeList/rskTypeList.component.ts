@@ -1,7 +1,5 @@
-'use strict';
-import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { OnInit, OnDestroy, viewChild, Component, ChangeDetectionStrategy, signal, computed, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -28,39 +26,38 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
         GridComponent,
         FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTypeListGridHelper: GridHelper;
-    rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>;
-    rskTypeListGridConfig: TipGridConfig<RskTypeHist>;
-    @ViewChild(GridComponent) dataGrid: GridComponent;    
-    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+    readonly rskTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_LIST_GRID_CONTAINER;
+    readonly rskTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_LIST_GRID_GENERIC_NAME;
+    private rskTypeListGridDataSource: TipGridDataSource<RskTypeHist>;
+    readonly rskTypeListGridHelper = signal<GridHelper>(null);
+    readonly rskTypeListGridConfig = computed(() => this.getRskTypeListGridConfig());
+    readonly dataGrid = viewChild(GridComponent);
+    readonly downloadModuleTypeSettingsComponent = viewChild(DownloadModuleTypeSettingsComponent);
 
-    constructor(public rskTypeListService: RskTypeListService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+    constructor(readonly rskTypeListService: RskTypeListService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
         super("rskTypeList", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.rskTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_LIST_GRID_CONTAINER;
-        this.rskTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_TYPE_LIST_GRID_GENERIC_NAME;
 
         this.subscribeToEventQueueService(this.domain, "RSK_TYPE_RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, "RSK_SHOW_HISTORY_CHANGED", () => {
-            this.rskTypeListGridDataSource.refreshMapSource();
+            this.rskTypeListGridDataSource?.refreshMapSource();
             this.handleGridColumnOnRskShowHistoryChanged();
-            this.rskTypeListGridHelper.clearSortAndFilter(this.dataGrid, this.rskTypeListGridHelper);
+            this.rskTypeListGridHelper().clearSortAndFilter(this.dataGrid(), this.rskTypeListGridHelper());
             this.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, "RSK_TYPE_RECORD_DELETED", () => {
-            this.rskTypeListGridDataSource.refreshMapSource();
+            this.rskTypeListGridDataSource?.refreshMapSource();
             this.changeSelectedRow();
         });
     }
@@ -70,7 +67,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.rskTypeListGridHelper = new GridHelper(this.angularDataService, this.rskTypeListGridContainer, this.rskTypeListGenericName, this.dataGrid.getGridInstance());
+        this.rskTypeListGridHelper.set(new GridHelper(this.angularDataService, this.rskTypeListGridContainer, this.rskTypeListGenericName, this.dataGrid()?.getGridInstance()));
         this.rskTypeListGridDataSource = new TipGridDataSource(
             this.domain.getRskTypeGridData.bind(this.domain),
             this.domain.getRskTypeGridResults.bind(this.domain),
@@ -84,8 +81,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     }
 
     loadData(): void {
-        this.rskTypeListGridConfig = this.getRskTypeListGridConfig();
-        if (this.domain.showHistory) {
+        if (this.domain.getShowHistory()) {
             return;
         }
         let params: BaseRequestDTO = {
@@ -96,23 +92,25 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 this.showMessage(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.rskTypeList) {
-                    this.domain.rskTypeGridData = lodash.cloneDeep(data.rskTypeList);
-                    this.domain.rskTypeGridResults = lodash.cloneDeep(data.rskTypeList);
+                    this.domain.setRskTypeGridData(structuredClone(data.rskTypeList));
+                    this.domain.setRskTypeGridResults(structuredClone(data.rskTypeList));
                 } else {
-                    this.domain.rskTypeGridData = [];
-                    this.domain.rskTypeGridResults = [];
+                    this.domain.setRskTypeGridData([]);
+                    this.domain.setRskTypeGridResults([]);
                 }
-                this.rskTypeListGridDataSource.refreshMapSource();
+                this.rskTypeListGridDataSource?.refreshMapSource();
                 this.setAccess();
             }
         });
     }
 
     handleGridColumnOnRskShowHistoryChanged(): void {
-        let gridInstance: dxDataGrid = this.dataGrid.getGridInstance();
+        let gridInstance: dxDataGrid = this.dataGrid()?.getGridInstance();
+        if (!gridInstance) return;
+
         let state = gridInstance.state();
         let columns: TipGridColumn[] = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.lang());
-        if (this.domain.showHistory) {
+        if (this.domain.getShowHistory()) {
             let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.lang());
             gridInstance.option("columns", [ ...columns, ...additionalColumns ] as Column[]);
         } else {
@@ -124,14 +122,16 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     getRskTypeListGridConfig(): TipGridConfig<RskTypeHist> {
         let gridConfig: TipGridConfig<RskTypeHist> = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);
         gridConfig.columns = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.lang());
-        if (this.domain.showHistory) {
+        if (this.domain.getShowHistory()) {
             let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.lang());
             gridConfig.columns.push(...additionalColumns);
         }
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             // TODO: Fix hlog usage - $log.info('onContentReady');
+            if (!this.rskTypeListGridDataSource) {
+                return;
+            }
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -144,41 +144,52 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             e.component.endUpdate();
-            this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.rskTypeGridResults.findIndex(row => {
+                    this.domain.setCurrentSelectedRecord(e.data);
+                    const gridResults = this.domain.getRskTypeGridResults();
+                    const index = gridResults.findIndex(row => {
                         return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit;
                     });
+                    this.domain.setCurrentRecordIndex(index);
                     this.changeSelectedRow();
                 }
             }
         };
 
-        gridConfig.stateStoring = this.rskTypeListGridHelper.initGridStateStoring(this.domain.getGridSetting());
-        gridConfig.toolbar = this.rskTypeListGridHelper.getToolBarConfig(gridConfig.columns);
+        const helper = this.rskTypeListGridHelper();
+        if (helper) {
+            gridConfig.stateStoring = helper.initGridStateStoring(this.domain.getGridSetting());
+            gridConfig.toolbar = helper.getToolBarConfig(gridConfig.columns);
+        }
         return gridConfig;
     }
 
     changeSelectedRow(): void {
         this.setAccess();
-        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([ this.domain.currentSelectedRecord ], false).then(() => {
+        const currentRecord = this.domain.getCurrentSelectedRecord();
+        this.domain.setCurrentSelectedRecordOriginalData(structuredClone(currentRecord));
+        let dataGrid: dxDataGrid = this.dataGrid()?.getGridInstance();
+        if (!dataGrid) return;
+
+        const currentIndex = this.domain.getCurrentRecordIndex();
+        dataGrid.selectRows([ currentRecord ], false).then(() => {
             setTimeout(() => {
-                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, currentIndex, currentRecord);
             }, 0);
         });
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('RSK', businessUnit, selectedModuleType);
+        const component = this.downloadModuleTypeSettingsComponent();
+        if (component) {
+            component.showDownloadModuleTypeSettingsModal('RSK', businessUnit, selectedModuleType);
+        }
     }
-}// Missing CommonModule export
+}

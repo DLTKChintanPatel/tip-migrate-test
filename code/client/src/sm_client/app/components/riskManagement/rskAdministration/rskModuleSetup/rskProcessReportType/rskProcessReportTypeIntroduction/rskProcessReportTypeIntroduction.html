@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <fieldset [disabled]="isFieldReadOnly()">
         <div class="row">
@@ -8,12 +7,15 @@
                     <div class="row">
                         <div class="col-sm-2 text-right">
                             <label>{{lang().SHOW_HEADER}}</label>
-                            <input id='rskProcessReportTypeIntroduction1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
+                            <input id='rskProcessReportTypeIntroduction1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [ngModel]="domain.record()?.addPageHeader"
+                                   (ngModelChange)="updateRecordField('addPageHeader', $event)"
                                    (focus)="helpModalListener(lang().SHOW_HEADER, 'Show_Header', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:0')" />
                         </div>
                         <div class="col-sm-9">
                             <dx-html-editor id='rskProcessReportTypeIntroductionHTMLEditor1' #headerHtmlEditor
-                                            [(value)]="domain.record.pageHeaderText"
+                                            [value]="domain.record()?.pageHeaderText"
+                                            (onValueChanged)="memoTextChanged('pageHeaderText', $event)"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>
                         </div>
@@ -33,7 +35,9 @@
                             <label>{{lang().SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-sm-9 text-left">
-                            <input id='rskProcessReportTypeIntroduction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
+                            <input id='rskProcessReportTypeIntroduction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [ngModel]="domain.record()?.showReportTitle"
+                                   (ngModelChange)="updateRecordField('showReportTitle', $event)"
                                    (focus)="helpModalListener(lang().SHOW_REPORT_TITLE_APP, 'Show_Report_Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:1')" />
                         </div>
                     </div>
@@ -42,8 +46,10 @@
                             <label>{{lang().TITLE}}</label>
                         </div>
                         <div class="col-sm-9 text-left">
-                            <input id='rskProcessReportTypeIntroduction3' type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
-                                   (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                            <input id='rskProcessReportTypeIntroduction3' type="text" maxlength="60" class="form-control"
+                                   [ngModel]="domain.record()?.reportTitle"
+                                   (ngModelChange)="updateRecordField('reportTitle', $event)"
+                                   name="none" autocomplete="off"
                                    (focus)="helpModalListener(lang().TITLE, 'Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:2')" >
                         </div>
                     </div>
@@ -59,7 +65,9 @@
                             <label>{{lang().SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-sm-9 text-left">
-                            <input id='rskProcessReportTypeIntroduction4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
+                            <input id='rskProcessReportTypeIntroduction4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [ngModel]="domain.record()?.showAttention"
+                                   (ngModelChange)="updateRecordField('showAttention', $event)"
                                    (focus)="helpModalListener(lang().SHOW_ATTENTION_LINE, 'Show_Attention', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:3')" />
                         </div>
                     </div>
@@ -68,8 +76,10 @@
                             <label>{{lang().ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-sm-9 text-left">
-                            <input id='rskProcessReportTypeIntroduction5' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention"
-                                   (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                            <input id='rskProcessReportTypeIntroduction5' type="text" maxlength="30" class="form-control"
+                                   [ngModel]="domain.record()?.attention"
+                                   (ngModelChange)="updateRecordField('attention', $event)"
+                                   name="none" autocomplete="off"
                                    (focus)="helpModalListener(lang().ATTENTION_LINE, 'Attention_Line', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:4')" >
                         </div>
                     </div>
@@ -83,12 +93,15 @@
                     <div class="row">
                         <div class="col-sm-2 text-right">
                             <label>{{lang().SHOW_INTRODUCTION_APP}}</label>
-                            <input id='rskProcessReportTypeIntroduction6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
+                            <input id='rskProcessReportTypeIntroduction6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                   [ngModel]="domain.record()?.showIntroMtsn"
+                                   (ngModelChange)="updateRecordField('showIntroMtsn', $event)"
                                    (focus)="helpModalListener(lang().SHOW_INTRODUCTION_APP, 'Show_Intro', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:5')" />
                         </div>
                         <div class="col-sm-9">
                             <dx-html-editor id='rskProcessReportTypeIntroductionHTMLEditor2' #introHtmlEditor
-                                            [(value)]="domain.record.introText"
+                                            [value]="domain.record()?.introText"
+                                            (onValueChanged)="memoTextChanged('introText', $event)"
                                             [readOnly]="isFieldReadOnly()"
                             ></dx-html-editor>
                         </div>
