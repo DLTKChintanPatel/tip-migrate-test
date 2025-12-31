@@ -531,7 +531,6 @@ public class NonconformanceListDAO extends BaseDAO {
                                                                 QueryOptionsDTO qOptions, List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginId,
                                                                 Boolean hasRestrictedSupplier, Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData, Boolean showLine) {
 
-        logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
         String compositeKeyExpression = getCompositeKeyExpression(showLine);
 
         Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
@@ -569,8 +568,8 @@ public class NonconformanceListDAO extends BaseDAO {
                     .append("GROUP BY NC_AGING.NCSN, NC_AGING.BUSINESS_UNIT ")
                     .append("HAVING SUM(NC_AGING.DELAY_MIN)");
 
-            Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(loadOptions.get("filter"), columnMapping,"NONCONFORMANCE");
+            Map<String, Map<String, String>> columnMapping = NcRecordColumns.toMap();
+            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(loadOptions.get("filter"), columnMapping, "NONCONFORMANCE");
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
 
             filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
@@ -612,12 +611,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncListIncludingFailChainCte = getNcListIncludingFailChainCTE(lockString, initialNcListCte.getCteName(), ncRecordsCorrespondingFailChainsCte.getCteName());
                 ncListResultsCte = ncListIncludingFailChainCte;
             }
-            
+
 //            // Apply deduplication filter (following CA pattern)
 //            String duplicateFilteredCteName = "NcListAfterFilteringDuplicates";
 //            String duplicateFilterSql = getNcAdditionalFilterApplier().apply(ncListResultsCte.getCteName(), duplicateFilteredCteName);
 //            CteQueryResponseDTO duplicateFilterCte = new CteQueryResponseDTO(duplicateFilterSql, duplicateFilteredCteName);
-            
+
             CteQueryResponseDTO exportUnrestrictedNcListCte = getNcListAfterFilteringExportUnrestrictedCTE(lockString, ncListResultsCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                     securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
@@ -658,7 +657,7 @@ public class NonconformanceListDAO extends BaseDAO {
             if (isListNullOrEmpty(sortOptions)) {
                 sql.append("ORDER BY " + queryAlias + ".NCSN" + " DESC");
             } else {
-                for (int i = 0; i< sortOptions.size(); i++) {
+                for (int i = 0; i < sortOptions.size(); i++) {
                     String sortSelector = sortOptions.get(i).getLeft();
                     String sortOrder = sortOptions.get(i).getRight();
                     Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
@@ -675,7 +674,6 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
 
-            logger.debug( "getListNc: " + sql.toString() );
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -692,7 +690,7 @@ public class NonconformanceListDAO extends BaseDAO {
             query.setParameterList("buList", businessUnitList);
             query.setParameterList("buListWithParent", buListWithParent);
             query.setParameter("loginId", loginId);
-        //    query.setParameter("showLine", showLine != null && showLine ? "T" : "F");
+            //    query.setParameter("showLine", showLine != null && showLine ? "T" : "F");
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
                 query.setParameterList(key, vars.get(key));
@@ -714,11 +712,9 @@ public class NonconformanceListDAO extends BaseDAO {
                 query.setParameter(entry.getKey(), entry.getValue());
             }
 
-            logger.debug("getListNc run query: " + Long.toString(System.currentTimeMillis()));
 
             List<Object[]> queryResponse = query.list();
 
-            logger.debug("getListNc build dto: " + Long.toString(System.currentTimeMillis()));
 
             for (Object item[] : queryResponse) {
                 NcSQMListDTO ncRecord = new NcSQMListDTO();
@@ -770,7 +766,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setDueDate((Date) item[39]);
                 ncRecord.setNcDocumentPriority((String) item[40]);
                 ncRecord.setCustomerNcnumber((String) item[41]);
-                ncRecord.setAssignedToName(item[90] != null ? (String) item[90]: StringHelper.getConcatenatedString((String) item[42], (String) item[43]));
+                ncRecord.setAssignedToName(item[90] != null ? (String) item[90] : StringHelper.getConcatenatedString((String) item[42], (String) item[43]));
                 ncRecord.setAuthorName(StringHelper.getConcatenatedString((String) item[44], (String) item[45]));
                 ncRecord.setSupplierName((String) item[46]);
                 ncRecord.setCustomerName((String) item[47]);
@@ -784,8 +780,8 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setDateReleased((Date) item[55]);
                 ncRecord.setCheckedStatus((String) item[56]);
                 String physAcct = ((String) item[57]);
-                ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
-                ncRecord.setDelayMin((item[58] != null ? ((Number)item[58]).longValue() : 0));
+                ncRecord.setPhysicalAccountability("T".equals(physAcct) ? Boolean.TRUE : Boolean.FALSE);
+                ncRecord.setDelayMin((item[58] != null ? ((Number) item[58]).longValue() : 0));
                 ncRecord.setTypeSrRate((String) item[59]);
                 ncRecord.setAllowPortalViewWoCause((String) item[60]);
                 ncRecord.setNcPnCost((BigDecimal) item[61]);
@@ -825,17 +821,17 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setLockedBy((String) item[88]);
                 ncRecord.setAssetNumber((String) item[89]);
                 // GROUP_NAME at item[90] is handled in setAssignedToName() above
-                if(showLine != null && showLine){
+                if (showLine != null && showLine) {
                     ncRecord.setCompositeKey((String) (item[91]));
-                }else{
+                } else {
                     ncRecord.setCompositeKey(item[91].toString());
                 }
 
                 int i = 91;
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
-                if ( selects.size() > 0 ) {
-                    for ( SelectDTO s : selects ) {
+                if (selects.size() > 0) {
+                    for (SelectDTO s : selects) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
                         data.setName(s.getSelectAs());
@@ -852,7 +848,6 @@ public class NonconformanceListDAO extends BaseDAO {
                 totalCount = ((Number) item[++i]).longValue();
             }
         }
-        logger.debug("getListNc dao done: " + Long.toString(System.currentTimeMillis()));
         resultMap.put(totalCount, ncSqmListDto);
         return resultMap;
 
@@ -1068,13 +1063,11 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
         sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
         sql.append("  NONCONFORM.CHECKED_STATUS, \n"); //57
-        sql.append("(SELECT PHYSICAL_ACCOUNTABILITY FROM NC_TYPE_HIST NT \n");
-        sql.append(" WHERE NT.TYPE_CODE = NONCONFORM.NC_TYPE \n");
-        sql.append(" AND NT.TYPE_REV = NONCONFORM.NC_TYPE_REV \n"); //55
-        sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY, \n"); //58
-        sql.append("(SELECT SUM(DELAY_MIN) FROM NC_AGING WHERE NC_AGING.NCSN = NONCONFORM.NCSN \n");
-        sql.append("  AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS DELAY_MIN, \n");
-        sql.append("NC_TYPE_HIST.TYPE_SR_RATE, \n"); //60
+        // Use NC_TYPE_HIST join for PHYSICAL_ACCOUNTABILITY instead of scalar subquery
+        sql.append("  NC_TYPE_HIST.PHYSICAL_ACCOUNTABILITY, \n"); //58
+        // Use materialized view for DELAY_MIN (pre-aggregated from 4M NC_AGING rows)
+        sql.append("  COALESCE(MV_NC_AGING_SUMMARY.TOTAL_DELAY_MIN, 0) AS DELAY_MIN, \n");
+        sql.append("  NC_TYPE_HIST.TYPE_SR_RATE, \n"); //60
         sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
         sql.append("NONCONFORM.NC_PN_COST, \n");
         sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
@@ -1165,6 +1158,10 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
         sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
         sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
+        // Use materialized view for NC_AGING aggregation (pre-aggregated from 4M rows)
+        sql.append("LEFT JOIN MV_NC_AGING_SUMMARY " + lockString + " ON \n");
+        sql.append("        MV_NC_AGING_SUMMARY.NCSN = NONCONFORM.NCSN \n");
+        sql.append("        AND MV_NC_AGING_SUMMARY.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
             sql.append("LEFT JOIN NCLINE_D " + lockString + " ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         }
