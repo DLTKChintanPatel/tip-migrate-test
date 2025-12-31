@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, viewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -53,7 +53,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	userAcceptedClientWarnings: boolean = false;
 	savedDataWarningMsgs: any[];
 
-	@ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
+	genericHistoryComponent = viewChild<GenericHistory>(GenericHistory);
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caActionHistoryService: CaActionHistoryService, router: Router) {
         super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -230,15 +230,15 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			}
 		};
 
-		gridConfig.stateStoring = this.genericHistoryComponent.gridHelper.initGridStateStoring();
-		gridConfig.toolbar = this.genericHistoryComponent.gridHelper.getToolBarConfig(gridConfig.columns);
+		gridConfig.stateStoring = this.genericHistoryComponent().gridHelper.initGridStateStoring();
+		gridConfig.toolbar = this.genericHistoryComponent().gridHelper.getToolBarConfig(gridConfig.columns);
 		return gridConfig;
 	}
 
 	setSelectedRow(record: CaAging): void {
 		this.selectedActionHistory = record;
 		this.setCanEditActionHistory();
-		this.genericHistoryComponent.loadHistoryData(this.selectedActionHistory);
+		this.genericHistoryComponent().loadHistoryData(this.selectedActionHistory);
 	}
 
 	setLatestActionHistoryRecord(actionHistoryList: CaAging[]): void {
@@ -266,13 +266,13 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		let params = {
 			"caAging": this.selectedActionHistory,
 			"businessUnit": this.userData.businessUnit,
-			"actionHistoryComments": this.genericHistoryComponent.getComments(),
+			"actionHistoryComments": this.genericHistoryComponent().getComments(),
 		};
 		this.caActionHistoryService.updateActionHistory(params).subscribe(data => {
 			if (data?.message) {
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
-				this.genericHistoryComponent.updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
+				this.genericHistoryComponent().updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
 				this.domain.setIsCaUpdating(false);
 				this.latestActionHistoryRecord = lodash.cloneDeep(data.caAging);
 				this.selectedActionHistory.agingMtsn = data?.caAging?.agingMtsn;

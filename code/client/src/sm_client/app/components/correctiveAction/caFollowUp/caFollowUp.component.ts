@@ -1,7 +1,7 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal} from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild, viewChildren} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -101,24 +101,18 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	prevFollowUpAttachGrp: number;
     comingfromProcess = signal<boolean>(false);
 
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+	elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+	adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+	private zoomMemoFormSignal = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 
-	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
-	}
+	dataSegmentFindFormSignal = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-		this.reassignFindForm.componentSetter(element);
-	}
+	reassignFindFormSignal = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
     ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
-    @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
-        this.ca6mPopUpFindForm.componentSetter(element);
-    }
-	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
-	@ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
-	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
+    ca6mPopUpFindFormSignal = viewChild<Ca6mPopUpComponent>(Ca6mPopUpComponent);
+	standardTextAttachment = viewChild<TipAttachmentBarComponent>("standardTextAttachment");
+	standardTextComments = viewChild<DxHtmlEditorComponent>("standardTextComments");
+	forceLoginIdListGrid = viewChild<GridComponent>('forceLoginIdListGrid');
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService, private changeDetectorRef: ChangeDetectorRef, router: Router) {
         super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -164,6 +158,35 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
             );
         });
+
+        // Effects for setter-based ViewChild migrations
+        effect(() => {
+            const element = this.dataSegmentFindFormSignal();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.reassignFindFormSignal();
+            if (element) {
+                this.reassignFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.ca6mPopUpFindFormSignal();
+            if (element) {
+                this.ca6mPopUpFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+			const element = this.zoomMemoFormSignal();
+			if (element) {
+				this.zoomMemoForm.set(element);
+			}
+		});
 	}
 
 	ngOnInit(): void {
@@ -253,7 +276,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "bindValue":  "standardTextModalValue"
         };
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
-			this.adminUiDrawer.handleAdminUIPaneOpenClose("CAFollowUpParentId", false);
+			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CAFollowUpParentId", false);
 		}
 
 		this.setEditorConfigStandardText();
@@ -1669,7 +1692,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	openZoomMemoFormCaFollowUp: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm()?.openZoomMemoForm(element)
     }
 
 	viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
@@ -1708,12 +1731,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.standardTextComments, editorConfig);
+        setHtmlConfigToComponent(this.standardTextComments(), editorConfig);
 	}
 
 	forceLoginIdOpen(loginList): void {
         this.loginIdContainer = 'loginIdContainer';
-        this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid);
+        this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
         this.loginIdGridData = loginList;
         showModal('#forceLoginIdModal');
     }
@@ -1724,7 +1747,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     forceLoginIdModalClickOk(): void {
-        let dataGrid = this.forceLoginIdListGrid.getGridInstance();
+        let dataGrid = this.forceLoginIdListGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
@@ -1881,7 +1904,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     updateDmWhereUsedList(): void {
-        let followupAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "followupText");
+        let followupAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "followupText");
         if (followupAttachment) {
             const settings = followupAttachment.settings();
             this.followupAttachSettings = {

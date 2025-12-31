@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, effect, signal, untracked } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, untracked, viewChild, viewChildren } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -122,27 +122,22 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
-	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
-	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+	forceLoginIdListGrid = viewChild<GridComponent>('forceLoginIdListGrid');
+	caTypeUpdateListGrid = viewChild<GridComponent>('caTypeUpdateListGrid');
+	adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+	private _zoomMemoFormSignal = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+	private zoomMemoFormSignal = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
 	caSupplierRecoveryPopUpLoaded: boolean;
-	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
-	}
-	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassignFindForm.componentSetter(element);
-    }
-	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
-	@ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
-    @ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
-	@ViewChild("closureComments") closureComments: DxHtmlEditorComponent;
-    @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
-        this.ca6mPopUpFindForm.componentSetter(element);
-    }
-	@ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
+	dataSegmentFindFormInit = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+	reassignFindFormInit = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
+	standardTextAttachment = viewChild<TipAttachmentBarComponent>("standardTextAttachment");
+	closureAttachment = viewChild<TipAttachmentBarComponent>("closureAttachment");
+    standardTextComments = viewChild<DxHtmlEditorComponent>("standardTextComments");
+	closureComments = viewChild<DxHtmlEditorComponent>("closureComments");
+    ca6mPopUpFindFormInit = viewChild<Ca6mPopUpComponent>(Ca6mPopUpComponent);
+	caSupplierRecoveryPopUpComponent = viewChild<CaSupplierRecoveryPopUpComponent>(CaSupplierRecoveryPopUpComponent);
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caDiscrepancyService: CaDiscrepancyService, router: Router, private cdr: ChangeDetectorRef) {
         super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -195,9 +190,38 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		effect(() => {
 			const record = this.currentLetterScope();
-			this.generalView.update(elements => 
+			this.generalView.update(elements =>
 				elements.map(el => el.isCustomElement  ? el : el.id == 'letterHighest' ? {...el, dataSource: record} : el)
 			);
+		});
+
+		// Effects for setter-based ViewChild properties
+		effect(() => {
+			const element = this.dataSegmentFindFormInit();
+			if (element) {
+				this.dataSegmentFindForm.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.reassignFindFormInit();
+			if (element) {
+				this.reassignFindForm.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.ca6mPopUpFindFormInit();
+			if (element) {
+				this.ca6mPopUpFindForm.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.zoomMemoFormSignal();
+			if (element) {
+				this.zoomMemoForm.set(element);
+			}
 		});
 	}
 
@@ -281,7 +305,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid()?.getGridInstance());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.setLanguageFromUiConfiguration();
 		}
@@ -293,7 +317,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"bindValue": "standardTextModalValue"
 		};
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
-			this.adminUiDrawer.handleAdminUIPaneOpenClose("CADiscrepancyParentId", false);
+			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CADiscrepancyParentId", false);
 		}
 
 		this.userAcceptedAllWarnings.set(false);
@@ -623,7 +647,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						}
 					});
 				}
-				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
 				this.updateViews();
 			});
 		});
@@ -2011,7 +2035,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	openCaTypeChangeModal(confirm?: boolean): void {
 		if ( confirm ) {
-		    this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeUpdateListGrid, this.caTypeListGridHelper);
+		    this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeUpdateListGrid(), this.caTypeListGridHelper);
 		    this.caTypeListGridConfig.onRowClick = ( e ) => {
 		        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick( e )) {
 		            this.changeDocumentType();
@@ -2041,7 +2065,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	changeDocumentType(): void {
 		hideModal('#CaChangeSelect');
-		let dataGrid = this.caTypeUpdateListGrid.getGridInstance();
+		let dataGrid = this.caTypeUpdateListGrid()?.getGridInstance();
 		let selectedRows = dataGrid.getSelectedRowsData();
 		if (selectedRows.length > 0) {
 			let caType = selectedRows[0];
@@ -2057,7 +2081,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}));
 
 			this.caType = this.domain.getCaType();
-			let dataGrid = this.caTypeUpdateListGrid.getGridInstance();
+			let dataGrid = this.caTypeUpdateListGrid()?.getGridInstance();
 			this.saveData(false, true);
 		}
 	}
@@ -2698,12 +2722,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	openZoomMemoFormCaDiscripancy: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm()?.openZoomMemoForm(element);
     }
 
 	forceLoginIdOpen(loginList) {
         this.loginIdContainer = 'loginIdContainer';
-        this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid);
+        this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
         this.loginIdGridData.set(loginList);
         showModal('#forceLoginIdModal');
     }
@@ -2714,8 +2738,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
     forceLoginIdModalClickOk() {
-        let dataGrid = this.forceLoginIdListGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
+        let dataGrid = this.forceLoginIdListGrid()?.getGridInstance();
+        let selectedRows = dataGrid?.getSelectedRowsData();
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
@@ -2731,7 +2755,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.standardTextComments, editorConfig);
+        setHtmlConfigToComponent(this.standardTextComments(), editorConfig);
 	}
 
 	setEditorConfigClosureComments(): void {
@@ -2743,7 +2767,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.closureComments, editorConfig);
+        setHtmlConfigToComponent(this.closureComments(), editorConfig);
     }
 
 	openClosureComments() {
@@ -2845,7 +2869,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					caLineItem: this.caLineItem(),
 					caRecord: this.caRecord(),
 					isStatusViewOnly: this.isStatusViewOnly}
-				this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+				this.caSupplierRecoveryPopUpComponent()?.showCaSupplierRecoveryPopUp(popUpParam);
 			}
 		});
 	}
@@ -2884,8 +2908,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         if (this.caLineItem().closureCommentsEdited) {
-            dmAttachmentBarComponents = [this.closureAttachment];
-            const closureSettings = this.closureAttachment.settings();
+            const closureAttachmentComponent = this.closureAttachment();
+            if (closureAttachmentComponent) {
+                dmAttachmentBarComponents = [closureAttachmentComponent];
+            }
+            const closureSettings = closureAttachmentComponent?.settings();
             this.closureAttachmentSettings = {
                 ...closureSettings,
                 prevAttachGrp: this.prevClsAttachGrp,
@@ -2893,7 +2920,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                     this.domain.getCaRecord().caPn, null, "Closure Comments", this.domain.getCaRecord().casn)
             };
         }
-        let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "descriptionText");
+        let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "descriptionText");
         if (discrepancyAttachment) {
             dmAttachmentBarComponents.push(discrepancyAttachment);
             const discSettings = discrepancyAttachment.settings();
@@ -2905,7 +2932,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 dmWhereUsedDTOList: []
             };
         }
-        let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "eraText");
+        let eraAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "eraText");
         if (eraAttachment) {
             dmAttachmentBarComponents.push(eraAttachment);
             const eraSettings = eraAttachment.settings();
@@ -2917,7 +2944,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 dmWhereUsedDTOList: []
             };
         }
-        let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
+        let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
             const containSettings = containmentAttachment.settings();
@@ -2929,7 +2956,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 dmWhereUsedDTOList: []
             };
         }
-        let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "riskAssessmentText");
+        let riskAssessmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "riskAssessmentText");
         if (riskAssessmentAttachment) {
             dmAttachmentBarComponents.push(riskAssessmentAttachment);
             const riskSettings = riskAssessmentAttachment.settings();

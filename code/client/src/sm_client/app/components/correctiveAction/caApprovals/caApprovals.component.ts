@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, signal, effect } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -106,25 +106,21 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
-	@ViewChild('forceLoginIdApprGrid') forceLoginIdApprGrid: GridComponent;
-	@ViewChild('caApprovalsGrid') caApprovalsGrid: GridComponent;
-	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
-	@ViewChild("approvalComments") approvalComments: DxHtmlEditorComponent;
-	@ViewChild("instructionComments") instructionComments: DxHtmlEditorComponent;
-	@ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
-	@ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
-	@ViewChild("apprRejectComments") apprRejectComments: DxHtmlEditorComponent;
+	forceLoginIdApprGrid = viewChild<GridComponent>('forceLoginIdApprGrid');
+	caApprovalsGrid = viewChild<GridComponent>('caApprovalsGrid');
+	forceLoginIdListGrid = viewChild<GridComponent>('forceLoginIdListGrid');
+	approvalComments = viewChild<DxHtmlEditorComponent>('approvalComments');
+	instructionComments = viewChild<DxHtmlEditorComponent>('instructionComments');
+	updateCommentsAttachment = viewChild<TipAttachmentBarComponent>('updateCommentsAttachment');
+	commentsAttachment = viewChild<TipAttachmentBarComponent>('commentsAttachment');
+	apprRejectComments = viewChild<DxHtmlEditorComponent>('apprRejectComments');
 	updateCommentsAttachSettings: TipAttachmentSettings;
 	commentsAttachSettings: TipAttachmentSettings;
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDownComponent.componentSetter(element);
-    }
+    infoDrillDownComponentSignal = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
-	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-		this.reassignFindForm.componentSetter(element);
-	}
+	reassignFindFormSignal = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caApprovalsService: CaApprovalsService, router: Router, private cdr: ChangeDetectorRef) {
         super('caApprovals', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -134,6 +130,21 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.thisContext = this;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+
+		// Effects for setter-based viewChild signals
+		effect(() => {
+			const element = this.infoDrillDownComponentSignal();
+			if (element) {
+				this.infoDrillDownComponent.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.reassignFindFormSignal();
+			if (element) {
+				this.reassignFindForm.componentSetter(element);
+			}
+		});
 	}
 	
 
@@ -213,9 +224,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-		setHtmlConfigToComponent(this.approvalComments, editorConfig);
-		setHtmlConfigToComponent(this.instructionComments, editorConfig);
-		setHtmlConfigToComponent(this.apprRejectComments, editorConfig);
+		setHtmlConfigToComponent(this.approvalComments(), editorConfig);
+		setHtmlConfigToComponent(this.instructionComments(), editorConfig);
+		setHtmlConfigToComponent(this.apprRejectComments(), editorConfig);
 	}
 
 	setIsStatusViewOnly(disabled: boolean): void {
@@ -360,7 +371,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			if (this.caApprovalsGridData() && this.caApprovalsGridData().length > 0) {
 				// TODO: Fix hlog usage - $log.info('onContentReady');
 				superOnContentReady(e);
-				let dataGrid = this.caApprovalsGrid.getGridInstance();
+				let dataGrid = this.caApprovalsGrid()?.getGridInstance();
 				if (dataGrid) {
 					let keys = dataGrid.getSelectedRowKeys();
 					if (this.domain.nextRowIndex != -1) {
@@ -440,7 +451,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				} else {
 					this.caApprovalsGridData.set(data.approvalsResponseDTO);
 					this.domain.setProcessEnabled(this.caRecord().caStatus == "WA" && this.checkAllApproved());
-					let dataGrid = this.caApprovalsGrid.getGridInstance();
+					let dataGrid = this.caApprovalsGrid()?.getGridInstance();
 					this.refreshMapSource();
 					dataGrid.refresh();
 				}
@@ -840,7 +851,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	yesMarkAsApproved(reassignTo?: string): void {
-		let dataGrid = this.caApprovalsGrid.getGridInstance();
+		let dataGrid = this.caApprovalsGrid()?.getGridInstance();
 		let selectedRowData = dataGrid.getSelectedRowsData()[0];
 		// TODO: Fix hlog usage - $log.info('ApprUserName: ', this.ApprUserName);
 		let params = {
@@ -887,7 +898,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	yesMarkAsReject(reassignTo?: string): void {
 		//yesMarkAsReject () {
-		let dataGrid = this.caApprovalsGrid.getGridInstance();
+		let dataGrid = this.caApprovalsGrid()?.getGridInstance();
 		let selectedRowData = dataGrid.getSelectedRowsData()[0];
 		// TODO: Fix hlog usage - $log.info('ApprUserName: ', this.ApprUserName);
 		let params = {
@@ -1072,7 +1083,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	forceLoginIdApprOk() {
-		let dataGrid = this.forceLoginIdApprGrid.getGridInstance();
+		let dataGrid = this.forceLoginIdApprGrid()?.getGridInstance();
 		let selectedRows = dataGrid.getSelectedRowsData();
 		this.assignToNext = selectedRows[0].loginid;
 		hideModal('#forceLoginIdApprModal');
@@ -1092,7 +1103,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	saveComments(): void {
-        TipAttachmentBarComponent.saveAttachmentBars([this.updateCommentsAttachment]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.updateCommentsAttachment()]).then(() => {
 			let coRecordParams = lodash.clone( this.caRecord() );
             super.formatDatesDB ( coRecordParams );
             // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
@@ -1122,14 +1133,14 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	clearComments(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.updateCommentsAttachment]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.updateCommentsAttachment()]).then(() => {
             this.caData.set({ ...this.caData(), descriptionText: this.previousComments });
             this.caRecord.set({ ...this.caRecord(), attachGrpAppr: this.previousMemoAttachement });
         });
     }
 
 	drilldownApprovedBy(index: number): void {
-        let datagrid = this.caApprovalsGrid.getGridInstance();
+        let datagrid = this.caApprovalsGrid()?.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
@@ -1143,7 +1154,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	drilldownRespFor(index: number): void {
-        let datagrid = this.caApprovalsGrid.getGridInstance();
+        let datagrid = this.caApprovalsGrid()?.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
@@ -1205,8 +1216,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				return newData;
 			});
 
-			this.caApprovalsGrid.getGridInstance().refresh();
-			this.caApprovalsGrid.getGridInstance().repaint();
+			this.caApprovalsGrid()?.getGridInstance().refresh();
+			this.caApprovalsGrid()?.getGridInstance().repaint();
 			this.sortApprovals();
 		}
 	}
@@ -1225,7 +1236,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	forceLoginIdOpen(loginList) {
 		this.loginIdContainer = 'loginIdContainer';
-		this.loginIdGridConfig = this.getLoginIdGridConfig(this.loginIdContainer, this.forceLoginIdListGrid);
+		this.loginIdGridConfig = this.getLoginIdGridConfig(this.loginIdContainer, this.forceLoginIdListGrid());
 		this.loginIdGridData = loginList;
 		showModal('#forceLoginIdModal');
 	}
@@ -1236,7 +1247,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	forceLoginIdModalClickOk() {
-		let dataGrid = this.forceLoginIdListGrid.getGridInstance();
+		let dataGrid = this.forceLoginIdListGrid()?.getGridInstance();
 		let selectedRows = dataGrid.getSelectedRowsData();
 		this.assignToTemp = selectedRows[0].loginid;
 		hideModal('#forceLoginIdModal');
@@ -1288,7 +1299,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        const settings = this.updateCommentsAttachment.settings();
+        const settings = this.updateCommentsAttachment()?.settings();
         this.updateCommentsAttachSettings = {
             ...settings,
             prevAttachGrp: this.previousMemoAttachement,
@@ -1300,8 +1311,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.updateCommentsAttachSettings],
-            this.updateCommentsAttachment.attachmentService,
-            this.updateCommentsAttachment.lang()
+            this.updateCommentsAttachment()?.attachmentService,
+            this.updateCommentsAttachment()?.lang()
         );
     }
 

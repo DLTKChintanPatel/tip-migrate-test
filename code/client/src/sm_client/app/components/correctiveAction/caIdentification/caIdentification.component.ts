@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, viewChildren, signal, computed, effect, ViewChildren, QueryList } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, viewChildren, signal, computed, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -204,7 +204,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     originalReleaseNumber: number;
 	loadedPartNumber: string;
 
-	@ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
+	elementComponentList = viewChildren(TipQaUiSignalComponent);
 	poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     poNumberFindFormComponent = viewChild(PoNumberFindFormComponent);
 	alternateFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
@@ -811,7 +811,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				if (!this.caRecord) {
 					this.setScreenViewOnly();
 				}
-				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
 
 				if (this.stateParams.flowOverItemMasterDataSegments) {
 					this.lookupPartNumber(true);
@@ -4087,7 +4087,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openZoomMemoFormIdent: TipQaUiEvent = (e, element) => {
 		this.zoomElement = element;
-		this.zoomMemoForm.openZoomMemoForm(element)
+		this.zoomMemoForm().openZoomMemoForm(element)
 	}
 
 	updateFactoryList() {
