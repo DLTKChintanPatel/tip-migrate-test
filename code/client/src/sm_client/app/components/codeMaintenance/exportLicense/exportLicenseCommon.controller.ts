@@ -179,16 +179,27 @@ export class ExportLicenseCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         if (this.domain.commentAttachment) {
-            this.domain.commentAttachment.settings.prevAttachGrp = this.prevAttachGrp;
-            this.domain.commentAttachment.settings.attachmentGrp = this.domain.record.attachmentGrp;
-            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, 
-                "Export License", this.domain.record.exportLicense);
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+            const commentSettings = this.domain.commentAttachment.settings();
+            this.domain.commentAttachmentSettings = {
+                ...commentSettings,
+                prevAttachGrp: this.prevAttachGrp,
+                attachmentGrp: this.domain.record.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null,
+                    "Export License", this.domain.record.exportLicense)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.commentAttachmentSettings],
+                this.domain.commentAttachment.attachmentService,
+                this.domain.commentAttachment.lang()
+            );
         }
     }
 
     updateDmWhereAfterLicenseUpdate(prevLicense?:string, currLicense?: string): void {
-        if(this.domain.commentAttachment.settings.prevAttachGrp == this.domain.commentAttachment.settings.attachmentGrp && prevLicense != currLicense) {
+        const commentSettings = this.domain.commentAttachment.settings();
+        if(commentSettings.prevAttachGrp == commentSettings.attachmentGrp && prevLicense != currLicense) {
             this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currLicense,prevLicense, null);
         }
     }

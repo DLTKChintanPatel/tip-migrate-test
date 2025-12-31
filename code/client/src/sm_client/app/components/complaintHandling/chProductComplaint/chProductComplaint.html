@@ -15,13 +15,13 @@
                 <button id='chProductComplaintButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{lang().ADD_LETTER}}">
+                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='chProductComplaintButton6' class="btn btn-default" [disabled]="!canDeleteLetter()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button id='chProductComplaintButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
+                <button id='chProductComplaintButton7' class="btn btn-default" [disabled]="isStatusViewOnly() || hasDependency()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -38,13 +38,13 @@
                             (click)="openClosureComments()" 
                         >{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{lang().STANDARD_TEXT}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable() || isStatusViewOnly()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly()">{{lang().STANDARD_TEXT}}</button>
                         <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="domain.isFromChUIConfig">{{lang().VIEW_LETTER_LIST}}</button>
                         <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCompPopup)"
                         [ngClass]="{'required-button': chTypeObject?.frcCmpltCompPop == 'T'}"
                         [hidden]="chTypeObject?.typeCompPopup === 0"
-                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{lang().POP_UP_DETAILS}}</button>
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly()">{{lang().POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
@@ -74,31 +74,31 @@
             </tip-ui-sortable>
         </div>
         <div class="row">
-            <div class="col-md-2" *ngIf="!isChNonTraceable">
+            <div class="col-md-2" *ngIf="!isChNonTraceable()">
                 <tip-grid #serialAssignGrid
-                    [gridContainer]="serialAssignGridContainer" 
-                    [gridConfig]="serialAssignGridConfig"
-                    [results]="serialAssignGridData" 
-                    [stateGenericName]="serialAssignGridGenericName" 
+                    [gridContainer]="serialAssignGridContainer"
+                    [gridConfig]="serialAssignGridConfig()"
+                    [results]="serialAssignGridData()"
+                    [stateGenericName]="serialAssignGridGenericName"
                     [gridHelper]="serialAssignGridHelper"
                     [lang]="lang()">
                 </tip-grid>
             </div>
-            <div [ngClass]="{'col-md-12' : isChNonTraceable, 'col-md-10' : !isChNonTraceable}">
+            <div [ngClass]="{'col-md-12' : isChNonTraceable(), 'col-md-10' : !isChNonTraceable()}">
                 <div>
                     <ul class="nav nav-tabs" role="tablist">
-                        <li id="productTab" role="presentation" class="productComplaintTablinks active"  (click)="openTab($event, 'product', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewProduct">
+                        <li id="productTab" role="presentation" class="productComplaintTablinks active"  (click)="openTab($event, 'product', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewProduct()">
                             <a id="productTabId" attr.title="{{lang().PRODUCT}}" (click)="productComplaintTabChanged(false)" class="inner_tab wrap-lablel " aria-controls="">
                                 {{lang().PRODUCT}}
                             </a>
                         </li>
-                        <li id="complaintTab" role="presentation" class="productComplaintTablinks" (click)="openTab($event, 'complaint', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewComplaint">
+                        <li id="complaintTab" role="presentation" class="productComplaintTablinks" (click)="openTab($event, 'complaint', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewComplaint()">
                             <a id="complaintTabId" attr.title="{{lang().COMPLAINT}}" (click)="productComplaintTabChanged(true)" class="inner_tab wrap-lablel " aria-controls="">
                                 {{lang().COMPLAINT}}
                             </a>
                         </li>
                     </ul>
-                    <div id="product" class="productComplaintTab" [ngStyle]="{'display': !complaintVisible ? 'block' : 'none'}">
+                    <div id="product" class="productComplaintTab" [ngStyle]="{'display': !complaintVisible() ? 'block' : 'none'}">
                         <tip-ui-sortable
                             connectWith="#CHProductComplaintParentId .tipitem"
                             className="row tipitem margin-betn-divs"
@@ -128,7 +128,7 @@
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
                     </div>
-                    <div id="complaint" class="productComplaintTab" [ngStyle]="{'display': complaintVisible ? 'block' : 'none'}">
+                    <div id="complaint" class="productComplaintTab" [ngStyle]="{'display': complaintVisible() ? 'block' : 'none'}">
                         <tip-ui-sortable
                             connectWith="#CHProductComplaintParentId .tipitem"
                             className="row tipitem margin-betn-divs"
@@ -279,10 +279,10 @@
                             <div class="col-sm-12">
                                 <span>{{lang().UNASSIGNED}}</span>
                                 <tip-grid #traceGrid
-                                    [gridContainer]="traceGridContainer" 
-                                    [gridConfig]="traceGridConfig"
-                                    [results]="traceGridData" 
-                                    [stateGenericName]="traceGridGenericName" 
+                                    [gridContainer]="traceGridContainer"
+                                    [gridConfig]="traceGridConfig()"
+                                    [results]="traceGridData()"
+                                    [stateGenericName]="traceGridGenericName"
                                     [gridHelper]="traceGridHelper"
                                     [lang]="lang()">
                                 </tip-grid>
@@ -310,10 +310,10 @@
                             <div class="col-sm-12">
                                 <span>{{lang().ASSIGNED}}</span>
                                 <tip-grid #assignGrid
-                                    [gridContainer]="assignGridContainer" 
-                                    [gridConfig]="assignGridConfig"
-                                    [results]="assignGridData" 
-                                    [stateGenericName]="assignGridGenericName" 
+                                    [gridContainer]="assignGridContainer"
+                                    [gridConfig]="assignGridConfig()"
+                                    [results]="assignGridData()"
+                                    [stateGenericName]="assignGridGenericName"
                                     [gridHelper]="assignGridHelper"
                                     [lang]="lang()">
                                 </tip-grid>
@@ -341,10 +341,10 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-grid #letterListGrid
-                            [gridContainer]="letterListGridContainer" 
+                            [gridContainer]="letterListGridContainer"
                             [gridConfig]="letterListGridConfig"
-                            [results]="letterListGridData" 
-                            [stateGenericName]="letterListGridGenericName" 
+                            [results]="letterListGridData()"
+                            [stateGenericName]="letterListGridGenericName"
                             [gridHelper]="letterListGridHelper"
                             [lang]="lang()">
                         </tip-grid>

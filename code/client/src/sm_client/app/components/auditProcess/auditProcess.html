@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
@@ -36,7 +35,9 @@
     <div class="pull-right">
         <!-- <div class="div-display-inline"> -->
 
-            <button *ngIf="canClickDone()" id='auditProcessButton15' class="btn btn-primary btn-md" type="button" name="button" (click)="onDoneClick()">{{lang().DONE}}</button>
+            @if (canClickDone()) {
+                <button id='auditProcessButton15' class="btn btn-primary btn-md" type="button" name="button" (click)="onDoneClick()">{{lang().DONE}}</button>
+            }
         <!-- </div> -->
         <!-- <div class="div-display-inline" > -->
             <button [hidden]="!viewPreviewCriteriaButton()" id='auditProcessButton16' class="btn btn-primary btn-md" type="button" name="button" (click)="clickPreviewCrit()">{{lang().PREVIEW_CRITERIA}}</button>
@@ -63,17 +64,18 @@
         <!-- </div> -->
     </div>
     <div class="pull-right">
-        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-        <button id='auditProcessButton3' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-        
-		<tip-nav-bar 
-		*ngIf = "!isHidden()"
-		[lang]= "lang()"
-		[currentGridState] = "domain.gridStateInfo"
-		[allowPrevious] = "allowPrev()"
-		[allowNext] = "allowNext()"
-		(onNavigation) = "navigationClicked($event)"
-			></tip-nav-bar>    
+        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='auditProcessButton3' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>
+
+		@if (!isHidden()) {
+			<tip-nav-bar
+			[lang]= "lang()"
+			[currentGridState] = "domain.gridStateInfo"
+			[allowPrevious] = "allowPrev()"
+			[allowNext] = "allowNext()"
+			(onNavigation) = "navigationClicked($event)"
+				></tip-nav-bar>
+		}
         <button id='auditProcessButton8' class="btn" attr.title="{{lang().NEW}}" [disabled]="!canEditAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         <button id='auditProcessButton9' class="btn" attr.title="{{lang().DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button id='auditProcessButton10' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -130,10 +132,10 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid 
-                            [gridContainer]="amTypeListGridContainer" 
-                            [gridConfig]="amTypeListGridConfig" 
-                            [results]="amTypeListGridData">
+                        <tip-grid
+                            [gridContainer]="amTypeListGridContainer"
+                            [gridConfig]="amTypeListGridConfig()"
+                            [results]="amTypeListGridData()">
                         </tip-grid>
                     </div>
                 </div>
@@ -247,7 +249,7 @@
                 <div class="modal-title text-right">    
                     <button id='auditProcessButton33' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                     <button id='auditProcessButton34' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button id='auditProcessButton35' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='auditProcessButton35' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport().useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body">
@@ -257,28 +259,28 @@
                             <legend class="scheduler-border">{{lang().REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='auditProcess1' type="radio" [(ngModel)]="processReport.reportOption" value="selectedHeaderAm"
+                                    <input id='auditProcess1' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="onProcessReportChange('reportOption', $event)" value="selectedHeaderAm"
                                     (focus)="helpModalListener(lang().PRINT_CURRENT_RECORD, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" />
                                     <label>{{lang().PRINT_CURRENT_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='auditProcess4' type="radio" [(ngModel)]="processReport.reportOption" value="selectedAm"
+                                    <input id='auditProcess4' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="onProcessReportChange('reportOption', $event)" value="selectedAm"
                                     (focus)="helpModalListener(lang().PRINT_SELECTED_AUDITS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
                                     <label>{{lang().PRINT_SELECTED_AUDITS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='auditProcess3' type="radio" [(ngModel)]="processReport.reportOption" value="allAmInCq"
+                                    <input id='auditProcess3' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="onProcessReportChange('reportOption', $event)" value="allAmInCq"
                                     (focus)="helpModalListener(lang().PRINT_ALL_AUDITS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
                                     <label>{{lang().PRINT_ALL_AUDITS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='auditProcess2' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllAm"
+                                    <input id='auditProcess2' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="onProcessReportChange('reportOption', $event)" value="listOfAllAm"
                                     (focus)="helpModalListener(lang().PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
                                     <label>{{lang().PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -292,7 +294,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input id='auditProcess5' [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        <input id='auditProcess5' [disabled]="printRelAttachDisable()" type="checkbox" [ngModel]="processReport().printRelatedAttachments" (ngModelChange)="onProcessReportChange('printRelatedAttachments', $event)"
                                         (focus)="helpModalListener(lang().PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
                                     </div>
                                 </div>
@@ -301,7 +303,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input id='auditProcess6' type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        <input id='auditProcess6' type="checkbox" [ngModel]="processReport().headerImage" (ngModelChange)="onProcessReportChange('headerImage', $event)"
                                         (focus)="helpModalListener(lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
                                     </div>
                                 </div>
@@ -316,6 +318,12 @@
 
 <tip-email-report [lang]="lang()" (reportSelectChoice)="reportSelectChoice($event)"></tip-email-report>
 <tip-download-file [lang]="lang()"></tip-download-file>
-<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="lang()"></tip-info-drill-down>
-<tip-audit-trail *ngIf="auditTrailComponent.componentLoaded" [lang]="lang()"></tip-audit-trail>
-<tip-popup [lang]="lang()" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="'AM'" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
+@if (domain.infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (auditTrailComponent.componentLoaded) {
+    <tip-audit-trail [lang]="lang()"></tip-audit-trail>
+}
+@if (domain.tipPopupComponent.componentLoaded) {
+    <tip-popup [lang]="lang()" [moduleType]="'AM'" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
+}

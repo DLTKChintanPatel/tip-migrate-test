@@ -1,5 +1,4 @@
-<!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     
     <div class="white-bk">
         <div class="row">
@@ -7,14 +6,14 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{lang().CA_NUMBER}}</label>
-                        <input id='caEscalationFormView1' type="text" class="form-control" [ngModel]="record.canumber"
+                        <input id='caEscalationFormView1' type="text" class="form-control" [ngModel]="record().canumber"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().CA_NUMBER, 'CA_Number', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:0')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
                         <label class="wrap-lablel">{{lang().STATUS}}</label>
-                        <input id='caEscalationFormView2' type="text" class="form-control" [ngModel]="record.caStatus"
+                        <input id='caEscalationFormView2' type="text" class="form-control" [ngModel]="record().caStatus"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().STATUS, 'Status_Code', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:1')" >
                     </div>
                 </div>
@@ -24,8 +23,8 @@
                         <tip-date-field
                             inputId="caEscalationFormView3"
                             className="form-control"
-                            [value]="record.caFlwActionDue" 
-                            (onFocusIn)="helpModalListener(lang().DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')" 
+                            [value]="record().caFlwActionDue"
+                            (onFocusIn)="helpModalListener(lang().DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')"
                             readOnly="true">
                         </tip-date-field>
                     </div>
@@ -36,8 +35,8 @@
                         <tip-date-field
                             inputId="caEscalationFormView4"
                             className="form-control"
-                            [value]="record.caDateReq" 
-                            (onFocusIn)="helpModalListener(lang().DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')" 
+                            [value]="record().caDateReq"
+                            (onFocusIn)="helpModalListener(lang().DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')"
                             readOnly="true">
                         </tip-date-field>
                     </div>
@@ -48,8 +47,8 @@
                         <tip-date-field
                             inputId="caEscalationFormView5"
                             className="form-control"
-                            [value]="record.caExtension" 
-                            (onFocusIn)="helpModalListener(lang().DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')" 
+                            [value]="record().caExtension"
+                            (onFocusIn)="helpModalListener(lang().DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')"
                             readOnly="true">
                         </tip-date-field>
                     </div>
@@ -60,8 +59,8 @@
                         <tip-date-field
                             inputId="caEscalationFormView6"
                             className="form-control"
-                            [value]="record.customerDueDate" 
-                            (onFocusIn)="helpModalListener(lang().CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')" 
+                            [value]="record().customerDueDate"
+                            (onFocusIn)="helpModalListener(lang().CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')"
                             readOnly="true">
                         </tip-date-field>
                     </div>
@@ -77,16 +76,16 @@
                             min="1900-01-01"
                             max="9999-12-31"
                             [showMessageInModal]="true"
-                            [(value)]="record.nextEscDate"
-                            [readOnly]="readOnly"
-                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()">
+                            [value]="record().nextEscDate"
+                            (valueChange)="onRecordDateChange('nextEscDate', $event)"
+                            [readOnly]="readOnly()">
                         </tip-date-field>
                     </div>
                 </div>
                 <div class="row">
                         <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                             <label class="wrap-lablel">{{lang().BUSINESS_UNIT}}</label>
-                            <input id='caEscalationFormView7' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                            <input id='caEscalationFormView7' type="text" class="form-control" [ngModel]="record().businessUnit" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:7')" >
                         </div>
                 </div>
@@ -94,10 +93,11 @@
                     <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
                         <label class="wrap-lablel">{{lang().LAST_ESC_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
-                            <input id='caEscalationFormView8' type="text" class="form-control" [(ngModel)]="record.lastEscLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
-                                [disabled]="readOnly" name="none" autocomplete="off"
+                            <input id='caEscalationFormView8' type="text" class="form-control" [ngModel]="record().lastEscLoginid" maxlength="8"
+                                (ngModelChange)="onRecordPropertyChange('lastEscLoginid', $event)"
+                                [disabled]="readOnly()" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().LAST_ESC_ID, 'Last_Escalation_ID', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:8')" >
-                            <span (click)="openLoginIdFindForm()" *ngIf="!domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
+                            <span (click)="openLoginIdFindForm()" *ngIf="!domain.isViewOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="drilldownEscalationId()"><i
                                     class="glyphicon glyphicon-info-sign"></i></span>
@@ -111,10 +111,10 @@
                         <div class="tipitem margin-betn-divs">
                             <label class="section-font-size-header" (focus)="helpModalListener(lang().TASK_PLANNING, 'Task_Planning_GB', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:9')" >{{ lang().TASK_PLANNING }}</label>
                             <div class="tipitem margin-betn-divs">
-                                <tip-grid 
+                                <tip-grid
                                     [gridContainer]="taskPlanGridContainer"
-                                    [gridConfig]="taskPlanGridConfig"
-                                    [results]="orignalCaTaskPlanGridData"
+                                    [gridConfig]="taskPlanGridConfig()"
+                                    [results]="orignalCaTaskPlanGridData()"
                                     [stateGenericName]="taskPlanGridGenericName"
                                     [gridHelper]="taskPlanGridHelper"
                                     [templates]="[
@@ -136,16 +136,16 @@
 <ng-template #loginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!readOnly" 
+        <i *ngIf="!readOnly()"
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormGrid(options.rowIndex)"></i>
     </div>
 </ng-template>
 
 <ng-template #loginIdEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="currentSelectedRecord.lastEscLoginid" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
+        <dx-text-box [value]="currentSelectedRecord().lastEscLoginid" [maxLength]="8"  [inputAttr]="{'style': 'text-transform: lowercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
         </dx-text-box>
-        <i *ngIf="!readOnly" 
+        <i *ngIf="!readOnly()"
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormGrid(options.rowIndex)"></i>
     </div>
 </ng-template>

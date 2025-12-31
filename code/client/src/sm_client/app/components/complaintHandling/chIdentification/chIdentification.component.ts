@@ -95,7 +95,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     stateName: string;
     traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    traceBySerialGridData: TraceSerialGridRecod[];
+    traceBySerialGridData = signal<TraceSerialGridRecod[]>([]);
     traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>;
     traceBySerialGridSelectedData: string[];
     traceBySerialGridSelectedDataByTransSn: string[];
@@ -119,7 +119,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     isPaCommentsUpdating: boolean;
     paUpdatedComments: string[];
     isTraceByNone: boolean;
-    isTraceBySerial : boolean | string;
+    isTraceBySerial = signal<boolean | string>(false);
     isTraceByLotDateHeat: boolean | string;
     serialMasterList: ChSerialMaster[];
     chTypeObject: ChType;
@@ -140,16 +140,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     validData: boolean;
     isChUpdating: boolean;
     isStatusViewOnly: boolean;
-    disOkRemoveSerialBtn: boolean;
-    chPn: string;
+    disOkRemoveSerialBtn = signal<boolean>(true);
+    chPn = signal<string>("");
     chSerialProductList: ChSerialProductDTO[];
     disSerial: boolean;
-    serialPattern: string;
-    startSerialNum: string;
-    endSerialNum: string;
-    invalidSerialRange: boolean;
+    serialPattern = signal<string>("");
+    startSerialNum = signal<string>("");
+    endSerialNum = signal<string>("");
+    invalidSerialRange = signal<boolean>(false);
     invalidSerialRangeMessage: string;
-    numberOfSn: number;
+    numberOfSn = signal<number>(0);
     warningMessForSerial: string;
     workOrderSerials: TraceSerialGridRecod[];
     selectedRowIndex: number;
@@ -362,10 +362,10 @@ constructor(
         this.isPaCommentsUpdating = false;
         this.paUpdatedComments = null;
 
-        if (this.domain.isChCreating) {
+        if (this.domain.isChCreating()) {
             console.log("chTypeObj: ", this.domain.getChTypeObject());
             this.isTraceByNone = true;
-            this.isTraceBySerial = false;
+            this.isTraceBySerial.set(false);
             super.emptyHeaderInfo();
         }
         // this.lookUp = {};
@@ -411,7 +411,7 @@ constructor(
             this.initUISortingOptions();
             this.loadChIdentificationData();
             this.serialsAlreadyAssigned = false;
-            if (this.domain.isChCreating && this.domain.isShopFloorCh && this.domain.sfeWorkOrder) {
+            if (this.domain.isChCreating() && this.domain.isShopFloorCh && this.domain.sfeWorkOrder) {
                 // Creating new CH from ShopFloor
                 this.chRecord.chnumber = '';
                 this.chRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
@@ -442,7 +442,7 @@ constructor(
             }
         }
         // Set initial quantity for new records
-        if (this.domain.isChCreating) {
+        if (this.domain.isChCreating()) {
             this.chRecord.chQtyCh = this.chRecord.chLotQty || 0;
         }
     }
@@ -504,7 +504,7 @@ constructor(
     }
 
     saveData(): void {
-        if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
+        if (this.domain.isChCreating() && !this.serialsAlreadyAssigned) {
             if (this.isSfeLinkedSerializedCh()) {
                 this.handleLinkedSerializedAssignment();
             } else {
@@ -522,6 +522,8 @@ constructor(
         this.chRecordOrig = lodash.cloneDeep(this.chRecord);
         this.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView(), this.quantityView(), this.customerIdentificationView(), this.reportedByView(), this.CHDrawerView());
         uiLayoutUtils.bindDataSourceToAllUiElements(this.getCombinedArrayOfAllSections(), this);
+        // ✨ Trigger refresh to update UI after data binding (critical for NEW status records in OnPush mode)
+        this.refreshDataSource.update(v => v + 1);
     }
 
     clickWarningYes(): void {
@@ -643,7 +645,7 @@ constructor(
     }
 
     private proceedWithSave(cleanup?: boolean): void {
-        if (this.domain.isChCreating || this.domain.isChUpdating || cleanup) {
+        if (this.domain.isChCreating() || this.domain.isChUpdating() || cleanup) {
             if (this.chRecord.chPo) {
                 this.chRecord.chPo = (this.chRecord.chPo).toUpperCase();
             }
@@ -667,17 +669,17 @@ constructor(
 
             chRecordParams.loginId = this.userData.loginId;
             chRecordParams.businessUnit = this.userData.businessUnit;
-            chRecordParams.isChCreating = this.domain.isChCreating;
-            chRecordParams.isChUpdating = this.domain.isChUpdating;
+            chRecordParams.isChCreating = this.domain.isChCreating();
+            chRecordParams.isChUpdating = this.domain.isChUpdating();
             // chRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
             // chRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
             // if (chRecordParams.isPaCommentsUpdating) {
             //     chRecordParams.paComments = this.paUpdatedComments;
             // }
             chRecordParams.chsn = this.chRecord.chsn ? this.chRecord.chsn : 0;
-            if (this.domain.isChCreating || this.domain.serialsAddedToCh) {
+            if (this.domain.isChCreating() || this.domain.serialsAddedToCh) {
                 chRecordParams.isSerialized = false;
-                if (this.isTraceBySerial == true || this.isTraceBySerial == 'T') {
+                if (this.isTraceBySerial() == true || this.isTraceBySerial() == 'T') {
                     chRecordParams.isSerialized = true;
                 }
                 chRecordParams.isLotControlled = false;
@@ -701,7 +703,7 @@ constructor(
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
-                            if (this.domain.isChCreating) {
+                            if (this.domain.isChCreating()) {
                                 this.domain.isGridUninitializedAfterRecordCreation = true;
                             }
                             this.getChRecordInfo(data).then(() => {
@@ -745,7 +747,7 @@ constructor(
                     this.enableDisableFields();
                     // this.disableChQtyFldIfSerialized();
 
-                    if (this.domain.isChUpdating) {
+                    if (this.domain.isChUpdating()) {
                         this.updateViews();
                         this.resetEditFlags();
                         this.isChUpdating = false;
@@ -755,7 +757,7 @@ constructor(
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
-                        this.domain.isChCreating = false;
+                        this.domain.isChCreating.set(false);
                         this.domain.setChType("");
                         this.domain.setChTypeObject({});
                         this.domain.firstLetterAdded = true;
@@ -777,7 +779,6 @@ constructor(
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
         this.resetEditFlags();
         this.updateViews();
-        // this.navigate([this.convertStateToRoute('app.nonconformance.chlist')]);
         super.navigateToPage('chlist');
     }
 
@@ -902,12 +903,12 @@ constructor(
     }
 
     setTraceableByPart(partObject: GItemMaster): void {
-        this.isTraceBySerial = partObject.traceBySerialNumber == 'T' ? true : false;
+        this.isTraceBySerial.set(partObject.traceBySerialNumber == 'T' ? true : false);
         let traceByLot = partObject.traceByLotCode == 'T' ? true : false;
         let traceByDate = partObject.traceByDateCode == 'T' ? true : false;
         let traceByHeat = partObject.traceByHeatCode == 'T' ? true : false;
         this.isTraceByLotDateHeat = traceByLot || traceByDate || traceByHeat;
-        this.isTraceByNone = !(this.isTraceBySerial || this.isTraceByLotDateHeat);
+        this.isTraceByNone = !(this.isTraceBySerial() || this.isTraceByLotDateHeat);
     }
 
     popUpTracebilityModal(): void {
@@ -998,7 +999,7 @@ constructor(
         //         }
         //     });
         // } else {
-        this.isTraceBySerial = false;
+        this.isTraceBySerial.set(false);
         // this.isTraceByLotDateHeat = false;
         // if (this.isTraceByLotDateHeatDisabled) {
         //     this.isTraceByLotDateHeat = true;
@@ -1018,7 +1019,7 @@ constructor(
 
     clickOkOnTraceModal(): void {
         // this.isTraceBySerial = isSerialized? isSerialized : false;
-        if (this.isTraceBySerial) {
+        if (this.isTraceBySerial()) {
             this.createSerial();
         } else {
             this.saveChDataToDb();
@@ -1027,9 +1028,9 @@ constructor(
 
     createSerial(): void {
         //Modal for Serial Number generation
-        this.disOkRemoveSerialBtn = true;
+        this.disOkRemoveSerialBtn.set(true);
         showModal("#traceBySerial");
-        this.chPn = this.chRecord.chPn;
+        this.chPn.set(this.chRecord.chPn);
         this.loadTraceBySerialGrid();
     }
 
@@ -1045,12 +1046,13 @@ constructor(
             } else {
                 this.chSerialProductList = data.chSerialProductList;
                 this.serialMasterList =  data.chSerialMasterList;
-                this.traceBySerialGridData = [];
+                const newTraceBySerialGridData: TraceSerialGridRecod[] = [];
 
                 for (let i = 0; i < this.serialMasterList.length; i++) {
                     let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
-                    this.traceBySerialGridData.push(serial);
+                    newTraceBySerialGridData.push(serial);
                 }
+                this.traceBySerialGridData.set(newTraceBySerialGridData);
 
                 if(shouldOpenSerialModal) {
                     this.createSerial();
@@ -1067,18 +1069,18 @@ constructor(
 
     traceBySerialOk(): void {
         // validation
-        if (!this.disSerial || this.traceBySerialGridData.length > 0) {
-            this.domain.isChUpdating = true;
+        if (!this.disSerial || this.traceBySerialGridData().length > 0) {
+            this.domain.isChUpdating.set(true);
             this.isChUpdating = true;
-            this.isTraceBySerial = true;
+            this.isTraceBySerial.set(true);
             this.domain.serialsAddedToCh = true;
         }
         if (this.isSerialRemoved) {
-            this.domain.isChUpdating = true;
-            if (this.traceBySerialGridData.length == 0) {
-                this.disOkRemoveSerialBtn = true;
+            this.domain.isChUpdating.set(true);
+            if (this.traceBySerialGridData().length == 0) {
+                this.disOkRemoveSerialBtn.set(true);
             } else {
-                this.disOkRemoveSerialBtn = false;
+                this.disOkRemoveSerialBtn.set(false);
             }
         }
         $log.info('traceBySerialOk');
@@ -1095,7 +1097,7 @@ constructor(
 
         // ROBUST APPROACH: Always preserve original quantity if user manually entered one
         // and serial count is 0 (i.e., all serials were removed)
-        if (this.originalChQtyCh > 0 && this.traceBySerialGridData.length === 0) {
+        if (this.originalChQtyCh > 0 && this.traceBySerialGridData().length === 0) {
             // User had originally entered a quantity and now all serials are removed
             // Preserve the original quantity regardless of serialization status
             this.chRecord.chQtyCh = this.originalChQtyCh;
@@ -1104,7 +1106,7 @@ constructor(
             this.chRecord.chQtyCh = this.originalChQtyCh;
         } else {
             // For truly serialized items or when no original quantity exists, use serial count
-            this.chRecord.chQtyCh = this.traceBySerialGridData.length;
+            this.chRecord.chQtyCh = this.traceBySerialGridData().length;
         }
 
         // if (this.isTraceByLotDateHeat) {
@@ -1112,7 +1114,7 @@ constructor(
         //     angular.element('#traceByLot').modal('show');
         //     this.loadTraceByLotGrid();
         // } else {
-        this.populateChSerialMaster(this.traceBySerialGridData);
+        this.populateChSerialMaster(this.traceBySerialGridData());
         this.saveChDataToDb();
 
         // Dispatch event to notify other components
@@ -1122,32 +1124,32 @@ constructor(
 
     traceBySerialClick(): void {
         this.isTraceByNone = false;
-        if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
+        if (this.isTraceBySerial() == false && this.isTraceByLotDateHeat == false) {
             this.isTraceByNone = true;
         }
     }
 
     clearTraceBySerialFields(): void {
-        this.serialPattern = "";
-        this.startSerialNum = "";
-        this.endSerialNum = "";
+        this.serialPattern.set("");
+        this.startSerialNum.set("");
+        this.endSerialNum.set("");
     }
 
     addSerialsFromFile (): void {
-        this.invalidSerialRange = false;
+        this.invalidSerialRange.set(false);
         getSerialsFromFile().then((serials: string[]) => {
             if (serials.length) {
                 let params = {
                     "serialNumbers":         serials,
-                    "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNumber),
-                    "serialPattern":         this.serialPattern,
+                    "preexistSerialNumbers": this.traceBySerialGridData().map(item => item.serialNumber),
+                    "serialPattern":         this.serialPattern(),
                     "quantity":              this.chRecord.chLotQty,
                     "moduleType":            'CH',
                     "businessUnit":          this.userData.businessUnit
                 };
                 this.chIdentificationService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
-                        this.invalidSerialRange = true;
+                        this.invalidSerialRange.set(true);
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                         if (data.message == 'SERIAL_IS_TOO_LONG') {
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
@@ -1156,83 +1158,92 @@ constructor(
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData().map(item => ({serialNumber: item.serialNumber}));
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
+                        const newSerials: TraceSerialGridRecod[] = [...this.traceBySerialGridData()];
                         for (let serial of data.serialNumbers) {
-                            this.traceBySerialGridData.push({
+                            newSerials.push({
                                 "serialNumber": serial
                             });
-                            this.disOkRemoveSerialBtn = false;
+                            this.disOkRemoveSerialBtn.set(false);
                         }
-                        this.numberOfSn = this.traceBySerialGridData.length;
+                        this.traceBySerialGridData.set(newSerials);
+                        this.numberOfSn.set(this.traceBySerialGridData().length);
                         this.domain.shouldAutoAllocateSerial = true;
                     }
                 });
             }
         }, (message) => {
-            this.invalidSerialRange = true;
+            this.invalidSerialRange.set(true);
             this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
     generateSerialNums(): void {
-        let serialsList: TraceSerialGridRecod[] = this.traceBySerialGridData;
-        this.numberOfSn = serialsList.length;
+        let serialsList: TraceSerialGridRecod[] = [...this.traceBySerialGridData()];
+        this.numberOfSn.set(serialsList.length);
         let params: SerialNumberRangeRequestDTO = {
-            "serialPattern":  this.serialPattern,
-            "startingSerial": this.startSerialNum,
-            "endingSerial":   this.endSerialNum,
+            "serialPattern":  this.serialPattern(),
+            "startingSerial": this.startSerialNum(),
+            "endingSerial":   this.endSerialNum(),
             "quantity":       this.chRecord.chLotQty && this.chRecord.chLotQty > 0 ? this.chRecord.chLotQty - serialsList.length : 0
         };
 
-        this.chIdentificationService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
-            this.invalidSerialRangeMessage = '';
+        this.chIdentificationService.getSerialNumberRange(params).subscribe({
+            next: (data) => {
+                this.invalidSerialRange.set(false);
+                this.invalidSerialRangeMessage = '';
 
-            if (data.message) {
-                this.invalidSerialRange = true;
-                switch (data.messageCode) {
-                    case 1: {
-                        let msg = this.lang().SN_END_MATCH_EXPECTED;
-                        this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
-                        break;
+                if (data.message) {
+                    this.invalidSerialRange.set(true);
+                    switch (data.messageCode) {
+                        case 1: {
+                            let msg = this.lang().SN_END_MATCH_EXPECTED;
+                            this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
+                            break;
+                        }
+                        case 2:
+                            this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
+                            break;
+                        case 3:
+                            this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
+                            break;
+                        case 5:
+                            this.invalidSerialRangeMessage = data.message + " " + data.messageText;
+                            break;
+                        case 6:
+                            this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
+                            break;
+                        default:
+                            this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                     }
-                    case 2:
-                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
-                        break;
-                    case 3:
-                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
-                        break;
-                    case 5:
-                        this.invalidSerialRangeMessage = data.message + " " + data.messageText;
-                        break;
-                    case 6:
-                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
-                        break;
-                    default:
-                        this.invalidSerialRangeMessage = this.getVariMessage(data.message);
-                }
-            } else {
-                if (!this.chRecord.chLotQty || data.serialNumbers.length + this.numberOfSn <= this.chRecord.chLotQty) {
-                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
-                    this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
-                    let serialNum = '';
-                    for (let i = 0; i < data.serialNumbers.length; i++) {
-                        serialNum = data.serialNumbers[i];
-                        let serialNumObj = {
-                            "serialNumber": serialNum
-                        };
-                        serialsList.push(serialNumObj);
-                        this.disOkRemoveSerialBtn = false;
-                    }
-
-                    this.traceBySerialGridData = serialsList;
-                    this.numberOfSn = this.traceBySerialGridData.length;
-                    this.domain.shouldAutoAllocateSerial = true;
                 } else {
-                    this.invalidSerialRange = true;
-                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                    if (!this.chRecord.chLotQty || data.serialNumbers.length + this.numberOfSn() <= this.chRecord.chLotQty) {
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData().map(item => ({serialNumber: item.serialNumber}));
+                        this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
+                        let serialNum = '';
+                        for (let i = 0; i < data.serialNumbers.length; i++) {
+                            serialNum = data.serialNumbers[i];
+                            let serialNumObj = {
+                                "serialNumber": serialNum
+                            };
+                            serialsList.push(serialNumObj);
+                            this.disOkRemoveSerialBtn.set(false);
+                        }
+
+                        this.traceBySerialGridData.set(serialsList);
+                        this.numberOfSn.set(this.traceBySerialGridData().length);
+                        this.domain.shouldAutoAllocateSerial = true;
+                    } else {
+                        this.invalidSerialRange.set(true);
+                        this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                    }
                 }
+            },
+            error: (error) => {
+                this.invalidSerialRange.set(true);
+                this.invalidSerialRangeMessage = this.getVariMessage('ERROR_GENERATING_SERIAL_NUMBERS');
+                $log.error('Error generating serial numbers:', error);
             }
         });
     }
@@ -1248,19 +1259,12 @@ constructor(
                 }
             }
 
-            let currentSerialList: TraceSerialGridRecod[] = lodash.cloneDeep(this.traceBySerialGridData);
-            for (let i = 0; i < currentSerialList.length; i++) {
-                if (this.traceBySerialGridSelectedData.includes(currentSerialList[i].serialNumber)) {
-                    let index = this.traceBySerialGridData.findIndex(row => {
-                        return row.serialNumber == currentSerialList[i].serialNumber;
-                    });
-                    if (index >= 0) {
-                        this.traceBySerialGridData.splice(index, 1);
-                    }
-                }
-            }
-            this.numberOfSn = this.traceBySerialGridData.length;
-            this.disOkRemoveSerialBtn = this.numberOfSn == 0;
+            const filteredSerialList: TraceSerialGridRecod[] = this.traceBySerialGridData().filter(row => {
+                return !this.traceBySerialGridSelectedData.includes(row.serialNumber);
+            });
+            this.traceBySerialGridData.set(filteredSerialList);
+            this.numberOfSn.set(this.traceBySerialGridData().length);
+            this.disOkRemoveSerialBtn.set(this.numberOfSn() == 0);
             this.isSerialRemoved = true;
             const serialGrid = this.traceBySerialDataGrid();
             if (serialGrid) {
@@ -1272,12 +1276,12 @@ constructor(
     }
 
     validateTraceBySerial(): boolean {
-        if (this.traceBySerialGridData.length < this.chRecord.chQtyCh) {
+        if (this.traceBySerialGridData().length < this.chRecord.chQtyCh) {
             this.warningMessForSerial = this.getVariMessage("SERIAL_NUMS_LESS_THAN_COMPLAINT");
             hideModal("#traceBySerial");
             showModal("#warningMessForSerial");
             return false;
-        } else if (this.traceBySerialGridData.length > this.chRecord.chQtyCh) {
+        } else if (this.traceBySerialGridData().length > this.chRecord.chQtyCh) {
             this.warningMessForSerial = this.getVariMessage("SERIAL_NUMS_CANNOT_BE_GREATER_THAN_COMPLAINT_QTY");
             hideModal("#traceBySerial");
             showModal("#warningMessForSerial");
@@ -1297,12 +1301,12 @@ constructor(
     }
 
     warningMessForSerialClickOk() {
-        if (this.traceBySerialGridData.length > this.chRecord.chQtyCh) {
+        if (this.traceBySerialGridData().length > this.chRecord.chQtyCh) {
             hideModal("#warningMessForSerial");
             showModal("#traceBySerial");
-        } else if (this.traceBySerialGridData.length < this.chRecord.chQtyCh) {
+        } else if (this.traceBySerialGridData().length < this.chRecord.chQtyCh) {
             hideModal("#warningMessForSerial");
-            if (this.traceBySerialGridData.length == 0) {
+            if (this.traceBySerialGridData().length == 0) {
                 // this.warningMessForSerialRequired = this.lang().SERIAL_REQUIRED;
                 // angular.element('#warningMessForSerialRequired').modal('show');
                 this.messageDialogBoxService.show(this.getVariMessage("NO_SERIAL_NUMBER_WARN"), MESSAGE_DIALOG_BOX.YESNO).then(response=>{
@@ -1379,7 +1383,7 @@ constructor(
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                            } else if ( data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
@@ -1405,8 +1409,8 @@ constructor(
         if (this.domain.isFromChUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit: boolean = (this.domain.userHasEditAccess && this.chRecord && this.chRecord.chStatus &&
-                    (this.domain.isChCreating || (this.chData && !this.chData.recordAlreadyLocked)) && this.domain.relatedChTypeAllowsEdit &&
+            let userCanEdit: boolean = (this.domain.userHasEditAccess() && this.chRecord && this.chRecord.chStatus &&
+                    (this.domain.isChCreating() || (this.chData && !this.chData.recordAlreadyLocked)) && this.domain.relatedChTypeAllowsEdit() &&
                     (this.chRecord.businessUnit && this.chRecord.businessUnit == this.userData.businessUnit));
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
@@ -1482,7 +1486,7 @@ constructor(
     }
 
     enableDisableFields(): void {
-        let lotQtyReadonly: string = (this.chTypeObject.lockChLotQty == 'T' && !this.domain.isChCreating) || (this.chTypeObject.lockChLotQty == 'T' && this.domain.isFromChUIConfig) ? 'T' : 'F';
+        let lotQtyReadonly: string = (this.chTypeObject.lockChLotQty == 'T' && !this.domain.isChCreating()) || (this.chTypeObject.lockChLotQty == 'T' && this.domain.isFromChUIConfig) ? 'T' : 'F';
         this.setElementState("chSummary", "F", "O", this.chTypeObject.forceChSummary);
         this.setElementState("chQtyCh", "F", "O", this.chTypeObject.reqComplaintQuantity);
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chTypeObject.customerValidate, "F");
@@ -1537,7 +1541,7 @@ constructor(
 
     dataModified(): void {
         if (this.chRecord.chsn ) {
-            this.domain.isChUpdating = true;
+            this.domain.isChUpdating.set(true);
             //Lock the record
             super.lockChRecord(this.chRecord.chsn);
         }
@@ -2368,7 +2372,7 @@ constructor(
             //this.chRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isChCreating && !this.domain.isFromChUIConfig) {
+        if (this.domain.isChCreating() && !this.domain.isFromChUIConfig) {
             this.chRecord.chAuthor = this.userData.loginId;
             this.chRecord.chWhoResp = this.userData.loginId;
             this.chRecord.chDateCreat = this.getCurrentDate();
@@ -2544,14 +2548,17 @@ constructor(
     loadTraceBySerialGrid(): void {
         this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
         if (!lodash.isEmpty(this.workOrder)) {
-            this.traceBySerialGridData = this.workOrderSerials;
+            this.traceBySerialGridData.set(this.workOrderSerials);
         // } else if (this.domain.chData.serialMaster) {
-        //     this.traceBySerialGridData = this.domain.chData.serialMaster;
+        //     this.traceBySerialGridData.set(this.domain.chData.serialMaster);
         } else {
-            this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
+            // Keep existing data if present, otherwise set empty array
+            if (this.traceBySerialGridData().length === 0) {
+                this.traceBySerialGridData.set([]);
+            }
         }
-        this.numberOfSn = this.traceBySerialGridData.length;
-        this.disOkRemoveSerialBtn = this.numberOfSn == 0;
+        this.numberOfSn.set(this.traceBySerialGridData().length);
+        this.disOkRemoveSerialBtn.set(this.numberOfSn() == 0);
     }
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceSerialGridRecod> {
@@ -2620,7 +2627,7 @@ constructor(
         };
 
         gridConfig.onContentReady = (e) => {
-            if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+            if(this.traceBySerialGridData() && this.traceBySerialGridData().length > 0) {
                 e.component.selectRowsByIndexes([0]);
                 this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;
             }
@@ -2669,7 +2676,7 @@ constructor(
                 case "stateChange":
                     if (transitionInfo) {
                         //Need to show warning when user wants to navigate to different screen without creating a CH
-                        if (!transitionInfo.goingToState.includes('chidentification') && !this.domain.isFromChUIConfig && (this.domain.isChUpdating || (this.domain.isChCreating && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
+                        if (!transitionInfo.goingToState.includes('chidentification') && !this.domain.isFromChUIConfig && (this.domain.isChUpdating() || (this.domain.isChCreating() && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
                             this.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -2687,7 +2694,7 @@ constructor(
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }
-                    if (!transitionInfo.goingToState.includes('chidentification') && this.domain.isChCreating) {
+                    if (!transitionInfo.goingToState.includes('chidentification') && this.domain.isChCreating()) {
                         this.domain.clearRecordSpecificDomainData();
                         this.resetEditFlags();
                         super.emptyHeaderInfo();
@@ -2897,7 +2904,7 @@ constructor(
         }
 
         this.serialsAlreadyAssigned = (qty > 0);
-        this.isTraceBySerial = true;
+        this.isTraceBySerial.set(true);
         for (let i = 0; i < serialNumbers.length; i++) {
             let element = {
                 "businessUnit":      this.userData.businessUnit,
@@ -3102,8 +3109,8 @@ constructor(
     }
 
     traceBySerialCancel(): void {
-        this.traceBySerialGridData = [...this.serialMasterList];
-        this.numberOfSn = this.traceBySerialGridData.length;
+        this.traceBySerialGridData.set([...this.serialMasterList]);
+        this.numberOfSn.set(this.traceBySerialGridData().length);
     }
 
 }

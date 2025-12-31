@@ -15,7 +15,7 @@
                 <button id='chCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{lang().LAST_LETTER}}">
                 <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='chCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || hasDependency" attr.title="{{lang().CANCEL}}">
+                <button id='chCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly() || hasDependency()" attr.title="{{lang().CANCEL}}">
                 <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -23,13 +23,13 @@
             <div class="pull-right">
                 <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                     <button id='chCauseCorrectiveActionButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                    <button id='chCauseCorrectiveActionButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(true , false, false)" [disabled]="isStatusViewOnly">{{lang().STANDARD_CAUSE_TEXT}}</button>
-                    <button id='chCauseCorrectiveActionButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , true, false)" [disabled]="isStatusViewOnly">{{lang().STANDARD_CA_TEXT}}</button>
-                    <button id='chCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , false, true)" [disabled]="isStatusViewOnly">{{lang().STANDARD_PA_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(true , false, false)" [disabled]="isStatusViewOnly()">{{lang().STANDARD_CAUSE_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , true, false)" [disabled]="isStatusViewOnly()">{{lang().STANDARD_CA_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , false, true)" [disabled]="isStatusViewOnly()">{{lang().STANDARD_PA_TEXT}}</button>
                     <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCaPopup)"
                     [ngClass]="{'required-button': chTypeObject?.frcCmpltCaPop == 'T'}"
                     [hidden]="chTypeObject?.typeCaPopup === 0"
-                    [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{lang().POP_UP_DETAILS}}</button>
+                    [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly()">{{lang().POP_UP_DETAILS}}</button>
                 </div>
             </div>
         </div>
@@ -96,10 +96,10 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-grid #loginIdGrid
-                            [gridContainer]="loginIdContainer" 
+                            [gridContainer]="loginIdContainer"
                             [gridConfig]="loginIdGridConfig"
-                            [results]="loginIdGridData" 
-                            [stateGenericName]="loginIdGridGenericName" 
+                            [results]="loginIdGridData()"
+                            [stateGenericName]="loginIdGridGenericName"
                             [gridHelper]="loginIdGridHelper"
                             [lang]="lang()">
                         </tip-grid>

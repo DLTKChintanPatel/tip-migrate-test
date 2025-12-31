@@ -76,6 +76,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     readonly instructionAttachSettings = signal<TipAttachmentSettings>(null);
     readonly faiAttachSettings = signal<TipAttachmentSettings>(null);
     readonly instructionEditAttachSettings = signal<TipAttachmentSettings>(null);
+    readonly resultsCommentsAttachSettings = signal<TipAttachmentSettings>(null);
     ipInspectInspectionGridContainer:string;
     ipInspectInspectionGridGenericName:string;
     ipFaiDetailGridContainer:string;
@@ -3593,40 +3594,54 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     updateDmWhereUsedList(): void {
-        this.instructionEditAttachment().settings.prevAttachGrp = this.instructionEditAttachment().settings.attachmentGrp;
-        this.instructionEditAttachment().settings.attachmentGrp = this.insertCriteriaObj().attachmentGrp;
-        this.instructionEditAttachment().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber,
-            this.domain.selectedCriteria().critCode, "Inserted Criteria Instructions", this.domain.ipSelectRow().ipsn);
-        this.resultsCommentsAttachment().settings.prevAttachGrp = this.resultsCommentsAttachment().settings.attachmentGrp;
-        this.resultsCommentsAttachment().settings.dmWhereUsedDTOList = [];
-        this.resultsCommentsAttachment().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber,
-            this.domain.selectedCriteria().critCode, "DM Template Toolbar", this.domain.ipSelectRow().ipsn);
+        const instructionSettings = this.instructionEditAttachment().settings();
+        const resultsSettings = this.resultsCommentsAttachment().settings();
+        this.instructionAttachSettings.update(() => ({
+            ...instructionSettings,
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.insertCriteriaObj().attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(
+                null,
+                this.domain.ipSelectRow().partNumber,
+                this.domain.selectedCriteria().critCode,
+                "Inserted Criteria Instructions",
+                this.domain.ipSelectRow().ipsn
+            )
+        }));
+        this.resultsCommentsAttachSettings.update(() => ({
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: [],
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber,
+                this.domain.selectedCriteria().critCode, "DM Template Toolbar", this.domain.ipSelectRow().ipsn)
+        }));
+
         for (let savedRow of this.domain.ipInspectInspectionGridData()) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
             let tmpDmWhereUsedDTO = {
-                moduleType:     this.resultsCommentsAttachment().settings.moduleType,
-                businessUnit:   this.resultsCommentsAttachment().settings.businessUnit,
+                moduleType:     this.resultsCommentsAttachment().settings().moduleType,
+                businessUnit:   this.resultsCommentsAttachment().settings().businessUnit,
                 partAssetNum:   this.domain.ipSelectRow().partNumber,
                 critTaskSerial: savedRow.critCode,
                 seqSuppNum:     this.domain.ipSelectRow().ipsn.toString(),
                 attachBarName:  "Result Remarks",
             }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-                this.resultsCommentsAttachment().settings.dmWhereUsedDTOList.push({
+                this.resultsCommentsAttachment().settings().dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment().settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment().settings.businessUnit,
+                    moduleType:    this.resultsCommentsAttachment().settings().moduleType,
+                    businessUnit:  this.resultsCommentsAttachment().settings().businessUnit,
                     ...tmpDmWhereUsedDTO
                 });
             }
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
-                this.resultsCommentsAttachment().settings.dmWhereUsedDTOList.push({
+                this.resultsCommentsAttachment().settings().dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,
                     attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment().settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment().settings.businessUnit,
+                    moduleType:    this.resultsCommentsAttachment().settings().moduleType,
+                    businessUnit:  this.resultsCommentsAttachment().settings().businessUnit,
                 });
             }
         }

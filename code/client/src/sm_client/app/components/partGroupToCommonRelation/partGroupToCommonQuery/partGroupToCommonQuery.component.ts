@@ -70,9 +70,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                // this.domain.firstLoad = true;
                 this.domain.currentSelectedPartGroupRecord = {};
                 this.domain.currentRecordIndex = 0;
-                //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.router.navigate([this.convertStateToRoute('app.partgrouptocommonrelation.partgrouptocommonlist')]);
             }
         } );
     }

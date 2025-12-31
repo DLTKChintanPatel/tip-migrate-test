@@ -193,9 +193,11 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
         this.domain.allAttachmentBars = [ this.classPurposeAttachment ];
         this.domain.classPurposeAttachment = this.classPurposeAttachment;
+        this.domain.classPurposeAttachSettings = this.classPurposeAttachSettings;
         if(this.instructorCommentsAttachment){
             this.domain.allAttachmentBars.push(this.instructorCommentsAttachment);
             this.domain.instructorCommentsAttachment = this.instructorCommentsAttachment;
+            this.domain.instructorCommentsAttachSettings = this.instructorCommentsAttachSettings;
         }
     }
 

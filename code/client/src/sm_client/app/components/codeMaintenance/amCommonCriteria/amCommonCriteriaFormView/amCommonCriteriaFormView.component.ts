@@ -542,17 +542,29 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
     updateDmWhereUsedList(): void {
-        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
-            this.record.critCode, "Criteria Instructions", null);
-        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
-            this.record.critCode, "Criteria DM Template", null);
-        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        const instructionSettings = this.instructionAttachmentBar.settings();
+        const dmTemplateSettings = this.dmTemplateAttachmentBar.settings();
+        this.instructionAttachSettings = {
+            ...instructionSettings,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.record.critCode, "Criteria Instructions", null),
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp
+        };
+        this.dmTemplateAttachmentSettings = {
+            ...dmTemplateSettings,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.record.critCode, "Criteria DM Template", null),
+            prevAttachGrp: dmTemplateSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrpTemplate
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.instructionAttachSettings, this.dmTemplateAttachmentSettings],
+            this.instructionAttachmentBar.attachmentService,
+            this.instructionAttachmentBar.lang()
+        );
     }
     onCriteriaCodeInserted(): void {
         if(!isObjectNullOrEmpty(this.record.critCode)) {
