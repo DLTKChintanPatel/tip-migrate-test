@@ -1,7 +1,6 @@
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
-'use strict';
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,15 +13,16 @@ import { RskTypeNotificationsService } from "./rskTypeNotifications.svc";
     selector: 'rsk-type-notifications',
 	templateUrl: './rskTypeNotifications.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ],
 })
 export class RskTypeNotificationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 
-    constructor(public rskTypeNotificationsService: RskTypeNotificationsService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+    constructor(readonly rskTypeNotificationsService: RskTypeNotificationsService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
         super("rskTypeNotifications", domain, rskTypeService, tipSharedService, router);
     }
 
