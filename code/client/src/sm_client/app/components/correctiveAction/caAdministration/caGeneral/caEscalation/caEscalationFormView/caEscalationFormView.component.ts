@@ -27,6 +27,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { DevExtremeModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'ca-escalation-form-view',
@@ -35,7 +36,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldComponent,
+        TipDateFieldModule,
         FormsModule,
         CommonModule,
         DxTextBoxModule,

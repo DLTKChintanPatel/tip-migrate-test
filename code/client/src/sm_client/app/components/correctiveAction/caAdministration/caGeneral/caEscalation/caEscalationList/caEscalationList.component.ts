@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -33,7 +33,7 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
 
     constructor(caEscalationListService: CaEscalationListService,
         caEscalationDomain: CaEscalationDomain,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("caEscalationList", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
 
         this.caEscalationListService = caEscalationListService;
@@ -60,6 +60,7 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
                 this.caEscalationListService.getListGridColumns(this.lang()),
                 listComponent.navToTab.bind(listComponent));
             this.gridInfo.set(preparedGridInfo);
+            this.cdr.markForCheck();
         }
     }
 

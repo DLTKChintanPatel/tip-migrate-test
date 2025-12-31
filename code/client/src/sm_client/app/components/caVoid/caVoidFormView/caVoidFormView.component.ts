@@ -499,12 +499,12 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        const currentSettings = this.attachmentBarComponent.settings();
-        this.commentsAttachSettings = {
+        const currentSettings = this.attachmentBarComponent().settings();
+        this.commentsAttachSettings.set({
             ...currentSettings,
             prevAttachGrp: currentSettings.attachmentGrp,
             attachmentGrp: this.record().attachmentGrp
-        };
+        });
 
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
