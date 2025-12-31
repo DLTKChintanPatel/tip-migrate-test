@@ -82,7 +82,6 @@ import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibration/commonCalibration.module";
-import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
@@ -211,7 +210,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     RiParametersModule,
     RiSpecificCriteriaModule,
     CommonCalibrationModule,
-    IpInspectModule,
     CharManagementModule,
     FaiModule,
     FailureModeEffectsModule,

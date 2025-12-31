@@ -1373,7 +1373,11 @@ class BaseComponentController {
         }
     }
 
-    /** Set the screen in view only mode */
+    /**
+     * Set the screen in view only mode
+     * @deprecated Use uiLayoutUtils.setScreenViewOnly() instead. This method is duplicated in uiLayoutUtils.
+     * @see {@link uiLayoutUtils.setScreenViewOnly}
+     */
     setScreenViewOnly(allSections) {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
@@ -1406,6 +1410,11 @@ class BaseComponentController {
         return memoText;
     }
 
+    /**
+     * Create and load lookup map from UI elements
+     * @deprecated Use uiLayoutUtils.createAndLoadLookUpMap() instead. The uiLayoutUtils version returns a Map instead of a plain object.
+     * @see {@link uiLayoutUtils.createAndLoadLookUpMap}
+     */
     createAndLoadLookUpMap(allSections) {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
@@ -1421,6 +1430,13 @@ class BaseComponentController {
         return this.lookUpMap;
     }
 
+    /**
+     * Assign UI layout data sources to view elements
+     * @deprecated This method is deprecated. Use uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues() instead.
+     * For legacy code, this method assigns event handlers using *EventName properties, which is an older pattern.
+     * Now we bind events directly using .bind(context).
+     * @see {@link uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues}
+     */
     assignUILayoutDataSources(view) {
         if (view && lodash.isArray(view)) {
             view.forEach(element => {

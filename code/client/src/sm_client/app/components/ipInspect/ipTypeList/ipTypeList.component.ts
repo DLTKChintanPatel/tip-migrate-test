@@ -50,7 +50,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
     }
 
     getIpTypeList () {
-        if ( !this.domain.ipTypes ) {
+        if ( !this.domain.ipTypes || this.domain.ipTypes.length === 0 ) {
             this.ipTypeListService.getIpTypeList().subscribe( data => {
                 if ( data.message ) {
                     this.navigate(['error'], { "data": data.message });
