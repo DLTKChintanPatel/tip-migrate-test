@@ -35,7 +35,9 @@
     <div class="pull-right">
         <!-- <div class="div-display-inline"> -->
 
-            <button *ngIf="canClickDone()" id='auditProcessButton15' class="btn btn-primary btn-md" type="button" name="button" (click)="onDoneClick()">{{lang().DONE}}</button>
+            @if (canClickDone()) {
+                <button id='auditProcessButton15' class="btn btn-primary btn-md" type="button" name="button" (click)="onDoneClick()">{{lang().DONE}}</button>
+            }
         <!-- </div> -->
         <!-- <div class="div-display-inline" > -->
             <button [hidden]="!viewPreviewCriteriaButton()" id='auditProcessButton16' class="btn btn-primary btn-md" type="button" name="button" (click)="clickPreviewCrit()">{{lang().PREVIEW_CRITERIA}}</button>
@@ -64,15 +66,16 @@
     <div class="pull-right">
         <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn() == 0 && !domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
         <button id='auditProcessButton3' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>
-        
-		<tip-nav-bar 
-		*ngIf = "!isHidden()"
-		[lang]= "lang()"
-		[currentGridState] = "domain.gridStateInfo"
-		[allowPrevious] = "allowPrev()"
-		[allowNext] = "allowNext()"
-		(onNavigation) = "navigationClicked($event)"
-			></tip-nav-bar>    
+
+		@if (!isHidden()) {
+			<tip-nav-bar
+			[lang]= "lang()"
+			[currentGridState] = "domain.gridStateInfo"
+			[allowPrevious] = "allowPrev()"
+			[allowNext] = "allowNext()"
+			(onNavigation) = "navigationClicked($event)"
+				></tip-nav-bar>
+		}
         <button id='auditProcessButton8' class="btn" attr.title="{{lang().NEW}}" [disabled]="!canEditAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         <button id='auditProcessButton9' class="btn" attr.title="{{lang().DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button id='auditProcessButton10' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -315,6 +318,12 @@
 
 <tip-email-report [lang]="lang()" (reportSelectChoice)="reportSelectChoice($event)"></tip-email-report>
 <tip-download-file [lang]="lang()"></tip-download-file>
-<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="lang()"></tip-info-drill-down>
-<tip-audit-trail *ngIf="auditTrailComponent.componentLoaded" [lang]="lang()"></tip-audit-trail>
-<tip-popup [lang]="lang()" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="'AM'" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
+@if (domain.infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (auditTrailComponent.componentLoaded) {
+    <tip-audit-trail [lang]="lang()"></tip-audit-trail>
+}
+@if (domain.tipPopupComponent.componentLoaded) {
+    <tip-popup [lang]="lang()" [moduleType]="'AM'" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
+}

@@ -3431,8 +3431,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
      */
     private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
         const allViews = [
-            this.criteriaSectionElements,
-            this.resultSectionElements
+            this.criteriaSectionElements(),
+            this.resultSectionElements()
         ];
 
         // Search across all view arrays to find the element
