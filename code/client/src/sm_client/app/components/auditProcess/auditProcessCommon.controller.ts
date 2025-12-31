@@ -34,7 +34,7 @@ import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.m
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
-    customElementData: any = {};
+    customElementData = signal<any>({});
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     adminDrawerView = signal<TipQaUiElement[]>([]);
@@ -259,7 +259,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             "moduleName":   "AM",
             "screenName":   this.name
         };
-        this.customElementData = {};
+        this.customElementData.set({});
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.auditProcessService.getAllCustomElements(params)).then(data => {
                 if (data.message) {
@@ -327,16 +327,16 @@ export class AuditProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSource = this.customElementData;
+        elementToView.dataSource = this.customElementData();
         elementToView.ngChangeEvent = this.dataModified.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            this.customElementData.update(data => ({...data, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
         } else {
-            this.customElementData[elementToView.bindValue] = null;
+            this.customElementData.update(data => ({...data, [elementToView.bindValue]: null}));
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -413,33 +413,36 @@ export class AuditProcessCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].textValue}));
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData.update(customData => ({...customData, [dataFromDb[i].elementId]: data.text}));
+                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
                                     });
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: ""}));
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].numberValue}));
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: frmtDateToDate( dataFromDb[i].dateValue )}));
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                this.customElementData.update(data => ({
+                                    ...data,
+                                    [dataFromDb[i].elementId]: dataFromDb[i].elapsedTime,
+                                    [dataFromDb[i].elementId + 'ev2']: frmtDateToDate( dataFromDb[i].startTime, true ),
+                                    [dataFromDb[i].elementId + 'ev3']: frmtDateToDate( dataFromDb[i].endTime, true )
+                                }));
                                 break;
                             default:
                                 break;
@@ -523,19 +526,25 @@ export class AuditProcessCommonController extends BaseComponentController {
     /**Creat custom element data dto for save request*/
     createCustomElementDataDto() {
         let customElementDataDTO = [];
-        if (this.customElementData) {
+        const customData = this.customElementData();
+        if (customData) {
             //TODO: Time duration element for AM
-            for (let key in this.customElementData) {
-                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+            const updates: any = {};
+            for (let key in customData) {
+                if (key.includes('ev2') && !customData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
-                    this.customElementData[newKey] = "";
+                    updates[newKey] = "";
                 }
-                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if (key.includes('ev3') && !customData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
-                    this.customElementData[newKey] = "";
+                    updates[newKey] = "";
                 }
             }
-            for (let key in this.customElementData) {
+            if (Object.keys(updates).length > 0) {
+                this.customElementData.update(data => ({...data, ...updates}));
+            }
+            const currentData = this.customElementData();
+            for (let key in currentData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
                     data.elementId = parseInt(key);
@@ -545,11 +554,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = currentData[key];
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
+                            data.memoText = currentData[key];
                             if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -558,16 +567,16 @@ export class AuditProcessCommonController extends BaseComponentController {
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = Number(currentData[key]);
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            data.dateValue = currentData[key] ? dateToFrmtDateDetailedWithoutAmPm(currentData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.startTime = currentData[key + 'ev2']? this.frmtDateDetailedToDate( currentData[key + 'ev2'], true ) : null;
+                            // data.endTime = currentData[key + 'ev3']? this.frmtDateDetailedToDate( currentData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = currentData[key]? this.frmtDateDetailedToDate( currentData[key], true ) : null;
                             break;
                         default:
                             break;

@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, effect } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, effect, untracked, viewChild, viewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -186,79 +186,29 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         parentType?: any;
     } = {}
 
-    @ViewChild('partGroupListGrid') partGroupListGridComponent: GridComponent;
-    @ViewChild('processCodeListGrid') processCodeListGridComponent: GridComponent;
-    @ViewChild('commodityCodeListGrid') commodityCodeListGridComponent: GridComponent;
-    @ViewChild('partNumberListGrid') partNumberListGridComponent: GridComponent;
-    @ViewChild('previewCritGrid') previewCritGridComponent: GridComponent;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    partGroupListGridComponent = viewChild<GridComponent>('partGroupListGrid');
+    processCodeListGridComponent = viewChild<GridComponent>('processCodeListGrid');
+    commodityCodeListGridComponent = viewChild<GridComponent>('commodityCodeListGrid');
+    partNumberListGridComponent = viewChild<GridComponent>('partNumberListGrid');
+    previewCritGridComponent = viewChild<GridComponent>('previewCritGrid');
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
+    zoomMemoFormComponent = viewChild(TipZoomMemoFormComponent);
 
-    memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(element);
-    }
+    memoTextFindFormComponent = viewChild(MemoTextFindFormComponent);
+    commodityFindFormComponent = viewChild(CommodityFindFormComponent);
+    partNumberFindFormComponent = viewChild(PartNumberFindFormComponent);
+    processCodeFindFormComponent = viewChild(ProcessFindFormComponent);
+    partGroupFindFormComponent = viewChild(PartGroupFindFormComponent);
+    reassigneeFindFormComponent = viewChild(ReassigneeFindFormComponent);
+    supplierFindFormComponent = viewChild(SupplierFindFormComponent);
+    programFindFormComponent = viewChild(ProgramFindFormComponent);
+    projectFindFormComponent = viewChild(ProjectFindFormComponent);
+    factoryFindFormComponent = viewChild(FactoryFindFormComponent);
+    locationFindFormComponent = viewChild(LocationFindFormComponent);
+    customerFindFormComponent = viewChild(CustomerFindFormComponent);
+    dataSegmentFindFormComponent = viewChild(DataSegmentFindFormComponent);
 
-    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
-        this.commodityFindForm.componentSetter(element);
-    }
-    
-    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
-    
-    processCodeFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-    @ViewChild(ProcessFindFormComponent) set processCodeFindFormInit(element: ProcessFindFormComponent) {
-        this.processCodeFindForm.componentSetter(element);
-    }
-    
-    partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(element: PartGroupFindFormComponent) {
-        this.partGroupFindForm.componentSetter(element);
-    }
-    
-    reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassigneeFindForm.componentSetter(element);
-    }
-    
-    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    }
-    
-    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.programFindForm.componentSetter(element);
-    }
-    
-    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
-    
-    factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(element);
-    }
-    
-    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
-    
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
-    
-    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
 
     constructor(private auditIdentificationService: AuditIdentificationService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public angularDataService: AngularDataService, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService, router);
@@ -274,11 +224,27 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.standardView.update(elements =>
                 elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
             );
-            if (this.adminDrawerView() && this.adminDrawerView().length > 0) {
-                this.adminDrawerView.set(this.adminDrawerView().map(el =>
-                    el.isCustomElement ? el : {...el, dataSource: record}
-                ));
+
+            // For adminDrawerView: track it but prevent infinite loop by checking if update needed
+            const adminElements = this.adminDrawerView();
+            if (adminElements && adminElements.length > 0) {
+                // Only update if dataSource actually changed for at least one element
+                const needsUpdate = adminElements.some(el =>
+                    !el.isCustomElement && el.dataSource !== record
+                );
+
+                if (needsUpdate) {
+                    this.adminDrawerView.set(
+                        adminElements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+                    );
+                }
             }
+        });
+
+        // Effect to set base class zoomMemoForm property
+        effect(() => {
+            const component = this.zoomMemoFormComponent();
+            if (component) this.zoomMemoForm = component;
         });
     }
 
@@ -414,7 +380,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.activate();  
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer?.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
+            this.adminUiDrawer()?.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
         }
         if(!isNullOrUndefined(this.params) && !isNullOrUndefined(this.params.auditApproved) && this.params.auditApproved === 'T') {
             setTimeout(() => {
@@ -646,7 +612,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 }
                 this.loadCustomElementsData();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                 //Updating datasource may fire on change event
                 setTimeout(() => {
                     this.dataChanged = false;
@@ -1705,7 +1671,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     setProcessCodeListGridAndData() {
         this.gridContainerForProcessCodeList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PROCESS_CODE_GRID_CONTAINER;
         this.processCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
-        this.processCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.processCodeListGridComponent.getGridInstance());
+        this.processCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.processCodeListGridComponent()?.getGridInstance());
         this.gridConfigForProcessCodeList = GridComponent.getGridDefaultConfig(this.gridContainerForProcessCodeList);
         this.gridConfigForProcessCodeList.selection = { "mode": "multiple" };
         this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCodeListGridColumns(this.lang());
@@ -1716,7 +1682,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     setCommodityCodeListGridAndData() {
         this.gridContainerForCommodityCodeList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
         this.commodityCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
-        this.commodityCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.commodityCodeListGridComponent.getGridInstance());
+        this.commodityCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.commodityCodeListGridComponent()?.getGridInstance());
         this.gridConfigForCommodityCodeList = GridComponent.getGridDefaultConfig(this.gridContainerForCommodityCodeList);
         this.gridConfigForCommodityCodeList.selection = { "mode": "multiple" };
         this.gridConfigForCommodityCodeList.columns = this.auditIdentificationService.getCommodityCodeListGridColumns(this.lang());
@@ -1727,7 +1693,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     setPartGroupListGridAndData() {
         this.gridContainerForPartGroupList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_GROUP_GRID_CONTAINER;
         this.partGroupListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
-        this.partGroupListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.partGroupListGridComponent.getGridInstance());
+        this.partGroupListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.partGroupListGridComponent()?.getGridInstance());
         this.gridConfigForPartGroupList = GridComponent.getGridDefaultConfig(this.gridContainerForPartGroupList);
         this.gridConfigForPartGroupList.selection = { "mode": "multiple" };
         this.gridConfigForPartGroupList.columns = this.auditIdentificationService.getPartGroupListGridColumns(this.lang());
@@ -1738,7 +1704,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     setPartNumberListGridAndData() {
         this.gridContainerForPartNumberList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_NUMBER_GRID_CONTAINER;
         this.partNumberListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
-        this.partNumberListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.partNumberListGridComponent.getGridInstance());
+        this.partNumberListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.partNumberListGridComponent()?.getGridInstance());
         this.gridConfigForPartNumberList = GridComponent.getGridDefaultConfig(this.gridContainerForPartNumberList);
         this.gridConfigForPartNumberList.selection = { "mode": "multiple" };
         this.gridConfigForPartNumberList.columns = this.auditIdentificationService.getPartNumberListGridColumns(this.lang());
@@ -2066,9 +2032,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //Commodity Code tab
     insertCommodityCode() {
-        this.commodityFindForm.loadComponent().then(component => {
-            component.showFindForm()
-        });
+        const component = this.commodityFindFormComponent();
+        if (component) {
+            component.showFindForm();
+        }
     }
 
     commodityFindFormGridClickOK(selectedRows: CommodityFindFormEvent) {
@@ -2076,8 +2043,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let isCommodityExist = false;
             let duplicateCode = "";
             parentLoop: for (let j = 0; j < selectedRows.length; j++) {
-                for (let i = 0; i < this.commodityCodeListData.length; i++) {
-                    if (selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum) {
+                for (let i = 0; i < this.commodityCodeListData().length; i++) {
+                    if (selectedRows[j].commRefNum == this.commodityCodeListData()[i].commRefNum) {
                         isCommodityExist = true;
                         duplicateCode = selectedRows[j].commRefNum;
                         break parentLoop;
@@ -2113,7 +2080,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.commodityCodeListData = data.amAuditToCommList;
+                            this.commodityCodeListData.set(data.amAuditToCommList);
                         }
                     });
                 }
@@ -2122,7 +2089,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     deleteCommodityCode() {
-        let dataGrid = this.commodityCodeListGridComponent.getGridInstance();
+        let dataGrid = this.commodityCodeListGridComponent()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
@@ -2142,7 +2109,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.commodityCodeListData = data.amAuditToCommList;
+                        this.commodityCodeListData.set(data.amAuditToCommList);
                     }
                 });
             }
@@ -2150,9 +2117,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     openCustomerFindForm() {
-        this.customerFindForm.loadComponent().then(component => {
+        const component = this.customerFindFormComponent();
+        if (component) {
             component.showFindForm('AM');
-        });
+        }
     }
 
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent) {
@@ -2164,10 +2132,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     insertPartNumber() {
-        this.partNumberFindForm.loadComponent().then(component => {
+        const component = this.partNumberFindFormComponent();
+        if (component) {
             component.showFindForm();
-        })
-
+        }
     }
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
@@ -2220,7 +2188,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     deletePartNumber() {
-        let dataGrid = this.partNumberListGridComponent.getGridInstance();
+        let dataGrid = this.partNumberListGridComponent()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
@@ -2262,9 +2230,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     openFindFormForPartGroup() {
-        this.partGroupFindForm.loadComponent().then(component => {
-            component.showFindForm()
-        });
+        const component = this.partGroupFindFormComponent();
+        if (component) {
+            component.showFindForm();
+        }
     }
 
     partGroupFindFormGridClickOK(selectedRows: PartGroupFindFormEvent) {
@@ -2272,8 +2241,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let isPartGroupExist = false;
             let duplicateGroup = "";
             parentLoop: for (let j = 0;j < selectedRows.length;j++) {
-                for (let i = 0;i < this.partGroupListData.length; i++) {
-                    if (selectedRows[j].partGroup == this.partGroupListData[i].partGroup) {
+                for (let i = 0;i < this.partGroupListData().length; i++) {
+                    if (selectedRows[j].partGroup == this.partGroupListData()[i].partGroup) {
                         isPartGroupExist = true;
                         duplicateGroup = selectedRows[j].partGroup;
                         break parentLoop;
@@ -2307,7 +2276,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.partGroupListData = data.amAuditToPartGrp;
+                            this.partGroupListData.set(data.amAuditToPartGrp);
                         }
                     });
                 }
@@ -2316,7 +2285,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     deletePartGroup() {
-        let dataGrid = this.partGroupListGridComponent.getGridInstance();
+        let dataGrid = this.partGroupListGridComponent()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
@@ -2336,7 +2305,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.partGroupListData = data.amAuditToPartGrp;
+                        this.partGroupListData.set(data.amAuditToPartGrp);
                     }
                 });
             }
@@ -2346,9 +2315,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     //ProcessCode Find Form
 
     openFindFormForProcessCode() {
-        this.processCodeFindForm.loadComponent().then(component => {
-            component.showFindForm()
-        });
+        const component = this.processCodeFindFormComponent();
+        if (component) {
+            component.showFindForm();
+        }
     }
 
     processCodeFindFormGridClickOK(selectedRows: ProcessFindFormEvent) {
@@ -2400,7 +2370,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     deleteProcessCode() {
-        let dataGrid = this.processCodeListGridComponent.getGridInstance();
+        let dataGrid = this.processCodeListGridComponent()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
@@ -2429,9 +2399,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     insertMemoText() {
         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
-            this.memoTextFindForm.loadComponent().then(component => {
-                component.showFindForm()
-            });
+            const component = this.memoTextFindFormComponent();
+            if (component) {
+                component.showFindForm();
+            }
         }
     }
 
@@ -2454,8 +2425,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 approvalOnly: false,
                 supplierRestObj
             }
-            this.reassigneeFindForm.loadComponent().then(component => {
-                component.showPersonApprovalFindForm(false, supplierRestObj)
+            // Wait for next change detection cycle to render the component
+            setTimeout(() => {
+                const component = this.reassigneeFindFormComponent();
+                if (component) {
+                    component.showPersonApprovalFindForm(false, supplierRestObj);
+                }
             });
         }
     }
@@ -2469,8 +2444,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 approvalOnly: false,
                 supplierRestObj
             }
-            this.reassigneeFindForm.loadComponent().then(component => {
-                component.showPersonApprovalFindForm(false, supplierRestObj)
+            // Wait for next change detection cycle to render the component
+            setTimeout(() => {
+                const component = this.reassigneeFindFormComponent();
+                if (component) {
+                    component.showPersonApprovalFindForm(false, supplierRestObj);
+                }
             });
         }
     }
@@ -2504,9 +2483,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     openAmSupplierFindForm() {
         if (this.isNcViewOnly != true) {
-            this.supplierFindForm.loadComponent().then(component => {
-                component.showFindForm(this)
-            });
+            const component = this.supplierFindFormComponent();
+            if (component) {
+                component.showFindForm(this);
+            }
         }
     }
 
@@ -2588,8 +2568,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     parentType: this.amRecord().auditType,
                     showCCLoginFld: false
                 }
-                this.reassigneeFindForm.loadComponent().then(component => {
-                    component.openReassignModal(false, supplierRestObj)
+                // Wait for next change detection cycle to render the component
+                setTimeout(() => {
+                    const component = this.reassigneeFindFormComponent();
+                    if (component) {
+                        component.openReassignModal(false, supplierRestObj);
+                    }
                 });
             } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2814,9 +2798,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //program find form
     openProgramFindForm() {
-        this.programFindForm.loadComponent().then(component => {
-            component.showFindForm()
-        });
+        const component = this.programFindFormComponent();
+        if (component) {
+            component.showFindForm();
+        }
     }
 
     programFindFormGridClickOK(programRowData: ProgramFindFormEvent) {
@@ -2828,9 +2813,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //project find form
     openProjectFindForm() {
-        this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
-        });
+        const component = this.projectFindFormComponent();
+        if (component) {
+            component.showFindForm();
+        }
     }
 
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
@@ -2883,9 +2869,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     //factory find form
     openFactoryFindForm() {
         const locationCode = this.domain.getAmType()?.useLocationFactoryRel == 'T' ? this.getLocationCode() : null;
-        this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm("AM", false, locationCode)
-        });
+        const component = this.factoryFindFormComponent();
+        if (component) {
+            component.showFindForm("AM", false, locationCode);
+        }
     }
 
     factoryFindFormGridClickOK(rows: FactoryFindFormEvent) {
@@ -2897,12 +2884,13 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     //Location find form
     openLocationFindForm() {
-        this.locationFindForm.loadComponent().then(component => {
+        const component = this.locationFindFormComponent();
+        if (component) {
             let findFormParams = {
                 moduleType: "AM"
             };
-            component.showFindForm(findFormParams)
-        });
+            component.showFindForm(findFormParams);
+        }
     }
 
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {
@@ -3196,7 +3184,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.previewCritGridComponent.getGridInstance();
+            let dataGrid = this.previewCritGridComponent()?.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if ((!selectedRows || selectedRows.length == 0) && this.domain.previewCritDataList[0]) {
                 dataGrid.selectRows([this.domain.previewCritDataList[0]], false);
@@ -3302,7 +3290,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     updateDmWhereUsedList(amRecord: AmRecordAndDescriptionDTO): void {
-        let objCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "objCommentText");
+        let objCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "objCommentText");
         if (objCommentAttach) {
             const objCommentSettings = objCommentAttach.settings();
             this.objCommentAttachmentSettings = {
@@ -3333,8 +3321,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
      */
     private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
         const allViews = [
-            this.criticalView,
-            this.standardView
+            this.criticalView(),
+            this.standardView()
         ];
 
         // Search across all view arrays to find the element
@@ -3351,8 +3339,5 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 return; // Element updated, exit
             }
         }
-
-        // Element not found in any view - log warning for debugging
-        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 }
