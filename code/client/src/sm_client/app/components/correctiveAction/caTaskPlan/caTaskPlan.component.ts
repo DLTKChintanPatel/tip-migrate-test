@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -140,39 +140,31 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	assignToChangedTaskPlanList: any = {caTaskPlans: []};
 	caTaskPlanListBeforeSendingEmail: CaTaskPlanDTO[] = [];
 
-	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
-	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
-	@ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
-	@ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
+	caTaskPlanGrid = viewChild<GridComponent>('caTaskPlanGrid');
+	caCodesGrid = viewChild<GridComponent>('caCodesGrid');
+	taskPlanTemplateUpperGrid = viewChild<GridComponent>('taskPlanTemplateUpperGrid');
+	taskPlanTemplateLowerGrid = viewChild<GridComponent>('taskPlanTemplateLowerGrid');
 
-	@ViewChild("taskInsAttachment") taskInsAttachment: TipAttachmentBarComponent;
-	@ViewChild("followUpAttachment") followUpAttachment: TipAttachmentBarComponent;
+	taskInsAttachment = viewChild<TipAttachmentBarComponent>('taskInsAttachment');
+	followUpAttachment = viewChild<TipAttachmentBarComponent>('followUpAttachment');
 
-	@ViewChild("taskPlanComments") taskPlanComments: DxHtmlEditorComponent;
-	@ViewChild("followUpComments") followUpComments: DxHtmlEditorComponent;
+	taskPlanComments = viewChild<DxHtmlEditorComponent>('taskPlanComments');
+	followUpComments = viewChild<DxHtmlEditorComponent>('followUpComments');
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
 	firstLoad = signal<boolean>(false);
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-    this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormSignal = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
 	private zoomMemoFormSignal = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	loginIdFindFormClickIndex: any;
-	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-		this.reassignFindForm.componentSetter(element);
-	}
+	reassignFindFormSignal = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownSignal = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
 	taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
-    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonComponentInit(element: TipTaskPlanCommonComponent) {
-        this.taskPlanCommonComponent.componentSetter(element);
-    }
+    taskPlanCommonComponentSignal = viewChild<TipTaskPlanCommonComponent>(TipTaskPlanCommonComponent);
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caTaskPlanService: CaTaskPlanService, router: Router) {
         super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router);
@@ -191,6 +183,34 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			const element = this.zoomMemoFormSignal();
 			if (element) {
 				this.zoomMemoForm.set(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.loginIdFindFormSignal();
+			if (element) {
+				this.loginIdFindForm.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.reassignFindFormSignal();
+			if (element) {
+				this.reassignFindForm.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.infoDrillDownSignal();
+			if (element) {
+				this.infoDrillDown.componentSetter(element);
+			}
+		});
+
+		effect(() => {
+			const element = this.taskPlanCommonComponentSignal();
+			if (element) {
+				this.taskPlanCommonComponent.componentSetter(element);
 			}
 		});
 	}
@@ -242,7 +262,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	ngAfterViewInit(): void {
-		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());
+		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid()?.getGridInstance());
 		if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.activate();
@@ -348,7 +368,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		};
 		this.setupAttachBars(this.capaAttachSettings);
 		this.setupAttachBars(this.followUpAttachSettings);
-		this.taskPlanAttachmentBarComponents = [this.taskInsAttachment, this.followUpAttachment];
+		this.taskPlanAttachmentBarComponents = [this.taskInsAttachment(), this.followUpAttachment()].filter(Boolean);
 	}
 
 	getTaskPlanGridConfig(): TipGridConfig<CaTaskPlanDTO> {
@@ -416,7 +436,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 }
             }
 
-			let dataGrid = this.caTaskPlanGrid.getGridInstance();
+			let dataGrid = this.caTaskPlanGrid()?.getGridInstance();
 			if (dataGrid && this.mapSource) {
 				let filter = dataGrid.getCombinedFilter();
 				// TODO: Fix hlog usage - $log.info('filter', filter);
@@ -456,7 +476,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				e.editorOptions.onValueChanged = (args) => {
 					if (e.dataField == 'taskSequence' && isNullOrEmpty(e.value)) {
 						this.tipSharedService.messageDialogBoxService.show("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-							let dataGrid = this.caTaskPlanGrid.getGridInstance();
+							let dataGrid = this.caTaskPlanGrid()?.getGridInstance();
 							let selectedRowIndex = e.component.getRowIndexByKey(e.component.getSelectedRowKeys());
 							dataGrid.focus(dataGrid.getCellElement(selectedRowIndex, "taskSequence"));
 							dataGrid.editCell(selectedRowIndex, "taskSequence");
@@ -476,7 +496,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onCellPrepared = (e) => {
 			if (e.rowType == "data" && e.data) {
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
-                let selectedRowsData: CaTaskPlanDTO[] = GridHelper.getSelectedRowsData<CaTaskPlanDTO>(this.caTaskPlanGrid);
+                let selectedRowsData: CaTaskPlanDTO[] = GridHelper.getSelectedRowsData<CaTaskPlanDTO>(this.caTaskPlanGrid());
                 GridHelper.disableCheckboxes(
                     e,
                     selectedRowsData,
@@ -645,7 +665,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.updateMemoText(row);
 			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
 			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
-			this.selectedRowIndex = this.caTaskPlanGrid.getGridInstance().getRowIndexByKey(row);
+			this.selectedRowIndex = this.caTaskPlanGrid()?.getGridInstance().getRowIndexByKey(row);
 		}
 	}
 
@@ -760,7 +780,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             this.saveTaskPlans(this.hideLoadPanel(), this.cleanUp(), this.isSaveButtonClicked(), true);
         } else {
 			this.isSelectionForceChanged.set(true);
-			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
+			this.caTaskPlanGrid()?.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
 		}
     }
 
@@ -906,7 +926,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	saveButtonClick() {
 		if (this.validateRequiredFields()) {
-			let dataGrid = this.caTaskPlanGrid.getGridInstance();
+			let dataGrid = this.caTaskPlanGrid()?.getGridInstance();
 			dataGrid.saveEditData().then(() => {
 				this.saveTaskPlans(false, false, true);
 			});
@@ -978,7 +998,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
     deleteTasks(): void {
 		this.lockCaRecord(this.caRecord().casn);
-        let dataGrid = this.caTaskPlanGrid.getGridInstance();
+        let dataGrid = this.caTaskPlanGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         for ( var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++ ) {
             let selectedRowIndex = this.caTaskPlanGridData.indexOf( selectedRows[dataIndex] );
@@ -991,7 +1011,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	insertTaskByCaCodes () {
         // TODO: Fix hlog usage - $log.info( 'insertTask' );
         this.lockCaRecord(this.caRecord().casn);
-		let dataGrid = this.caCodesGrid.getGridInstance();
+		let dataGrid = this.caCodesGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 		hideModal('#CategoryCodeSelect');
         let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
@@ -1177,7 +1197,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         gridConfig.onRowClick = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                let rows = this.taskPlanTemplateUpperGrid.getGridInstance().getSelectedRowsData();
+                let rows = this.taskPlanTemplateUpperGrid()?.getGridInstance().getSelectedRowsData();
                 this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
             }
         };
@@ -1221,8 +1241,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	getSelectedRow() {
-		if (this.caTaskPlanGrid.getGridInstance()) {
-			let rows: any = this.caTaskPlanGrid.getGridInstance().getSelectedRowsData();
+		if (this.caTaskPlanGrid()?.getGridInstance()) {
+			let rows: any = this.caTaskPlanGrid()?.getGridInstance().getSelectedRowsData();
 			return rows[0];
 		} else {
 			return null;
@@ -1277,7 +1297,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     approvalGroupFindFormGridClickOK(selectedRow: AssigneeRecordDataDTO[]): void {
 		let index = this.loginIdFindFormClickIndex;
         this.isModified.set(true);
-		let datagrid = this.caTaskPlanGrid.getGridInstance();
+		let datagrid = this.caTaskPlanGrid()?.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
         if (selectedRow && selectedRow[0]) {
             datagrid.byKey(key).then(data => {
@@ -1293,7 +1313,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	drilldownAssignedTo(index: number): void {
-        let datagrid = this.caTaskPlanGrid.getGridInstance();
+        let datagrid = this.caTaskPlanGrid()?.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
@@ -1310,7 +1330,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	drilldownCompletedBy(index) {
-        let datagrid = this.caTaskPlanGrid.getGridInstance();
+        let datagrid = this.caTaskPlanGrid()?.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
 			datagrid.byKey(key).then(data => {
@@ -1334,7 +1354,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
     loginIdFindFormGridClickOK(selectedRow) {
-		let datagrid = this.caTaskPlanGrid.getGridInstance();
+		let datagrid = this.caTaskPlanGrid()?.getGridInstance();
 		let key = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
         if (selectedRow && selectedRow[0]) {
             this.isModified.set(true);
@@ -1357,7 +1377,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             });
 			removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
+        setHtmlConfigToComponent(this.taskPlanComments(), editorConfig);
     }
 
     setEditorConfigForFollowUpText() {
@@ -1372,7 +1392,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             });
 			removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.followUpComments, editorConfig);
+        setHtmlConfigToComponent(this.followUpComments(), editorConfig);
     }
 
 	canEditCompleteBy(data) {
@@ -1386,8 +1406,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         if (!selectedTaskCode) {
             return;
         }
-        const taskInsSettings = this.taskInsAttachment.settings();
-        const followUpSettings = this.followUpAttachment.settings();
+        const taskInsSettings = this.taskInsAttachment()?.settings();
+        const followUpSettings = this.followUpAttachment()?.settings();
 
         this.capaAttachSettings = {
             ...taskInsSettings,
@@ -1429,8 +1449,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		// Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.capaAttachSettings, this.followUpAttachSettings],
-            this.taskInsAttachment.attachmentService,
-            this.taskInsAttachment.lang()
+            this.taskInsAttachment()?.attachmentService,
+            this.taskInsAttachment()?.lang()
         );
 	}
 
@@ -1511,7 +1531,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         if (!this.canCompleteReopen() || this.screenReadOnly()) {
             return true;
         }
-        let dataGrid = this.caTaskPlanGrid?.getGridInstance();
+        let dataGrid = this.caTaskPlanGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getSelectedRowsData();
             if (rows.length != 1) {
@@ -1530,12 +1550,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	deleteDisabled(): boolean {
 		let existingCondition: boolean = this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit() || this.screenReadOnly();
-		return TaskPlanUtil.isDeleteDisabledForMultiple(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		return TaskPlanUtil.isDeleteDisabledForMultiple(this.caTaskPlanGrid(), existingCondition, (row) => this.isTaskCompleted(row));
 	}
 
 	shouldTaskPlanCommentsBeViewOnly(): boolean {
 		let existingCondition: boolean = this.caRecord()?.caStatus !== 'WCA' || this.screenReadOnly() || !this.canEditTextBox();
-		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid(), existingCondition, (row) => this.isTaskCompleted(row));
 		if(this.capaAttachSettings) {
 			this.capaAttachSettings.isViewOnly = isViewOnly;
 		}
@@ -1544,7 +1564,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	shouldFollowUpCommentsBeViewOnly(): boolean {
 		let existingCondition: boolean =  this.caRecord()?.caStatus !== 'WFL' || !this.canAddFollowupComments() || this.screenReadOnly() || !this.canEditTextBox();
-		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid(), existingCondition, (row) => this.isTaskCompleted(row));
 		if(this.followUpAttachSettings) {
 			this.followUpAttachSettings.isViewOnly = isViewOnly;
 		}
