@@ -13,7 +13,7 @@ import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { UserData } from 'src/sm_client/app/common/user/user';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
@@ -67,6 +67,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     dmTemplateAttachmentBarCommon: TipAttachmentBarComponent;
     visibleAttachmentBarCommon: TipAttachmentBarComponent;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
 
     constructor () {
         super();

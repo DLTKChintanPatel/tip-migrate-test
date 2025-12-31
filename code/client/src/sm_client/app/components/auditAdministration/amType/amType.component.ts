@@ -347,12 +347,23 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
-                , null, null, "AM Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            const firstAttachment = this.domain.allAttachmentBarComponents[0];
+            const currentSettings = firstAttachment.settings();
+            this.domain.attachmentSettings = {
+                ...currentSettings,
+                prevAttachGrp: currentSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
+                    , null, null, "AM Type Comments", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.attachmentSettings],
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

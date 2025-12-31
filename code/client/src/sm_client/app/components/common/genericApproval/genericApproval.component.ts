@@ -934,10 +934,20 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     updateDmWhereUsedList(): void {
-        this.updatecommentsAttachComponent.settings.prevAttachGrp = this.previousMemoAttachement;
-        this.updatecommentsAttachComponent.settings.attachmentGrp = this.parentObject.attachGrpAppr;
-        this.updatecommentsAttachComponent.settings.planNumber = this.planNumber?.toString();
-        this.updatecommentsAttachComponent.settings.planRevision = this.planRevision?.toString();
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updatecommentsAttachComponent]);
+        const currentSettings = this.updatecommentsAttachComponent.settings();
+        this.updatecommentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: this.previousMemoAttachement,
+            attachmentGrp: this.parentObject.attachGrpAppr,
+            planNumber: this.planNumber?.toString(),
+            planRevision: this.planRevision?.toString()
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updatecommentsAttachSettings],
+            this.updatecommentsAttachComponent.attachmentService,
+            this.updatecommentsAttachComponent.lang()
+        );
     }
 }// Missing CommonModule export

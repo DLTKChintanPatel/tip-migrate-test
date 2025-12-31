@@ -3,7 +3,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from "../../../../../interfaces/domain.interface";
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 
@@ -35,10 +35,11 @@ export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, an
     currentSelectedRecordOriginalData: RskTypeHist;
     savedIsScreenReadOnly: boolean;
     isCommentsUpdated: boolean;
-    allAttachmentBars: TipAttachmentBarComponent[];
     businessUnit: string;
     rskTypeGridDataSource: TipGridDataSource<RskTypeHist>;
     localizationService: LocalizationService;
+    allAttachmentBars: TipAttachmentBarComponent[];
+    attachmentSettings: TipAttachmentSettings;
 
     constructor() {
         super();

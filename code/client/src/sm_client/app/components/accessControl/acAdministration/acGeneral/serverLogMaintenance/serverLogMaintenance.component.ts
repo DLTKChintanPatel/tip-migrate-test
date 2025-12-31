@@ -366,8 +366,19 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     }
 
     updateDmWhereUsedList(): void {
-        this.emailAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.emailAttachmentBarComponent]);
+        const currentSettings = this.emailAttachmentBarComponent.settings();
+        this.emailAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: this.prevAttachGrp,
+            attachmentGrp: this.emailAttachmentSettings.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.emailAttachmentSettings],
+            this.emailAttachmentBarComponent.attachmentService,
+            this.emailAttachmentBarComponent.lang()
+        );
     }
 
     dmDocumentFindClickCancel(): void {

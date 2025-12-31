@@ -25,6 +25,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
+import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -2585,23 +2586,36 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     updateDmWhereUsedList(): void {
-        this.stepOrderAttachComponent.settings.prevAttachGrp = this.stepOrderAttachComponent.settings.attachmentGrp;
-        this.stepOrderAttachComponent.settings.dmWhereUsedDTOList = [];
+        const currentSettings = this.stepOrderAttachComponent.settings();
+        const dmWhereUsedDTOList: DmWhereUsedDTO[] = [];
+
         for (let savedOpStep of this.updatedOpSteps) {
             let prevOpStep = this.initOpStepListGridData?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
-                this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
+                dmWhereUsedDTOList.push({
                     prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
+                    moduleType:    currentSettings.moduleType,
+                    businessUnit:  currentSettings.businessUnit,
                     planNumber:    savedOpStep.planNumber?.toString(),
                     planRevision:  savedOpStep.planRevision?.toString(),
                     operationCode: savedOpStep.operationCode,
                 });
             }
+        }
+
+        this.stepOrderAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            dmWhereUsedDTOList: dmWhereUsedDTOList
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.stepOrderAttachComponent]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.stepOrderAttachSettings],
+            this.stepOrderAttachComponent.attachmentService,
+            this.stepOrderAttachComponent.lang()
+        );
     }
 
     loadData(isFromNavigation?: boolean) {

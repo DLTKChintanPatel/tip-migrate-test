@@ -1573,10 +1573,27 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
-        this.commentsAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "General Comments", this.domain.currentSupplier.supplier);
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
+            });
+            this.commentsAttachSettings = {
+                ...this.commentsAttachSettings,
+                attachmentGrp: this.smRecord.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null, "General Comments", this.domain.currentSupplier.supplier)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.commentsAttachSettings],
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

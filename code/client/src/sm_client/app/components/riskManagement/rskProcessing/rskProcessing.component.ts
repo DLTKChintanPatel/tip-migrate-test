@@ -698,12 +698,25 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
-                null, "Processing Comments", this.rskRecord.rsksn);
-        });
-        this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp,
+                    attachmentGrp: this.rskRecord.processingAttachGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                        null, "Processing Comments", this.rskRecord.rsksn)
+                };
+            });
+            this.getAllAttachments();
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

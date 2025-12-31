@@ -511,11 +511,23 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.selectedListRow.typeCode, null, null, "Type Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBars);
+        if (this.domain.allAttachmentBars && this.domain.allAttachmentBars.length > 0) {
+            this.domain.allAttachmentBars.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp,
+                    attachmentGrp: this.domain.selectedListRow.attachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.domain.selectedListRow.typeCode, null, null, "Type Comments", null)
+                };
+            });
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBars[0].attachmentService,
+                this.domain.allAttachmentBars[0].lang()
+            );
+        }
     }
 }

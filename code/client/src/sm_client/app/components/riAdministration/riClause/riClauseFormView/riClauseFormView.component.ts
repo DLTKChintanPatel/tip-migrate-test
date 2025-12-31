@@ -338,11 +338,21 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
         const attachBar = this.clauseAttachmentBar();
         const record = this.recordSignal();
         if (attachBar) {
-            attachBar.settings.prevAttachGrp = attachBar.settings.attachmentGrp;
-            attachBar.settings.attachmentGrp = record.attachmentGrp;
-            attachBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("Clause ID", null, null,
-            "Clause ID", null);
-            TipAttachmentBarComponent.updateDmWhereUsedList([attachBar]);
+            const settings = attachBar.settings();
+            this.clauseAttachSettings = {
+                ...settings,
+                prevAttachGrp: settings.attachmentGrp,
+                attachmentGrp: record.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData("Clause ID", null, null,
+                    "Clause ID", null)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.clauseAttachSettings],
+                attachBar.attachmentService,
+                attachBar.lang()
+            );
         }
     }
 }

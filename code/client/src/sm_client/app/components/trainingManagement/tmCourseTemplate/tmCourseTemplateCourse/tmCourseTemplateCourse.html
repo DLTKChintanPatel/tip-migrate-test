@@ -242,8 +242,8 @@
                 <tip-attachment-bar
                     #coursePurposeAttachment
                     [lang]="lang()"
-                    [(settings)]="coursePurposeAttachmentSettings" 
-                    (saveAttachmentGrp)="coursePurposeAttachmentSaveEvent($event)" 
+                    [(settings)]="domain.attachmentSettings"
+                    (saveAttachmentGrp)="coursePurposeAttachmentSaveEvent($event)"
                     (focus)="helpModalListener(lang().COURSE_PURPOSE, 'Comments_Global', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:26')">
                 </tip-attachment-bar>
             </div>

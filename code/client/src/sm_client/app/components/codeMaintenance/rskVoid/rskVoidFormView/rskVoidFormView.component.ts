@@ -161,10 +161,18 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         const commentsBar = this.commentsAttachmentBar();
         if (!commentsBar) return;
 
-        const record = this.rskVoidRecord();
-        commentsBar.settings.prevAttachGrp = commentsBar.settings.attachmentGrp;
-        commentsBar.settings.attachmentGrp = record.voidAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([commentsBar]);
+        const currentSettings = commentsBar.settings();
+        this.commentsAttachSettings.set({
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.rskVoidRecord().voidAttachmentGrp
+        } as TipAttachmentSettings);
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings()],
+            commentsBar.attachmentService,
+            commentsBar.lang()
+        );
     }
 
     removeCurrentRecord() {  

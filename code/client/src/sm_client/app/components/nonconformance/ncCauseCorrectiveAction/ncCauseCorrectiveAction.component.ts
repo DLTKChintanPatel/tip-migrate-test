@@ -1716,23 +1716,62 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.domain.allAttachmentBarComponents = [];
         this.elementComponentList.forEach(component => {
             if (component.getElement().elementType.startsWith("attachmentbar")) {
+                // Update the local settings objects (source) instead of attachment bar's input signal
                 if (component.getElement().id == "causeDescription") {
-                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn);
+                    this.causeAttachSettings = {
+                        ...this.causeAttachSettings,
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn)
+                    };
                 } else if (component.getElement().id == "correctiveActionDescription") {
-                    component.getAttachmentBarComponent().settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn);
+                    this.correctiveActionAttachSettings = {
+                        ...this.correctiveActionAttachSettings,
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
+                    };
                 }
                 this.domain.allAttachmentBarComponents.push(component.getAttachmentBarComponent());
             }
         });
-        this.domain.allAttachmentBarComponents.forEach(att => att.settings.prevAttachGrp = att.settings.attachmentGrp);
-        this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
-        this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
+        // Update prevAttachGrp by updating local settings objects
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            const currentSettings = att.settings();
+            // Note: We can't directly update settings here as we don't know which local object to update
+            // The parent should have already set prevAttachGrp before calling getAllAttachments
+        });
+        this.causeAttachSettings = {...this.causeAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCause, prevAttachGrp: this.causeAttachSettings.attachmentGrp};
+        this.correctiveActionAttachSettings = {...this.correctiveActionAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCa, prevAttachGrp: this.correctiveActionAttachSettings.attachmentGrp};
+        this.ncDescAttachmentSettings = {...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter), prevAttachGrp: this.ncDescAttachmentSettings.attachmentGrp};
 	}
 
     updateDmWhereUsedList(): void {
         this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+
+        // Build settings array from component settings
+        let dmAttachmentSettings: TipAttachmentSettings[] = [];
+        this.domain.allAttachmentBarComponents.forEach(att => {
+            const element = this.elementComponentList.find(comp =>
+                comp.getElement().elementType.startsWith("attachmentbar") &&
+                comp.getAttachmentBarComponent() === att
+            );
+            if (element) {
+                const id = element.getElement().id;
+                if (id == "causeDescription") {
+                    dmAttachmentSettings.push(this.causeAttachSettings);
+                } else if (id == "correctiveActionDescription") {
+                    dmAttachmentSettings.push(this.correctiveActionAttachSettings);
+                } else {
+                    dmAttachmentSettings.push(this.ncDescAttachmentSettings);
+                }
+            }
+        });
+
+        // Use new method with settings directly (avoids timing issues)
+        if (this.domain.allAttachmentBarComponents.length > 0) {
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                dmAttachmentSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 
     popupDataOkclicked(): void {

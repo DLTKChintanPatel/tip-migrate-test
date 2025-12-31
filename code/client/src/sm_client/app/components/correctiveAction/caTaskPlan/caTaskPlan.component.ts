@@ -163,7 +163,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
 		this.reassignFindForm.componentSetter(element);
 	}
-	
+
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -236,7 +236,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	ngAfterViewInit(): void {
-		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());	
+		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());
 		if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.activate();
@@ -265,7 +265,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
         this.setEditorConfigForTaskPlan();
 		this.setEditorConfigForFollowUpText();
-		
+
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
@@ -286,7 +286,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.canAddFollowupComments = false;
 			if(this.followUpAttachSettings)	{
 				this.followUpAttachSettings.isViewOnly = true;
-			}	
+			}
 		}
 		this.loadTaskPlanGrid();
 		if (!this.screenReadOnly) {
@@ -352,14 +352,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			module: "CA",
 			container: this.caTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.lang(), this.caData, 
+			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.lang(), this.caData,
 				this.caPwadmin, this.caRecord),
 			taskPlanGridDataName: "caTaskPlanGridData",
 			taskPlanGridName: "caTaskPlanGrid",
 			gridHelper: this.caTaskPlanGridHelper,
 		}
 		//Load default config for Task Plan Grid Component
-		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params); 
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params);
 		this.editableColumns = GridHelper.getEditableColumns(params.columns);
 		let superCustomizeColumns = gridConfig.customizeColumns;
 		gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -410,7 +410,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.followUpTextChanged = false;
                 }
             }
-			
+
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			if (dataGrid && this.mapSource) {
 				let filter = dataGrid.getCombinedFilter();
@@ -465,7 +465,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					}
 				}
 			}
-			
+
 		};
 
 		gridConfig.onCellPrepared = (e) => {
@@ -717,7 +717,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
                 if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
-					index = i;	
+					index = i;
                 }
             } else {
                 let caTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
@@ -751,10 +751,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
 			this.isSelectionForceChanged = false;
-            
+
             this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
         } else {
-			this.isSelectionForceChanged = true;			
+			this.isSelectionForceChanged = true;
 			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
 		}
     }
@@ -919,7 +919,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	cancelAndNavBack() {
 		TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
 			this.isModified = false;
-			this.changeStateOnCloseOrCancel(); 
+			this.changeStateOnCloseOrCancel();
 		});
 	}
 
@@ -1004,7 +1004,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
         for ( var i = 0; i < selectedRows.length; i++ ) {
             // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence;
             let taskObject = {
                 "index":                 0,
                 "tpsn":                  0,
@@ -1284,7 +1284,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 this.lockCaRecord(this.caRecord.casn);
             });
         }
-    
+
     }
 
 	drilldownAssignedTo(index: number): void {
@@ -1378,39 +1378,55 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	updateDmWhereUsedList(): void {
 		let selectedTaskCode = this.getSelectedRow();
-		if (!selectedTaskCode) {
-			return;
-		}
-        this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
-		this.taskInsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
-		 "Corrective Action/Preventive Action", this.domain.getCaRecord().casn);
-        this.followUpAttachment.settings.prevAttachGrp = this.followUpAttachment.settings.attachmentGrp;
-		this.followUpAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
-		"Follow Up Comments", this.domain.getCaRecord().casn);
-        this.taskInsAttachment.settings.dmWhereUsedDTOList = [];
-        this.followUpAttachment.settings.dmWhereUsedDTOList = [];
+        if (!selectedTaskCode) {
+            return;
+        }
+        const taskInsSettings = this.taskInsAttachment.settings();
+        const followUpSettings = this.followUpAttachment.settings();
+
+        this.capaAttachSettings = {
+            ...taskInsSettings,
+            prevAttachGrp: taskInsSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
+                "Corrective Action/Preventive Action", this.domain.getCaRecord().casn),
+            dmWhereUsedDTOList: []
+        };
+        this.followUpAttachSettings = {
+            ...followUpSettings,
+            prevAttachGrp: followUpSettings.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
+                "Follow Up Comments", this.domain.getCaRecord().casn),
+            dmWhereUsedDTOList: []
+        };
+
         for (let savedRow of this.caTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
+                this.capaAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
 					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-					moduleType:    this.taskInsAttachment.settings.moduleType,
-					businessUnit:  this.taskInsAttachment.settings.businessUnit,
-					...this.taskInsAttachment.settings.additionalDmWhereUsedData
+					moduleType:    taskInsSettings.moduleType,
+					businessUnit:  taskInsSettings.businessUnit,
+					...this.capaAttachSettings.additionalDmWhereUsedData
                 });
             }
             if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
-                this.followUpAttachment.settings.dmWhereUsedDTOList.push({
+                this.followUpAttachSettings.dmWhereUsedDTOList.push({
 					prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
 					attachmentGrp: savedRow.attachGrpFollowup ?? 0,
-					moduleType:    this.followUpAttachment.settings.moduleType,
-					businessUnit:  this.followUpAttachment.settings.businessUnit,
-					...this.followUpAttachment.settings.additionalDmWhereUsedData
+					moduleType:    followUpSettings.moduleType,
+					businessUnit:  followUpSettings.businessUnit,
+					...this.followUpAttachSettings.additionalDmWhereUsedData
                 });
             }
         };
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskInsAttachment, this.followUpAttachment]);
+
+		// Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.capaAttachSettings, this.followUpAttachSettings],
+            this.taskInsAttachment.attachmentService,
+            this.taskInsAttachment.lang()
+        );
 	}
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -1424,7 +1440,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 					return false;
 				}
-				
+
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
