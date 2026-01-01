@@ -132,7 +132,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
 
     openSupervisorFindForm() {
         this.isSupervisorFindForm = true;
-        this.personnelIdFindFormComponent.showFindForm(false,this.isSupervisorFindForm);
+        this.personnelIdFindFormComponent.showFindForm(false,false);
     }
 
     openSkillFindForm() {
