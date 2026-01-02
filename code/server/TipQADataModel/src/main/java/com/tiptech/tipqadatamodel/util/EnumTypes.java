@@ -67,7 +67,7 @@ public final class EnumTypes {
 
     public enum MODULE_NAME {
         AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME,
-        RSK, SPC, CM, IM, WO
+        RSK, SPC, CM, IM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
