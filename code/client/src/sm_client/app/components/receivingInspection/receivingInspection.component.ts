@@ -88,6 +88,7 @@ import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip
         RIInventoryMaster,
         RiSelectSI,
         RiTraceableElementSelect,
+        TipAuditTrailComponent,
         TipNavigationBarComponent
     ]
 })
