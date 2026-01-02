@@ -2609,7 +2609,6 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
-        session.evict(riRecord);
         Long originalSrcsn = riRecord.getSrcsn();
         setRiRecordProperties(req, riRecord, riSetup, buList, isFromInterface);
 
@@ -3879,6 +3878,7 @@ public class ReceivingInspectionService {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
                         riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        receiverResult.setRevision(riSrcResult.getRevision());
                         insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                         insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getResultAttachmentGrp(), "Result");
                         criteriaPk = riSrcResult.getRiSrcResultPk();
@@ -3887,6 +3887,7 @@ public class ReceivingInspectionService {
                         riResult.setRisn(req.getRisn());
                         riResult.setMean(mean);
                         riResultDAO.saveRiResult(session, riResult);
+                        receiverResult.setRevision(riResult.getRevision());
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getResultAttachmentGrp(), "Result");
                         criteriaPk = riResult.getRiResultPk();
@@ -3987,7 +3988,6 @@ public class ReceivingInspectionService {
                             riNumResult.setWhoModified(who);
                             riNumResult.setDateModified(now);
                             session.flush();
-                            session.clear();
                             riResultDAO.saveRiNumResult(session, riNumResult);
 //                        }
 
@@ -4097,18 +4097,48 @@ public class ReceivingInspectionService {
                                 break;
                         }
                     }
-                    receiverResult.setStddev(stdDev.setScale(6, RoundingMode.HALF_UP));
-                    receiverResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
-                    receiverResult.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
+                    //Track if MIL-STD calculations actually changed anything
+                    boolean milStdValuesChanged = false;
+                    BigDecimal newStddev = stdDev.setScale(6, RoundingMode.HALF_UP);
+                    BigDecimal newKQuality = kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO;
+                    BigDecimal newFValue = fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO;
                     Boolean fullInspReq = receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0 || kQualityFailed || fValueFailed;
-                    receiverResult.setCritIs100PctRequired(fullInspReq ? "T" : "F");
+                    String newCritIs100Pct = fullInspReq ? "T" : "F";
 
-                    if ("S".equals(riRecord.getInspOrigin())) {
-                        copyProperties(receiverResult, riSrcResult);
-                        riResultDAO.saveRiSrcResult(session, riSrcResult);
-                    } else {
-                        copyProperties(receiverResult, riResult);
-                        riResultDAO.saveRiResult(session, riResult);
+                    // Check if stddev changed
+                    if ((receiverResult.getStddev() == null && newStddev.compareTo(BigDecimal.ZERO) != 0) ||
+                        (receiverResult.getStddev() != null && receiverResult.getStddev().compareTo(newStddev) != 0)) {
+                        milStdValuesChanged = true;
+                    }
+                    // Check if kQualityIndex changed
+                    if ((receiverResult.getkQualityIndex() == null && newKQuality.compareTo(BigDecimal.ZERO) != 0) ||
+                        (receiverResult.getkQualityIndex() != null && receiverResult.getkQualityIndex().compareTo(newKQuality) != 0)) {
+                        milStdValuesChanged = true;
+                    }
+                    // Check if fValue changed
+                    if ((receiverResult.getfValue() == null && newFValue.compareTo(BigDecimal.ZERO) != 0) ||
+                        (receiverResult.getfValue() != null && receiverResult.getfValue().compareTo(newFValue) != 0)) {
+                        milStdValuesChanged = true;
+                    }
+                    // Check if critIs100PctRequired changed
+                    if (!newCritIs100Pct.equals(receiverResult.getCritIs100PctRequired())) {
+                        milStdValuesChanged = true;
+                    }
+
+                    receiverResult.setStddev(newStddev);
+                    receiverResult.setkQualityIndex(newKQuality);
+                    receiverResult.setfValue(newFValue);
+                    receiverResult.setCritIs100PctRequired(newCritIs100Pct);
+
+                    //Only save if MIL-STD calculations changed values
+                    if (milStdValuesChanged) {
+                        if ("S".equals(riRecord.getInspOrigin())) {
+                            copyProperties(receiverResult, riSrcResult);
+                            riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        } else {
+                            copyProperties(receiverResult, riResult);
+                            riResultDAO.saveRiResult(session, riResult);
+                        }
                     }
 
                     if (kQualityFailed || fValueFailed) {
@@ -5578,7 +5608,7 @@ public class ReceivingInspectionService {
             return response;
         }
 
-        session.clear();
+
 
         if(req.isDeleteMissing()) {
             List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
@@ -6078,7 +6108,7 @@ public class ReceivingInspectionService {
         receiverResult.setFaiComplete("F");
         receiverResult.setIntCritType("N");
         receiverResult.setResultAttachmentGrp(0L);
-        receiverResult.setRevision(1L);
+        receiverResult.setRevision(0L);
         if(!isNull(newSpecCrit)) {
             receiverResult.setCritType("S");
             receiverResult.setCritSn(!isNull(req.getSpecificCriteria().getCritSn()) ? req.getSpecificCriteria().getCritSn() : 0L);
@@ -6668,7 +6698,7 @@ public class ReceivingInspectionService {
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
-        session.clear();
+    
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
@@ -7185,9 +7215,13 @@ public class ReceivingInspectionService {
             // delete riResult records
             cnt = riResultDAO.deleteHardResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResult");
+            cnt = riResultDAO.deleteHardResultAudits(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+            logger.debug(cnt + " records hard deleted from RiResultAudit");
             if (isSourceInspection) {
                 cnt = riResultDAO.deleteHardSrcResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
                 logger.debug(cnt + " records hard deleted from RiSrcResult");
+                cnt = riResultDAO.deleteHardSrcResultAudits(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+                logger.debug(cnt + " records hard deleted from RiSrcResultAudit");
             }
             // delete riResultToolUsage and hist
             cnt = riToolUsageDAO.deleteHardRiResultToolUsage(session, riRecord.getRisn(), riRecord.getBusinessUnit());
