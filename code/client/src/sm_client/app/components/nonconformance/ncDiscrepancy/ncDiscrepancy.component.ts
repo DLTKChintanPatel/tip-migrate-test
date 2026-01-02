@@ -375,15 +375,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             this.domain.setSiStateData(this.siState);
             this.domain.setSelectedListRow(this.tipSharedService.angularDataService.getNcData().ncRecord);
-            this.domain.selectedListRow.isNcViewOnly = false;
+            const selectedRow = this.domain.selectedListRow();
+            selectedRow.isNcViewOnly = false;
+            this.domain.selectedListRow.set(selectedRow);
         } else if (this.tipSharedService.stateInfoService.getPreviousState() == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" || this.tipSharedService.stateInfoService.getPreviousState() == "/app/ipinspect/ipinspectresult") {
             this.domain.setNcData(this.stateParams.ncData);
             this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             let ncType = lodash.get(this.stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
             this.domain.setNcType(ncType);
             this.domain.setSelectedListRow(this.domain.getNcData().ncRecord as NcSQMListDTO);
-            if (this.domain.selectedListRow) {
-                this.domain.selectedListRow.isNcViewOnly = false;
+            if (this.domain.selectedListRow()) {
+                const selectedRow = this.domain.selectedListRow();
+                selectedRow.isNcViewOnly = false;
+                this.domain.selectedListRow.set(selectedRow);
             }
         }
 
@@ -393,7 +397,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.isFromNcUIConfig = true;
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-            this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+            this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
         }
         this.initAttachmentBars();
 
@@ -514,7 +518,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         setTimeout(() => {
             this.dataLoading = false;
             if(isFromChildNc) {
-                this.domain.childNcNotSaved = false;
+                this.domain.childNcNotSaved.set(false);
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
             }
         }, 250);
@@ -528,7 +532,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.domain.childNcNotSaved) {
             let message = this.lang()["FAILURE_CHAIN_REQUIRED"];
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
         } else {
             this.saveData(false,false,false,true).then(() => {
                 this.checkAutoDisplayPopup();
@@ -694,7 +698,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     dataModified(): void {
         if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
     }
@@ -1420,7 +1424,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
                 || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))
-                || this.domain.readOnlyForSupplierRestrictedUser) {
+                || this.domain.readOnlyForSupplierRestrictedUser()) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
             if(this.lookUpUIElementById.get(element).attachmentSettings){
                 this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
@@ -1434,7 +1438,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         }
 
-        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType();
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
@@ -1497,7 +1501,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
                 let validate = "O";
                 validate = (this.ncType.activateDis == 'T'
-                    || ((this.domain.ncType.activateTaskPlanningDis == "T" || this.ncLineItem.detailTaskPlanReq === 'T') && this.ncRecord.ncStatus == 'WPD')
+                    || ((this.domain.ncType().activateTaskPlanningDis == "T" || this.ncLineItem.detailTaskPlanReq === 'T') && this.ncRecord.ncStatus == 'WPD')
                     || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
                 if (this.ncRecord.ncStatus == "WD") {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", 'F', "D", "F");
@@ -1529,8 +1533,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let allowCaNumberEdit = (this.ncType.allowCaAssociation === 'T') ;
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
                     this.lookUpUIElementById.get("canumber").showSearch = !this.lookUpUIElementById.get("canumber").isReadOnly;
-                    this.lookUpUIElementById.get("canumber").showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
-                                                                        && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit;
+                    this.lookUpUIElementById.get("canumber").showRemove = allowCaNumberEdit && this.domain.userHasEditAccess() && this.ncRecord && this.ncRecord.ncStatus
+                                                                        && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit();
                 }
 
                 switch (this.ncRecord.ncStatus) {
@@ -1562,7 +1566,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if(this.domain.readOnlyForSupplierRestrictedUser) {
+            if(this.domain.readOnlyForSupplierRestrictedUser()) {
                 this.domain.setProcessEnabled(false);
             } else if (this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd) {
                 this.domain.setProcessEnabled(true);
@@ -1653,13 +1657,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.doFocus();
                     });
                 } else {
-                    this.domain.defaultContacts = [];
+                    const contacts = [];
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
+                        contacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
+                            contacts[1] = data.contactList[1];
                         }
                     }
+                    this.domain.defaultContacts.set(contacts);
                 }
             });
         }
@@ -2124,7 +2129,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         if (ncLineList[i].ncDesc) {
                             ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                         }
-                        if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                        if (this.domain.isNcUpdating() && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
                         }
                     }
@@ -2167,7 +2172,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         // Properly await setNcLIneItem to ensure getChildNc completes before proceeding
                                         return this.setNcLIneItem(this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber)).then(() => {
                                             this.resetMemoTextFlags();
-                                            this.domain.lineItemUpdated = true;
+                                            this.domain.lineItemUpdated.set(true);
                                             super.ncDataWasSaved();
                                             this.checkModifyNcline();
                                             this.caChanged.forEach(index => {
@@ -2210,9 +2215,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                                 this.checkFromState();
                                             }
                                             let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
-                                            if ((this.addedNewLine || this.domain.firstLetterAdded) && isAutoDisplayPopup84) {
+                                            if ((this.addedNewLine || this.domain.firstLetterAdded()) && isAutoDisplayPopup84) {
                                                 this.openPopup84(false, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
-                                                this.domain.firstLetterAdded = false;
+                                                this.domain.firstLetterAdded.set(false);
                                             }
                                             this.addedNewLine = false;
                                             if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
@@ -2317,7 +2322,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.domain.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
-                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "typeSrClass": this.domain.isShopFloorNc() ? "P" : "",
                 "modalTitle": "PLEASE_ENTER_NC_TYPE",
                 "filterCurrentNcType": false,
                 "isAppliedToShopFloor": false
@@ -2336,7 +2341,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.domain.clear();
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
-            if (this.domain.isShopFloorNc) {
+            if (this.domain.isShopFloorNc()) {
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
                     this.tipSharedService.messageDialogBoxService.show(this.lang().NC_REQUIRES_SERIAL_NUMBERS, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2598,7 +2603,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canDeleteLetter(): boolean {
-        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1 && !this.domain.readOnlyForSupplierRestrictedUser;
+        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1 && !this.domain.readOnlyForSupplierRestrictedUser();
     }
 
     handleDefaultDiscrepancyDesc(discrepancyDesc: string): void {
@@ -2705,7 +2710,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingNC = false;
-        this.domain.isNcUpdating = true;
+        this.domain.setIsNcUpdating(true);
         if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
             super.lockNc(this.ncRecord.ncsn);
         }
@@ -3109,7 +3114,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             this.canEditThisStatus = false;
                             break;
                     }
-                    this.userCanEdit = (this.domain.userHasEditAccess && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit);
+                    this.userCanEdit = (this.domain.userHasEditAccess() && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit());
                     this.canEditWithoutReverse = false;
                     if (this.userCanEdit) {
                         if (!this.canEditThisStatus) {
@@ -3126,16 +3131,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold());
+                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser()) || (this.domain.isNCOnHold());
                     if (isScreenViewOnly) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
-                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
+                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess() || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
                     || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))
                     || (this.domain.isNCOnHold())
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F'))
-                    || !this.domain.relatedNcTypeAllowsEdit);
+                    || !this.domain.relatedNcTypeAllowsEdit());
                     if (this.stateParams.autoDisplayPopup75) {
                         this.openPopup(75);
                     }
@@ -3167,14 +3172,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if (data.isLocked && this.domain.lockedByOther) {
+                            } else if (data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly(false);
                                 if (data.lockedBy != this.userData.loginId) {
                                     let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
                             }
                         }
                     });
@@ -3184,7 +3189,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else if (this.ncLineItem) {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList));
                 this.expendOrHideSubAssyPanel();
             });
         });
@@ -3211,8 +3216,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     /** Save UI layout configuration into the database */
     saveConfiguration(): void {
         this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-        this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
+        this.ncType = this.domain.ncData().ncTypeObject ? this.domain.ncData().ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
@@ -3743,10 +3748,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     contWithoutSave(): void {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.domain.isNcUpdating = false;
-                this.domain.isNcCreating = false;
-                this.domain.isNcCreateInit = false;
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
+                this.domain.setIsNcUpdating(false);
+                this.domain.setIsNcCreating(false);
+                this.domain.setIsNcCreateInit(false);
                 this.ncLineItem = this.ncData.nclines[this.currentLetterScope.currentNumber] = jQuery.extend(true, {}, this.ncLineItemOrig);
                 if (this.ncRecord.ncsn) {
                     super.unlockNc(this.ncRecord.ncsn, true);
@@ -3773,7 +3778,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating && !this.forceNavigate) {
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating() && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -4502,9 +4507,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     disableCaGenerate(): void {
         if (this.ncLineItem && !isNullOrEmpty(this.ncLineItem.canumber)) {
-            this.domain.hasCaNumber = true;
+            this.domain.hasCaNumber.set(true);
         } else {
-            this.domain.hasCaNumber = false;
+            this.domain.hasCaNumber.set(false);
         }
     }
 
@@ -5654,7 +5659,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let params = {
             "currentLetter":    this.ncLineItem.ncLetter,
             "fromState":        this.tipSharedService.stateInfoService.getCurrentState(),
-            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit) || this.domain.lockedByOther,
+            "recordIsViewOnly": !(this.domain.userHasEditAccess() && this.screenPerm && this.domain.relatedNcTypeAllowsEdit()) || this.domain.lockedByOther(),
             "lineNumber":       1,
             "currentNumber":    this.currentLetterScope.currentNumber,
             "currentDisp":      this.ncLineItem.disposition
@@ -5676,7 +5681,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclines)
         && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
         && this.ncData.nclines.length - 1 > this.currentLetterScope.currentNumber
-        && !this.isFromNcUIConfig && !this.domain.isNcUpdating) {
+        && !this.isFromNcUIConfig && !this.domain.isNcUpdating()) {
             return false;
         }
         return true;
@@ -5686,7 +5691,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclines)
         && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
         && this.currentLetterScope.currentNumber > 0
-        && !this.isFromNcUIConfig && !this.domain.isNcUpdating) {
+        && !this.isFromNcUIConfig && !this.domain.isNcUpdating()) {
             return false;
         }
         return true;
@@ -5766,12 +5771,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.causeAttachmentSettings = {
                 ...causeSettings,
                 prevAttachGrp: this.prevCauseAttachGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn)
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData().ncPn, null, "Cause Description", this.ncRecord.ncsn)
             };
             this.caAttachmentSettings = {
                 ...caSettings,
                 prevAttachGrp: this.prevCaAttachGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData().ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
             };
         }
         let discrepancyAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncDesc");
@@ -5800,7 +5805,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let tempObjForDmWhereDTO = {
                     moduleType:     this.discrepancyAttachSettings.moduleType,
                     businessUnit:   this.discrepancyAttachSettings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    partAssetNum:   this.domain.ncData().ncPn,
                     critTaskSerial: null,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Nonconformance Description"};
@@ -5813,7 +5818,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let tempObjForDmWhereDTO = {
                     moduleType:     this.investigationAttachSettings.moduleType,
                     businessUnit:   this.investigationAttachSettings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    partAssetNum:   this.domain.ncData().ncPn,
                     critTaskSerial: null,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Discrepancy Investigation"};
@@ -5889,7 +5894,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     popupDataOkclicked(): void {
         if (this.isPopupRequired()) {
-            let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+            let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData().letter);
             updatedNcLine.isLetterUpdating = "T";
             updatedNcLine.popupComplete = 'T';
             this.saveData();
@@ -5897,7 +5902,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData.ncRecord.ncStatus))) ? true : false;
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyPrePop == 'T' && (this.ncStatusPermitsAutoDisplay(this.domain.ncData().ncRecord.ncStatus))) ? true : false;
         if (isAutoDisplayPopup) {
            this.openPopup(this.ncType.typePrePopup);
         }
@@ -5934,7 +5939,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isPopupDetailsDisabled(): boolean {
         return !this.ncType?.typePrePopup || this.isFromNcUIConfig
             || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75)
-            || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter;
+            || !this.domain.relatedNcTypeAllowsEdit() || !this.ncLineItem || !this.ncLineItem?.ncLetter;
     }
 
     getPrePopupWarningMessage(): string {

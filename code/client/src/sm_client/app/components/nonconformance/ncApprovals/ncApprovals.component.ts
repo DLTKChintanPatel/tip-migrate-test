@@ -183,7 +183,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				if (!this.objectIsEmpty(data)) {
 					if (data.message) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-					} else if (data.isLocked && this.domain.lockedByOther) {
+					} else if (data.isLocked && this.domain.lockedByOther()) {
 						this.setIsStatusViewOnly(false);
 						if (data.lockedBy != this.userData.loginId) {
                             this.isStatusViewOnly = true;
@@ -192,7 +192,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						}
 					} else {
 						if (this.notificationService) {
-							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
 						}
 					}
 				}
@@ -202,7 +202,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if ((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true) {
             this.activate();
         } else {
-            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
+            if (this.domain.isNcUpdating() || this.domain.isNcCreating()) {
 				this.showNcApprovalsWarning(this.lang().SAVE_IDENTIFICATION_FIRST);
             }
         }
@@ -253,7 +253,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updateCommentsAttachSettings);
-        this.domain.allAttachmentBarComponents = [ this.updateCommentsAttachment ];
+        this.domain.allAttachmentBarComponents.set([ this.updateCommentsAttachment ]);
     }
 
     allowAccess(): void {
@@ -269,7 +269,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
             this.setIsStatusViewOnly(true);
         }
-        if (this.domain.readOnlyForSupplierRestrictedUser) {
+        if (this.domain.readOnlyForSupplierRestrictedUser()) {
             this.setIsStatusViewOnly(true);
         }
     }
@@ -433,7 +433,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     saveComments(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
             let coRecordParams = lodash.cloneDeep(this.ncRecord);
             coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? dateToFrmtDateDetailed(coRecordParams.ncDateCreat) : null;
             coRecordParams.dueDate = coRecordParams.dueDate ? dateToFrmtDate(coRecordParams.dueDate) : null;
@@ -447,7 +447,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
                 .subscribe(data => {
                     this.ncRecord = data.ncRecord;
-                    this.domain.ncData.ncRecord = this.ncRecord;
+                    this.domain.getNcData().ncRecord = this.ncRecord;
                     super.unlockNc(this.ncRecord.ncsn);
                     this.previousComments = this.ncData.descriptionText;
                     this.previousMemoAttachement = this.ncRecord.attachGrpAppr;
@@ -594,7 +594,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         } else {
                             this.ncRecord.ncWhoResp = appData.approvalGroup;
                             super.setHeaderInfo(this.ncRecord);
-                            this.domain.isNcUpdating = true;
+                            this.domain.isNcUpdating.set(true);
                             super.saveNcData(this.ncRecord);
                         }
                     }
@@ -650,7 +650,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				this.processToNextStatus();
 			} else {
 				super.setHeaderInfo(this.ncRecord);
-				this.domain.isNcUpdating = true;
+				this.domain.isNcUpdating.set(true);
 				super.saveNcData(this.ncRecord);
 			}
 		}
@@ -748,7 +748,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyCaPop == 'T' && this.ncType.typeCaPopup == 84) : false;
             super.navigateToPage( 'nccausecorrectiveaction' , { "autoDisplayPopup84": isAutoDisplayPopup84 });
         }
-        if (this.domain.isShopFloorNc) {
+        if (this.domain.isShopFloorNc()) {
             this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
         }
     }
@@ -1270,13 +1270,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.showNcApprovalsWarning();
                 } else {
-                    this.domain.defaultContacts = [];
+                    const contacts = [];
                     if (data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
+                        contacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
+                            contacts[1] = data.contactList[1];
                         }
                     }
+                    this.domain.defaultContacts.set(contacts);
                 }
             });
         }
@@ -1325,7 +1326,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     clearComments(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
             this.ncData.descriptionText = this.previousComments;
             this.ncRecord.attachGrpAppr = this.previousMemoAttachement;
         });
@@ -1349,10 +1350,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
 	isApprovalActionDisabled(): boolean {
-		return !this.domain.userHasEditAccess || 
-			   this.isStatusViewOnly || 
-			   (this.selectedRowData?.revision != this.ncRecord?.ncRev) || 
-			   !this.domain.relatedNcTypeAllowsEdit || 
+		return !this.domain.userHasEditAccess() ||
+			   this.isStatusViewOnly ||
+			   (this.selectedRowData?.revision != this.ncRecord?.ncRev) ||
+			   !this.domain.relatedNcTypeAllowsEdit() ||
 			   !!this.selectedRowData?.approvalStatus;
 	}
 
@@ -1406,7 +1407,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             ...settings,
             prevAttachGrp: settings.attachmentGrp,
             attachmentGrp: this.ncRecord.attachGrpAppr,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn)
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getNcData().ncPn, null, "Approval Comments", this.ncRecord.ncsn)
         };
 
         // Use new method with settings directly (avoids timing issues)

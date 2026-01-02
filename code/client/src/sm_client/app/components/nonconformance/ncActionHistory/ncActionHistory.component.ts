@@ -67,7 +67,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (this.notificationService) {
-                            this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                            this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
                         }
                     }
                 }
@@ -79,7 +79,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA_ACTION_HISTORY", () => {
-            this.domain.isNcUpdating = false;
+            this.domain.isNcUpdating.set(false);
             this.setSelectedRow(lodash.cloneDeep(this.latestActionHistoryRecord));
         });
 
@@ -114,9 +114,9 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     }
 
     loadData(): void {
-        if (this.domain.selectedListRow) {
+        if (this.domain.selectedListRow()) {
             let params = {
-                "ncsn":         this.domain.selectedListRow.ncsn,
+                "ncsn":         this.domain.selectedListRow().ncsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.ncActionHistoryService.getActionHistoryList(params).subscribe(data =>{
@@ -158,7 +158,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             }
         };
         gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.isNcUpdating) {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.isNcUpdating()) {
                 let params = {
                     "mtsn":         e.data.agingMtsn,
                     "businessUnit": e.data.businessUnit
@@ -167,7 +167,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            if (this.domain.isNcUpdating) {
+            if (this.domain.isNcUpdating()) {
                 let visibleRows = e.component.getVisibleRows();
                 let index = visibleRows.findIndex(row => row.data.ncAgingPk == this.selectedActionHistory.ncAgingPk);
                 if (index != -1) {
@@ -179,7 +179,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             // if (e.dataField) {
             if (e.event.key == 'ArrowUp' || e.event.key == 'ArrowDown') {
                 let selKey = e.component.getSelectedRowKeys();
-                if (selKey.length && !this.domain.isNcUpdating) {
+                if (selKey.length && !this.domain.isNcUpdating()) {
                     let currentKey = selKey[0];
                     let index = e.component.getRowIndexByKey(currentKey);
                     if (e.event.key== 'ArrowUp') {
@@ -223,7 +223,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     if(!this.checkBeforeGoingToTestInspection(goingToState)) {
                         return false;
                     }
-                    if (this.domain.isNcUpdating) {
+                    if (this.domain.isNcUpdating()) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         break;
                     }
@@ -245,8 +245,8 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                 }
                 case "tip:logout":
                     super.cleanup();
-                    if (this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0) {
-                        super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                    if (this.domain.selectedListRow() && this.domain.selectedListRow().ncsn > 0) {
+                        super.unlockNc(this.domain.selectedListRow().ncsn, true);
                     }
                     break;
             }
@@ -262,16 +262,16 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         if (this.selectedActionHistory) {
             this.selectedActionHistory.attachmentGrp = attachmentGrp;
-            this.domain.isNcUpdating = true;
+            this.domain.isNcUpdating.set(true);
         }
     }
 
     setCanEditActionHistory(): void {
-        this.canEditActionHistory = (this.domain.userHasEditAccess
+        this.canEditActionHistory = (this.domain.userHasEditAccess()
             && this.selectedActionHistory
-            && this.domain.selectedListRow
+            && this.domain.selectedListRow()
             && this.latestActionHistoryRecord
-            && this.domain.selectedListRow.ncStatus != 'CLS'
+            && this.domain.selectedListRow().ncStatus != 'CLS'
             && this.latestActionHistoryRecord.afterResp == this.userData.loginId
             && this.latestActionHistoryRecord.ncAgingPk == this.selectedActionHistory.ncAgingPk);
     }
@@ -287,7 +287,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
 				this.genericHistoryComponent.updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
-                this.domain.isNcUpdating = false;
+                this.domain.isNcUpdating.set(false);
                 this.latestActionHistoryRecord = lodash.cloneDeep(data.ncAging);
                 this.selectedActionHistory.agingMtsn = data.ncAging.agingMtsn;
             }
@@ -295,6 +295,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     }
 
     dataModified(): void {
-        this.domain.isNcUpdating = true;
+        this.domain.isNcUpdating.set(true);
     }
 }// Missing CommonModule export

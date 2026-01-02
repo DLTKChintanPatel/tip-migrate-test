@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div id="ncPageContainer">
-    <div class="page-bar" *ngIf="!domain.isShopFloorNc">
+    <div class="page-bar" *ngIf="!domain.isShopFloorNc()">
         <ul class="page-breadcrumb">
             <li>
                 <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
@@ -14,25 +14,25 @@
 
     <div style="display: inline-block;">
         <h4 class="header-contents" style="margin: 0px;">
-            <div class="hidden-xs" style="display: inline-block;" *ngIf="!domain.isShopFloorNc">
+            <div class="hidden-xs" style="display: inline-block;" *ngIf="!domain.isShopFloorNc()">
                 <span class="left-menu-icon">
                     <img src="images/icons/black_icons/nonconformance_black.png" title="Nonconformance">
                 </span>
             </div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().NCNUMBER}}">{{lang().NCNUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo().ncnumber}}">{{domain.headerInfo().ncnumber}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STATUS}}">{{lang().STATUS}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{lang()[domain.headerInfo.ncStatus]}}">{{domain.headerInfo.ncStatus}}</div>
+            <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{lang()[domain.headerInfo().ncStatus]}}">{{domain.headerInfo().ncStatus}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().ASSIGNED_TO}}">{{lang().ASSIGNED_TO}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncWhoResp}}">{{domain.headerInfo.ncWhoResp}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo().ncWhoResp}}">{{domain.headerInfo().ncWhoResp}}</div>
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
             </div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().NONCONFORMANCE_QTY}}">{{lang().NONCONFORMANCE_QTY}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncQtyNc}}">{{domain.headerInfo.ncQtyNc}}</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo().ncQtyNc}}">{{domain.headerInfo().ncQtyNc}}</div>
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
             </div>
@@ -41,26 +41,26 @@
             </div>
             <br>
             <div class="hidden-xs" style="display: inline-block;margin-left:34px;margin-top:10px" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{domain.headerInfo.ncPn}}">{{domain.headerInfo.ncPn}}</div>
+            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{domain.headerInfo().ncPn}}">{{domain.headerInfo().ncPn}}</div>
             <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px" *ngIf="shouldWoBeVisibleInHeader()">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{lang().WORK_ORDER}}" *ngIf="shouldWoBeVisibleInHeader()">{{lang().WORK_ORDER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{lang()[domain.headerInfo.workOrder]}}">{{domain.headerInfo.workOrder}}</div>
+            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{lang()[domain.headerInfo().workOrder]}}">{{domain.headerInfo().workOrder}}</div>
             <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px" *ngIf="shouldRecNumBeVisibleInHeader()">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{lang().RECEIVER_NUMBER}}" *ngIf="shouldRecNumBeVisibleInHeader()">{{lang().RECEIVER_NUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{lang()[domain.headerInfo.ncRecNum]}}">{{domain.headerInfo.ncRecNum}}</div>
+            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{lang()[domain.headerInfo().ncRecNum]}}">{{domain.headerInfo().ncRecNum}}</div>
         </h4>
     </div>
     <div class="pull-right" style="display: inline-block;">
-        <button id='lockRecordBtn' 
-			class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
-			[hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" 
-			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
+        <button id='lockRecordBtn'
+			class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"
+			[hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther()"
+			[disabled] = "isNullOrEmpty(domain.selectedListRow())">
 				<i class="fa fa-lock fa-lg"></i>
 		</button>
-        <button id='lockRecordBtn' 
-			class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" 
-			[hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" 
-			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
+        <button id='lockRecordBtn'
+			class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"
+			[hidden]="domain.lockedNcsn != 0 || domain.lockedByOther()"
+			[disabled] = "isNullOrEmpty(domain.selectedListRow())">
 				<i class="fa fa-unlock fa-lg"></i>
 		</button>
         <tip-nav-bar *ngIf = "!areNavigationButtonsHidden()"
@@ -70,25 +70,25 @@
             [allowNext] = "allowNext()"
             (onNavigation) = "navigateNcRecord($event)">
         </tip-nav-bar>
-        <button id='createNewBtn' 
-			*ngIf="domain.userHasEditAccess"
-			class="btn" title="New" 
-			[disabled]="!canCreate()" 
+        <button id='createNewBtn'
+			*ngIf="domain.userHasEditAccess()"
+			class="btn" title="New"
+			[disabled]="!canCreate()"
 			(click)="createNc()">
 				<i class="glyphicon glyphicon-plus noMargin"></i>
 		</button>
-        <button id='saveBtn' 
-			*ngIf="domain.userHasEditAccess"
-			class="btn" title="Save" 
-			[disabled]="!saveOrCancelData()" 
+        <button id='saveBtn'
+			*ngIf="domain.userHasEditAccess()"
+			class="btn" title="Save"
+			[disabled]="!saveOrCancelData()"
 			(click)="saveData()">
 				<i class="glyphicon glyphicon-ok noMargin"></i>
 		</button>
-        <button id='cancelBtn' 
-			class="btn" title="Cancel" 
-			[disabled]="!saveOrCancelData()" 
-			(click)="cancelChanges()" 
-			*ngIf="domain.userHasEditAccess">
+        <button id='cancelBtn'
+			class="btn" title="Cancel"
+			[disabled]="!saveOrCancelData()"
+			(click)="cancelChanges()"
+			*ngIf="domain.userHasEditAccess()">
 				<i class="glyphicon glyphicon-remove noMargin"></i>
 		</button>
         <button id='auditTrailBtn' 
@@ -106,18 +106,18 @@
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{lang().CREATE_CA}}</button>
-            <button id='nonconformanceButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo.ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{lang().PRINT_LABEL}}</button>
-            <button id='nonconformanceButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{lang().REASSIGN}}</button>
-            <button id='nonconformanceButton17' class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{lang().SPLIT_NC}}</button>
-            <button id='nonconformanceButton18' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit" *ngIf="domain.userHasEditAccess">{{lang().PO_DISTRIBUTION}}</button>
-            <button id='nonconformanceButton19' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit" (click)="reverseNc()" *ngIf="domain.userHasEditAccess">{{lang().REVERSE}}</button>
-            <button id='nonconformanceButton20' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit" (click)="showNcSubscription()">{{lang().SUBSCRIPTION}}</button>
-            <button id='nonconformanceButton21' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit" (click)="showModifyKeyData()">{{lang().MODIFY_KEY_DATA}}</button>
+            <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().CREATE_CA}}</button>
+            <button id='nonconformanceButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo().ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{lang().PRINT_LABEL}}</button>
+            <button id='nonconformanceButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().REASSIGN}}</button>
+            <button id='nonconformanceButton17' class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().SPLIT_NC}}</button>
+            <button id='nonconformanceButton18' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().PO_DISTRIBUTION}}</button>
+            <button id='nonconformanceButton19' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit()" (click)="reverseNc()" *ngIf="domain.userHasEditAccess()">{{lang().REVERSE}}</button>
+            <button id='nonconformanceButton20' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo().ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit()" (click)="showNcSubscription()">{{lang().SUBSCRIPTION}}</button>
+            <button id='nonconformanceButton21' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit()" (click)="showModifyKeyData()">{{lang().MODIFY_KEY_DATA}}</button>
             <button id='nonconformanceButton22' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{lang().WORKFLOW}}</button>
             <button id='nonconformanceButton23' class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{lang().LINE_LETTER_DETAILS}}</button>
-            <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !isRelatedNCTypeAllowsToProcess()" *ngIf="domain.userHasEditAccess">{{lang().PROCESS}}</button>
-            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcCreating || domain.isNcUpdating || !domain.relatedNcTypeAllowsEdit" *ngIf="canClickDone()">{{lang().DONE}}</button>
+            <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !isRelatedNCTypeAllowsToProcess()" *ngIf="domain.userHasEditAccess()">{{lang().PROCESS}}</button>
+            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcCreating() || domain.isNcUpdating() || !domain.relatedNcTypeAllowsEdit()" *ngIf="canClickDone()">{{lang().DONE}}</button>
         </div>
     </div>
 
@@ -148,7 +148,7 @@
                     {{lang().CAUSE_CORRECTIVE_ACTION}}
                 </a>
             </li>
-            <li id="ncDisposition" routerLinkActive="active" role="presentation" [hidden]="domain.ncDispositionHidden" style="max-width:11em" 
+            <li id="ncDisposition" routerLinkActive="active" role="presentation" [hidden]="domain.ncDispositionHidden()" style="max-width:11em" 
                 *ngIf="getMenuAccessMatch('NCtsDisposition349') != 'N'">
                 <a id="tab_5" attr.title="{{lang().DISPOSITION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDisposition')]"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncDisposition')}">
@@ -192,26 +192,26 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-sm-6">
-                            {{lang().SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.ncsn}}</span>
+                            {{lang().SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo().ncsn}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{lang().STATUS}}: <span class="blue-text">{{domain.headerInfo.ncStatus}}</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{lang().REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.ncWhoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                            {{lang().STATUS}}: <span class="blue-text">{{domain.headerInfo().ncStatus}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{lang().REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo.ncRev}}</span>
+                            {{lang().REVISION}}: <span class="blue-text">{{domain.headerInfo().revision}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span>
+                            {{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo().ncWhoResp}}</span><a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{lang().REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo().ncRev}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo().businessUnit}}</span>
                         </div>
                     </div>
                     <div class="row">
@@ -219,28 +219,28 @@
                             {{lang().NC_TYPE}}: <span class="blue-text">{{ncType}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{lang().DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified | date:'MM/dd/yyyy, hh:mm:ss a'}}</span>
+                            {{lang().DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo().dateModified | date:'MM/dd/yyyy, hh:mm:ss a'}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{lang().TYPE_REVISION}}: <span class="blue-text">{{domain.headerInfo.ncTypeRev}}</span>
+                            {{lang().TYPE_REVISION}}: <span class="blue-text">{{domain.headerInfo().ncTypeRev}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{lang().REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            {{lang().SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo.ncSupplier}}</span>
-                        </div>
-                        <div class="col-sm-6">
-                            {{lang().SITE_CODE}}: <span class="blue-text">{{domain.headerInfo.siteCode}}</span>
+                            {{lang().REVISED_BY}}: <span class="blue-text">{{domain.headerInfo().whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{lang().GENERATED_FROM}}: <span class="blue-text">{{domain.headerInfo.modLinkFrom}}</span>
+                            {{lang().SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo().ncSupplier}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{lang().SITE_CODE}}: <span class="blue-text">{{domain.headerInfo().siteCode}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            {{lang().GENERATED_FROM}}: <span class="blue-text">{{domain.headerInfo().modLinkFrom}}</span>
                         </div>
                         <div class="col-sm-6">
                         </div>
@@ -372,7 +372,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row margin-btn-rows">
                     <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().NCNUMBER}}">{{lang().NCNUMBER}} : &nbsp;</div>
-                    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
+                    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo().ncnumber}}">{{domain.headerInfo().ncnumber}}</div>
                     <div class="pull-right">
                         <button id='nonconformanceButton36' type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncTraceSplitClickOK()">{{lang().OK}}</button>
                         <button id='nonconformanceButton37' type="button" class="btn btn-primary" data-dismiss="modal" (click)="ncSplitTypeCancel()">{{lang().CANCEL}}</button>
@@ -407,11 +407,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
                         <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().NCNUMBER}}">{{lang().NCNUMBER}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncnumber}}">{{domain.headerInfo.ncnumber}}</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo().ncnumber}}">{{domain.headerInfo().ncnumber}}</div>
                     </div>
                     <div class="col-md-4">
                         <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().NC_QUANTITY}}">{{lang().NC_QUANTITY}} : &nbsp;</div>
-                        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.ncData?.ncRecord?.ncQtyNc}}">{{domain.ncData?.ncRecord?.ncQtyNc}}</div>
+                        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.ncData()?.ncRecord?.ncQtyNc}}">{{domain.ncData()?.ncRecord?.ncQtyNc}}</div>
                     </div>
                     <div class="col-md-4 pull-right">
                         <button id='nonconformanceButton38' type="button" class="btn btn-primary" [disabled]="!splitSelectCount" (click)="ncLetterSplitClickOK()">{{lang().OK}}</button>

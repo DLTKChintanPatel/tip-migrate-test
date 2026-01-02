@@ -160,7 +160,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
-        this.domain.defaultContacts = [];
+        this.domain.setDefaultContacts([]);
         this.ncData = {};
 		this.ncRecord = {};
         this.ncType = {};
@@ -180,7 +180,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.isFromNcUIConfig = true;
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-            this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+            this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
         }
 
         this.setIsStatusViewOnly(false);
@@ -425,7 +425,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     dataModified(): void {
         if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
     }
@@ -645,9 +645,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     enableDisableFields(): void {
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser);
+        this.lookUpUIElementById.get("physicalQty").isReadOnly = !!(!this.isNcNonTraceable || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser());
         if (this.ncRecord) {
-            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.domain.readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.ncRecord)) {
+            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.domain.readOnlyForSupplierRestrictedUser() && this.canEditThisRecord(this.ncRecord)) {
                 this.domain.setProcessEnabled(true);
             } else {
                 this.domain.setProcessEnabled(false);
@@ -758,9 +758,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     updatePhysicalQtyForLineLetterDetails(ncLineClsList: NclineCls[]): void {
         ncLineClsList.forEach( element => {
-            for( let i = 0; i < this.domain.ncData.viewLetterList.length; i++ ) {
-                if(element.ncLetter == this.domain.ncData.viewLetterList[i].ncLetter && element.lineNumber == this.domain.ncData.viewLetterList[i].lineNumber) {
-                    this.domain.ncData.viewLetterList[i].physicalQty = element.physicalQty;
+            for( let i = 0; i < this.domain.getNcData().viewLetterList.length; i++ ) {
+                if(element.ncLetter == this.domain.getNcData().viewLetterList[i].ncLetter && element.lineNumber == this.domain.getNcData().viewLetterList[i].lineNumber) {
+                    this.domain.getNcData().viewLetterList[i].physicalQty = element.physicalQty;
                 }
             }
         })
@@ -773,7 +773,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
 
-                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
+                if (this.domain.isNcUpdating() && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
                     ncLineList[i].isLetterUpdating = "T";
                 }
             }
@@ -809,7 +809,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.sortLines();
                             super.ncDataWasSaved();
                             this.dataLoading = true;
-                            this.domain.lineItemUpdated = true;
+                            this.domain.setLineItemUpdated(true);
                             this.ncLineItem = this.getNCLineCls(this.currentLetterScope.currentNumber);
                             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
                             this.checkIfTaskPlanExist();
@@ -839,7 +839,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     checkAutoDisplayPopup(): void {
-        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && this.domain.ncData.ncStatus == 'WCL') ? true : false;
+        let isAutoDisplayPopup = (this.ncType && this.ncType.frcDsplyClsPop == 'T' && this.domain.getNcData().ncStatus == 'WCL') ? true : false;
         if (isAutoDisplayPopup) {
            this.openPopup(this.ncType.typeClsPopup);
         }
@@ -878,7 +878,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.processToNextStatus();
         } else {
             super.setHeaderInfo(this.ncRecord);
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             super.saveNcData(this.ncRecord);
         }
     }
@@ -992,7 +992,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             } else if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate") {
                 this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
             }
-            if (this.domain.isShopFloorNc) {
+            if (this.domain.isShopFloorNc()) {
                 this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
             }
         }
@@ -1031,7 +1031,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     setActiveRecord(index: number): void {
         if (!isNullOrEmpty(this.ncData.nclinesCls) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesCls.length) {
             // No need to hit the server if nothing changed
-            if (this.domain.isNcUpdating) {
+            if (this.domain.isNcUpdating()) {
                 this.saveData().then(() => {
                     this.ncLineItem = this.getNCLineCls(index);
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
@@ -1231,9 +1231,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.setScreenViewOnly();
                 } else if (!this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                        if (!this.domain.userHasEditAccess() || !this.screenPerm ||
                                 !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit) {
+                                this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit()) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1241,9 +1241,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 } else if (this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                        if (!this.domain.userHasEditAccess() || !this.screenPerm ||
                                 !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser || !this.domain.relatedNcTypeAllowsEdit) {
+                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser() || !this.domain.relatedNcTypeAllowsEdit()) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1263,14 +1263,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if (data.isLocked && this.domain.lockedByOther) {
+                            } else if (data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
                                     let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.getTopicSubscribers(), this.notificationService);
                             }
                         }
                     });
@@ -1287,7 +1287,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
                 // this.updateViews();
                 this.drawAsterisks();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.setAllAttachmentBarComponents(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList));
             });
         });
     }
@@ -1301,7 +1301,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "lineNumber":       this.ncLineItem.lineNumber,
                 "currentNumber":    this.currentLetterScope.currentNumber
             };
-            if (this.domain.isShopFloorNc) {
+            if (this.domain.isShopFloorNc()) {
                 this.navigate(['/app/shopfloorexecution/sfenonconformance/sfenctaskplan'], params);
             } else {
                 this.navigate(['/app/nonconformance/nctaskplan'], params);
@@ -1320,7 +1320,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.defaultContacts = [];
+                    this.domain.setDefaultContacts([]);
                     if (!listNullOrEmpty(data.contactList)) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -1335,8 +1335,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     /** Save UI layout configuration into the database */
     saveConfiguration(): void {
         this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-        this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
+        this.ncType = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
@@ -1752,7 +1752,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         } else {
                             this.ncRecord.ncWhoResp = appData.approvalGroup;
                             super.setHeaderInfo(this.ncRecord);
-                            this.domain.isNcUpdating = true;
+                            this.domain.setIsNcUpdating(true);
                             super.saveNcData(this.ncRecord);
                         }
                     }
@@ -1799,10 +1799,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     contWithoutSave(): void {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.domain.isNcUpdating = false;
-                this.domain.isNcCreating = false;
-                this.domain.isNcCreateInit = false;
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
+                this.domain.setIsNcUpdating(false);
+                this.domain.setIsNcCreating(false);
+                this.domain.setIsNcCreateInit(false);
                 this.ncLineItem = this.ncData.nclinesCls[this.currentLetterScope.currentNumber] = jQuery.extend(true, {}, this.ncLineItemOrig);
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
                 if (this.ncRecord.ncsn) {
@@ -1831,7 +1831,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -2122,7 +2122,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     let tempObjForDmWhereDTO = {
                         moduleType:     this.clsAttachSettings.moduleType,
                         businessUnit:   this.clsAttachSettings.businessUnit,
-                        partAssetNum:   this.domain.ncData.ncPn,
+                        partAssetNum:   this.domain.getNcData().ncPn,
                         critTaskSerial: null,
                         seqSuppNum:     this.ncRecord.ncsn.toString(),
                         attachBarName:  "Closure Comments"};
@@ -2209,14 +2209,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter
             || this.isFromNcUIConfig
-            || !this.domain.relatedNcTypeAllowsEdit;
+            || !this.domain.relatedNcTypeAllowsEdit();
     }
 
     popupDataOkclicked(): void {
         if (this.isPopupRequired()) {
             let updatedNcLine = this.ncData.nclinesCls.find(
                 (ncLine) => (
-                    ncLine.ncLetter == this.domain.popupOkClickedData.letter
+                    ncLine.ncLetter == this.domain.getPopupOkClickedData().letter
                     && ncLine.lineNumber == this.ncLineItem.lineNumber
                 )
             );

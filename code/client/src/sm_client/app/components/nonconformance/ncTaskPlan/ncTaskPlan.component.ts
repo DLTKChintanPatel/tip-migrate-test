@@ -276,12 +276,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if (!this.objectIsEmpty(data)) {
                     if (data.message) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if (data.isLocked && this.domain.lockedByOther) {
+                    } else if (data.isLocked && this.domain.lockedByOther()) {
                         if (data.lockedBy != this.userData.loginId) {
 							this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
-                       this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                       this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.getTopicSubscribers(), this.notificationService);
                     }
                 }
             });
@@ -1887,7 +1887,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 let tempObjForDmWhereDTO = {
                     moduleType:     taskInsSettings.moduleType,
                     businessUnit:   taskInsSettings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    partAssetNum:   this.domain.getNcData().ncPn,
                     critTaskSerial: savedRow.taskCode,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Disposition Task Instructions",
@@ -1902,7 +1902,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 let tempObjForDmWhereDTO = {
                     moduleType:     resultsSettings.moduleType,
                     businessUnit:   resultsSettings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    partAssetNum:   this.domain.getNcData().ncPn,
                     critTaskSerial: savedRow.taskCode,
                     seqSuppNum:     this.ncRecord.ncsn.toString(),
                     attachBarName:  "Task Plan Results",
