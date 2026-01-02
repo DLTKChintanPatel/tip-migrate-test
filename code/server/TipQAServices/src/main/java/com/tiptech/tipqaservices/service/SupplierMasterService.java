@@ -2804,7 +2804,7 @@ public class SupplierMasterService {
     }
 
    public ReportResponseDTO fillSupplierMasterReport(String compiledReportFilePath, GVendorRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-         
+
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -2877,6 +2877,60 @@ public class SupplierMasterService {
                     JRBeanCollectionDataSource supplierRatingsListDataSource = new JRBeanCollectionDataSource(supplierRatingList,false);
                     parameters.put("supplierRatingsListDataSource", supplierRatingsListDataSource);
                 }
+            }
+
+            try {
+                String siteCodeForRating = null;
+
+                if (!ListUtils.isListNullOrEmpty(gVendorSitesList)) {
+                    siteCodeForRating = gVendorSitesList.get(0).getSiteCode();
+                } else if (!ListUtils.isListNullOrEmpty(gVendorSitesList1)) {
+                    siteCodeForRating = gVendorSitesList1.get(0).getSiteCode();
+                } else {
+                    siteCodeForRating = "";
+                }
+
+                List<SRVendorRateQmDTO> currentRatingList = supplierRatingDAO.getSupplierRatingForReport(
+                    vendor.getBusinessUnit(),
+                    vendor.getVNumber(),
+                    siteCodeForRating
+                );
+
+                if ((currentRatingList == null || currentRatingList.isEmpty()) &&
+                    siteCodeForRating != null && !siteCodeForRating.trim().isEmpty()) {
+
+                    currentRatingList = supplierRatingDAO.getSupplierRatingForReport(
+                        vendor.getBusinessUnit(),
+                        vendor.getVNumber(),
+                        ""
+                    );
+                }
+
+                if (currentRatingList != null && !currentRatingList.isEmpty()) {
+                    SRVendorRateQmDTO latestRating = currentRatingList.get(0);
+
+                    vendor.setVBussCode(latestRating.getBC() != null ? latestRating.getBC().toString() : null);
+                    vendor.setVLaborType(latestRating.getLT() != null ? latestRating.getLT().toString() : null);
+                    vendor.setVQualityRate(latestRating.getQR() != null ? latestRating.getQR().toString() : null);
+                    vendor.setVDeliverRate(latestRating.getDR() != null ? latestRating.getDR().toString() : null);
+                    vendor.setVPriceRate(latestRating.getPR() != null ? latestRating.getPR().toString() : null);
+                    vendor.setVOtherRate(latestRating.getOR() != null ? latestRating.getOR().toString() : null);
+
+                    vendor.setVOverall(latestRating.getOverall());
+                    vendor.setVOverall3(latestRating.getO3Month());
+                    vendor.setVOverall6(latestRating.getO6Month());
+                    vendor.setVOverall12(latestRating.getO12Month());
+                    vendor.setVQuality(latestRating.getQOverall());
+                    vendor.setVQuality3(latestRating.getQ3Month());
+                    vendor.setVQuality6(latestRating.getQ6Month());
+                    vendor.setVQuality12(latestRating.getQ12Month());
+
+                    vendor.setRatemonth(latestRating.getRMnt() != null ? latestRating.getRMnt().longValue() : null);
+                    vendor.setRateyear(latestRating.getRYr() != null ? latestRating.getRYr().longValue() : null);
+                    vendor.setActivity(latestRating.getActivity());
+                }
+            } catch (Exception e) {
+                logger.error("Error populating Current Ratings data for vendor " + vendor.getVNumber(), e);
             }
 
             parameters.put("reportHeader", "Supplier Master");
