@@ -44,7 +44,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
             }, 0);
             self.viewOnlyCheck();
             if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
-                self.checkAndSubscribeToLock(self.domain.currentSelectedSpecificInstructionRecord.specInstSn);
+                self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord.specInstSn, self.notificationService, self.domain);
             }
         });
         this.viewOnlyCheck();
@@ -83,7 +83,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     ngOnInit(): void {
         super.onInit();
         if (this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn > 0) {
-            this.checkAndSubscribeToLock(this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
+            this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
         }
     }
 
