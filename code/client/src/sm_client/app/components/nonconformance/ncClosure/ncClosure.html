@@ -20,9 +20,9 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit">{{lang().STANDARD_CLOSURE}}</button>
-                        <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit">{{lang().TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess() || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_CLOSURE}}</button>
+                        <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncClosureButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeClsPopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
                             [disabled]="isPopupDetailsDisabled()">{{lang().POP_UP_DETAILS}}</button>

@@ -3,16 +3,16 @@
     <div id="NCIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-8">
-                <button id='ncIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess || isStatusViewOnly || disSerial || !domain.relatedNcTypeAllowsEdit" 
+                <button id='ncIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly || disSerial || !domain.relatedNcTypeAllowsEdit()"
                     (click)="updateSerial()">{{lang().ADDREMOVE_SN}}</button>
-                <button id='ncIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess || isStatusViewOnly || disTraceability || !domain.relatedNcTypeAllowsEdit" 
+                <button id='ncIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly || disTraceability || !domain.relatedNcTypeAllowsEdit()"
                     (click)="tracebilityModal()">{{lang().ADDREMOVE_TRACEABILITY}}</button> 
                 <button id='ncIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" 
                     [disabled]="isStatusViewOnly || isFromNcUIConfig || ncRecord?.ncRev != 'A' || !canEditThisStatus || assocWoCount > 1 || associatedReceiversGridData.length > 1 " 
                     (click)="openNcTypeChangeModal()">{{lang().CHANGE_TYPE}}</button>
                 <button id='ncIdentificationButton4' class="btn btn-sm btn-primary" (click)="releaseHoldNc()"  *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold )">{{lang().RELEASE_HOLD}}</button>
-                <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()" *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)" 
-                    [disabled]="!domain.userHasEditAccess || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !ncRecord?.ncsn > 0">{{lang().HOLD_NC}}</button>
+                <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()" *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)"
+                    [disabled]="!domain.userHasEditAccess() || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit() || !ncRecord?.ncsn > 0">{{lang().HOLD_NC}}</button>
                 <label attr.title="{{lang().ON_HOLD}}">{{lang().ON_HOLD}}</label>
                 <input id='ncIdentification1' type="checkbox" class="sqm-checkbox" [(ngModel)]="ncIsOnHold" [disabled]="true"
                     (focus)="helpModalListener(lang().ON_HOLD, 'On_Hold_chkbx', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:0')" />
@@ -336,9 +336,9 @@
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button id='ncIdentificationButton17' class="btn" title="New" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
+                        <button id='ncIdentificationButton17' class="btn" title="New" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess() && !isTraceBySerial"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='ncIdentificationButton18' class="btn" title="Delete" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess && !isTraceBySerial"><i
+                        <button id='ncIdentificationButton18' class="btn" title="Delete" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess() && !isTraceBySerial"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>

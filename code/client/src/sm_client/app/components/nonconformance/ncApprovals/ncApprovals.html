@@ -3,8 +3,8 @@
     <div id="ncApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || domain.pwAdmin?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
-                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{lang().MARK_NOT_APPLICABLE}}</button>
+                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || domain.pwAdmin()?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
+                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin()?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{lang().MARK_NOT_APPLICABLE}}</button>
                 <button id='ncApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
                 <button id='ncApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
                 <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit" (click)="addMemoText()">{{lang().COMMENTS}}</button>

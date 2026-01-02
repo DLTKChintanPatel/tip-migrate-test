@@ -489,10 +489,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
-            if (ncsn && !this.domain.ignoreUrl) {
+            if (ncsn && !this.domain.ignoreUrl()) {
                 this.ncsn = Number.parseInt(ncsn);
                 //need to clear the ncsn from URL
-                this.domain.ignoreUrl = true;
+                this.domain.ignoreUrl.set(true);
 
                 //None of the approch worked for me. Keeping all code commented for future reference
                 // this.location.search('state', null);
@@ -563,7 +563,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.isFromNcUIConfig = true;
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-            this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+            this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
             this.setLanguageFromUiConfiguration();
         }
     }
@@ -618,7 +618,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
             this.isTraceByNone = !this.isTraceByMandatory;
-            this.domain.isNcCreating = true;
+            this.domain.setIsNcCreating(true);
             this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
             super.emptyHeaderInfo();
@@ -657,7 +657,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncData = this.domain.getNcData();
                     this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                     this.domain.setNcType(this.ncType);
-                    this.domain.ncTypeObject = this.ncType;
+                    this.domain.ncTypeObject.set(this.ncType);
                     this.ncRecord = this.ncData.ncRecord;
                     this.setHoldRelData();
                     super.setHeaderInfo(this.ncRecord);
@@ -680,7 +680,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
             });
-            this.domain.isNcCreating = false;
+            this.domain.setIsNcCreating(false);
         } else {
             this.serialMasterList = this.ncData.serialMaster;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
@@ -706,17 +706,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.ncData = data;
                         this.populateNewChildNcRecord();
                         this.ncData.ncRecord = this.ncRecord;
-                        this.domain.ncData = this.ncData;
+                        this.domain.ncData.set(this.ncData);
                     }
                 });
                 super.setHeaderInfo(this.ncRecord);
-                this.domain.isNcCreating = true;
+                this.domain.setIsNcCreating(true);
                 if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
                     this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
-            } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder && !objectIsEmpty(this.domain.sfeWorkOrder) && this.stateParams.fromModule != "IP") {
+            } else if (this.domain.isNcCreating() && this.domain.isShopFloorNc() && this.domain.sfeWorkOrder && !objectIsEmpty(this.domain.sfeWorkOrder) && this.stateParams.fromModule != "IP") {
                 // Creating new NC from ShopFloor
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
@@ -761,7 +761,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 // }
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
-            } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
+            } else if (this.domain.isNcCreating() && this.ncType.activateDispositionManager === 'T') {
                 // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
                 this.ncRecord.ncQtyNc = 1;
                 this.setPartExtendedCost();
@@ -825,7 +825,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     isSfeLinkedSerializedNc(): boolean {
-        return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
+        return this.domain.isShopFloorNc() && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
     }
 
     //TODO: Remove this code upon successful testing for TFS 2332697
@@ -912,7 +912,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.partInfo = null;
                 }
 
-                if (this.domain.isNcCreating && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
+                if (this.domain.isNcCreating() && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
                         pprom.then(() => {
                                 this.popUpTracebilityModal();
@@ -1058,8 +1058,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     saveNcDataToDb(cleanup?: boolean): void {
         this.checkWoPnMatchedWithNCTraceability().then(() => {
             this.validateNcWorkFlowHoldStatus(this.ncRecord, this.serialMasterList).then(() => {
-                TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                    if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+                TipAttachmentBarComponent.saveAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
+                    if (this.domain.isNcCreating() || this.domain.isNcUpdating() || cleanup || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
                         if (this.ncRecord.ncPo) {
                             this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
                         }
@@ -1089,24 +1089,24 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                         ncRecordParams.loginId = this.userData.loginId;
                         ncRecordParams.businessUnit = this.userData.businessUnit;
-                        ncRecordParams.isNcCreating = this.domain.isNcCreating;
-                        ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-                        ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
-                        ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+                        ncRecordParams.isNcCreating = this.domain.getIsNcCreating();
+                        ncRecordParams.isNcUpdating = this.domain.getIsNcUpdating();
+                        ncRecordParams.isNcHoldOrRelUpdating = this.domain.getIsNcHoldOrRelUpdating();
+                        ncRecordParams.isNcTypeModified = this.domain.getNcTypeModified();
                         ncRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
                         ncRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
                         if (ncRecordParams.isPaCommentsUpdating) {
                             ncRecordParams.paComments = this.paUpdatedComments;
                         }
                         ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
-                        if (this.domain.isNcCreating || this.domain.isNcUpdating) {
-                            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                        if (this.domain.isNcCreating() || this.domain.isNcUpdating()) {
+                            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.getNcData().ncStatus != "NEW") {
                                 ncRecordParams.isLotControlled = true;
                             } else {
                                 ncRecordParams.isLotControlled = false;
                             }
 
-                            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.getNcData().ncStatus != "NEW") {
                                 ncRecordParams.isSerialized = true;
                             } else {
                                 ncRecordParams.isSerialized = false;
@@ -1223,19 +1223,19 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (ncRecordParams.nonconformance.ncPn) {
                 this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
             }
-            if (this.stateParams.fromModule == "IP" && this.domain.isNcCreating) {
+            if (this.stateParams.fromModule == "IP" && this.domain.isNcCreating()) {
                 let ncParams: NonconformanceLinkedCreateRequestDTO = this.createtNcParamForNcCreationFromIP();
                 this.ncIdentificationService.nonconformanceCreateFromLinked(ncParams).subscribe(data => {
                     if (data.message) {
                         this.handleValidationErrors(data.message);
                         resolve();
                     } else {
-                        if (this.domain.isShopFloorNc) {
+                        if (this.domain.isShopFloorNc()) {
                             this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         }
                         super.ncDataWasSaved();
                         this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn).then(() => {;
-                            this.saveCustomElementsData(null, null, null,this.domain.ncData.revision);
+                            this.saveCustomElementsData(null, null, null,this.domain.getNcData().revision);
                         });
                         resolve();
                     }
@@ -1249,11 +1249,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else {
                         this.getNcRecordInfo(data).then(() => {
                             //Can not save cutom element data without NCSN
-                            this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
+                            this.saveCustomElementsData(null, null, null, this.domain.getNcData().revision).then(() => {
                                 this.saveCustomDataFromOtherModule = false;
 
                                 super.ncDataWasSaved();
-                                if (this.domain.isShopFloorNc) {
+                                if (this.domain.isShopFloorNc()) {
                                     if(this.stateParams.isCreateFromOtherMod) {
                                         this.handleCreatedNcRecordFromOtherMods();
                                     }
@@ -1268,9 +1268,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                 resolve();
                             });
                         });
-                        if(this.domain.childNcNotSaved) {
+                        if(this.domain.getChildNcNotSaved()) {
                             this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childDocNcsn = data.nonconformance.ncsn;
-                            this.domain.childNcNotSaved = false;
+                            this.domain.setChildNcNotSaved(false);
                         }
                     }
                 });
@@ -1314,7 +1314,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                     if (this.isNcUpdating) {
                         this.updateViews();
-                        this.domain.isNcUpdating = false;
+                        this.domain.setIsNcUpdating(false);
                         this.isNcUpdating = false;
                         this.isNcCreating = false;
                         this.isNcCreateInit = false;
@@ -1349,9 +1349,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     cancelData(): void {
         this.ncRecord = this.ncData.ncRecord = lodash.cloneDeep(this.ncRecordOrig);
-        this.domain.isNcUpdating = false;
-        this.domain.isNcCreating = false;
-        this.domain.isNcCreateInit = false;
+        this.domain.setIsNcUpdating(false);
+        this.domain.setIsNcCreating(false);
+        this.domain.setIsNcCreateInit(false);
         this.dmWhereUsedDataChanged = false;
         this.updateViews();
         super.navigateToPage('nclist');
@@ -1369,11 +1369,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.defaultContacts = [];
+                    this.domain.setDefaultContacts([]);
                     if (!listNullOrEmpty(data.contactList)) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
+                        let contacts = this.domain.getDefaultContacts();
+                        contacts[0] = data.contactList[0];
+                        this.domain.setDefaultContacts(contacts);
                         if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
+                            let contacts2 = this.domain.getDefaultContacts();
+                            contacts2[1] = data.contactList[1];
+                            this.domain.setDefaultContacts(contacts2);
                         }
                     }
                 }
@@ -1481,7 +1485,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (Number(this.ncRecord.ncQtyNc) > Number(this.ncRecord.ncLotQty)) {
                 this.lookUpUIElementById.get("ncQtyNc").drawRedBorder = true;
                 this.lookUpUIElementById.get("ncLotQty").drawRedBorder = true;
-                this.warningMessage = (this.domain.isShopFloorNc && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.lang().NC_QTY_GREATER_THAN_LOT_QTY;
+                this.warningMessage = (this.domain.isShopFloorNc() && this.domain.sfeOperation?.woOperationStepRecord?.stepQty) ? this.getVariMessage("NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY").replace("%1%", this.domain.sfeOperation.woOperationStepRecord.stepQty.toString()) : this.lang().NC_QTY_GREATER_THAN_LOT_QTY;
                 this.focusId = 'ncQtyNc';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
@@ -1603,15 +1607,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.setTraceabilityDisabled(this.partInfo);
         }
         if (!this.domain.isNcCreateInit) {
-            if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
+            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T" && this.domain.getNcData().ncRecord.ncSerials == "T") {
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = true;
                 this.isTraceByNone = false;
-            } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T") {
+            } else if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncSerials == "T") {
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = false;
                 this.isTraceByNone = false;
-            } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T") {
+            } else if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T") {
                 this.isTraceBySerial = false;
                 this.isTraceByLotDateHeat = true;
                 this.isTraceByNone = false;
@@ -1878,7 +1882,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         hideModal('#tracebility');
         this.workOrderLotInteg = false;
         if (this.domain.isNcCreateInit) {
-            if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
+            if ((this.domain.isShopFloorNc() || !this.stateParams.isCreateFromOtherMod)
                 && this.partInfo && this.partInfo.traceByLotCode === 'T'
                 && !isNullOrEmpty(this.ncRecord.workOrder)
                 && !isNullOrEmpty(this.ncRecord.lotCode)) {
@@ -1897,7 +1901,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else {
                 this.assignTracebility();
             }
-        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
+        } else if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T" && this.domain.getNcData().ncRecord.ncSerials == "T") {
             if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == true) {
                 this.isTraceabilityUpdating = true;
                 this.traceByLotGridCanEdit = true;
@@ -1910,10 +1914,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 });
             } else {
-                this.domain.isNcUpdating = true;
+                this.domain.setIsNcUpdating(true);
                 this.assignTracebility();
             }
-        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T") {
+        } else if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncSerials == "T") {
             if (this.isTraceByLotDateHeat == false && this.isTraceBySerial == true) {
                 this.updateSerial();
             } else if (!listNullOrEmpty(this.traceBySerialGridData)) {
@@ -1924,10 +1928,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 });
             } else {
-                this.domain.isNcUpdating = true;
+                this.domain.setIsNcUpdating(true);
                 this.assignTracebility();
             }
-        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T") {
+        } else if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T") {
             if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == false) {
                 this.isTraceabilityUpdating = true;
                 this.traceByLotGridCanEdit = true;
@@ -1948,11 +1952,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 });
             } else {
-                this.domain.isNcUpdating = true;
+                this.domain.setIsNcUpdating(true);
                 this.assignTracebility();
             }
         } else {
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             this.assignTracebility();
         }
     }
@@ -1966,7 +1970,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     traceByLotCancel(): void {
         this.workOrderLotInteg = false;
         if (this.partInfo && this.partInfo.isValid) {
-            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+            if (this.domain.getNcTypeObject().invokeTraceControl == 'M' || this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                 if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
                     let failures = [];
                     if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
@@ -2007,7 +2011,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (!listNullOrEmpty(failures)) {
                         let failureString = failures.join(', ');
                         let template;
-                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                        if (this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                             template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
                             this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -2038,7 +2042,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (success) {
                         hideModal('#traceByLot');
                         if (!this.disTraceability) {
-                            this.domain.isNcUpdating = true;
+                            this.domain.setIsNcUpdating(true);
                             this.isNcUpdating = true;
                         }
                         this.populateNcSerialMaster(this.traceByLotGridData);
@@ -2049,7 +2053,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (this.miniValidateTraceByLot()) {
                     hideModal('#traceByLot');
                     if (!this.disTraceability) {
-                        this.domain.isNcUpdating = true;
+                        this.domain.setIsNcUpdating(true);
                         this.isNcUpdating = true;
                     }
                     this.populateNcSerialMaster(this.traceByLotGridData);
@@ -2061,12 +2065,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     traceBySerialCancel(): void {
         if (this.partInfo && this.partInfo.isValid) {
-            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+            if (this.domain.getNcTypeObject().invokeTraceControl == 'M' || this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                 if (this.partInfo.traceBySerialNumber == 'T') {
                     if (!this.traceBySerialGridData || !this.traceBySerialGridData.length) {
                         let failureString = this.getVariMessage('SERIAL_NUMBER');
                         let template;
-                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                        if (this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                             template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
                             this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -2097,7 +2101,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             // validation
             if (!this.disSerial) {
-                this.domain.isNcUpdating = true;
+                this.domain.setIsNcUpdating(true);
                 this.isNcUpdating = true;
             }
             if (!disableValidateSerial) {
@@ -2129,7 +2133,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkDuplicateSerialsInOtherNC() {
-        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.serialMasterList.length != 0 && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+        if(!isNullOrEmpty(this.ncRecord.ncPn) && this.serialMasterList.length != 0 && this.domain.getNcType().notifyPriorSnPnUsage == "T") {
             this.showPartSerialCombModal = true;
             this.isDuplicateSerialExistInOtherNC();
         } else {
@@ -2213,7 +2217,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         if (!this.disSerial) {
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             this.isNcUpdating = true;
         }
         this.processNextFromSerialModel();
@@ -2381,7 +2385,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     validateTraceBySerial(): Promise<boolean> {
         if (this.traceBySerialGridData.length == 0) {
-            if (this.domain.ncTypeObject.invokeTraceControl == 'M') {
+            if (this.domain.getNcTypeObject().invokeTraceControl == 'M') {
                 let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
                 return this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", this.getVariMessage('SERIAL_NUMBER')), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2390,7 +2394,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         return false;
                     }
                 });
-            } else if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+            } else if (this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                 let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
                 return this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", this.getVariMessage('SERIAL_NUMBER')), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     return false;
@@ -2476,7 +2480,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return Promise.resolve(false);
         }
         if (this.partInfo && this.partInfo.isValid) {
-            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+            if (this.domain.getNcTypeObject().invokeTraceControl == 'M' || this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                 if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
                     let failures = [];
                     if (listNullOrEmpty(this.traceByLotGridData)) {
@@ -2516,7 +2520,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                     if (!listNullOrEmpty(failures)) {
                         let failureString = failures.join(', ');
-                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                        if (this.domain.getNcTypeObject().invokeTraceControl == 'P') {
                             let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
                             this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
                             return Promise.resolve(false);
@@ -2643,14 +2647,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                            } else if ( data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly(false);
                                 if (data.lockedBy != this.userData.loginId) {
                                     this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.getTopicSubscribers(), this.notificationService);
                             }
                         }
                     });
@@ -2671,7 +2675,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.loadCustomDataFromOtherModule = false;
                 }
                 this.showHideQtySection();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.setAllAttachmentBarComponents(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList));
             });
             this.setSupplierAndSiteCodeReadOnly(true);
         });
@@ -2681,8 +2685,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.isFromNcUIConfig) {
             this.setIsStatusViewOnly(true);
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus &&
-                                    (this.domain.isNcCreating || !this.ncData.recordAlreadyLocked) && this.domain.relatedNcTypeAllowsEdit);
+            let userCanEdit = (this.domain.userHasEditAccess() && this.ncRecord && this.ncRecord.ncStatus &&
+                                    (this.domain.isNcCreating() || !this.ncData.recordAlreadyLocked) && this.domain.relatedNcTypeAllowsEdit());
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -2701,7 +2705,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
             this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
-            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold()) || this.domain.readOnlyForSupplierRestrictedUser) {
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold()) || this.domain.readOnlyForSupplierRestrictedUser()) {
                 this.setScreenViewOnly(this.canEditThisStatus);
             }
         }
@@ -2726,7 +2730,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.getUserHasViewAccessNcType();
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D' && !(element == "fracasIdentifier" && this.ncPwAdmin.allowFracasReporting != 'T')) {
@@ -2772,7 +2776,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         let supplierFieldId = [ "ncSupplier" ];
         let disableWhenSupRestricted = [ "siteCode", "customerNumber", "customerName" ];
-        if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier || this.domain.readOnlyForSupplierRestrictedUser)
+        if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier || this.domain.readOnlyForSupplierRestrictedUser())
             || disableWhenSupRestricted.includes(element as string) ) {
             return true;
         }
@@ -2848,7 +2852,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!listNullOrEmpty(this.associatedWoListGridData) || this.ncRecord.modLinkFrom == "IP") {
             this.lookUpUIElementById.get("workOrder").isReadOnly = true;
         }
-        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating ? true : false;
+        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating() ? true : false;
         if (this.lookUpUIElementById.get("workOrder").isAddButtonEnable) {
             this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = true;
             if (!this.ncRecord || (this.ncRecord && this.ncRecord.ncStatus != 'NEW')) {
@@ -3060,7 +3064,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             if (this.ncRecord && !this.ncRecord.ncWhoResp) {
                 this.ncRecord.ncWhoResp = this.userData.loginId;
             }
@@ -4695,7 +4699,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isNcCreating || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+        if (this.domain.isNcCreating() || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
                 this.ncRecord.ncDateCreat = result.currentDate;
@@ -4715,26 +4719,26 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         // Fix: Preserve release number when creating NC from linked modules (RI, etc.)
         // The original code was resetting releaseNum to 0, but it should preserve the value
         // passed from the creating module when isNcCreating is true
-        if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
+        if (this.ncType.lockPoFld == 'F' && this.domain.getIsNcCreating() == true) {
             // this.ncRecord.releaseNum = 0; // Removed - was overwriting correct release number
         }
         this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess && this.domain.relatedNcTypeAllowsEdit);
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess() && this.domain.relatedNcTypeAllowsEdit());
     }
 
     serialTracebilityBtn(): void {
-        if (this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW") {
-            if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ) {
+        if (this.domain && this.domain.ncData && this.domain.getNcData().ncStatus == "NEW") {
+            if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T" && this.domain.getNcData().ncRecord.ncSerials == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = false;
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = true;
-            } else if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T" ) {
+            } else if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncSerials == "T" ) {
                 this.disSerial = false;
                 this.disTraceability = true;
                 this.isTraceBySerial = true;
-            } else if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" ) {
+            } else if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = true;
                 this.isTraceByLotDateHeat = true;
@@ -4867,7 +4871,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.isPoValid = true;
 
-        if ((!this.domain.isNcCreating && !this.domain.isNcUpdating)) {
+        if ((!this.domain.isNcCreating() && !this.domain.isNcUpdating())) {
             return;
         }
 
@@ -4978,7 +4982,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     setTraceabilityDisabled(data: PartNumberResponseDTO): void {
-        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+        if (this.domain.getNcTypeObject().invokeTraceControl == 'P') {
             this.isTraceByLotDateHeatDisabled = (data.traceByLotCode == "T" || data.traceByHeatCode == "T" || data.traceByDateCode == "T") ? true : false;
             this.isTraceBySerialDisabled = (data.traceBySerialNumber == "T") ? true : false;
             if (this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled) {
@@ -5001,8 +5005,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-        this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
+        this.ncType = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
@@ -5185,8 +5189,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
         this.currentPhysAccountability = {};
         hideModal('#physicalAccountabilityModal');
-        if (this.currentPhysUpdate == true && !this.domain.isNcCreating) {
-            this.domain.isNcUpdating = true;
+        if (this.currentPhysUpdate == true && !this.domain.isNcCreating()) {
+            this.domain.setIsNcUpdating(true);
         }
 
         this.saveData();
@@ -5321,8 +5325,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     loadTraceBySerialGridData() {
         if (this.workOrder) {
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : this.workOrderSerials;
-        } else if (this.domain.ncData.serialMaster) {
-            this.traceBySerialGridData = this.domain.ncData.serialMaster;
+        } else if (this.domain.getNcData().serialMaster) {
+            this.traceBySerialGridData = this.domain.getNcData().serialMaster;
         } else {
             this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
         }
@@ -5538,14 +5542,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     changeState(): void {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
                 if (this.ncRecord.ncsn == null) {
                     this.domain.clear();
                 }
-                this.domain.isNcUpdating = false;
+                this.domain.setIsNcUpdating(false);
                 this.dmWhereUsedDataChanged = false;
-                this.domain.isNcCreating = false;
-                this.domain.isNcCreateInit = false;
+                this.domain.setIsNcCreating(false);
+                this.domain.setIsNcCreateInit(false);
                 if (this.ncRecord.ncsn) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
@@ -5572,7 +5576,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating() || (this.domain.isNcCreating() && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             if (transitionInfo.goingToState != transitionInfo.leavingState) {
                                 this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -6730,7 +6734,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     // Multiple WorkOrders
     openAssociatedWorkOrdersForm(): void {
         //let self = this;
-        if (!isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
+        if (!isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating()) {
             this.cleanupAssocWO();
             showModal('#associatedWorkOrders');
             this.getAssociatedWo();
@@ -7039,7 +7043,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
 
-        if (this.domain.isNcCreating && this.isSfeLinkedSerializedNc()) {
+        if (this.domain.isNcCreating() && this.isSfeLinkedSerializedNc()) {
             this.addLinkedSerials(serialNumbers);
         } else {
             this.woQtyToAdd = this.assignGridData.length;
@@ -7191,7 +7195,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.domain.ncTypeListModal.loadComponent().then(element => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": !isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC",
-                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "typeSrClass": this.domain.isShopFloorNc() ? "P" : "",
                 "modalTitle": "SELECT_ANOTHER_NC_TYPE_TO_APPLY",
                 "filterCurrentNcType": true,
                 "isAppliedToShopFloor": false
@@ -7204,8 +7208,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if ( confirm && !listNullOrEmpty(selectedRows)) {
                 let ncType: NcTypeExtDTO = selectedRows[0];
                 this.domain.setNcType( ncType );
-                this.domain.ncTypeObject = ncType;
-                this.domain.ncTypeModified = true;
+                this.domain.setNcTypeObject(ncType);
+                this.domain.setNcTypeModified(true);
                 this.ncRecord.ncnumber = this.ncRecord.ncnumber.replace(this.ncRecord.ncType, ncType.typeCode);
                 this.ncRecord.ncType = ncType.typeCode;
                 this.ncRecord.ncTypeRev = ncType.typeRev;
@@ -7315,8 +7319,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.handleValidationErrors(message);
                 } else {
                     this.isNcUpdating = true;
-                    this.domain.isNcUpdating = true;
-                    this.domain.isNcHoldOrRelUpdating = true;
+                    this.domain.setIsNcUpdating(true);
+                    this.domain.setIsNcHoldOrRelUpdating(true);
                     this.saveNcDataToDb();
                 }
             });
@@ -7387,11 +7391,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     initializeDataToCreateNcFromOtherModule(): void {
-        this.domain.isNcCreating = true;
-        this.domain.isNcCreateInit = true;
-        this.domain.isNcUpdating = false;
+        this.domain.setIsNcCreating(true);
+        this.domain.setIsNcCreateInit(true);
+        this.domain.setIsNcUpdating(false);
         this.dmWhereUsedDataChanged = false;
-        this.domain.ncTypeModified = false;
+        this.domain.setNcTypeModified(false);
         if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
             this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
         }
@@ -7948,7 +7952,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else if (this.ncRecord && this.ncType && this.ncPwAdmin) {
             if (this.ncRecord.ncStatus === 'NEW') return false;
             let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
-            return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
+            return this.domain.isNcCreating() ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {
             return true;
         }
@@ -8149,12 +8153,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     goToNCSelectedFromPartSerialCombModal(row?: any) {
        let data = row.data;
        if (data.ncsn) {
-            this.domain.fromPartSerialModal = true;
+            this.domain.setFromPartSerialModal(true);
             this.domain.partSerialModalParentNc = this.ncRecord.ncsn;
             this.domain.parentStateToReturn = this.domain.stateToReturn;
             this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
-            if (!this.domain.isShopFloorNc) {
+            if (!this.domain.isShopFloorNc()) {
                 this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": data.ncsn });
             } else {
                 this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { "ncsn": data.ncsn });
@@ -8241,7 +8245,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkWoPnMatchedWithNCTraceability(): Promise<void> {
-        if (this.domain.ncType.invokeTraceControl == 'N') {
+        if (this.domain.getNcType().invokeTraceControl == 'N') {
             return Promise.resolve();
         }
 
@@ -8265,7 +8269,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     handleTraceabilityMismatch(parameter): Promise<void> {
-        if (this.domain.ncType.invokeTraceControl == 'M') {
+        if (this.domain.getNcType().invokeTraceControl == 'M') {
             let warningMessage = this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_SOFT");
             warningMessage = warningMessage.replace("%1%", parameter);
             return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -8512,11 +8516,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
      * @returns true if button should be disabled based on user access, NC creation state, or NC status
      */
     disablePhysicalAccountabilityButton(): boolean {
-        return !this.domain.userHasEditAccess ||
-               this.domain.isNcCreating ||
-               this.domain.isNcCreateInit ||
+        return !this.domain.getUserHasEditAccess() ||
+               this.domain.getIsNcCreating() ||
+               this.domain.getIsNcCreateInit() ||
                this.ncRecord?.ncStatus == 'VD' ||
-               !this.domain.relatedNcTypeAllowsEdit;
+               !this.domain.getRelatedNcTypeAllowsEdit();
     }
 
     openPopup(popupVal: number): void {
@@ -8554,7 +8558,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.isPopupRequiredIdn()) {
             let ncRecord = this.ncData.ncRecord;
             ncRecord.popupComplete = 'T';
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             this.saveData();
         }
     }

@@ -15,12 +15,12 @@
                 <button id='ncDispositionButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='ncDispositionButton5' class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit 
-                    || domain.readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
+                <button id='ncDispositionButton5' class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit()
+                    || domain.readOnlyForSupplierRestrictedUser() || domain.lockedByOther() || domain.isNcUpdating()"  (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='ncDispositionButton6' class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit
-                    || domain.readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
+                <button id='ncDispositionButton6' class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit()
+                    || domain.readOnlyForSupplierRestrictedUser() || domain.lockedByOther() || domain.isNcUpdating()"  (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
@@ -30,13 +30,13 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button id='ncDispositionButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly" (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                         <button id='ncDispositionButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{lang().TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess || isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit">{{lang().STANDARD_DISPOSITION}}</button>
-                        <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit || this.domain.isNcUpdating || this.domain.isNcCreating">{{lang().TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess() || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_DISPOSITION}}</button>
+                        <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit() || this.domain.isNcUpdating() || this.domain.isNcCreating()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncDispositionButton12' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeDisPopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
                             [disabled]="isPopupDetailsDisabled()">{{lang().POP_UP_DETAILS}}</button>
-                        <button id='ncDispositionButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment || !domain.relatedNcTypeAllowsEdit" *ngIf="((!isStatusViewOnly && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T'">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button id='ncDispositionButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment || !domain.relatedNcTypeAllowsEdit()" *ngIf="((!isStatusViewOnly && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess() && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess() && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T'">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
@@ -176,8 +176,8 @@
                     [disabled]="isDispositionDropdownDisabled(dispositionCode)" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
                     <option *ngFor="let option of dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
                 </select>
-                <button id='ncDispositionButton15' class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" (click)="addLetterButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit">{{lang().ADD_LETTER}}</button>
-                <button id='ncDispositionButton16' class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" (click)="addDispositionButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit">{{lang().ADD_DISPOSITION}}</button>
+                <button id='ncDispositionButton15' class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" (click)="addLetterButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()">{{lang().ADD_LETTER}}</button>
+                <button id='ncDispositionButton16' class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" (click)="addDispositionButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()">{{lang().ADD_DISPOSITION}}</button>
             </div>
         </div>
         <br/>

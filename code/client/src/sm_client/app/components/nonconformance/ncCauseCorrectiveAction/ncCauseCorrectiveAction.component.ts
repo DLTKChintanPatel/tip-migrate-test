@@ -112,7 +112,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
         this.ncLineItem = {};
         this.isFromNcUIConfig = false;
-        this.domain.defaultContacts = [];
+        this.domain.setDefaultContacts([]);
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.domain.updateNcType = this.updateNcType.bind(this);
 	}
@@ -127,7 +127,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.isFromNcUIConfig = true;
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-            this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
+            this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
             this.setLanguageFromUiConfiguration();
         }
         this.setIsStatusViewOnly(false);
@@ -211,7 +211,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
             this.activate();
         } else {
-            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
+            if (this.domain.isNcUpdating() || this.domain.isNcCreating()) {
 				this.tipSharedService.messageDialogBoxService.show(this.lang().SAVE_IDENTIFICATION_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
@@ -312,7 +312,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     dataModified(): void {
         if (this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
     }
@@ -592,7 +592,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
 		let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
 		for (let i = 0; i < ncLineList.length; i++) {
-			if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+			if (this.domain.isNcUpdating() && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
 				ncLineList[i].isLetterUpdating = "T";
 			}
 		}
@@ -624,7 +624,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 						let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
 						return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
 							this.ncDomainData.nclinesCaCo = data.ncLineCList;
-							this.domain.lineItemUpdated = true;
+							this.domain.setLineItemUpdated(true);
 							super.ncDataWasSaved();
 							this.dataLoading = true;
 							this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
@@ -1082,7 +1082,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         } else {
                             this.ncRecord.ncWhoResp = appData.approvalGroup;
                             super.setHeaderInfo(this.ncRecord);
-                            this.domain.isNcUpdating = true;
+                            this.domain.setIsNcUpdating(true);
                             super.saveNcData(this.ncRecord);
                         }
                     }
@@ -1097,7 +1097,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.processToNextStatus();
         } else {
             super.setHeaderInfo(this.ncRecord);
-            this.domain.isNcUpdating = true;
+            this.domain.setIsNcUpdating(true);
             super.saveNcData(this.ncRecord);
         }
     }
@@ -1192,7 +1192,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             super.navigateToPage('ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75,
         "autoDisplayPopup84":  isAutoDisplayPopup84});
         } else if (this.ncRecord.ncStatus == 'WD') {
-            if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F') {
+            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
                 super.navigateToPage('ncidentification');
             } else {
                 let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
@@ -1250,8 +1250,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.setScreenViewOnly(true);
                     this.currentLetterScope.letterHighest = '';
                 } else {
-                    let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus
-                                        && !this.ncData.recordAlreadyLocked && this.screenPerm && this.domain.relatedNcTypeAllowsEdit);
+                    let userCanEdit = (this.domain.userHasEditAccess() && this.ncRecord && this.ncRecord.ncStatus
+                                        && !this.ncData.recordAlreadyLocked && this.screenPerm && this.domain.relatedNcTypeAllowsEdit());
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if (userCanEdit) {
@@ -1270,7 +1270,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser()) || (this.domain.isNCOnHold())) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
@@ -1285,14 +1285,14 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if (data.isLocked && this.domain.lockedByOther) {
+                            } else if (data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly(false);
                                 if (data.lockedBy != this.userData.loginId) {
                                     let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.getTopicSubscribers(), this.notificationService);
                             }
                         }
                     });
@@ -1306,21 +1306,21 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.setAllAttachmentBarComponents(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList));
             });
         });
     }
 
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser()) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse)); 
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         if(this.lookUpUIElementById.get(element).attachmentSettings){
             this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly =  this.lookUpUIElementById.get(element).isReadOnly;
         }
-        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.getUserHasViewAccessNcType();
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById.get(element).validationType = validateValue;
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
@@ -1340,7 +1340,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             setTimeout(() => this.enableDisableFields(), 0);
         }
         if (this.ncRecord) {
-            if (this.domain.readOnlyForSupplierRestrictedUser) {
+            if (this.domain.readOnlyForSupplierRestrictedUser()) {
                 this.domain.setProcessEnabled(false);
             } else if (this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA') {
                 this.domain.setProcessEnabled(true);
@@ -1382,8 +1382,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-        this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
-        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
+        this.ncType = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
@@ -1429,7 +1429,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.defaultContacts = [];
+                    this.domain.setDefaultContacts([]);
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -1480,10 +1480,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     contWithoutSave(): void {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.domain.isNcUpdating = false;
-                this.domain.isNcCreating = false;
-                this.domain.isNcCreateInit = false;
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
+                this.domain.setIsNcUpdating(false);
+                this.domain.setIsNcCreating(false);
+                this.domain.setIsNcCreateInit(false);
                 this.ncLineItem = this.ncDomainData.nclinesCaCo[this.currentLetterScope.currentNumber] = lodash.cloneDeep(this.ncLineItemOrig);
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
                 if (this.ncRecord.ncsn) {
@@ -1511,7 +1511,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                         
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1608,8 +1608,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     cancleDisable(): boolean {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V'
-            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.domain.readOnlyForSupplierRestrictedUser;
+        let isDisable = !!(!this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V'
+            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.domain.readOnlyForSupplierRestrictedUser());
         return isDisable;
     }
 
@@ -1713,26 +1713,26 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
 	getAllAttachments() {
-        this.domain.allAttachmentBarComponents = [];
+        this.domain.setAllAttachmentBarComponents([]);
         this.elementComponentList.forEach(component => {
             if (component.getElement().elementType.startsWith("attachmentbar")) {
                 // Update the local settings objects (source) instead of attachment bar's input signal
                 if (component.getElement().id == "causeDescription") {
                     this.causeAttachSettings = {
                         ...this.causeAttachSettings,
-                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Cause Description", this.ncRecord.ncsn)
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getNcData().ncPn, null, "Cause Description", this.ncRecord.ncsn)
                     };
                 } else if (component.getElement().id == "correctiveActionDescription") {
                     this.correctiveActionAttachSettings = {
                         ...this.correctiveActionAttachSettings,
-                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getNcData().ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
                     };
                 }
-                this.domain.allAttachmentBarComponents.push(component.getAttachmentBarComponent());
+                this.domain.getAllAttachmentBarComponents().push(component.getAttachmentBarComponent());
             }
         });
         // Update prevAttachGrp by updating local settings objects
-        this.domain.allAttachmentBarComponents.forEach(att => {
+        this.domain.getAllAttachmentBarComponents().forEach(att => {
             const currentSettings = att.settings();
             // Note: We can't directly update settings here as we don't know which local object to update
             // The parent should have already set prevAttachGrp before calling getAllAttachments
@@ -1747,7 +1747,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
         // Build settings array from component settings
         let dmAttachmentSettings: TipAttachmentSettings[] = [];
-        this.domain.allAttachmentBarComponents.forEach(att => {
+        this.domain.getAllAttachmentBarComponents().forEach(att => {
             const element = this.elementComponentList.find(comp =>
                 comp.getElement().elementType.startsWith("attachmentbar") &&
                 comp.getAttachmentBarComponent() === att
@@ -1776,7 +1776,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     popupDataOkclicked(): void {
         if (this.ncType && this.ncType.frcCmpltCaPop == 'T') {
-            let updatedNcLine = this.ncDomainData.nclinesCaCo.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData.letter);
+            let updatedNcLine = this.ncDomainData.nclinesCaCo.find(ncLine => ncLine.ncLetter == this.domain.getPopupOkClickedData().letter);
             updatedNcLine.isLetterUpdating = "T";
             updatedNcLine.popupComplete = 'T';
             this.saveData();
@@ -1784,10 +1784,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeCaPopup 
-                || this.isFromNcUIConfig 
-                || !this.domain.relatedNcTypeAllowsEdit 
-                || !this.ncLineItem 
+        return !this.ncType?.typeCaPopup
+                || this.isFromNcUIConfig
+                || !this.domain.relatedNcTypeAllowsEdit()
+                || !this.ncLineItem
                 || !this.ncLineItem?.ncLetter;
     }
 

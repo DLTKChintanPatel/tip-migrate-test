@@ -4,17 +4,17 @@
         <div class="row">
             <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button id='ncListButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkOutDisabled() || !domain.userHasEditAccess" (click)="checkOutSelected()" >{{lang().CHECK_OUT}}</button>
-                    <button id='ncListButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkInDisabled() || !domain.userHasEditAccess" (click)="checkInSelected()">{{lang().CHECK_IN}}</button>
-                    <button id='ncListButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkInDisabled() || !domain.userHasEditAccess" (click)="releaseSelected()">{{lang().RELEASE}}</button>
+                    <button id='ncListButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkOutDisabled() || !domain.userHasEditAccess()" (click)="checkOutSelected()" >{{lang().CHECK_OUT}}</button>
+                    <button id='ncListButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkInDisabled() || !domain.userHasEditAccess()" (click)="checkInSelected()">{{lang().CHECK_IN}}</button>
+                    <button id='ncListButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkInDisabled() || !domain.userHasEditAccess()" (click)="releaseSelected()">{{lang().RELEASE}}</button>
                     <button id='ncListButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="unReleaseDisabled()" (click)="unReleaseSelected()">{{lang().UNRELEASE}}</button>
-                    <button id='ncListButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" [disabled]="!domain.userHasEditAccess|| !domain.relatedNcTypeAllowsEdit" >{{lang().COPY_NC}}</button>
-                    <button id='ncListButton6' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable() || !domain.userHasEditAccess" (click)="openMassCommentReass()" >{{lang().MASS_COMMENTS_REASSIGN}}</button>
-                    <button id='ncListButton9' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massProcessEnable || !domain.userHasEditAccess" (click)="openMassCommentReass('process')" >{{lang().MASS_PROCESS_FROM_NEW_OR_WCL}}</button>
-                    <button id='ncListButton10' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massReverseEnable || !domain.userHasEditAccess" (click)="openMassCommentReass('reverse')" >{{lang().MASS_REVERSE_TO_NEW}}</button>
+                    <button id='ncListButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" [disabled]="!domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()" >{{lang().COPY_NC}}</button>
+                    <button id='ncListButton6' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable() || !domain.userHasEditAccess()" (click)="openMassCommentReass()" >{{lang().MASS_COMMENTS_REASSIGN}}</button>
+                    <button id='ncListButton9' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massProcessEnable || !domain.userHasEditAccess()" (click)="openMassCommentReass('process')" >{{lang().MASS_PROCESS_FROM_NEW_OR_WCL}}</button>
+                    <button id='ncListButton10' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massReverseEnable || !domain.userHasEditAccess()" (click)="openMassCommentReass('reverse')" >{{lang().MASS_REVERSE_TO_NEW}}</button>
                 </div>
             </div>
-            <div [hidden]="domain.isShopFloorNc">
+            <div [hidden]="domain.isShopFloorNc()">
                 <div id="QueryParentId">
                     <tip-query-builder 
                         [queryBuilderConfig]="queryArg" [lang]='lang()' [quickFindQuery]="domain.qfQuery"
