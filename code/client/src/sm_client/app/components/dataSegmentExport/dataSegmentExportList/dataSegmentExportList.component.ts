@@ -47,7 +47,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
             "queryType":        'SFE_DS_EXP',
             "accessName":       '',
             "useDefault":       true,
-            "autoLoad":         false,
+            "autoLoad":         !this.domain.dataSegmentExportListGridData?.length,
             "disableQuickFind": true
         };
     }

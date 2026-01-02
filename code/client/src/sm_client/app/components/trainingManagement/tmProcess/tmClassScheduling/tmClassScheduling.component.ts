@@ -177,9 +177,12 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.navigate(['/app/trainingmanagement/tmclassscheduling/tmclass']);
-        this.domain.createRecord();
-        this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+        this.navToFormViewTab().then(success => {
+            if (success) {
+                this.domain.createRecord();
+                this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
+            }
+        });
     }
 
     triggerDelete(): void {
