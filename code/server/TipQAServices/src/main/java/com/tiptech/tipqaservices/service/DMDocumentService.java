@@ -1545,7 +1545,12 @@ public class DMDocumentService {
 
 
         if(escDelay != null &&  ("REL".equals(status) || escDelay > 0)){
-            escDate = nextDateInRange.calculateNextDate(escDate, escDelay, businessUnit);
+            if(escDate != null) {
+                escDate = nextDateInRange.calculateNextDate(escDate, escDelay, businessUnit);
+            } else {
+                // If no review date for REL status, keep escDate as null
+                escDate = null;
+            }
         } else {
             escDate = null;
         }
