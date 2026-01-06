@@ -569,9 +569,11 @@ public class DMDocumentService {
         List<DocumentFamilyNodeView> dmNodeViewList = new ArrayList<>();
         List<DmDocumentHist> upperLevelList = new ArrayList<>();
 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
         if(!req.getFromRelDocScreen()) {
             //Get a parent level dm document
-            DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
+            DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocumentForBusinessUnits(businessUnitList, req.getDmsn(),
                     req.isShowAll());
             if (!isNull(upperLevelDm) && "T".equals(upperLevelDm.getAlwReleaseSecdOnly()) &&
                     upperLevelDm.getFilenameSecondary() != null &&
@@ -582,7 +584,7 @@ public class DMDocumentService {
             BeanUtils.copyProperties(dmDocumentHistTemp, upperLevelDm);
             upperLevelList.add(dmDocumentHistTemp);
         } else {
-            upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
+            upperLevelList = dmDocumentDAO.getupperLevelDocumentHistListForBusinessUnits(businessUnitList, req.getDmsn());
         }
 
         Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
@@ -723,7 +725,8 @@ public class DMDocumentService {
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
-        List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(),
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistListForBusinessUnits(businessUnitList,
                 req.getDmsn());
         Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
 
@@ -3092,7 +3095,8 @@ public class DMDocumentService {
 
     public DmApprovalsListResponseDTO getDmApprovalsList(DmApprovalsListRequestDTO request) throws Exception{
         DmApprovalsListResponseDTO response = new DmApprovalsListResponseDTO();
-        List<DmAppr> approvalGroups = dmDocumentDAO.getDmApprovals(request.getdmsn(), request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<DmAppr> approvalGroups = dmDocumentDAO.getDmApprovals(request.getdmsn(), businessUnitList);
         response.setApprovalsResponseDTO(approvalGroups);
         return response;
     }
@@ -3178,7 +3182,7 @@ public class DMDocumentService {
         getCmRecordForDm(dmRecord);
         getProjectDescForDm(dmRecord);
         response.setDmRecord(dmRecord);
-        List<DmAppr> approvals = dmApprDAO.getDmAppr(Arrays.asList(req.getRowBu()), dmRecord.getDmsn());
+        List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(),
                 dmRecord.getBusinessUnit());
         List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(),
