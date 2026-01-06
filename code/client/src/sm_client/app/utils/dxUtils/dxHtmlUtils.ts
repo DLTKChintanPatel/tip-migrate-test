@@ -610,10 +610,11 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             console.log('TIP Bug #2372777: TinyMCE image dialog fix loaded and active');
 
             editor.on('input', (event) => {
-                if (!editor.hasFocus()) {
-                    return;
+                if (self.tinymceFirstLoad) {
+                   self.tinymceFirstLoad = false;
+                } else {
+                    self.updateSpecificInstructionText();
                 }
-                self.updateSpecificInstructionText();
             });
 
             editor.on('click', (event) => {

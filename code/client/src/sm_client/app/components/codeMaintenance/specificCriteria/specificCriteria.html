@@ -20,10 +20,10 @@
                     </div>
                 </div>
                 <div class="col-md-8 col-sm-8">
-                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
-                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
+                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
+                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
                     <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'" 
-                        [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly" (click)="importIpCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
+                        [disabled]="domain.viewOnly" (click)="importIpCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
                 </div>
             </div>
         </div>
@@ -96,13 +96,12 @@
         </div>
     </div>
     
-    <tip-code-maintenance-header-button-row headerButtonRow
+    <tip-code-maintenance-header-button-row headerButtonRow 
 		[lang]="vari[0]" [domain]="domain"
-        (onDelete)="deleteSelectedRecord()"
+        (onDelete)="deleteSelectedRecord()" 
 		[showReactivateButton]="true"
 		[statusFieldName]="'rStatus'"
-		(onReactivate)="reactivateSelectedRecord()"
-		[externalLockedByOther]="getWorkInstructionLockedByOther()">
+		(onReactivate)="reactivateSelectedRecord()">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
@@ -334,7 +333,8 @@
                 <div id="copyCriteriaResult" class="tabcontent-copywizard white-bk" style="display: none;">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()">{{vari[0].CANCEL}}</button>
+                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="domain.isCritCreated">{{vari[0].CANCEL}}</button>
+                                <button id='specificCriteriaButton17' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="!domain.isCritCreated">{{vari[0].OK}}</button>
                                 <!-- <button id='specificCriteriaButton18' type="button" class="btn btn-default" [disabled]="true" ng-attr-title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button> -->
                                 <button id='specificCriteriaButton19' type="button" class="btn btn-primary" (click)="navBackTab('copyCriteriaResultTab')" (click)="openTab($event, 'newHeader')">{{vari[0].BACK_ARROW }}</button>
                                 <button id='specificCriteriaButton20' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="copyCritDoneClick()">{{vari[0].DONE }}</button>
