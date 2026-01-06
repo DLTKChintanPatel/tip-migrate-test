@@ -1,0 +1,79 @@
+package com.tiptech.dela.batch;
+
+import java.util.Date;
+
+/**
+ * DTO representing a DMS document for batch processing
+ *
+ * Task 2536144: One-time sync of DMS documents to Vector DB
+ *
+ * @author Ragini Khandelwal
+ * @version 1.0.0
+ */
+public class DmsDocument {
+    private long dmsn;
+    private String businessUnit;
+    private String docRev;
+    private String filename;
+    private String docPath;
+    private String docTitle;
+    private String dmStatus;
+    private String deptNumber;
+    private String dmCategory;
+    private String dmTypeCode;
+    private String docAuthor;
+    private String owner;
+    private Date dateModified;
+    private Date dateReleased;
+    private String documentStoredAs;
+    private long fileSizeBytes;
+
+    // Getters and setters
+    public long getDmsn() { return dmsn; }
+    public void setDmsn(long dmsn) { this.dmsn = dmsn; }
+
+    public String getBusinessUnit() { return businessUnit; }
+    public void setBusinessUnit(String businessUnit) { this.businessUnit = businessUnit; }
+
+    public String getDocRev() { return docRev; }
+    public void setDocRev(String docRev) { this.docRev = docRev; }
+
+    public String getFilename() { return filename; }
+    public void setFilename(String filename) { this.filename = filename; }
+
+    public String getDocPath() { return docPath; }
+    public void setDocPath(String docPath) { this.docPath = docPath; }
+
+    public String getDocTitle() { return docTitle; }
+    public void setDocTitle(String docTitle) { this.docTitle = docTitle; }
+
+    public String getDmStatus() { return dmStatus; }
+    public void setDmStatus(String dmStatus) { this.dmStatus = dmStatus; }
+
+    public String getDeptNumber() { return deptNumber; }
+    public void setDeptNumber(String deptNumber) { this.deptNumber = deptNumber; }
+
+    public String getDmCategory() { return dmCategory; }
+    public void setDmCategory(String dmCategory) { this.dmCategory = dmCategory; }
+
+    public String getDmTypeCode() { return dmTypeCode; }
+    public void setDmTypeCode(String dmTypeCode) { this.dmTypeCode = dmTypeCode; }
+
+    public String getDocAuthor() { return docAuthor; }
+    public void setDocAuthor(String docAuthor) { this.docAuthor = docAuthor; }
+
+    public String getOwner() { return owner; }
+    public void setOwner(String owner) { this.owner = owner; }
+
+    public Date getDateModified() { return dateModified; }
+    public void setDateModified(Date dateModified) { this.dateModified = dateModified; }
+
+    public Date getDateReleased() { return dateReleased; }
+    public void setDateReleased(Date dateReleased) { this.dateReleased = dateReleased; }
+
+    public String getDocumentStoredAs() { return documentStoredAs; }
+    public void setDocumentStoredAs(String documentStoredAs) { this.documentStoredAs = documentStoredAs; }
+
+    public long getFileSizeBytes() { return fileSizeBytes; }
+    public void setFileSizeBytes(long fileSizeBytes) { this.fileSizeBytes = fileSizeBytes; }
+}
