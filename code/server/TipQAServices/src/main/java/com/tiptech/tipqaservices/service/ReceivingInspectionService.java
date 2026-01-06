@@ -135,7 +135,6 @@ import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiTransactListResponseDTO;
@@ -4296,6 +4295,92 @@ public class ReceivingInspectionService {
         }
     }
 
+    private void validateRequiredToolsForRi(RiRecord riRecord, RiSetup riSetup,
+                                            String businessUnit, Map<String, String[]> fails,
+                                            List<String> acceptedWarnings) throws Throwable {
+        if ("N".equals(riSetup.getToolNumbersEntered())) {
+            return;
+        }
+
+        RICriteriaRequestDTO request = new RICriteriaRequestDTO();
+        request.setRisn(riRecord.getRisn());
+        request.setBusinessUnit(businessUnit);
+        request.setInspOrigin(riRecord.getInspOrigin());
+
+        RiCritReqToolsValidationResponseDTO validationData = getRiCritRequiredToolsValidationData(request);
+
+        List<RICriteriaRecordDTO> criteriaList = validationData.getRiCriteriaRecordList();
+        List<RiToolUsageDTO> recordedTools = validationData.getRiToolUsageList();
+        List<RiCritRequiredTools> requiredTools = validationData.getRiCritRequiredToolsList();
+
+        if (criteriaList == null || criteriaList.isEmpty()) {
+            return;
+        }
+
+        if (recordedTools == null) {
+            recordedTools = new ArrayList<>();
+        }
+
+        Set<String> unsatisfiedCriteria = new HashSet<>();
+
+        if (requiredTools != null && !requiredTools.isEmpty()) {
+            for (RiCritRequiredTools requiredTool : requiredTools) {
+                if (!"N".equals(requiredTool.getAssetType())) {
+                    continue;
+                }
+
+                boolean found = false;
+                for (RiToolUsageDTO recordedTool : recordedTools) {
+                    if (requiredTool.getCritCode().equals(recordedTool.getCritCode()) &&
+                        requiredTool.getCritSn() == recordedTool.getCritSn() &&
+                        requiredTool.getBusinessUnit().equals(recordedTool.getBusinessUnit()) &&
+                        requiredTool.getAssetName().equals(recordedTool.getToolNum())) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    unsatisfiedCriteria.add(requiredTool.getCritCode());
+                }
+            }
+        }
+
+        for (RICriteriaRecordDTO criteria : criteriaList) {
+            if ("T".equals(criteria.getToolNumbersRequired()) &&
+                criteria.getMinimumNumberToolsRequired() != null &&
+                criteria.getMinimumNumberToolsRequired() > 0) {
+
+                long recordedCount = recordedTools.stream()
+                    .filter(tool ->
+                        criteria.getCritCode().equals(tool.getCritCode()) &&
+                        (criteria.getCritSn() == null || criteria.getCritSn().equals(tool.getCritSn())) &&
+                        criteria.getCritType().equals(tool.getCritType())
+                    )
+                    .count();
+
+                if (recordedCount < criteria.getMinimumNumberToolsRequired()) {
+                    unsatisfiedCriteria.add(criteria.getCritCode());
+                }
+            }
+        }
+
+        if (!unsatisfiedCriteria.isEmpty()) {
+            String critCodeList = String.join(", ", unsatisfiedCriteria);
+
+            ResultAndMessage resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+
+            ValidationType validationType = ValidationType.Lookup;
+            String messageKey = "P".equals(riSetup.getToolNumbersEntered())
+                ? "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN"
+                : "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN";
+
+            resultPair.setMessage(messageKey);
+            addThisFailure(fails, resultPair, validationType, critCodeList, acceptedWarnings);
+        }
+    }
+
     private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC, boolean isFromInterface) throws Throwable {
         return validateRiRecord(session, rec, riSetup, warningsAccepted, isFromNC, isFromInterface, false);
     }
@@ -6373,6 +6458,11 @@ public class ReceivingInspectionService {
                     addThisFailure(fails, resultPair, ValidationType.Lookup, "lotResult", acceptedWarnings);
                 }
             }
+        }
+
+        // required tools/assets validation
+        if (!userAcceptedAllWarning && !isFromInterface && !isFromSkipRiInspect) {
+            validateRequiredToolsForRi(riRecord, riSetup, req.getBusinessUnit(), fails, acceptedWarnings);
         }
 
         // open NC hold?
