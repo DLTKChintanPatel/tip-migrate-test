@@ -28,6 +28,8 @@ import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import jakarta.servlet.http.HttpSession;
 
 import java.math.BigDecimal;
@@ -151,6 +153,7 @@ public class RecordLockingService {
         }
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public RecordLockingResponseDTO lockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit, boolean isActivateTimeTrac) throws Exception{
         Object[] lockedResponse = recordLockingDAO.determineRecordLockWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
@@ -275,6 +278,7 @@ public class RecordLockingService {
         return unLockRecord(lockSN, moduleCode, loginId, businessUnit, currentSessionID);
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public RecordLockingResponseDTO unLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, String currentSessionID) throws Exception{
         boolean success = recordLockingDAO.deleteLockRecord(lockSN, moduleCode, loginId, businessUnit, currentSessionID);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
