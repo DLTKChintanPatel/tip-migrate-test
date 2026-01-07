@@ -19,7 +19,7 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
+                        <button id='ncClosureButton5' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig() || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='ncClosureButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardClosure()" [disabled]="!domain.userHasEditAccess() || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_CLOSURE}}</button>
                         <button id='ncClosureButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()" [disabled]="!ncLineItem?.isTaskPlanEnable || !domain.relatedNcTypeAllowsEdit()">{{lang().TASK_PLANNING}}</button>
@@ -31,69 +31,76 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
-            connectWith="#NCClosureId .tipitem"
-            [elementsArray]="NCDrawerView"
-            [isVisible]="true"
-            [lang]="lang()"
-            *ngIf="isFromNcUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsNCDrawer">
-        </tip-admin-ui-drawer>
+        @if (isFromNcUIConfig() && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#NCClosureId .tipitem"
+                [elementsArray]="NCDrawerView"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsNCDrawer">
+            </tip-admin-ui-drawer>
+        }
         <div>
-            <tip-ui-sortable
-                connectWith="#NCClosureId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
-                [options]="sortableOptionsGeneralView"
-                *ngIf="isFromNcUIConfig || (generalView && generalView.length > 0)">
-                <b>{{lang().GENERAL}}</b>
-                <br/>
-                <br/>
-                <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCClosureId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
-                <div class="form-group col-xs-12 col-sm-6 col-md-6 col-lg-6" [hidden]="isNcNonTraceable">
-                    <tip-grid 
-                        #serialAssignGrid
-                        [gridContainer]="serialAssignGridContainer"
-                        [gridConfig]="serialAssignGridConfig"
-                        [lang]="lang()"
-                        [results]="serialAssignGridData"
-                    ></tip-grid>
-                </div>
-                <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{
-                        'form-group': element.isVisible,
-                        'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && (element.width == null || element.id === 'ncDesc')
-                    }">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCClosureId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="popupView"
-                [options]="sortableOptionsPopupView"
-                *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">
-                <div *ngFor="let element of popupView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+            @if (isFromNcUIConfig() || (generalView && generalView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCClosureId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="generalView"
+                    [options]="sortableOptionsGeneralView">
+                    <b>{{lang().GENERAL}}</b>
+                    <br/>
+                    <br/>
+                    @for (element of generalView; track element.id) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (standardView && standardView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCClosureId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="standardView"
+                    [options]="sortableOptionsStandardView">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-6 col-lg-6" [hidden]="isNcNonTraceable">
+                        <tip-grid
+                            #serialAssignGrid
+                            [gridContainer]="serialAssignGridContainer"
+                            [gridConfig]="serialAssignGridConfig"
+                            [lang]="lang()"
+                            [results]="serialAssignGridData"
+                        ></tip-grid>
+                    </div>
+                    @for (element of standardView; track element.id) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{
+                                'form-group': element.isVisible,
+                                'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && (element.width == null || element.id === 'ncDesc')
+                            }">
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (popupView && popupView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCClosureId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="popupView"
+                    [options]="sortableOptionsPopupView">
+                    @for (element of popupView; track element.id) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
         </div>
     </div>
 </div>
@@ -274,7 +281,8 @@
 <div class="modal" id="popUp67Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content" *ngIf="gDllFormsRec && popup67Obj">
+        @if (gDllFormsRec && popup67Obj) {
+            <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" style="font-weight: bold">{{lang().POPUP_ID_67}} - {{gDllFormsRec.formDesc}}</h5>
             </div>
@@ -438,9 +446,12 @@
                     <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>
-        </div>
+            </div>
+        }
     </div>
 </div>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+@if (dataSegmentFindForm.isComponentLoaded()) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}

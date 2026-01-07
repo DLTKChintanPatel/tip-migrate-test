@@ -1,24 +1,28 @@
 <!-- --ignore-html-conversion -->
 <div id="ncPageContainer">
-    <div class="page-bar" *ngIf="!domain.isShopFloorNc()">
-        <ul class="page-breadcrumb">
-            <li>
-                <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
-                <i class="fa fa-circle"></i>
-            </li>
-            <li>
-                <a [routerLink]="['/app/nonconformance/ncidentification']">{{lang().NONCONFORMANCE}}</a>
-            </li>
-        </ul>
-    </div>
+    @if (!domain.isShopFloorNc()) {
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
+                    <i class="fa fa-circle"></i>
+                </li>
+                <li>
+                    <a [routerLink]="['/app/nonconformance/ncidentification']">{{lang().NONCONFORMANCE}}</a>
+                </li>
+            </ul>
+        </div>
+    }
 
     <div style="display: inline-block;">
         <h4 class="header-contents" style="margin: 0px;">
-            <div class="hidden-xs" style="display: inline-block;" *ngIf="!domain.isShopFloorNc()">
-                <span class="left-menu-icon">
-                    <img src="images/icons/black_icons/nonconformance_black.png" title="Nonconformance">
-                </span>
-            </div>
+            @if (!domain.isShopFloorNc()) {
+                <div class="hidden-xs" style="display: inline-block;">
+                    <span class="left-menu-icon">
+                        <img src="images/icons/black_icons/nonconformance_black.png" title="Nonconformance">
+                    </span>
+                </div>
+            }
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().NCNUMBER}}">{{lang().NCNUMBER}} : &nbsp;</div>
             <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo().ncnumber}}">{{domain.headerInfo().ncnumber}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
@@ -42,11 +46,19 @@
             <br>
             <div class="hidden-xs" style="display: inline-block;margin-left:34px;margin-top:10px" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}} : &nbsp;</div>
             <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{domain.headerInfo().ncPn}}">{{domain.headerInfo().ncPn}}</div>
-            <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px" *ngIf="shouldWoBeVisibleInHeader()">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{lang().WORK_ORDER}}" *ngIf="shouldWoBeVisibleInHeader()">{{lang().WORK_ORDER}} : &nbsp;</div>
+            @if (shouldWoBeVisibleInHeader()) {
+                <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px">&ensp;|&ensp;</div>
+            }
+            @if (shouldWoBeVisibleInHeader()) {
+                <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{lang().WORK_ORDER}}">{{lang().WORK_ORDER}} : &nbsp;</div>
+            }
             <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{lang()[domain.headerInfo().workOrder]}}">{{domain.headerInfo().workOrder}}</div>
-            <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px" *ngIf="shouldRecNumBeVisibleInHeader()">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{lang().RECEIVER_NUMBER}}" *ngIf="shouldRecNumBeVisibleInHeader()">{{lang().RECEIVER_NUMBER}} : &nbsp;</div>
+            @if (shouldRecNumBeVisibleInHeader()) {
+                <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px">&ensp;|&ensp;</div>
+            }
+            @if (shouldRecNumBeVisibleInHeader()) {
+                <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{lang().RECEIVER_NUMBER}}">{{lang().RECEIVER_NUMBER}} : &nbsp;</div>
+            }
             <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{lang()[domain.headerInfo().ncRecNum]}}">{{domain.headerInfo().ncRecNum}}</div>
         </h4>
     </div>
@@ -63,34 +75,39 @@
 			[disabled] = "isNullOrEmpty(domain.selectedListRow())">
 				<i class="fa fa-unlock fa-lg"></i>
 		</button>
-        <tip-nav-bar *ngIf = "!areNavigationButtonsHidden()"
-            [lang]= "lang()"
-            [currentGridState] = "domain.gridStateInfo"
-            [allowPrevious] = "allowPrev()"
-            [allowNext] = "allowNext()"
-            (onNavigation) = "navigateNcRecord($event)">
-        </tip-nav-bar>
-        <button id='createNewBtn'
-			*ngIf="domain.userHasEditAccess()"
-			class="btn" title="New"
-			[disabled]="!canCreate()"
-			(click)="createNc()">
-				<i class="glyphicon glyphicon-plus noMargin"></i>
-		</button>
-        <button id='saveBtn'
-			*ngIf="domain.userHasEditAccess()"
-			class="btn" title="Save"
-			[disabled]="!saveOrCancelData()"
-			(click)="saveData()">
-				<i class="glyphicon glyphicon-ok noMargin"></i>
-		</button>
-        <button id='cancelBtn'
-			class="btn" title="Cancel"
-			[disabled]="!saveOrCancelData()"
-			(click)="cancelChanges()"
-			*ngIf="domain.userHasEditAccess()">
-				<i class="glyphicon glyphicon-remove noMargin"></i>
-		</button>
+        @if (!areNavigationButtonsHidden()) {
+            <tip-nav-bar
+                [lang]= "lang()"
+                [currentGridState] = "domain.gridStateInfo"
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigateNcRecord($event)">
+            </tip-nav-bar>
+        }
+        @if (domain.userHasEditAccess()) {
+            <button id='createNewBtn'
+                class="btn" title="New"
+                [disabled]="!canCreate()"
+                (click)="createNc()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+            </button>
+        }
+        @if (domain.userHasEditAccess()) {
+            <button id='saveBtn'
+                class="btn" title="Save"
+                [disabled]="!saveOrCancelData()"
+                (click)="saveData()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+            </button>
+        }
+        @if (domain.userHasEditAccess()) {
+            <button id='cancelBtn'
+                class="btn" title="Cancel"
+                [disabled]="!saveOrCancelData()"
+                (click)="cancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>
+        }
         <button id='auditTrailBtn' 
 			class="btn" title="{{lang().AUDIT_TRAIL}}" 
 			(click)="showNcAuditTrails()" 
@@ -106,18 +123,32 @@
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().CREATE_CA}}</button>
+            @if (domain.userHasEditAccess()) {
+                <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber() || !domain.relatedNcTypeAllowsEdit()">{{lang().CREATE_CA}}</button>
+            }
             <button id='nonconformanceButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo().ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{lang().PRINT_LABEL}}</button>
-            <button id='nonconformanceButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().REASSIGN}}</button>
-            <button id='nonconformanceButton17' class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().SPLIT_NC}}</button>
-            <button id='nonconformanceButton18' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit()" *ngIf="domain.userHasEditAccess()">{{lang().PO_DISTRIBUTION}}</button>
-            <button id='nonconformanceButton19' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit()" (click)="reverseNc()" *ngIf="domain.userHasEditAccess()">{{lang().REVERSE}}</button>
+            @if (domain.userHasEditAccess()) {
+                <button id='nonconformanceButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignNcPrompt()" [disabled]="!isReassignEnabled() || !domain.relatedNcTypeAllowsEdit()">{{lang().REASSIGN}}</button>
+            }
+            @if (domain.userHasEditAccess()) {
+                <button id='nonconformanceButton17' class="btn btn-sm btn-primary" type="button" name="button" (click)="splitNcPrompt()" [disabled]="!isSplitEnabled() || !domain.relatedNcTypeAllowsEdit()">{{lang().SPLIT_NC}}</button>
+            }
+            @if (domain.userHasEditAccess()) {
+                <button id='nonconformanceButton18' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PO_DISTRIBUTION}}" (click)="getPurchasingDetailInfo() || ncStatus == 'VD'" [disabled]="!isPurchasingDetailEnabled() || !domain.relatedNcTypeAllowsEdit()">{{lang().PO_DISTRIBUTION}}</button>
+            }
+            @if (domain.userHasEditAccess()) {
+                <button id='nonconformanceButton19' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedNcTypeAllowsEdit()" (click)="reverseNc()">{{lang().REVERSE}}</button>
+            }
             <button id='nonconformanceButton20' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!allowSubscription() || domain.headerInfo().ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit()" (click)="showNcSubscription()">{{lang().SUBSCRIPTION}}</button>
             <button id='nonconformanceButton21' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().MODIFY_KEY_DATA}}" [disabled]="!allowModifyKeyData() || !domain.relatedNcTypeAllowsEdit()" (click)="showModifyKeyData()">{{lang().MODIFY_KEY_DATA}}</button>
             <button id='nonconformanceButton22' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!workFlowActive()" (click)="openWorkflowModal()">{{lang().WORKFLOW}}</button>
             <button id='nonconformanceButton23' class="btn btn-sm btn-primary" type="button" name="button" (click)="openNcLetterModal()" >{{lang().LINE_LETTER_DETAILS}}</button>
-            <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !isRelatedNCTypeAllowsToProcess()" *ngIf="domain.userHasEditAccess()">{{lang().PROCESS}}</button>
-            <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcCreating() || domain.isNcUpdating() || !domain.relatedNcTypeAllowsEdit()" *ngIf="canClickDone()">{{lang().DONE}}</button>
+            @if (domain.userHasEditAccess()) {
+                <button id='nonconformanceButton24' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || !isRelatedNCTypeAllowsToProcess()">{{lang().PROCESS}}</button>
+            }
+            @if (canClickDone()) {
+                <button id='nonconformanceButton25' class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isNcCreating() || domain.isNcUpdating() || !domain.relatedNcTypeAllowsEdit()">{{lang().DONE}}</button>
+            }
         </div>
     </div>
 
@@ -135,46 +166,54 @@
                     {{lang().IDENTIFICATION}}
                 </a>
             </li>
-            <li id="ncDiscrepancy" routerLinkActive="active" role="presentation" style="max-width:12em" *ngIf="canViewDiscrepancy()">
-                <a id="tab_3" attr.title="{{lang().DISCREPANCY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDiscrepancy')]"
-                    aria-controls="tab_disposition" role="tab">
-                    {{lang().DISCREPANCY}}
-                </a>
-            </li>
-            <li id="ncCauseCorrectiveAction" routerLinkActive="active" role="presentation" routerLinkActive="active" style="max-width:19em" 
-                *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && !isMoveWcaToCls()">
-                <a id="tab_4" attr.title="{{lang().CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncCauseCorrectiveAction')]"
-                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
-                    {{lang().CAUSE_CORRECTIVE_ACTION}}
-                </a>
-            </li>
-            <li id="ncDisposition" routerLinkActive="active" role="presentation" [hidden]="domain.ncDispositionHidden()" style="max-width:11em" 
-                *ngIf="getMenuAccessMatch('NCtsDisposition349') != 'N'">
-                <a id="tab_5" attr.title="{{lang().DISPOSITION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDisposition')]"
-                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncDisposition')}">
-                    {{lang().DISPOSITION}}
-                </a>
-            </li>
-            <li id="ncApprovals" routerLinkActive="active" role="presentation" style="max-width:19em" 
-                *ngIf="getMenuAccessMatch('NCtsApprovals349') != 'N'">
-                <a id="tab_6" attr.title="{{lang().NC_APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncApprovals')]"
-                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncApprovals')}">
-                    {{lang().NC_APPROVALS}}
-                </a>
-            </li>
-            <li id="ncCauseCorrectiveAction_" routerLinkActive="active" role="presentation" style="max-width:19em" *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && isMoveWcaToCls()">
-                <a id="tab_9" attr.title="{{lang().CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncCauseCorrectiveAction')]"
-                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
-                    {{lang().CAUSE_CORRECTIVE_ACTION}}
-                </a>
-            </li>
-            <li id="ncClosure" routerLinkActive="active" role="presentation" style="max-width:8em" 
-                *ngIf="getMenuAccessMatch('NCtsClosure349') != 'N'">
-                <a id="tab_7" attr.title="{{lang().CLOSURE}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncClosure')]"
-                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncClosure')}">
-                    {{lang().CLOSURE}}
-                </a>
-            </li>
+            @if (canViewDiscrepancy()) {
+                <li id="ncDiscrepancy" routerLinkActive="active" role="presentation" style="max-width:12em">
+                    <a id="tab_3" attr.title="{{lang().DISCREPANCY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDiscrepancy')]"
+                        aria-controls="tab_disposition" role="tab">
+                        {{lang().DISCREPANCY}}
+                    </a>
+                </li>
+            }
+            @if (getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && !isMoveWcaToCls()) {
+                <li id="ncCauseCorrectiveAction" routerLinkActive="active" role="presentation" routerLinkActive="active" style="max-width:19em">
+                    <a id="tab_4" attr.title="{{lang().CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncCauseCorrectiveAction')]"
+                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
+                        {{lang().CAUSE_CORRECTIVE_ACTION}}
+                    </a>
+                </li>
+            }
+            @if (getMenuAccessMatch('NCtsDisposition349') != 'N') {
+                <li id="ncDisposition" routerLinkActive="active" role="presentation" [hidden]="domain.ncDispositionHidden()" style="max-width:11em">
+                    <a id="tab_5" attr.title="{{lang().DISPOSITION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncDisposition')]"
+                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncDisposition')}">
+                        {{lang().DISPOSITION}}
+                    </a>
+                </li>
+            }
+            @if (getMenuAccessMatch('NCtsApprovals349') != 'N') {
+                <li id="ncApprovals" routerLinkActive="active" role="presentation" style="max-width:19em">
+                    <a id="tab_6" attr.title="{{lang().NC_APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncApprovals')]"
+                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncApprovals')}">
+                        {{lang().NC_APPROVALS}}
+                    </a>
+                </li>
+            }
+            @if (getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && isMoveWcaToCls()) {
+                <li id="ncCauseCorrectiveAction_" routerLinkActive="active" role="presentation" style="max-width:19em">
+                    <a id="tab_9" attr.title="{{lang().CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncCauseCorrectiveAction')]"
+                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
+                        {{lang().CAUSE_CORRECTIVE_ACTION}}
+                    </a>
+                </li>
+            }
+            @if (getMenuAccessMatch('NCtsClosure349') != 'N') {
+                <li id="ncClosure" routerLinkActive="active" role="presentation" style="max-width:8em">
+                    <a id="tab_7" attr.title="{{lang().CLOSURE}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncClosure')]"
+                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncClosure')}">
+                        {{lang().CLOSURE}}
+                    </a>
+                </li>
+            }
             <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em" 
                 [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'" [hidden]="(userData.suppliers.length > 0)">
                 <a id="tab_8" attr.title="{{lang().ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncActionHistory')]"
@@ -265,7 +304,7 @@
                 <div class="row">{{lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', lang().NONCONFORMANCE).replace('%2%', documentReversalNcStatus)}}</div>
                 <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
-                    <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color" *ngIf="this.domain?.ncTypeObject?.forceReverseComment === 'T'">*</span></div>
+                    <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}@if (this.domain?.ncTypeObject?.forceReverseComment === 'T') {<span class="red-color">*</span>}</div>
                     <div class="row">
                         <div [ngClass]="{'tip-red-border': this.domain?.ncTypeObject?.forceReverseComment === 'T'}">
                             <dx-html-editor id='nonconformanceHTMLEditor1' 
@@ -531,7 +570,9 @@
                         <div class="row">
                             <div class="col-sm-12" style="margin-top:10px;">
                                 <select id='nonconformanceDropdown2' multiple [(ngModel)]="processReport.selectedLetters" [disabled]="!processReport.onlySelectedLines" class="form-control">
-                                    <option *ngFor="let type of processReport.letters" [value]="type">{{type}}</option>
+                                    @for (type of processReport.letters; track type) {
+                                        <option [value]="type">{{type}}</option>
+                                    }
                                 </select>
                             </div>
                         </div> 
@@ -544,7 +585,9 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <select id='nonconformanceDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (ngModelChange)="ncProcessReportTypeChanged()">
-                                        <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
+                                        @for (type of reportTypeList; track type) {
+                                            <option [value]="type">{{type}}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -637,8 +680,9 @@
 
 <!-- workflow data modal -->
 <div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;" *ngIf="currentWorkflow">
-        <div class="modal-content">
+    @if (currentWorkflow) {
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+            <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{lang().NC_WORKFLOW}}</h4>
             </div>
@@ -752,8 +796,9 @@
                     <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
+            </div>
         </div>
-    </div>
+    }
 </div>
 
 <div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -865,7 +910,9 @@
                         <input type="text" class="form-control" id="replacePartId" list="partNumberMRUList" [(ngModel)]="domain.updateTcModalRecord.replacePartNumber" 
                             [disabled]="!isReplacePartNumEnabled()" capitalize="true" name="none" autocomplete="off">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                            @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                <option [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                            }
                         </datalist>
                         <span (click)="openPartNumberFindFromUpdateTC()" [hidden]="!isReplacePartNumEnabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -1024,36 +1071,61 @@
     </div>
 </div>
 
-<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+@if (auditTrailComponent.isComponentLoaded()) {
+    <tip-audit-trail [lang]="lang()"></tip-audit-trail>
+}
 
 <tip-download-file [lang]="lang()"></tip-download-file>
 <tip-email-report [lang]="lang()"></tip-email-report>
-<tip-sfe-clock *ngIf="domain.tipSfeClockComponent.componentLoaded" [lang]="lang()"></tip-sfe-clock>
+@if (domain.tipSfeClockComponent.isComponentLoaded()) {
+    <tip-sfe-clock [lang]="lang()"></tip-sfe-clock>
+}
 
 
-<tip-nc-subscription [lang]="lang()" *ngIf="ncSubscriptionComponent.componentLoaded"></tip-nc-subscription>
-<tip-step-order-find-form [lang]="lang()" *ngIf="domain.stepOrderFindForm.componentLoaded" (onOkClicked)="domain.stepOrderOkClick($event)"></tip-step-order-find-form>
-<tip-serial-assign-find-form [lang]="lang()" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
-<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="lang()"></tip-info-drill-down>
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
-    [fromModuleScreen]="reassignFindFormSettings.fromModule"
-    [approvalOnly]="reassignFindFormSettings.approvalOnly"
-    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
-    [parentType]="reassignFindFormSettings.parentType"
-    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
-    (onReassign)="reassignNc($event)"
-    [parentScope]="thisContext"></tip-reassignee-find-form>
-<tip-part-number-find-form #partNumberFindFormParent [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-linked-ca-creation-prompt #linkedCaCreationPrompt *ngIf="linkedCaCreationPrompt.componentLoaded" [lang]="lang()" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
+@if (ncSubscriptionComponent.isComponentLoaded()) {
+    <tip-nc-subscription [lang]="lang()"></tip-nc-subscription>
+}
+@if (domain.stepOrderFindForm.isComponentLoaded()) {
+    <tip-step-order-find-form [lang]="lang()" (onOkClicked)="domain.stepOrderOkClick($event)"></tip-step-order-find-form>
+}
+@if (serialAssignFindForm.isComponentLoaded()) {
+    <tip-serial-assign-find-form [lang]="lang()" [partNumValue]="" [woValue]="" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
+}
+@if (domain.infoDrillDown.isComponentLoaded()) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (reassignFindForm.isComponentLoaded()) {
+    <tip-reassignee-find-form [lang]="lang()"
+        [fromModuleScreen]="reassignFindFormSettings.fromModule"
+        [approvalOnly]="reassignFindFormSettings.approvalOnly"
+        [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+        [parentType]="reassignFindFormSettings.parentType"
+        [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+        (onReassign)="reassignNc($event)"
+        [parentScope]="thisContext"></tip-reassignee-find-form>
+}
+@if (partNumberFindForm.isComponentLoaded()) {
+    <tip-part-number-find-form #partNumberFindFormParent [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (linkedCaCreationPrompt.isComponentLoaded()) {
+    <tip-linked-ca-creation-prompt #linkedCaCreationPrompt [lang]="lang()" (cancelCreationUnlock)="cancelCreationUnlock()"></tip-linked-ca-creation-prompt>
+}
     
-<nc-work-flow-hold-status-prompt *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
-<tip-5why-popup [lang]="lang()" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
-<tip-popup [lang]="lang()" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" [tabName]="getCurrentTabName()" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
-<tip-nc-type-list-modal 
-    #ncTypeListModal 
-    [lang]="lang()" 
-    *ngIf="domain.ncTypeListModal.componentLoaded" 
-    (onOkClicked)="domain.ncTypeListModalOkClick($event)"
-></tip-nc-type-list-modal>
+@if (domain.ncWorkFlowStatus.isComponentLoaded()) {
+    <nc-work-flow-hold-status-prompt></nc-work-flow-hold-status-prompt>
+}
+@if (domain.popup5WhyComponent.isComponentLoaded()) {
+    <tip-5why-popup [lang]="lang()" [modalTitle]="fiveWhyPopUpTitle" [moduleType]="moduleName"></tip-5why-popup>
+}
+@if (domain.tipPopupComponent.isComponentLoaded()) {
+    <tip-popup [lang]="lang()" [moduleType]="moduleName" [tabName]="getCurrentTabName()" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
+}
+@if (domain.ncTypeListModal.isComponentLoaded()) {
+    <tip-nc-type-list-modal
+        #ncTypeListModal
+        [lang]="lang()"
+        (onOkClicked)="domain.ncTypeListModalOkClick($event)"
+    ></tip-nc-type-list-modal>
+}
     
     

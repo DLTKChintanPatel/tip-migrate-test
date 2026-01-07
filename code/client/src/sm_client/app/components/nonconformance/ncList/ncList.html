@@ -4,20 +4,24 @@
         <div class="row">
             <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button id='ncListButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkOutDisabled() || !domain.userHasEditAccess()" (click)="checkOutSelected()" >{{lang().CHECK_OUT}}</button>
-                    <button id='ncListButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkInDisabled() || !domain.userHasEditAccess()" (click)="checkInSelected()">{{lang().CHECK_IN}}</button>
-                    <button id='ncListButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="checkInDisabled() || !domain.userHasEditAccess()" (click)="releaseSelected()">{{lang().RELEASE}}</button>
-                    <button id='ncListButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability || ncPwAdmin.allowPhysicalAccountProcess != 'T'" [disabled]="unReleaseDisabled()" (click)="unReleaseSelected()">{{lang().UNRELEASE}}</button>
-                    <button id='ncListButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" [disabled]="!domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()" >{{lang().COPY_NC}}</button>
-                    <button id='ncListButton6' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="massCommentsReassignEnable() || !domain.userHasEditAccess()" (click)="openMassCommentReass()" >{{lang().MASS_COMMENTS_REASSIGN}}</button>
-                    <button id='ncListButton9' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massProcessEnable || !domain.userHasEditAccess()" (click)="openMassCommentReass('process')" >{{lang().MASS_PROCESS_FROM_NEW_OR_WCL}}</button>
-                    <button id='ncListButton10' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massReverseEnable || !domain.userHasEditAccess()" (click)="openMassCommentReass('reverse')" >{{lang().MASS_REVERSE_TO_NEW}}</button>
+                    <button id='ncListButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability() || ncPwAdmin?.allowPhysicalAccountProcess != 'T'" [disabled]="!canCheckOut()" (click)="checkOutSelected()" >{{lang().CHECK_OUT}}</button>
+                    <button id='ncListButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability() || ncPwAdmin?.allowPhysicalAccountProcess != 'T'" [disabled]="!canCheckIn()" (click)="checkInSelected()">{{lang().CHECK_IN}}</button>
+                    <button id='ncListButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability() || ncPwAdmin?.allowPhysicalAccountProcess != 'T'" [disabled]="!canRelease()" (click)="releaseSelected()">{{lang().RELEASE}}</button>
+                    <button id='ncListButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="hidePhysicalAccountability() || ncPwAdmin?.allowPhysicalAccountProcess != 'T'" [disabled]="!canUnrelease()" (click)="unReleaseSelected()">{{lang().UNRELEASE}}</button>
+                    @if (createNcRecCopyAllowed()) {
+                        <button id='ncListButton5' class="btn btn-sm btn-primary" type="button" name="button" (click)="createNcRecCopy()" [disabled]="!domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()" >{{lang().COPY_NC}}</button>
+                    }
+                    @if (massCommentsReassignEnable() || !domain.userHasEditAccess()) {
+                        <button id='ncListButton6' class="btn btn-sm btn-primary" type="button" name="button" (click)="openMassCommentReass()" >{{lang().MASS_COMMENTS_REASSIGN}}</button>
+                    }
+                    <button id='ncListButton9' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massProcessEnable() || !domain.userHasEditAccess()" (click)="openMassCommentReass('process')" >{{lang().MASS_PROCESS_FROM_NEW_OR_WCL}}</button>
+                    <button id='ncListButton10' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!massReverseEnable() || !domain.userHasEditAccess()" (click)="openMassCommentReass('reverse')" >{{lang().MASS_REVERSE_TO_NEW}}</button>
                 </div>
             </div>
             <div [hidden]="domain.isShopFloorNc()">
                 <div id="QueryParentId">
-                    <tip-query-builder 
-                        [queryBuilderConfig]="queryArg" [lang]='lang()' [quickFindQuery]="domain.qfQuery"
+                    <tip-query-builder
+                        [queryBuilderConfig]="queryArg()" [lang]='lang()' [quickFindQuery]="domain.qfQuery"
                         (query)="queryNc($event)"
                         (clearQuery)="clearNcQuery()">
                     </tip-query-builder>
@@ -41,11 +45,11 @@
     </div>
     <div class="row">'
         <div id="ncListGrid" class="white-bk margin-betn-divs">
-            <tip-grid 
-				[gridContainer]="ncListGridContainer" 
-				[gridConfig]="ncListGridConfig"
-                [results]="ncListGridCustomStore" 
-				[stateGenericName]="ncListGenericName" 
+            <tip-grid
+				[gridContainer]="ncListGridContainer()"
+				[gridConfig]="ncListGridConfig()"
+                [results]="ncListGridCustomStore()"
+				[stateGenericName]="ncListGenericName()" 
 				[gridHelper]="ncListGridHelper"
 				[currentGridState]="domain.gridStateInfo"
                 [lang]="lang()">
@@ -67,19 +71,20 @@
 <!-- Physical Accountablility Check in -->
 <div class="modal3" id="physicalAccountabilityConfirmation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" *ngIf="physAcctObj">
+        @if (physAcctObj) {
+            <div class="modal-content">
             <div class="modal-header">
-                <h4 [hidden]="physAcctStatus != 'I'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_CHECK_IN_CONFIRMATION}}</h4>
-                <h4 [hidden]="physAcctStatus != 'O'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_CHECK_OUT_CONFIRMATION}}</h4>
-                <h4 [hidden]="physAcctStatus != 'R'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_RELEASE_CONFIRMATION}}</h4>
-                <h4 [hidden]="physAcctStatus != 'U'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_UNRELEASE_CONFIRMATION}}</h4>
+                <h4 [hidden]="physAcctStatus() != 'I'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_CHECK_IN_CONFIRMATION}}</h4>
+                <h4 [hidden]="physAcctStatus() != 'O'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_CHECK_OUT_CONFIRMATION}}</h4>
+                <h4 [hidden]="physAcctStatus() != 'R'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_RELEASE_CONFIRMATION}}</h4>
+                <h4 [hidden]="physAcctStatus() != 'U'" class="modal-title text-center">{{lang().PHYSICAL_ACCOUNTABILITY_UNRELEASE_CONFIRMATION}}</h4>
             </div>
             <div class="modal-body">
-                <div [hidden]="physAcctStatus != 'O'" class="row">
+                <div [hidden]="physAcctStatus() != 'O'" class="row">
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" attr.title="{{lang().LOGIND_ID}}">{{lang().LOGIN_ID}}</label>
-                            <input id='ncList1' type="text" class="form-control" (blur)="verifyLogin()" [(ngModel)]="physAcctObj.loginId" name="none" autocomplete="off"
+                            <input id='ncList1' type="text" class="form-control" (blur)="verifyLogin()" [ngModel]="physAcctObj()?.loginId" (ngModelChange)="updatePhysAcctProperty('loginId', $event)" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:0')" >
                             <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -90,7 +95,7 @@
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
                                 <label>{{lang().CLEAR_LOCATION_CODE_FOR_SELECTED_RECORDS}}</label>
-                                <dx-check-box (onValueChanged)="clearPhysLocation()" id="clearPhysLocation" [(value)]="physAcctObj.clearLocation"></dx-check-box>
+                                <dx-check-box (onValueChanged)="clearPhysLocation()" id="clearPhysLocation" [value]="physAcctObj()?.clearLocation" (valueChange)="updatePhysAcctProperty('clearLocation', $event)"></dx-check-box>
                             </div>
                         </div>
                     </div>
@@ -99,7 +104,7 @@
                     <div class="col-md-8">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" attr.title="{{lang().LOCATION_CODE}}">{{lang().LOCATION_CODE}}</label>
-                            <input id='ncList2' type="text" class="form-control" [disabled]="physAcctObj.clearLocation" [(ngModel)]="physAcctObj.locationCode" capitalize="true" name="none" autocomplete="off"
+                            <input id='ncList2' type="text" class="form-control" [disabled]="physAcctObj()?.clearLocation" [ngModel]="physAcctObj()?.locationCode" (ngModelChange)="updatePhysAcctProperty('locationCode', $event)" capitalize="true" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:1')" >
                             <span (click)="openLocationForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -111,7 +116,7 @@
                             <div class="pull-right">
                                 <label>{{lang().CLEAR_COMMENTS_FOR_SELECTED_RECORDS}}</label>
                                 <!-- <input id='ncList3' type="checkbox" [(ngModel)]="physAcctObj.clearComments" /> -->
-                                <dx-check-box (onValueChanged)="clearPhysComments()" id="clearPhysComments" [(value)]="physAcctObj.clearComments"></dx-check-box>
+                                <dx-check-box (onValueChanged)="clearPhysComments()" id="clearPhysComments" [value]="physAcctObj()?.clearComments" (valueChange)="updatePhysAcctProperty('clearComments', $event)"></dx-check-box>
                             </div>
                         </div>
                     </div>
@@ -119,8 +124,8 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label>{{lang().PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
-                        <textarea id="paComments" [disabled]="physAcctObj.clearComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
-                            [(ngModel)]="physAcctObj.paComments" (focus)="helpModalListener(lang().PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:2')">
+                        <textarea id="paComments" [disabled]="physAcctObj()?.clearComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
+                            [ngModel]="physAcctObj()?.paComments" (ngModelChange)="updatePhysAcctProperty('paComments', $event)" (focus)="helpModalListener(lang().PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:2')">
                         </textarea>
                     </div>
                 </div>
@@ -129,14 +134,16 @@
                 <button id='ncListButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="massUpdatePhysAcct()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
                 <button id='ncListButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL }}"><div class="fixed-length">{{ lang().CANCEL }}</div></button>
             </div>
-        </div>
+            </div>
+        }
     </div>
 </div>
 
 <div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="container" role="document" style="margin-top: 160px;">
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
-            <div class="panel panel-info" *ngIf="physAcctObj">
+            @if (physAcctObj) {
+                <div class="panel panel-info">
                 <div class="modal-header" style="background-color:#3f4f62;">
                     <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
@@ -144,11 +151,11 @@
                     <form  class="form-horizontal" role="form">
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                            <input id='ncList4'  type="text" class="form-control" [(ngModel)]="physAcctObj.loginId" name="username" value="" placeholder="username" autocomplete="off" readonly>
+                            <input id='ncList4'  type="text" class="form-control" [ngModel]="physAcctObj()?.loginId" (ngModelChange)="updatePhysAcctProperty('loginId', $event)" name="username" value="" placeholder="username" autocomplete="off" readonly>
                         </div>
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                            <input id='ncList5' type="password" class="form-control" [(ngModel)]="approvalPassword" name="password" placeholder="password">
+                            <input id='ncList5' type="password" class="form-control" [ngModel]="approvalPassword()" (ngModelChange)="approvalPassword.set($event)" name="password" placeholder="password">
                         </div>
                         <div style="margin-top:10px" class="form-group">
                             <!-- Button -->
@@ -159,7 +166,8 @@
                         </div>
                     </form>
                 </div>
-            </div>
+                </div>
+            }
         </div>
     </div>
 </div>
@@ -168,12 +176,17 @@
                         (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>
 
-<tip-location-find-form [lang]="lang()" [moduleType]="NC" *ngIf="locationFindForm.componentLoaded" 
-    (onOkClicked)="locationFindFormGridClickOK($event)" (onCancelClicked)="locationFindFormClickCancel()"></tip-location-find-form>
+@if (locationFindForm.isComponentLoaded()) {
+    <tip-location-find-form [lang]="lang()" [moduleType]="NC"
+        (onOkClicked)="locationFindFormGridClickOK($event)" (onCancelClicked)="locationFindFormClickCancel()"></tip-location-find-form>
+}
 
 <tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)" (onCancelClicked)="loginIdFindFormGridClickCancel()"></tip-login-id-find-form>
 
-<tip-mass-reass-comm-for-nc-ca [lang]="lang()" (onOkClicked)="massReassCommOkCliked($event)" (onCancelClicked)="cancelMassReassComm()"
- *ngIf="massReassCommForNcCa.componentLoaded"></tip-mass-reass-comm-for-nc-ca>
+@if (massReassCommForNcCa.isComponentLoaded()) {
+    <tip-mass-reass-comm-for-nc-ca [lang]="lang()" (onOkClicked)="massReassCommOkCliked($event)" (onCancelClicked)="cancelMassReassComm()"></tip-mass-reass-comm-for-nc-ca>
+}
 
- <tip-copy-multi-nc-form [lang]="lang()" [parentScope]="currentScope" *ngIf="copyMultiNcForm.componentLoaded"></tip-copy-multi-nc-form>
+@if (copyMultiNcForm.isComponentLoaded()) {
+    <tip-copy-multi-nc-form [lang]="lang()" [parentScope]="currentScope"></tip-copy-multi-nc-form>
+}

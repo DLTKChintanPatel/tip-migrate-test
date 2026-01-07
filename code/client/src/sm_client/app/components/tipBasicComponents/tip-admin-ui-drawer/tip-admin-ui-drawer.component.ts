@@ -2,7 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output, input } from "@angular/
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../tip-ui-sortable/tip-ui-sortable.component';
 import { TipUiSortableComponent } from '../tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+// MIGRATION: Changed from TipQaUiComponent to TipQaUiSignalComponent
+import { TipQaUiSignalComponent } from '../tip-qa-ui-signal/tip-qa-ui.component';
 import { CommonModule } from '@angular/common';
 
 export type HandleClickedEvent = { "showPanel": boolean }
@@ -12,7 +13,7 @@ export type HandleClickedEvent = { "showPanel": boolean }
   templateUrl: './tip-admin-ui-drawer.component.html',
   styleUrls: ['./tip-admin-ui-drawer.component.scss'],
   standalone: true,
-  imports: [CommonModule, TipUiSortableComponent, TipQaUiComponent]
+  imports: [CommonModule, TipUiSortableComponent, TipQaUiSignalComponent]
 })
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];

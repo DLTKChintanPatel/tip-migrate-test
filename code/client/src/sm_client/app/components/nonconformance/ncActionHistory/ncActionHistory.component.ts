@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, viewChild, signal, computed} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,6 +24,7 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     selector: 'nc-action-history',
     templateUrl: './ncActionHistory.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -32,33 +33,68 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    @ViewChild(GenericHistory) genericHistoryComponent : GenericHistory;
-    stateName: string;
-    ncRec: ExtendedNonconform;
-    ncActionHistoryGridContainer: string;
-    ncActionHistoryGenericName: string;
-    ncActionHistoryData: NcAging[];
-    ncActionHistoryGridConfig: TipGridConfig<NcAging>;
-    selectedActionHistory: NcAging;
-    latestActionHistoryRecord: NcAging;
-    canEditActionHistory: boolean = false;
+    genericHistoryComponent = viewChild.required<GenericHistory>(GenericHistory);
+
+    // ✨ Signal properties
+    private stateName = signal<string>('');
+    ncRec = signal<ExtendedNonconform>(null);
+    ncActionHistoryData = signal<NcAging[]>([]);
+    ncActionHistoryGridConfig = signal<TipGridConfig<NcAging>>(null);
+
+    // Constants (set once in constructor) - must be public for template access
+    readonly ncActionHistoryGridContainer: string;
+    readonly ncActionHistoryGenericName: string;
+    selectedActionHistory = signal<NcAging>(null);
+    latestActionHistoryRecord = signal<NcAging>(null);
+
+    // ✨ Computed signals for derived state (Query Pattern)
+    hasActionHistory = computed(() => {
+        const data = this.ncActionHistoryData();
+        return data && data.length > 0;
+    });
+
+    isSelectedLatest = computed(() => {
+        const selected = this.selectedActionHistory();
+        const latest = this.latestActionHistoryRecord();
+        return selected?.ncAgingPk === latest?.ncAgingPk;
+    });
+
+    isGridReady = computed(() => {
+        const data = this.ncActionHistoryData();
+        const config = this.ncActionHistoryGridConfig();  // ✨ Signal accessor
+        return !!config && data.length > 0;
+    });
+
+    // ✨ Computed signal replaces manual setCanEditActionHistory() method
+    canEditActionHistory = computed(() => {
+        const selectedAction = this.selectedActionHistory();
+        const selectedRow = this.domain.selectedListRow();
+        const latestRecord = this.latestActionHistoryRecord();
+
+        return this.domain.userHasEditAccess() &&
+               selectedAction != null &&
+               selectedRow != null &&
+               latestRecord != null &&
+               selectedRow?.ncStatus !== 'CLS' &&
+               latestRecord?.afterResp === this.userData.loginId &&
+               latestRecord?.ncAgingPk === selectedAction?.ncAgingPk;
+    });
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncActionHistoryService: NcActionHistoryService, router: Router) {
         super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         this.ncActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
-        this.ncActionHistoryData = [];
 	}
 
     ngOnInit(): void {
         super.onInit();
-        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-        this.ncData = this.domain.getNcData();
-        this.ncRec = this.ncData ? this.ncData.ncRecord : {};
+        this.stateName.set(this.tipSharedService.stateInfoService.getCurrentState());  // ✨ Signal setter
+        this.ncData = this.domain.ncData();
+        this.ncRec.set(this.ncData ? this.ncData.ncRecord : {});
 
-        if (this.ncRec) {
-            this.checkRecordLockStatus(this.ncRec.ncsn).then(data => {
+        if (this.ncRec()) {
+            this.checkRecordLockStatus(this.ncRec().ncsn).then(data => {
                 if (!this.objectIsEmpty(data)) {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -67,7 +103,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (this.notificationService) {
-                            this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
+                            this.manageSubscription("NC" + this.ncRec().ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
                         }
                     }
                 }
@@ -80,7 +116,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA_ACTION_HISTORY", () => {
             this.domain.isNcUpdating.set(false);
-            this.setSelectedRow(lodash.cloneDeep(this.latestActionHistoryRecord));
+            this.setSelectedRow(lodash.cloneDeep(this.latestActionHistoryRecord()));
         });
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -93,14 +129,14 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     }
 
     activate() {
-        this.ncData = this.domain.getNcData();
-        this.ncRec = this.ncData ? this.ncData.ncRecord : {};
+        this.ncData = this.domain.ncData();
+        this.ncRec.set(this.ncData ? this.ncData.ncRecord : {});
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
+                this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());  // ✨ Signal setter
             });
         } else {
-            this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
+            this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());  // ✨ Signal setter
         }
         this.loadData();
     }
@@ -124,14 +160,14 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.ncActionHistoryList) {
-                        this.ncActionHistoryData = lodash.cloneDeep(data.ncActionHistoryList);
+                        this.ncActionHistoryData.set(lodash.cloneDeep(data.ncActionHistoryList));
                         this.setLatestActionHistoryRecord(data.ncActionHistoryList);
                     } else {
-                        this.ncActionHistoryData = [];
+                        this.ncActionHistoryData.set([]);
                     }
                 }
             });
-            super.setHeaderInfo(this.ncRec);
+            super.setHeaderInfo(this.ncRec());
         }
     }
 
@@ -169,7 +205,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         gridConfig.onSelectionChanged = (e) => {
             if (this.domain.isNcUpdating()) {
                 let visibleRows = e.component.getVisibleRows();
-                let index = visibleRows.findIndex(row => row.data.ncAgingPk == this.selectedActionHistory.ncAgingPk);
+                let index = visibleRows.findIndex(row => row.data.ncAgingPk == this.selectedActionHistory().ncAgingPk);
                 if (index != -1) {
                     e.component.selectRowsByIndexes([index]);
                 }
@@ -191,7 +227,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         }
                     } else if (e.event.key == 'ArrowDown') {
                         index++;
-                        if (index < this.ncActionHistoryData.length) {
+                        if (index < this.ncActionHistoryData().length) {
                             e.component.selectRowsByIndexes([ index ]);
                             currentKey = e.component.getSelectedRowKeys()[0];
                             this.setSelectedRow(currentKey);
@@ -203,15 +239,15 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             }
         };
         
-        gridConfig.stateStoring = this.genericHistoryComponent.gridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.genericHistoryComponent.gridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.genericHistoryComponent().gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.genericHistoryComponent().gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
     setSelectedRow(record: NcAging): void {
-        this.selectedActionHistory = record;
-        this.setCanEditActionHistory();
-        this.genericHistoryComponent.loadHistoryData(this.selectedActionHistory);
+        this.selectedActionHistory.set(record);
+        // ✨ No need to call setCanEditActionHistory() - computed signal handles this automatically!
+        this.genericHistoryComponent().loadHistoryData(this.selectedActionHistory());
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -256,40 +292,39 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
     setLatestActionHistoryRecord(actionHistoryList: NcAging[]): void {
         actionHistoryList.sort((a, b) => (a.ncAgingPk > b.ncAgingPk) ? -1 : 1);
-        this.latestActionHistoryRecord = actionHistoryList.length > 0 ? lodash.cloneDeep(actionHistoryList[0]) : null;
+        this.latestActionHistoryRecord.set(actionHistoryList.length > 0 ? lodash.cloneDeep(actionHistoryList[0]) : null);
     }
 
     commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        if (this.selectedActionHistory) {
-            this.selectedActionHistory.attachmentGrp = attachmentGrp;
+        if (this.selectedActionHistory()) {
+            this.selectedActionHistory.update(history => {
+                history.attachmentGrp = attachmentGrp;
+                return history;
+            });
             this.domain.isNcUpdating.set(true);
         }
     }
 
-    setCanEditActionHistory(): void {
-        this.canEditActionHistory = (this.domain.userHasEditAccess()
-            && this.selectedActionHistory
-            && this.domain.selectedListRow()
-            && this.latestActionHistoryRecord
-            && this.domain.selectedListRow().ncStatus != 'CLS'
-            && this.latestActionHistoryRecord.afterResp == this.userData.loginId
-            && this.latestActionHistoryRecord.ncAgingPk == this.selectedActionHistory.ncAgingPk);
-    }
+    // ✨ REMOVED: setCanEditActionHistory() - replaced by computed signal above
+    // Computed signals automatically update when dependencies change!
 
     saveActionHistoryRecord(): void {
         let params = {
-            "ncAging":               this.selectedActionHistory,
+            "ncAging":               this.selectedActionHistory(),
             "businessUnit":          this.userData.businessUnit,
-            "actionHistoryComments": this.genericHistoryComponent.getComments(),
+            "actionHistoryComments": this.genericHistoryComponent().getComments(),
         };
         this.ncActionHistoryService.updateActionHistory(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-				this.genericHistoryComponent.updateDmWhereUsedList(this.selectedActionHistory.attachmentGrp);
+				this.genericHistoryComponent().updateDmWhereUsedList(this.selectedActionHistory().attachmentGrp);
                 this.domain.isNcUpdating.set(false);
-                this.latestActionHistoryRecord = lodash.cloneDeep(data.ncAging);
-                this.selectedActionHistory.agingMtsn = data.ncAging.agingMtsn;
+                this.latestActionHistoryRecord.set(lodash.cloneDeep(data.ncAging));
+                this.selectedActionHistory.update(history => {
+                    history.agingMtsn = data.ncAging.agingMtsn;
+                    return history;
+                });
             }
         });
     }

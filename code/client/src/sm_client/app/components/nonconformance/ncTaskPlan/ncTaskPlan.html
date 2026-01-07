@@ -186,9 +186,12 @@
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
-        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
-        <i *ngIf="canEditAssignTo(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (options.data.assignTo) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        }
+        @if (canEditAssignTo(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -196,12 +199,18 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="assignToChanged($event, options)">
         </dx-text-box>
-        <i *ngIf="canEditAssignTo(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openPersonApprovalGroupModal(options.rowIndex)">
-        </i>
+        @if (canEditAssignTo(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openPersonApprovalGroupModal(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext" ></tip-reassignee-find-form>
-<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" [lang]="lang()" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+@if (reassignFindForm.isComponentLoaded()) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext"></tip-reassignee-find-form>
+}
+@if (taskPlanCommonComponent.isComponentLoaded()) {
+    <tip-task-plan-common [lang]="lang()" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>
+}
