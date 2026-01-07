@@ -3,6 +3,7 @@ import lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AutoGrowableTextBoxComponent } from '../auto-growable-text-box/auto-growable-text-box.component';
 
 @Component({
   selector: 'tip-qa-ui-label',
@@ -11,7 +12,8 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        AutoGrowableTextBoxComponent
     ]
 })
 
@@ -20,7 +22,7 @@ import { FormsModule } from '@angular/forms';
 export class TipQaUiLabelComponent{
     element = input.required<TipQaUiElement>();
     parentSelector = input<string>();
-    lang = input<Map<string, string>>();
+    lang = input<any>(); // Accept both Map and plain object
     siblingSelectorToNegate = input<string>();
     extraSpace = input<number>();
     alternateLabelId = input<string>();
@@ -36,6 +38,19 @@ export class TipQaUiLabelComponent{
 
         const newLabelId = alternateLabelIdVal? alternateLabelIdVal: elementVal.displayLabelID;
         return newLabelId || '';
+    });
+
+    // Computed signal for label text
+    labelText = computed(() => {
+        const langVal = this.lang();
+        const labelId = this.displayLabelId();
+        const el = this.element();
+
+        // Return translation if exists, otherwise label, otherwise labelId
+        if (langVal && langVal[labelId]) {
+            return langVal[labelId];
+        }
+        return el.label || labelId;
     });
 
 
@@ -68,7 +83,7 @@ export class TipQaUiLabelComponent{
         const el = this.element();
         const displayId = this.displayLabelId();
 
-        if (el?.localizationService) {
+        if (el?.localizationService?.modifiedLang) {
             let text = el.localizationService.modifiedLang[displayId];
             if (text) {
                 text = text.trim();
@@ -82,7 +97,7 @@ export class TipQaUiLabelComponent{
         const el = this.element();
         const displayId = this.displayLabelId();
 
-        if (el?.localizationService) {
+        if (el?.localizationService?.modifiedLang) {
             el.localizationService.modifiedLang[displayId] = newLabel;
             el.localizationService.modifyingLabel(displayId);
         }

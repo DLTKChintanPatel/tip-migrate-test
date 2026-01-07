@@ -1,6 +1,7 @@
 import lodash from "lodash";
 import $log from 'hlog';
 import { Router } from '@angular/router';
+import { Signal, signal, WritableSignal } from '@angular/core';
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
@@ -194,28 +195,28 @@ export class NonconformanceCommonController extends BaseComponentController {
     currentWorkflow: WorkFlowDataType;
 	customElementData: any;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    customElementMemoUpdating: boolean;
-    saveCustomDataFromOtherModule: boolean;
-    customDataDivArray: TipQaUiElementId[];
+    customElementMemoUpdating = signal<boolean>(false);
+    saveCustomDataFromOtherModule = signal<boolean>(false);
+    customDataDivArray = signal<TipQaUiElementId[]>([]);
     ncType: NcTypeExtDTO;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
+    hasCustomElement = signal<boolean>(false);
+    isCustomElementUpdated = signal<boolean>(false);
     NCDrawerView: TipQaUiElement[] = [];
     popupView: TipQaUiElement[] = [];
-	isFromNcUIConfig: boolean;
+	isFromNcUIConfig = signal<boolean>(false);
     refToMemoText: string;
-    customElementDataByLetter: Map<string, any>;
+    customElementDataByLetter = signal<Map<string, any>>(new Map());
     validData: boolean;
     focusId: string
     originalNCDrawerView: TipQaUiElement[] = [];
 	ncTypeSetupDomain: NcTypeSetupDomain;
-    hasDestroyedSerial: boolean;
+    hasDestroyedSerial = signal<boolean>(false);
     ncData: ExtendedNonconformanceDTO;
     ncDataCopy: ExtendedNonconformanceDTO;
     ncPwAdmin: NcPwadmin;
     sortableOptionsNCDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
+    receiving = signal<boolean>(false);
+    updating = signal<boolean>(false);
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -225,17 +226,17 @@ export class NonconformanceCommonController extends BaseComponentController {
         parentType?: any;
     } = {}
 	internalUser: boolean;
-	ncWorkflowUpdated: boolean = false;
+	ncWorkflowUpdated = signal<boolean>(false);
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     fiveWhyPopUpTitle: string;
     moduleName: string;
-    dmWhereUsedDataChanged: boolean;
+    dmWhereUsedDataChanged = signal<boolean>(false);
     recordLockIsProcessing: boolean = false;
-    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomMemoForm: Signal<TipZoomMemoFormComponent>;
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
-    combinedArrayOfAllSection: TipQaUiElement[][];
+    combinedArrayOfAllSection = signal<TipQaUiElement[][]>([]);
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, router: Router) {
 
@@ -249,16 +250,16 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
-        this.domain.setAllAttachmentBarComponents([]);
+        this.domain.allAttachmentBarComponents.set([]);
         this.domain.updateTcModalRecord = {};
-        this.domain.setIsNcUpdating(false);
-        this.domain.setIsCustomDataLoading(false);
-        this.dmWhereUsedDataChanged = false;
-        this.domain.setUserHasEditAccess(this.getUserHasEditAccess());
-        this.domain.setUserHasViewAccessNcType(this.getUserHasViewAccess());
-        this.domain.setRelatedNcTypeAllowsEdit(this.getNcTypeAllowEdit());
+        this.domain.isNcUpdating.set(false);
+        this.domain.isCustomDataLoading.set(false);
+        this.dmWhereUsedDataChanged.set(false);
+        this.domain.userHasEditAccess.set(this.getUserHasEditAccess());
+        this.domain.userHasViewAccessNcType.set(this.getUserHasViewAccess());
+        this.domain.relatedNcTypeAllowsEdit.set(this.getNcTypeAllowEdit());
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
-        this.domain.setIsDoneButtonClicked(false);
+        this.domain.isDoneButtonClicked.set(false);
     }
 
     getPwAdmin(): Promise<boolean> {
@@ -318,9 +319,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     dataModified(): void {
-        let ncRecord = this.domain.getNcRecord();
+        let ncRecord = this.domain.ncRecord();
         if ( ncRecord.ncsn) {
-            this.domain.setIsNcUpdating(true);
+            this.domain.isNcUpdating.set(true);
             this.lockNcRecord(ncRecord.ncsn);
         }
     }
@@ -394,7 +395,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     updateLockStatus(lockSn: number, lockByOther: boolean) {
         this.domain.lockedNcsn = lockSn;
-        this.domain.setLockedByOther(lockByOther);
+        this.domain.lockedByOther.set(lockByOther);
     }
 
     navigateToIdentification(params, reload?: boolean) {
@@ -559,8 +560,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(ncsn: number): Promise<RecordLockStatusDTO> {
-        let previouslock = lodash.cloneDeep(this.domain.getLockedByOther());
-        this.domain.setLockedByOther(false);
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
+        this.domain.lockedByOther.set(false);
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -607,7 +608,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.lang(), data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.setLockedByOther(true);
+            this.domain.lockedByOther.set(true);
             this.domain.lockedNcsn = 0;
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
@@ -629,20 +630,20 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     resetEditFlags() {
-        this.domain.setIsNcUpdating(false);
-        this.domain.setIsNcCreating(false);
-        this.domain.setIsNcCreateInit(false);
-        this.dmWhereUsedDataChanged = false;
+        this.domain.isNcUpdating.set(false);
+        this.domain.isNcCreating.set(false);
+        this.domain.isNcCreateInit.set(false);
+        this.dmWhereUsedDataChanged.set(false);
     }
 
     ncDataWasSaved() {
-		if (this.domain.getIsNcCreating()) {
+		if (this.domain.isNcCreating()) {
 			this.domain.isGridUninitializedAfterRecordCreation = true;
 		}
-        this.domain.setIsNcCreating(false);
-        this.domain.setIsNcCreateInit(false);
-        this.domain.setIsNcUpdating(false);
-        this.domain.setNcTypeModified(false);
+        this.domain.isNcCreating.set(false);
+        this.domain.isNcCreateInit.set(false);
+        this.domain.isNcUpdating.set(false);
+        this.domain.ncTypeModified.set(false);
         let ncData = this.domain.getNcData();
         if (ncData && ncData.ncRecord && ncData.ncRecord.ncsn) {
             this.unlockNc(ncData.ncRecord.ncsn);
@@ -651,7 +652,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 ncData.ncRecord.ncsn, ncData.ncRecord.ncPn);
             }
         }
-        this.dmWhereUsedDataChanged = false;
+        this.dmWhereUsedDataChanged.set(false);
         if ( this.siState != '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;
@@ -830,7 +831,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
 
-        if (ncsn && this.domain.getIsCustomDataLoading() != true) {
+        if (ncsn && this.domain.isCustomDataLoading() != true) {
             let params: NcCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
@@ -920,7 +921,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     validateNcWorkFlowHoldStatus(ncRecord: Nonconform, serialMasterList: TraceableElementDTO[]): Promise<void> {
         if (!serialMasterList || serialMasterList.length == 0
-            || this.domain.getNcType().enableNcHold == "F" || !this.domain.getIsNcCreating()) {
+            || this.domain.getNcType().enableNcHold == "F" || !this.domain.isNcCreating()) {
             return Promise.resolve();
         } else {
             let serialList = [];
@@ -951,7 +952,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            this.domain.setCurrentNcRecordIndex(this.domain.getListGridCurrentPageResults().length - 1);
+            this.domain.currentNcRecordIndex.set(this.domain.getListGridCurrentPageResults().length - 1);
             this.domain.setSelectedListRow(row);
         }
     }
@@ -973,20 +974,19 @@ export class NonconformanceCommonController extends BaseComponentController {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.customDataDivArray = [];
+                    this.customDataDivArray.set([]);
                     if (!listNullOrEmpty(data.elements)) {
-                        this.hasCustomElement = true;
-                        this.isCustomElementUpdated = false;
+                        this.hasCustomElement.set(true);
+                        this.isCustomElementUpdated.set(false);
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             if (newElement.carryForwardData) {
-                                this.popupView = this.popupView ? this.popupView : [];
-                                this.popupView.push(newElement);
+                                this.popupView = [...this.popupView, newElement];
                             } else {
-                                this.NCDrawerView.push(newElement);
+                                this.NCDrawerView = [...this.NCDrawerView, newElement];
                             }
-                            this.customDataDivArray.push(newElement.id);
+                            this.customDataDivArray.update(arr => [...arr, newElement.id]);
                         }
                     }
                 }
@@ -1009,7 +1009,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             elementToView.orignalCanFlowOver = element.canFlowOver === "T" ? true : false;
         }
 
-        if (this.isFromNcUIConfig) {
+        if (this.isFromNcUIConfig()) {
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
@@ -1075,7 +1075,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     openZoomMemoFormForDataSegment: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm()?.openZoomMemoForm(element);
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
@@ -1093,7 +1093,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     disableIconsForViewOnlyUsers(allElements: TipQaUiElement[][]) {
-        if (this.isFromNcUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+        if (this.isFromNcUIConfig() && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             allElements.forEach(elements => {
                 uiLayoutUtils.disableValidationIcons(elements);
             });
@@ -1129,7 +1129,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             };
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
-            this.domain.setIsCustomDataLoading(true);
+            this.domain.isCustomDataLoading.set(true);
             return firstValueFrom(this.nonconformanceService.getSavedCustomElementDataForNc(params)).then(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1138,7 +1138,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
-                this.domain.setIsCustomDataLoading(false);
+                this.domain.isCustomDataLoading.set(false);
             });
         } else {
             if (this.ncRecord && !listNullOrEmpty(elementIdList)) {
@@ -1214,18 +1214,18 @@ export class NonconformanceCommonController extends BaseComponentController {
                                     if (validationOnly) {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
-                                        this.customElementMemoUpdating = true;
+                                        this.customElementMemoUpdating.set(true);
                                         if (isfromOtherModule) {
                                             this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 customElementData[dataFromDb[i].elementId] = data.text;
-                                                this.customElementMemoUpdating = false;
+                                                this.customElementMemoUpdating.set(false);
                                             });
                                         } else {
                                             this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
-                                                this.customElementMemoUpdating = false;
+                                                this.customElementMemoUpdating.set(false);
                                             });
                                         }
                                         value.textMtsn = dataFromDb[i].textMtsn;
@@ -1334,7 +1334,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             }
         }
-        this.customElementDataByLetter = new Map();
+        this.customElementDataByLetter.set(new Map());
         for ( let i = 0; i < ncLines.length;i++ ) {
             let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push(promise);
@@ -1372,7 +1372,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                     if (data.customElementsData) {
                         let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
                         let key = ncLetter + (ncLine ? ncLine : '');
-                        this.customElementDataByLetter.set(key, lodash.cloneDeep(customElementData));    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
+                        this.customElementDataByLetter.update(map => {
+                            map.set(key, lodash.cloneDeep(customElementData));
+                            return map;
+                        });    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
                     }
                 }
             });
@@ -1381,7 +1384,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     isCustomElementValid(element: TipQaUiElement): void {
         let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
-        let customElementData = this.customElementDataByLetter.get(key);
+        let customElementData = this.customElementDataByLetter().get(key);
         if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
@@ -1431,7 +1434,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.isCustomElementUpdated = false;
+                    this.isCustomElementUpdated.set(false);
                 }
             });
         }
@@ -1443,7 +1446,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             let NCDrawerViewDiff = tmpNCDrawerView.filter(x => !this.NCDrawerView.includes(x));
             NCDrawerViewDiff.forEach(diffRecord => {
                 if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
-                    this.isCustomElementUpdated = true;
+                    this.isCustomElementUpdated.set(true);
                 }
             });
         }
@@ -1456,16 +1459,16 @@ export class NonconformanceCommonController extends BaseComponentController {
                 if (value.isCustomElement) {
                     if (value.isRequired != value.forceRequired) {
                         value.isRequired = value.forceRequired;
-                        this.isCustomElementUpdated = true;
+                        this.isCustomElementUpdated.set(true);
                     }
                     if ( this.name == "ncIdentification") {
                         if (value.orignalIsLocked != value.isLocked) {
                             value.orignalIsLocked = value.isLocked;
-                            this.isCustomElementUpdated = true;
+                            this.isCustomElementUpdated.set(true);
                         }
                         if (value.orignalCanFlowOver != value.canFlowOver) {
                             value.orignalCanFlowOver = value.canFlowOver;
-                            this.isCustomElementUpdated = true;
+                            this.isCustomElementUpdated.set(true);
                         }
                     }
                 }
@@ -1494,10 +1497,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
-                    this.NCDrawerView.push(newElementToAdd);
+                    this.NCDrawerView = [...this.NCDrawerView, newElementToAdd];
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
-                    this.hasCustomElement = true;
-                    this.isCustomElementUpdated = true;
+                    this.hasCustomElement.set(true);
+                    this.isCustomElementUpdated.set(true);
                     this.ncTypeSetupDomain.saveDataDisable = false;
                 }
             }
@@ -1528,7 +1531,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     getSortableOptionsProperties(view: TipQaUiElement[], updateTypeFunc: Function): TipUiSortableOptions {
         return {
             "receive":     () => {
-                this.receiving = true;
+                this.receiving.set(true);
             },
             "update": () => {
                 if (this.receiving) {
@@ -1537,15 +1540,15 @@ export class NonconformanceCommonController extends BaseComponentController {
                             i.validationType = 'O';
                         }
                     });
-                    this.receiving = false;
+                    this.receiving.set(false);
                 }
-                this.updating = true;
+                this.updating.set(true);
             },
             "stop": () => {
                 if (this.updating) {
                     updateTypeFunc();
                 }
-                this.updating = false;
+                this.updating.set(false);
             }
         };
     }
@@ -1643,12 +1646,12 @@ export class NonconformanceCommonController extends BaseComponentController {
     async setFieldsForPopulatingUpdateTcModal(upperLevels: SnUpperLevel[], serialList: string[], subAssyPartNumber: string, subAssySerialNumber: string): Promise<void> {
         let isSuccess = await this.getSnPwAdmin();
         if (isSuccess) {
-            this.domain.setUpperLevelsForTcUpdate(upperLevels);
-            this.domain.setAssignedSerialListForTcUpdate(serialList);
+            this.domain.upperLevelsForTcUpdate.set(upperLevels);
+            this.domain.assignedSerialListForTcUpdate.set(serialList);
             this.domain.subAssyPartNumberForTcUpdate = subAssyPartNumber;
             this.domain.subAssySerialNumberForTcUpdate = subAssySerialNumber;
             this.domain.currentIndexOfSerialForTcUpdate = 0;
-            this.domain.setUpdateTcModalOpened(false);
+            this.domain.updateTcModalOpened.set(false);
             this.setSubAssyPartAndSerialInMessage();
             this.populateUpdateTcModal();
         }
@@ -1684,17 +1687,17 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     populateUpdateTcModal(): void {
-        if (this.domain.currentIndexOfSerialForTcUpdate == this.domain.getAssignedSerialListForTcUpdate().length) {
+        if (this.domain.currentIndexOfSerialForTcUpdate == this.domain.assignedSerialListForTcUpdate().length) {
             hideModal('#updateTraceableConfigModal');
             this.domain.updateConfigFromModalPromise();
         } else {
-            let assignSerialNumber = this.domain.getAssignedSerialListForTcUpdate()[this.domain.currentIndexOfSerialForTcUpdate];
-            this.domain.currentUpperLevelForTcUpdate = this.domain.getUpperLevelsForTcUpdate().find(item => item.ulSerialNumber == assignSerialNumber);
+            let assignSerialNumber = this.domain.assignedSerialListForTcUpdate()[this.domain.currentIndexOfSerialForTcUpdate];
+            this.domain.currentUpperLevelForTcUpdate = this.domain.upperLevelsForTcUpdate().find(item => item.ulSerialNumber == assignSerialNumber);
             if (this.domain.currentUpperLevelForTcUpdate) {
                 this.refreshUpdateTraceableConfigurationModal();
-                if (!this.domain.getUpdateTcModalOpened()) {
+                if (!this.domain.updateTcModalOpened()) {
                     this.openUpdateTcModal();
-                    this.domain.setUpdateTcModalOpened(true);
+                    this.domain.updateTcModalOpened.set(true);
                 }
             } else {
                 this.domain.currentIndexOfSerialForTcUpdate++;
@@ -1859,10 +1862,10 @@ export class NonconformanceCommonController extends BaseComponentController {
 
             ncRecordParams.loginId = this.userData.loginId;
             ncRecordParams.businessUnit = this.userData.businessUnit;
-            ncRecordParams.isNcCreating = this.domain.getIsNcCreating();
-            ncRecordParams.isNcUpdating = this.domain.getIsNcUpdating();
-            ncRecordParams.isNcHoldOrRelUpdating = this.domain.getIsNcHoldOrRelUpdating();
-            ncRecordParams.isNcTypeModified = this.domain.getNcTypeModified();
+            ncRecordParams.isNcCreating = this.domain.isNcCreating();
+            ncRecordParams.isNcUpdating = this.domain.isNcUpdating();
+            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating();
+            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified();
             ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
 
             //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
@@ -1876,7 +1879,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                             handleValidationErrors(message);
                         }
                     } else {
-                        this.domain.setIsNcUpdating(false);
+                        this.domain.isNcUpdating.set(false);
                         if (this.ncWorkflowUpdated) {
                             this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
                         }
@@ -1886,7 +1889,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
-        this.ncWorkflowUpdated = false;
+        this.ncWorkflowUpdated.set(false);
         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
     }
 
@@ -1904,7 +1907,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     isMoveWcaToCls(): boolean {
-        let ncType = this.domain.getNcTypeObject();
+        let ncType = this.domain.ncTypeObject();
         return ncType && ncType.moveCcaToCls == "T";
     }
 
@@ -2144,7 +2147,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 return {"name": code.codeId, "description": code.codeDesc}}),
             "symptomList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_GENERIC_POPUP_1_SYMPTOM && code.rstatus == 'A').map((code) => {
                 return {"name": code.codeId, "description": code.codeDesc}}),
-            "manufactuerList": this.domain.getManufactuerList().map(code => {
+            "manufactuerList": this.domain.manufactuerList().map(code => {
                     return {"name": code.manufacturer, "description": code.manufacturerDesc}})
         };
     }
@@ -2174,7 +2177,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     refreshSelectedRecord(): void {
 
         let self = this;
-        this.domain.setIsRecordRefreshing(true);
+        this.domain.isRecordRefreshing.set(true);
         let ncData = this.domain.getNcData();
 
         let request: NonconformanceGetRequestDTO = {
@@ -2252,7 +2255,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.setExternalCreateFlag(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord
+        this.domain.externalCreateFlag.set(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N'
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C');
     }
@@ -2393,12 +2396,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             this.ncType = ncType;
             this.domain.setNcType(this.ncType);
-            this.domain.setNcTypeObject(this.ncType);
-            this.domain.setIsNcCreateInit(true);
+            this.domain.ncTypeObject.set(this.ncType);
+            this.domain.isNcCreateInit.set(true);
             this.saveParentNcInfo();
             this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
-            this.domain.setChildNcNotSaved(true);
-            this.domain.setIsNcCreateInit(true);
+            this.domain.childNcNotSaved.set(true);
+            this.domain.isNcCreateInit.set(true);
             this.navigateToIdentification(null, true);
         });
     }
@@ -2446,18 +2449,18 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     updateUiElementDataSource(): void {
-        uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
+        uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection(), this);
     }
 
     setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
-        this.domain.setReadOnlyForSupplierRestrictedUser(false);
+        this.domain.readOnlyForSupplierRestrictedUser.set(false);
         return new Promise((resolve, reject) => {
             let ncData = this.domain.getNcData();
             if (ncData.ncRecord && this.userData.restrictSupplier) {
                 this.isValidUserForSupplierSite(ncData.ncRecord.ncSupplier, ncData.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
                     ncData.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
                     if (!isValid) {
-                        this.domain.setReadOnlyForSupplierRestrictedUser(true);
+                        this.domain.readOnlyForSupplierRestrictedUser.set(true);
                     }
                     resolve();
                 });

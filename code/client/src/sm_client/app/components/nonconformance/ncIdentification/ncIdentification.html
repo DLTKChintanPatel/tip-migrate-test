@@ -8,11 +8,15 @@
                 <button id='ncIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly || disTraceability || !domain.relatedNcTypeAllowsEdit()"
                     (click)="tracebilityModal()">{{lang().ADDREMOVE_TRACEABILITY}}</button> 
                 <button id='ncIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" 
-                    [disabled]="isStatusViewOnly || isFromNcUIConfig || ncRecord?.ncRev != 'A' || !canEditThisStatus || assocWoCount > 1 || associatedReceiversGridData.length > 1 " 
+                    [disabled]="isStatusViewOnly || isFromNcUIConfig() || ncRecord?.ncRev != 'A' || !canEditThisStatus || assocWoCount > 1 || associatedReceiversGridData.length > 1 " 
                     (click)="openNcTypeChangeModal()">{{lang().CHANGE_TYPE}}</button>
-                <button id='ncIdentificationButton4' class="btn btn-sm btn-primary" (click)="releaseHoldNc()"  *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold )">{{lang().RELEASE_HOLD}}</button>
-                <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()" *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)"
-                    [disabled]="!domain.userHasEditAccess() || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit() || !ncRecord?.ncsn > 0">{{lang().HOLD_NC}}</button>
+                @if ((ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold )) {
+                    <button id='ncIdentificationButton4' class="btn btn-sm btn-primary" (click)="releaseHoldNc()">{{lang().RELEASE_HOLD}}</button>
+                }
+                @if ((ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)) {
+                    <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()"
+                        [disabled]="!domain.userHasEditAccess() || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit() || !ncRecord?.ncsn > 0">{{lang().HOLD_NC}}</button>
+                }
                 <label attr.title="{{lang().ON_HOLD}}">{{lang().ON_HOLD}}</label>
                 <input id='ncIdentification1' type="checkbox" class="sqm-checkbox" [(ngModel)]="ncIsOnHold" [disabled]="true"
                     (focus)="helpModalListener(lang().ON_HOLD, 'On_Hold_chkbx', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:0')" />
@@ -23,7 +27,7 @@
             </div>
             <div class="col-sm-4">
                 <div class="pull-right">
-                    <button id='ncIdentificationButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly"
+                    <button id='ncIdentificationButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig() || !userData?.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly"
                         (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                     <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button"
                         [hidden]="!(ncPwAdmin?.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
@@ -38,82 +42,94 @@
                 </div>
             </div>
         </div>
-        <tip-admin-ui-drawer 
-            connectWith="#NCIdentificationParentId .tipitem"
-            [elementsArray]="NCDrawerView"
-            [isVisible]="true"
-            [lang]="lang()"
-            *ngIf="isFromNcUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsNCDrawer">
-        </tip-admin-ui-drawer>
+        @if (isFromNcUIConfig() && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#NCIdentificationParentId .tipitem"
+                [elementsArray]="NCDrawerView"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsNCDrawer">
+            </tip-admin-ui-drawer>
+        }
         <div>
-            <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="criticalView"
-                [options]="sortableOptionsCriticalView"
-                *ngIf="isFromNcUIConfig || (criticalView && criticalView.length > 0)">
-                <div *ngFor="let element of criticalView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="quantityView"
-                [options]="sortableOptionsQuantityView"
-                *ngIf="isFromNcUIConfig || (quantityView && quantityView.length > 0)">
-                <div *ngFor="let element of quantityView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="partView"
-                [options]="sortableOptionsPartView"
-                *ngIf="isFromNcUIConfig || (partView && partView.length > 0)">
-                <div *ngFor="let element of partView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCIdentificationParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="popupView"
-                [options]="sortableOptionsPopupView"
-                *ngIf="(popupView && popupView.length > 0)">
-                <div *ngFor="let element of popupView"
-                    class="tip-ui-sortable-item  {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+            @if (isFromNcUIConfig() || (criticalView && criticalView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCIdentificationParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="criticalView"
+                    [options]="sortableOptionsCriticalView">
+                    @for (element of criticalView; track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (quantityView && quantityView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCIdentificationParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="quantityView"
+                    [options]="sortableOptionsQuantityView">
+                    @for (element of quantityView; track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (partView && partView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCIdentificationParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="partView"
+                    [options]="sortableOptionsPartView">
+                    @for (element of partView; track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (standardView && standardView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCIdentificationParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="standardView"
+                    [options]="sortableOptionsStandardView">
+                    @for (element of standardView; track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (popupView && popupView.length > 0) {
+                <tip-ui-sortable
+                    connectWith="#NCIdentificationParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="popupView"
+                    [options]="sortableOptionsPopupView">
+                    @for (element of popupView; track element.id) {
+                        <div class="tip-ui-sortable-item  {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
         </div>
-        <div class="margin-betn-divs" *ngIf="isFromNcUIConfig && userData.isWebAdmin">
+        @if (isFromNcUIConfig() && userData.isWebAdmin) {
+            <div class="margin-betn-divs">
             <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
             <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
             <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
@@ -122,6 +138,7 @@
             &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
             &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
         </div>
+        }
     </div>
 </div>
 
@@ -336,10 +353,14 @@
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button id='ncIdentificationButton17' class="btn" title="New" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceAdd()" *ngIf="domain.userHasEditAccess() && !isTraceBySerial"><i
-                                class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='ncIdentificationButton18' class="btn" title="Delete" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceDelete()" *ngIf="domain.userHasEditAccess() && !isTraceBySerial"><i
-                                class="glyphicon glyphicon-minus noMargin"></i></button>
+                        @if (domain.userHasEditAccess() && !isTraceBySerial) {
+                            <button id='ncIdentificationButton17' class="btn" title="New" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceAdd()"><i
+                                    class="glyphicon glyphicon-plus noMargin"></i></button>
+                        }
+                        @if (domain.userHasEditAccess() && !isTraceBySerial) {
+                            <button id='ncIdentificationButton18' class="btn" title="Delete" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceDelete()"><i
+                                    class="glyphicon glyphicon-minus noMargin"></i></button>
+                        }
                     </div>
                 </div>
                 <div class="row">
@@ -384,7 +405,9 @@
                                 <input type="text" id="partNumberInput" list="partNumberMRUList"  class="form-control input-width" [(ngModel)]="ncPn" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:18')" >
                                 <datalist id="partNumberMRUList">
-                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    @for (partNumberMRUData of partNumberMRUValues; track $index) {
+                                        <option value="{{partNumberMRUData}}"></option>
+                                    }
                                 </datalist>
                             </div>
                         </div>
@@ -642,7 +665,9 @@
                     <div class="col-sm-5">
                         <label>{{lang().UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple  [(ngModel)]="unassignedSerials">
-                            <option *ngFor="let options of traceGridData" value="{{options.serialnum}}" [disabled]="options.isScrapped" ngClass="{'red-bg' : options.isScrapped}">{{options.serialnum}}</option>
+                            @for (options of traceGridData; track options.serialnum) {
+                                <option value="{{options.serialnum}}" [disabled]="options.isScrapped" ngClass="{'red-bg' : options.isScrapped}">{{options.serialnum}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -667,7 +692,9 @@
                         <label>{{lang().ASSIGNED}}</label>
                         <select style="width:100%" id="assignedSerial" size="15" multiple  [(ngModel)]="selectedSerials"
                             (focus)="helpModalListener(lang().ASSIGNED, 'ASSIGNED_SERIAL_NUMBER', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:27')">
-                            <option *ngFor="let options of assignGridData" value="{{options.serialnum}}">{{options.serialnum}}</option>
+                            @for (options of assignGridData; track options.serialnum) {
+                                <option value="{{options.serialnum}}">{{options.serialnum}}</option>
+                            }
                         </select>
 
                     </div>
@@ -680,9 +707,11 @@
                             (focus)="helpModalListener(lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL, 'RED_DENOTES_SCRAP_DESTROYED_SERIAL', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:28')"/>
                     </div>
                 </div>
-                <div class="red-color" *ngIf="hasDestroyedSerial">
-                    <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
-                </div>
+                @if (hasDestroyedSerial) {
+                    <div class="red-color">
+                        <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                    </div>
+                }
             </div>
             <div class="modal-footer">
                 <button id='ncIdentificationButton40' type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>
@@ -799,8 +828,12 @@
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-sm-9" style="text-align:right; margin-top:10px;">
-                        <label *ngIf="!isAssocWoDeleting">{{lang().WO_NC_QTY_TO_ADD}}</label>
-                        <label *ngIf="isAssocWoDeleting">{{lang().WO_NC_QTY_TO_REMOVE}}</label>
+                        @if (!isAssocWoDeleting) {
+                            <label>{{lang().WO_NC_QTY_TO_ADD}}</label>
+                        }
+                        @if (isAssocWoDeleting) {
+                            <label>{{lang().WO_NC_QTY_TO_REMOVE}}</label>
+                        }
                     </div>
                     <div class="col-sm-3">
                         <input id='ncIdentification23' type="number" validate-number class="form-control" [(ngModel)]="ncQtyToAddOrRemove" min="1" max="{{woQtyMax}}" />
@@ -875,36 +908,85 @@
     </div>
 </ng-template>
 
-<tip-alternate-part-find-form [lang]="lang()" *ngIf="alternateFindForm.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
-<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-factory-find-form [lang]="lang()" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-location-find-form [lang]="lang()" *ngIf="locationFindForm.componentLoaded" moduleType="NC" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-operation-find-form [lang]="lang()" *ngIf="operationFindForm.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-part-number-find-form #partNumberFindFormIdent [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-product-group-find-form [lang]="lang()" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form [lang]="lang()" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-program-find-form [lang]="lang()" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
-<tip-process-find-form [lang]="lang()" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
-<tip-project-find-form [lang]="lang()" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-receiver-find-form [lang]="lang()" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-work-order-find-form
-    [lang]="lang()"
-    *ngIf="workOrderFindForm.componentLoaded"
-    (onOkClicked)="selectWorkOrderFind($event)"
-></tip-work-order-find-form>
-<tip-manufacturer-find-form [lang]="lang()" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-commodity-find-form [lang]="lang()" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
-<tip-model-number-find-form [lang]="lang()" *ngIf="modelNumberFindForm.componentLoaded" (onOkClicked)="modelNumberFindFormGridClickOK($event)"></tip-model-number-find-form>
-<tip-bin-location-find-form [lang]="lang()" *ngIf="binLocationFindForm.componentLoaded" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>
+@if (alternateFindForm.isComponentLoaded()) {
+    <tip-alternate-part-find-form [lang]="lang()" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+}
+@if (contractFindForm.isComponentLoaded()) {
+    <tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+}
+@if (customerFindForm.isComponentLoaded()) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (factoryFindForm.isComponentLoaded()) {
+    <tip-factory-find-form [lang]="lang()" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+}
+@if (locationFindForm.isComponentLoaded()) {
+    <tip-location-find-form [lang]="lang()" moduleType="NC" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+}
+@if (operationFindForm.isComponentLoaded()) {
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+}
+@if (partNumberFindForm.isComponentLoaded()) {
+    <tip-part-number-find-form #partNumberFindFormIdent [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (productGroupFindForm.isComponentLoaded()) {
+    <tip-product-group-find-form [lang]="lang()" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+}
+@if (productSubGroupFindForm.isComponentLoaded()) {
+    <tip-product-sub-group-find-form [lang]="lang()" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+}
+@if (programFindForm.isComponentLoaded()) {
+    <tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+}
+@if (poNumberFindForm.isComponentLoaded()) {
+    <tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+}
+@if (processFindForm.isComponentLoaded()) {
+    <tip-process-find-form [lang]="lang()" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
+}
+@if (projectFindFormComponent.isComponentLoaded()) {
+    <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}
+@if (receiverFindForm.isComponentLoaded()) {
+    <tip-receiver-find-form [lang]="lang()" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+}
+@if (supplierFindForm.isComponentLoaded()) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
+@if (workCenterFindForm.isComponentLoaded()) {
+    <tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}
+@if (workOrderFindForm.isComponentLoaded()) {
+    <tip-work-order-find-form
+        [lang]="lang()"
+        (onOkClicked)="selectWorkOrderFind($event)"
+    ></tip-work-order-find-form>
+}
+@if (manufacturerFindForm.isComponentLoaded()) {
+    <tip-manufacturer-find-form [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+}
+@if (loginIdFindForm.isComponentLoaded()) {
+    <tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (commodityFindForm.isComponentLoaded()) {
+    <tip-commodity-find-form [lang]="lang()" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
+}
+@if (modelNumberFindForm.isComponentLoaded()) {
+    <tip-model-number-find-form [lang]="lang()" (onOkClicked)="modelNumberFindFormGridClickOK($event)"></tip-model-number-find-form>
+}
+@if (binLocationFindForm.isComponentLoaded()) {
+    <tip-bin-location-find-form [lang]="lang()" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>
+}
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 <tip-two-pane-form [lang]="lang()" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-procedure-code-find-form 
-    [lang]="lang()" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)">
-</tip-procedure-code-find-form>
+@if (dataSegmentFindForm.isComponentLoaded()) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (assetNumberFindForm.isComponentLoaded()) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (procedureCodeFindForm.isComponentLoaded()) {
+    <tip-procedure-code-find-form
+        [lang]="lang()" (onOkClicked)="procedureCodeFindFormGridClickOK($event)">
+    </tip-procedure-code-find-form>
+}

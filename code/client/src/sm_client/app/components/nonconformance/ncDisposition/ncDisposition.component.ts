@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectorRef} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -59,7 +59,7 @@ import { NclineD } from "src/sm_client/app/common/dataservice/domain/nclineD.mod
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { SimpleCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/simpleCodeRequestDTO.model";
 import { NcDispositionManagerSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/ncDispositionManagerSaveRequestDTO.model";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
@@ -107,10 +107,11 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
     selector: 'nc-disposition',
     templateUrl: './ncDisposition.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         ReassigneeFindFormComponent,
         TipUiSortableComponent,
@@ -124,30 +125,30 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
     ]
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
-	@ViewChild('dispositionManagerGrid') dispositionManagerGrid: GridComponent;
-	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
-	@ViewChild('traceGrid') traceGrid: GridComponent;
-	@ViewChild('assignGrid') assignGrid: GridComponent;
-	@ViewChild('standardDispoGrid') standardDispoGrid: GridComponent;
-	@ViewChild('dispositionManagerAuditGrid') dispositionManagerAuditGrid: GridComponent;
-	@ViewChild('llBomListGrid') llBomListGrid: GridComponent;
-	@ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
-	@ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
-	@ViewChild('ncTraceableHistoryGrid') ncTraceableHistoryGrid: GridComponent;
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
+	serialAssignGrid = viewChild.required<GridComponent>('serialAssignGrid');
+	dispositionManagerGrid = viewChild.required<GridComponent>('dispositionManagerGrid');
+	loginIdGrid = viewChild.required<GridComponent>('loginIdGrid');
+	traceGrid = viewChild.required<GridComponent>('traceGrid');
+	assignGrid = viewChild.required<GridComponent>('assignGrid');
+	standardDispoGrid = viewChild.required<GridComponent>('standardDispoGrid');
+	dispositionManagerAuditGrid = viewChild.required<GridComponent>('dispositionManagerAuditGrid');
+	llBomListGrid = viewChild.required<GridComponent>('llBomListGrid');
+	taskPlanTemplateUpperGrid = viewChild.required<GridComponent>('taskPlanTemplateUpperGrid');
+	taskPlanTemplateLowerGrid = viewChild.required<GridComponent>('taskPlanTemplateLowerGrid');
+	ncTraceableHistoryGrid = viewChild.required<GridComponent>('ncTraceableHistoryGrid');
 	ncTraceableHistoryGridHelper: GridHelper;
 	llBomListGridHelper: GridHelper;
 
-    @ViewChild("ncDescriptionAttachment") ncDescriptionAttachment: TipAttachmentBarComponent;
-    @ViewChild("actionNeededAttachment") actionNeededAttachment: TipAttachmentBarComponent;
-    @ViewChild("actionTakenAttachment") actionTakenAttachment: TipAttachmentBarComponent;
-    @ViewChild("standardDispoAttachment") standardDispoAttachment: TipAttachmentBarComponent;
-    @ViewChild("addLetterNcDescriptionAttachment") addLetterNcDescriptionAttachment: TipAttachmentBarComponent;
-    @ViewChild("actionNeededAuditAttach") actionNeededAuditAttach: TipAttachmentBarComponent;
-    @ViewChild("actionTakenAuditAttachment") actionTakenAuditAttachment: TipAttachmentBarComponent;
-    @ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
-    @ViewChild("ncTaskPlanTemplateAttachment") ncTaskPlanTemplateAttachment: TipAttachmentBarComponent;
+    ncDescriptionAttachment = viewChild.required<TipAttachmentBarComponent>("ncDescriptionAttachment");
+    actionNeededAttachment = viewChild.required<TipAttachmentBarComponent>("actionNeededAttachment");
+    actionTakenAttachment = viewChild.required<TipAttachmentBarComponent>("actionTakenAttachment");
+    standardDispoAttachment = viewChild.required<TipAttachmentBarComponent>("standardDispoAttachment");
+    addLetterNcDescriptionAttachment = viewChild.required<TipAttachmentBarComponent>("addLetterNcDescriptionAttachment");
+    actionNeededAuditAttach = viewChild.required<TipAttachmentBarComponent>("actionNeededAuditAttach");
+    actionTakenAuditAttachment = viewChild.required<TipAttachmentBarComponent>("actionTakenAuditAttachment");
+    closureAttachment = viewChild.required<TipAttachmentBarComponent>("closureAttachment");
+    ncTaskPlanTemplateAttachment = viewChild.required<TipAttachmentBarComponent>("ncTaskPlanTemplateAttachment");
 	dispositionAttachSettings: TipAttachmentSettings;
 	standardDispoAttachSettings: TipAttachmentSettings;
 	investigationAttachSettings: TipAttachmentSettings;
@@ -161,30 +162,26 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
     ncDescAttachmentSettings: TipAttachmentSettings;
 
-    @ViewChild("ncDescriptionComments") ncDescriptionComments: DxHtmlEditorComponent;
-    @ViewChild("actionNeededComments") actionNeededComments: DxHtmlEditorComponent;
-    @ViewChild("actionTakenComments") actionTakenComments: DxHtmlEditorComponent;
-    @ViewChild("standardDispoComments") standardDispoComments: DxHtmlEditorComponent;
-    @ViewChild("addLetterNcDescriptionComments") addLetterNcDescriptionComments: DxHtmlEditorComponent;
-    @ViewChild("actionNeededAuditComments") actionNeededAuditComments: DxHtmlEditorComponent;
-    @ViewChild("actionTakenAuditComments") actionTakenAuditComments: DxHtmlEditorComponent;
-    @ViewChild("closureComments") closureComments: DxHtmlEditorComponent;
-    @ViewChild("ncTaskTemplateComments") ncTaskTemplateComments: DxHtmlEditorComponent;
+    ncDescriptionComments = viewChild.required<DxHtmlEditorComponent>("ncDescriptionComments");
+    actionNeededComments = viewChild.required<DxHtmlEditorComponent>("actionNeededComments");
+    actionTakenComments = viewChild.required<DxHtmlEditorComponent>("actionTakenComments");
+    standardDispoComments = viewChild.required<DxHtmlEditorComponent>("standardDispoComments");
+    addLetterNcDescriptionComments = viewChild.required<DxHtmlEditorComponent>("addLetterNcDescriptionComments");
+    actionNeededAuditComments = viewChild.required<DxHtmlEditorComponent>("actionNeededAuditComments");
+    actionTakenAuditComments = viewChild.required<DxHtmlEditorComponent>("actionTakenAuditComments");
+    closureComments = viewChild.required<DxHtmlEditorComponent>("closureComments");
+    ncTaskTemplateComments = viewChild.required<DxHtmlEditorComponent>("ncTaskTemplateComments");
 
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+    zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
     addedNewLine: boolean;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
-    }
+
+    dataSegmentFindFormRef = viewChild(DataSegmentFindFormComponent);
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-	@ViewChild("partNumberFindFormDisp") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
-    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassignFindForm.componentSetter(element);
-    }
+	partNumberFindFormRef = viewChild<PartNumberFindFormComponent>("partNumberFindFormDisp");
+
+    reassignFindFormRef = viewChild(ReassigneeFindFormComponent);
 
 
     sortableOptionsGeneralView: TipUiSortableOptions;
@@ -357,12 +354,26 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     isNcNewLineAdded: boolean; 
     processChildNcPending: boolean = false;
     
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, router: Router, private cdr: ChangeDetectorRef) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, router: Router) {
         super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService, router);
-		
+
+        // Setup effects for lazy-loaded components
+        effect(() => {
+            const comp = this.dataSegmentFindFormRef();
+            if (comp) this.dataSegmentFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.partNumberFindFormRef();
+            if (comp) this.partNumberFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.reassignFindFormRef();
+            if (comp) this.reassignFindForm.componentSetter(comp);
+        });
+
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.screenPerm = this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E';
-        this.isFromNcUIConfig = false;
+        this.isFromNcUIConfig.set(false);
         this.domain.defaultContacts.set([]);
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
@@ -385,9 +396,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 	ngOnInit(): void {
 		super.onInit();
-		// Initialize language variables - ensures lang() is available
-		// Trigger change detection to update UI elements
-		this.cdr.detectChanges();
         this.siState = this.domain.getSiStateData();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
@@ -398,7 +406,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
 
         if (this.stateName.includes('nctypesetupuiconfig')) {
-            this.isFromNcUIConfig = true;
+            this.isFromNcUIConfig.set(true);
             this.domain.clear();
             this.domain.setNcType(this.ncTypeSetupDomain.ncType);
             this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
@@ -484,8 +492,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	}
 
 	ngAfterViewInit(): void {
-		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
-		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
+		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid().getGridInstance());
+		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid().getGridInstance());
         this.setEditorConfigForTemplateSelect();
         this.setEditorConfigForStandardDisp();
         this.setEditorConfigForAddLetterNcDescription();
@@ -495,11 +503,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.setLanguageFromUiConfiguration();
         }
-        
-        if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCDispositionId", false);
+
+        if (this.isFromNcUIConfig() && this.userData.isWebAdmin) {
+            this.adminUiDrawer()?.handleAdminUIPaneOpenClose("NCDispositionId", false);
         }
-		
+
         this.setIsStatusViewOnly(false);
         this.loadData();
 
@@ -516,7 +524,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.lang.set(lang);
         }
 
-        GridHelper.updateGridColumns(this.serialAssignGrid, this.ncDispositionService.getSerialAssignGridColumns(this.lang()));
+        GridHelper.updateGridColumns(this.serialAssignGrid(), this.ncDispositionService.getSerialAssignGridColumns(this.lang()));
     }
 
     updateProcessEnabled(): void {
@@ -613,10 +621,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.updateWithNcRecord(this.ncRecord);
         }
 
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig()) {
             this.activate();
-            // Second trigger after async operations complete
-            setTimeout(() => this.cdr.detectChanges(), 0);
         }
 
         if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -709,13 +715,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     initUISortingOptions(): void {
         this.sortableOptionsNCDrawer = {
             "receive":     () => {
-                this.receiving = true;
+                this.receiving.set(true);
             },
             "stop": () => {
                 this.updateNcType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
+                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving(), this.updateNcType.bind(this));
             }
         };
 		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
@@ -724,7 +730,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.sortableOptionsChildView = this.getSortableOptionsProperties(this.childView, this.updateNcType.bind(this));
         this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
 
-        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig() || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -910,7 +916,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     generateLetterList(): void {
-        if (!this.isFromNcUIConfig && this.ncRecord) {
+        if (!this.isFromNcUIConfig() && this.ncRecord) {
             this.letterList = sortByLetter(this.ncData.nclines, item => item.ncLetter).map(item => item.ncLetter);
         }
     }
@@ -1027,9 +1033,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "stylingMode":             "filled"
             }
         ];
-        this.popupView = [
-
-        ];
+        this.popupView = [];
         this.generalView = [
             {
                 "id":             "letterAndLine",
@@ -1341,7 +1345,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
     ];
 
-        if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
+        if (this.isFromNcUIConfig() && this.ncTypeSetupDomain) {
             [ ...this.generalView,
                 ...this.subAssyView,
                 ...this.standardView,
@@ -1363,7 +1367,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen(): void {
-        if (!this.isFromNcUIConfig) {
+        if (!this.isFromNcUIConfig()) {
             if (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') {
                 this.loadSerialAssignGridWithData();
             }
@@ -1499,10 +1503,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.childView = this.childView.filter((el) => {
                     return el.id != element;
                 });
-                this.popupView = this.popupView.filter((el) => {
-                    return el.id != element;
-                });
-                this.NCDrawerView.push(elmentToMove);
+                this.popupView = this.popupView.filter((el) => el.id != element);
+                this.NCDrawerView = [...this.NCDrawerView, elmentToMove];
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1527,7 +1529,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
 
             let validate = "O";
-            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig ? "O" : "D");
+            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig() ? "O" : "D");
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') || (this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1")? "T" : "F", validate, "F");
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
@@ -1572,14 +1574,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.activateTypeCodeSetup(this.combinedArrayOfAllSection);
+        this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+        uiLayoutUtils.activateTypeCodeSetup(this.combinedArrayOfAllSection());
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection, this.updateNcType.bind(this));
+        this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection(), this.updateNcType.bind(this));
     }
 
     openTaskPlanning(): void {
@@ -1624,7 +1626,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             });
         } else {
             if (this.domain.isNcUpdating() || this.originalActionNeededMemo !== this.actionNeededMemo || this.originalActionTakenMemo !== this.actionTakenMemo) {
-                this.saveDispositionManager(this.dispositionManagerAuditGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
+                this.saveDispositionManager(this.dispositionManagerAuditGrid().getGridInstance().getSelectedRowsData()[0]).then(data => {
                     this.processToNextNcStatus();
                 });
             } else {
@@ -1978,7 +1980,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if(data.viewLetterList) {
                     const ncData = this.domain.ncData();
                     ncData.viewLetterList = data.viewLetterList;
-                    this.domain.ncData.set(ncData);
+                    this.domain.setNcData(ncData);
                 }
 
                 this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
@@ -2230,7 +2232,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
+        setHtmlConfigToComponent(this.ncTaskTemplateComments(), editorConfig);
     }
 
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {
@@ -2530,7 +2532,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     selectLlBom() {
-        this.selectLlBomResolve(this.llBomListGrid.getGridInstance().getSelectedRowKeys());
+        this.selectLlBomResolve(this.llBomListGrid().getGridInstance().getSelectedRowKeys());
     }
 
     openNcTypeModal() {
@@ -2580,15 +2582,15 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             || (this.originalActionNeededMemo !== this.actionNeededMemo)
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
             || (this.originalncDescriptionMemo !== this.ncDescription)) {
-            let rows = this.dispositionManagerGrid.getGridInstance().getSelectedRowsData();
+            let rows = this.dispositionManagerGrid().getGridInstance().getSelectedRowsData();
             if (!listNullOrEmpty(rows)) {
                 if (rows[0].ncLine.length == 1) {
-                    this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
+                    this.saveNcLine(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0]).then(data => {
                         super.unlockNc(this.ncRecord.ncsn);
                     });
                 } else {
-                    this.dispositionManagerIndex = this.dispositionManagerGrid.getGridInstance().getRowIndexByKey(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
-                    this.saveDispositionManager(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
+                    this.dispositionManagerIndex = this.dispositionManagerGrid().getGridInstance().getRowIndexByKey(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0]);
+                    this.saveDispositionManager(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0]).then(data => {
                         this.ncDispositionManagerData = data;
                         super.unlockNc(this.ncRecord.ncsn);
                     });
@@ -2688,7 +2690,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     loginIdModalClickOk(): void {
-        let dataGrid = this.loginIdGrid.getGridInstance();
+        let dataGrid = this.loginIdGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             this.ncRecord.ncWhoResp = selectedRows[0].loginid;
@@ -3382,7 +3384,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
-            this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
+            this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
             this.updateUiElementDataSource();
         });
     }
@@ -3516,8 +3518,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.setScreenViewOnly(this.combinedArrayOfAllSection);
+        this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+        uiLayoutUtils.setScreenViewOnly(this.combinedArrayOfAllSection());
         this.isQtyReadOnly = true;
     }
 
@@ -3583,9 +3585,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
-                this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-                this.disableIconsForViewOnlyUsers(this.combinedArrayOfAllSection);
-                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.combinedArrayOfAllSection);
+                this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+                this.disableIconsForViewOnlyUsers(this.combinedArrayOfAllSection());
+                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.combinedArrayOfAllSection());
                 this.resetMemoTextFlags();
                 this.determineCanEditThisStatus();
                 if (isNullOrEmpty(this.ncData.nclinesD)) {
@@ -3616,7 +3618,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     });
                 }
-                if (this.isFromNcUIConfig) {
+                if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                     this.setScreenViewOnly(true);
                 } else {
@@ -3625,7 +3627,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
-                this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList));
+                this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
                 this.expendOrHideSubAssyPanel();
             });
         });
@@ -3633,9 +3635,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     determineCanEditThisStatus(): void {
         super.setHeaderInfo(this.ncRecord);
-        if (this.isFromNcUIConfig) {
+        if (this.isFromNcUIConfig()) {
             this.setIsStatusViewOnly(true);
-            this.isFromNcUIConfig = true;
+            this.isFromNcUIConfig.set(true);
             this.currentLetterScope.highestLine = '';
         } else {
             let userCanEdit = (this.domain.userHasEditAccess() && this.ncRecord && this.ncRecord.ncStatus
@@ -3771,7 +3773,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "showCheckBoxesMode": 'always'
         };
 
-        let dataGrid = this.traceGrid.getGridInstance();
+        let dataGrid = this.traceGrid().getGridInstance();
         dataGrid.refresh();
 
         gridConfig.onContentReady = (e) => {
@@ -4502,10 +4504,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             || (this.originalActionNeededMemo !== this.actionNeededMemo)
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
             || (this.originalNcDescriptionMemo !== this.ncDescription)) {
-            if (this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0].ncLine.length == 1) {
-                this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0], cleanup);
+            if (this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0].ncLine.length == 1) {
+                this.saveNcLine(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0], cleanup);
             } else {
-                this.saveDispositionManager(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0], cleanup);
+                this.saveDispositionManager(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0], cleanup);
             }
             if (!cleanup) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -4514,7 +4516,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (!cleanup) {
                 super.unlockNc(this.ncRecord.ncsn);
             } else {
-                this.saveDispositionManager(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0], cleanup);
+                this.saveDispositionManager(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0], cleanup);
             }
         }
     }
@@ -4603,7 +4605,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     saveNcDescriptionAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.ncDescriptionAttachSettings.attachmentGrp = attachmentGrp;
-        this.saveNcLine(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
+        this.saveNcLine(this.dispositionManagerGrid().getGridInstance().getSelectedRowsData()[0]);
     }
 
     saveActionNeededAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
@@ -4975,7 +4977,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.loginIdGrid.getGridInstance();
+            let dataGrid = this.loginIdGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -5121,7 +5123,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     openZoomMemoFormDisposition: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm().openZoomMemoForm(element)
     }
 
     displayErrorMessage(message?: string): void {
@@ -5152,7 +5154,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     splitClick(): void {
-        let seletctedData = this.traceGrid.getGridInstance().getSelectedRowsData();
+        let seletctedData = this.traceGrid().getGridInstance().getSelectedRowsData();
         if (seletctedData) {
             if (seletctedData.length == 0) {
                 //select 1
@@ -5216,7 +5218,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if (data.serialMaster && data.serialMaster.length > 0) {
                     const ncData = this.domain.ncData();
                     ncData.serialMaster = data.serialMaster;
-                    this.domain.ncData.set(ncData);
+                    this.domain.setNcData(ncData);
                 }
                 this.getAllocatedBasedOnLetter(true);
                 this.moveData = [];
@@ -5233,7 +5235,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
+        setHtmlConfigToComponent(this.standardDispoComments(), editorConfig);
     }
 
     setEditorConfigForNcDesc(): void {
@@ -5250,7 +5252,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
-        setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
+        setHtmlConfigToComponent(this.ncDescriptionComments(), editorConfig);
     }
 
     setEditorConfigForActionNeededMemo(): void {
@@ -5267,7 +5269,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
-        setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
+        setHtmlConfigToComponent(this.actionNeededComments(), editorConfig);
     }
 
     setEditorConfigForActionTakenMemo(): void {
@@ -5284,7 +5286,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
-        setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
+        setHtmlConfigToComponent(this.actionTakenComments(), editorConfig);
     }
 
     setEditorConfigForAddLetterNcDescription(): void {
@@ -5296,7 +5298,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
+        setHtmlConfigToComponent(this.addLetterNcDescriptionComments(), editorConfig);
     }
 
     setEditorConfigForActionNeededMemoAudit(): void {
@@ -5308,7 +5310,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
+        setHtmlConfigToComponent(this.actionNeededAuditComments(), editorConfig);
     }
 
     setEditorConfigForActionTakenMemoAudit(): void {
@@ -5320,7 +5322,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
+        setHtmlConfigToComponent(this.actionTakenAuditComments(), editorConfig);
     }
 
     openClosureComments(): void {
@@ -5389,7 +5391,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.closureComments, editorConfig);
+        setHtmlConfigToComponent(this.closureComments(), editorConfig);
     }
 
     cancelDisable(): boolean {
@@ -6038,7 +6040,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     toggleFilterPartNum(): void {
-        let dataGrid = this.ncTraceableHistoryGrid.getGridInstance();
+        let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
         if (this.ncTraceableHistoryFilterPart) {
             dataGrid.columnOption("ncPn", {
                 "sortOrder": "desc"
@@ -6049,7 +6051,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     toggleFilterByDisp(): void {
-        let dataGrid = this.ncTraceableHistoryGrid.getGridInstance();
+        let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
         if (this.ncTraceableHistoryFilterDisp) {
             dataGrid.columnOption("wdDisposition", {
                 "sortOrder": "desc"
@@ -6068,7 +6070,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     getFilteredLinkedDocumentData(): NcTraceableHistObj[] {
-        let dataGrid = this.ncTraceableHistoryGrid.getGridInstance();
+        let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
@@ -6128,7 +6130,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclinesD)
         && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
         && this.ncData.nclinesD.length - 1 > this.currentLetterScope.currentNumber
-        && !this.isFromNcUIConfig && !this.domain.isNcUpdating()) {
+        && !this.isFromNcUIConfig() && !this.domain.isNcUpdating()) {
             return false;
         }
         return true;
@@ -6138,7 +6140,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (!isNullOrEmpty(this.ncData) && !isNullOrEmpty(this.ncData.nclinesD)
         && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
         && this.currentLetterScope.currentNumber > 0
-        && !this.isFromNcUIConfig && !this.domain.isNcUpdating()) {
+        && !this.isFromNcUIConfig() && !this.domain.isNcUpdating()) {
             return false;
         }
         return true;
@@ -6382,7 +6384,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	}
 	
 	updateDmWhereUsedListForNcDescAttach(): void {
-        const ncDescSettings = this.ncDescriptionAttachment.settings();
+        const ncDescSettings = this.ncDescriptionAttachment().settings();
         this.ncDescriptionAttachSettings = {
             ...ncDescSettings,
             prevAttachGrp: this.previousNcDescriptionAttachmentGrp,
@@ -6396,14 +6398,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.ncDescriptionAttachSettings, this.addLetterNcDescriptionAttachSettings],
-            this.ncDescriptionAttachment.attachmentService,
-            this.ncDescriptionAttachment.lang()
+            this.ncDescriptionAttachment().attachmentService,
+            this.ncDescriptionAttachment().lang()
         );
     }
 	
 	updateDmWhereUsedListForDispositionManager(): void {
-        const actionNeededSettings = this.actionNeededAttachment.settings();
-        const actionTakenSettings = this.actionTakenAttachment.settings();
+        const actionNeededSettings = this.actionNeededAttachment().settings();
+        const actionTakenSettings = this.actionTakenAttachment().settings();
 
         this.actionNeededAttachSettings = {
             ...actionNeededSettings,
@@ -6419,23 +6421,23 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.actionNeededAttachSettings, this.actionTakenAttachSettings],
-            this.actionNeededAttachment.attachmentService,
-            this.actionNeededAttachment.lang()
+            this.actionNeededAttachment().attachmentService,
+            this.actionNeededAttachment().lang()
         );
     }
 
     updateDmWhereUsedListForNonDispositionManager(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];
         if (this.ncLineItem.closureCommentsEdited) {
-            dmAttachmentBarComponents = [this.closureAttachment];
-            const closureSettings = this.closureAttachment.settings();
+            dmAttachmentBarComponents = [this.closureAttachment()];
+            const closureSettings = this.closureAttachment().settings();
             this.closureAttachmentSettings = {
                 ...closureSettings,
                 prevAttachGrp: this.prevClsAttachGrp,
                 additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData().ncPn, null, "Closure Comments", this.ncRecord.ncsn)
             };
         }
-        let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "dispDescription");
+        let dispositionAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "dispDescription");
         let dispositionAttachmentSettings: TipAttachmentSettings;
         if (dispositionAttachment) {
             dmAttachmentBarComponents.push(dispositionAttachment);
@@ -6446,7 +6448,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 prevAttachGrp: dispSettings.attachmentGrp
             };
         }
-        let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "ncInvestigation");
+        let investigationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "ncInvestigation");
         if (investigationAttachment) {
             dmAttachmentBarComponents.push(investigationAttachment);
             const investSettings = investigationAttachment.settings();
@@ -6514,7 +6516,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateDmWhereUsedListForTaskPlans(ncTaskPlanGridData: NcTaskPlanDTO[]): void {
-        const taskPlanSettings = this.ncTaskPlanTemplateAttachment.settings();
+        const taskPlanSettings = this.ncTaskPlanTemplateAttachment().settings();
         this.ncTaskTemplateCodeAttachSettings = {
             ...taskPlanSettings,
             dmWhereUsedDTOList: []
@@ -6530,8 +6532,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.ncTaskTemplateCodeAttachSettings],
-            this.ncTaskPlanTemplateAttachment.attachmentService,
-            this.ncTaskPlanTemplateAttachment.lang()
+            this.ncTaskPlanTemplateAttachment().attachmentService,
+            this.ncTaskPlanTemplateAttachment().lang()
         );
     }
 
@@ -6550,7 +6552,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     isPopupDetailsDisabled(): boolean {
         return !(this.ncType?.typeDisPopup ||
             (!this.ncType?.typeDisPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'C'))
-            || this.isFromNcUIConfig
+            || this.isFromNcUIConfig()
             || !this.domain.relatedNcTypeAllowsEdit
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter;

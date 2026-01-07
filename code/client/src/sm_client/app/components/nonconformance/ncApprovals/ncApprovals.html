@@ -3,21 +3,21 @@
     <div id="ncApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || domain.pwAdmin()?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
-                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin()?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{lang().MARK_NOT_APPLICABLE}}</button>
+                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess() || isStatusViewOnly() || domain.pwAdmin()?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit()" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
+                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin()?.apprOverride == 'F' || selectedRowData()?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{lang().MARK_NOT_APPLICABLE}}</button>
                 <button id='ncApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
                 <button id='ncApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
-                <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit" (click)="addMemoText()">{{lang().COMMENTS}}</button>
+                <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess() || isStatusViewOnly() || !domain.relatedNcTypeAllowsEdit()" (click)="addMemoText()">{{lang().COMMENTS}}</button>
             </div>
         </div>
 
         <div>
-            <tip-grid 
+            <tip-grid
                 #ncApprovalsGrid
                 [gridContainer]="ncApprovalsGridContainer"
-                [gridConfig]="ncApprovalsGridConfig"
+                [gridConfig]="ncApprovalsGridConfig()"
                 [lang]="lang()"
-                [results]="ncApprovalsGridData"
+                [results]="ncApprovalsGridData()"
                 [templates]="[
                         {
                             templateName: 'approvedbyDrillDown',
@@ -102,11 +102,11 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input id='ncApprovals1'  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='ncApprovals1'  type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input id='ncApprovals2' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                        <input id='ncApprovals2' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
@@ -137,11 +137,11 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input id='ncApprovals3'  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='ncApprovals3'  type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input id='ncApprovals4' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                        <input id='ncApprovals4' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
@@ -169,9 +169,9 @@
                         <tip-grid 
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
-                            [gridConfig]="loginIdGridConfig"
+                            [gridConfig]="loginIdGridConfig()"
                             [lang]="lang()"
-                            [results]="loginIdGridData"
+                            [results]="loginIdGridData()"
                             [templates]="[
                                 {
                                     templateName: 'approvedbyDrillDown',
@@ -212,11 +212,11 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input id='ncApprovals5'  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='ncApprovals5'  type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input id='ncApprovals6' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                        <input id='ncApprovals6' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
@@ -232,21 +232,25 @@
     </div>
 </div>
 
-<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
+@if (reassignFindForm.isComponentLoaded()) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext"></tip-reassignee-find-form>
+}
 
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}
-        <i *ngIf="options.data.approvedby" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+        @if (options.data.approvedby) {
+            <i class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #prespDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.presp}}
-        <i *ngIf="options.data.presp" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+        @if (options.data.presp) {
+            <i class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 

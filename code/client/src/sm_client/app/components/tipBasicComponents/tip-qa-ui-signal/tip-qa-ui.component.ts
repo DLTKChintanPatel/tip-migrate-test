@@ -43,7 +43,7 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
     // ✨ Signal input for element (read-only from component perspective, but can mutate properties)
     element = input.required<TipQaUiElement>();
     refreshDataSource = input<boolean>();
-    lang = input<Map<string, string>>();
+    lang = input<any>(); // Accept both Map and plain object
 
     name = 'tipQaUi';
     uniqueGroups: string[];

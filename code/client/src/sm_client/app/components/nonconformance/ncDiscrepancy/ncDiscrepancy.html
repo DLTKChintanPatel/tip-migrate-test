@@ -30,134 +30,153 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button id='ncDiscrepancyButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly"
+                        <button id='ncDiscrepancyButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig() || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly"
                             (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                            <button id='ncDiscrepancyButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{lang().TRACEABLE_HISTORY}}</button>
+                            <button id='ncDiscrepancyButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig()" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{lang().TRACEABLE_HISTORY}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()"
                             id="allocatedDeallocate" [disabled]="isNcNonTraceable || !canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit() || !domain.userHasEditAccess()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='ncDiscrepancyButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="showStandardDispo()"
                             [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit() || !domain.userHasEditAccess()">{{lang().STANDARD_DISPOSITION}}</button>
                         <button id='ncDiscrepancyButton11' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()"
                             [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
-                            [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || !domain.relatedNcTypeAllowsEdit() || !domain.userHasEditAccess()">{{lang().TASK_PLANNING}}</button>
+                            [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig() || !domain.relatedNcTypeAllowsEdit() || !domain.userHasEditAccess()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncDiscrepancyButton12' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup(ncType.typePrePopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
                             [disabled]="isPopupDetailsDisabled()">{{lang().POP_UP_DETAILS}}</button>
-                            <button id='ncDiscrepancyButton13' class="btn btn-primary btn-md" [disabled] = "!domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' ) ">{{lang().PRE_FILL_WCA_COMMENTS}}</button>
+                            @if (!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' )) {
+                                <button id='ncDiscrepancyButton13' class="btn btn-primary btn-md" [disabled] = "!domain.userHasEditAccess() || !domain.relatedNcTypeAllowsEdit()" type="button" name="button" (click)="openWcaComments()">{{lang().PRE_FILL_WCA_COMMENTS}}</button>
+                            }
                     </div>
                 </div>
             </div>
         </div>
-        <tip-admin-ui-drawer 
-            connectWith="#NCDiscrepancyParentId .tipitem"
-            [elementsArray]="NCDrawerView"
-            [isVisible]="true"
-            [lang]="lang()"
-            *ngIf="isFromNcUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsNCDrawer">
-        </tip-admin-ui-drawer>
+        @if (isFromNcUIConfig() && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#NCDiscrepancyParentId .tipitem"
+                [elementsArray]="NCDrawerView"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsNCDrawer">
+            </tip-admin-ui-drawer>
+        }
         <div>
-            <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
-                [options]="sortableOptionsGeneralView"
-                *ngIf="isFromNcUIConfig || (generalView && generalView.length > 0)">
-                <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
-                <div class="panel-heading">
-                    <h4 class="panel-title">
-                        <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="collapsiblePanelStateChanged('#subAssayCollapse', enums.NC_DISCREPANCY_SUBASSY_PANEL)">{{lang().SUBASSY_COMPONENT_PN_INFO}}</a>
-                    </h4>
-                </div>
-                <div id="subAssayCollapse" class="panel-collapse collapse">
-                    <div class="panel-body">
-                        <tip-ui-sortable
-                            connectWith="#NCDiscrepancyParentId .tipitem" 
-                            className="row tipitem margin-betn-divs"
-                            [(list)]="subAssyView"
-                            [options]="sortableOptionsSubAssyView"
-                            *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
-                            <div *ngFor="let element of subAssyView"
-                                class="tip-ui-sortable-item"
-                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                            </div>
-                            <div style="clear: both;"></div>
-                        </tip-ui-sortable>
+            @if (isFromNcUIConfig() || (generalView && generalView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCDiscrepancyParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="generalView"
+                    [options]="sortableOptionsGeneralView">
+                    @for (element of generalView; track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (subAssyView && subAssyView.length > 0)) {
+                <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="collapsiblePanelStateChanged('#subAssayCollapse', enums.NC_DISCREPANCY_SUBASSY_PANEL)">{{lang().SUBASSY_COMPONENT_PN_INFO}}</a>
+                        </h4>
+                    </div>
+                    <div id="subAssayCollapse" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            @if (isFromNcUIConfig() || (subAssyView && subAssyView.length > 0)) {
+                                <tip-ui-sortable
+                                    connectWith="#NCDiscrepancyParentId .tipitem"
+                                    className="row tipitem margin-betn-divs"
+                                    [(list)]="subAssyView"
+                                    [options]="sortableOptionsSubAssyView">
+                                    @for (element of subAssyView; track element.id) {
+                                        <div class="tip-ui-sortable-item"
+                                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                        </div>
+                                    }
+                                    <div style="clear: both;"></div>
+                                </tip-ui-sortable>
+                            }
+                        </div>
                     </div>
                 </div>
+            }
+            @if (isFromNcUIConfig() || (standardView && standardView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCDiscrepancyParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="standardView"
+                    [options]="sortableOptionsStandardView">
+                    @if (!isNcNonTraceable) {
+                        <div class="form-group col-xs-12 col-sm-6 col-md-6">
+                            <button id='ncDiscrepancyButton14' class="btn" title="Save" [hidden]="isFromNcUIConfig()" [disabled]="saveCancelQtyDisable" (click)="saveQtyEditClick()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='ncDiscrepancyButton15' class="btn" title="Cancel" [hidden]="isFromNcUIConfig()" [disabled]="saveCancelQtyDisable" (mousedown)="cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <tip-grid
+                            #serialAssignGrid
+                            [gridContainer]="serialAssignGridContainer"
+                            [gridConfig]="serialAssignGridConfig"
+                            [lang]="lang()"
+                            [results]="serialAssignGridData"
+                            ></tip-grid>
+                        </div>
+                    }
+                    @for (element of standardView; track element.id) {
+                        <div class="tip-ui-sortable-item  {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && element.width == null}">
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+            </tip-ui-sortable>
+            }
+            @if ((isFromNcUIConfig() || (childView && childView.length > 0)) && ncType.activateDis === 'F' && !isNullOrUndefined(ncLineItem.childNc)) {
+                <tip-ui-sortable
+                    connectWith="#NCDiscrepancyParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="childView"
+                    [options]="sortableOptionsChildView">
+                    @for (element of childView; track element.id) {
+                        <div class="tip-ui-sortable-item"
+                        [ngClass]="{
+                            'form-group': element.isVisible,
+                            'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
+                            'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
+                        }">
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromNcUIConfig() || (popupView && popupView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#NCDiscrepancyParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="popupView"
+                    [options]="sortableOptionsPopupView">
+                    @for (element of popupView; track element.id) {
+                        <div class="tip-ui-sortable-item  {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+        </div>
+        @if (isFromNcUIConfig() && userData.isWebAdmin) {
+            <div class="margin-betn-divs">
+                <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
+                <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
+                <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
+                <i class="fa fa-registered"></i>&nbsp;<label>{{lang().V_TYPE_REQUIRED}}</label><br/>
+                <i class="fa fa-shield"></i>&nbsp;<label>{{lang().V_TYPE_VALIDATE}}</label><br/>
+                &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
+                &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
             </div>
-            <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
-                <div class="form-group col-xs-12 col-sm-6 col-md-6" *ngIf="!isNcNonTraceable">
-                    <button id='ncDiscrepancyButton14' class="btn" title="Save" [hidden]="isFromNcUIConfig" [disabled]="saveCancelQtyDisable" (click)="saveQtyEditClick()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button id='ncDiscrepancyButton15' class="btn" title="Cancel" [hidden]="isFromNcUIConfig" [disabled]="saveCancelQtyDisable" (mousedown)="cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>    
-                    <tip-grid 
-                    #serialAssignGrid
-                    [gridContainer]="serialAssignGridContainer"
-                    [gridConfig]="serialAssignGridConfig"
-                    [lang]="lang()"
-                    [results]="serialAssignGridData"
-                    ></tip-grid>
-                </div>
-                <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item  {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="childView"
-                [options]="sortableOptionsChildView"
-                *ngIf="(isFromNcUIConfig || (childView && childView.length > 0)) && ncType.activateDis === 'F' && !isNullOrUndefined(ncLineItem.childNc)">
-                <div *ngFor="let element of childView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{
-                    'form-group': element.isVisible,
-                    'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
-                    'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
-                }">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#NCDiscrepancyParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="popupView"
-                [options]="sortableOptionsPopupView"
-                *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">
-                <div *ngFor="let element of popupView"
-                class="tip-ui-sortable-item  {{element.width}}"
-                [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-        </div>
-        <div class="margin-betn-divs" *ngIf="isFromNcUIConfig && userData.isWebAdmin">
-            <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
-            <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
-            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
-            <i class="fa fa-registered"></i>&nbsp;<label>{{lang().V_TYPE_REQUIRED}}</label><br/>
-            <i class="fa fa-shield"></i>&nbsp;<label>{{lang().V_TYPE_VALIDATE}}</label><br/>
-            &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
-            &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
-        </div>
+        }
     </div>
 </div>
 
@@ -376,7 +395,8 @@
 <div class="modal" id="popUp75Modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content" *ngIf="popup75ObjHeader && popup75Obj">
+        @if (popup75ObjHeader && popup75Obj) {
+            <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" style="font-weight: bold">{{lang().POP_UP_75}} - {{ gDllFormsRec?.formDesc }}</h5>
             </div>
@@ -518,7 +538,8 @@
                     <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>
-        </div>
+            </div>
+        }
     </div>
 </div>
 
@@ -673,53 +694,68 @@
     </div>
 </div>
 
-<tip-corrective-action-find-form [lang]="lang()" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
+@if (correctiveActionFindForm.isComponentLoaded()) {
+    <tip-corrective-action-find-form [lang]="lang()" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
+}
 
-<tip-part-number-find-form #partNumberFindFormDisc [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+@if (partNumberFindForm.isComponentLoaded()) {
+    <tip-part-number-find-form #partNumberFindFormDisc [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+@if (dataSegmentFindForm.isComponentLoaded()) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
 
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
-    [fromModuleScreen]="reassignFindFormSettings.fromModule"
-    [approvalOnly]="reassignFindFormSettings.approvalOnly"
-    [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
-    [parentType]="reassignFindFormSettings.parentType"
-    [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
-    (onReassign)="reassignNc($event)"
-    [parentScope]="thisContext"></tip-reassignee-find-form>
+@if (reassignFindForm.isComponentLoaded()) {
+    <tip-reassignee-find-form [lang]="lang()"
+        [fromModuleScreen]="reassignFindFormSettings.fromModule"
+        [approvalOnly]="reassignFindFormSettings.approvalOnly"
+        [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
+        [parentType]="reassignFindFormSettings.parentType"
+        [showCCLoginFld]="reassignFindFormSettings.showCCLoginFld"
+        (onReassign)="reassignNc($event)"
+        [parentScope]="thisContext"></tip-reassignee-find-form>
+}
 
 <ng-template #ncNumberTraceableHistory let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.ncnumber}}
-        <i *ngIf="options.data.ncnumber != ncRecord?.ncnumber" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
+        @if (options.data.ncnumber != ncRecord?.ncnumber) {
+            <i class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #partNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.partNumber}}
-        <i *ngIf="options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
+        @if (options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #partNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.partNumber"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLoginIdValueChanged($event)"> 
+        <dx-text-box [value]="options.data.partNumber"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLoginIdValueChanged($event)">
             <dx-validator>
-                <dxi-validation-rule 
-                    type="required" 
+                <dxi-validation-rule
+                    type="required"
                     message="{{lang().PLEASE_ENTER_VALID_PART_NUMBER}}">
                 </dxi-validation-rule>
             </dx-validator>
         </dx-text-box>
-        <i *ngIf="options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
+        @if (options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
-<tip-login-id-find-form #loginIdFindFormDisc [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
-</tip-login-id-find-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="domain.infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (loginIdFindForm.isComponentLoaded()) {
+    <tip-login-id-find-form #loginIdFindFormDisc [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+    </tip-login-id-find-form>
+}
+@if (domain.infoDrillDown.isComponentLoaded()) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}

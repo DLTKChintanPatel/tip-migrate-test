@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -13,7 +13,7 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -48,10 +48,11 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
     selector: 'nc-cause-corrective-action',
     templateUrl: './ncCauseCorrectiveAction.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         ReassigneeFindFormComponent,
         TipUiSortableComponent,
@@ -61,23 +62,19 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
     ]
 })
 export class NcCauseCorrectiveActionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    isScreenViewOnly: boolean;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
-    }
-    doProcessToNextStatus: boolean;
-    assignToTemp: string;
-    isCreateApprovalGroup: boolean;
-    canEditWithoutReverse: boolean;
-    canEditThisStatus: boolean;
-    continueWithoutSaving: boolean;
-    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassignFindForm.componentSetter(element);
-    }
+	elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
+	loginIdGrid = viewChild.required<GridComponent>('loginIdGrid');
+    adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+    zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    isScreenViewOnly = signal<boolean>(false);
+    dataSegmentFindFormRef = viewChild(DataSegmentFindFormComponent);
+    doProcessToNextStatus = signal<boolean>(false);
+    assignToTemp = signal<string>(null);
+    isCreateApprovalGroup = signal<boolean>(false);
+    canEditWithoutReverse = signal<boolean>(false);
+    canEditThisStatus = signal<boolean>(false);
+    continueWithoutSaving = signal<boolean>(false);
+    reassignFindFormRef = viewChild(ReassigneeFindFormComponent);
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
 	causeAttachSettings: TipAttachmentSettings;
@@ -85,52 +82,62 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     ncDescAttachmentSettings: TipAttachmentSettings;
 
 	stateName: string;
-	processClick: boolean = false;
+	processClick = signal<boolean>(false);
 	loginIdGridContainer: string = 'loginIdContainer';
-	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": 0, "letterHighest": "A"};
+	currentLetterScope = signal<{currentNumber?: number; letterHighest?: string;}>({"currentNumber": 0, "letterHighest": "A"});
 	screenPerm: boolean;
-	hasDependency: boolean = true;
-	dataLoading: boolean;
+	hasDependency = signal<boolean>(true);
+	dataLoading = signal<boolean>(false);
 	generalView: TipQaUiElement[] = [];
-	ncDomainData: ExtendedNonconformanceDTO;
-	ncLineItemOrig: NcLineItem;
-	isStatusViewOnly: boolean;
-    origIdx: number;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
+	ncDomainData = signal<ExtendedNonconformanceDTO>(null);
+	// ncLineItemOrig inherited from base class
+	isStatusViewOnly = signal<boolean>(false);
+    origIdx = signal<number>(null);
+    nextStatusAssignee = signal<string>(null);
+    loginIdGridData = signal<GApprGroupsToLoginRel[]>([]);
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    zoomElement: TipQaUiElement;
-    splittedWarningMsgs: string[];
+    // zoomElement inherited from base class
+    splittedWarningMsgs = signal<string[]>([]);
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
-    ncLineItemCauseCodesList: GCauseCodesExtended[];
+    ncLineItemCauseCodesList = signal<GCauseCodesExtended[]>([]);
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router, private cdr: ChangeDetectorRef) {
         super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router);
-		
+
+        // Setup effects for lazy-loaded components
+        effect(() => {
+            const comp = this.dataSegmentFindFormRef();
+            if (comp) this.dataSegmentFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.reassignFindFormRef();
+            if (comp) this.reassignFindForm.componentSetter(comp);
+        });
+
         this.siState = this.domain.getSiStateData();
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
         this.ncLineItem = {};
-        this.isFromNcUIConfig = false;
-        this.domain.setDefaultContacts([]);
+        this.isFromNcUIConfig.set(false);
+        this.domain.defaultContacts.set([]);
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.domain.updateNcType = this.updateNcType.bind(this);
 	}
 
 	ngOnInit(): void {		
 		super.onInit();
-        this.isScreenViewOnly = false;
+        this.isScreenViewOnly.set(false);
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
-            this.isFromNcUIConfig = true;
+            this.isFromNcUIConfig.set(true);
             this.domain.clear();
-            this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-            this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
+            this.domain.ncType.set(this.ncTypeSetupDomain.ncType);
+            this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
             this.setLanguageFromUiConfiguration();
         }
-        this.setIsStatusViewOnly(false);
+        this.isStatusViewOnly.set(false);
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.ncRecordChangedEvent();
@@ -181,12 +188,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
-	
+
 	ngAfterViewInit(): void {
-        if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("NCCauseParentId", false);
+        if (this.isFromNcUIConfig() && this.userData.isWebAdmin) {
+            this.adminUiDrawer()?.handleAdminUIPaneOpenClose("NCCauseParentId", false);
         }
-        this.setIsStatusViewOnly(false);
+        this.isStatusViewOnly.set(false);
         this.loadData();
 	}
 
@@ -199,16 +206,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     loadData(): void {
         // No need to check where it came from, ncList always loads current record
-        this.dataLoading = true;
-        this.ncData = this.domain.getNcData();
+        this.dataLoading.set(true);
+        this.ncData = this.domain.ncData();
         this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwAdmin();
+        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.ncType();
+        this.ncPwAdmin = this.domain.pwAdmin();
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
 
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig()) {
             this.activate();
         } else {
             if (this.domain.isNcUpdating() || this.domain.isNcCreating()) {
@@ -216,7 +223,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             }
         }
         setTimeout(() => {
-            this.dataLoading = false;
+            this.dataLoading.set(false);
         }, 250);
     }
 
@@ -232,20 +239,20 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     initUISortingOptions(): void {
 		this.sortableOptionsNCDrawer = {
             "receive":     () => {
-                this.receiving = true;
+                this.receiving.set(true);
             },
             "stop": () => {
                 this.updateNcType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
+                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving(), this.updateNcType.bind(this));
             }
 
         };
 		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
         this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
 
-        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+        if (!this.userData.isWebAdmin || !this.isFromNcUIConfig() || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
             };
@@ -311,8 +318,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     dataModified(): void {
-        if (this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.setIsNcUpdating(true);
+        if (this.ncRecord.ncsn && !this.dataLoading()) {
+            this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
     }
@@ -353,7 +360,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "bindValue":               "ncDesc",
                 "attachmentSettings":      this.ncDescAttachmentSettings,
                 "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -387,7 +394,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource": 	  this.currentLetterScope,
+                "dataSource": 	  this.currentLetterScope(),
                 "dataSourceName":"currentLetterScope",
                 "bindValue":      "letterHighest",
                 "helpdoc_key":    "HIGHEST_LETTER"
@@ -485,7 +492,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "attachmentSettings":      this.causeAttachSettings,
                 "attachmentSaveEvent":     this.saveCauseAttachments.bind(this),
                 "ngChangeEvent":           this.updateCauseDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "helpdoc_key":             "CAUSE_DESCRIPTION"
             },
             {
@@ -501,15 +508,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "attachmentSettings":      this.correctiveActionAttachSettings,
                 "attachmentSaveEvent":     this.saveCorrectiveActionAttachments.bind(this),
                 "ngChangeEvent":           this.updateCorrectiveActionDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
             }
     ];
 
-        if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
-            [ ...this.generalView
-            ]
-                .forEach(element => {
+        if (this.isFromNcUIConfig() && this.ncTypeSetupDomain) {
+            this.generalView.forEach(element => {
                     if (element) {
                         element.localizationService = this.ncTypeSetupDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
@@ -524,19 +529,19 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
     bindDataToScreen(): void {
-        this.ncDomainData = this.domain.getNcData();
+        this.ncDomainData.set(this.domain.ncData());
         let currentLetter = 'A';
         if (this.domain.currentSelectedLetter) {
             currentLetter = this.domain.currentSelectedLetter;
         }
-        this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, currentLetter);
+        this.ncLineItem = this.getNCLine(this.ncDomainData().nclinesCaCo, currentLetter);
         if (!objectIsEmpty(this.ncLineItem)) {
-            this.currentLetterScope.currentNumber = this.getNumberFromLetter(this.ncLineItem.ncLetter);
-            this.currentLetterScope.letterHighest = this.getHighestNCLine(this.ncDomainData.nclinesCaCo).ncLetter;
+            this.currentLetterScope.update(scope => ({...scope, currentNumber: this.getNumberFromLetter(this.ncLineItem.ncLetter)}));
+            this.currentLetterScope.update(scope => ({...scope, letterHighest: this.getHighestNCLine(this.ncDomainData().nclinesCaCo).ncLetter}));
             this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         }
-        this.updateWithNcRecord(this.ncDomainData.ncRecord);
+        this.updateWithNcRecord(this.ncDomainData().ncRecord);
         //If user is coming from NC Type then don't worry about the NC data
         if (this.ncRecord) {
             this.checkModifyNclineC();
@@ -546,23 +551,23 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     populateCodes(): void {
         this.ncLineItem.causeCodeList = [];
-        if (this.ncDomainData.ncCauseCodes) {
-            this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
+        if (this.ncDomainData().ncCauseCodes) {
+            this.ncLineItem.causeCodeList = this.ncDomainData().ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
             this.ncLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
             this.ncLineItem.causeCodeList.unshift({"causeCode": ""});
         
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'causeCodeList', 'caCode', ['causeCode']);
             let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.causeCodeList.find(x => x.causeCode == this.ncLineItem.caCode);
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
-                selectedCauseCode.causeLongDesc = this.ncDomainData.allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.caCode)?.causeLongDesc;
+                selectedCauseCode.causeLongDesc = this.ncDomainData().allNcCauseCodes?.find(x => x.causeCode == this.ncLineItem.caCode)?.causeLongDesc;
             }
 
-           this.ncLineItemCauseCodesList = this.ncLineItem.causeCodeList
+           this.ncLineItemCauseCodesList.set(this.ncLineItem.causeCodeList)
         }
 
         this.ncLineItem.correctCodeList = [];
-        if (this.ncDomainData.ncCaCodes) {
-            this.ncLineItem.correctCodeList =  lodash.cloneDeep(this.ncDomainData.ncCaCodes);
+        if (this.ncDomainData().ncCaCodes) {
+            this.ncLineItem.correctCodeList =  lodash.cloneDeep(this.ncDomainData().ncCaCodes);
             this.ncLineItem.correctCodeList.sort((a, b) => (a.correctCode > b.correctCode) ? 1 : -1);
             this.ncLineItem.correctCodeList.unshift({"correctCode": ""});
         }
@@ -570,17 +575,17 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'correctCodeList', 'corrCode', ['correctCode']);
         let selectedCaCode: GCaCodeExtended = this.ncLineItem.correctCodeList.find(x => x.correctCode == this.ncLineItem.corrCode);
         if (selectedCaCode && isNullOrUndefined(selectedCaCode.correctLongDesc)) {
-            selectedCaCode.correctLongDesc = this.ncDomainData.allNcCaCodes?.find(x => x.correctCode == this.ncLineItem.corrCode)?.correctLongDesc;
+            selectedCaCode.correctLongDesc = this.ncDomainData().allNcCaCodes?.find(x => x.correctCode == this.ncLineItem.corrCode)?.correctLongDesc;
         }
 
         this.ncLineItem.subtierSupplierList = [];
-        if (this.ncDomainData.subtierSuppliers) {
+        if (this.ncDomainData().subtierSuppliers) {
             let obj : ExtendedStringCodes = {};
             obj.id = obj.name = "";
             this.ncLineItem.subtierSupplierList.push(obj);
-            for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
+            for (let i = 0; i < this.ncDomainData().subtierSuppliers.length; i++) {
                 let newObj : ExtendedStringCodes = {};
-                newObj.id = newObj.name = this.ncDomainData.subtierSuppliers[i];
+                newObj.id = newObj.name = this.ncDomainData().subtierSuppliers[i];
                 this.ncLineItem.subtierSupplierList.push(newObj);
             }
             this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
@@ -590,7 +595,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
-		let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
+		let ncLineList = lodash.cloneDeep(this.ncDomainData().nclinesCaCo);
 		for (let i = 0; i < ncLineList.length; i++) {
 			if (this.domain.isNcUpdating() && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
 				ncLineList[i].isLetterUpdating = "T";
@@ -623,23 +628,23 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.updateDmWhereUsedList();
 						let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
 						return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
-							this.ncDomainData.nclinesCaCo = data.ncLineCList;
-							this.domain.setLineItemUpdated(true);
+							this.ncDomainData.update(ncData => ({...ncData, nclinesCaCo: data.ncLineCList}));
+							this.domain.lineItemUpdated.set(true);
 							super.ncDataWasSaved();
-							this.dataLoading = true;
-							this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+							this.dataLoading.set(true);
+							this.ncLineItem = this.getNCLine(this.ncDomainData().nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope().currentNumber));
                             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 							this.checkModifyNclineC();
 							this.updateViews();
 							this.resetMemoTextFlags();
-							if (!this.processClick) {
+							if (!this.processClick()) {
 								this.checkFromState();
 							}
                             if (shouldCheckAutoDisplay) {
                                 this.checkAutoDisplayPopup();
                             }
 							setTimeout(() => {
-								this.dataLoading = false;
+								this.dataLoading.set(false);
 							}, 250);
 						});
 					}
@@ -661,9 +666,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     setActiveRecord(index: number): void{
         // No need to hit the server if we can't edit the data
-        if (this.isStatusViewOnly) {
-            this.currentLetterScope.currentNumber = index;
-            this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+        if (this.isStatusViewOnly()) {
+            this.currentLetterScope.update(scope => ({...scope, currentNumber: index}));
+            this.ncLineItem = this.getNCLine(this.ncDomainData().nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope().currentNumber));
             this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
             this.domain.currentSelectedLine = -1;
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
@@ -672,8 +677,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         } else {
             this.saveData().then(() => {
-                this.currentLetterScope.currentNumber = index;
-                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                this.currentLetterScope.update(scope => ({...scope, currentNumber: index}));
+                this.ncLineItem = this.getNCLine(this.ncDomainData().nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope().currentNumber));
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = -1;
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
@@ -685,38 +690,43 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     clickPrevious(): void {
-        if (this.currentLetterScope.currentNumber <= 0) {
+        if (this.currentLetterScope().currentNumber <= 0) {
             return;
         }
-        let index = this.currentLetterScope.currentNumber - 1;
+        let index = this.currentLetterScope().currentNumber - 1;
         this.setActiveRecord(index);
     }
 
     clickNext(): void {
-        if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701 || this.currentLetterScope.currentNumber >= this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+        if (this.currentLetterScope().currentNumber < 0 || this.currentLetterScope().currentNumber >= 701 || this.currentLetterScope().currentNumber >= this.getNumberFromLetter(this.currentLetterScope().letterHighest)) {
             return;
         }
-        let index = this.currentLetterScope.currentNumber + 1;
+        let index = this.currentLetterScope().currentNumber + 1;
         this.setActiveRecord(index);
     }
 
     clickFirst(): void {
-        if (this.currentLetterScope.currentNumber <= 0) {
+        if (this.currentLetterScope().currentNumber <= 0) {
             return;
         }
         this.setActiveRecord(0);
     }
 
     clickLast(): void {
-        if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+        if (this.currentLetterScope().currentNumber < 0 || this.currentLetterScope().currentNumber == 701 || this.currentLetterScope().currentNumber == this.getNumberFromLetter(this.currentLetterScope().letterHighest)) {
             return;
         }
-        let index = this.getNumberFromLetter(this.currentLetterScope.letterHighest);
+        let index = this.getNumberFromLetter(this.currentLetterScope().letterHighest);
         this.setActiveRecord(index);
     }
 
     clickCancel(): void {
-        this.ncLineItem = this.ncDomainData.nclinesCaCo[this.currentLetterScope.currentNumber] = lodash.cloneDeep(this.ncLineItem);
+        this.ncDomainData.update(data => {
+            const updated = {...data};
+            updated.nclinesCaCo[this.currentLetterScope().currentNumber] = lodash.cloneDeep(this.ncLineItem);
+            return updated;
+        });
+        this.ncLineItem = lodash.cloneDeep(this.ncLineItem);
         this.loadCustomElementsData(this.ncLineItem.ncLetter);
         this.checkModifyNclineC();
         this.updateViews();
@@ -724,7 +734,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     checkModifyNclineC(): void {
         if (this.ncLineItem) {
-            this.hasDependency = true;
+            this.hasDependency.set(true);
             this.enableDisableFields();
             let params: NcLetterRequestDTO = {
                 "ncsn":         this.ncRecord.ncsn,
@@ -732,7 +742,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "ncLetter":     this.ncLineItem.ncLetter
             };
             this.ncCaCoService.checkModifyNclineC(params).subscribe(data => {
-                this.hasDependency = !data.modifiable;
+                this.hasDependency.set(!data.modifiable);
                 this.enableDisableFields();
             });
         }
@@ -867,13 +877,17 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     resetMemoTextFlags(): void  {
-        if (this.ncDomainData.nclinesCaCo) {
-            for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
-                this.ncDomainData.nclinesCaCo[i].isCauseTextRevised = 'F';
-                this.ncDomainData.nclinesCaCo[i].isCaTextRevised = 'F';
-                this.ncDomainData.nclinesCaCo[i].isCauseAttachmentRevised = 'F';
-                this.ncDomainData.nclinesCaCo[i].isCaAttachmentRevised = 'F';
-            }
+        if (this.ncDomainData().nclinesCaCo) {
+            this.ncDomainData.update(data => {
+                const updated = {...data};
+                for (let i = 0; i < updated.nclinesCaCo.length; i++) {
+                    updated.nclinesCaCo[i].isCauseTextRevised = 'F';
+                    updated.nclinesCaCo[i].isCaTextRevised = 'F';
+                    updated.nclinesCaCo[i].isCauseAttachmentRevised = 'F';
+                    updated.nclinesCaCo[i].isCaAttachmentRevised = 'F';
+                }
+                return updated;
+            });
         }
     }
 
@@ -883,15 +897,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView, this.popupView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
-        this.isScreenViewOnly = true;
+        this.isScreenViewOnly.set(true);
     }
 
     setIsStatusViewOnly(disabled: boolean, canEditThisStatus: boolean = false): void {
-        this.domain.setProcessEnabled(!disabled);
+        this.domain.processEnabled.set(!disabled);
         if (!canEditThisStatus) {
-            this.isStatusViewOnly = disabled;
+            this.isStatusViewOnly.set(disabled);
         }
-        if (this.isStatusViewOnly) {
+        if (this.isStatusViewOnly()) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
             }
@@ -899,15 +913,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     getIsStatusViewOnly(): boolean {
-        return this.isStatusViewOnly;
+        return this.isStatusViewOnly();
     }
 
     process(): void {
-        this.processClick = true;
+        this.processClick.set(true);
         this.saveData().then(() => {
-            let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
+            let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData().nclinesCaCo);
             Promise.all([ promise1 ]).then(() => {
-                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo, null, this.ncType.typeCaPopup) && this.validateNcLinesCaCo()) {
+                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData().nclinesCaCo, null, this.ncType.typeCaPopup) && this.validateNcLinesCaCo()) {
                     this.processToNextNcStatus();
                 }
             });
@@ -935,26 +949,26 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     checkViewUpdate(): void {
-        if (this.currentLetterScope.currentNumber != this.origIdx) {
+        if (this.currentLetterScope().currentNumber != this.origIdx()) {
             this.updateViews();
         }
     }
 
     validateNcLinesCaCo(): boolean {
         this.warningMessage = '';
-        this.origIdx = this.currentLetterScope.currentNumber;
+        this.origIdx.set(this.currentLetterScope().currentNumber);
 
-        for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
-            if (this.currentLetterScope.currentNumber != i) {
-                this.currentLetterScope.currentNumber = i;
-                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+        for (let i = 0; i < this.ncDomainData().nclinesCaCo.length; i++) {
+            if (this.currentLetterScope().currentNumber != i) {
+                this.currentLetterScope.update(scope => ({...scope, currentNumber: i}));
+                this.ncLineItem = this.getNCLine(this.ncDomainData().nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope().currentNumber));
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
             }
             if (this.isRequired("caCode", this.ncLineItem.caCode, this.lang().CAUSE_CODE_REQUIRED)) {
                 this.checkModifyNclineC();
                 return false;
             }
-            if (this.ncLineItem.caCode && this.ncType.srCauseCodeUsedFromTab == 'C' && this.checkIfSupplierNeeded(this.ncLineItem, this.ncDomainData.ncCauseCodes, "caCode")) {
+            if (this.ncLineItem.caCode && this.ncType.srCauseCodeUsedFromTab == 'C' && this.checkIfSupplierNeeded(this.ncLineItem, this.ncDomainData().ncCauseCodes, "caCode")) {
                 this.checkModifyNclineC();
                 return false;
             }
@@ -966,7 +980,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.checkModifyNclineC();
                 return false;
             }
-            if(!this.validateNCLineCauseCode(this.ncLineItem.caCode, this.ncLineItemCauseCodesList)) {
+            if(!this.validateNCLineCauseCode(this.ncLineItem.caCode, this.ncLineItemCauseCodesList())) {
                 let warningMessage = this.lang().PLEASE_ENTER_A_VALID_CAUSE_CODE_FOR_LINE + " " + this.ncLineItem.ncLetter;
                 this.focusId = "caCode";
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -995,9 +1009,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             }
             /* Custom Element validation ends */
         }
-        if (this.currentLetterScope.currentNumber != this.origIdx) {
-            this.currentLetterScope.currentNumber = this.origIdx;
-            this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+        if (this.currentLetterScope().currentNumber != this.origIdx()) {
+            this.currentLetterScope.update(scope => ({...scope, currentNumber: this.origIdx()}));
+            this.ncLineItem = this.getNCLine(this.ncDomainData().nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope().currentNumber));
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         }
         return true;
@@ -1017,14 +1031,14 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (!isNullOrEmptyString(data.approvalGroup)) {
-                    this.nextStatusAssignee = data.approvalGroup;
-                    if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
-                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                    this.nextStatusAssignee.set(data.approvalGroup);
+                    if (this.nextStatusAssignee() === this.nextStatusAssignee().toLowerCase()) {
+                        this.ncRecord.ncWhoResp = this.nextStatusAssignee();
                         this.processToNextStatus();
                     } else {
                         let params: ApprovalGroupRequestDTO = {
                             "businessUnit":  this.userData.businessUnit,
-                            "approvalGroup": this.nextStatusAssignee
+                            "approvalGroup": this.nextStatusAssignee()
                         };
                         this.ncCaCoService.getApprovalData(params)
                             .subscribe(result => {
@@ -1036,10 +1050,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     }
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if (!listNullOrEmpty(this.loginIdGridData)) {
+                                    this.loginIdGridData.set(result.loginIdList);
+                                    if (!listNullOrEmpty(this.loginIdGridData())) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        this.doProcessToNextStatus = true;
+                                        this.doProcessToNextStatus.set(true);
                                         showModal('#loginIdModal');
                                     } else {
                                         this.ncRecord.ncWhoResp = result.approvalGroup;
@@ -1074,15 +1088,15 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                         this.displayErrorMessage(this.warningMessage);
                     } else {
-                        this.loginIdGridData = appData.loginIdList;
-                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                        this.loginIdGridData.set(appData.loginIdList);
+                        if (this.loginIdGridData() && this.loginIdGridData().length > 0) {
                             this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            this.doProcessToNextStatus = false;
+                            this.doProcessToNextStatus.set(false);
                             showModal('#loginIdModal');
                         } else {
                             this.ncRecord.ncWhoResp = appData.approvalGroup;
                             super.setHeaderInfo(this.ncRecord);
-                            this.domain.setIsNcUpdating(true);
+                            this.domain.isNcUpdating.set(true);
                             super.saveNcData(this.ncRecord);
                         }
                     }
@@ -1091,19 +1105,19 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     loginIdModalClickOk(): void {
-        this.ncRecord.ncWhoResp = this.assignToTemp;
+        this.ncRecord.ncWhoResp = this.assignToTemp();
         hideModal('#loginIdModal');
-        if (this.doProcessToNextStatus) {
+        if (this.doProcessToNextStatus()) {
             this.processToNextStatus();
         } else {
             super.setHeaderInfo(this.ncRecord);
-            this.domain.setIsNcUpdating(true);
+            this.domain.isNcUpdating.set(true);
             super.saveNcData(this.ncRecord);
         }
     }
 
     loginIdModalClickCancel(): void {
-        this.assignToTemp = null;
+        this.assignToTemp.set(null);
         hideModal('#loginIdModal');
     }
 
@@ -1136,7 +1150,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.messageType == "WARNING") {
-                    this.splittedWarningMsgs = data.message.split("%split%");
+                    this.splittedWarningMsgs.set(data.message.split("%split%"));
                     this.showNextSplittedWarningMessage();
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
@@ -1145,7 +1159,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         });
                     }
                     if (data.isCreateApprovalGroup) {
-                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        this.isCreateApprovalGroup.set(data.isCreateApprovalGroup);
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
@@ -1171,7 +1185,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                 if (ncData.message) {
                                     //
                                 } else {
-                                    this.domain.setNcData(ncData);
+                                    this.domain.ncData.set(ncData);
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
                                     // this.eraseRedBorders();
@@ -1183,6 +1197,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 }
             });
     }
+    
 
     changeState(): void {
         this.clearSelectedLetterAndLine();
@@ -1192,7 +1207,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             super.navigateToPage('ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75,
         "autoDisplayPopup84":  isAutoDisplayPopup84});
         } else if (this.ncRecord.ncStatus == 'WD') {
-            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
+            if (this.domain.pwAdmin().allowViewWdPriorToWcl == 'F') {
                 super.navigateToPage('ncidentification');
             } else {
                 let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyDisPop == 'T' && this.ncType.typeDisPopup == 84) : false;
@@ -1246,31 +1261,31 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 super.setHeaderInfo(this.ncRecord);
-                if (this.isFromNcUIConfig) {
+                if (this.isFromNcUIConfig()) {
                     this.setScreenViewOnly(true);
-                    this.currentLetterScope.letterHighest = '';
+                    this.currentLetterScope.update(scope => ({...scope, letterHighest: ''}));
                 } else {
                     let userCanEdit = (this.domain.userHasEditAccess() && this.ncRecord && this.ncRecord.ncStatus
                                         && !this.ncData.recordAlreadyLocked && this.screenPerm && this.domain.relatedNcTypeAllowsEdit());
-                    this.canEditWithoutReverse = false;
-                    this.canEditThisStatus = false;
+                    this.canEditWithoutReverse.set(false);
+                    this.canEditThisStatus.set(false);
                     if (userCanEdit) {
-                        this.canEditThisStatus = (this.ncRecord.ncStatus == "WCA");
-                        if (!this.canEditThisStatus) {
+                        this.canEditThisStatus.set(this.ncRecord.ncStatus == "WCA");
+                        if (!this.canEditThisStatus()) {
                             switch (this.ncRecord.ncStatus) {
                                 case "VD":
-                                    this.canEditWithoutReverse = false;
+                                    this.canEditWithoutReverse.set(false);
                                     break;
                                 case "CLS":
-                                    this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                                    this.canEditWithoutReverse.set(this.ncPwAdmin.alwEditWoRevCls == 'T');
                                     break;
                                 default:
-                                    this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
+                                    this.canEditWithoutReverse.set(this.ncPwAdmin.alwEditWoRev == 'T');
                             }
                         }
                     }
-                    let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser()) || (this.domain.isNCOnHold())) {
+                    let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse();
+                    if (!userCanEdit || !this.canEditThisStatus() || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser()) || (this.domain.isNCOnHold())) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
@@ -1292,21 +1307,24 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
-                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.getTopicSubscribers(), this.notificationService);
+                                this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
                             }
                         }
                     });
                 }
                 this.enableDisableFields();
-                if (this.isFromNcUIConfig) {
+                if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {
                     if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
-                        this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+                        this.openPopup84(this.isScreenViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
                     }
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
-                this.domain.setAllAttachmentBarComponents(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList));
+                this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
+
+                // Trigger change detection for OnPush strategy after async data load
+                this.cdr.markForCheck();
             });
         });
     }
@@ -1315,12 +1333,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser()) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus() || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()));
         }
         if(this.lookUpUIElementById.get(element).attachmentSettings){
             this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly =  this.lookUpUIElementById.get(element).isReadOnly;
         }
-        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.getUserHasViewAccessNcType();
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType();
         this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById.get(element).validationType = validateValue;
         this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
@@ -1341,11 +1359,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
         if (this.ncRecord) {
             if (this.domain.readOnlyForSupplierRestrictedUser()) {
-                this.domain.setProcessEnabled(false);
+                this.domain.processEnabled.set(false);
             } else if (this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA') {
-                this.domain.setProcessEnabled(true);
+                this.domain.processEnabled.set(true);
             } else if (this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA') {
-                this.domain.setProcessEnabled(false);
+                this.domain.processEnabled.set(false);
             }
         }
     }
@@ -1381,9 +1399,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     saveConfiguration(): void {
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.domain.setNcType(this.ncTypeSetupDomain.ncType);
-        this.domain.setNcTypeObject(this.ncTypeSetupDomain.ncType);
-        this.ncType = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
+        this.domain.ncType.set(this.ncTypeSetupDomain.ncType);
+        this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
+        this.ncType = this.domain.ncData().ncTypeObject ? this.domain.ncData().ncTypeObject : this.domain.ncType();
         this.updateRecordsToElementsRelation();
         let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
@@ -1405,8 +1423,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-        //     }
-        // });
     }
 
     openTaskPlanning(): void {
@@ -1429,7 +1445,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.setDefaultContacts([]);
+                    this.domain.defaultContacts.set([]);
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -1473,18 +1489,23 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     setData(data: GApprGroupsToLoginRel): void {
         if (data) {
-            this.assignToTemp = data.loginid;
+            this.assignToTemp.set(data.loginid);
         }
     }
 
     contWithoutSave(): void {
-        this.continueWithoutSaving = true;
+        this.continueWithoutSaving.set(true);
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
-                this.domain.setIsNcUpdating(false);
-                this.domain.setIsNcCreating(false);
-                this.domain.setIsNcCreateInit(false);
-                this.ncLineItem = this.ncDomainData.nclinesCaCo[this.currentLetterScope.currentNumber] = lodash.cloneDeep(this.ncLineItemOrig);
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
+                this.domain.isNcUpdating.set(false);
+                this.domain.isNcCreating.set(false);
+                this.domain.isNcCreateInit.set(false);
+                this.ncDomainData.update(data => {
+                    const updated = {...data};
+                    updated.nclinesCaCo[this.currentLetterScope().currentNumber] = lodash.cloneDeep(this.ncLineItemOrig);
+                    return updated;
+                });
+                this.ncLineItem = lodash.cloneDeep(this.ncLineItemOrig);
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
                 if (this.ncRecord.ncsn) {
                     super.unlockNc(this.ncRecord.ncsn, true);
@@ -1511,7 +1532,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                         
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating()) {
+                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1599,7 +1620,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     openZoomMemoFormCaCo: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm().openZoomMemoForm(element)
     }
 
     displayErrorMessage(message: string): void {
@@ -1614,28 +1635,28 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     allowNavNextLine(): boolean {
-        if (!isNullOrEmpty(this.ncDomainData) && !isNullOrEmpty(this.ncDomainData.nclinesCaCo)
-        && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
-        && this.ncDomainData.nclinesCaCo.length - 1 > this.currentLetterScope.currentNumber
-        && !this.isFromNcUIConfig) {
+        if (!isNullOrEmpty(this.ncDomainData()) && !isNullOrEmpty(this.ncDomainData().nclinesCaCo)
+        && (this.currentLetterScope().currentNumber != null || this.currentLetterScope().currentNumber != undefined)
+        && this.ncDomainData().nclinesCaCo.length - 1 > this.currentLetterScope().currentNumber
+        && !this.isFromNcUIConfig()) {
             return false;
         }
         return true;
     }
 
     allowNavPreviousLine(): boolean {
-        if (!isNullOrEmpty(this.ncDomainData) && !isNullOrEmpty(this.ncDomainData.nclinesCaCo)
-        && (this.currentLetterScope.currentNumber != null || this.currentLetterScope.currentNumber != undefined)
-        && this.currentLetterScope.currentNumber > 0
-        && !this.isFromNcUIConfig) {
+        if (!isNullOrEmpty(this.ncDomainData()) && !isNullOrEmpty(this.ncDomainData().nclinesCaCo)
+        && (this.currentLetterScope().currentNumber != null || this.currentLetterScope().currentNumber != undefined)
+        && this.currentLetterScope().currentNumber > 0
+        && !this.isFromNcUIConfig()) {
             return false;
         }
         return true;
     }
 
     showNextSplittedWarningMessage(): void {
-        if (this.splittedWarningMsgs?.length) {
-            this.warningMessage = this.splittedWarningMsgs[0];
+        if (this.splittedWarningMsgs()?.length) {
+            this.warningMessage = this.splittedWarningMsgs()[0];
             this.showSplittedWarningYesNo();
         } else {
             this.processToNextStatus(true);
@@ -1651,13 +1672,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	}
     
     clickSplittedWarningYes(): void {
-        this.splittedWarningMsgs.splice(0, 1);
+        this.splittedWarningMsgs.update(msgs => { msgs.splice(0, 1); return msgs; });
         this.showNextSplittedWarningMessage();
     }
 
     openPopup(popupVal: number): void {
         if (popupVal === 84) {
-            this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
+            this.openPopup84(this.isScreenViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
             let lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
@@ -1698,7 +1719,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     canEditPopup(): boolean {
-        return !this.isStatusViewOnly 
+        return !this.isStatusViewOnly() 
             && this.screenPerm
             && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
     }
@@ -1713,26 +1734,26 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
 	getAllAttachments() {
-        this.domain.setAllAttachmentBarComponents([]);
-        this.elementComponentList.forEach(component => {
+        this.domain.allAttachmentBarComponents.set([]);
+        this.elementComponentList().forEach(component => {
             if (component.getElement().elementType.startsWith("attachmentbar")) {
                 // Update the local settings objects (source) instead of attachment bar's input signal
                 if (component.getElement().id == "causeDescription") {
                     this.causeAttachSettings = {
                         ...this.causeAttachSettings,
-                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getNcData().ncPn, null, "Cause Description", this.ncRecord.ncsn)
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData().ncPn, null, "Cause Description", this.ncRecord.ncsn)
                     };
                 } else if (component.getElement().id == "correctiveActionDescription") {
                     this.correctiveActionAttachSettings = {
                         ...this.correctiveActionAttachSettings,
-                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.getNcData().ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
+                        additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData().ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
                     };
                 }
-                this.domain.getAllAttachmentBarComponents().push(component.getAttachmentBarComponent());
+                this.domain.allAttachmentBarComponents().push(component.getAttachmentBarComponent());
             }
         });
         // Update prevAttachGrp by updating local settings objects
-        this.domain.getAllAttachmentBarComponents().forEach(att => {
+        this.domain.allAttachmentBarComponents().forEach(att => {
             const currentSettings = att.settings();
             // Note: We can't directly update settings here as we don't know which local object to update
             // The parent should have already set prevAttachGrp before calling getAllAttachments
@@ -1747,8 +1768,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
         // Build settings array from component settings
         let dmAttachmentSettings: TipAttachmentSettings[] = [];
-        this.domain.getAllAttachmentBarComponents().forEach(att => {
-            const element = this.elementComponentList.find(comp =>
+        this.domain.allAttachmentBarComponents().forEach(att => {
+            const element = this.elementComponentList().find(comp =>
                 comp.getElement().elementType.startsWith("attachmentbar") &&
                 comp.getAttachmentBarComponent() === att
             );
@@ -1776,7 +1797,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     popupDataOkclicked(): void {
         if (this.ncType && this.ncType.frcCmpltCaPop == 'T') {
-            let updatedNcLine = this.ncDomainData.nclinesCaCo.find(ncLine => ncLine.ncLetter == this.domain.getPopupOkClickedData().letter);
+            let updatedNcLine = this.ncDomainData().nclinesCaCo.find(ncLine => ncLine.ncLetter == this.domain.popupOkClickedData().letter);
             updatedNcLine.isLetterUpdating = "T";
             updatedNcLine.popupComplete = 'T';
             this.saveData();
@@ -1785,7 +1806,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     isPopupDetailsDisabled(): boolean {
         return !this.ncType?.typeCaPopup
-                || this.isFromNcUIConfig
+                || this.isFromNcUIConfig()
                 || !this.domain.relatedNcTypeAllowsEdit()
                 || !this.ncLineItem
                 || !this.ncLineItem?.ncLetter;

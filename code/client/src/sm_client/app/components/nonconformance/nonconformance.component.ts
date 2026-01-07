@@ -1,6 +1,6 @@
 ﻿'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, viewChild, effect } from '@angular/core';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -112,6 +112,7 @@ type SplitLetterDataType = {
 	selector: 'nonconformance',
 	templateUrl: './nonconformance.html',
     standalone: true,
+    // changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -214,18 +215,18 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncTabUrlMap: Map<string, string> = new Map();
     isCreateApprovalGroup: boolean;
 
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    @ViewChild('forceReassignGrid') forceReassignGrid: GridComponent;
-    @ViewChild('splitLetterGrid') splitLetterGrid: GridComponent;
-    @ViewChild('splitGrid') splitGrid: GridComponent;
-    @ViewChild('modifyKeyDataGrid') modifyKeyDataGrid: GridComponent;
-    @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
-    @ViewChild('ncLetterListGrid') ncLetterListGrid: GridComponent;
-    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild('ncDiscDescHtmlEditor') ncDiscDescCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild('ncDispInstHtmlEditor') ncDispInstContainer: DxHtmlEditorComponent;
-    @ViewChild('refToMemoTextHtmlEditor') refToMemoTextContainer: DxHtmlEditorComponent;
+    tipDownloadFileComponent = viewChild.required<TipDownloadFileComponent>(TipDownloadFileComponent);
+    tipEmailReportComponent = viewChild.required<TipEmailReportComponent>(TipEmailReportComponent);
+    forceReassignGrid = viewChild.required<GridComponent>('forceReassignGrid');
+    splitLetterGrid = viewChild.required<GridComponent>('splitLetterGrid');
+    splitGrid = viewChild.required<GridComponent>('splitGrid');
+    modifyKeyDataGrid = viewChild.required<GridComponent>('modifyKeyDataGrid');
+    purchasingDetailGrid = viewChild.required<GridComponent>('purchasingDetailGrid');
+    ncLetterListGrid = viewChild.required<GridComponent>('ncLetterListGrid');
+    documentReversalCommentsContainer = viewChild.required<DxHtmlEditorComponent>('documentReversalCommentsContainer');
+    ncDiscDescCommentsContainer = viewChild.required<DxHtmlEditorComponent>('ncDiscDescHtmlEditor');
+    ncDispInstContainer = viewChild.required<DxHtmlEditorComponent>('ncDispInstHtmlEditor');
+    refToMemoTextContainer = viewChild.required<DxHtmlEditorComponent>('refToMemoTextHtmlEditor');
     isWorkflowEnabled: boolean;
     workFlowStepFind: string;
     purchasingDetailsData: PurchasingDetailReceipt[];
@@ -233,59 +234,97 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncTaskPlanGridData: any;
     priorOpNotCompletedMsg: string;
     failedOpCodeList: any[];
-    @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
+    incompleteOpModal = viewChild.required<ElementRef>('incompleteOpModal');
     incompleteOpCodeGridId: string;
 
-    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassignFindForm.componentSetter(element);
-    }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDown.componentSetter(element);
-    }
+    reassignFindFormRef = viewChild(ReassigneeFindFormComponent);
+
+    infoDrillDownRef = viewChild(TipInfoDrilldownComponent);
+
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-        this.auditTrailComponent.componentSetter(element);
-    }
-    @ViewChild(StepOrderFindFormComponent) set stepOrderFindFormInit(element: StepOrderFindFormComponent) {
-        this.domain.stepOrderFindForm.componentSetter(element);
-    }
+    auditTrailComponentRef = viewChild(TipAuditTrailComponent);
+
+    stepOrderFindFormRef = viewChild(StepOrderFindFormComponent);
+
     serialAssignFindForm = new LazyLoadedChildHelper<SerialAssignFindFormComponent>();
-    @ViewChild(SerialAssignFindFormComponent) set serialAssignFindFormInit(element: SerialAssignFindFormComponent) {
-        this.serialAssignFindForm.componentSetter(element);
-    }
+    serialAssignFindFormRef = viewChild(SerialAssignFindFormComponent);
+
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild("partNumberFindFormParent") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>("partNumberFindFormParent");
 
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
-        this.linkedCaCreationPrompt.componentSetter(element);
-    }
-    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
-        this.domain.tipSfeClockComponent.componentSetter(element);
-    }
-    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
-        this.domain.ncWorkFlowStatus.componentSetter(element);
-    }
+    linkedCaCreationPromptRef = viewChild(TipLinkedCaCreationPromptComponent);
+
+    tipSfeClockRef = viewChild(TipSfeClockComponent);
+
+    ncWorkFlowStatusRef = viewChild(NcWorkFlowHoldStatusPromptComponent);
 
     ncSubscriptionComponent = new LazyLoadedChildHelper<NcSubscriptionComponent>();
-    @ViewChild(NcSubscriptionComponent) set ncSubscriptionComponentInit(element: NcSubscriptionComponent) {
-        this.ncSubscriptionComponent.componentSetter(element);
-    }
-    @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
-        this.domain.popup5WhyComponent.componentSetter(element);
-    }
-    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
-        this.domain.tipPopupComponent.componentSetter(element);
-    }
+    ncSubscriptionComponentRef = viewChild(NcSubscriptionComponent);
 
-    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
-        this.domain.ncTypeListModal.componentSetter(element);
-    }
+    fiveWhyPopUpRef = viewChild(Popup5WhyComponent);
+
+    tipPopupRef = viewChild(TipPopupComponent);
+
+    ncTypeListModalRef = viewChild<NcTypeListModal>("ncTypeListModal");
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain, router: Router) {
         super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService, router);
+
+        // Setup effects for lazy-loaded components
+        effect(() => {
+            const comp = this.reassignFindFormRef();
+            if (comp) this.reassignFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.infoDrillDownRef();
+            if (comp) this.domain.infoDrillDown.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.auditTrailComponentRef();
+            if (comp) this.auditTrailComponent.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.stepOrderFindFormRef();
+            if (comp) this.domain.stepOrderFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.serialAssignFindFormRef();
+            if (comp) this.serialAssignFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.partNumberFindFormRef();
+            if (comp) this.partNumberFindForm.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.linkedCaCreationPromptRef();
+            if (comp) this.linkedCaCreationPrompt.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.tipSfeClockRef();
+            if (comp) this.domain.tipSfeClockComponent.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.ncWorkFlowStatusRef();
+            if (comp) this.domain.ncWorkFlowStatus.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.ncSubscriptionComponentRef();
+            if (comp) this.ncSubscriptionComponent.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.fiveWhyPopUpRef();
+            if (comp) this.domain.popup5WhyComponent.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.tipPopupRef();
+            if (comp) this.domain.tipPopupComponent.componentSetter(comp);
+        });
+        effect(() => {
+            const comp = this.ncTypeListModalRef();
+            if (comp) this.domain.ncTypeListModal.componentSetter(comp);
+        });
+
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.updateNcTabUrls();
 
@@ -303,7 +342,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.subscriptionIdentifiers = [];
         this.thisContext = this;
 
-        this.ncWorkflowUpdated = false;
+        this.ncWorkflowUpdated.set(false);
 
         // Needed for NC Report
         this.reportTypeList = [];
@@ -317,10 +356,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ngOnInit(): void {
 
-        this.domain.setIsShopFloorNc(this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution'));
+        this.domain.isShopFloorNc.set(this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
-        this.domain.setExternalCreateFlag((!this.domain.getIsShopFloorNc()));
-        if (this.domain.getIsShopFloorNc()) {
+        this.domain.externalCreateFlag.set((!this.domain.isShopFloorNc()));
+        if (this.domain.isShopFloorNc()) {
             this.updateNcTabUrls(true);
         }
         this.moduleName = "NC";
@@ -343,7 +382,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
                 if (this.domain.externalDomain.sfeViewOnly) {
-                    this.domain.setUserHasEditAccess(false);
+                    this.domain.userHasEditAccess.set(false);
                 }
             }
         } else {
@@ -372,8 +411,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ngAfterViewInit() {
-        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
-        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
+        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid()?.getGridInstance());
+        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid()?.getGridInstance());
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
         this.loadPopupCodeSetupData();
@@ -399,12 +438,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     setReassignButton(): void {
-        this.domain.setReassignEnabled(this.domain.getUserHasEditAccess() &&
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess() &&
             this.domain.getNcData() &&
             this.domain.getNcData().ncRecord &&
             this.domain.getNcData().ncRecord.ncStatus != 'VD' &&
             this.domain.getNcData().ncRecord.ncStatus != 'CLS' &&
-            this.domain.getRelatedNcTypeAllowsEdit());
+            this.domain.relatedNcTypeAllowsEdit());
     }
 
     canSupEmail(): boolean {
@@ -514,7 +553,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createCsv(): void {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",
+            this.tipDownloadFileComponent()?.downloadFileFromServer({method: "POST",
                 name: 'nc/downloadCSV',
                 fields: {
                     "data": JSON.stringify(this.prepParamsForCsv())
@@ -527,7 +566,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.validateRequestData(reportType)) {
             let fields = await this.prepParamsForReport(reportType);
             const listContainer = (fields.reportOption != "listOfAllNc") ? "ncsnList" : null;
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields, listContainer: listContainer});
+            this.tipDownloadFileComponent()?.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields, listContainer: listContainer});
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
         }
@@ -546,7 +585,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let isValid = true;
         if (isNullOrUndefinedOrOnlySpaces(this.userData.businessUnit)
             || (reportType == "Report" && ["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption) && !this.domain?.lastQuery?.queryType)
-            || (("selectedCurNc" == this.processReport.reportOption || reportType == "Label") && !this.domain.getHeaderInfo().ncsn)
+            || (("selectedCurNc" == this.processReport.reportOption || reportType == "Label") && !this.domain.headerInfo().ncsn)
             || ("selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.getAllSelectedListRows()))
         ) {
             isValid = false;
@@ -560,7 +599,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             let emailParams = await this.prepParamsForReport("Report");
             const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
-            this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
+            this.tipEmailReportComponent()?.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
         }
     }
 
@@ -584,22 +623,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.populateLineNumReqParams(params);
         if (this.processReport.reportOption == "selectedCurNc" || reportType == "Label") {
             params.ncsnList = [];
-            if (this.domain.getHeaderInfo().ncsn) {
-                params.ncsnList.push(this.domain.getHeaderInfo().ncsn);
+            if (this.domain.headerInfo().ncsn) {
+                params.ncsnList.push(this.domain.headerInfo().ncsn);
             }
         } else if (this.processReport.reportOption == "selectedNc") {
             let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
             params.ncsnList = selectedRows.map(item => item.ncsn);
         } else if (!this.processReport || !this.processReport.reportOption) {
-            params.ncsn = this.domain.getHeaderInfo().ncsn;
+            params.ncsn = this.domain.headerInfo().ncsn;
         } else {
             if (this.domain.lastQuery) {
                 await this.loadListForNcReportDownload(this.domain.lastQuery, undefined, true);
                 params.ncsnList = this.domain.ncListForDownload().map(item => item.ncsn);
             }
         }
-        if(!isNullOrEmptyZeroAsNotNull(this.domain.getHeaderInfo().ncsn)) {
-            params.ncsn = this.domain.getHeaderInfo().ncsn;
+        if(!isNullOrEmptyZeroAsNotNull(this.domain.headerInfo().ncsn)) {
+            params.ncsn = this.domain.headerInfo().ncsn;
         }
         return params;
     }
@@ -735,13 +774,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     };
                     let emailParams = await this.prepParamsForReport("Report");
                     const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer}, emailData);
+                    this.tipEmailReportComponent()?.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer}, emailData);
                 }
             } );
     }
 
     isEditingRecord(): boolean {
-        return (this.domain.getIsNcUpdating() || this.domain.getIsNcCreating());
+        return (this.domain.isNcUpdating() || this.domain.isNcCreating());
     }
 
     allowPrev(): boolean {
@@ -840,19 +879,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowSubscription(): boolean {
-        return !this.domain.isNCOnHold() && this.domain.getHeaderInfo().ncSubscriptionNcsn && (this.domain.getPwAdmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwAdmin().allowSubscribeAllLogin === 'T');
+        return !this.domain.isNCOnHold() && this.domain.headerInfo().ncSubscriptionNcsn && (this.domain.getPwAdmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwAdmin().allowSubscribeAllLogin === 'T');
     }
 
     allowModifyKeyData(): boolean {
-        let headerInfo = this.domain.getHeaderInfo();
+        let headerInfo = this.domain.headerInfo();
         let ncData = this.domain.getNcData();
-        return !this.domain.isNCOnHold() && headerInfo.keyDataNcsn && this.domain.getPwAdmin().allowEditKeyData === 'T' && ncData && ncData.seralized && !this.domain.getLockedByOther();
+        return !this.domain.isNCOnHold() && headerInfo.keyDataNcsn && this.domain.getPwAdmin().allowEditKeyData === 'T' && ncData && ncData.seralized && !this.domain.lockedByOther();
     }
 
     allowPrintLabel(): boolean {
         return (
             !this.domain.isNCOnHold() &&
-            this.domain.getHeaderInfo().keyDataNcsn &&
+            this.domain.headerInfo().keyDataNcsn &&
             this.domain.getNcData() &&
             this.domain.getNcData().ncTypeObject &&
             (this.domain.getNcData().ncTypeObject.printLabels === 'T')
@@ -908,12 +947,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     processCancelChanges(isNewRecord?: boolean): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
-			this.domain.setIsNcUpdating(false);
-			this.domain.setIsNcCreating(false);
-			this.domain.setIsNcCreateInit(false);
-			this.dmWhereUsedDataChanged = false;
-			this.domain.setDispositionManagerDispositionChanged(false);
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
+			this.domain.isNcUpdating.set(false);
+			this.domain.isNcCreating.set(false);
+			this.domain.isNcCreateInit.set(false);
+			this.dmWhereUsedDataChanged.set(false);
+			this.domain.dispositionManagerDispositionChanged.set(false);
 
             if(!isNewRecord) {
                 this.setRecord(this.domain.getNcData());
@@ -966,7 +1005,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     saveData(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
             this.domain.dispatchEvent("NC_RECORD_SAVE");
         });
     }
@@ -976,7 +1015,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if(this.ncRecord && this.ncRecord.ncsn){
             this.getNcTaskPlanGridDataAndValidate();
         }else{
-            TipAttachmentBarComponent.saveAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
             });
         }
@@ -990,7 +1029,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     setRecord(record): void {
         if (record) {
             this.domain.setSelectedListRow(record);
-            this.domain.setRelatedNcTypeAllowsEdit(this.getNcTypeAllowEdit());
+            this.domain.relatedNcTypeAllowsEdit.set(this.getNcTypeAllowEdit());
 
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,
@@ -1008,7 +1047,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
                         this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
-                        this.domain.setNcTypeObject(data.ncTypeObject);
+                        this.domain.ncTypeObject.set(data.ncTypeObject);
                         this.setHeaderInfo(data.ncRecord);
                         this.clearSelectedLetterAndLine();
                         this.domain.dispatchEvent("NC_RECORD_CHANGED");
@@ -1103,7 +1142,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     documentReversalClickCancel() {
         if(this.isEditingRecord()) {
             this.documentReversalCommentModel = "";
-            this.domain.setIsNcUpdating(false);
+            this.domain.isNcUpdating.set(false);
         }
     }
 
@@ -1165,7 +1204,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         let params1: NonconformanceGetRequestDTO = {
                             "loginId":        this.userData.loginId,
                             "businessUnit":   this.userData.businessUnit,
-                            "ncsn":           this.domain.getHeaderInfo().ncsn,
+                            "ncsn":           this.domain.headerInfo().ncsn,
                             "securityGroups": this.userData.securityGroups,
                         };
                         this.nonconformanceService.getNcRecord(params1).subscribe(record => {
@@ -1178,7 +1217,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 let ncData = this.domain.getNcData();
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
-                                this.domain.setIsNcUpdating(false);
+                                this.domain.isNcUpdating.set(false);
                                 const currentRoute = this.tipSharedService.stateInfoService.getCurrentState();
                                 this.navigate([currentRoute], {});
                                 this.domain.setProcessEnabled(true);
@@ -1190,8 +1229,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         if (selectedListRow) {
                             selectedListRow.ncStatus = documentReversalNcStatus;
                         }
-                        let headerInfo = this.domain.getHeaderInfo();
-                        this.domain.setHeaderInfo({...headerInfo, ncStatus: documentReversalNcStatus});
+                        let headerInfo = this.domain.headerInfo();
+                        this.domain.headerInfo.set({...headerInfo, ncStatus: documentReversalNcStatus});
 
                     }
 
@@ -1228,7 +1267,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     forceReassignClickOk(): void {
-        let dataGrid = this.forceReassignGrid?.getGridInstance();
+        let dataGrid = this.forceReassignGrid()?.getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData()[0];
         if (selectedRow && selectedRow != null && selectedRow.loginid && selectedRow.loginid != null) {
             hideModal('#forceReassignModal');
@@ -1257,12 +1296,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.domain.setIsNcUpdating(true);
+                    this.domain.isNcUpdating.set(true);
                 }
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer(), editorConfig);
     }
 
     isProcessEnabled(): boolean {
@@ -1346,7 +1385,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             if (result) {
                 let nc = this.domain.getNcData();
-                if (this.domain.getLockedByOther()) {
+                if (this.domain.lockedByOther()) {
                     result = false;
                 } else if (nc && nc.ncsn == this.domain.getNcData().ncsn) {
                     //multiple work orders?
@@ -1447,7 +1486,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
             } else {
-                let datagrid = this.splitGrid?.getGridInstance();
+                let datagrid = this.splitGrid()?.getGridInstance();
                 datagrid.clearSelection();
             }
             showModal("#splitTraceChoose");
@@ -1459,7 +1498,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
             } else {
-                let datagrid = this.splitGrid?.getGridInstance();
+                let datagrid = this.splitGrid()?.getGridInstance();
                 datagrid.clearSelection();
             }
             showModal("#splitTraceChoose");
@@ -1471,7 +1510,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!this.splitLetterConfig) {
                 this.splitLetterConfig = this.getTraceableSplitGridConfig(true);
             } else {
-                let datagrid = this.splitLetterGrid?.getGridInstance();
+                let datagrid = this.splitLetterGrid()?.getGridInstance();
                 datagrid.clearSelection();
             }
             this.letterValues = [];
@@ -1682,7 +1721,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncTraceSplitClickOK() {
-        let grid = this.splitGrid?.getGridInstance();
+        let grid = this.splitGrid()?.getGridInstance();
         let selected = grid.getSelectedRowsData();
         // validate
         if (this.splitGridData.length == this.splitSelectCount) {
@@ -1742,7 +1781,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         params.businessUnit = this.userData.businessUnit;
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
-        params.copyNcTaskPlan = this.domain.getCopyNcTaskPlan();
+        params.copyNcTaskPlan = this.domain.copyNcTaskPlan();
         if (selectedListRow.ncStatus === 'WD') {
             params.splitFromDisposition = true;
         } else {
@@ -1766,7 +1805,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncLetterSplitClickOK() {
-        let grid = this.splitLetterGrid?.getGridInstance();
+        let grid = this.splitLetterGrid()?.getGridInstance();
         let selected = grid.getSelectedRowsData();
 
         this.validateSplitByLetter(selected).then(newNcQty => {
@@ -1790,7 +1829,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         params.splitList = selected;
         params.newNcQuantity = newNcQty;
-        params.copyNcTaskPlan = this.domain.getCopyNcTaskPlan();
+        params.copyNcTaskPlan = this.domain.copyNcTaskPlan();
         this.nonconformanceService.splitNcLetter(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1944,7 +1983,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 let index: number = ncData.nclines.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter);
                                 if(index == -1) {
                                     ncData.nclines.push(editingLineItem);
-                                } else if(this.domain.getChildNcNotSaved()) {
+                                } else if(this.domain.childNcNotSaved()) {
                                     ncData.nclines[index] = editingLineItem;
                                 } else {
                                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem = ncData.nclines[index];
@@ -1960,7 +1999,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 let index: number = ncData.nclinesD.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter && lineItem.lineNumber === editingLineItem.lineNumber);
                                 if(index == -1) {
                                     ncData.nclinesD.push(editingLineItem);
-                                } else if(this.domain.getChildNcNotSaved()) {
+                                } else if(this.domain.childNcNotSaved()) {
                                     ncData.nclinesD[index] = editingLineItem;
                                 } else {
                                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem = ncData.nclinesD[index];
@@ -1977,11 +2016,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     let ncTypeObj = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.domain.setNcType(ncTypeObj);
-                    this.domain.setNcTypeObject(ncTypeObj);
+                    this.domain.ncTypeObject.set(ncTypeObj);
                     this.domain.setSelectedListRow(data);
                     this.setHeaderInfo(this.domain.getNcData().ncRecord);
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
-                    this.domain.setIsFromChildNc(!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData));
+                    this.domain.isFromChildNc.set(!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData));
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
                     const routePath = stateToGo;
@@ -1999,7 +2038,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     onDoneClick(): void {
-        this.domain.setIsDoneButtonClicked(true);
+        this.domain.isDoneButtonClicked.set(true);
         if (this.domain.externalDomain) {
             this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
             // Dispatch UPDATE_OP_STATUS event to refresh operation grid in SFE
@@ -2023,7 +2062,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let params = {"ncsn": this.domain.partSerialModalParentNc, "fromPartSerialModal": true, "stateToReturn":  this.domain.stateToReturn};
             const routePath = stateToGo;
             this.navigate([routePath], params);
-            this.domain.setFromPartSerialModal(false);
+            this.domain.fromPartSerialModal.set(false);
             this.domain.partSerialModalParentNc = 0;
         } else if (this.domain.previousState && isNullOrUndefined(this.domain.parentncsn) && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             let params = {
@@ -2065,7 +2104,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     let message = this.lang()["UNSAVED_QUERIES"];
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.domain.setChildNcNotSaved(true);
+                            this.domain.childNcNotSaved.set(true);
                             this.processNcToNxtState();
                         }
                     });
@@ -2098,7 +2137,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     let ncTypeObj2 = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.domain.setNcType(ncTypeObj2);
-                    this.domain.setNcTypeObject(ncTypeObj2);
+                    this.domain.ncTypeObject.set(ncTypeObj2);
                     this.setHeaderInfo( this.domain.getNcData().ncRecord);
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = {'ncsn': this.domain.getNcData().ncRecord.ncsn };
@@ -2113,7 +2152,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showModifyKeyData(): void {
-        let headerInfo = this.domain.getHeaderInfo();
+        let headerInfo = this.domain.headerInfo();
         let ncData = this.domain.getNcData();
         if (headerInfo.keyDataNcsn) {
             this.lockNc(ncData.ncsn).then( data => {
@@ -2186,7 +2225,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getFilteredKeyDataGridData() {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
@@ -2247,7 +2286,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataFirst(): boolean {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
@@ -2262,7 +2301,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataPrev(): boolean {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
@@ -2277,7 +2316,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataNext(): boolean {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
@@ -2292,7 +2331,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowKeyDataLast(): boolean {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         if (dataGrid && !this.canSaveKeyData()) {
             let keys = dataGrid.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
@@ -2315,12 +2354,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     firstKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(0), false);
     }
 
     prevKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
         if (!listNullOrEmpty(keys)) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
@@ -2328,7 +2367,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     nextKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
         if (!listNullOrEmpty(keys)) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
@@ -2336,7 +2375,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     lastKeyData(): void {
-        let dataGrid = this.modifyKeyDataGrid?.getGridInstance();
+        let dataGrid = this.modifyKeyDataGrid()?.getGridInstance();
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
 
@@ -2418,7 +2457,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     drilldownAssignedTo(): void {
         this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.getHeaderInfo().ncWhoResp,
+            drilldownValue: this.domain.headerInfo().ncWhoResp,
             businessUnit: this.userData.businessUnit
         });
     }
@@ -2426,14 +2465,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.getHeaderInfo().whoModified,
+            drilldownValue: this.domain.headerInfo().whoModified,
             businessUnit: this.userData.businessUnit
         });
     }
 
     allowCopyToClipboard(): boolean {
         let ncData = this.domain.getNcData();
-        return ncData && ncData.ncsn && !this.domain.getIsNcCreating();
+        return ncData && ncData.ncsn && !this.domain.isNcCreating();
     }
 
     copyToClipboard(): void {
@@ -2451,14 +2490,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let customDataParams: AuditTrailCustomDataParams = {
             moduleFk: this.domain.getNcType().ncTypePk,
             moduleRev: this.domain.getNcType().typeRev,
-            moduleSn: this.domain.getHeaderInfo().ncsn,
+            moduleSn: this.domain.headerInfo().ncsn,
             filterConditions: (elementData: NcCustomData, selectedAuditRecord: any) => {
                 return (!elementData.ncLetter || elementData.ncLetter == selectedAuditRecord.ncLetter) &&
                     (!elementData.ncLine || elementData.ncLine == selectedAuditRecord.lineNumber);
             }
         }
         this.auditTrailComponent.loadComponent().then(element => {
-            element.showAuditTrail("NC", this.domain.getHeaderInfo().ncsn, this.domain.getHeaderInfo().businessUnit, customDataParams);
+            element.showAuditTrail("NC", this.domain.headerInfo().ncsn, this.domain.headerInfo().businessUnit, customDataParams);
         });
     }
 
@@ -2499,7 +2538,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data.ncType) {
                     this.ncTypeSetupDomain.saveNcTypeCallback(data.ncType, params.newNcType);
                     this.domain.setNcType(data.ncType);
-                    this.domain.setNcTypeObject(data.ncType);
+                    this.domain.ncTypeObject.set(data.ncType);
                     let ncData = this.domain.getNcData();
                     this.ncType = ncData.ncTypeObject ? ncData.ncTypeObject : this.domain.getNcType();
                 }
@@ -2574,7 +2613,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             params.defaultLine = ncData.nclines[0];
         }
         this.lockNc(ncData.ncRecord.ncsn).then( data => {
-            if (this.domain.lockedNcsn == ncData.ncRecord.ncsn && !this.domain.getLockedByOther()) {
+            if (this.domain.lockedNcsn == ncData.ncRecord.ncsn && !this.domain.lockedByOther()) {
                 this.linkedCaCreationPrompt.loadComponent().then(element => {
                     element.openLinkedCaCreationPrompt(params)
                 });
@@ -2707,9 +2746,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.ncDiscDescCommentsContainer, editorConfig);
-        setHtmlConfigToComponent(this.ncDispInstContainer, editorConfig);
-        setHtmlConfigToComponent(this.refToMemoTextContainer, editorConfig);
+        setHtmlConfigToComponent(this.ncDiscDescCommentsContainer(), editorConfig);
+        setHtmlConfigToComponent(this.ncDispInstContainer(), editorConfig);
+        setHtmlConfigToComponent(this.refToMemoTextContainer(), editorConfig);
     }
 
     getNcLetterListGridColumns(): TipGridColumn[] {
@@ -2814,7 +2853,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.isWorkflowEnabled = false;
         }
         if (ncData && ncData.ncStatus) {
-            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && ncData.ncStatus == "WD" && this.domain.getUserHasEditAccess() && this.domain.getRelatedNcTypeAllowsEdit())
+            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && ncData.ncStatus == "WD" && this.domain.userHasEditAccess() && this.domain.relatedNcTypeAllowsEdit())
                 || ( !pwadminExt ||  pwadminExt.allowModifyNcWorkflow === "F");
         } else {
             this.isWorkflowReadOnly = true;
@@ -2899,9 +2938,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
                     this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
                     this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
-                    this.domain.setIsNcUpdating(true);
+                    this.domain.isNcUpdating.set(true);
                     if (this.domain.isShopFloorNc()) {
-                        this.ncWorkflowUpdated = true;
+                        this.ncWorkflowUpdated.set(true);
                     }
                     this.saveNcData(this.ncRecord);
                 }
@@ -3101,7 +3140,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     updateLockStatus(lockSn: number, lockByOther: boolean): void {
         this.domain.lockedNcsn = lockSn;
-        this.domain.setLockedByOther(lockByOther);
+        this.domain.lockedByOther.set(lockByOther);
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<void> {
@@ -3219,7 +3258,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             contacts[1] = data.contactList[1];
                         }
                     }
-                    this.domain.setDefaultContacts(contacts);
+                    this.domain.defaultContacts.set(contacts);
                 }
             });
         }
@@ -3261,7 +3300,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dateAndAssgnToList:any[] = [];
         let dateList:any[] = [];
         let assignToList: any[] = [];
-        let ncTypeObject = this.domain.getNcTypeObject();
+        let ncTypeObject = this.domain.ncTypeObject();
         for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
             if(((this.ncRecord.ncStatus == 'WD' && ncTypeObject.validateAssignedToDueDateWd == 'T') || (this.ncRecord.ncStatus == 'WCL' && ncTypeObject.validateAssignedToDueDateWcl == 'T')) && (isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))){
                 if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))
@@ -3300,7 +3339,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         {
             this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
-            TipAttachmentBarComponent.saveAttachmentBars(this.domain.getAllAttachmentBarComponents()).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
             });
         }
@@ -3311,14 +3350,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (failedOpCodeList) {
             this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             this.failedOpCodeList =  failedOpCodeList;
-            showModal(this.incompleteOpModal.nativeElement);
+            showModal(this.incompleteOpModal().nativeElement);
             return;
         }
         this.checkClockOn();
     }
 
     ncPopuDataClickOk(data: popupOkClickType) : void {
-        this.domain.setPopupOkClickedData(data);
+        this.domain.popupOkClickedData.set(data);
         this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");
     }
 
@@ -3355,11 +3394,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     shouldWoBeVisibleInHeader() {
-        return !isNullOrEmpty(this.domain.getHeaderInfo().workOrder);
+        return !isNullOrEmpty(this.domain.headerInfo().workOrder);
     }
 
     shouldRecNumBeVisibleInHeader() {
-        return !isNullOrEmpty(this.domain.getHeaderInfo().ncRecNum);
+        return !isNullOrEmpty(this.domain.headerInfo().ncRecNum);
     }
 
 	areNavigationButtonsHidden(): boolean {
@@ -3409,7 +3448,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     promptUserForTaskPlanCopy(selected: any, newNcQty: number, isLetterSplit: boolean): void {
         // prompt user for task planning copy based on nc type setup
-        this.domain.setCopyNcTaskPlan(false);
+        this.domain.copyNcTaskPlan.set(false);
         let ncData = this.domain.getNcData();
         if (ncData.nclinesD.length > 0) {
             let lineNumbers:any = null;
@@ -3455,7 +3494,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
 
                 } else if (ncData.ncTypeObject.splitNcWithTaskPlan === "A") {
-                    this.domain.setCopyNcTaskPlan(true);
+                    this.domain.copyNcTaskPlan.set(true);
                     let message = this.getVariMessage("NONCONFORMANCE_SPLIT_AUTO");
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.ncSplit(selected, newNcQty, isLetterSplit);
@@ -3503,7 +3542,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let message = this.getVariMessage("NONCONFORMANCE_SPLIT_ONE_OR_MORE_NC_LETTER").replace('%1%', linesWithTaskPlan);
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.domain.setCopyNcTaskPlan(true);
+                this.domain.copyNcTaskPlan.set(true);
             }
             this.ncSplit(selected, newNcQty, isLetterSplit)
         });
@@ -3533,8 +3572,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.setSelectedListRow(null);
             this.domain.clearSelectedData();
 
-            this.domain.setIsNcCreating(true);
-            this.domain.setIsNcCreateInit(true);
+            this.domain.isNcCreating.set(true);
+            this.domain.isNcCreateInit.set(true);
             if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
                 $('#ncDisposition').hide();
             }
@@ -3543,14 +3582,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (this.domain.isShopFloorNc()) {
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
-                    this.domain.setIsNcCreating(false);
+                    this.domain.isNcCreating.set(false);
                     this.warningMessage = this.lang().NC_REQUIRES_SERIAL_NUMBERS;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
             if (pass) {
                 this.domain.setNcType(ncType);
-                this.domain.setNcTypeObject(ncType);
+                this.domain.ncTypeObject.set(ncType);
                 this.clearSelectedLetterAndLine();
                 this.navigateToIdentification(null, true);
             }
