@@ -4063,7 +4063,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.currentInspectorRemarks = data.memoText;
         }
         this.inspectionData.ipRec.remarksUpdated = true;
-        this.saveinspectorRemarksAttachments(data.attachmentGrp);
+        const attachmentGrp = data.attachmentGrp || this.inspectorRemarksAttachSettings.attachmentGrp;
+        this.saveinspectorRemarksAttachments(attachmentGrp);
     }
 
     viewSpcPastResults() {
