@@ -488,8 +488,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     againFunction() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.lang().DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                this.handleFocus(warningMessage, response == this.enums.MESSAGE_DIALOG_BOX.YES);
             });
         } else {
             this.initializeWizardObjs();
