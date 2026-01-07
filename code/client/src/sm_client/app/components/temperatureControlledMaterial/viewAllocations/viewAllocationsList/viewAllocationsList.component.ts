@@ -121,7 +121,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "queryType":    'IM_VIEW_ALLOC',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     false
+            "autoLoad":     !this.domain.currentGridResults?.length
         };
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.updateGridRow();

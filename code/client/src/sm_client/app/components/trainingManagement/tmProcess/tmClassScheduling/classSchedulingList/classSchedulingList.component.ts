@@ -48,7 +48,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             "queryType":    'TM_CLS',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !this.domain.originalGridData?.length,
             "addCol":       this.domain.addCol
         };
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
@@ -71,7 +71,6 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         this.tmTrainingClassListData = [];
         if (this.domain.originalGridData) {
             this.tmTrainingClassListData = this.domain.originalGridData;
-            this.queryArg.autoLoad = false;
             this.updateDataSource();
         } else if (this.domain.lastQuery) {
             this.queryData(this.domain.lastQuery);

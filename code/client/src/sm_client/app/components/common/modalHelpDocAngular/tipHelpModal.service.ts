@@ -165,7 +165,7 @@ export class TipHelpModalService {
 
     getHelpDocRoot() {
         let helpDocRoot = "../../tipqa-help";
-        if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
+        if (this.userData?.businessUnitObj?.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
         }
         if (!environment.production && !isNullOrEmpty(environment.nonProductionHelpDocRoot)) {
@@ -340,7 +340,7 @@ export class TipHelpModalService {
             // TODO: Fix hlog usage - $log.info("OLD SOURCE: " + videoElementSrc);
 
             let newSrc = videoElementSrc.replaceAll("../", "");
-            if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
+            if (this.userData?.businessUnitObj?.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
                 newSrc = this.userData.businessUnitObj.webHelpRootDir + "/helpDoc/WHP/Content/" + newSrc;
                 newSrc = newSrc.replaceAll(" ", "%20");
             } else {

@@ -72,7 +72,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             "queryType":           'TCM_VIEW_TRANS',
             "accessName":          '',
             "useDefault":          true,
-            "autoLoad":            false,
+            "autoLoad":            !this.domain.viewTransactionsListGridData?.length,
         };
     }
 

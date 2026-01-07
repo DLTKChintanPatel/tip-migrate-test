@@ -89,7 +89,7 @@ IF EXIST ..\server\TipQAWeb\src\main\webapp\views\main.* (
 )
 
 REM Copy artifacts to java project and build. 
-xcopy /Y/S dist\tipiframe "..\server\TipQAWeb\src\main\webapp\views\"
+xcopy /Y/S dist\tipiframe\browser "..\server\TipQAWeb\src\main\webapp\views\"
 copy /Y product\sfe\login.html "..\server\TipQAWeb\src\main\webapp\sfe\"
 copy /Y product\sfe\home.html "..\server\TipQAWeb\src\main\webapp\sfe\"
 copy /Y dist\tipiframe\index.spa.html "..\server\TipQAWeb\src\main\webapp\sfe\"
