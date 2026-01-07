@@ -906,7 +906,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                 }
             }
-            if (this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
+            if (((this.ncRecord.ncStatus == 'WD' && this.ncType.validateAssignedToDueDateWd == 'T') ||
+                 (this.ncRecord.ncStatus == 'WCL' && this.ncType.validateAssignedToDueDateWcl == 'T')) &&
+                this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
                 dateActionDueRequiredButEmptyForTasks += "\n" + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
 				this.ncTaskPlanGrid.refocusGridRow(this.ncTaskPlanGridData[i]);
                 this.validFail = true;
