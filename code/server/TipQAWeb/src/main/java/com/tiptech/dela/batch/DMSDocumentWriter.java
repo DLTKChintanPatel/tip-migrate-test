@@ -136,7 +136,7 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
         metadata.put("fileName", source.getFilename());
         metadata.put("documentTitle", source.getDocTitle());
         metadata.put("revisionNumber", source.getDocRev());
-        metadata.put("dm_status", source.getDmStatus());
+        metadata.put("dm_status", mapDmStatusToSingleChar(source.getDmStatus()));
         metadata.put("deptNumber", source.getDeptNumber());
         metadata.put("dmCategory", source.getDmCategory());
         metadata.put("dmTypeCode", source.getDmTypeCode());
@@ -158,5 +158,37 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
             return filename.substring(filename.lastIndexOf(".") + 1).toLowerCase();
         }
         return "unknown";
+    }
+
+    /**
+     * Map DM_DOCUMENT.DM_STATUS to dela_documents constraint values.
+     *
+     * Constraint: dm_status IN ('R', 'A', 'D', 'V')
+     *
+     * Mapping based on TIP DM_DOCUMENT status codes:
+     * - REL (Released) -> R
+     * - WE, WA, WR (Work Entry/Approved/Review) -> A
+     * - OBS (Obsolete) -> V
+     * - VD (Void) -> V
+     * - Others -> D
+     */
+    private String mapDmStatusToSingleChar(String dmStatus) {
+        if (dmStatus == null || dmStatus.isEmpty()) {
+            return "R";
+        }
+
+        switch (dmStatus.toUpperCase().trim()) {
+            case "REL":
+                return "R";
+            case "WE":
+            case "WA":
+            case "WR":
+                return "A";
+            case "OBS":
+            case "VD":
+                return "V";
+            default:
+                return "D";
+        }
     }
 }
