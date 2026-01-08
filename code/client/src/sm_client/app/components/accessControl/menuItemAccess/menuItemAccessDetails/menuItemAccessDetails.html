@@ -2,12 +2,12 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row">
         <div class="col-md-2">
-            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn">{{lang().MODULE_SETUP}}</button>
+            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn">{{vari[0].MODULE_SETUP}}</button>
         </div>
         <div class="col-md-3">
             <div class="row">
                 <div class="col-md-4">
-                    <button id='menuItemAccessDetailsButton2' class="btn" [disabled]="domain.viewOnlyUser" (click)="setDefaultAccessType()">{{lang().DEFAULT_ALL}}</button>
+                    <button id='menuItemAccessDetailsButton2' class="btn" [disabled]="domain.viewOnlyUser" (click)="setDefaultAccessType()">{{vari[0].DEFAULT_ALL}}</button>
                 </div>
                 <div class="col-md-7">
                     <select id="miaDefaultAccessType" class="form-control" [(ngModel)]="defaultAccessType" [disabled]="domain.viewOnlyUser" >
@@ -16,8 +16,8 @@
             </div>
         </div>
         <div class="col-md-3">
-            <button id='menuItemAccessDetailsButton3' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="saveMenuItemAccessList()">{{lang().SAVE}}</button>
-            <button id='menuItemAccessDetailsButton4' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="confirmCancelChanges()">{{lang().CANCEL}}</button>
+            <button id='menuItemAccessDetailsButton3' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="saveMenuItemAccessList()">{{vari[0].SAVE}}</button>
+            <button id='menuItemAccessDetailsButton4' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="confirmCancelChanges()">{{vari[0].CANCEL}}</button>
         </div>
         <div class="col-md-4">
             <button id='menuItemAccessDetailsButton5' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="isFirstRecordDisabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -32,7 +32,7 @@
         [gridConfig]="menuItemAccessListGridConfig"
         [results]="menuItemAccessGridData"
         [stateGenericName]="menuItemAccessListGenericName"
-        [lang]="lang()">
+        [lang]="vari[0]">
     </tip-grid>
 </div>
 
@@ -42,7 +42,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button id='menuItemAccessDetailsButton9' type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{lang().MENU_ITEM_ACCESS_REPORT}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].MENU_ITEM_ACCESS_REPORT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -52,7 +52,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}
+                                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
                                         <input id="miaShowSQLQueryReport" type="checkbox"
                                             [(ngModel)]="showSqlQueryOnReport"/>
                                         </label>
@@ -63,7 +63,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='menuItemAccessDetailsButton10' type="button" class="btn btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='menuItemAccessDetailsButton10' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 <button id='menuItemAccessDetailsButton11' type="button" class="btn btn-primary" (click)="downloadMenuItemAccessReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
@@ -71,25 +71,25 @@
     </div>
 </div>
 
-<tip-download-file [lang]="lang()"></tip-download-file>
+<tip-download-file [vari]="vari"></tip-download-file>
 
-<access-control-module [lang]="lang()" *ngIf="accessControlModule.isComponentLoaded()"></access-control-module>
-<adv-product-quality-module [lang]="lang()" *ngIf="advProductQualityModule.isComponentLoaded()"></adv-product-quality-module>
-<audit-management-Module [lang]="lang()" *ngIf="auditManagementModule.isComponentLoaded()"></audit-management-Module>
-<change-management-module  [lang]="lang()" *ngIf="changeManagementModule.isComponentLoaded()"></change-management-module>
-<non-conformance-module [lang]="lang()" *ngIf="nonConformanceModule.isComponentLoaded()"></non-conformance-module>
-<master-data-module [lang]="lang()" *ngIf="masterDataModule.isComponentLoaded()"></master-data-module>
-<gage-and-tool-module [lang]="lang()" *ngIf="gageAndToolModule.isComponentLoaded()"></gage-and-tool-module>
-<corrective-action-module [lang]="lang()" *ngIf="correctiveActionModule.isComponentLoaded()" ></corrective-action-module>
-<complaint-handling-module [lang]="lang()" *ngIf="complaintHandlingModule.isComponentLoaded()"></complaint-handling-module>
-<document-management-module [lang]="lang()" *ngIf="documentManagementModule.isComponentLoaded()"></document-management-module>
-<supplier-rating-module [lang]="lang()" *ngIf="supplierRatingModule.isComponentLoaded()"></supplier-rating-module>
-<receiving-inspection-module [lang]="lang()" *ngIf="receivingInspectionModule.isComponentLoaded()"></receiving-inspection-module>
-<training-management-module [lang]="lang()" *ngIf="trainingManagementModule.isComponentLoaded()"></training-management-module>
-<failure-mode-effects-module [lang]="lang()" *ngIf="failureModeEffectsModule.isComponentLoaded()"></failure-mode-effects-module>
-<temperature-controlled-inventory-module [lang]="lang()" *ngIf="temperatureControlledInventoryModule.isComponentLoaded()"></temperature-controlled-inventory-module>
-<risk-management-module [lang]="lang()" *ngIf="riskManagementModule.isComponentLoaded()"></risk-management-module>
-<serial-number-module [lang]="lang()" *ngIf="serialNumberModule.isComponentLoaded()"></serial-number-module>
-<in-process-inspection-module [lang]="lang()" *ngIf="inProcessInspectionModule.isComponentLoaded()"></in-process-inspection-module>
-<shop-floor-execution-module [lang]="lang()" *ngIf="shopFloorExecutionModule.isComponentLoaded()"></shop-floor-execution-module>
-<statistical-process-control-module [lang]="lang()" *ngIf="statisticalProcessControlModule.isComponentLoaded()"></statistical-process-control-module>
+<access-control-module [lang]="vari" *ngIf="accessControlModule.componentLoaded"></access-control-module>
+<adv-product-quality-module [lang]="vari" *ngIf="advProductQualityModule.componentLoaded"></adv-product-quality-module>
+<audit-management-Module [lang]="vari" *ngIf="auditManagementModule.componentLoaded"></audit-management-Module>
+<change-management-module  [lang]="vari" *ngIf="changeManagementModule.componentLoaded"></change-management-module>
+<non-conformance-module [lang]="vari" *ngIf="nonConformanceModule.componentLoaded"></non-conformance-module>
+<master-data-module [lang]="vari" *ngIf="masterDataModule.componentLoaded"></master-data-module>
+<gage-and-tool-module [lang]="vari" *ngIf="gageAndToolModule.componentLoaded"></gage-and-tool-module>
+<corrective-action-module [lang]="vari" *ngIf="correctiveActionModule.componentLoaded" ></corrective-action-module>
+<complaint-handling-module [lang]="vari" *ngIf="complaintHandlingModule.componentLoaded"></complaint-handling-module>
+<document-management-module [lang]="vari" *ngIf="documentManagementModule.componentLoaded"></document-management-module>
+<supplier-rating-module [lang]="vari" *ngIf="supplierRatingModule.componentLoaded"></supplier-rating-module>
+<receiving-inspection-module [lang]="vari" *ngIf="receivingInspectionModule.componentLoaded"></receiving-inspection-module>
+<training-management-module [lang]="vari" *ngIf="trainingManagementModule.componentLoaded"></training-management-module>
+<failure-mode-effects-module [lang]="vari" *ngIf="failureModeEffectsModule.componentLoaded"></failure-mode-effects-module>
+<temperature-controlled-inventory-module [lang]="vari" *ngIf="temperatureControlledInventoryModule.componentLoaded"></temperature-controlled-inventory-module>
+<risk-management-module [lang]="vari" *ngIf="riskManagementModule.componentLoaded"></risk-management-module>
+<serial-number-module [lang]="vari" *ngIf="serialNumberModule.componentLoaded"></serial-number-module>
+<in-process-inspection-module [lang]="vari" *ngIf="inProcessInspectionModule.componentLoaded"></in-process-inspection-module>
+<shop-floor-execution-module [lang]="vari" *ngIf="shopFloorExecutionModule.componentLoaded"></shop-floor-execution-module>
+<statistical-process-control-module [lang]="vari" *ngIf="statisticalProcessControlModule.componentLoaded"></statistical-process-control-module>
