@@ -3,21 +3,21 @@
     <div id="NCTaskPlanParentId" class="white-bk">
         <div class="tipitem">
             <div class="row pull-right">
-                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="saveButtonClick(true)">{{lang().SAVE}}</button>
-                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
+                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable()" (click)="saveButtonClick(true)">{{lang().SAVE}}</button>
+                <button id='ncTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="saveCancelDisable()" (click)="cancelAndNavBack()">{{lang().CANCEL}}</button>
                 <button id='ncTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{lang().CLOSE}}</button>
-                <button id='ncTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openNcTaskCodeGrid()">{{lang().INSERT_TASK}}</button>
-                <button id='ncTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{lang().TASK_PLAN_TEMPLATES}}</button>
+                <button id='ncTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable()" (click)="openNcTaskCodeGrid()">{{lang().INSERT_TASK}}</button>
+                <button id='ncTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable()" (click)="openTaskPlanTemplatesGrid()">{{lang().TASK_PLAN_TEMPLATES}}</button>
                 <button id='ncTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()" (click)="deleteTasks()">{{lang().DELETE_TASKS}}</button>
             </div>
         </div>
         <div class="tipitem margin-betn-divs" style="margin-top: 40px;">
-            <tip-grid 
+            <tip-grid
                 #ncTaskPlanGrid
                 [gridContainer]="ncTaskPlanGridContainer"
-                [gridConfig]="ncTaskPlanGridConfig"
+                [gridConfig]="ncTaskPlanGridConfig()"
                 [lang]="lang()"
-                [results]="ncTaskPlanGridData"
+                [results]="ncTaskPlanGridData()"
                 [stateGenericName]="ncTaskPlanGridGenericName"
                 [gridHelper]="ncTaskPlanGridHelper"
                 [templates]="[
@@ -44,8 +44,9 @@
                         <label (click)="openZoomMemoFormTaskPlan($event, taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='ncTaskPlanHTMLEditor1' #taskPlanComments
-                            [(value)]="taskPlanText"
-                            [readOnly]="instructionReadOnly"
+                            [value]="taskPlanText()"
+                            (onValueChanged)="taskPlanText.set($event.value)"
+                            [readOnly]="instructionReadOnly()"
                             [height]="250"
                             (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
@@ -63,8 +64,9 @@
                         <label (click)="openZoomMemoFormTaskPlan($event, resultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <dx-html-editor id='ncTaskPlanHTMLEditor2' #resultsComments
-                            [(value)]="resultsText"
-                            [readOnly]="resultReadOnly"
+                            [value]="resultsText()"
+                            (onValueChanged)="resultsText.set($event.value)"
+                            [readOnly]="resultReadOnly()"
                             [height]="250"
                             (click)="clickOnTaskPlanOrResultText()"
                         ></dx-html-editor>
@@ -105,17 +107,18 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #ncTaskCodesGrid
                                     [gridContainer]="ncTaskCodesGridContainer"
-                                    [gridConfig]="ncTaskCodesGridConfig"
+                                    [gridConfig]="ncTaskCodesGridConfig()"
                                     [lang]="lang()"
-                                    [results]="ncTaskCodesGridData"
+                                    [results]="ncTaskCodesGridData()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='ncTaskPlanHTMLEditor3' #ncTaskCodeComments
-                                    [(value)]="ncTaskCodeText"
+                                    [value]="ncTaskCodeText()"
+                                    (onValueChanged)="ncTaskCodeText.set($event.value)"
                                     [readOnly]="true"
                                     [height]="250"
                                 ></dx-html-editor>
@@ -147,26 +150,27 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
-                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig()"
                                     [lang]="lang()"
-                                    [results]="taskPlanTemplates"
+                                    [results]="taskPlanTemplates()"
                                 ></tip-grid>
                              </div>
                             <div class="col-sm-12">
-                                <tip-grid 
+                                <tip-grid
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
-                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig()"
                                     [lang]="lang()"
-                                    [results]="taskPlanTemplateLower"
+                                    [results]="taskPlanTemplateLower()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='ncTaskPlanHTMLEditor4' #ncTaskTemplateComments
-                                    [(value)]="ncTaskTemplateCodeText"
+                                    [value]="ncTaskTemplateCodeText()"
+                                    (onValueChanged)="ncTaskTemplateCodeText.set($event.value)"
                                     [readOnly]="true"
                                     [height]="250"
                                 ></dx-html-editor>

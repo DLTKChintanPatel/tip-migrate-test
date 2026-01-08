@@ -233,6 +233,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     moduleName: string;
     dmWhereUsedDataChanged = signal<boolean>(false);
     recordLockIsProcessing: boolean = false;
+
+    // ✨ Signal to trigger UI refresh when readonly states change (for OnPush change detection)
+    refreshDataSource = signal<number>(0);
     zoomMemoForm: Signal<TipZoomMemoFormComponent>;
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
