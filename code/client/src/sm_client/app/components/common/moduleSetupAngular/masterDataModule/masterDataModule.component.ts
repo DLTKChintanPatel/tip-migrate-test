@@ -2,6 +2,9 @@
 'use strict';
 
 import { Component, input } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { MdPwadmin } from "src/sm_client/app/common/dataservice/domain/mdPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -18,6 +21,11 @@ export interface mdPwadminExtended extends Omit<MdPwadmin, mdPwadminBooleanKeys>
 @Component({
     selector: 'master-data-module',
     standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule
+    ],
     templateUrl: './masterDataModule.html'
 })
 export class MasterDataModuleComponent {

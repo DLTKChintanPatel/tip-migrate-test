@@ -1,6 +1,9 @@
 'use strict';
 
 import { Component, input } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
@@ -43,7 +46,13 @@ export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKe
 
 @Component({
     selector: 'adv-product-quality-module',
-    templateUrl: './advProductQualityModule.html'
+    templateUrl: './advProductQualityModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule
+    ]
 })
 export class AdvProductQualityModuleComponent {
     lang = input<any>();

@@ -54,7 +54,27 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
         CommonModule,
         GridComponent,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        AccessControlModuleComponent,
+        AdvProductQualityModuleComponent,
+        AuditManagementModuleComponent,
+        ChangeManagementModuleComponent,
+        ComplaintHandlingModuleComponent,
+        CorrectiveActionModuleComponent,
+        DocumentManagementModuleComponent,
+        FailureModeEffectsModuleComponent,
+        TrainingManagementModuleComponent,
+        TemperatureControlledInventoryModuleComponent,
+        SupplierRatingModuleComponent,
+        StatisticalProcessControlModuleComponent,
+        ShopFloorExecutionModuleComponent,
+        RiskManagementModuleComponent,
+        GageAndToolModuleComponent,
+        InProcessInspectionModuleComponent,
+        NonConformanceModuleComponent,
+        SerialNumberModuleComponent,
+        ReceivingInspectionModuleComponent,
+        MasterDataModuleComponent
     ],
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -805,6 +825,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     }
 
     openModuleSetup() {
+        console.log("inside openModuleSetup ", this.domain.currentSelectedModule)
           switch (this.domain.currentSelectedModule) {
              case "AC":
                 this.loadAcessControlModule();
@@ -822,6 +843,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 this.loadComplaintHandlingModule();
                 break;
             case "AM":
+                console.log("AM clicked")
                 this.loadAuditManagementModule();
                 break;
             case "DM":
