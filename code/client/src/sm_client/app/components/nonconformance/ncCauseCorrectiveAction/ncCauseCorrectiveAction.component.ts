@@ -910,6 +910,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 super.unlockNc(this.ncRecord.ncsn);
             }
         }
+        // Trigger UI refresh for OnPush change detection
+        this.refreshDataSource.update(v => v + 1);
     }
 
     getIsStatusViewOnly(): boolean {
@@ -1366,6 +1368,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.domain.processEnabled.set(false);
             }
         }
+        // Trigger UI refresh for OnPush change detection
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */

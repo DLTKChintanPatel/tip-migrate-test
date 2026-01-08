@@ -1,6 +1,6 @@
 ﻿'use strict';
 
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, viewChild, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, viewChild, effect, signal } from '@angular/core';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -227,6 +227,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncDiscDescCommentsContainer = viewChild.required<DxHtmlEditorComponent>('ncDiscDescHtmlEditor');
     ncDispInstContainer = viewChild.required<DxHtmlEditorComponent>('ncDispInstHtmlEditor');
     refToMemoTextContainer = viewChild.required<DxHtmlEditorComponent>('refToMemoTextHtmlEditor');
+
     isWorkflowEnabled: boolean;
     workFlowStepFind: string;
     purchasingDetailsData: PurchasingDetailReceipt[];

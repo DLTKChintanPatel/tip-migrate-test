@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, viewChild, effect, signal } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, viewChild, effect, signal, computed } from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -122,26 +122,26 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	ncTaskPlanGridData = signal<NcTaskPlanExtended[]>([]);
     currentGridResults = signal<NcTaskPlanExtended[]>([]);
     firstLoad = signal<boolean>(false);
-	ncTaskPlanGridConfig: TipGridConfig<NcTaskPlanExtended>;
+	ncTaskPlanGridConfig = signal<TipGridConfig<NcTaskPlanExtended>>(null);
     skillLevels: string[];
     skipDateActionDueValidation = signal<boolean>(false);
     selectedRowIndex = signal<number>(null);
     validFail = signal<boolean>(false);
     validationMessage = signal<string>('');
     taskPlanMtsnInProgress: number;
-    taskPlanText: string;
+    taskPlanText = signal<string>('');
     resultMtsnInProgress: number;
-    resultsText: string;
+    resultsText = signal<string>('');
     canAddResultsComments: boolean;
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
-    ncTaskTemplateCodeText: string;
-    ncTaskCodeText: string;
+    taskPlanTemplates = signal<NcTaskPlanTemplateResponseDTO[]>([]);
+    taskPlanTemplateLower = signal<NcTaskPlanTemplateLower[]>([]);
+    taskPlanTemplateUpperGridConfig = signal<TipGridConfig<NcTaskPlanTemplateResponseDTO>>(null);
+    taskPlanTemplateLowerGridConfig = signal<TipGridConfig<NcTaskPlanTemplateLower>>(null);
+    ncTaskTemplateCodeText = signal<string>('');
+    ncTaskCodeText = signal<string>('');
     zoomElement: TipQaUiElement;
-    ncTaskCodesGridData: NcTaskCode[];
-    ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>;
+    ncTaskCodesGridData = signal<NcTaskCode[]>([]);
+    ncTaskCodesGridConfig = signal<TipGridConfig<NcTaskCode>>(null);
     gridKey: NcTaskPlanExtended;
     thisContext: any;
     taskPlanTextChanged = signal<boolean>(false);
@@ -156,6 +156,20 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     ncTaskPlanListBeforeSendingEmail: NcTaskPlanExtended[] = [];
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
+
+    // Computed signals for derived state
+    deleteDisable = computed(() => {
+        return TaskPlanUtil.isDeleteDisabledForMultiple(
+            this.ncTaskPlanGrid(),
+            this.addDeleteDisable(),
+            (row) => this.isTaskInspectionComplete(row)
+        );
+    });
+
+    isGridReady = computed(() => {
+        return !!this.ncTaskPlanGridConfig() &&
+               this.ncTaskPlanGridData().length > 0;
+    });
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncTaskPlanService: NcTaskPlanService, router: Router) {
         super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService, router);
@@ -273,7 +287,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "letter": this.ncDomainData().nclines[i].ncLetter
             });
         }
-        this.ncTaskPlanGridConfig = this.getTaskPlanGridConfig();
+        this.ncTaskPlanGridConfig.set(this.getTaskPlanGridConfig());
         this.initAttachmentBars();
         this.loadTaskPlanGrid(true);
         this.applyEditCapabilities();
@@ -629,14 +643,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         };
 
         gridConfig.onFocusedCellChanged = (e) => {
-            if ( this.isRowUpdated && (e.column.dataField === 'assignTo' && !(e.row.data.taskComplete === 'T' && this.ncType.reqAssignBeforeComplete != "N")
+            if ( this.isRowUpdated() && (e.column.dataField === 'assignTo' && !(e.row.data.taskComplete === 'T' && this.ncType.reqAssignBeforeComplete != "N")
                 || e.column.dataField === 'taskSequence')) {
                  this.saveButtonClick();
             }
          };
 
         gridConfig.onKeyDown = (e) => {
-            if (this.isRowUpdated && (e.event.key == 'Enter' || e.event.key == 'Tab')) {
+            if (this.isRowUpdated() && (e.event.key == 'Enter' || e.event.key == 'Tab')) {
                 e.handled = true;
                 this.saveButtonClick();
             }
@@ -834,14 +848,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.ncTaskPlanService.getMemoText(taskPlanTextReqDto)
                     .then(data => {
                         if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
-                            this.taskPlanText = data.text;
+                            this.taskPlanText.set(data.text);
                         }
                     });
             } else {
-                this.taskPlanText = '';
+                this.taskPlanText.set('');
             }
         } else {
-            this.taskPlanText = rowData.taskPlanText;
+            this.taskPlanText.set(rowData.taskPlanText);
         }
         if (!(rowData.isResultTextRevised == 'T')) {
             let resultTextReqDto: MemoRequestDTO = {
@@ -855,14 +869,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.ncTaskPlanService.getMemoText(resultTextReqDto)
                     .then(data => {
                         if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
-                            this.resultsText = data.text;
+                            this.resultsText.set(data.text);
                         }
                     });
             } else {
-                this.resultsText = '';
+                this.resultsText.set('');
             }
         } else {
-            this.resultsText = rowData.resultsText;
+            this.resultsText.set(rowData.resultsText);
         }
     }
 
@@ -1177,7 +1191,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (row != null) {
             this.taskPlanTextChanged.set(true);
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = lodash.cloneDeep(this.taskPlanText);
+            row.taskPlanText = lodash.cloneDeep(this.taskPlanText());
             this.isRowUpdated.set(true);
         }
     }
@@ -1190,7 +1204,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (row != null) {
             this.resultTextChanged.set(true);
             row.isResultTextRevised = 'T';
-            row.resultsText = lodash.cloneDeep(this.resultsText);
+            row.resultsText = lodash.cloneDeep(this.resultsText());
             this.isRowUpdated.set(true);
         }
     }
@@ -1198,8 +1212,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     fillMemoText(): void {
         let row = this.getSelectedRow();
         if (row != null) {
-            row.taskPlanText = this.taskPlanText;
-            row.resultsText = this.resultsText;
+            row.taskPlanText = this.taskPlanText();
+            row.resultsText = this.resultsText();
         }
     }
 
@@ -1291,7 +1305,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         hideModal('#taskPlanTemplateSelect');
         let lastSequence = 0;
-        let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
+        let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower());
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
 
@@ -1426,8 +1440,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     openNcTaskCodeGrid(): void {
-        this.ncTaskCodesGridData = this.ncDomainData().ncTaskCodeList;
-        this.ncTaskCodesGridConfig = this.getNcTaskCodesGridConfig();
+        this.ncTaskCodesGridData.set(this.ncDomainData().ncTaskCodeList);
+        this.ncTaskCodesGridConfig.set(this.getNcTaskCodesGridConfig());
         showModal('#NcTaskCodeSelect');
     }
 
@@ -1475,10 +1489,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
                 this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto)
                     .then(data => {
-                        this.ncTaskCodeText = data.text;
+                        this.ncTaskCodeText.set(data.text);
                     });
             } else {
-                this.ncTaskCodeText = '';
+                this.ncTaskCodeText.set('');
             }
         });
     }
@@ -1503,10 +1517,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     openTaskPlanTemplatesGrid(): void {
-        this.taskPlanTemplates = [];
-        this.taskPlanTemplateLower = [];
-        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+        this.taskPlanTemplates.set([]);
+        this.taskPlanTemplateLower.set([]);
+        this.taskPlanTemplateUpperGridConfig.set(this.getTaskPlanTemplateUpperGridConfig());
+        this.taskPlanTemplateLowerGridConfig.set(this.getTaskPlanTemplateLowerGridConfig());
         let request: NcBaseDTO = {
             "ncType":       this.ncRecord.ncType,
             "disposition":  this.currentDisp,
@@ -1517,7 +1531,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.taskPlanTemplates = data.taskPlanTemplates;
+                    this.taskPlanTemplates.set(data.taskPlanTemplates);
                 }
             });
         showModal('#taskPlanTemplateSelect');
@@ -1529,7 +1543,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let rows = this.taskPlanTemplateUpperGrid().getGridInstance().getSelectedRowsData();
-                this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+                this.taskPlanTemplateLower.set(rows[0].ncTaskPlanTemplateLower);
             }
         };
         return gridConfig;
@@ -1576,10 +1590,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.ncTaskPlanService.getMemoText(ncTaskTemplateCodeTextReqDto)
                     .then(data => {
                         rowData.ncTaskCodeText = data.text;
-                        this.ncTaskTemplateCodeText = data.text;
+                        this.ncTaskTemplateCodeText.set(data.text);
                     });
             } else {
-                this.ncTaskTemplateCodeText = '';
+                this.ncTaskTemplateCodeText.set('');
                 rowData.ncTaskCodeText = '';
             }
         });
@@ -1591,7 +1605,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         
             switch (eventType) {
                 case "stateChange": {
-                    if (this.isRowUpdated) {
+                    if (this.isRowUpdated()) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }
@@ -2076,10 +2090,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             });
             this.assignToChangedTaskPlanList.ncTaskPlans = [];
         }
-    }
-
-    deleteDisable(): boolean {
-        return TaskPlanUtil.isDeleteDisabledForMultiple(this.ncTaskPlanGrid(), this.addDeleteDisable(), (row) => this.isTaskInspectionComplete(row));
     }
 
     setZoomElementReadOnlyState(): void {

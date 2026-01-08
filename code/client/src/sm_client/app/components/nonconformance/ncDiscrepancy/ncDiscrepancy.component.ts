@@ -3052,6 +3052,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 super.unlockNc(this.ncRecord.ncsn);
             }
         }
+        // Trigger UI refresh for OnPush change detection
+        this.refreshDataSource.update(v => v + 1);
     }
 
     getIsStatusViewOnly(): boolean {

@@ -63,7 +63,7 @@
                     @for (element of generalView; track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -87,7 +87,7 @@
                                     @for (element of subAssyView; track element.id) {
                                         <div class="tip-ui-sortable-item {{element.width}}"
                                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
-                                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                         </div>
                                     }
                                     <div style="clear: both;"></div>
@@ -103,9 +103,9 @@
                         <tip-grid 
                             #serialAssignGrid
                             [gridContainer]="serialAssignGridContainer"
-                            [gridConfig]="serialAssignGridConfig"
+                            [gridConfig]="serialAssignGridConfig()"
                             [lang]="lang()"
-                            [results]="serialAssignGridData"
+                            [results]="serialAssignGridData()"
                         ></tip-grid>
                     </fieldset>
                 </div>
@@ -123,7 +123,7 @@
                                         'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
                                         'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
                                     }">
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                             }
                             <div style="clear: both;"></div>
@@ -142,7 +142,7 @@
                                     'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
                                     'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
                                 }">
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                             }
                             <div style="clear: both;"></div>
@@ -159,7 +159,7 @@
                     @for (element of popupView; track element.id) {
                         <div class="tip-ui-sortable-item {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -206,9 +206,9 @@
                 <tip-grid 
                     #dispositionManagerGrid
                     [gridContainer]="dispositionManagerGridContainer"
-                    [gridConfig]="dispositionManagerGridConfig"
+                    [gridConfig]="dispositionManagerGridConfig()"
                     [lang]="lang()"
-                    [results]="ncDispositionManagerData"
+                    [results]="ncDispositionManagerData()"
                 ></tip-grid>
             </div>
             <div class="col-sm-5">
@@ -220,7 +220,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <dx-html-editor id='ncDispositionHTMLEditor1' #ncDescriptionComments
-                            [(value)]="ncDescription"
+                            [value]="ncDescription()"
+                            (onValueChanged)="ncDescription.set($event.value)"
                             [readOnly]="ncDescriptionMemoIsReadOnly"
                         ></dx-html-editor>
                     </div>
@@ -242,7 +243,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <dx-html-editor id='ncDispositionHTMLEditor2' #actionNeededComments
-                            [(value)]="actionNeededMemo"
+                            [value]="actionNeededMemo()"
+                            (onValueChanged)="actionNeededMemo.set($event.value)"
                             [readOnly]="actionNeededMemoIsReadOnly"
                         ></dx-html-editor>
                     </div>
@@ -264,7 +266,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <dx-html-editor id='ncDispositionHTMLEditor3' #actionTakenComments
-                            [(value)]="actionTakenMemo"
+                            [value]="actionTakenMemo()"
+                            (onValueChanged)="actionTakenMemo.set($event.value)"
                             [readOnly]="actionTakenMemoIsReadOnly"
                         ></dx-html-editor>
                     </div>
@@ -297,9 +300,9 @@
                         <tip-grid 
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
-                            [gridConfig]="loginIdGridConfig"
+                            [gridConfig]="loginIdGridConfig()"
                             [lang]="lang()"
-                            [results]="loginIdGridData"
+                            [results]="loginIdGridData()"
                         ></tip-grid>
                     </div>
                 </div>
@@ -366,9 +369,9 @@
                                 <tip-grid 
                                     #traceGrid
                                     [gridContainer]="traceGridContainer"
-                                    [gridConfig]="traceGridConfig"
+                                    [gridConfig]="traceGridConfig()"
                                     [lang]="lang()"
-                                    [results]="traceGridData"
+                                    [results]="traceGridData()"
                                 ></tip-grid>
                             </div>
                         </div>
@@ -396,9 +399,9 @@
                                 <tip-grid 
                                     #assignGrid
                                     [gridContainer]="assignGridContainer"
-                                    [gridConfig]="assignGridConfig"
+                                    [gridConfig]="assignGridConfig()"
                                     [lang]="lang()"
-                                    [results]="assignGridData"
+                                    [results]="assignGridData()"
                                 ></tip-grid>
                             </div>
                         </div>
@@ -436,9 +439,9 @@
                                 <tip-grid 
                                     #standardDispoGrid
                                     [gridContainer]="standardDispoGridContainer"
-                                    [gridConfig]="standardDispoGridConfig"
+                                    [gridConfig]="standardDispoGridConfig()"
                                     [lang]="lang()"
-                                    [results]="standardDispoGridData"
+                                    [results]="standardDispoGridData()"
                                 ></tip-grid>
                             </div>
                         </div>
@@ -452,7 +455,8 @@
                             <label (click)="openZoomMemoFormDisposition($event, ncStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                         <dx-html-editor id='ncDispositionHTMLEditor4' #standardDispoComments
-                            [(value)]="standardDispoModalValue"
+                            [value]="standardDispoModalValue()"
+                            (onValueChanged)="standardDispoModalValue.set($event.value)"
                             [readOnly]="true"
                         ></dx-html-editor>
                     </div>
@@ -520,7 +524,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <dx-html-editor id='ncDispositionHTMLEditor5' #addLetterNcDescriptionComments
-                            [(value)]="addLetterNcDescription"
+                            [value]="addLetterNcDescription()"
+                            (onValueChanged)="addLetterNcDescription.set($event.value)"
                             [readOnly]="false"
                         ></dx-html-editor>
                     </div>
@@ -592,7 +597,7 @@
                         <tip-grid 
                             #dispositionManagerAuditGrid
                             [gridContainer]="dispositionManagerAuditGridContainer"
-                            [gridConfig]="dispositionManagerAuditGridConfig"
+                            [gridConfig]="dispositionManagerAuditGridConfig()"
                             [lang]="lang()"
                             [results]="ncDispositionManagerAuditData"
                         ></tip-grid>
@@ -606,7 +611,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <dx-html-editor id='ncDispositionHTMLEditor6' #actionNeededAuditComments
-                            [(value)]="actionNeededMemoTextAudit"
+                            [value]="actionNeededMemoTextAudit()"
+                            (onValueChanged)="actionNeededMemoTextAudit.set($event.value)"
                             [readOnly]="true"
                         ></dx-html-editor>
                     </div>
@@ -627,7 +633,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <dx-html-editor id='ncDispositionHTMLEditor7' #actionTakenAuditComments
-                            [(value)]="actionTakenMemoTextAudit"
+                            [value]="actionTakenMemoTextAudit()"
+                            (onValueChanged)="actionTakenMemoTextAudit.set($event.value)"
                             [readOnly]="true"
                         ></dx-html-editor>
                     </div>
@@ -666,9 +673,9 @@
                                 <tip-grid 
                                     #llBomListGrid
                                     [gridContainer]="llBomListGridContainer"
-                                    [gridConfig]="llBomListGridConfig"
+                                    [gridConfig]="llBomListGridConfig()"
                                     [lang]="lang()"
-                                    [results]="llBomListGridData"
+                                    [results]="llBomListGridData()"
                                     [stateGenericName]="llBomListGenericName"
                                     [gridHelper]="llBomListGridHelper"
                                 ></tip-grid>
@@ -716,7 +723,8 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
                     <dx-html-editor id='ncDispositionHTMLEditor8' #closureComments
-                        [(value)]="closureCommentsModel"
+                        [value]="closureCommentsModel()"
+                        (onValueChanged)="closureCommentsModel.set($event.value)"
                         [readOnly]="false"
                     ></dx-html-editor>
                 </div>
@@ -773,23 +781,24 @@
                                 <tip-grid 
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
-                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig()"
                                     [lang]="lang()"
-                                    [results]="taskPlanTemplates"
+                                    [results]="taskPlanTemplates()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <tip-grid 
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
-                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig()"
                                     [lang]="lang()"
-                                    [results]="taskPlanTemplateLower"
+                                    [results]="taskPlanTemplateLower()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor id='ncDispositionHTMLEditor9' #ncTaskTemplateComments
-                                    [(value)]="ncTaskTemplateCodeText"
+                                    [value]="ncTaskTemplateCodeText()"
+                                    (onValueChanged)="ncTaskTemplateCodeText.set($event.value)"
                                     [readOnly]="true"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #ncTaskPlanTemplateAttachment
@@ -820,9 +829,9 @@
                                 <tip-grid 
                                     #ncTraceableHistoryGrid
                                     [gridContainer]="ncTraceableHistoryGridContainer"
-                                    [gridConfig]="ncTraceableHistoryGridConfig"
+                                    [gridConfig]="ncTraceableHistoryGridConfig()"
                                     [lang]="lang()"
-                                    [results]="ncTraceableHistoryData"
+                                    [results]="ncTraceableHistoryData()"
                                     [stateGenericName]="ncTraceableHistoryGenericName"
                                     [gridHelper]="ncTraceableHistoryGridHelper"
                                     [templates]="[
