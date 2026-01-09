@@ -3835,6 +3835,22 @@ public class ComplaintHandlingService {
             return response;
         }
 
+        // Clear evaluation data if requested (optimized bulk delete)
+        if(req.getClearEvaluationData() != null && req.getClearEvaluationData()) {
+            try {
+                // Use bulk delete queries - much more efficient than fetching and deleting individually
+                int deletedEvaluations = complaintHandlingDAO.deleteAllChEvaluations(req.getChsn(), businessUnit);
+                int deletedEvaluationsStd = complaintHandlingDAO.deleteAllChEvaluationsStd(req.getChsn(), businessUnit);
+                int deletedSerialEvaluations = complaintHandlingDAO.deleteAllChSerialEvaluations(req.getChsn(), businessUnit);
+
+                logger.info("Cleared evaluation data for CH #{}: {} evaluations, {} evaluation std, {} serial evaluations",
+                    req.getChsn(), deletedEvaluations, deletedEvaluationsStd, deletedSerialEvaluations);
+            } catch (Exception e) {
+                logger.error("Error clearing evaluation data for CH #{}: {}", req.getChsn(), e.getMessage(), e);
+                throw new Exception("Failed to clear evaluation data: " + e.getMessage(), e);
+            }
+        }
+
         String previousStatus = fetched.getChStatus();
         String newChRev = StringHelper.IncRevLetter(fetched.getChRev());
         fetched.setChStatus(newChStatus);
