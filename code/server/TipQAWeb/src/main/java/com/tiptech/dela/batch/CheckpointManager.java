@@ -16,9 +16,10 @@ import java.util.Date;
 /**
  * Manages checkpoint file for resume capability
  *
- * Checkpoint stored at sync_checkpoint.json in the application root directory.
+ * Checkpoint stored at dela_sync_checkpoint.json in TipQA/logs directory.
  * Saves progress after each batch for resumability.
  * Task 2536144: One-time sync of DMS documents to Vector DB
+ * Task 2568751: Move batch job logs to TipQA/logs directory
  *
  * @author Ragini Khandelwal
  * @version 1.0.0
@@ -28,7 +29,7 @@ import java.util.Date;
 public class CheckpointManager {
 
     private static final Logger logger = LogManager.getLogger(CheckpointManager.class);
-    private static final String CHECKPOINT_FILE = "sync_checkpoint.json";
+    private static final String CHECKPOINT_FILE = System.getProperty("catalina.home") + "/TipQA/logs/dela_sync_checkpoint.json";
 
     private final ObjectMapper objectMapper;
     private CheckpointData checkpoint;

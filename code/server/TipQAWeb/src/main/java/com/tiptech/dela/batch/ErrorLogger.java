@@ -12,10 +12,11 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
- * Logs errors to sync_errors.log
+ * Logs errors to dela_sync_errors.log in TipQA/logs directory
  *
  * Thread-safe error logging for batch processing failures.
  * Task 2536144: One-time sync of DMS documents to Vector DB
+ * Task 2568751: Move batch job logs to TipQA/logs directory
  *
  * @author Ragini Khandelwal
  * @version 1.0.0
@@ -25,7 +26,7 @@ import java.util.Date;
 public class ErrorLogger {
 
     private static final Logger logger = LogManager.getLogger(ErrorLogger.class);
-    private static final String ERROR_LOG_FILE = "sync_errors.log";
+    private static final String ERROR_LOG_FILE = System.getProperty("catalina.home") + "/TipQA/logs/dela_sync_errors.log";
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     private final Object lock = new Object();
 
