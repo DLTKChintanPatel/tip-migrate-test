@@ -955,9 +955,9 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
             if (isNull(request.getPartRev()) || request.getPartRev().trim().isEmpty()) {
-                sql.append(" AND (RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+                sql.append(" AND (((RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
             } else {
-                sql.append(" AND (RIC.PART_REVISION = :partRevision");
+                sql.append(" AND (((RIC.PART_REVISION = :partRevision");
                 if ("T".equals(ignorePartRev)) {
                     sql.append(" OR RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
                 }
@@ -965,7 +965,8 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (!isNullorEmpty(substPartRev)) {
                 sql.append(" OR RIC.PART_REVISION = :substPartRev");
             }
-            sql.append(")\n");
+            sql.append(") AND (RIC.PART_NUMBER IS NOT NULL AND RIC.PART_NUMBER <> '')) ");
+            sql.append("OR (RIC.PART_NUMBER IS NULL OR RIC.PART_NUMBER = '')) \n");
             
             if (!isNullorEmpty(request.getSupplier())) {
                 sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
