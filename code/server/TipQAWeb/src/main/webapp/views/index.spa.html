@@ -19,15 +19,16 @@
     <link rel="stylesheet" href="./assets/global/css/dropzone.css">
     <link rel="stylesheet" href="./assets/global/css/dx-gantt.min.css">
     <script src="./scripts/dropzone.min.js"></script>
+    <!-- Load Quill dependencies BEFORE dx.all.js to fix E1041 error -->
+    <script src="scripts/jszip.min.js"></script>
+    <script src="scripts/globalize.js"></script>
+    <script src="scripts/dx-quill.min.js"></script>
 
 </head>
 <body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white" style="overflow-y:hidden">
         <div id="app-container">
             <app></app>
         </div>
-        <script src="scripts/jszip.min.js"></script>
-	    <script src="scripts/globalize.js"></script>
-        <script src="scripts/dx-quill.min.js"></script>
         <script src="scripts/moment.min.js"></script>
         <script src="scripts/jspdf.min.js"></script>
         <script src="scripts/html2pdf.bundle.js"></script>
