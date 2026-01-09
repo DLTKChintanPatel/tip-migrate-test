@@ -41,7 +41,7 @@
             </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromNcUIConfig() || (generalView && generalView.length > 0)) {
+            @if (isFromNcUIConfig() || (generalView() && generalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCClosureId .tipitem"
                     className="row tipitem margin-betn-divs"
@@ -50,7 +50,7 @@
                     <b>{{lang().GENERAL}}</b>
                     <br/>
                     <br/>
-                    @for (element of generalView; track element.id) {
+                    @for (element of generalView(); track element.id) {
                         <div class="tip-ui-sortable-item {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -59,7 +59,7 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (standardView && standardView.length > 0)) {
+            @if (isFromNcUIConfig() || (standardView() && standardView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCClosureId .tipitem"
                     className="row tipitem margin-betn-divs"
@@ -74,7 +74,7 @@
                             [results]="serialAssignGridData()"
                         ></tip-grid>
                     </div>
-                    @for (element of standardView; track element.id) {
+                    @for (element of standardView(); track element.id) {
                         <div class="tip-ui-sortable-item {{element.width}}"
                             [ngClass]="{
                                 'form-group': element.isVisible,
