@@ -354,6 +354,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         if (fmeData) {
             this.domain.setFmeData(fmeData);
             this.domain.setFmeRecord({ ...this.domain.getFmeRecord(), ...this.domain.getFmeRecordAdditionalInfo() });
+            // Populate fmeStyle from fmeType
+            if (fmeData.fmeType && fmeData.fmeType.fmeStyle) {
+                this.domain.getFmeRecord().fmeStyle = fmeData.fmeType.fmeStyle;
+            }
             this.formatStringToDate(this.domain.getFmeRecord());
             this.resetFmeRecordTextAttachmentEditFlags(this.domain.getFmeRecord());
             this.domain.setHeaderInfo(this.domain.getFmeRecord());

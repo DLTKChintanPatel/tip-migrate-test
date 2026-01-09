@@ -526,7 +526,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		};
 		this.tipSharedService.navigationService.navigate(['/app/correctiveaction/caidentification'],  { 
 				"caType": caType, 
-				"caReturnState": this.stateInfoService.getCurrentState(),
+				"caReturnState": this.params.stateToReturnFromParent || this.stateInfoService.getCurrentState(),
 				"fromModule": this.parentModule, 
 				"caDataInfo": caDataInfo, 
 				"isCreateFromOtherMod": true, 
