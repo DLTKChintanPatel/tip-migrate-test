@@ -4533,7 +4533,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                                 this.navigate(['/app/correctiveaction/cadiscrepancy'], {});
                             }
                         });
-                        // this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
                     }
                 });
         }
