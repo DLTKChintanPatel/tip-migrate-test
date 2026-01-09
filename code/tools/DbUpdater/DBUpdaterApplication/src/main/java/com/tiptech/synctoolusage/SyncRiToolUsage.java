@@ -1,7 +1,7 @@
 package com.tiptech.synctoolusage;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
-import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+//import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
 import com.tiptech.util.ZNextIdGenerator;
@@ -9,15 +9,18 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import java.math.BigDecimal;
-import java.sql.Connection;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Date;
-import java.util.Map;
+import org.hibernate.type.StandardBasicTypes;
+import com.tiptech.dbupdaterapplication.Log;
 
-import static java.util.Objects.isNull;
+//import java.math.BigDecimal;
+import java.sql.Connection;
+//import java.util.ArrayList;
+//import java.util.HashMap;
+import java.util.List;
+//import java.util.Date;
+//import java.util.Map;
+
+//import static java.util.Objects.isNull;
 
 public class SyncRiToolUsage {
     private SessionFactory sessionFactory;
@@ -32,19 +35,51 @@ public class SyncRiToolUsage {
         try {
             session = sessionFactory.openSession();
             session.doWork(connection -> connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED)); // Set lower isolation level
-            List<GtMasterUsage> gtMasterUsageList = this.fetchOutOfSyncData();
-            this.saveGtMasterUsage(gtMasterUsageList);
+            List<String> businessUnits = getRiResultToolUsageBusinessUnits();
+            if (businessUnits.size() > 0) {
+                Log.appendLog("Syncing RI Tool Use to GT Tool Use.");
+                Transaction tx = null;
+                try {
+                    for (String businessUnitValue : businessUnits) {
+                        Log.appendLog("Processing Tool Usage records for " + businessUnitValue + ".");
+                        tx = session.beginTransaction();
+                        this.UpdateOutOfSyncData(businessUnitValue);
+                        tx.commit();
+                    }
+                } catch (Exception exception) {
+                    if (tx != null) {
+                        tx.rollback();
+                    }
+                    throw exception;
+                }
+            }
         } finally {
             session.close();
             sessionFactory.close();
         }
     }
 
-    private List<GtMasterUsage> fetchOutOfSyncData() throws Exception {
+    public List<String> getRiResultToolUsageBusinessUnits() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT BUSINESS_UNIT FROM RI_RESULT_TOOL_USAGE ORDER BY BUSINESS_UNIT ASC");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        return query.list();
+    }
+
+    private void UpdateOutOfSyncData(String businessUnit) throws Exception {
+        long startingSnNum = getMaxGtUsageSn(businessUnit);
+
         String sql = """
+                INSERT INTO GT_MASTER_USAGE (
+                    GT_USAGE_SN, MODULE_SN, MODULE, TOOL_NUM, RECEIVER_NUM, PART_NUMBER, DATE_USED, LOGINID, CRIT_CODE, 
+                    BUSINESS_UNIT, WORK_ORDER, STEP_ORDER, PROJECT, FACTORY_CODE, LOCATE_CODE, DEPT_NUMBER, 
+                    CONTRACT, PROGRAM_CODE
+                )
                 SELECT
-                	RI.RECEIVER_NUM, RI.PART_NUMBER, RI.WORK_ORDER, RI.STEP_ORDER, RI.WDS_PROJECT, RI.FACTORY_CODE, RI.LOCATION, RI.PROGRAM_CODE,
-                	RRTU.USAGE_SN, RRTU.BUSINESS_UNIT, RRTU.TOOL_NUM, RRTU.LOGINID, RRTU.CRIT_CODE, RRTU.DATE_USED, AIB.DEPT_NUM, GP.CONTRACT
+                	:startingSnNum + row_number() over (order by RRTU.BUSINESS_UNIT), RRTU.USAGE_SN, 'RI', RRTU.TOOL_NUM, 
+                	RI.RECEIVER_NUM, RI.PART_NUMBER, RRTU.DATE_USED, RRTU.LOGINID, RRTU.CRIT_CODE, RRTU.BUSINESS_UNIT,
+                	RI.WORK_ORDER, RI.STEP_ORDER, RI.WDS_PROJECT, RI.FACTORY_CODE, RI.LOCATION, AIB.DEPT_NUM,
+                	GP.CONTRACT, RI.PROGRAM_CODE                	 
                 FROM RI_RESULT_TOOL_USAGE RRTU
                 LEFT JOIN RI_RECORD RI ON RI.BUSINESS_UNIT = RRTU.BUSINESS_UNIT AND RI.RISN = RRTU.RISN
                 LEFT JOIN GT_MASTER GT ON RRTU.BUSINESS_UNIT = GT.BUSINESS_UNIT AND RRTU.TOOL_NUM = GT.TOOL_NUM
@@ -52,18 +87,44 @@ public class SyncRiToolUsage {
                 LEFT JOIN G_PROJECT GP ON GP.BUSINESS_UNIT = RI.BUSINESS_UNIT AND GP.PROJECT = RI.WDS_PROJECT
                 LEFT JOIN AC_IDS_BUM AIB ON AIB.BUSINESS_UNIT = RI.BUSINESS_UNIT AND AIB.LOGINID = RI.WHO_MODIFIED
                 WHERE RI.INSP_STATUS = 'C' AND GMU.MODULE_SN IS NULL
+                AND RRTU.BUSINESS_UNIT = :businessUnit
                 ORDER BY RI.DATE_COMPLETED ASC
                 """;
         NativeQuery query = session.createNativeQuery(sql);
-        List<GtMasterUsage> response = new ArrayList<>();
-        List<Object[]> queryResponseList = query.list();
-        for (Object[] queryResponse : queryResponseList) {
-            response.add(this.createGtMasterUsageRecord(queryResponse));
-        }
-        return response;
+        query.setParameter("startingSnNum", startingSnNum);
+        query.setParameter("businessUnit", businessUnit);
+
+        long newGtMasterUsageSn = startingSnNum + query.executeUpdate();
+
+        updateZNextID(newGtMasterUsageSn, businessUnit);
     }
 
-    private GtMasterUsage createGtMasterUsageRecord(Object[] queryResult) {
+    private long getMaxGtUsageSn (String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(GT_USAGE_SN) AS MAXSN FROM GT_MASTER_USAGE \n");
+        sql.append("WHERE BUSINESS_UNIT = :bu \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXSN", StandardBasicTypes.LONG);
+        query.setParameter("bu", businessUnit);
+
+        Long max = (Long)query.uniqueResult();
+        if(max == null) {
+            return 0;
+        }
+        return max.longValue();
+    }
+
+    private void updateZNextID(long gtMasterUsageSn, String businessUnit) {
+        ZNextIdGenerator zNextIdGenerator = new ZNextIdGenerator();
+        ZNextId zNextId = zNextIdGenerator.getNext(sessionFactory.openStatelessSession(), "GT_MASTER_USAGE", businessUnit, "GT_USAGE_SN");
+        if (zNextId.getNextId() < gtMasterUsageSn) {
+            zNextId.setNextId(gtMasterUsageSn);
+            session.merge(zNextId);
+        }
+    }
+
+    /*private GtMasterUsage createGtMasterUsageRecord(Object[] queryResult) {
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
 
         gtMasterUsage.setModule("RI");
@@ -90,9 +151,9 @@ public class SyncRiToolUsage {
         gtMasterUsage.setContract((String)queryResult[15]);
 
         return gtMasterUsage;
-    }
+    }*/
 
-    private void saveGtMasterUsage(List<GtMasterUsage> gtMasterUsageList) throws Exception {
+    /*private void saveGtMasterUsage(List<GtMasterUsage> gtMasterUsageList) throws Exception {
         final int BATCH_SIZE = 500;
         ZNextIdGenerator zNextIdGenerator = new ZNextIdGenerator();
         Map<String, ZNextId> zNextIdBuMap = new HashMap<>();
@@ -126,9 +187,9 @@ public class SyncRiToolUsage {
             }
             throw exception;
         }
-    }
+    }*/
 
-    private void insertGtMasterUsageWithRawSql(GtMasterUsage gtMasterUsage) {
+    /*private void insertGtMasterUsageWithRawSql(GtMasterUsage gtMasterUsage) {
         String insertSql = """
                 INSERT INTO GT_MASTER_USAGE (
                     GT_USAGE_SN, MODULE_SN, MODULE, TOOL_NUM, RECEIVER_NUM, PART_NUMBER,
@@ -167,9 +228,9 @@ public class SyncRiToolUsage {
         insertQuery.setParameter("stepOrderSub", gtMasterUsage.getStepOrderSub());
         
         insertQuery.executeUpdate();
-    }
+    }*/
 
-    private void saveZNextId(Map<String, ZNextId> zNextIdBuMap) throws Exception {
+    /*private void saveZNextId(Map<String, ZNextId> zNextIdBuMap) throws Exception {
         if (zNextIdBuMap.isEmpty()) {
             return;
         }
@@ -178,5 +239,5 @@ public class SyncRiToolUsage {
             session.merge(zNextId);
         }
         session.flush();
-    }
+    }*/
 }
