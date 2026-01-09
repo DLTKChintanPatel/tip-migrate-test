@@ -80,8 +80,12 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.service.DelaConversationService conversationService;
 
+    @Autowired
+    private com.tiptech.dela.parser.ParserRegistry parserRegistry;
+
     // Apache Tika for extracting text from Office documents (Word, Excel, PowerPoint)
     // PDFBox is used directly for PDF files (bypassing Tika parser complexity)
+    // NOTE: Tika is kept as fallback, but ParserRegistry is preferred for better format support
     private final Tika tika = new Tika();
 
     /**
@@ -1417,12 +1421,29 @@ public class DelaController {
                                 String textContent;
                                 boolean isPdf = (mimeType != null && mimeType.contains("pdf")) ||
                                                (fileName != null && fileName.toLowerCase().endsWith(".pdf"));
+                                boolean isImage = (mimeType != null && mimeType.startsWith("image/")) ||
+                                                 (fileName != null && fileName.toLowerCase().matches(".*\\.(jpg|jpeg|png|gif|bmp|tiff|tif)$"));
 
                                 try {
-                                    logger.info("Attempting to extract text from {} (size: {} bytes, mimeType: {}, isPdf: {})",
-                                        fileName, decodedBytes.length, mimeType, isPdf);
+                                    logger.info("Attempting to extract text from {} (size: {} bytes, mimeType: {}, isPdf: {}, isImage: {})",
+                                        fileName, decodedBytes.length, mimeType, isPdf, isImage);
 
-                                    if (isPdf) {
+                                    // Handle images with OCR via ParserRegistry
+                                    if (isImage) {
+                                        logger.info("Detected image file: {}, attempting OCR extraction", fileName);
+                                        try {
+                                            com.tiptech.dela.parser.ParsedDocument parsedDoc =
+                                                parserRegistry.parse(decodedBytes, mimeType, fileName);
+                                            textContent = parsedDoc.getFullText();
+                                            logger.info("OCR extracted {} characters from image: {}",
+                                                textContent != null ? textContent.length() : 0, fileName);
+                                        } catch (com.tiptech.dela.parser.ParseException e) {
+                                            logger.warn("OCR extraction failed for {}: {}", fileName, e.getMessage());
+                                            throw new Exception("Image OCR failed: " + e.getMessage());
+                                        }
+                                    }
+                                    // Handle PDFs (unchanged - proven to work)
+                                    else if (isPdf) {
                                         // Use PDFBox directly for PDF files (bypasses Tika parser issues)
                                         logger.info("Using PDFBox direct extraction for {}", fileName);
 
@@ -1431,7 +1452,9 @@ public class DelaController {
                                             textContent = stripper.getText(document);
                                             logger.info("PDFBox extracted {} characters from {}", textContent.length(), fileName);
                                         }
-                                    } else {
+                                    }
+                                    // Handle Office documents (unchanged - proven to work)
+                                    else {
                                         // Use Tika for Office documents (Word, Excel, PowerPoint, etc.)
                                         logger.info("Using Tika extraction for {}", fileName);
 

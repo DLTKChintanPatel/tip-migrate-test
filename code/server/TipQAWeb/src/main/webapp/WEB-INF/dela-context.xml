@@ -167,6 +167,53 @@
     </bean>
 
     <!-- ============================================ -->
+    <!-- Document Parser Configuration                -->
+    <!-- ============================================ -->
+
+    <!-- OCR Configuration -->
+    <bean id="ocrConfiguration" class="com.tiptech.dela.parser.ocr.OCRConfiguration">
+        <property name="enabled" value="${dela.ocr.enabled:true}"/>
+        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:/usr/share/tesseract-ocr/4.00/tessdata}"/>
+        <property name="language" value="${dela.ocr.language:eng}"/>
+        <property name="minConfidence" value="${dela.ocr.min.confidence:60}"/>
+        <property name="maxFileSizeMB" value="${dela.ocr.max.file.size.mb:20}"/>
+    </bean>
+
+    <!-- OCR Engine (Tesseract) -->
+    <bean id="ocrEngine" class="com.tiptech.dela.parser.ocr.OCREngine" lazy-init="true">
+        <constructor-arg ref="ocrConfiguration"/>
+    </bean>
+
+    <!-- Parser Registry with all parsers -->
+    <bean id="parserRegistry" class="com.tiptech.dela.parser.ParserRegistry">
+        <constructor-arg>
+            <list>
+                <!-- Email Parser (Priority: 100) -->
+                <bean class="com.tiptech.dela.parser.impl.EmailParser"/>
+
+                <!-- MSG Parser (Priority: 100) -->
+                <bean class="com.tiptech.dela.parser.impl.MsgParser"/>
+
+                <!-- Excel Structured Parser (Priority: 90) -->
+                <bean class="com.tiptech.dela.parser.impl.ExcelStructuredParser"/>
+
+                <!-- Image OCR Parser (Priority: 50) - for JPG, PNG, etc. -->
+                <bean class="com.tiptech.dela.parser.impl.ImageOCRParser">
+                    <constructor-arg ref="ocrEngine"/>
+                </bean>
+
+                <!-- Scanned PDF Parser (Priority: 40) -->
+                <bean class="com.tiptech.dela.parser.impl.ScannedPDFParser">
+                    <constructor-arg ref="ocrEngine"/>
+                </bean>
+
+                <!-- Tika Fallback Parser (Priority: 10) - handles all other formats -->
+                <bean class="com.tiptech.dela.parser.impl.TikaFallbackParser"/>
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <!-- ============================================ -->
     <!-- DGPT Integration Beans                       -->
     <!-- ============================================ -->
 
