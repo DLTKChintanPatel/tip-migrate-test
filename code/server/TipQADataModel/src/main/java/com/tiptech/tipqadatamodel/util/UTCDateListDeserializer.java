@@ -10,7 +10,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.TimeZone;
 
 @Component(value = "UTCDateListDeserializer")
 public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
@@ -24,9 +23,8 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
             if (obj instanceof String) {
                 String dateStr = (String) obj;
                 try {
-                    Date date = parseDate(dateStr);
-                    // Dates are already in UTC from JSON serialization
-                    // NO timezone conversion needed (this fixes the "off by 1 day" bug)
+                    String pattern = dateStr.length() > 10 ? "MM/dd/yyyy HH:mm:ss" : "MM/dd/yyyy";
+                    Date date = new SimpleDateFormat(pattern).parse(dateStr);
                     dates.add(date);
                 } catch (Exception e) {
                     throw new RuntimeException("Invalid date format: " + dateStr, e);
@@ -37,24 +35,5 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
         }
 
         return dates;
-    }
-
-    private Date parseDate(String dateStr) throws Exception {
-        if (dateStr.contains("T") && dateStr.endsWith("Z")) {
-            SimpleDateFormat isoFormat;
-            if (dateStr.contains(".")) {
-                // With milliseconds
-                isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
-            } else {
-                // Without milliseconds
-                isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
-            }
-            isoFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
-            return isoFormat.parse(dateStr);
-        }
-
-        // Fallback to original format
-        String pattern = dateStr.length() > 10 ? "MM/dd/yyyy HH:mm:ss" : "MM/dd/yyyy";
-        return new SimpleDateFormat(pattern).parse(dateStr);
     }
 }
