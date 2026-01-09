@@ -1,0 +1,55 @@
+<div class="tip-ag-grid-container" [attr.id]="gridContainer">
+    <!-- Debug: columnDefs length = {{columnDefs?.length}}, rowData length = {{rowData?.length}} -->
+    <ag-grid-angular
+        [class]="'ag-theme-balham ' + (gridContainer || '')"
+        [style.width]="gridConfig?.width || '100%'"
+        [style.height]="(gridConfig?.height || 500) + 'px'"
+
+        theme="legacy"
+        [enableCellSpan]="true"
+
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+
+        [rowSelection]="rowSelection"
+        [rowMultiSelectWithClick]="false"
+        [suppressRowClickSelection]="true"
+
+        [enableRangeSelection]="true"
+        [enableFillHandle]="true"
+        [undoRedoCellEditing]="true"
+        [undoRedoCellEditingLimit]="20"
+
+        [suppressCopyRowsToClipboard]="false"
+        [suppressCopySingleCellRanges]="false"
+        [processDataFromClipboard]="processDataFromClipboard"
+        [processCellFromClipboard]="processCellFromClipboard"
+
+        [animateRows]="true"
+        [enableCellTextSelection]="true"
+        [suppressCellFocus]="false"
+
+        [rowHeight]="gridConfig.rowHeight"
+        [headerHeight]="gridConfig.headerHeight"
+
+        [suppressColumnVirtualisation]="false"
+        [suppressRowVirtualisation]="false"
+
+        [rowDragManaged]="gridConfig.rowDragging?.enabled || false"
+        [rowDragMultiRow]="true"
+        [rowGroupPanelShow]="rowGroupPanelShow"
+        [sideBar]="sideBar"
+        [statusBar]="statusBar"
+
+        (gridReady)="onGridReady($event)"
+        (firstDataRendered)="onFirstDataRendered($event)"
+        (rowClicked)="onRowClicked($event)"
+        (cellClicked)="onCellClicked($event)"
+        (selectionChanged)="onSelectionChanged($event)"
+        (cellEditingStarted)="onCellEditingStarted($event)"
+        (cellValueChanged)="onCellValueChanged($event)"
+        (rowDragEnd)="onRowDragEnd($event)"
+    >
+    </ag-grid-angular>
+</div>
