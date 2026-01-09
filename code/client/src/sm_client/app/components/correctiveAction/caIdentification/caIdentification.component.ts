@@ -880,7 +880,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("workOrder", "F", this.caType.woValidate, "F", this.caType.editWorkOrderWoReverse);
 			this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
 			this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
-			this.setElementState("caDateReq", this.domain.getCaPwadmin()?.allowDateResponseEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateRespDueWoReverse);
+			this.setElementState("caDateReq", "F", "F", this.caType.forceCaDateReq, this.caType.editDateRespDueWoReverse);
 			this.setElementState("caExtension", this.domain.getCaPwadmin()?.allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
 			this.setElementState("dateIdentified", "F", "F", this.caType.forceCaDateIdentified);
 			let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
@@ -1229,6 +1229,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caType.workSupervisorValidate = this.lookUpUIElementById.get("workSupervisor").validationType;
 			this.caType.dateSubmitToCustValidate = this.lookUpUIElementById.get("dateSubmitToCust").validationType;
 			this.caType.forceCaDateIdentified = this.lookUpUIElementById.get("dateIdentified").forceRequired ? "T" : "F";
+			this.caType.forceCaDateReq = this.lookUpUIElementById.get("caDateReq").forceRequired ? "T" : "F";
 			this.caType.forceLotQty = this.lookUpUIElementById.get("caLotQty").forceRequired ? "T" : "F";
 			this.caType.forceInspectQty = this.lookUpUIElementById.get("caQtyInsp").forceRequired ? "T" : "F";
 			this.caType.forceNcQty = this.lookUpUIElementById.get("caQtyNc").forceRequired ? "T" : "F";
@@ -2459,7 +2460,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "bindValue":               "caDateReq",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
