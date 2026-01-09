@@ -182,7 +182,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
-        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :").append(businessUnitParam).append(" \n" );
+        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT IN (:").append(businessUnitParam).append(") \n" );
         sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
         if(allowedDmTypes != null) {
             sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
@@ -193,6 +193,13 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
                                                          String loginId, List<String> allowedDmTypes) throws SQLException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        return getDmDocumentList(businessUnit, supplier, siteCode, loginId, allowedDmTypes, businessUnits);
+    }
+
+    public List<DmDocumentResultDTO> getDmDocumentList (String businessUnit, String supplier, String siteCode,
+                                                         String loginId, List<String> allowedDmTypes, List<String> businessUnits) throws SQLException {
         StringBuilder sql = new StringBuilder( 1024 );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -220,7 +227,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
-        sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
+        sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT IN (:businessUnits) \n" );
         sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
         if(allowedDmTypes != null) {
             sql.append( "AND DM_DOCUMENT.DM_TYPE_CODE IN (:allowedDmTypes) \n" );
@@ -228,15 +235,15 @@ public class DMDocumentDAO extends BaseDAO {
         if(siteCode != null && !siteCode.isEmpty()) {
             sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
         }
-        String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnit);
+        String programAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", loginId, businessUnits);
         sql.append(programAllowDenySql);
         sql.append( "UNION \n" );
-        sql.append(getSQLForReleasesDocumentForPortal("businessUnit", null,true, allowedDmTypes));
+        sql.append(getSQLForReleasesDocumentForPortal("businessUnits", null,true, allowedDmTypes));
         sql.append(programAllowDenySql);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
-        query.setParameter( "businessUnit", businessUnit );
+        query.setParameterList( "businessUnits", businessUnits );
         query.setParameter( "supplier", supplier );
         if(allowedDmTypes != null) {
             query.setParameterList("allowedDmTypes", allowedDmTypes);
@@ -1406,10 +1413,92 @@ public class DMDocumentDAO extends BaseDAO {
         return dmDocument;
     }
     
+    //Support multiple business units for upper level document lookup
+    public DmDocument getupperLevelDocumentForBusinessUnits ( List<String> businessUnits, Long dmsn, boolean showAllDocs ) {
+        Session session = sessionFactory.getCurrentSession();
+        return this.getupperLevelDocumentForBusinessUnits(session, businessUnits, dmsn, showAllDocs);
+    }
+
+    public DmDocument getupperLevelDocumentForBusinessUnits ( Session session, List<String> businessUnits, Long dmsn, boolean showAllDocs ) {
+        if (businessUnits == null || businessUnits.isEmpty()) {
+            return null;
+        }
+
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT DM_DOCUMENT.* \n" );
+        if(!showAllDocs) {
+            sb.append( ", (SELECT DOCUMENT_STORED_AS  \n" );
+            sb.append( "FROM DM_RELEASED  \n" );
+            sb.append( "WHERE     DM_DOCUMENT.DOC_REV = DM_RELEASED.DOC_REV  \n" );
+            sb.append( "AND DM_DOCUMENT.DMSN = DM_RELEASED.DMSN  \n" );
+            sb.append( "AND (DM_RELEASED.BUSINESS_UNIT IN (:BUSINESS_UNITS))  \n" );
+            sb.append( ") AS DOCUMENTSTORED \n" );
+        }
+        sb.append( "FROM DM_DOCUMENT WHERE" );
+        if(dmsn != null) {
+            sb.append( " DMSN = :DMSN \n" );
+        } else {
+            sb.append( " DMSN IS NULL \n" );
+        }
+
+        sb.append( "AND BUSINESS_UNIT IN (:BUSINESS_UNITS) \n" );
+        sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
+        sb.append( "FROM DM_DOCUMENT WHERE" );
+        if(dmsn != null) {
+            sb.append( " DMSN = :DMSN AND \n" );
+        } else {
+            sb.append( " DMSN IS NULL AND \n" );
+        }
+        sb.append( "BUSINESS_UNIT IN (:BUSINESS_UNITS)) \n" );
+        sb.append( "ORDER BY DATE_RELEASED DESC, REVISION DESC \n");
+
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( DmDocument.class );
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
+        if (dmsn != null) {
+            query.setParameter( "DMSN", dmsn );
+        }
+        DmDocument dmDocument = (DmDocument) query.uniqueResult();
+        return dmDocument;
+    }
+
     public List<DmDocumentHist> getupperLevelDocumentHistList ( String businessUnit, Long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
         List<DmDocumentHist> dmDocument = this.getupperLevelDocumentHistList(session, businessUnit, dmsn);
         return dmDocument;
+    }
+
+    //Support multiple business units for document family view
+    public List<DmDocumentHist> getupperLevelDocumentHistListForBusinessUnits ( List<String> businessUnits, Long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        List<DmDocumentHist> histList = new ArrayList<>();
+
+        if (dmsn != null && businessUnits != null && !businessUnits.isEmpty()) {
+            StringBuilder sb = new StringBuilder(200);
+            sb.append("SELECT \n ");
+            sb.append(getDMDocumentHistColumnString());
+            sb.append(" FROM DM_DOCUMENT_HIST hist \n");
+            sb.append("WHERE     DMSN = :DMSN \n");
+            sb.append("AND BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
+            sb.append("AND DM_STATUS = 'REL' \n");
+            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n");
+            sb.append("ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
+
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
+            query.setParameter("DMSN", dmsn);
+
+            List<Object[]> queryResponseList = query.list();
+            for (Object[] element : queryResponseList) {
+                DmDocumentHist record = new DmDocumentHist(element);
+                histList.add(record);
+            }
+        }
+
+        return histList;
     }
 
     public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
@@ -3023,8 +3112,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         Predicate programCodePredicate = null;
         if(!isNull(programCodeAccess) && "T".equals(activateAcByProgCode)) {
+            List<String> businessUnits = businessUnitDAO.getBusinessUnitList(businessUnit);
             Subquery<String> subquery = criteria.subquery(String.class);
-            programCodePredicate = programAccess.getProgramCodeRelation(builder, root, subquery, loginId, businessUnit, programCodeAccess);
+            programCodePredicate = programAccess.getProgramCodeRelation(builder, root, subquery, loginId, businessUnits, programCodeAccess);
             predicates.add(programCodePredicate);
         }
 
@@ -3429,6 +3519,34 @@ public class DMDocumentDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("asmntOrder"))
+        );
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<DmAppr> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+
+    // Support multiple business units for approval list
+    public List<DmAppr> getDmApprovals(long dmsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmApprovals(session, dmsn, businessUnits);
+    }
+
+    // Support multiple business units for approval list
+    public List<DmAppr> getDmApprovals(Session session, long dmsn, List<String> businessUnits) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmAppr> criteria = builder.createQuery(DmAppr.class);
+        Root<DmAppr> root = criteria.from(DmAppr.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(root.get("businessUnit").in(businessUnits));
         predicates.add(builder.equal(root.get("dmsn"), dmsn));
 
         criteria.select(root).orderBy(
