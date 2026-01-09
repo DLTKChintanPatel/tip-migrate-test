@@ -76,7 +76,7 @@ public class SyncRiToolUsage {
                     CONTRACT, PROGRAM_CODE
                 )
                 SELECT
-                	:startingSnNum + row_number() over (order by RRTU.BUSINESS_UNIT), RRTU.USAGE_SN, 'RI', RRTU.TOOL_NUM, 
+                	:startingSnNum + row_number() over (order by RRTU.BUSINESS_UNIT), RRTU.RISN, 'RI', RRTU.TOOL_NUM, 
                 	RI.RECEIVER_NUM, RI.PART_NUMBER, RRTU.DATE_USED, RRTU.LOGINID, RRTU.CRIT_CODE, RRTU.BUSINESS_UNIT,
                 	RI.WORK_ORDER, RI.STEP_ORDER, RI.WDS_PROJECT, RI.FACTORY_CODE, RI.LOCATION, AIB.DEPT_NUM,
                 	GP.CONTRACT, RI.PROGRAM_CODE                	 
