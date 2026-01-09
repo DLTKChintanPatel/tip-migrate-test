@@ -39,12 +39,7 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
         return dates;
     }
 
-    /**
-     * Parse date string, handling both ISO 8601 format (from Angular HttpClient)
-     * and simple date format.
-     */
     private Date parseDate(String dateStr) throws Exception {
-        // Try ISO 8601 format first (e.g., "2025-12-04T08:00:00.000Z")
         if (dateStr.contains("T") && dateStr.endsWith("Z")) {
             SimpleDateFormat isoFormat;
             if (dateStr.contains(".")) {
