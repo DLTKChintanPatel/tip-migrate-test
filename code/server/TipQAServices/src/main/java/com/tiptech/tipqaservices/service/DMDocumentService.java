@@ -408,7 +408,7 @@ public class DMDocumentService {
             businessUnitList = req.getBusinessUnits();
             limitedTypes = true;
         }
-        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("d.PROGRAM_CODE", userInfo.getLoginId(), businessUnitList);
         List<DmDocumentResultDTO> dmRecordsWithPartNumbers = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes,programCodeAllowDenySql, userInfo.isActivateSupplierBySiteCode());
 
         if(dmRecordsWithPartNumbers != null && dmRecordsWithPartNumbers.size() > 0 && req.getFromDmViewer() ) {
@@ -569,9 +569,11 @@ public class DMDocumentService {
         List<DocumentFamilyNodeView> dmNodeViewList = new ArrayList<>();
         List<DmDocumentHist> upperLevelList = new ArrayList<>();
 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
         if(!req.getFromRelDocScreen()) {
             //Get a parent level dm document
-            DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn(),
+            DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocumentForBusinessUnits(businessUnitList, req.getDmsn(),
                     req.isShowAll());
             if (!isNull(upperLevelDm) && "T".equals(upperLevelDm.getAlwReleaseSecdOnly()) &&
                     upperLevelDm.getFilenameSecondary() != null &&
@@ -582,7 +584,7 @@ public class DMDocumentService {
             BeanUtils.copyProperties(dmDocumentHistTemp, upperLevelDm);
             upperLevelList.add(dmDocumentHistTemp);
         } else {
-            upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
+            upperLevelList = dmDocumentDAO.getupperLevelDocumentHistListForBusinessUnits(businessUnitList, req.getDmsn());
         }
 
         Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
@@ -723,7 +725,8 @@ public class DMDocumentService {
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
-        List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(),
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistListForBusinessUnits(businessUnitList,
                 req.getDmsn());
         Map<String, String> majorMinor = getMajorMinorMap(upperLevelList);
 
@@ -3019,20 +3022,19 @@ public class DMDocumentService {
         // if(!qOptions.getSpecialRequests().isEmpty()) {
         //     specialHandling(qOptions);
         // }
-        
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
         String cond = projectAccess.createProjectSQL("DM_DOCUMENT.PROJECT", userInfo.getLoginId(),
                 userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), userInfo.getBusinessUnit());
+        String programCodeAllowDenySql = programAccess.createProgramAllowDenySQL("DM_DOCUMENT.PROGRAM_CODE", userInfo.getLoginId(), buList);
         if (!isNullorEmpty(programCodeAllowDenySql)) {
             qOptions.getCriteria().add(programCodeAllowDenySql);
         }
         if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
-        
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         Map<Long, List<DmDocumentResultDTO>> tlistMap = dmDocumentDAO.getDmDocumentListForPagination(buList, dmTypesToView, qOptions,
                 req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard(),
@@ -3093,7 +3095,8 @@ public class DMDocumentService {
 
     public DmApprovalsListResponseDTO getDmApprovalsList(DmApprovalsListRequestDTO request) throws Exception{
         DmApprovalsListResponseDTO response = new DmApprovalsListResponseDTO();
-        List<DmAppr> approvalGroups = dmDocumentDAO.getDmApprovals(request.getdmsn(), request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<DmAppr> approvalGroups = dmDocumentDAO.getDmApprovals(request.getdmsn(), businessUnitList);
         response.setApprovalsResponseDTO(approvalGroups);
         return response;
     }
@@ -3179,7 +3182,7 @@ public class DMDocumentService {
         getCmRecordForDm(dmRecord);
         getProjectDescForDm(dmRecord);
         response.setDmRecord(dmRecord);
-        List<DmAppr> approvals = dmApprDAO.getDmAppr(Arrays.asList(req.getRowBu()), dmRecord.getDmsn());
+        List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(),
                 dmRecord.getBusinessUnit());
         List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(),
