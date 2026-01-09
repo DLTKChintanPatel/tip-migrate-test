@@ -80,6 +80,29 @@ public class GSetupDTO extends BaseDTO {
     private String nonProdMegaColor;
     private String suppressSsoApproval;
 
+    // AI Agent Configuration Fields
+    private String enableAIAgent;
+    private String aiAgentEndpoint;
+    private String aiAgentApiKey;
+    private String aiAgentEmbeddingDeployment;
+    private String aiAgentEmbeddingModel;
+    private Integer aiAgentEmbeddingRequestDelay;
+    private String aiAgentCompletionDeployment;
+    private String aiAgentCompletionModel;
+    private String aiAgentConnectionStatus;
+
+    // New AI Agent UI Configuration Fields
+    private String embeddingApiUrl;
+    private String embeddingApiKey;
+    private String completionApiUrl;
+    private String completionApiKey;
+    private Double aiAgentTemperature;
+    private Integer aiAgentMaxTokens;
+    private Integer aiAgentEmbeddingRateLimit;
+    private String indexingOption;
+    private String indexStartDate;
+    private String documentTypes;
+
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
@@ -564,5 +587,159 @@ public class GSetupDTO extends BaseDTO {
     public void setDmViewerGridConfigString(String dmViewerGridConfigString) throws Exception {
         this.dmViewerGridConfigString = dmViewerGridConfigString;
         this.dmViewerGridConfig = stringToClob(dmViewerGridConfigString);
+    }
+
+    // AI Agent Configuration Getters and Setters
+    public String getEnableAIAgent() {
+        return enableAIAgent;
+    }
+
+    public void setEnableAIAgent(String enableAIAgent) {
+        this.enableAIAgent = enableAIAgent;
+    }
+
+    public String getAiAgentEndpoint() {
+        return aiAgentEndpoint;
+    }
+
+    public void setAiAgentEndpoint(String aiAgentEndpoint) {
+        this.aiAgentEndpoint = aiAgentEndpoint;
+    }
+
+    public String getAiAgentApiKey() {
+        return aiAgentApiKey;
+    }
+
+    public void setAiAgentApiKey(String aiAgentApiKey) {
+        this.aiAgentApiKey = aiAgentApiKey;
+    }
+
+    public String getAiAgentEmbeddingDeployment() {
+        return aiAgentEmbeddingDeployment;
+    }
+
+    public void setAiAgentEmbeddingDeployment(String aiAgentEmbeddingDeployment) {
+        this.aiAgentEmbeddingDeployment = aiAgentEmbeddingDeployment;
+    }
+
+    public String getAiAgentEmbeddingModel() {
+        return aiAgentEmbeddingModel;
+    }
+
+    public void setAiAgentEmbeddingModel(String aiAgentEmbeddingModel) {
+        this.aiAgentEmbeddingModel = aiAgentEmbeddingModel;
+    }
+
+    public Integer getAiAgentEmbeddingRequestDelay() {
+        return aiAgentEmbeddingRequestDelay;
+    }
+
+    public void setAiAgentEmbeddingRequestDelay(Integer aiAgentEmbeddingRequestDelay) {
+        this.aiAgentEmbeddingRequestDelay = aiAgentEmbeddingRequestDelay;
+    }
+
+    public String getAiAgentCompletionDeployment() {
+        return aiAgentCompletionDeployment;
+    }
+
+    public void setAiAgentCompletionDeployment(String aiAgentCompletionDeployment) {
+        this.aiAgentCompletionDeployment = aiAgentCompletionDeployment;
+    }
+
+    public String getAiAgentCompletionModel() {
+        return aiAgentCompletionModel;
+    }
+
+    public void setAiAgentCompletionModel(String aiAgentCompletionModel) {
+        this.aiAgentCompletionModel = aiAgentCompletionModel;
+    }
+
+    public String getAiAgentConnectionStatus() {
+        return aiAgentConnectionStatus;
+    }
+
+    public void setAiAgentConnectionStatus(String aiAgentConnectionStatus) {
+        this.aiAgentConnectionStatus = aiAgentConnectionStatus;
+    }
+
+    // New AI Agent UI Configuration Getters and Setters
+    public String getEmbeddingApiUrl() {
+        return embeddingApiUrl;
+    }
+
+    public void setEmbeddingApiUrl(String embeddingApiUrl) {
+        this.embeddingApiUrl = embeddingApiUrl;
+    }
+
+    public String getEmbeddingApiKey() {
+        return embeddingApiKey;
+    }
+
+    public void setEmbeddingApiKey(String embeddingApiKey) {
+        this.embeddingApiKey = embeddingApiKey;
+    }
+
+    public String getCompletionApiUrl() {
+        return completionApiUrl;
+    }
+
+    public void setCompletionApiUrl(String completionApiUrl) {
+        this.completionApiUrl = completionApiUrl;
+    }
+
+    public String getCompletionApiKey() {
+        return completionApiKey;
+    }
+
+    public void setCompletionApiKey(String completionApiKey) {
+        this.completionApiKey = completionApiKey;
+    }
+
+    public Double getAiAgentTemperature() {
+        return aiAgentTemperature;
+    }
+
+    public void setAiAgentTemperature(Double aiAgentTemperature) {
+        this.aiAgentTemperature = aiAgentTemperature;
+    }
+
+    public Integer getAiAgentMaxTokens() {
+        return aiAgentMaxTokens;
+    }
+
+    public void setAiAgentMaxTokens(Integer aiAgentMaxTokens) {
+        this.aiAgentMaxTokens = aiAgentMaxTokens;
+    }
+
+    public Integer getAiAgentEmbeddingRateLimit() {
+        return aiAgentEmbeddingRateLimit;
+    }
+
+    public void setAiAgentEmbeddingRateLimit(Integer aiAgentEmbeddingRateLimit) {
+        this.aiAgentEmbeddingRateLimit = aiAgentEmbeddingRateLimit;
+    }
+
+    public String getIndexingOption() {
+        return indexingOption;
+    }
+
+    public void setIndexingOption(String indexingOption) {
+        this.indexingOption = indexingOption;
+    }
+
+    public String getIndexStartDate() {
+        return indexStartDate;
+    }
+
+    public void setIndexStartDate(String indexStartDate) {
+        this.indexStartDate = indexStartDate;
+    }
+
+    public String getDocumentTypes() {
+        return documentTypes;
+    }
+
+    public void setDocumentTypes(String documentTypes) {
+        this.documentTypes = documentTypes;
     }
 }
