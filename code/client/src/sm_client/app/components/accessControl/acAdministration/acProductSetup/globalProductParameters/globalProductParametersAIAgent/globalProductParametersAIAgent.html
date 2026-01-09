@@ -1,0 +1,426 @@
+<!-- --ignore-html-conversion -->
+<div id="aiAgent" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-10">
+
+            <!-- Embedding Model Configuration -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        {{vari[0].AI_AGENT_EMBEDDING_CONFIG || 'Embedding Model Configuration'}}
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <!-- Embedding API URL -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_EMBEDDING_URL}}">{{vari[0].AI_AGENT_EMBEDDING_URL || 'Embedding API URL'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                #embeddingUrlInput="ngModel"
+                                id="gppEmbeddingApiUrl"
+                                name="embeddingApiUrl"
+                                type="url"
+                                class="form-control"
+                                [class.is-invalid]="embeddingUrlInput.invalid && (embeddingUrlInput.dirty || embeddingUrlInput.touched)"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.embeddingApiUrl"
+                                placeholder="https://api.anthropic.com"
+                                required
+                                pattern="https?://.+"
+                                maxlength="500">
+                            <small class="help-block">{{vari[0].AI_AGENT_EMBEDDING_URL_HELP || 'Enter the base URL for the AI service API'}}</small>
+                        </div>
+                    </div>
+
+                    <!-- Embedding API Key -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_EMBEDDING_API_KEY}}">{{vari[0].AI_AGENT_EMBEDDING_API_KEY || 'Embedding API Key'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <div class="input-group">
+                                <input
+                                    #embeddingApiKeyInput="ngModel"
+                                    id="gppEmbeddingApiKey"
+                                    name="embeddingApiKey"
+                                    [type]="showEmbeddingApiKey ? 'text' : 'password'"
+                                    class="form-control"
+                                    [disabled]="domain.viewOnly"
+                                    (ngModelChange)="onFieldChange()"
+                                    [(ngModel)]="domain.currentSelectedRecord.embeddingApiKey"
+                                    placeholder="Enter API Key"
+                                    required
+                                    minlength="20"
+                                    maxlength="500">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default" type="button" (click)="toggleEmbeddingApiKeyVisibility()" [disabled]="domain.viewOnly" tabindex="-1">
+                                        <i [class]="showEmbeddingApiKey ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+                                    </button>
+                                </span>
+                            </div>
+                            <small class="help-block">{{vari[0].AI_AGENT_EMBEDDING_API_KEY_HELP || 'Enter your authentication key for the AI service'}}</small>
+                        </div>
+                    </div>
+
+                    <!-- Embedding Model -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_EMBEDDING_MODEL}}">{{vari[0].AI_AGENT_EMBEDDING_MODEL || 'Embedding Model'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                id="gppAIAgentEmbeddingModel"
+                                type="text"
+                                class="form-control"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.aiAgentEmbeddingModel"
+                                placeholder="text-embedding-3-large"
+                                maxlength="200">
+                        </div>
+                    </div>
+
+                    <!-- Rate Limit (Requests per Minute) -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].AI_AGENT_RATE_LIMIT}}">{{vari[0].AI_AGENT_RATE_LIMIT || 'Rate Limit (Requests per Minute)'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                id="gppAIAgentEmbeddingRateLimit"
+                                type="number"
+                                class="form-control"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.aiAgentEmbeddingRateLimit"
+                                placeholder="100"
+                                min="0"
+                                max="10000">
+                            <small class="help-block">{{vari[0].AI_AGENT_RATE_LIMIT_HELP || 'Delay between embedding requests to avoid rate limiting. Set to 0 for no delay.'}}</small>
+                        </div>
+                    </div>
+
+                    <!-- Test Connection Button -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12" style="text-align: center;">
+                            <button
+                                id="testEmbeddingConnectionBtn"
+                                type="button"
+                                class="btn btn-primary"
+                                [disabled]="!canTestEmbeddingConnection()"
+                                (click)="testEmbeddingConnection()"
+                                style="min-width: 150px;">
+                                <i class="fa fa-plug" *ngIf="!testEmbeddingConnectionInProgress"></i>
+                                <i class="fa fa-spinner fa-spin" *ngIf="testEmbeddingConnectionInProgress"></i>
+                                {{vari[0].AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Model Configuration -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        {{vari[0].AI_AGENT_COMPLETION_CONFIG || 'Completion Model Configuration'}}
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <!-- Completion API URL -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_COMPLETION_URL}}">{{vari[0].AI_AGENT_COMPLETION_URL || 'Completion API URL'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                #completionUrlInput="ngModel"
+                                id="gppCompletionApiUrl"
+                                name="completionApiUrl"
+                                type="url"
+                                class="form-control"
+                                [class.is-invalid]="completionUrlInput.invalid && (completionUrlInput.dirty || completionUrlInput.touched)"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.completionApiUrl"
+                                placeholder="https://api.anthropic.com"
+                                required
+                                pattern="https?://.+"
+                                maxlength="500">
+                            <small class="help-block">{{vari[0].AI_AGENT_COMPLETION_URL_HELP || 'Enter the base URL for the AI service API'}}</small>
+                        </div>
+                    </div>
+
+                    <!-- Completion API Key -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_COMPLETION_API_KEY}}">{{vari[0].AI_AGENT_COMPLETION_API_KEY || 'Completion API Key'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <div class="input-group">
+                                <input
+                                    #completionApiKeyInput="ngModel"
+                                    id="gppCompletionApiKey"
+                                    name="completionApiKey"
+                                    [type]="showCompletionApiKey ? 'text' : 'password'"
+                                    class="form-control"
+                                    [disabled]="domain.viewOnly"
+                                    (ngModelChange)="onFieldChange()"
+                                    [(ngModel)]="domain.currentSelectedRecord.completionApiKey"
+                                    placeholder="Enter API Key"
+                                    required
+                                    minlength="20"
+                                    maxlength="500">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default" type="button" (click)="toggleCompletionApiKeyVisibility()" [disabled]="domain.viewOnly" tabindex="-1">
+                                        <i [class]="showCompletionApiKey ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+                                    </button>
+                                </span>
+                            </div>
+                            <small class="help-block">{{vari[0].AI_AGENT_COMPLETION_API_KEY_HELP || 'Enter your authentication key for the AI service'}}</small>
+                        </div>
+                    </div>
+
+                    <!-- Completion Model -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_COMPLETION_MODEL}}">{{vari[0].AI_AGENT_COMPLETION_MODEL || 'Completion Model'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                id="gppAIAgentCompletionModel"
+                                type="text"
+                                class="form-control"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.aiAgentCompletionModel"
+                                placeholder="gpt-4o-mini"
+                                maxlength="200">
+                        </div>
+                    </div>
+
+                    <!-- Max Tokens per Response -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].AI_AGENT_MAX_TOKENS}}">{{vari[0].AI_AGENT_MAX_TOKENS || 'Max Tokens per Response'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                id="gppAIAgentMaxTokens"
+                                type="number"
+                                class="form-control"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.aiAgentMaxTokens"
+                                placeholder="4000"
+                                min="1"
+                                max="100000">
+                        </div>
+                    </div>
+
+                    <!-- Test Connection Button -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12" style="text-align: center;">
+                            <button
+                                id="testCompletionConnectionBtn"
+                                type="button"
+                                class="btn btn-primary"
+                                [disabled]="!canTestCompletionConnection()"
+                                (click)="testCompletionConnection()"
+                                style="min-width: 150px;">
+                                <i class="fa fa-plug" *ngIf="!testCompletionConnectionInProgress"></i>
+                                <i class="fa fa-spinner fa-spin" *ngIf="testCompletionConnectionInProgress"></i>
+                                {{vari[0].AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document and Indexing Configuration -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        {{vari[0].AI_AGENT_DOCUMENT_CONFIG || 'Document and Indexing Configuration'}}
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <!-- Indexing Options (Radio buttons) -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div class="radio">
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="indexingOption"
+                                        value="all"
+                                        [disabled]="domain.viewOnly"
+                                        (ngModelChange)="onFieldChange()"
+                                        [(ngModel)]="domain.currentSelectedRecord.indexingOption">
+                                    {{vari[0].AI_AGENT_INDEX_ALL || 'Index All Historical & Future Documents'}}
+                                </label>
+                            </div>
+                            <div class="radio">
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="indexingOption"
+                                        value="fromDate"
+                                        [disabled]="domain.viewOnly"
+                                        (ngModelChange)="onFieldChange()"
+                                        [(ngModel)]="domain.currentSelectedRecord.indexingOption">
+                                    {{vari[0].AI_AGENT_INDEX_FROM_DATE || 'Index From Date'}}
+                                </label>
+                            </div>
+                            <div class="radio">
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="indexingOption"
+                                        value="newOnly"
+                                        [disabled]="domain.viewOnly"
+                                        (ngModelChange)="onFieldChange()"
+                                        [(ngModel)]="domain.currentSelectedRecord.indexingOption">
+                                    {{vari[0].AI_AGENT_INDEX_NEW_ONLY || 'Index Only New Documents'}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date Picker (shown when "Index From Date" is selected) -->
+                    <div class="row margin-btn-rows" *ngIf="domain.currentSelectedRecord.indexingOption === 'fromDate'">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" attr.title="{{vari[0].AI_AGENT_INDEX_START_DATE}}">{{vari[0].AI_AGENT_INDEX_START_DATE || 'Start Date'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input
+                                id="gppIndexStartDate"
+                                type="date"
+                                class="form-control"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.indexStartDate">
+                        </div>
+                    </div>
+
+                    <!-- Document Type Multi-select -->
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel required-label" attr.title="{{vari[0].AI_AGENT_DOCUMENT_TYPE}}">{{vari[0].AI_AGENT_DOCUMENT_TYPE || 'Document Type'}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <select
+                                id="gppDocumentTypes"
+                                multiple
+                                class="form-control"
+                                [disabled]="domain.viewOnly"
+                                (ngModelChange)="onFieldChange()"
+                                [(ngModel)]="domain.currentSelectedRecord.documentTypes"
+                                size="5"
+                                style="height: auto;">
+                                <option value="word">{{vari[0].AI_AGENT_DOC_TYPE_WORD || 'Word Processing'}}</option>
+                                <option value="pdf">{{vari[0].AI_AGENT_DOC_TYPE_PDF || 'PDF'}}</option>
+                                <option value="images">{{vari[0].AI_AGENT_DOC_TYPE_IMAGES || 'Images'}}</option>
+                                <option value="excel">{{vari[0].AI_AGENT_DOC_TYPE_EXCEL || 'Excel'}}</option>
+                                <option value="powerpoint">{{vari[0].AI_AGENT_DOC_TYPE_POWERPOINT || 'PowerPoint'}}</option>
+                                <option value="text">{{vari[0].AI_AGENT_DOC_TYPE_TEXT || 'Text Files'}}</option>
+                            </select>
+                            <small class="help-block">{{vari[0].AI_AGENT_DOCUMENT_TYPE_HELP || 'Hold Ctrl (Windows) or Cmd (Mac) to select multiple document types'}}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .panel {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .panel-heading {
+        padding: 10px 15px;
+        background-color: #f5f5f5;
+        border-bottom: 1px solid #ddd;
+        border-radius: 3px 3px 0 0;
+    }
+
+    .panel-title {
+        margin: 0;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .panel-body {
+        padding: 15px;
+    }
+
+    .required-label::after {
+        content: ' *';
+        color: red;
+    }
+
+    .help-block {
+        color: #737373;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .is-invalid {
+        border-color: #d9534f;
+        box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 6px #ce8483;
+    }
+
+    .text-danger {
+        color: #d9534f;
+        font-weight: 500;
+    }
+
+    .form-control-range {
+        width: 100%;
+    }
+
+    input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: #ddd;
+        height: 6px;
+        border-radius: 3px;
+        outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: #337ab7;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: #337ab7;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+
+    .radio {
+        margin-bottom: 10px;
+    }
+
+    .radio label {
+        font-weight: normal;
+        cursor: pointer;
+    }
+</style>

@@ -755,7 +755,6 @@ public class DelaController {
             String completionModel = (String) requestBody.get("completionModel");
 
             // Optional parameters
-            Object temperatureObj = requestBody.get("temperature");
             Object maxTokensObj = requestBody.get("maxTokens");
             Object rateLimitObj = requestBody.get("rateLimit");
 
@@ -794,10 +793,9 @@ public class DelaController {
                     }
                 } else if (isCompletionTest) {
                     logger.info("Testing completion endpoint: {} with model: {}", endpoint, completionModel);
-                    Double temperature = temperatureObj != null ? ((Number) temperatureObj).doubleValue() : 1.0;
                     Integer maxTokens = maxTokensObj != null ? ((Number) maxTokensObj).intValue() : 100;
                     try {
-                        testResult = testCompletionEndpointWithActualCall(endpoint, apiKey, completionModel, temperature, maxTokens);
+                        testResult = testCompletionEndpointWithActualCall(endpoint, apiKey, completionModel, maxTokens);
                     } catch (Exception e) {
                         errorDetail = e.getMessage();
                         logger.error("Completion test failed: {}", errorDetail);
@@ -931,7 +929,7 @@ public class DelaController {
      * Supports multiple AI providers: OpenAI, Azure OpenAI, Anthropic
      */
     private boolean testCompletionEndpointWithActualCall(String endpoint, String apiKey, String completionModel,
-                                                          Double temperature, Integer maxTokens) {
+                                                          Integer maxTokens) {
         try {
             // Configure RestTemplate with timeouts
             org.springframework.http.client.SimpleClientHttpRequestFactory requestFactory =
@@ -967,9 +965,6 @@ public class DelaController {
                 messages.add(message);
                 requestBody.put("messages", messages);
                 requestBody.put("max_tokens", maxTokens != null ? maxTokens : 10);
-                if (temperature != null) {
-                    requestBody.put("temperature", temperature);
-                }
                 logger.info("Testing Azure OpenAI completion endpoint: {}", completionUrl);
 
             } else if (isOpenAI) {
@@ -992,9 +987,6 @@ public class DelaController {
                 requestBody.put("messages", messages);
                 requestBody.put("model", completionModel);
                 requestBody.put("max_tokens", maxTokens != null ? maxTokens : 10);
-                if (temperature != null) {
-                    requestBody.put("temperature", temperature);
-                }
                 logger.info("Testing OpenAI completion endpoint: {}", completionUrl);
 
             } else if (isAnthropic) {
@@ -1019,9 +1011,6 @@ public class DelaController {
                 requestBody.put("messages", messages);
                 requestBody.put("model", completionModel);
                 requestBody.put("max_tokens", maxTokens != null ? maxTokens : 10);
-                if (temperature != null) {
-                    requestBody.put("temperature", temperature);
-                }
                 logger.info("Testing Anthropic completion endpoint: {}", completionUrl);
 
             } else {
@@ -1040,9 +1029,6 @@ public class DelaController {
                 requestBody.put("messages", messages);
                 requestBody.put("model", completionModel);
                 requestBody.put("max_tokens", maxTokens != null ? maxTokens : 10);
-                if (temperature != null) {
-                    requestBody.put("temperature", temperature);
-                }
                 logger.info("Testing generic completion endpoint: {}", completionUrl);
             }
 

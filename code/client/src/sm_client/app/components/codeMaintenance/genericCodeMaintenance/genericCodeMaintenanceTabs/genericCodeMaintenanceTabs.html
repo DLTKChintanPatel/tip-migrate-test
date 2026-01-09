@@ -4,7 +4,7 @@
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of tabInfoList; trackBy: trackTabBy">
                 <a id="tab_7" class="inner_tab wrap-lablel" *ngIf="showTab(tabInfo)" aria-controls="tab_disposition" [routerLink]="tabInfo.url" role="tab">
-                    {{lang[tabInfo.title]}}
+                    {{lang[tabInfo.title] || tabInfo.title}}
                 </a>
             </li>
         </ul>

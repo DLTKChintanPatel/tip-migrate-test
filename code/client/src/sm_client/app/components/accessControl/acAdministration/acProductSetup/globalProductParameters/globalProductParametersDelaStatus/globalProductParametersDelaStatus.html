@@ -1,0 +1,55 @@
+<!-- --ignore-html-conversion -->
+<div id="delaStatus" class="white-bk">
+    <!-- Sub-tabs for Dela -->
+    <ul class="nav nav-tabs dela-subtabs" role="tablist">
+        <li role="presentation" [class.active]="activeSubTab === 'setup'">
+            <a (click)="activeSubTab = 'setup'" role="tab" style="cursor: pointer;">
+                {{vari[0].DELA_SETUP || 'Setup'}}
+            </a>
+        </li>
+        <li role="presentation" [class.active]="activeSubTab === 'status'">
+            <a (click)="activeSubTab = 'status'" role="tab" style="cursor: pointer;">
+                {{vari[0].DELA_STATUS || 'Status'}}
+            </a>
+        </li>
+    </ul>
+
+    <!-- Sub-tab Content -->
+    <div class="dela-subtab-content">
+        <!-- Setup Tab (AI Agent Configuration) -->
+        <div *ngIf="activeSubTab === 'setup'">
+            <GPP-aiagent></GPP-aiagent>
+        </div>
+
+        <!-- Status Tab (Placeholder) -->
+        <div *ngIf="activeSubTab === 'status'" class="row" style="padding: 20px;">
+            <div class="col-sm-12">
+                <h4>{{vari[0].DELA_STATUS || 'Status, Monitoring & Usage'}}</h4>
+                <p>Status monitoring functionality will be implemented here.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dela-subtabs {
+        margin-bottom: 0;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .dela-subtabs > li > a {
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+
+    .dela-subtabs > li.active > a {
+        color: #337ab7;
+        border-bottom: 3px solid #337ab7;
+        background-color: #fff;
+    }
+
+    .dela-subtab-content {
+        padding: 15px 0;
+        min-height: 400px;
+    }
+</style>

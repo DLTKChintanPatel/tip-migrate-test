@@ -101,6 +101,11 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "title": "DM_VIEWER_LIST"
             },
             {
+                "name": "dela",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparametersdelastatus",
+                "title": "Dela"
+            },
+            {
                 "name": "comments",
                 "url": "/app/accesscontrol/globalproductparameters/globalproductparameterscomment",
                 "title": "COMMENTS"
