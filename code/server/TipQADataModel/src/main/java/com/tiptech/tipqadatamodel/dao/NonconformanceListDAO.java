@@ -630,6 +630,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 finalNcListCte = ncRecordsWithCauseCodeAccessCte;
             }
 
+
             StringBuilder sql = new StringBuilder(2048);
             sql.append("WITH " + NEW_LINE_SEPARATOR);
             sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
@@ -674,7 +675,6 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
 
-
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -712,9 +712,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 query.setParameter(entry.getKey(), entry.getValue());
             }
 
-
             List<Object[]> queryResponse = query.list();
-
 
             for (Object item[] : queryResponse) {
                 NcSQMListDTO ncRecord = new NcSQMListDTO();
@@ -848,6 +846,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 totalCount = ((Number) item[++i]).longValue();
             }
         }
+
         resultMap.put(totalCount, ncSqmListDto);
         return resultMap;
 
@@ -1122,6 +1121,15 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append(" \n");
 
         sql.append("FROM NONCONFORM " + lockString + " \n");
+
+        // PERFORMANCE FIX: Join NC_AGING_AGG at NONCONFORM base level BEFORE showLine/showTrace joins
+        sql.append("LEFT JOIN (SELECT NCSN, BUSINESS_UNIT, SUM(DELAY_MIN) AS DELAY_MIN \n");
+        sql.append("           FROM NC_AGING " + lockString + " \n");
+        sql.append("           WHERE BUSINESS_UNIT IN (:buList) \n");
+        sql.append("           GROUP BY NCSN, BUSINESS_UNIT) NC_AGING_AGG \n");
+        sql.append("        ON NC_AGING_AGG.NCSN = NONCONFORM.NCSN \n");
+        sql.append("        AND NC_AGING_AGG.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -1158,6 +1166,11 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("        AND G_LOCK_FILE.BUSINESS_UNIT IN (:buList) \n");
         sql.append("        AND G_LOCK_FILE.MODULE_CODE = 'NC' \n");
         sql.append("        AND G_LOCK_FILE.RECORD_LOCKED = 'T' \n");
+
+        // OLD LOCATION - COMMENTED OUT: NC_AGING_AGG join was here AFTER showLine/showTrace joins
+        // MOVED TO: Line 1160 - now joins immediately after NONCONFORM, before qOptions.getJoins()
+        // See TFS work item for showTrace performance fix
+        /*
         // Add LEFT JOIN for NC_AGING aggregation - filter by BUSINESS_UNIT to reduce from 4M to subset
         sql.append("LEFT JOIN (SELECT NCSN, BUSINESS_UNIT, SUM(DELAY_MIN) AS DELAY_MIN \n");
         sql.append("           FROM NC_AGING " + lockString + " \n");
@@ -1165,6 +1178,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("           GROUP BY NCSN, BUSINESS_UNIT) NC_AGING_AGG \n");
         sql.append("        ON NC_AGING_AGG.NCSN = NONCONFORM.NCSN \n");
         sql.append("        AND NC_AGING_AGG.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        */
+
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
             sql.append("LEFT JOIN NCLINE_D " + lockString + " ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
         }
