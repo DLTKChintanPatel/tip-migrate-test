@@ -2150,15 +2150,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showShopDataModal = true;
             return;
         }
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
-            && !this.domain.sfeViewOnly) {
-            // Store groupManagementInfo for later use in modal callbacks and set flag
-            this.pendingShopDataGroupInfo = groupManagementInfo;
-            this.isShopDataFlow = true;
-            this.openMultiOpClockModalForShopData();
-        } else {
-            this.initiateShopData(groupManagementInfo);
-        }
+        // Bug 2505224 Issue #1: Allow Shop Data to open without requiring clock-in
+        // The clock-in status should not block access to Shop Data modal
+        this.initiateShopData(groupManagementInfo);
     }
 
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
@@ -12049,11 +12043,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (isNullOrEmptyString(this.selectedActionItem.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CATEGORY_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
+            // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
             let params: ActionItemSaveUpdateRequestDTO = {
                 "actionItem": {
                     ...this.selectedActionItem,
                     "actionItemText": this.actionItemText,
-                    "resolutionText": this.resolutionText
+                    "resolutionText": this.resolutionText,
+                    // Ensure attachment group IDs are explicitly included
+                    "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
+                    "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
                 },
                 "actionItemUpdated": this.actionItemUpdated,
                 "resolutionUpdated": this.resolutionUpdated,
@@ -12084,10 +12082,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (isNullOrEmptyString(this.resolutionText)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_RESOLUTION"), MESSAGE_DIALOG_BOX.OK);
         } else {
+            // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
             let params: ActionItemSaveUpdateRequestDTO = {
                 "actionItem": {
                     ...this.selectedActionItem,
-                    "status": 'CLS'
+                    "status": 'CLS',
+                    // Ensure attachment group IDs are explicitly included
+                    "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
+                    "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
                 },
                 "businessUnit": this.userData.businessUnit
             };
