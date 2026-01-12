@@ -263,7 +263,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         if (this.domain.dmData.dmRecord.isVerified === 'T') {
             this.domain.dmData.dmRecord.verifiedBy = this.userData.loginId;
         } else if (this.domain.dmData.dmRecord.isVerified === 'F') {
-            this.domain.dmData.dmRecord.isVerified = null;
+            // Keep isVerified as 'F' instead of null to satisfy DB constraint
+            this.domain.dmData.dmRecord.verifiedBy = null;
             this.domain.dmData.dmRecord.dateVerified = null;
         }
         this.dataUpdated();
