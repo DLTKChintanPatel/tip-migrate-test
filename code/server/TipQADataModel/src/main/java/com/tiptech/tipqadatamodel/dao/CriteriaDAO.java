@@ -380,9 +380,9 @@ public class CriteriaDAO extends BaseDAO{
             }
 
             if (isNullorEmpty(partRevision)) {
-                sql.append(" AND (RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                sql.append(" AND (((RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
             } else {
-                sql.append(" AND (RI_CRITERIA.PART_REVISION = :partRevision");
+                sql.append(" AND (((RI_CRITERIA.PART_REVISION = :partRevision");
                 if ("T".equals(ignorePartRev)) {
                     sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
                 }
@@ -390,7 +390,8 @@ public class CriteriaDAO extends BaseDAO{
             if (!isNullorEmpty(substPartRev)) {
                 sql.append(" OR RI_CRITERIA.PART_REVISION = :substPartRev");
             }
-            sql.append(")\n");
+            sql.append(") AND (RI_CRITERIA.PART_NUMBER IS NOT NULL AND RI_CRITERIA.PART_NUMBER <> '')) ");
+            sql.append("OR (RI_CRITERIA.PART_NUMBER IS NULL OR RI_CRITERIA.PART_NUMBER = '')) \n");
 
             if (!isNullorEmpty(supplier)) {
                 sql.append(" AND ((RI_CRITERIA.SUPPLIER = :supplier) ");
