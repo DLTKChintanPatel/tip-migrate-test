@@ -2609,6 +2609,7 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
+        session.evict(riRecord);
         Long originalSrcsn = riRecord.getSrcsn();
         setRiRecordProperties(req, riRecord, riSetup, buList, isFromInterface);
 
@@ -3988,6 +3989,7 @@ public class ReceivingInspectionService {
                             riNumResult.setWhoModified(who);
                             riNumResult.setDateModified(now);
                             session.flush();
+                            session.clear();
                             riResultDAO.saveRiNumResult(session, riNumResult);
 //                        }
 
@@ -5608,7 +5610,7 @@ public class ReceivingInspectionService {
             return response;
         }
 
-
+        session.clear();
 
         if(req.isDeleteMissing()) {
             List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
@@ -6698,7 +6700,7 @@ public class ReceivingInspectionService {
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
-    
+        session.clear();
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
