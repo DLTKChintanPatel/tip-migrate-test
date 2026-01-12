@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -167,6 +169,7 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.CauseCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
@@ -413,6 +416,9 @@ public class InspectionService {
 
     @Autowired
     private GClassCodeDAO gClassCodeDAO;
+
+    @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
 
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
@@ -667,6 +673,20 @@ public class InspectionService {
             defectCodeSubsetDTOList.add( defectCodeSubsetDTO );
         }
         response.setDefectCodeList( defectCodeSubsetDTOList );
+
+        // Load cause codes for IP Inspection
+        // Bug 2528645: Use existing GCauseCodesDAO.getCauseCodeList() instead of duplicate method
+        List<GCauseCodes> gCauseCodeList = gCauseCodesDAO.getCauseCodeList( businessUnits, null, null, null );
+
+        List<CauseCodeSubsetDTO> causeCodeSubsetDTOList = new ArrayList<>();
+        for ( GCauseCodes dto : gCauseCodeList ) {
+            CauseCodeSubsetDTO causeCodeSubsetDTO = new CauseCodeSubsetDTO();
+            causeCodeSubsetDTO.setBusinessUnit( dto.getBusinessUnit() );
+            causeCodeSubsetDTO.setCauseCode( dto.getCauseCode() );
+            causeCodeSubsetDTO.setCauseLongDesc( dto.getCauseLongDesc() );
+            causeCodeSubsetDTOList.add( causeCodeSubsetDTO );
+        }
+        response.setCauseCodeList( causeCodeSubsetDTOList );
 
         String allowIpUseCriteriaStatus = userInfo.getConsolidatedSecurityGroup().getAllowIpUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList
