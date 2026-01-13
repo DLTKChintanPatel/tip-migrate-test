@@ -3,22 +3,22 @@
     <div id="NCIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-8">
-                <button id='ncIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly || disSerial || !domain.relatedNcTypeAllowsEdit()"
+                <button id='ncIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly() || disSerial() || !domain.relatedNcTypeAllowsEdit()"
                     (click)="updateSerial()">{{lang().ADDREMOVE_SN}}</button>
-                <button id='ncIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly || disTraceability || !domain.relatedNcTypeAllowsEdit()"
-                    (click)="tracebilityModal()">{{lang().ADDREMOVE_TRACEABILITY}}</button> 
-                <button id='ncIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" 
-                    [disabled]="isStatusViewOnly || isFromNcUIConfig() || ncRecord?.ncRev != 'A' || !canEditThisStatus || assocWoCount > 1 || associatedReceiversGridData().length > 1 " 
+                <button id='ncIdentificationButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled] ="!domain.userHasEditAccess() || isStatusViewOnly() || disTraceability() || !domain.relatedNcTypeAllowsEdit()"
+                    (click)="tracebilityModal()">{{lang().ADDREMOVE_TRACEABILITY}}</button>
+                <button id='ncIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button"
+                    [disabled]="isStatusViewOnly() || isFromNcUIConfig() || ncRecord?.ncRev != 'A' || !canEditThisStatus() || assocWoCount() > 1 || associatedReceiversGridData().length > 1 "
                     (click)="openNcTypeChangeModal()">{{lang().CHANGE_TYPE}}</button>
-                @if ((ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold )) {
+                @if ((ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold())) {
                     <button id='ncIdentificationButton4' class="btn btn-sm btn-primary" (click)="releaseHoldNc()">{{lang().RELEASE_HOLD}}</button>
                 }
-                @if ((ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)) {
+                @if ((ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold())) {
                     <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()"
                         [disabled]="!canHoldNc()">{{lang().HOLD_NC}}</button>
                 }
                 <label attr.title="{{lang().ON_HOLD}}">{{lang().ON_HOLD}}</label>
-                <input id='ncIdentification1' type="checkbox" class="sqm-checkbox" [ngModel]="ncIsOnHold" [disabled]="true"
+                <input id='ncIdentification1' type="checkbox" class="sqm-checkbox" [ngModel]="ncIsOnHold()" [disabled]="true"
                     (focus)="helpModalListener(lang().ON_HOLD, 'On_Hold_chkbx', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:0')" />
                 <label attr.title="{{lang().HELD_BY}}">{{lang().HELD_BY}}</label>
                 <input id='ncIdentification2' class="input-sm" type="text" [ngModel]="ncHoldRel.whoModified" [disabled]="true"  name="none" autocomplete="off"/>
@@ -45,20 +45,20 @@
         @if (isFromNcUIConfig() && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#NCIdentificationParentId .tipitem"
-                [elementsArray]="NCDrawerView"
+                [elementsArray]="NCDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
             </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromNcUIConfig() || (criticalView && criticalView.length > 0)) {
+            @if (isFromNcUIConfig() || (criticalView() && criticalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
+                    [list]="criticalView()"
                     [options]="sortableOptionsCriticalView">
-                    @for (element of criticalView; track element.id) {
+                    @for (element of criticalView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -67,13 +67,13 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (quantityView && quantityView.length > 0)) {
+            @if (isFromNcUIConfig() || (quantityView() && quantityView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="quantityView"
+                    [list]="quantityView()"
                     [options]="sortableOptionsQuantityView">
-                    @for (element of quantityView; track element.id) {
+                    @for (element of quantityView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -82,13 +82,13 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (partView && partView.length > 0)) {
+            @if (isFromNcUIConfig() || (partView() && partView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="partView"
+                    [list]="partView()"
                     [options]="sortableOptionsPartView">
-                    @for (element of partView; track element.id) {
+                    @for (element of partView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -97,13 +97,13 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (standardView && standardView.length > 0)) {
+            @if (isFromNcUIConfig() || (standardView() && standardView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="standardView"
+                    [list]="standardView()"
                     [options]="sortableOptionsStandardView">
-                    @for (element of standardView; track element.id) {
+                    @for (element of standardView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -112,13 +112,13 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (popupView && popupView.length > 0) {
+            @if (popupView() && popupView().length > 0) {
                 <tip-ui-sortable
                     connectWith="#NCIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="popupView"
+                    [list]="popupView()"
                     [options]="sortableOptionsPopupView">
-                    @for (element of popupView; track element.id) {
+                    @for (element of popupView(); track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -281,17 +281,17 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12 ">
-                        <input id='ncIdentification11' type="checkbox" class="sqm-checkbox" [ngModel]="isTraceBySerial()" [disabled]="isTraceBySerialDisabled"
+                        <input id='ncIdentification11' type="checkbox" class="sqm-checkbox" [ngModel]="isTraceBySerial()" [disabled]="isTraceBySerialDisabled()"
                             (ngModelChange)="isTraceBySerial.set($event); traceBySerialClick()" (focus)="helpModalListener(lang().SERIAL_NUM_TRACE, 'SERIAL_NUM_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:12')">
                             <label attr.title="{{lang().SERIAL_NUM_TRACE}}">{{lang().SERIAL_NUM_TRACE}}</label>
                     </div>
                     <div class="col-sm-12 ">
-                        <input id='ncIdentification12' type="checkbox" class="sqm-checkbox" [ngModel]="isTraceByLotDateHeat()" [disabled]="isTraceByLotDateHeatDisabled"
+                        <input id='ncIdentification12' type="checkbox" class="sqm-checkbox" [ngModel]="isTraceByLotDateHeat()" [disabled]="isTraceByLotDateHeatDisabled()"
                             (ngModelChange)="isTraceByLotDateHeat.set($event); traceByLotClick()" (focus)="helpModalListener(lang().LOT_DATE_HEAT_TRACE, 'LOT_DATE_HEAT_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:13')">
                             <label attr.title="{{lang().LOT_DATE_HEAT_TRACE}}">{{lang().LOT_DATE_HEAT_TRACE}}</label>
                     </div>
                     <div class="col-sm-12 ">
-                        <input id='ncIdentification13' type="checkbox" class="sqm-checkbox" [ngModel]="isTraceByNone()" [disabled]="isTraceByNoneDisabled || isTraceByMandatory"
+                        <input id='ncIdentification13' type="checkbox" class="sqm-checkbox" [ngModel]="isTraceByNone()" [disabled]="isTraceByNoneDisabled() || isTraceByMandatory()"
                             (ngModelChange)="isTraceByNone.set($event); noTrace()" (focus)="helpModalListener(lang().NOT_TRACE, 'NOT_TRACE', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:14')">
                             <label attr.title="{{lang().NOT_TRACE}}">{{lang().NOT_TRACE}}</label>
                     </div>
@@ -302,7 +302,7 @@
                     <div class="fixed-length" style="width: 50px;">{{ lang().CANCEL }}</div>
                 </button>
                 <button id='ncIdentificationButton15' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().SAVE }}"
-                    [disabled]="!(isTraceBySerial || isTraceByLotDateHeat || isTraceByNone)"
+                    [disabled]="!(isTraceBySerial() || isTraceByLotDateHeat() || isTraceByNone())"
                     (click)="clickOkOnTraceModal()">
                     <div class="fixed-length" style="width: 50px;">{{ lang().SAVE }}</div>
                 </button>
@@ -321,7 +321,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label attr.title="{{lang().LOT_CODE}}" style="float:left">{{lang().LOT_CODE}}</label>
-                        <input id='ncIdentification14' type="text" class="form-control" [ngModel]="defaultLotCode()" (ngModelChange)="defaultLotCode.set($event)" capitalize="true" name="none" [disabled]="!traceByLotGridCanEdit" autocomplete="off"
+                        <input id='ncIdentification14' type="text" class="form-control" [ngModel]="defaultLotCode()" (ngModelChange)="defaultLotCode.set($event)" capitalize="true" name="none" [disabled]="!traceByLotGridCanEdit()" autocomplete="off"
                         (focus)="helpModalListener(lang().LOT_CODE, 'Lot_Code', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:15')" >
                         <!-- </div>
                         </div> -->
@@ -330,7 +330,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label attr.title="{{lang().HEAT_CODE}}" style="float:left">{{lang().HEAT_CODE}}</label>
-                        <input id='ncIdentification15' type="text" class="form-control input-width" [ngModel]="defaultHeatCode()" (ngModelChange)="defaultHeatCode.set($event)" capitalize="true" [disabled]="!traceByLotGridCanEdit" name="none" autocomplete="off"
+                        <input id='ncIdentification15' type="text" class="form-control input-width" [ngModel]="defaultHeatCode()" (ngModelChange)="defaultHeatCode.set($event)" capitalize="true" [disabled]="!traceByLotGridCanEdit()" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().HEAT_CODE, 'Heat_Code', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:16')" >
                         <!-- </div>
                         </div> -->
@@ -339,7 +339,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label attr.title="{{lang().DATE_CODE}}" style="float:left">{{lang().DATE_CODE}}</label>
-                        <input id='ncIdentification16' type="text" class="form-control input-width" [ngModel]="defaultDateCode()" (ngModelChange)="defaultDateCode.set($event)" capitalize="true" [disabled]="!traceByLotGridCanEdit" name="none" autocomplete="off"
+                        <input id='ncIdentification16' type="text" class="form-control input-width" [ngModel]="defaultDateCode()" (ngModelChange)="defaultDateCode.set($event)" capitalize="true" [disabled]="!traceByLotGridCanEdit()" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DATE_CODE, 'Date_Code', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:17')" >
                         <!-- </div>
                         </div> -->
@@ -347,18 +347,18 @@
                 </div>
                 <div class="row" style="margin-top: 20px; margin-bottom: 20px">
                     <div class="col-sm-8">
-                        <button id='ncIdentificationButton16' type="button" class="btn btn-default" [disabled]="!traceByLotGridCanEdit" attr.title="{{lang().DEFAULT_ALL }}"
+                        <button id='ncIdentificationButton16' type="button" class="btn btn-default" [disabled]="!traceByLotGridCanEdit()" attr.title="{{lang().DEFAULT_ALL }}"
                             (click)="defaultAll()">
                             <div class="fixed-length" style="width: 75px;">{{lang().DEFAULT_ALL}}</div>
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        @if (domain.userHasEditAccess() && !isTraceBySerial) {
-                            <button id='ncIdentificationButton17' class="btn" title="New" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceAdd()"><i
+                        @if (domain.userHasEditAccess() && !isTraceBySerial()) {
+                            <button id='ncIdentificationButton17' class="btn" title="New" [disabled]="!traceByLotGridCanEdit() || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceAdd()"><i
                                     class="glyphicon glyphicon-plus noMargin"></i></button>
                         }
-                        @if (domain.userHasEditAccess() && !isTraceBySerial) {
-                            <button id='ncIdentificationButton18' class="btn" title="Delete" [disabled]="!traceByLotGridCanEdit || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceDelete()"><i
+                        @if (domain.userHasEditAccess() && !isTraceBySerial()) {
+                            <button id='ncIdentificationButton18' class="btn" title="Delete" [disabled]="!traceByLotGridCanEdit() || !domain.relatedNcTypeAllowsEdit()" (click)="lotTraceDelete()"><i
                                     class="glyphicon glyphicon-minus noMargin"></i></button>
                         }
                     </div>
@@ -405,7 +405,7 @@
                                 <input type="text" id="partNumberInput" list="partNumberMRUList"  class="form-control input-width" [ngModel]="ncPn" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:18')" >
                                 <datalist id="partNumberMRUList">
-                                    @for (partNumberMRUData of partNumberMRUValues; track $index) {
+                                    @for (partNumberMRUData of partNumberMRUValues(); track $index) {
                                         <option value="{{partNumberMRUData}}"></option>
                                     }
                                 </datalist>
@@ -423,7 +423,7 @@
                                 <label attr.title="{{lang().TOTAL_SNS}}">{{lang().TOTAL_SNS}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input id='ncIdentification18' type="text" class="form-control input-width" readonly [ngModel]="numberOfSn" name="none" autocomplete="off"
+                                <input id='ncIdentification18' type="text" class="form-control input-width" readonly [ngModel]="numberOfSn()" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().TOTAL_SNS, 'TOTAL_SNS', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:20')" >
                             </div>
                         </div>
@@ -457,7 +457,7 @@
                                     (focus)="helpModalListener(lang().ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:23')" >
                             </div>
                         </div>
-                        <div [hidden]="!invalidSerialRange" class="alert alert-danger">
+                        <div [hidden]="!invalidSerialRange()" class="alert alert-danger">
                             <strong>{{invalidSerialRangeMessage}}</strong>
                         </div>
 
@@ -576,9 +576,9 @@
                 <h5 class="modal-title" style="font-weight: bold">{{lang().RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
             </div>
             <div class="modal-body">
-                <span [hidden]="!recQtyWarningShow" style="color: red">{{
+                <span [hidden]="!recQtyWarningShow()" style="color: red">{{
                     lang().RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY }}</span>
-                <label>{{ addRecQtyToNcMessage }} </label> <input id='ncIdentification22' type="text" validate-number class="form-control" [ngModel]="recQty()" (ngModelChange)="recQty.set($event)">
+                <label>{{ addRecQtyToNcMessage() }} </label> <input id='ncIdentification22' type="text" validate-number class="form-control" [ngModel]="recQty()" (ngModelChange)="recQty.set($event)">
             </div>
             <div class="modal-footer">
                 <button id='ncIdentificationButton31' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="addReceiverQtyToNcClickOk()">
@@ -707,7 +707,7 @@
                             (focus)="helpModalListener(lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL, 'RED_DENOTES_SCRAP_DESTROYED_SERIAL', 'c2bc0c8538e689480feca7535fa59a26b1ad6e3e6e1cb2a6f465cb0350cfae83:28')"/>
                     </div>
                 </div>
-                @if (hasDestroyedSerial) {
+                @if (hasDestroyedSerial()) {
                     <div class="red-color">
                         <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                     </div>
@@ -770,7 +770,7 @@
                                 class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button id='ncIdentificationButton45' class="btn" title="Forward" [disabled]="!canNavigateNextAssocWO()" (click)="navigateAssocWo(1)"><i
                                 class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button id='ncIdentificationButton46' class="btn" title="End" [disabled]="!canNavigateNextAssocWO()" (click)="navigateAssocWo(assocWoCount)"><i
+                        <button id='ncIdentificationButton46' class="btn" title="End" [disabled]="!canNavigateNextAssocWO()" (click)="navigateAssocWo(assocWoCount())"><i
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button id='ncIdentificationButton47' class="btn" title="New" [disabled]="!isAssocWoEditable()" (click)="addAssocWO()"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
@@ -828,15 +828,15 @@
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-sm-9" style="text-align:right; margin-top:10px;">
-                        @if (!isAssocWoDeleting) {
+                        @if (!isAssocWoDeleting()) {
                             <label>{{lang().WO_NC_QTY_TO_ADD}}</label>
                         }
-                        @if (isAssocWoDeleting) {
+                        @if (isAssocWoDeleting()) {
                             <label>{{lang().WO_NC_QTY_TO_REMOVE}}</label>
                         }
                     </div>
                     <div class="col-sm-3">
-                        <input id='ncIdentification23' type="number" validate-number class="form-control" [ngModel]="ncQtyToAddOrRemove()" (ngModelChange)="ncQtyToAddOrRemove.set($event)" min="1" max="{{woQtyMax}}" />
+                        <input id='ncIdentification23' type="number" validate-number class="form-control" [ngModel]="ncQtyToAddOrRemove()" (ngModelChange)="ncQtyToAddOrRemove.set($event)" min="1" max="{{woQtyMax()}}" />
                     </div>
                 </div>
             </div>

@@ -201,8 +201,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     ncType: NcTypeExtDTO;
     hasCustomElement = signal<boolean>(false);
     isCustomElementUpdated = signal<boolean>(false);
-    NCDrawerView: TipQaUiElement[] = [];
-    popupView: TipQaUiElement[] = [];
+    NCDrawerView = signal<TipQaUiElement[]>([]);
+    popupView = signal<TipQaUiElement[]>([]);
 	isFromNcUIConfig = signal<boolean>(false);
     refToMemoText: string;
     customElementDataByLetter = signal<Map<string, any>>(new Map());
@@ -985,9 +985,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                             data.elements[i].isCustomElement = true;
                             let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             if (newElement.carryForwardData) {
-                                this.popupView = [...this.popupView, newElement];
+                                this.popupView.update(arr => [...arr, newElement]);
                             } else {
-                                this.NCDrawerView = [...this.NCDrawerView, newElement];
+                                this.NCDrawerView.update(arr => [...arr, newElement]);
                             }
                             this.customDataDivArray.update(arr => [...arr, newElement.id]);
                         }
@@ -1446,7 +1446,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     updateCustomElementValidations(): void {
         let tmpNCDrawerView = this.originalNCDrawerView;
         if (tmpNCDrawerView) {
-            let NCDrawerViewDiff = tmpNCDrawerView.filter(x => !this.NCDrawerView.includes(x));
+            let NCDrawerViewDiff = tmpNCDrawerView.filter(x => !this.NCDrawerView().includes(x));
             NCDrawerViewDiff.forEach(diffRecord => {
                 if (diffRecord.elementType == "dropdown" && diffRecord.isCustomElement) {
                     this.isCustomElementUpdated.set(true);
@@ -1454,7 +1454,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             });
         }
         this.originalNCDrawerView = [];
-        this.NCDrawerView.forEach(drawerRecord => {
+        this.NCDrawerView().forEach(drawerRecord => {
             this.originalNCDrawerView.push(drawerRecord);
         });
         if (this.lookUpUIElementById) {
@@ -1500,7 +1500,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
-                    this.NCDrawerView = [...this.NCDrawerView, newElementToAdd];
+                    this.NCDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement.set(true);
                     this.isCustomElementUpdated.set(true);
