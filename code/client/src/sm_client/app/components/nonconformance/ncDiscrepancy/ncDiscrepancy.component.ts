@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -176,20 +176,23 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	assignGridContainer: string = 'assignGridContainer';
 	loginIdContainer: string = 'loginIdContainer';
 	popUp75SerialNumContainer: string;
-	popUp75SerialNumList: NcSerialMaster[];
-	popUp75SerialNumGridConfig: TipGridConfig<NcSerialMaster>;
+	// ✨ Grid data array as signal (passed to child component)
+	popUp75SerialNumList = signal<NcSerialMaster[]>([]);
+	popUp75SerialNumGridConfig = signal<TipGridConfig<NcSerialMaster>>(null);
 	popUp75PnContainer: string;
 	popUp75PnGenericName: string;
 	ncTraceableHistoryGridContainer: string;
 	ncTraceableHistoryGenericName: string;
-	serialAssignGridData: NcSerialDiscrepancy[] = [];
+	// ✨ Grid data arrays as signals
+	serialAssignGridData = signal<NcSerialDiscrepancy[]>([]);
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": -1, "letterHighest": ""};
 	selectLlBom: () => void;
-	taskPlanEnable: boolean = true;
-	hasDependency: boolean = true;
-	taskPlanHide: boolean = false;
-	processClick: boolean = false;
-	creatingNC: boolean = false;
+	// ✨ Boolean flags as signals (UI state management)
+	taskPlanEnable = signal<boolean>(true);
+	hasDependency = signal<boolean>(true);
+	taskPlanHide = signal<boolean>(false);
+	processClick = signal<boolean>(false);
+	creatingNC = signal<boolean>(false);
 	currentNumber: number;
 	caChanged: Set<number> = new Set();
 	textLoadedSet: Set<number> = new Set();
@@ -198,8 +201,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	userClickedOkayForNcDescWarning: number[] = [];
 	userClickedOkayForNcInvestWarning: number[] = [];
 	defaultContacts: SupplierContactDTO[] = [];
-	traceGridData: NcSerialDiscrepancy[] = [];
-	assignGridData: NcSerialDiscrepancy[] = [];
+	traceGridData = signal<NcSerialDiscrepancy[]>([]);
+	assignGridData = signal<NcSerialDiscrepancy[]>([]);
 	divIdIndex: number = 1;
 	discrepancyAttachSettings: TipAttachmentSettings;
 	standardDispoAttachSettings: TipAttachmentSettings;
@@ -207,107 +210,113 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	causeAttachmentSettings: TipAttachmentSettings;
 	caAttachmentSettings: TipAttachmentSettings;
 	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
-	isQtyReadOnly: boolean = false;
+	canEditWithoutReverse = signal<boolean>(false);
+	canEditThisStatus = signal<boolean>(false);
+	isQtyReadOnly = signal<boolean>(false);
 	ncStdDisElement: TipQaUiElement = {
 		"id":         "tancstddis",
 		"isReadOnly": true,
 		"dataSource": this,
 		"bindValue":  "standardDispoModalValue"
 	};
-	serialAssignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
-	acceptedWarning: boolean = false;
-	dataLoading: boolean;
+	// ✨ Grid config objects as signals (enables DevExtreme refresh with OnPush)
+	serialAssignGridConfig = signal<TipGridConfig<NcSerialDiscrepancy>>(null);
+	acceptedWarning = signal<boolean>(false);
+	dataLoading = signal<boolean>(false);
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsSubAssyView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsChildView: TipUiSortableOptions;
 	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
-	isStatusViewOnly: boolean;
-	generalView: TipQaUiElement[] = [];
-	standardView: TipQaUiElement[] = [];
-	subAssyView: TipQaUiElement[] = [];
-    childView: TipQaUiElement[] = [];
+	isStatusViewOnly = signal<boolean>(false);
+	// ✨ Signal-based UI view arrays following Query Component Pattern (CRITICAL for OnPush)
+	readonly generalView = signal<TipQaUiElement[]>([]);
+	readonly standardView = signal<TipQaUiElement[]>([]);
+	readonly subAssyView = signal<TipQaUiElement[]>([]);
+    readonly childView = signal<TipQaUiElement[]>([]);
     inactiveDefectCode: GDefectCodes;
     ncLineItemOrig: NcLineItem;
-    userCanEdit: boolean;
-    isNcNonTraceable: boolean;
+    userCanEdit = signal<boolean>(false);
+    isNcNonTraceable = signal<boolean>(false);
     currentLineIndex: number;
-    llBomListGridConfig: TipGridConfig<SnBomLower>;
-    llBomListGridData: SnBomLower[];
-    onProcess: boolean;
+    llBomListGridConfig = signal<TipGridConfig<SnBomLower>>(null);
+    llBomListGridData = signal<SnBomLower[]>([]);
+    onProcess = signal<boolean>(false);
     origIdx: number;
-    showOverWriteTaskPlan: boolean;
-    checkForTaskPlan: boolean;
-    llBomModalOkEnabled: boolean;
+    showOverWriteTaskPlan = signal<boolean>(false);
+    checkForTaskPlan = signal<boolean>(false);
+    llBomModalOkEnabled = signal<boolean>(false);
     nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdGridData = signal<GApprGroupsToLoginRel[]>([]);
+    loginIdGridConfig = signal<TipGridConfig<GApprGroupsToLoginRel>>(null);
     assignToTemp: string;
-    autoAssignSerial: boolean;
-    causeCommentsModel: string;
-    caCommentsModel: string;
-    traceGridConfig: TipGridConfig<NcSerialDiscrepancy>;
-    assignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
-    isPopup75ModalReadOnly: boolean;
+    autoAssignSerial = signal<boolean>(false);
+    // ✨ User-editable form fields as signals
+    causeCommentsModel = signal<string>('');
+    caCommentsModel = signal<string>('');
+    traceGridConfig = signal<TipGridConfig<NcSerialDiscrepancy>>(null);
+    assignGridConfig = signal<TipGridConfig<NcSerialDiscrepancy>>(null);
+    isPopup75ModalReadOnly = signal<boolean>(false);
     serialsMovedToAssignedList: NcSerialDiscrepancy[];
     serialsMovedToUnAssignedList: NcSerialDiscrepancy[];
     origAssignGridData: NcSerialDiscrepancy[];
     origTraceGridData: NcSerialDiscrepancy[];
-    qtyError: boolean;
-    saveCancelQtyDisable: boolean = true;
+    qtyError = signal<boolean>(false);
+    saveCancelQtyDisable = signal<boolean>(true);
     moveData: NcSerialDiscrepancy[];
     ncSerialDispList: NcSerialDisp[];
     moveDataTransSn: number[];
     ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[];
     ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[];
     originalSerialAssignGridData: NcSerialDiscrepancy[];
-    standardDispoGridData: StandardDispDTO[];
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
+    standardDispoGridData = signal<StandardDispDTO[]>([]);
+    standardDispoGridConfig = signal<TipGridConfig<StandardDispDTO>>(null);
     zoomElement: TipQaUiElement;
     standardDispoModalValue: string;
 	standardDispAttachTemplate: number;
-    continueWithoutSaving: boolean;
-    isFromPopup75: boolean;
+    continueWithoutSaving = signal<boolean>(false);
+    isFromPopup75 = signal<boolean>(false);
     popup75ObjHeader: NcTracePopupHeader;
     popup75Obj: Popup75InfoObjDTO;
-    popUp75PnList: NcTracePopupDetailInfoDTO[];
-    popUp75PnGridConfig: TipGridConfig<NcTracePopupDetailInfoDTO>;
+    // ✨ Grid data array as signal (passed to child component)
+    popUp75PnList = signal<NcTracePopupDetailInfoDTO[]>([]);
+    popUp75PnGridConfig = signal<TipGridConfig<NcTracePopupDetailInfoDTO>>(null);
     gridDataCopyBeforeInserting: NcTracePopupDetailInfoDTO[];
     oldRecord: NcTracePopupDetailInfoDTO;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
+    relationDataEdited = signal<boolean>(false);
+    relationNewRecord = signal<boolean>(false);
+    disableDeleteButton = signal<boolean>(true);
+    multiSelectFindForm = signal<boolean>(false);
     newRec: number;
     selectedRelationIndex: number;
     selectedRelation: NcTracePopupDetailInfoDTO;
     selectedRelationCopy: NcTracePopupDetailInfoDTO;
     gridKey: NcTracePopupDetailInfoDTO;
-    ncTraceableHistoryFilterPart: boolean;
-    ncTraceableHistoryFilterDisp: boolean;
+    ncTraceableHistoryFilterPart = signal<boolean>(false);
+    ncTraceableHistoryFilterDisp = signal<boolean>(false);
     taskPlanTemplateUpperGridContainer: string;
     taskPlanTemplateLowerGridContainer: string;
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
-    screenPerm: boolean;
-    taskTemplateModalOpened: boolean;
-    forceProcessChildNc: boolean;
-    ncTraceableHistoryData: NcTraceableHistObj[];
-    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
+    taskPlanTemplateUpperGridConfig = signal<TipGridConfig<NcTaskPlanTemplateResponseDTO>>(null);
+    screenPerm = signal<boolean>(false);
+    taskTemplateModalOpened = signal<boolean>(false);
+    forceProcessChildNc = signal<boolean>(false);
+    // ✨ Grid data arrays as signals (passed to child components)
+    ncTraceableHistoryData = signal<NcTraceableHistObj[]>([]);
+    ncTraceableHistoryGridConfig = signal<TipGridConfig<NcTraceableHistObj>>(null);
+    taskPlanTemplates = signal<NcTaskPlanTemplateResponseDTO[]>([]);
+    taskPlanTemplateLower = signal<NcTaskPlanTemplateLower[]>([]);
+    taskPlanTemplateLowerGridConfig = signal<TipGridConfig<NcTaskPlanTemplateLower>>(null);
     ncTaskTemplateCodeText: string;
     ncTaskPlanGridData: NcTaskPlanExtended[];
     thisContext: NcDiscrepancyComponent;
-    isCreateApprovalGroup: boolean;
+    isCreateApprovalGroup = signal<boolean>(false);
     splittedWarningMsgs: string[];
     prevCauseAttachGrp: number;
     prevCaAttachGrp: number;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
-    forceNavigate: boolean;
+    forceNavigate = signal<boolean>(false);
+
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, router: Router) {
         super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
@@ -385,7 +394,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
-        this.hasDependency = true;
+        this.hasDependency.set(true);
         if (this.siState == "/app/sourceinspection/sourcenccriteriaselect" || this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" || this.siState == "/app/testinspect/testinspectnccreate") {
             this.domain.setNcData(this.tipSharedService.angularDataService.getNcData());
             this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
@@ -456,7 +465,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 
         if (!isObjectNullOrEmpty(this.lang())) {
-            this.serialAssignGridConfig = this.getSerialAssignGridConfig();
+            this.serialAssignGridConfig.set(this.getSerialAssignGridConfig());
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -499,7 +508,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         // No need to check where it came from, ncList always loads current record
         let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
                 this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
-        this.dataLoading = true;
+        this.dataLoading.set(true);
         this.ncData = this.domain.getNcData();
         this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
@@ -532,7 +541,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
         this.activate();
         setTimeout(() => {
-            this.dataLoading = false;
+            this.dataLoading.set(false);
             if(isFromChildNc) {
                 this.domain.childNcNotSaved.set(false);
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
@@ -579,10 +588,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving(), this.updateNcType.bind(this));
             }
         };
-		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
-        this.sortableOptionsSubAssyView = this.getSortableOptionsProperties(this.subAssyView, this.updateNcType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateNcType.bind(this));
-        this.sortableOptionsChildView = this.getSortableOptionsProperties(this.childView, this.updateNcType.bind(this));
+		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateNcType.bind(this));
+        this.sortableOptionsSubAssyView = this.getSortableOptionsProperties(this.subAssyView(), this.updateNcType.bind(this));
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateNcType.bind(this));
+        this.sortableOptionsChildView = this.getSortableOptionsProperties(this.childView(), this.updateNcType.bind(this));
         this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig() || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
@@ -713,7 +722,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     dataModified(): void {
-        if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
+        if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading() && !this.isStatusViewOnly()) {
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
@@ -763,7 +772,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         ];
         this.popupView = [];
-        this.generalView = [
+        this.generalView.set([
             {
                 "id":             "ncLetter",
                 "elementType":    "input",
@@ -958,9 +967,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             }
-    ];
+    ]);
 
-        this.subAssyView = [
+        this.subAssyView.set([
             {
                 "id":                      "dispPn",
                 "elementType":             "searchableinput",
@@ -1009,9 +1018,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             }
-    ];
+    ]);
 
-        this.standardView = [
+        this.standardView.set([
             {
                 "id":                      "ncDesc",
                 "elementType":             "attachmentbarWithTextarea",
@@ -1080,9 +1089,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "bindValue":      "splitFromNcnumber",
                 "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
             }
-        ];
+        ]);
 
-        this.childView = [
+        this.childView.set([
             {
                 "id":                   "childNcStatus",
                 "elementType":          "input",
@@ -1120,13 +1129,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "externalLinkEvent":    this.navigateToChildNc.bind(this, [this.stateName]),
                 "helpdoc_key":          "NC_CHILD_NUMBER"
             }
-        ];
+        ]);
 
         if (this.isFromNcUIConfig() && this.ncTypeSetupDomain) {
-            [ ...this.generalView,
-                ...this.subAssyView,
-                ...this.standardView,
-                ...this.childView
+            [ ...this.generalView(),
+                ...this.subAssyView(),
+                ...this.standardView(),
+                ...this.childView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -1412,7 +1421,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     enableDisableTaskPlanButton(): void {
         if (!objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T') {
-            this.taskPlanEnable = true;
+            this.taskPlanEnable.set(true);
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {
@@ -1421,7 +1430,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.taskPlanEnable = false;
+                            this.taskPlanEnable.set(false);
                             this.ncLineItem.deleteTaskPlans = true;
                             this.dataModified();
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -1429,7 +1438,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                     });
             } else {
-                this.taskPlanEnable = false;
+                this.taskPlanEnable.set(false);
                 this.dataModified();
             }
         }
@@ -1446,11 +1455,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
             }
         } else {
-            let canEditCaNumber = (element === "canumber" && this.userCanEdit
+            let canEditCaNumber = (element === "canumber" && this.userCanEdit()
                     && ((this.ncRecord.ncStatus == 'WCA' && this.screenPermWca) || (this.ncRecord.ncStatus == 'WD' && this.screenPermWd)));
-            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || canEditCaNumber);
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus() || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()) || canEditCaNumber);
             if(this.lookUpUIElementById.get(element).attachmentSettings){
-                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || canEditCaNumber);
+                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = !(this.canEditThisStatus() || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()) || canEditCaNumber);
             }
         }
 
@@ -1476,18 +1485,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element)
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter((el) => {
+                this.generalView.set(this.generalView().filter((el) => {
                     return el.id != element;
-                });
-                this.subAssyView = this.subAssyView.filter((el) => {
+                }));
+                this.subAssyView.set(this.subAssyView().filter((el) => {
                     return el.id != element;
-                });
-                this.standardView = this.standardView.filter((el) => {
+                }));
+                this.standardView.set(this.standardView().filter((el) => {
                     return el.id != element;
-                });
-                this.childView = this.childView.filter((el) => {
+                }));
+                this.childView.set(this.childView().filter((el) => {
                     return el.id != element;
-                });
+                }));
                 this.popupView = this.popupView.filter((el) => {
                     return el.id != element;
                 });
@@ -1510,8 +1519,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
             // however a line qty is ALWAYS required
             if (this.ncRecord) {
-                this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-                let lineQtyReadOnly = this.isNcNonTraceable == false ? "T" : "F";
+                this.isNcNonTraceable.set(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
+                let lineQtyReadOnly = (this.isNcNonTraceable() == false ? "T" : "F");
                 this.setElementState("lineQty", lineQtyReadOnly, "O", "F");
                 this.lookUpUIElementById.get("lineQty").isRequired = true;
 
@@ -1633,13 +1642,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+        this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView ]);
         uiLayoutUtils.activateTypeCodeSetup(this.combinedArrayOfAllSection());
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+        this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView ]);
         uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
@@ -1702,7 +1711,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     process(): void {
-        this.processClick = true;
+        this.processClick.set(true);
         this.validateNclinesData(true).then(() => {
             this.saveData().then(() => {
                 this.validateQty().then(() => {
@@ -1729,7 +1738,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = false;
         }
         this.focusId = '';
-        let onProcess = this.onProcess;
+        let onProcess = this.onProcess();
         this.validateNclinesDataWithoutMemos(onProcess).then(() => {
             this.saveData().then(() => {
                 //Process => Do not forget to process when there are M validations
@@ -1909,7 +1918,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.warningMessage = this.getVariMessage("NC_DESC_NOT_ENTERED").replace("%1%", this.ncLineItem.ncLetter);
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
-                    this.onProcess = onProcess;
+                    this.onProcess.set(onProcess);
                     this.showWarningMessageYesNo();
                     this.checkModifyNcline();
                     this.checkViewUpdate();
@@ -1926,7 +1935,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.warningMessage = this.getVariMessage("NC_INVEST_NOT_ENTERED ").replace("%1%", this.ncLineItem.ncLetter);
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
-                        this.onProcess = onProcess;
+                        this.onProcess.set(onProcess);
                         this.showWarningMessageYesNo();
                         this.checkModifyNcline();
                         this.checkViewUpdate();
@@ -1937,16 +1946,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
-            this.generalView.forEach((element) => {
+            this.generalView().forEach((element) => {
                 this.isCustomElementValid(element);
             });
-            this.subAssyView.forEach((element) => {
+            this.subAssyView().forEach((element) => {
                 this.isCustomElementValid(element);
             });
-            this.standardView.forEach((element) => {
+            this.standardView().forEach((element) => {
                 this.isCustomElementValid(element);
             });
-            this.childView.forEach((element) => {
+            this.childView().forEach((element) => {
                 this.isCustomElementValid(element);
             });
             this.popupView.forEach((element) => {
@@ -2118,10 +2127,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
             let promise3;
             let overWriteTaskPlan = false;
-            this.showOverWriteTaskPlan = false;
+            this.showOverWriteTaskPlan.set(false);
             this.isSameDispositionCodeTaskPlanTemplates().then(() => {
                 promise3 = new Promise<void>((resolve, reject) => {
-                    if (this.showOverWriteTaskPlan) {
+                    if (this.showOverWriteTaskPlan()) {
                         let warningMessage = this.lang().NC_DISP_TASK_PLAN_OVERWRITE;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
@@ -2129,7 +2138,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     overWriteTaskPlan = true;
                                     resolve();
                                 } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                                    this.checkForTaskPlan = false;
+                                    this.checkForTaskPlan.set(false);
                                     resolve();
                                 }
                             });
@@ -2168,7 +2177,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     if (message.indexOf("exception") >= 0) {
                                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                     } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                                        this.forceNavigate = true;
+                                        this.forceNavigate.set(true);
                                         this.processChildNc();
                                     } else {
                                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2218,14 +2227,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                             for (let i = 0; i < this.ncData.nclines.length; i++) {
                                                 this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
                                             }
-                                            this.dataLoading = true;
+                                            this.dataLoading.set(true);
                                             this.textLoadedSet.clear();
                                             this.investTextLoadedSet.clear();
                                             if (!notUpdateViews) {
                                                 this.updateViews();
                                             }
                                             setTimeout(() => {
-                                                this.dataLoading = false;
+                                                this.dataLoading.set(false);
                                             }, 250);
                                             if (!this.processClick) {
                                                 this.checkFromState();
@@ -2236,7 +2245,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                                 this.domain.firstLetterAdded.set(false);
                                             }
                                             this.addedNewLine = false;
-                                            if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan) {
+                                            if (currentLine && !isNullOrEmpty(currentLine.disposition) && this.checkForTaskPlan()) {
                                                 return this.checkAddTaskTemplate().then(() => resolveFunc());
                                             }
                                             if (shouldCheckAutoDisplay) {
@@ -2311,7 +2320,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             e.component.selectRows(e.key, false);
         };
         gridConfig.onSelectionChanged = (e) => {
-            this.llBomModalOkEnabled = !listNullOrEmpty(e.selectedRowKeys);
+            this.llBomModalOkEnabled.set(!listNullOrEmpty(e.selectedRowKeys));
         };
         gridConfig.stateStoring = this.llBomListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.llBomListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -2324,11 +2333,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 hideModal('#LlBomList');
                 resolve(this.llBomListGrid().getGridInstance().getSelectedRowKeys());
             };
-            this.llBomModalOkEnabled = false;
+            this.llBomModalOkEnabled.set(false);
             if (!this.llBomListGridConfig) {
-                this.llBomListGridConfig = this.getLlBomGridConfig();
+                this.llBomListGridConfig.set(this.getLlBomGridConfig());
             }
-            this.llBomListGridData = lodash.cloneDeep(llBoms);
+            this.llBomListGridData.set(lodash.cloneDeep(llBoms));
             showModal('#LlBomList');
         });
     }
@@ -2403,9 +2412,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                 if (result.message) {
                                     this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if (!listNullOrEmpty(this.loginIdGridData)) {
-                                        this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                    this.loginIdGridData.set(result.loginIdList);
+                                    if (!listNullOrEmpty(this.loginIdGridData())) {
+                                        this.loginIdGridConfig.set(this.getLoginIdGridConfig());
                                         showModal('#loginIdModal');
                                     } else {
                                         this.ncRecord.ncWhoResp = result.approvalGroup;
@@ -2440,7 +2449,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "locateCode":                 this.ncRecord.ncLocation,
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "userAcceptedAllWarnings":    this.acceptedWarning,
+            "userAcceptedAllWarnings":    this.acceptedWarning(),
             "autoClose":                  isAutoClose,
             "alreadyCheckedPopupData":    this.ncType.typePrePopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
@@ -2478,7 +2487,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.tipSharedService.messageDialogBoxService.show(this.lang().IP_MOD_LINK_CAN_NOT_BE_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (data.isCreateApprovalGroup) {
-                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        this.isCreateApprovalGroup.set(data.isCreateApprovalGroup);
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
@@ -2550,7 +2559,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.userClickedOkayForNcInvestWarning = [];
 
         // No need to hit the server if we can't edit the data
-        if (this.isStatusViewOnly) {
+        if (this.isStatusViewOnly()) {
             this.setNcLIneItem(this.getNCLineDiscrepancy(index));
             this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
             this.domain.currentSelectedLine = -1;
@@ -2619,7 +2628,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canDeleteLetter(): boolean {
-        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1 && !this.domain.readOnlyForSupplierRestrictedUser();
+        return this.canEditThisStatus() && this.currentLetterScope.currentNumber > -1 && !this.domain.readOnlyForSupplierRestrictedUser();
     }
 
     handleDefaultDiscrepancyDesc(discrepancyDesc: string): void {
@@ -2637,7 +2646,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.getStandardDispoMemoText(dispositionDataListGridData[0])
                         .then(() => {
                             this.actuallyAppendStandardDispo('R').then(()=>{
-                                if (this.autoAssignSerial) {
+                                if (this.autoAssignSerial()) {
                                     this.closeAllocateDeallocate();
                                 }
                             });
@@ -2714,8 +2723,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.ncType.forceProcessPre) {
             this.ncLineItem.processCode = this.ncType.forceProcessPre;
         }
-        this.causeCommentsModel = "";
-        this.caCommentsModel = "";
+        this.causeCommentsModel.set("");
+        this.caCommentsModel.set("");
         this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
         this.domain.currentSelectedLine = -1;
         this.ncData.nclines.push(this.ncLineItem);
@@ -2725,7 +2734,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.checkModifyNcline();
         this.getAllocatedBasedOnLetter();
         this.updateViews();
-        this.creatingNC = false;
+        this.creatingNC.set(false);
         this.domain.isNcUpdating.set(true);
         if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
             super.lockNc(this.ncRecord.ncsn);
@@ -2739,7 +2748,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getLineQtyBasedOnTraceability(): number {
-        if (this.creatingNC) {
+        if (this.creatingNC()) {
             if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.ncRecord.ncQtyNc == 1) {
                 return 1;
             }
@@ -2789,7 +2798,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.checkModifyNcline();
             this.updateViews();
             this.saveData(false, false);
-            this.serialAssignGridData = [];
+            this.serialAssignGridData.set([]);
             this.getAllocatedBasedOnLetter();
             this.enableDisableFields();
         }
@@ -2797,7 +2806,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkModifyNcline() {
         if (this.ncLineItem) {
-            this.hasDependency = true;
+            this.hasDependency.set(true);
             this.enableDisableFields();
             let params: NcLetterRequestDTO = {
                 "ncsn":         this.ncRecord.ncsn,
@@ -2805,7 +2814,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ncLetter":     this.ncLineItem.ncLetter
             };
             this.ncDiscrepancyService.checkModifyNcline(params).subscribe(data => {
-                this.hasDependency = !data.modifiable;
+                this.hasDependency.set(!data.modifiable);
                 this.enableDisableFields();
                 this.disableCaGenerate();
             });
@@ -2872,8 +2881,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.getAllAttachments();
         let memoPromise = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         Promise.all([ defectPromise, memoPromise ]).then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
-            this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView);
+            this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView ]);
             this.updateUiElementDataSource();
         });
     }
@@ -2986,7 +2995,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             });
                     }
                 } else {
-                    // if (!this.creatingNC && this.ncData.nclines[lineIndex].ncInvestigation === null) {
+                    // if (!this.creatingNC() && this.ncData.nclines[lineIndex].ncInvestigation === null) {
                     //     this.ncData.nclines[lineIndex].ncInvestigation = '';
                     // }
                     resolve();
@@ -3037,17 +3046,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+        this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView ]);
         uiLayoutUtils.setScreenViewOnly(this.combinedArrayOfAllSection());
-        this.isQtyReadOnly = true;
+        this.isQtyReadOnly.set(true);
     }
 
     setIsStatusViewOnly(disabled, canEditThisStatus: boolean = false): void {
         if (!canEditThisStatus) {
-            this.isStatusViewOnly = disabled;
+            this.isStatusViewOnly.set(disabled);
         }
         this.domain.setProcessEnabled(!disabled);
-        if (this.isStatusViewOnly) {
+        if (this.isStatusViewOnly()) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
             }
@@ -3057,7 +3066,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getIsStatusViewOnly(): boolean {
-        return this.isStatusViewOnly;
+        return this.isStatusViewOnly();
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -3077,15 +3086,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.childView, uiLayoutObj.popupView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView ]);
                         if (uiLayoutObj.generalView) {
-                            this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                            this.generalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.subAssyView) {
-                            this.subAssyView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.subAssyView, this.subAssyView, allSavedElements, allDefaultElements);
+                            this.subAssyView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.subAssyView, this.subAssyView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.standardView) {
-                            this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                            this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.NCDrawerView) {
                             this.NCDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
@@ -3095,15 +3104,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             });
                         }
                         if (uiLayoutObj.childView) {
-                            this.childView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.childView, this.childView, allSavedElements, allDefaultElements);
+                            this.childView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.childView, this.childView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.popupView) {
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
-                this.combinedArrayOfAllSection.set([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView);
+                this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView, this.childView(), this.popupView ]);
                 this.disableIconsForViewOnlyUsers(this.combinedArrayOfAllSection());
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.combinedArrayOfAllSection());
                 this.resetMemoTextFlags();
@@ -3111,54 +3120,54 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (this.isFromNcUIConfig()) {
                     this.setScreenViewOnly(true);
                     this.currentLetterScope.letterHighest = '';
-                    this.isPopup75ModalReadOnly =  true;
+                    this.isPopup75ModalReadOnly.set(true);
                 } else {
                     let usrStatEdit;
                     switch (this.ncRecord.ncStatus) {
                         case "NEW":
                             usrStatEdit = this.screenPermNew ? true : false;
-                            this.canEditThisStatus = usrStatEdit;
+                            this.canEditThisStatus.set(usrStatEdit);
                             break;
                         case "SPR":
                             usrStatEdit = this.screenPermSpr ? true : false;
-                            this.canEditThisStatus = usrStatEdit;
+                            this.canEditThisStatus.set(usrStatEdit);
                             break;
                         case "WPD":
                             usrStatEdit = this.screenPermWpd ? true : false;
-                            this.canEditThisStatus = usrStatEdit;
+                            this.canEditThisStatus.set(usrStatEdit);
                             break;
                         default:
                             usrStatEdit = true;
-                            this.canEditThisStatus = false;
+                            this.canEditThisStatus.set(false);
                             break;
                     }
-                    this.userCanEdit = (this.domain.userHasEditAccess() && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit());
-                    this.canEditWithoutReverse = false;
-                    if (this.userCanEdit) {
-                        if (!this.canEditThisStatus) {
+                    this.userCanEdit.set(this.domain.userHasEditAccess() && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.domain.relatedNcTypeAllowsEdit());
+                    this.canEditWithoutReverse.set(false);
+                    if (this.userCanEdit()) {
+                        if (!this.canEditThisStatus()) {
                             switch (this.ncRecord.ncStatus) {
                                 case "VD":
-                                    this.canEditWithoutReverse = false;
+                                    this.canEditWithoutReverse.set(false);
                                     break;
                                 case "CLS":
-                                    this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                                    this.canEditWithoutReverse.set(this.ncPwAdmin.alwEditWoRevCls == 'T' ? true : false);
                                     break;
                                 default:
-                                    this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
+                                    this.canEditWithoutReverse.set(this.ncPwAdmin.alwEditWoRev == 'T' ? true : false);
                             }
                         }
                     }
-                    let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser()) || (this.domain.isNCOnHold());
+                    let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse();
+                    let isScreenViewOnly = !this.userCanEdit() || !this.canEditThisStatus() || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser()) || (this.domain.isNCOnHold());
                     if (isScreenViewOnly) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
-                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess() || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
+                    this.isPopup75ModalReadOnly.set(!this.domain.userHasEditAccess() || !this.canEditThisStatus() || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
                     || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))
                     || (this.domain.isNCOnHold())
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F'))
-                    || !this.domain.relatedNcTypeAllowsEdit());
+                    || !this.domain.relatedNcTypeAllowsEdit()));
                     if (this.stateParams.autoDisplayPopup75) {
                         this.openPopup(75);
                     }
@@ -3173,15 +3182,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (this.objectIsEmpty(this.ncLineItem)) {
                     //Create one if no letter exist
                     this.currentLetterScope.currentNumber = -1;
-                    if (this.canEditThisStatus && this.ncRecord && this.ncRecord.ncStatus != 'VD') {
-                        this.creatingNC = true;
+                    if (this.canEditThisStatus() && this.ncRecord && this.ncRecord.ncStatus != 'VD') {
+                        this.creatingNC.set(true);
                         this.clickAdd();
                     }
                 }
 
                 if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
-                    this.canEditThisStatus = false;
+                    this.canEditThisStatus.set(false);
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -3239,11 +3248,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
-        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView, true);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView(), true);
+        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView(), true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
         let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
-        let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView, true);
+        let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView(), true);
         let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
         let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -3268,10 +3277,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         showModal("#allocateDeallocate");
         this.serialsMovedToAssignedList = [];
         this.serialsMovedToUnAssignedList = [];
-        this.origAssignGridData = lodash.cloneDeep(this.assignGridData);
-        this.origTraceGridData = lodash.cloneDeep(this.traceGridData);
-        this.traceGridConfig = this.getTraceGridConfig();
-        this.assignGridConfig = this.getAssignGridConfig();
+        this.origAssignGridData = lodash.cloneDeep(this.assignGridData());
+        this.origTraceGridData = lodash.cloneDeep(this.traceGridData());
+        this.traceGridConfig.set(this.getTraceGridConfig());
+        this.assignGridConfig.set(this.getAssignGridConfig());
     }
 
     clickAllocateDeallocateModalSave(): void {
@@ -3301,7 +3310,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         };
         gridConfig.onCellClick = (e) => {
-            if (e.data && (this.isQtyReadOnly || this.ncRecord.ncSerials == 'T')) {
+            if (e.data && (this.isQtyReadOnly() || this.ncRecord.ncSerials == 'T')) {
                 e.component.columnOption("quantity", "allowEditing", false);
             } else if (e.data) {
                 e.component.columnOption("quantity", "allowEditing", true);
@@ -3313,7 +3322,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             e.component.columnOption("heatCode", "allowEditing", false);
             e.component.columnOption("dateCode", "allowEditing", false);
 
-            let recIndex = this.serialAssignGridData.indexOf(e.data);
+            let recIndex = this.serialAssignGridData().indexOf(e.data);
             e.component.selectRowsByIndexes([recIndex]);
         };
 
@@ -3322,20 +3331,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (!e.newData.quantity || e.newData.quantity < 1) {
                 this.tipSharedService.messageDialogBoxService.show(this.lang().QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
-                this.qtyError = true;
+                this.qtyError.set(true);
                 return;
             } else if (this.isQuantityGreaterThanActualTraceableQty(e.key, e.newData.quantity)) {
                 this.tipSharedService.messageDialogBoxService.show(this.lang().QTY_OF_TRACEABLE_IS_GREATER_THAN_ORIGINALLY_ALLOCATED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
-                this.qtyError = true;
+                this.qtyError.set(true);
                 return;
             } else {
-                this.qtyError = false;
+                this.qtyError.set(false);
                 e.cancel = false;
             }
         };
         gridConfig.onEditingStart = (e) => {
-            this.saveCancelQtyDisable = false;
+            this.saveCancelQtyDisable.set(false);
         };
         gridConfig.height = 300;
         gridConfig.scrolling = {
@@ -3345,10 +3354,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     loadSerialAssignGridWithData(): void {
-        this.saveCancelQtyDisable = true;
-        this.qtyError = false;
-        this.serialAssignGridConfig = this.getSerialAssignGridConfig();
-        this.serialAssignGridData = [];
+        this.saveCancelQtyDisable.set(true);
+        this.qtyError.set(false);
+        this.serialAssignGridConfig.set(this.getSerialAssignGridConfig());
+        this.serialAssignGridData.set([]);
     }
 
     /* Trace grid */
@@ -3413,7 +3422,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         //remove the serial from unassigned list as it is now moved to assigned list
         this.serialsMovedToUnAssignedList = this.serialsMovedToUnAssignedList.filter(record => !this.moveDataTransSn.includes(record.ncTransactSn));
         //Move row from trace grid to assign grid
-        this.moveSerialAssignRow(this.traceGridData, this.assignGridData, this.moveData);
+        this.moveSerialAssignRow(this.traceGridData(), this.assignGridData(), this.moveData);
     }
 
     moveAssignToTrace(): void {
@@ -3430,7 +3439,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         //remove the serial from assigned list as it is now moved to unassigned list
         this.serialsMovedToAssignedList = this.serialsMovedToAssignedList.filter(record => !this.moveDataTransSn.includes(record.ncTransactSn));
         //Move row from assign grid to trace grid
-        this.moveSerialAssignRow(this.assignGridData, this.traceGridData, this.moveData);
+        this.moveSerialAssignRow(this.assignGridData(), this.traceGridData(), this.moveData);
     }
 
     moveSerialAssignRow(fromGrid: NcSerialDiscrepancy[], toGrid: NcSerialDiscrepancy[], serialRows: NcSerialDiscrepancy[]): void {
@@ -3451,8 +3460,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     clickAllocateDeallocateModalCancel(): void {
-        this.assignGridData = lodash.cloneDeep(this.origAssignGridData);
-        this.traceGridData = lodash.cloneDeep(this.origTraceGridData);
+        this.assignGridData.set(lodash.cloneDeep(this.origAssignGridData));
+        this.traceGridData.set(lodash.cloneDeep(this.origTraceGridData));
     }
 
     getTransSn(selectedRowData: NcSerialDiscrepancy[]): void {
@@ -3462,15 +3471,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     loadAllocateDeallocateTrace (ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[]): void {
-        this.traceGridData = [];
-        this.createSerialAssignDataAndPushToGrid(this.traceGridData, ncSerialMasterListBasedOnLetterForTrace);
+        this.traceGridData.set([]);
+        this.createSerialAssignDataAndPushToGrid(this.traceGridData(), ncSerialMasterListBasedOnLetterForTrace);
     }
 
     loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[]): void {
-        this.assignGridData = [];
-        this.createSerialAssignDataAndPushToGrid(this.assignGridData, ncSerialMasterListBasedOnLetterForAssign);
-        this.serialAssignGridData = lodash.cloneDeep(this.assignGridData);
-        this.originalSerialAssignGridData = lodash.cloneDeep(this.serialAssignGridData);
+        this.assignGridData.set([]);
+        this.createSerialAssignDataAndPushToGrid(this.assignGridData(), ncSerialMasterListBasedOnLetterForAssign);
+        this.serialAssignGridData.set(lodash.cloneDeep(this.assignGridData()));
+        this.originalSerialAssignGridData = lodash.cloneDeep(this.serialAssignGridData());
     }
 
     createSerialAssignDataAndPushToGrid(gridData: NcSerialDiscrepancy[], ncSerialMasterList: NcSerialMaster[]): void {
@@ -3505,14 +3514,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                         this.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
                         this.ncSerialDispList = data.ncSerialDispList;
-                        this.autoAssignSerial = false;
+                        this.autoAssignSerial.set(false);
                         if (notUpdateViews) {
                             this.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                         }
                         if (this.ncSerialMasterListBasedOnLetterForTrace.length == 1 && this.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !this.ncRecord.notUpdateViews) {
                             this.moveData = this.ncSerialMasterListBasedOnLetterForTrace;
                             this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
-                            this.autoAssignSerial = true;
+                            this.autoAssignSerial.set(true);
                             this.ncRecord.notUpdateViews = false;
                             this.insertNcSerialCreate(this.moveData);
                             this.ncSerialMasterListBasedOnLetterForAssign = this.ncSerialMasterListBasedOnLetterForTrace;
@@ -3522,13 +3531,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.loadAllocateDeallocateTrace(this.ncSerialMasterListBasedOnLetterForTrace);
                     }
 
-                    this.dataLoading = true;
+                    this.dataLoading.set(true);
                     this.updateQuantityBasedOnGrid();
                     if (!notUpdateViews) {
                         this.updateViews();
                     }
                     setTimeout(() => {
-                        this.dataLoading = false;
+                        this.dataLoading.set(false);
                     }, 250);
                 });
         } else {
@@ -3558,7 +3567,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (!data.message) {
                     this.getAllocatedBasedOnLetter().then(() => {
                         this.moveData = [];
-                        if ((this.autoAssignSerial && !this.shouldLoadDefaultDiscrepancyText()) || closeAllocateDeallocate) {
+                        if ((this.autoAssignSerial() && !this.shouldLoadDefaultDiscrepancyText()) || closeAllocateDeallocate) {
                             this.closeAllocateDeallocate();
                         }
                     });
@@ -3594,10 +3603,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     updateQuantityBasedOnGrid(): void {
-        if (this.serialAssignGridData && (this.ncRecord.ncSerials === 'T' || this.ncRecord.ncLotControlled === 'T')) {
+        if (this.serialAssignGridData() && (this.ncRecord.ncSerials === 'T' || this.ncRecord.ncLotControlled === 'T')) {
             let quantity = 0;
-            for (let i = 0; i < this.serialAssignGridData.length ; i++) {
-                quantity = quantity + this.serialAssignGridData[i].quantity;
+            for (let i = 0; i < this.serialAssignGridData().length ; i++) {
+                quantity = quantity + this.serialAssignGridData()[i].quantity;
             }
 
             quantity = this.roundDecimal(quantity);
@@ -3609,8 +3618,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     showStandardDispo(): void {
-        this.standardDispoGridConfig = this.getStandardDispoGridConfig();
-        this.standardDispoGridData = [];
+        this.standardDispoGridConfig.set(this.getStandardDispoGridConfig());
+        this.standardDispoGridData.set([]);
         this.standardDispoModalValue = '';
 
         let useFactory = (this.ncType.useFctryStdDsp && this.ncType.useFctryStdDsp == 'T') ? true : false;
@@ -3619,7 +3628,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.standardDispoGridData = data.standardDisp;
+                    this.standardDispoGridData.set(data.standardDisp);
                 }
             });
         showModal('#standardDispoSelect');
@@ -3764,7 +3773,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     contWithoutSave(): void {
-        this.continueWithoutSaving = true;
+        this.continueWithoutSaving.set(true);
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents()).then(() => {
                 this.domain.isNcUpdating.set(false);
@@ -3796,7 +3805,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating() && !this.forceNavigate) {
+                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -3876,7 +3885,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
                 "ncWhoResp":                  newWhoResp,
-                "userAcceptedAllWarnings":    this.acceptedWarning
+                "userAcceptedAllWarnings":    this.acceptedWarning()
 
             };
             this.createApproval(params).then(data => {
@@ -3918,7 +3927,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.initializePopup75AndLoadData();
             showModal("#popUp75Modal");
         } else if (popupVal === 84) {
-            this.openPopup84(this.isQtyReadOnly, this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
+            this.openPopup84(this.isQtyReadOnly(), this.ncRecord, (this.ncType.frcCmpltPrePop === 'T') ? true : false, this.ncLineItem.ncLetter);
         } else {
             let additionalParams: PopupAdditionalParamsType = {};
             lineNumber =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
@@ -3984,7 +3993,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canEditPopup(): boolean {
-        return !this.isStatusViewOnly
+        return !this.isStatusViewOnly()
             && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
     }
 
@@ -3998,21 +4007,21 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     initializePopup75AndLoadData(): void {
-        this.isPopup75ModalReadOnly = false;
-        this.popUp75PnList = [];
+        this.isPopup75ModalReadOnly.set(false);
+        this.popUp75PnList.set([]);
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
 
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
-        this.disableDeleteButton = false;
-        this.multiSelectFindForm = false;
+        this.relationDataEdited.set(false);
+        this.relationNewRecord.set(false);
+        this.disableDeleteButton.set(false);
+        this.multiSelectFindForm.set(false);
         this.newRec = 0;
 
-        this.popUp75SerialNumGridConfig = this.getPopup75SerialNumGridConfig();
-        this.popUp75SerialNumList = [];
+        this.popUp75SerialNumGridConfig.set(this.getPopup75SerialNumGridConfig());
+        this.popUp75SerialNumList.set([]);
 
-        this.popUp75PnGridConfig = this.getPopup75PnGridConfig();
+        this.popUp75PnGridConfig.set(this.getPopup75PnGridConfig());
 
         this.loadPopup75PnData();
         this.getNcSerialMaster();
@@ -4044,37 +4053,37 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (keys.length == 0 && !this.newRec) {
                 e.component.selectRowsByIndexes([0]);
                 this.selectedRelationIndex = 0;
-                this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
             } else {
                 e.component.selectRowsByIndexes([this.newRec]);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            if (this.relationDataEdited == false) {
-                this.selectedRelationIndex = this.popUp75PnList.indexOf(e.selectedRowsData[0]);
-                this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+            if (this.relationDataEdited() == false) {
+                this.selectedRelationIndex = this.popUp75PnList().indexOf(e.selectedRowsData[0]);
+                this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
             } else {
                 e.component.selectRowsByIndexes([this.selectedRelationIndex]);
             }
             if (!listNullOrEmpty(e.selectedRowsData) && (e.selectedRowsData[0].businessUnit != this.userData.businessUnit)) {
-                this.disableDeleteButton = true;
+                this.disableDeleteButton.set(true);
             } else {
-                this.disableDeleteButton = false;
+                this.disableDeleteButton.set(false);
             }
         };
 
         gridConfig.onCellClick = (e) => {
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.isPopup75ModalReadOnly) {
-                this.disableDeleteButton = true;
+                this.disableDeleteButton.set(true);
                 e.component.columnOption("partNumber", "allowEditing", false);
                 e.component.columnOption("serialNumber", "allowEditing", false);
             } else {
-                this.disableDeleteButton = false;
+                this.disableDeleteButton.set(false);
                 e.component.columnOption("partNumber", "allowEditing", true);
                 e.component.columnOption("serialNumber", "allowEditing", true);
             }
-            if (this.relationDataEdited == false) {
-                this.newRec = this.popUp75PnList.indexOf(e.data);
+            if (this.relationDataEdited() == false) {
+                this.newRec = this.popUp75PnList().indexOf(e.data);
                 e.component.selectRowsByIndexes([this.newRec]);
             } else {
                 return false;
@@ -4083,19 +4092,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         };
 
         gridConfig.onEditingStart = (e) => {
-            var index = this.popUp75PnList.indexOf(e.data);
-            if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
+            var index = this.popUp75PnList().indexOf(e.data);
+            if (this.relationDataEdited() == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
             }
             this.oldRecord.ncTracePopupDetailPk = e.data.ncTracePopupDetailPk;
-            this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.popUp75PnList);
+            this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.popUp75PnList());
         };
 
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == "serialNumber") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.serialNumber = args.value ? args.value.toUpperCase() : "";
-                    this.relationDataEdited = true;
+                    this.relationDataEdited.set(true);
                 };
             }
         };
@@ -4107,7 +4116,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     popUp75PnValueChanged(e: ValueChangedEvent) {
         this.selectedRelation.partNumber = e.value ? e.value.toUpperCase() : '';
-        this.relationDataEdited = true;
+        this.relationDataEdited.set(true);
     }
 
     loadPopup75PnData(): void {
@@ -4123,7 +4132,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.gDllFormsRec = data.gDllFormsRec;
                     this.popup75ObjHeader = data.ncTracePopupHeader;
                     this.popup75Obj = data.popup75InfoObj;
-                    this.popUp75PnList = data.popUp75PnList || [];
+                    this.popUp75PnList.set(data.popUp75PnList || []);
                     this.popUp75PnGrid().getGridInstance().refresh();
                 }
             });
@@ -4138,14 +4147,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popUp75SerialNumList =  data.ncSerialMasterList || [];
+                this.popUp75SerialNumList.set(data.ncSerialMasterList || []);
             }
         });
     }
 
     addPopup75Relation(): void {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+        this.relationDataEdited.set(true);
+        this.relationNewRecord.set(true);
         let params: NcTracePopupDetailInfoDTO = {
             "partNumber":           "",
             "partDesc":             "",
@@ -4157,9 +4166,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "ncsn":                 this.ncRecord.ncsn,
             "popupId":              0
         };
-        this.popUp75PnList.push(params);
-        this.selectedRelationIndex = this.popUp75PnList.length - 1;
-        this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+        this.popUp75PnList.update(list => [...list, params]);
+        this.selectedRelationIndex = this.popUp75PnList().length - 1;
+        this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
         this.newRec = this.selectedRelationIndex;
         let dataGrid = this.popUp75PnGrid().getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
@@ -4192,19 +4201,23 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.popUp75PnList.splice(this.selectedRelationIndex, 1);
-                if (!listNullOrEmpty(this.popUp75PnList)) {
+                this.popUp75PnList.update(list => {
+                    const newList = [...list];
+                    newList.splice(this.selectedRelationIndex, 1);
+                    return newList;
+                });
+                if (!listNullOrEmpty(this.popUp75PnList())) {
                     if (this.selectedRelationIndex == 0) {
-                        this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                        this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
                     } else {
                         this.selectedRelationIndex--;
                         this.newRec = this.selectedRelationIndex;
-                        this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                        this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
                     }
                     let dataGrid = this.popUp75PnGrid().getGridInstance();
                     dataGrid.selectRows([this.selectedRelation], false);
                 }
-                this.popUp75PnList = data.popUp75PnList;
+                this.popUp75PnList.set(data.popUp75PnList);
                 this.popUp75PnGrid().getGridInstance().refresh();
             }
         });
@@ -4237,9 +4250,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    this.popUp75PnList = result.popUp75PnList;
+                    this.relationDataEdited.set(false);
+                    this.relationNewRecord.set(false);
+                    this.popUp75PnList.set(result.popUp75PnList);
                     this.popUp75PnGrid().getGridInstance().refresh();
                 }
             });
@@ -4247,34 +4260,42 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     rowCancelChanges(): void {
-        if (this.relationNewRecord == true) {
-            this.popUp75PnList.splice(this.selectedRelationIndex, 1);
-            if (!listNullOrEmpty(this.popUp75PnList)) {
+        if (this.relationNewRecord() == true) {
+            this.popUp75PnList.update(list => {
+                const newList = [...list];
+                newList.splice(this.selectedRelationIndex, 1);
+                return newList;
+            });
+            if (!listNullOrEmpty(this.popUp75PnList())) {
                 if (this.selectedRelationIndex == 0) {
-                    this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                    this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
                 } else {
                     this.selectedRelationIndex--;
                     this.newRec = this.selectedRelationIndex;
-                    this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                    this.selectedRelation = this.popUp75PnList()[this.selectedRelationIndex];
                 }
                 let dataGrid = this.popUp75PnGrid().getGridInstance();
                 dataGrid.selectRows([this.selectedRelation], false);
             }
         } else {
             this.selectedRelation = this.selectedRelationCopy;
-            this.popUp75PnList[this.selectedRelationIndex] = this.selectedRelationCopy;
+            this.popUp75PnList.update(list => {
+                const newList = [...list];
+                newList[this.selectedRelationIndex] = this.selectedRelationCopy;
+                return newList;
+            });
         }
 
-        this.relationDataEdited = false;
-        this.relationNewRecord = false;
+        this.relationDataEdited.set(false);
+        this.relationNewRecord.set(false);
     }
 
     //Find Form Start
     openPnFindFormForPopup75(index: number): void {
-        this.isFromPopup75 = true;
+        this.isFromPopup75.set(true);
         let datagrid = this.popUp75PnGrid().getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.popUp75PnList);
+        this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.popUp75PnList());
         this.oldRecord = this.gridKey;
         this.insertPartNumber();
     }
@@ -4285,14 +4306,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.gridKey.businessUnit = this.userData.businessUnit;
         this.gridKey.whoModified = this.userData.loginId;
         this.gridKey.dateModified = null;
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+        this.relationDataEdited.set(true);
+        this.relationNewRecord.set(true);
     }
     //Find Form End
 
     setParamOnError(): void {
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
+        this.relationDataEdited.set(true);
+        this.relationNewRecord.set(true);
     }
 
     getCurrentDate(): string {
@@ -4355,7 +4376,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     saveQtyEditClick(): void {
         this.serialAssignGrid().getGridInstance().saveEditData().then(() =>{
             if (this.validateQtyForSaving()) {
-                let dataToSave = lodash.cloneDeep(this.serialAssignGridData);
+                let dataToSave = lodash.cloneDeep(this.serialAssignGridData());
                 dataToSave.forEach((elem) => {
                     elem.transactSn = elem.ncTransactSn;
                 });
@@ -4369,15 +4390,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncDiscrepancyService.updateNcTraceQty(params).subscribe(data =>{
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
-                        this.saveCancelQtyDisable = true;
-                        this.qtyError = false;
+                        this.serialAssignGridData.set(lodash.cloneDeep(this.originalSerialAssignGridData));
+                        this.saveCancelQtyDisable.set(true);
+                        this.qtyError.set(false);
                         // super.ncDataWasSaved();
                     } else {
-                        this.saveCancelQtyDisable = true;
-                        this.qtyError = false;
+                        this.saveCancelQtyDisable.set(true);
+                        this.qtyError.set(false);
                         // super.ncDataWasSaved();
-                        this.originalSerialAssignGridData = lodash.cloneDeep(this.serialAssignGridData);
+                        this.originalSerialAssignGridData = lodash.cloneDeep(this.serialAssignGridData());
                         this.updateQuantityBasedOnGrid();
                         this.saveData(false, false);
                     }
@@ -4387,20 +4408,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     cancelQtyEditChanges(): void {
-        this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
-        this.saveCancelQtyDisable = true;
-        this.qtyError = false;
+        this.serialAssignGridData.set(lodash.cloneDeep(this.originalSerialAssignGridData));
+        this.saveCancelQtyDisable.set(true);
+        this.qtyError.set(false);
         // super.ncDataWasSaved();
     }
 
     validateQtyForSaving(): boolean {
-        for (let i = 0;i < this.serialAssignGridData.length;i++) {
-            if (!this.serialAssignGridData[i].quantity || this.serialAssignGridData[i].quantity <= 0) {
+        for (let i = 0;i < this.serialAssignGridData().length;i++) {
+            if (!this.serialAssignGridData()[i].quantity || this.serialAssignGridData()[i].quantity <= 0) {
                 this.tipSharedService.messageDialogBoxService.show(this.lang().QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
-                this.saveCancelQtyDisable = true;
+                this.serialAssignGridData.set(lodash.cloneDeep(this.originalSerialAssignGridData));
+                this.saveCancelQtyDisable.set(true);
                 return false;
-            } else if (this.qtyError) {
+            } else if (this.qtyError()) {
                 this.cancelQtyEditChanges();
                 return false;
             }
@@ -4421,7 +4442,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openWcaComments(): void {
-        this.caCommentsModel = "";
+        this.caCommentsModel.set("");
         this.causeAttachmentSettings.attachmentGrp = 0;
         this.caAttachmentSettings.attachmentGrp = 0;
         this.prevCauseAttachGrp = 0;
@@ -4453,7 +4474,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                 if (data1.message) {
                                     this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    this.causeCommentsModel = data1.text;
+                                    this.causeCommentsModel.set(data1.text);
                                 }
                             });
                         }
@@ -4468,7 +4489,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                 if (data1.message) {
                                     this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
-                                    this.caCommentsModel = data1.text;
+                                    this.caCommentsModel.set(data1.text);
                                 }
                             });
                         }
@@ -4479,8 +4500,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     saveWcaComments(): void {
         hideModal('#wcaCommentModel');
-        this.ncLineItem.causeCommentText = this.causeCommentsModel;
-        this.ncLineItem.caCommentText = this.caCommentsModel;
+        this.ncLineItem.causeCommentText = this.causeCommentsModel();
+        this.ncLineItem.caCommentText = this.caCommentsModel();
         this.ncLineItem.wcaCommentsEdited = true;
         this.ncLineItem.attachGrpCause = this.causeAttachmentSettings.attachmentGrp;
         this.ncLineItem.attachGrpCa = this.caAttachmentSettings.attachmentGrp;
@@ -4551,9 +4572,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openTraceableHistory(serialList: NcSerialMaster[]): void {
-        this.ncTraceableHistoryFilterPart = false;
-        this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
+        this.ncTraceableHistoryFilterPart.set(false);
+        this.ncTraceableHistoryFilterDisp.set(false);
+        this.ncTraceableHistoryGridConfig.set(this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer));
         let sn = [];
         let lotCode = [];
         let dateCode = [];
@@ -4595,7 +4616,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.ncTraceableHistoryData = data.traceList || [];
+                this.ncTraceableHistoryData.set(data.traceList || []);
                 if (!data.traceList || data.traceList.length == 0) {
                     let warningMessage = this.lang().NO_NC_TRACEABLE_HISTORY_FOR_ITEM;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -5197,7 +5218,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
-            let query = Query(this.ncTraceableHistoryData);
+            let query = Query(this.ncTraceableHistoryData());
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -5318,7 +5339,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncLineItem.ncDesc = this.ncLineItem.ncDesc.replace('<p><br></p>', '');
             this.ncLineItem.isTextRevised = 'T';
         }
-        this.checkForTaskPlan = (this.ncLineItem.detailTaskPlanReq === 'T');
+        this.checkForTaskPlan.set((this.ncLineItem.detailTaskPlanReq === 'T'));
         this.dataModified();
     }
 
@@ -5337,7 +5358,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         resolve(this.compareTaskPlanTemplates(oldtaskPlanTemplates, currTaskPlanTemplates));
                                     });
                             });
-                            this.showOverWriteTaskPlan = !taskPlanMatchFound;
+                            this.showOverWriteTaskPlan.set(!taskPlanMatchFound);
                         }
                     });
             });
@@ -5360,10 +5381,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     checkAddTaskTemplate(): Promise<void> {
-        this.taskPlanTemplates = [];
-        this.taskPlanTemplateLower = [];
-        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+        this.taskPlanTemplates.set([]);
+        this.taskPlanTemplateLower.set([]);
+        this.taskPlanTemplateUpperGridConfig.set(this.getTaskPlanTemplateUpperGridConfig());
+        this.taskPlanTemplateLowerGridConfig.set(this.getTaskPlanTemplateLowerGridConfig());
         let request = {
             "ncType":       this.ncRecord.ncType,
             "disposition":  this.ncLineItem.disposition,
@@ -5376,11 +5397,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else {
                     //check greater then 1, if one it auto assigns.
                     if (data.taskPlanTemplates && data.taskPlanTemplates.length > 1 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
-                        this.taskPlanTemplates = data.taskPlanTemplates;
-                        this.taskTemplateModalOpened = true;
+                        this.taskPlanTemplates.set(data.taskPlanTemplates);
+                        this.taskTemplateModalOpened.set(true);
                         showModal('#taskPlanTemplateSelect');
                     }
-                    this.checkForTaskPlan = false;
+                    this.checkForTaskPlan.set(false);
                 }
             });
     }
@@ -5392,7 +5413,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let rows = e.component.getSelectedRowsData();
-                this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+                this.taskPlanTemplateLower.set(rows[0].ncTaskPlanTemplateLower);
             }
         };
         return gridConfig;
@@ -5463,9 +5484,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     insertTasksUsingTemplate(): void {
         hideModal('#taskPlanTemplateSelect');
         let lastSequence = 0;
-        let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
+        let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower());
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
-        this.taskTemplateModalOpened = false;
+        this.taskTemplateModalOpened.set(false);
     }
 
     updateAttachmentAndMemoText(selectedRows: NcTaskPlanTemplateLower[], lastSequence: number) {
@@ -5667,7 +5688,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     cancelTasksUsingTemplate(): void {
-        this.taskTemplateModalOpened = false;
+        this.taskTemplateModalOpened.set(false);
         if (this.forceProcessChildNc) {
             this.processChildNc();
         }
@@ -5733,12 +5754,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     responsibleUserChanged(): void {
         this.dataModified();
-        this.acceptedWarning = false;
+        this.acceptedWarning.set(false);
     }
 
     partNumberChanged(): void {
         this.dataModified();
-        this.acceptedWarning = false;
+        this.acceptedWarning.set(false);
     }
 
     showNextSplittedWarningMessage(): void {
@@ -5746,7 +5767,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.warningMessage = this.splittedWarningMsgs[0];
             this.showSplittedWarningYesNo();
         } else {
-            this.acceptedWarning = true;
+            this.acceptedWarning.set(true);
             this.processToNextStatus();
         }
     }
@@ -5956,7 +5977,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     isPopupDetailsDisabled(): boolean {
         return !this.ncType?.typePrePopup || this.isFromNcUIConfig()
-            || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75)
+            || (this.isPopup75ModalReadOnly() && this.ncType?.typePrePopup === 75)
             || !this.domain.relatedNcTypeAllowsEdit() || !this.ncLineItem || !this.ncLineItem?.ncLetter;
     }
 
