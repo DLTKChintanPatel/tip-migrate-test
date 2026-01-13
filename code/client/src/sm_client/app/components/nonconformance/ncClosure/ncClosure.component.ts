@@ -368,12 +368,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.updateNcType();
             },
             "update": () => {
-                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving(), this.updateNcType.bind(this));
+                uiLayoutUtils.checkValidationType(this.NCDrawerView(), this.receiving(), this.updateNcType.bind(this));
             }
         };
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateNcType.bind(this));
         this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateNcType.bind(this));
-        this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateNcType.bind(this));
+        this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView(), this.updateNcType.bind(this));
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig() || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
@@ -468,7 +468,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -488,7 +488,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     defaultUiFields(): void {
-        this.NCDrawerView = [
+        this.NCDrawerView.set([
             {
                 "id":                      "ncDesc",
                 "elementType":             "attachmentbarWithTextarea",
@@ -511,8 +511,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "width":                   "col-xs-12 col-sm-6 col-md-6 col-lg-6",
                 "stylingMode":             "filled"
             }
-        ];
-        this.popupView = [];
+        ]);
+        this.popupView.set([]);
         this.generalView.set([
             {
                 "id":             "letterAndLine",
@@ -775,7 +775,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.standardView().forEach( (element) => {
                 this.isCustomElementValid(element);
             });
-            this.popupView.forEach( (element) => {
+            this.popupView().forEach( (element) => {
                 this.isCustomElementValid(element);
             });
             if (!this.validData) {
@@ -1150,7 +1150,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
         return this.loadMemoTextForLetter().then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView, this.popupView);
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
         });
     }
@@ -1210,7 +1210,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     setScreenViewOnly(isStatusCanBeEdited?): void {
         this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView, this.popupView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isScreenViewOnly.set(true);
     }
@@ -1248,7 +1248,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView(), this.standardView(), this.NCDrawerView, this.popupView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements));
                         }
@@ -1256,19 +1256,19 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.NCDrawerView) {
-                            this.NCDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
+                            this.NCDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView(), allSavedElements, allDefaultElements));
                             this.originalNCDrawerView = [];
-                            this.NCDrawerView.forEach(drawerRecord => {
+                            this.NCDrawerView().forEach(drawerRecord => {
                                 this.originalNCDrawerView.push(drawerRecord);
                             });
                         }
                         if (uiLayoutObj.popupView) {
-                            this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
+                            this.popupView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView(), allSavedElements, allDefaultElements));
                         }
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView, this.popupView);
-                let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView, this.popupView ];
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView());
+                let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (isNullOrEmpty(this.ncData.nclinesD) && !this.isFromNcUIConfig()) {
@@ -1391,8 +1391,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let typeRev = this.ncType.typeRev;
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView(), true);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView(), true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView(), true);
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
