@@ -193,4 +193,15 @@ public class AnthropicProvider implements AIProviderService {
     public int getEmbeddingDimension() {
         return 0;  // Anthropic does not provide embeddings
     }
+
+    @Override
+    public AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request) {
+        // Anthropic does not provide embeddings API
+        throw new UnsupportedOperationException("Anthropic does not support embeddings. Use DGPT, OpenAI, or Bedrock for embeddings.");
+    }
+
+    @Override
+    public int getMaxBatchSize() {
+        return 0;  // Not supported
+    }
 }

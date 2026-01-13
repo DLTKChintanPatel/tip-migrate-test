@@ -7,9 +7,10 @@ import java.util.List;
  * DGPT Embeddings Request Model
  *
  * Request structure for DGPT embeddings API
+ * Supports both single text and batch text inputs for performance optimization
  *
  * @author Ramesh
- * @version 1.0.0
+ * @version 1.1.0 - Added batch embedding support
  */
 public class DGPTEmbeddingsRequest {
 
@@ -50,17 +51,26 @@ public class DGPTEmbeddingsRequest {
 
     /**
      * Embeddings payload containing the input text
+     * Supports both single string and batch (array of strings)
      */
     public static class EmbeddingsPayload {
-        private String input;
+        private Object input;  // Can be String or List<String> for batch processing
         private String user;
 
-        public String getInput() {
+        public Object getInput() {
             return input;
         }
 
         public void setInput(String input) {
             this.input = input;
+        }
+
+        /**
+         * Set batch input (multiple texts for single API call)
+         * PERFORMANCE OPTIMIZATION: Reduces API overhead
+         */
+        public void setBatchInput(List<String> inputs) {
+            this.input = inputs;
         }
 
         public String getUser() {

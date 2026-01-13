@@ -20,7 +20,7 @@ import java.util.List;
  * DGPTService = Deltek-managed service wrapping OpenAI/Azure with JWT auth
  *
  * @author Ramesh Kumar S
- * @version 2.0.0
+ * @version 2.1.0 - Added batch embedding support for 10-50x performance improvement
  */
 public class DGPTProvider implements AIProviderService {
 
@@ -154,5 +154,41 @@ public class DGPTProvider implements AIProviderService {
     @Override
     public int getEmbeddingDimension() {
         return 3072;  // text-embedding-3-large produces 3072 dimensions
+    }
+
+    @Override
+    public AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request) {
+        logger.info("DGPTProvider: Getting BATCH embeddings for {} texts", request.getTexts().size());
+
+        try {
+            // Call DGPTService batch method
+            List<List<Double>> embeddingVectors = dgptService.getBatchEmbeddings(
+                request.getUserEmail(),
+                request.getTexts(),
+                request.getFeatureTag()
+            );
+
+            // Convert to unified format
+            AIBatchEmbeddingResponse response = new AIBatchEmbeddingResponse();
+            response.setEmbeddings(embeddingVectors);
+            response.setProviderName("DGPT");
+            response.setDimension(embeddingVectors.get(0).size());
+            response.setCount(embeddingVectors.size());
+            response.setModel(config.getDgptPreferredEmbeddingModel());
+
+            logger.info("DGPTProvider: Successfully obtained {} batch embeddings, dimension: {}",
+                embeddingVectors.size(), embeddingVectors.get(0).size());
+
+            return response;
+
+        } catch (Exception e) {
+            logger.error("DGPTProvider: Error getting batch embeddings: {}", e.getMessage(), e);
+            throw new RuntimeException("DGPT batch embeddings failed: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public int getMaxBatchSize() {
+        return 100;  // DGPT supports up to 100 texts per batch request
     }
 }

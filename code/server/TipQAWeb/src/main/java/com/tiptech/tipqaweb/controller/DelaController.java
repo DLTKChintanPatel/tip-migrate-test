@@ -160,6 +160,12 @@ public class DelaController {
             HttpServletRequest request,
             HttpServletResponse response) {
 
+        // ========================================================================
+        // PERFORMANCE TRACKING: Start time for end-to-end request timing
+        // ========================================================================
+        long requestStartTime = System.currentTimeMillis();
+        String requestId = UUID.randomUUID().toString().substring(0, 8);
+
         try {
             // Validate JSON-RPC request structure
             if (!requestBody.containsKey("jsonrpc") || !requestBody.containsKey("method") || !requestBody.containsKey("id")) {
@@ -177,46 +183,75 @@ public class DelaController {
             Object params = requestBody.get("params");
             Object id = requestBody.get("id");
 
-            logger.info("Dela JSON-RPC request - Method: {}, User: {}, Session: {}",
-                    method, userInfo.getLoginId(), request.getSession().getId());
-            logger.info("Request params: {}", params);
+            // Performance tracking log - start
+            logger.info("=============================================================================");
+            logger.info("PERF [{}] START - Method: {}, User: {}, Session: {}",
+                    requestId, method, userInfo.getLoginId(), request.getSession().getId());
+            logger.info("PERF [{}] Request params: {}", requestId, params);
+            logger.info("=============================================================================");
 
             // Route to appropriate handler based on method
+            ResponseEntity<?> result;
             switch (method) {
                 case "message/send":
-                    return handleMessageSend(params, id, request);
+                    result = handleMessageSend(params, id, request);
+                    logPerformance(requestId, method, requestStartTime);
+                    return result;
 
                 case "message/stream":
                     // Special handling for SSE streaming - returns void
                     handleMessageStream(params, id, request, response);
+                    logPerformance(requestId, method, requestStartTime);
                     return null; // Response already written
 
                 case "tasks/get":
-                    return handleTaskGet(params, id, request);
+                    result = handleTaskGet(params, id, request);
+                    logPerformance(requestId, method, requestStartTime);
+                    return result;
 
                 case "tasks/cancel":
-                    return handleTaskCancel(params, id, request);
+                    result = handleTaskCancel(params, id, request);
+                    logPerformance(requestId, method, requestStartTime);
+                    return result;
 
                 case "tasks/resubscribe":
-                    return handleTaskResubscribe(params, id, request, response);
+                    handleTaskResubscribe(params, id, request, response);
+                    logPerformance(requestId, method, requestStartTime);
+                    return null;
 
                 case "tasks/pushNotificationConfig/set":
-                    return handleSetPushNotificationConfig(params, id, request);
+                    result = handleSetPushNotificationConfig(params, id, request);
+                    logPerformance(requestId, method, requestStartTime);
+                    return result;
 
                 case "tasks/pushNotificationConfig/get":
-                    return handleGetPushNotificationConfig(params, id, request);
+                    result = handleGetPushNotificationConfig(params, id, request);
+                    logPerformance(requestId, method, requestStartTime);
+                    return result;
 
                 default:
-                    logger.warn("Unsupported JSON-RPC method: {}", method);
+                    logger.warn("PERF [{}] Unsupported JSON-RPC method: {}", requestId, method);
+                    logPerformance(requestId, method, requestStartTime);
                     return ResponseEntity.ok(createErrorResponse(-32601, "Method not found: " + method, id));
             }
 
         } catch (Exception e) {
-            logger.error("Error processing Dela request", e);
+            logger.error("PERF [{}] ERROR - Request failed after {}ms: {}",
+                    requestId, (System.currentTimeMillis() - requestStartTime), e.getMessage(), e);
             Object id = requestBody != null ? requestBody.get("id") : null;
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(createErrorResponse(-32603, "Internal error: " + e.getMessage(), id));
         }
+    }
+
+    /**
+     * Helper method to log performance metrics for each request
+     */
+    private void logPerformance(String requestId, String method, long startTime) {
+        long duration = System.currentTimeMillis() - startTime;
+        logger.info("=============================================================================");
+        logger.info("PERF [{}] END - Method: {}, Duration: {}ms", requestId, method, duration);
+        logger.info("=============================================================================");
     }
 
     /**
@@ -228,7 +263,7 @@ public class DelaController {
             // Extract conversation ID (or create new conversation)
             String conversationIdFromClient = extractConversationId(params);
             String conversationId = conversationService.getOrCreateConversation(
-                userInfo.getLoginId(), conversationIdFromClient);
+                    userInfo.getLoginId(), conversationIdFromClient);
             logger.info("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
 
             // Extract user message
@@ -258,8 +293,8 @@ public class DelaController {
             // If documents were uploaded, show indexing status first (brief summary)
             if (!processedDocs.isEmpty()) {
                 long successCount = processedDocs.stream()
-                    .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
-                    .count();
+                        .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
+                        .count();
 
                 if (successCount > 0) {
                     responseText.append(String.format("✅ Indexed %d document(s) successfully.\n\n", successCount));
@@ -281,10 +316,10 @@ public class DelaController {
                         // Step 1: Search for relevant document chunks using ENHANCED search
                         // (includes query preprocessing and question-to-statement rewriting)
                         List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
-                            userInfo.getLoginId(),
-                            userMessage,
-                            10, // top 10 results (increased from 5 for better recall)
-                            userInfo.getBusinessUnit()
+                                userInfo.getLoginId(),
+                                userMessage,
+                                10, // top 10 results (increased from 5 for better recall)
+                                userInfo.getBusinessUnit()
                         );
 
                         if (searchResults != null && !searchResults.isEmpty()) {
@@ -293,13 +328,13 @@ public class DelaController {
 
                             // Step 3: Create RAG prompt with context
                             String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                                "Answer the user's question based on the provided document context. " +
-                                "If the context doesn't contain relevant information, say so clearly. " +
-                                "Always cite the document names when providing information.";
+                                    "Answer the user's question based on the provided document context. " +
+                                    "If the context doesn't contain relevant information, say so clearly. " +
+                                    "Always cite the document names when providing information.";
 
                             String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
-                                "User Question: " + userMessage + "\n\n" +
-                                "Please answer based on the context above and cite the document names.";
+                                    "User Question: " + userMessage + "\n\n" +
+                                    "Please answer based on the context above and cite the document names.";
 
                             // Step 4: Build messages with conversation history
                             List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
@@ -307,14 +342,14 @@ public class DelaController {
 
                             // Load conversation history (last 10 messages for context)
                             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
-                                conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
+                                    conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
 
                             // Add historical messages (already in chronological order)
                             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
                                 // Skip system messages from history (we already added system prompt)
                                 if (!"system".equals(msg.getRole())) {
                                     messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
-                                        msg.getRole(), msg.getContent()));
+                                            msg.getRole(), msg.getContent()));
                                 }
                             }
 
@@ -324,7 +359,7 @@ public class DelaController {
                             // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
                             // Get completion from configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
                             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
-                                new com.tiptech.dela.model.ai.AICompletionRequest();
+                                    new com.tiptech.dela.model.ai.AICompletionRequest();
                             aiRequest.setUserEmail(userInfo.getLoginId());
                             aiRequest.setMessages(convertToUnifiedMessages(messages));
                             aiRequest.setSessionUuid(conversationId);
@@ -332,9 +367,9 @@ public class DelaController {
                             aiRequest.setFeatureTag("dela-rag-chat");
 
                             com.tiptech.dela.provider.AIProviderService completionProvider =
-                                aiProviderFactory.getCompletionProvider();
+                                    aiProviderFactory.getCompletionProvider();
                             com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
-                                completionProvider.getCompletion(aiRequest);
+                                    completionProvider.getCompletion(aiRequest);
 
                             // Step 5: Extract answer from completion
                             if (completionResponse != null && completionResponse.getContent() != null) {
@@ -414,7 +449,7 @@ public class DelaController {
             // Extract conversation ID (or create new conversation)
             String conversationIdFromClient = extractConversationId(params);
             conversationId = conversationService.getOrCreateConversation(
-                userInfo.getLoginId(), conversationIdFromClient);
+                    userInfo.getLoginId(), conversationIdFromClient);
             logger.info("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
 
             // Set SSE headers
@@ -455,8 +490,8 @@ public class DelaController {
             // If documents were uploaded, show indexing status first (brief summary)
             if (!processedDocs.isEmpty()) {
                 long successCount = processedDocs.stream()
-                    .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
-                    .count();
+                        .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
+                        .count();
 
                 if (successCount > 0) {
                     responseText.append(String.format("✅ Indexed %d document(s) successfully.\n\n", successCount));
@@ -478,10 +513,10 @@ public class DelaController {
                         // Step 1: Search for relevant document chunks using ENHANCED search
                         // (includes query preprocessing and question-to-statement rewriting)
                         List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
-                            userInfo.getLoginId(),
-                            userMessage,
-                            10, // top 10 results (increased from 5 for better recall)
-                            userInfo.getBusinessUnit()
+                                userInfo.getLoginId(),
+                                userMessage,
+                                10, // top 10 results (increased from 5 for better recall)
+                                userInfo.getBusinessUnit()
                         );
 
                         if (searchResults != null && !searchResults.isEmpty()) {
@@ -490,13 +525,13 @@ public class DelaController {
 
                             // Step 3: Create RAG prompt with context
                             String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                                "Answer the user's question based on the provided document context. " +
-                                "If the context doesn't contain relevant information, say so clearly. " +
-                                "Always cite the document names when providing information.";
+                                    "Answer the user's question based on the provided document context. " +
+                                    "If the context doesn't contain relevant information, say so clearly. " +
+                                    "Always cite the document names when providing information.";
 
                             String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
-                                "User Question: " + userMessage + "\n\n" +
-                                "Please answer based on the context above and cite the document names.";
+                                    "User Question: " + userMessage + "\n\n" +
+                                    "Please answer based on the context above and cite the document names.";
 
                             // Step 4: Build messages with conversation history
                             List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
@@ -504,14 +539,14 @@ public class DelaController {
 
                             // Load conversation history (last 10 messages for context)
                             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
-                                conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
+                                    conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
 
                             // Add historical messages (already in chronological order)
                             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
                                 // Skip system messages from history (we already added system prompt)
                                 if (!"system".equals(msg.getRole())) {
                                     messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
-                                        msg.getRole(), msg.getContent()));
+                                            msg.getRole(), msg.getContent()));
                                 }
                             }
 
@@ -521,7 +556,7 @@ public class DelaController {
                             // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
                             // Get completion from configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
                             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
-                                new com.tiptech.dela.model.ai.AICompletionRequest();
+                                    new com.tiptech.dela.model.ai.AICompletionRequest();
                             aiRequest.setUserEmail(userInfo.getLoginId());
                             aiRequest.setMessages(convertToUnifiedMessages(messages));
                             aiRequest.setSessionUuid(conversationId);
@@ -529,9 +564,9 @@ public class DelaController {
                             aiRequest.setFeatureTag("dela-rag-chat");
 
                             com.tiptech.dela.provider.AIProviderService completionProvider =
-                                aiProviderFactory.getCompletionProvider();
+                                    aiProviderFactory.getCompletionProvider();
                             com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
-                                completionProvider.getCompletion(aiRequest);
+                                    completionProvider.getCompletion(aiRequest);
 
                             // Step 5: Extract answer from completion
                             if (completionResponse != null && completionResponse.getContent() != null) {
@@ -811,7 +846,7 @@ public class DelaController {
                 } else {
                     result.put("success", false);
                     result.put("message", "Connection failed. " + (errorDetail.isEmpty() ?
-                        "The endpoint is unreachable or the API key is invalid." : errorDetail));
+                            "The endpoint is unreachable or the API key is invalid." : errorDetail));
                     result.put("latencyMs", latencyMs);
                 }
 
@@ -854,7 +889,7 @@ public class DelaController {
 
             // Configure RestTemplate with timeouts
             org.springframework.http.client.SimpleClientHttpRequestFactory requestFactory =
-                new org.springframework.http.client.SimpleClientHttpRequestFactory();
+                    new org.springframework.http.client.SimpleClientHttpRequestFactory();
             requestFactory.setConnectTimeout(10000); // 10 seconds
             requestFactory.setReadTimeout(30000);    // 30 seconds
             RestTemplate restTemplate = new RestTemplate(requestFactory);
@@ -909,8 +944,8 @@ public class DelaController {
             ResponseEntity<Map> response = restTemplate.postForEntity(embeddingUrl, request, Map.class);
 
             boolean success = response.getStatusCode() == HttpStatus.OK &&
-                            response.getBody() != null &&
-                            response.getBody().containsKey("data");
+                    response.getBody() != null &&
+                    response.getBody().containsKey("data");
 
             logger.info("Embedding endpoint test result: {}", success);
             return success;
@@ -929,11 +964,11 @@ public class DelaController {
      * Supports multiple AI providers: OpenAI, Azure OpenAI, Anthropic
      */
     private boolean testCompletionEndpointWithActualCall(String endpoint, String apiKey, String completionModel,
-                                                          Integer maxTokens) {
+                                                         Integer maxTokens) {
         try {
             // Configure RestTemplate with timeouts
             org.springframework.http.client.SimpleClientHttpRequestFactory requestFactory =
-                new org.springframework.http.client.SimpleClientHttpRequestFactory();
+                    new org.springframework.http.client.SimpleClientHttpRequestFactory();
             requestFactory.setConnectTimeout(10000); // 10 seconds
             requestFactory.setReadTimeout(30000);    // 30 seconds
             RestTemplate restTemplate = new RestTemplate(requestFactory);
@@ -1042,13 +1077,13 @@ public class DelaController {
             if (isAnthropic) {
                 // Anthropic response has "content" array
                 success = response.getStatusCode() == HttpStatus.OK &&
-                         response.getBody() != null &&
-                         response.getBody().containsKey("content");
+                        response.getBody() != null &&
+                        response.getBody().containsKey("content");
             } else {
                 // OpenAI and Azure response have "choices" array
                 success = response.getStatusCode() == HttpStatus.OK &&
-                         response.getBody() != null &&
-                         response.getBody().containsKey("choices");
+                        response.getBody() != null &&
+                        response.getBody().containsKey("choices");
             }
 
             logger.info("Completion endpoint test result: {}", success);
@@ -1390,7 +1425,7 @@ public class DelaController {
 
                                 if (estimatedSizeBytes > maxSizeBytes) {
                                     logger.warn("Document {} exceeds size limit: {} MB (max: {} MB)",
-                                        fileName, estimatedSizeBytes / (1024 * 1024), maxSizeMB);
+                                            fileName, estimatedSizeBytes / (1024 * 1024), maxSizeMB);
 
                                     Map<String, Object> docInfo = new HashMap<>();
                                     docInfo.put("fileName", fileName);
@@ -1406,23 +1441,23 @@ public class DelaController {
                                 // Extract text based on file type
                                 String textContent;
                                 boolean isPdf = (mimeType != null && mimeType.contains("pdf")) ||
-                                               (fileName != null && fileName.toLowerCase().endsWith(".pdf"));
+                                        (fileName != null && fileName.toLowerCase().endsWith(".pdf"));
                                 boolean isImage = (mimeType != null && mimeType.startsWith("image/")) ||
-                                                 (fileName != null && fileName.toLowerCase().matches(".*\\.(jpg|jpeg|png|gif|bmp|tiff|tif)$"));
+                                        (fileName != null && fileName.toLowerCase().matches(".*\\.(jpg|jpeg|png|gif|bmp|tiff|tif)$"));
 
                                 try {
                                     logger.info("Attempting to extract text from {} (size: {} bytes, mimeType: {}, isPdf: {}, isImage: {})",
-                                        fileName, decodedBytes.length, mimeType, isPdf, isImage);
+                                            fileName, decodedBytes.length, mimeType, isPdf, isImage);
 
                                     // Handle images with OCR via ParserRegistry
                                     if (isImage) {
                                         logger.info("Detected image file: {}, attempting OCR extraction", fileName);
                                         try {
                                             com.tiptech.dela.parser.ParsedDocument parsedDoc =
-                                                parserRegistry.parse(decodedBytes, mimeType, fileName);
+                                                    parserRegistry.parse(decodedBytes, mimeType, fileName);
                                             textContent = parsedDoc.getFullText();
                                             logger.info("OCR extracted {} characters from image: {}",
-                                                textContent != null ? textContent.length() : 0, fileName);
+                                                    textContent != null ? textContent.length() : 0, fileName);
                                         } catch (com.tiptech.dela.parser.ParseException e) {
                                             logger.warn("OCR extraction failed for {}: {}", fileName, e.getMessage());
                                             throw new Exception("Image OCR failed: " + e.getMessage());
@@ -1695,19 +1730,19 @@ public class DelaController {
 
         // 2. System help questions - don't need document search
         if (lower.contains("how do i") || lower.contains("how can i") ||
-            lower.contains("how to use") || lower.contains("what can you do") ||
-            lower.contains("help me") || lower.contains("show me how")) {
+                lower.contains("how to use") || lower.contains("what can you do") ||
+                lower.contains("help me") || lower.contains("show me how")) {
             return MessageIntent.SYSTEM_HELP;
         }
 
         // 3. Document-related keywords - definitely need search
         if (lower.contains("document") || lower.contains("file") ||
-            lower.contains("upload") || lower.contains("index") ||
-            lower.contains("search") || lower.contains("find") ||
-            lower.contains("show me") || lower.contains("tell me about") ||
-            lower.contains("what is") || lower.contains("explain") ||
-            lower.contains("according to") || lower.contains("based on") ||
-            lower.contains("in the document") || lower.contains("from the file")) {
+                lower.contains("upload") || lower.contains("index") ||
+                lower.contains("search") || lower.contains("find") ||
+                lower.contains("show me") || lower.contains("tell me about") ||
+                lower.contains("what is") || lower.contains("explain") ||
+                lower.contains("according to") || lower.contains("based on") ||
+                lower.contains("in the document") || lower.contains("from the file")) {
             return MessageIntent.DOCUMENT_SEARCH;
         }
 
@@ -1741,16 +1776,16 @@ public class DelaController {
             String systemPrompt;
             if (intent == MessageIntent.SYSTEM_HELP) {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                    "Help the user understand how to use the system. You can: " +
-                    "1) Answer questions about uploaded documents (users need to upload documents first) " +
-                    "2) Search through previously uploaded document content " +
-                    "3) Provide information from the knowledge base " +
-                    "4) Have general conversations about quality assurance topics. " +
-                    "Be helpful and guide users on how to get the most out of Dela.";
+                        "Help the user understand how to use the system. You can: " +
+                        "1) Answer questions about uploaded documents (users need to upload documents first) " +
+                        "2) Search through previously uploaded document content " +
+                        "3) Provide information from the knowledge base " +
+                        "4) Have general conversations about quality assurance topics. " +
+                        "Be helpful and guide users on how to get the most out of Dela.";
             } else {
                 systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
-                    "You help users with quality assurance tasks and can answer questions about uploaded documents. " +
-                    "Be friendly, helpful, and professional. Maintain context from the conversation.";
+                        "You help users with quality assurance tasks and can answer questions about uploaded documents. " +
+                        "Be friendly, helpful, and professional. Maintain context from the conversation.";
             }
 
             List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
@@ -1758,12 +1793,12 @@ public class DelaController {
 
             // Load conversation history (last 10 messages for context)
             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
-                conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
+                    conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
 
             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
                 if (!"system".equals(msg.getRole())) {
                     messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
-                        msg.getRole(), msg.getContent()));
+                            msg.getRole(), msg.getContent()));
                 }
             }
 
@@ -1771,7 +1806,7 @@ public class DelaController {
 
             // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
-                new com.tiptech.dela.model.ai.AICompletionRequest();
+                    new com.tiptech.dela.model.ai.AICompletionRequest();
             aiRequest.setUserEmail(userInfo.getLoginId());
             aiRequest.setMessages(convertToUnifiedMessages(messages));
             aiRequest.setSessionUuid(conversationId);
@@ -1779,9 +1814,9 @@ public class DelaController {
             aiRequest.setFeatureTag(intent == MessageIntent.SYSTEM_HELP ? "dela-system-help" : "dela-general-chat");
 
             com.tiptech.dela.provider.AIProviderService completionProvider =
-                aiProviderFactory.getCompletionProvider();
+                    aiProviderFactory.getCompletionProvider();
             com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
-                completionProvider.getCompletion(aiRequest);
+                    completionProvider.getCompletion(aiRequest);
 
             if (completionResponse != null && completionResponse.getContent() != null) {
 
@@ -1908,10 +1943,10 @@ public class DelaController {
 
         for (com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message dgptMsg : dgptMessages) {
             com.tiptech.dela.model.ai.AICompletionRequest.Message unifiedMsg =
-                new com.tiptech.dela.model.ai.AICompletionRequest.Message(
-                    dgptMsg.getRole(),
-                    dgptMsg.getContent()
-                );
+                    new com.tiptech.dela.model.ai.AICompletionRequest.Message(
+                            dgptMsg.getRole(),
+                            dgptMsg.getContent()
+                    );
             unifiedMessages.add(unifiedMsg);
         }
 
