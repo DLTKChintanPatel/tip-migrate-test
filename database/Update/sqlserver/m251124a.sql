@@ -84,20 +84,19 @@
         END
 
 
-        -- Populate FME_STYLE in FME_TYPE with default value 
-        UPDATE FME_TYPE
-        SET FME_STYLE = 'DFMEA'
-        WHERE FME_STYLE IS NULL;
+        -- Populate FME_STYLE in FME_TYPE with default value
+        IF EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TYPE') AND name = 'FME_STYLE')
+        BEGIN
+            EXEC('UPDATE FME_TYPE SET FME_STYLE = ''DFMEA'' WHERE FME_STYLE IS NULL');
+            PRINT 'Populated FME_STYLE in FME_TYPE with default value';
+        END
 
         -- Populate FME_STYLE in FME_TYPE_HIST from FME_TYPE
-        UPDATE FME_TYPE_HIST
-        SET FME_STYLE = (
-            SELECT TOP 1 FME_STYLE
-            FROM FME_TYPE
-            WHERE FME_TYPE.TYPE = FME_TYPE_HIST.TYPE
-            AND FME_TYPE.BUSINESS_UNIT = FME_TYPE_HIST.BUSINESS_UNIT
-        )
-        WHERE FME_STYLE IS NULL;
+        IF EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TYPE_HIST') AND name = 'FME_STYLE')
+        BEGIN
+            EXEC('UPDATE FME_TYPE_HIST SET FME_STYLE = (SELECT TOP 1 FME_STYLE FROM FME_TYPE WHERE FME_TYPE.TYPE = FME_TYPE_HIST.TYPE AND FME_TYPE.BUSINESS_UNIT = FME_TYPE_HIST.BUSINESS_UNIT) WHERE FME_STYLE IS NULL');
+            PRINT 'Populated FME_STYLE in FME_TYPE_HIST from FME_TYPE';
+        END
      END
 
     -- =====================================================================
