@@ -1606,12 +1606,30 @@ public class DMDocumentService {
 
                 String[] exclude = {"dmChildDocsPk", "childDocRev"};
                 for (DmChildDocs dmChildDoc : req.getDmChildDocsList()) {
-                    DmChildDocs dbChild = dmDocumentDAO.getDmChildDocument(session, req.getDmsn(), dmChildDoc.getChildDmsn(), req.getBusinessUnit());
-                    if (dbChild != null && dmChildDoc.getDmChildDocsPk() == 0) {
-                        //duplicate
-                        response.setMessage("DUPLICATE_CHILD_DMSN");
-                        return response;
-                    } else if (dbChild == null) {
+                    DmChildDocs dbChild = null;
+
+                    if (dmChildDoc.getDmChildDocsPk() > 0) {
+                        // UPDATE: Fetch existing record by PRIMARY KEY
+                        dbChild = session.get(DmChildDocs.class, dmChildDoc.getDmChildDocsPk());
+
+                        // Validate new childDmsn doesn't conflict with OTHER records
+                        if (dbChild != null && dbChild.getChildDmsn() != dmChildDoc.getChildDmsn()) {
+                            DmChildDocs conflictCheck = dmDocumentDAO.getDmChildDocument(session, req.getDmsn(), dmChildDoc.getChildDmsn(), req.getBusinessUnit());
+                            if (conflictCheck != null) {
+                                response.setMessage("DUPLICATE_CHILD_DMSN");
+                                return response;
+                            }
+                        }
+                    } else {
+                        // INSERT: Check for duplicate childDmsn
+                        dbChild = dmDocumentDAO.getDmChildDocument(session, req.getDmsn(), dmChildDoc.getChildDmsn(), req.getBusinessUnit());
+                        if (dbChild != null) {
+                            response.setMessage("DUPLICATE_CHILD_DMSN");
+                            return response;
+                        }
+                    }
+
+                    if (dbChild == null) {
                         // new
                         dbChild = new DmChildDocs();
                         DmDocument doc = dmDocumentDAO.getDmDocument(session, dmChildDoc.getBusinessUnit(), dmChildDoc.getChildDmsn());
