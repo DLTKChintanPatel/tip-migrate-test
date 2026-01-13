@@ -6,14 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-//import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-//import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-//import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-//import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.RowReader;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -48,8 +45,8 @@ public class WorkOrderOperationsResponseDTO {
     private String stepOrderDesc;
     private String RStatus;
     private String whoModifiedStep;
-//    @JsonSerialize(using=JsonDateSerializer.class)
-//    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModifiedStep;
     private String hostMrpType;
     private String hostOrganization;
@@ -116,91 +113,103 @@ public class WorkOrderOperationsResponseDTO {
     private Date roomTemperatureExpirationDate;
     private Long imMaterialAllocationPk;
     private String isStepReversedFromComplete;
-
     private BigDecimal totalRunHours;
     private Long mfgPercentageCmplt;
     private BigDecimal stepQty;
     private Long totalAssignedQty;
     private String nextWorkCenter;
 
-
     //non DB field
-
     private String dataCapture;
-
+    private String batchNumber;
+    private String dynamicKey;
 
     public WorkOrderOperationsResponseDTO () {
 
     }
 
-    public WorkOrderOperationsResponseDTO ( Object[] element ) {
-        this.workOrder = (String) element[0];
-        this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
-        this.groupId = ( element[2] != null ) ? ( (BigDecimal) element[2] ).longValue() : 0;
-        this.auditTrailRevision = ( element[3] != null ) ? ( (BigDecimal) element[3] ).longValue() : 0;
-        this.operationCode = (String) element[4];
-        this.stepOrder = ( element[5] != null ) ? ( (BigDecimal) element[5] ).longValue() : 0;
-        this.altOperation = (String) element[6];
-        this.operationHours = ( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
-        this.businessUnit = (String) element[8];
-        this.workCenter = (String) element[9];
-        this.operationStatus = (String) element[10];
-        this.deptCode = (String) element[11];
-        this.reworkType = (String) element[12];
-        this.processCode = (String) element[13];
-        this.toolNum = (String) element[14];
-        this.priorityOverrideType = (String) element[15];
-        this.skillLevel = (String) element[16];
-        this.launchExternalType = (String) element[17];
-        this.stepOrderDesc = (String) element[18];
-        this.RStatus = (String) element[19];
-        this.whoModifiedStep = (String) element[20];
-        this.dateModifiedStep = ( element[21] != null ) ? (Date) element[21] : null;
-        this.hostMrpType = (String) element[22];
-        this.hostOrganization = (String) element[23];
-        this.hostLastImportDate = ( element[24] != null ) ? (Date) element[24] : null;
-        this.hostItemid = ( element[25] != null ) ? ( (BigDecimal) element[25] ).longValue() : 0;
-        this.stepOrderSub = ( element[26] != null ) ? ( (BigDecimal) element[26] ).longValue() : 0;
-        this.fromHost = (String) element[27];
-        this.reworkStep = (String) element[28];
-        this.stepOrderMtsn = ( element[29] != null ) ? ( (BigDecimal) element[29] ).longValue() : 0;
-        this.stepOrderAttachmentGrp = ( element[30] != null ) ? ( (BigDecimal) element[30] ).longValue() : 0;
-        this.opControlInspection = (String) element[31];
-        this.opControlManufacturing = (String) element[32];
-        this.opControlOsp = (String) element[33];
-        this.qtyAccepted = ( element[34] != null ) ? (BigDecimal) element[34] : BigDecimal.ZERO;
-        this.qtyScrap = ( element[35] != null ) ? (BigDecimal) element[35] : BigDecimal.ZERO;
-        this.qtyNcr = ( element[36] != null ) ? (BigDecimal) element[36] : BigDecimal.ZERO;
-        this.qtyMfg = ( element[37] != null ) ? (BigDecimal) element[37] : BigDecimal.ZERO;
-        this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
-        this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
-        this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
-        this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
-        this.planApprovalStatus = (String) element[42];
-        this.operationDesc = (String) element[43];
-        this.workOrderQty = (element[44] != null) ? new BigDecimal(((Number)element[44]).toString()) : BigDecimal.ZERO;
-        this.ipCompletedQty = ( element[45] != null ) ? (BigDecimal) element[45] : BigDecimal.ZERO;
-        this.prevFailedCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
-        this.openNcCount = ( element[47] != null ) ? new BigDecimal( ( (Number) element[47] ).toString() ) : BigDecimal.ZERO;
-        this.closedNcCount = ( element[48] != null ) ? new BigDecimal( ( (Number) element[48] ).toString() ) : BigDecimal.ZERO;
-        this.openFailchainNcCount = ( element[49] != null ) ? new BigDecimal( ( (Number) element[49] ).toString() ) : BigDecimal.ZERO;
-        this.reqSfeWitness = ( element[50] == null ) ? "N" : (String) element[50];
-        this.GOperationPk = ( element[51] != null ) ? ( (BigDecimal) element[51] ).longValue() : 0;
-        this.preventIfPriorIncomplete = ((element[52] != null) ? ((String)element[52]) : "F");
-        this.reqToolUsage = ((element[53] != null) ? ((String)element[53]) : "F");
-        this.minToolsRequired = ( element[54] != null ) ? ( (BigDecimal) element[54] ).longValue() : 0;
-        this.allowProcessPreReleaseTcm = (String) element[55];
-        this.minStepSn = ( element[56] != null ) ? ( (BigDecimal) element[56] ).longValue() : 0;
-        this.allowGroupOpCompletion = (String) element[57];
-        this.alternateGrp = (element[58] != null) ? ( (BigDecimal) element[58]).longValue() : null;
-        this.changeEventNum = ( element[59] != null ) ? ( (BigDecimal) element[59] ).longValue() : 0;
-        this.GOperationHistPk = ( element[60] == null ) ? null : ((BigDecimal) element[60]).longValue();
-        this.operator = (String) element[61];
-        this.isStepReversedFromComplete = (String) element[62];
-        this.totalRunHours = (BigDecimal) element[63];
-        this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
-        this.stepQty = (BigDecimal) element[65];
-        this.nextWorkCenter = (String) element[67];
+    public WorkOrderOperationsResponseDTO(Object[] element) {
+        this(element, false);
+    }
+
+    public WorkOrderOperationsResponseDTO(Object[] element, boolean isFromPagination) {
+        RowReader r = RowReader.of(element);
+
+        this.workOrder = r.nextString();
+        this.stepSn = r.nextLongOrZero();
+        this.groupId = r.nextLongOrZero();
+        this.auditTrailRevision = r.nextLongOrZero();
+        this.operationCode = r.nextString();
+        this.stepOrder = r.nextLongOrZero();
+        this.altOperation = r.nextString();
+        this.operationHours = r.nextBigDecimalOrZero();
+        this.businessUnit = r.nextString();
+        this.workCenter = r.nextString();
+        this.operationStatus = r.nextString();
+        this.deptCode = r.nextString();
+        this.reworkType = r.nextString();
+        this.processCode = r.nextString();
+        this.toolNum = r.nextString();
+        this.priorityOverrideType = r.nextString();
+        this.skillLevel = r.nextString();
+        this.launchExternalType = r.nextString();
+        this.stepOrderDesc = r.nextString();
+        this.RStatus = r.nextString();
+        this.whoModifiedStep = r.nextString();
+        this.dateModifiedStep = r.nextDate();
+        this.hostMrpType = r.nextString();
+        this.hostOrganization = r.nextString();
+        this.hostLastImportDate = r.nextDate();
+        this.hostItemid = r.nextLongOrZero();
+        this.stepOrderSub = r.nextLongOrZero();
+        this.fromHost = r.nextString();
+        this.reworkStep = r.nextString();
+        this.stepOrderMtsn = r.nextLongOrZero();
+        this.stepOrderAttachmentGrp = r.nextLongOrZero();
+        this.opControlInspection = r.nextString();
+        this.opControlManufacturing = r.nextString();
+        this.opControlOsp = r.nextString();
+        this.qtyAccepted = r.nextBigDecimalOrZero();
+        this.qtyScrap = r.nextBigDecimalOrZero();
+        this.qtyNcr = r.nextBigDecimalOrZero();
+        this.qtyMfg = r.nextBigDecimalOrZero();
+        this.GWorkOrderOperStepsPk = r.nextLongOrZero();
+        this.opcodeRevision = r.nextLongOrZero();
+        this.planNumber = r.nextLongOrDefault(0L);
+        this.planRevision = r.nextLongOrDefault(0L);
+        this.planApprovalStatus = r.nextString();
+        this.operationDesc = r.nextString();
+        this.workOrderQty = r.nextBigDecimalOrZero();
+        this.ipCompletedQty = r.nextBigDecimalOrZero();
+        this.prevFailedCount = r.nextBigDecimalOrZero();
+        this.openNcCount = r.nextBigDecimalOrZero();
+        this.closedNcCount = r.nextBigDecimalOrZero();
+        this.openFailchainNcCount = r.nextBigDecimalOrZero();
+        this.reqSfeWitness = r.nextStringOrDefault("N");
+        this.GOperationPk = r.nextLongOrZero();
+        this.preventIfPriorIncomplete = r.nextStringOrDefault("F");
+        this.reqToolUsage = r.nextStringOrDefault("F");
+        this.minToolsRequired = r.nextLongOrZero();
+        this.allowProcessPreReleaseTcm = r.nextString();
+        this.minStepSn = r.nextLongOrZero();
+        this.allowGroupOpCompletion = r.nextString();
+        this.alternateGrp = r.nextLongOrNull();
+        this.changeEventNum = r.nextLongOrZero();
+        this.GOperationHistPk = r.nextLongOrNull();
+        this.operator = r.nextString();
+        this.isStepReversedFromComplete = r.nextString();
+        this.totalRunHours = r.nextBigDecimalOrNull();
+        this.mfgPercentageCmplt = r.nextLongOrDefault(0L);
+        this.stepQty = r.nextBigDecimalOrNull();
+        this.totalAssignedQty = r.nextLongOrDefault(0L);
+        this.nextWorkCenter = r.nextString();
+        if (isFromPagination) {
+            this.availableQuantity = r.nextBigDecimalOrZero();
+            this.dataCapture = r.nextString();
+            this.batchNumber = r.nextString();
+            this.dynamicKey = r.nextString();
+            this.GWorkOrderPk = r.nextLongOrZero();
+        }
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -874,6 +883,22 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setTotalAssignedQty(Long totalAssignedQty) {
         this.totalAssignedQty = totalAssignedQty;
+    }
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
+    public String getDynamicKey() {
+        return dynamicKey;
+    }
+
+    public void setDynamicKey(String dynamicKey) {
+        this.dynamicKey = dynamicKey;
     }
 
     @Override
