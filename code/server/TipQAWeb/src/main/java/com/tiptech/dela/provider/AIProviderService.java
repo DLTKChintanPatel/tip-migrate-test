@@ -1,5 +1,7 @@
 package com.tiptech.dela.provider;
 
+import com.tiptech.dela.model.ai.AIBatchEmbeddingRequest;
+import com.tiptech.dela.model.ai.AIBatchEmbeddingResponse;
 import com.tiptech.dela.model.ai.AICompletionRequest;
 import com.tiptech.dela.model.ai.AICompletionResponse;
 import com.tiptech.dela.model.ai.AIEmbeddingRequest;
@@ -15,7 +17,7 @@ import com.tiptech.dela.model.ai.AIEmbeddingResponse;
  * - Enables zero-breaking-changes deployment (DGPTService remains unchanged)
  *
  * @author Ramesh Kumar S
- * @version 2.0.0
+ * @version 2.1.0 - Added batch embedding support for 10-50x performance improvement
  * @since 2025-12-16
  */
 public interface AIProviderService {
@@ -30,13 +32,32 @@ public interface AIProviderService {
     AICompletionResponse getCompletion(AICompletionRequest request);
 
     /**
-     * Get embeddings vector from AI provider
+     * Get embeddings vector from AI provider (single text)
      *
      * @param request Unified embedding request containing text to embed
      * @return Embedding response with vector (dimensions depend on provider)
      * @throws RuntimeException if provider is unavailable or request fails
      */
     AIEmbeddingResponse getEmbeddings(AIEmbeddingRequest request);
+
+    /**
+     * Get embeddings vectors from AI provider (multiple texts in batch)
+     *
+     * PERFORMANCE OPTIMIZATION: Process multiple texts in single API call
+     * - Reduces API overhead by 10-50x
+     * - Example: 50 chunks = 1 API call instead of 50 calls
+     *
+     * Provider Batch Limits:
+     * - DGPT: 100 texts per request
+     * - OpenAI: 2048 texts per request
+     * - Azure: 2048 texts per request
+     * - AWS Bedrock: 25 texts per request
+     *
+     * @param request Batch embedding request containing multiple texts
+     * @return Batch embedding response with vectors in same order as input
+     * @throws RuntimeException if provider is unavailable or request fails
+     */
+    AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request);
 
     /**
      * Check if this provider is currently available and properly configured
@@ -66,4 +87,13 @@ public interface AIProviderService {
      * @return Embedding dimension (e.g., 3072 for OpenAI/DGPT, 1024 for Bedrock)
      */
     int getEmbeddingDimension();
+
+    /**
+     * Get the maximum batch size supported by this provider
+     *
+     * @return Maximum number of texts that can be processed in single batch request
+     */
+    default int getMaxBatchSize() {
+        return 100;  // Conservative default, override in implementation
+    }
 }

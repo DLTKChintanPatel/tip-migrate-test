@@ -196,4 +196,30 @@ public class BedrockProvider implements AIProviderService {
     public int getEmbeddingDimension() {
         return 1024;  // Bedrock embeddings (INCOMPATIBLE with DELA's 3072d requirement)
     }
+
+    @Override
+    public AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request) {
+        // Fallback implementation: Call single embedding API multiple times
+        // Bedrock has smaller batch limit (25 texts)
+        logger.info("BedrockProvider: Batch embeddings via sequential fallback for {} texts", request.getTexts().size());
+
+        List<List<Double>> embeddings = new ArrayList<>();
+        for (String text : request.getTexts()) {
+            AIEmbeddingRequest singleRequest = new AIEmbeddingRequest(request.getUserEmail(), text, request.getFeatureTag());
+            AIEmbeddingResponse singleResponse = getEmbeddings(singleRequest);
+            embeddings.add(singleResponse.getEmbedding());
+        }
+
+        AIBatchEmbeddingResponse response = new AIBatchEmbeddingResponse();
+        response.setEmbeddings(embeddings);
+        response.setProviderName("AWS Bedrock");
+        response.setDimension(1024);
+        response.setCount(embeddings.size());
+        return response;
+    }
+
+    @Override
+    public int getMaxBatchSize() {
+        return 25;  // Bedrock supports up to 25 texts per batch
+    }
 }

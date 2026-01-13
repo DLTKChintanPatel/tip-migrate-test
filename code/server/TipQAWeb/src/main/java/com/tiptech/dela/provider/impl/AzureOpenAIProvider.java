@@ -240,4 +240,30 @@ public class AzureOpenAIProvider implements AIProviderService {
     public int getEmbeddingDimension() {
         return 3072;  // text-embedding-3-large produces 3072 dimensions
     }
+
+    @Override
+    public AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request) {
+        // Fallback implementation: Call single embedding API multiple times
+        // TODO: Implement native Azure batch API for better performance
+        logger.info("AzureOpenAIProvider: Batch embeddings via sequential fallback for {} texts", request.getTexts().size());
+
+        List<List<Double>> embeddings = new ArrayList<>();
+        for (String text : request.getTexts()) {
+            AIEmbeddingRequest singleRequest = new AIEmbeddingRequest(request.getUserEmail(), text, request.getFeatureTag());
+            AIEmbeddingResponse singleResponse = getEmbeddings(singleRequest);
+            embeddings.add(singleResponse.getEmbedding());
+        }
+
+        AIBatchEmbeddingResponse response = new AIBatchEmbeddingResponse();
+        response.setEmbeddings(embeddings);
+        response.setProviderName("Azure OpenAI");
+        response.setDimension(3072);
+        response.setCount(embeddings.size());
+        return response;
+    }
+
+    @Override
+    public int getMaxBatchSize() {
+        return 2048;  // Azure OpenAI supports up to 2048 texts per batch
+    }
 }
