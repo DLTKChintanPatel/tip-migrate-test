@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
-    <div id="NCDispositionId" class="white-bk" [hidden]="useDispositionManager">
+    <div id="NCDispositionId" class="white-bk" [hidden]="useDispositionManager()">
         <div class="row">
             <div class="col-sm-3">
                 <button id='ncDispositionButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
@@ -15,11 +15,11 @@
                 <button id='ncDispositionButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='ncDispositionButton5' class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit()
+                <button id='ncDispositionButton5' class="btn btn-default" [disabled]="!canEditThisStatus() || !domain.relatedNcTypeAllowsEdit()
                     || domain.readOnlyForSupplierRestrictedUser() || domain.lockedByOther() || domain.isNcUpdating()"  (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='ncDispositionButton6' class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit()
+                <button id='ncDispositionButton6' class="btn btn-default" [disabled]="cannotDelete() || !canEditThisStatus() || !domain.relatedNcTypeAllowsEdit()
                     || domain.readOnlyForSupplierRestrictedUser() || domain.lockedByOther() || domain.isNcUpdating()"  (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
@@ -30,14 +30,14 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button id='ncDispositionButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig() || !userData.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly" (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                         <button id='ncDispositionButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig()" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{lang().TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess() || !canEditThisStatus || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_DISPOSITION}}</button>
-                        <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable || !domain.relatedNcTypeAllowsEdit() || this.domain.isNcUpdating() || this.domain.isNcCreating()">{{lang().TASK_PLANNING}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable() || !canEditThisStatus() || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit() || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess() || !canEditThisStatus() || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_DISPOSITION}}</button>
+                        <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable() || !domain.relatedNcTypeAllowsEdit() || this.domain.isNcUpdating() || this.domain.isNcCreating()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncDispositionButton12' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeDisPopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
                             [disabled]="isPopupDetailsDisabled()">{{lang().POP_UP_DETAILS}}</button>
-                        @if (((!isStatusViewOnly && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess() && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess() && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T') {
-                            <button id='ncDispositionButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment || !domain.relatedNcTypeAllowsEdit()">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        @if (((!isStatusViewOnly() && ncRecord?.ncStatus =='WD') || (domain.userHasEditAccess() && ncRecord?.ncStatus =='WA') || (domain.userHasEditAccess() && isMoveWcaToCls() && ncRecord?.ncStatus =='WCA')) && ncPwAdmin?.allowEarlyEditWclComments == 'T') {
+                            <button id='ncDispositionButton13' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" [disabled]="!isPrefillComment() || !domain.relatedNcTypeAllowsEdit()">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
                         }
                     </div>
                 </div>
@@ -54,13 +54,13 @@
             </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromNcUIConfig() || (generalView && generalView.length > 0)) {
+            @if (isFromNcUIConfig() || (generalView() && generalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCDispositionId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="generalView"
+                    [list]="generalView()"
                     [options]="sortableOptionsGeneralView">
-                    @for (element of generalView; track element.id) {
+                    @for (element of generalView(); track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -69,7 +69,7 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (subAssyView && subAssyView.length > 0)) {
+            @if (isFromNcUIConfig() || (subAssyView() && subAssyView().length > 0)) {
                 <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1">
                     <div class="panel-heading">
                         <h4 class="panel-title">
@@ -78,13 +78,13 @@
                     </div>
                     <div id="subAssayCollapse" class="panel-collapse collapse">
                         <div class="panel-body">
-                            @if (isFromNcUIConfig() || (subAssyView && subAssyView.length > 0)) {
+                            @if (isFromNcUIConfig() || (subAssyView() && subAssyView().length > 0)) {
                                 <tip-ui-sortable
                                     connectWith="#NCDispositionId .tipitem"
                                     className="row tipitem margin-betn-divs"
-                                    [(list)]="subAssyView"
+                                    [list]="subAssyView()"
                                     [options]="sortableOptionsSubAssyView">
-                                    @for (element of subAssyView; track element.id) {
+                                    @for (element of subAssyView(); track element.id) {
                                         <div class="tip-ui-sortable-item {{element.width}}"
                                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
                                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -98,7 +98,7 @@
                 </div>
             }
             <div class="row">
-                <div class="form-group col-xs-12 col-sm-6 col-md-6" [hidden]="isNcNonTraceable">
+                <div class="form-group col-xs-12 col-sm-6 col-md-6" [hidden]="isNcNonTraceable()">
                     <fieldset class="scheduler-border">
                         <tip-grid 
                             #serialAssignGrid
@@ -110,13 +110,13 @@
                     </fieldset>
                 </div>
                 <div class="col-xs-12 col-sm-6 col-md-6">
-                    @if (isFromNcUIConfig() || (standardView && standardView.length > 0)) {
+                    @if (isFromNcUIConfig() || (standardView() && standardView().length > 0)) {
                         <tip-ui-sortable
                             connectWith="#NCDispositionId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="standardView"
+                            [list]="standardView()"
                             [options]="sortableOptionsStandardView">
-                            @for (element of standardView; track element.id) {
+                            @for (element of standardView(); track element.id) {
                                 <div class="tip-ui-sortable-item"
                                     [ngClass]="{
                                         'form-group': element.isVisible,
@@ -129,13 +129,13 @@
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
                     }
-                    @if (isFromNcUIConfig() || (childView && childView.length > 0) && !isNullOrUndefined(ncLineItem.childNc)) {
+                    @if (isFromNcUIConfig() || (childView() && childView().length > 0) && !isNullOrUndefined(ncLineItem.childNc)) {
                         <tip-ui-sortable
                             connectWith="#NCDispositionId .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [(list)]="childView"
+                            [list]="childView()"
                             [options]="sortableOptionsChildView">
-                            @for (element of childView; track element.id) {
+                            @for (element of childView(); track element.id) {
                                 <div class="tip-ui-sortable-item"
                                 [ngClass]="{
                                     'form-group': element.isVisible,
@@ -178,7 +178,7 @@
         </div>
         }
     </div>
-    @if (useDispositionManager) {
+    @if (useDispositionManager()) {
         <div class="white-bk">
             <div class="row">
                 <div class="col-xs-9 h4">
@@ -354,10 +354,10 @@
                 @if (ncRecord?.ncLotControlled == 'T') {
                     <div class="row margin-btn-rows">
                         <div class="col-sm-1">
-                            <button id='ncDispositionButton21' class="btn btn-sm btn-default" (click)="splitClick()" [disabled]="isSplitDisabled">{{ lang().SPLIT }}</button>
+                            <button id='ncDispositionButton21' class="btn btn-sm btn-default" (click)="splitClick()" [disabled]="isSplitDisabled()">{{ lang().SPLIT }}</button>
                         </div>
                         <div class="col-sm-2">
-                            <input id='ncDisposition1' type="text" validate-number class=" input-sm form-control" [disabled]="isSplitDisabled" [(ngModel)]="splitQty">
+                            <input id='ncDisposition1' type="text" validate-number class=" input-sm form-control" [disabled]="isSplitDisabled()" [(ngModel)]="splitQty">
                         </div>
                     </div>
                 }
