@@ -2281,6 +2281,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType === "dataRow") {
                 if (e.dataField === "groupName") {
+                    e.editorOptions.maxLength = 45;
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         this.domain.recordAssetGroupsGridData[idx].groupName = args.value;
