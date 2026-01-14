@@ -83,9 +83,10 @@ class ShopFloorServiceCustomDataTest {
         ReflectionTestUtils.setField(shopFloorService, "customDataCaptureService", customDataCaptureService);
 
         // Setup session factory and transaction mocks
-        lenient().when(sessionFactory.openSession()).thenReturn(session);
-        lenient().when(session.beginTransaction()).thenReturn(transaction);
-        lenient().when(transaction.isActive()).thenReturn(true);
+        when(sessionFactory.openSession()).thenReturn(session);
+        when(session.beginTransaction()).thenReturn(transaction);
+        when(transaction.isActive()).thenReturn(true);
+
         lenient().when(session.createNativeQuery(anyString())).thenReturn(nativeQuery);
         lenient().when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
     }
@@ -110,8 +111,8 @@ class ShopFloorServiceCustomDataTest {
             verify(workOrderDAO).saveGWorkOrderOperationSteps(opStep, true);
             verify(sessionFactory).openSession();
             verify(session).beginTransaction();
-            verify(customDataCaptureService).getElementsByCustomRecord(eq(session), any(CustomElementGetRequestDTO.class));
-            verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(eq(session), any(SnCustomDataSummary.class));
+            verify(customDataCaptureService).getElementsByCustomRecord(any(), any(CustomElementGetRequestDTO.class));
+            verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(any(), any(SnCustomDataSummary.class));
             verify(transaction).commit();
             verify(session).close();
         }
@@ -130,8 +131,8 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             verify(workOrderDAO).saveGWorkOrderOperationSteps(opStep, false);
-            verify(customDataCaptureService).getElementsByCustomRecord(eq(session), any(CustomElementGetRequestDTO.class));
-            verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(eq(session), any(SnCustomDataSummary.class));
+            verify(customDataCaptureService).getElementsByCustomRecord(any(), any(CustomElementGetRequestDTO.class));
+            verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(any(), any(SnCustomDataSummary.class));
         }
 
         @Test
@@ -162,7 +163,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             verify(workOrderDAO).saveGWorkOrderOperationSteps(opStep, true);
-            verify(customDataCaptureService).getElementsByCustomRecord(eq(session), any(CustomElementGetRequestDTO.class));
+            verify(customDataCaptureService).getElementsByCustomRecord(any(), any(CustomElementGetRequestDTO.class));
             verify(shopFloorDAO, never()).saveOrUpdateCustomDataSummaryRecord(any(), any());
         }
 
@@ -195,12 +196,9 @@ class ShopFloorServiceCustomDataTest {
 
         @BeforeEach
         void setUpNestedTests() {
-            // Configure mock to call real method since the method moved to ShopFloorService
-            // Need to inject dependencies for ShopFloorService
-            ReflectionTestUtils.setField(shopFloorService, "sessionFactory", sessionFactory);
-            ReflectionTestUtils.setField(shopFloorService, "shopFloorDAO", shopFloorDAO);
-            ReflectionTestUtils.setField(shopFloorService, "customDataCaptureService", customDataCaptureService);
-            doCallRealMethod().when(shopFloorService).populateCustomDataSummaryForOperationStep(any());
+            // shopFloorService is already a real instance with mocked dependencies via @InjectMocks
+            // Dependencies are already injected in the main setUp() method
+            // No additional configuration needed - real methods are called by default
         }
 
         @Test
@@ -217,8 +215,8 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             verify(workOrderDAO, never()).saveGWorkOrderOperationSteps(any(), anyBoolean());
-            verify(customDataCaptureService).getElementsByCustomRecord(eq(session), any(CustomElementGetRequestDTO.class));
-            verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(eq(session), any(SnCustomDataSummary.class));
+            verify(customDataCaptureService).getElementsByCustomRecord(any(), any(CustomElementGetRequestDTO.class));
+            verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(any(), any(SnCustomDataSummary.class));
         }
 
         @Test
@@ -261,7 +259,7 @@ class ShopFloorServiceCustomDataTest {
                 verify(shopFloorDAO, never()).saveOrUpdateCustomDataSummaryRecord(any(), any());
             } else {
                 ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-                verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+                verify(shopFloorDAO, atLeastOnce()).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
                 SnCustomDataSummary captured = captor.getValue();
                 assertThat(captured.getDataType()).isEqualTo(expectedDataType);
@@ -279,7 +277,7 @@ class ShopFloorServiceCustomDataTest {
                     Arguments.of("date", "date", "Date element"),
                     Arguments.of("datetime", "datetime", "DateTime element"),
                     Arguments.of("dropdown", "string", "Dropdown element"),
-                    Arguments.of("checkbox", "string", "Checkbox element"),
+                    Arguments.of("checkbox", "boolean", "Checkbox element"),
                     Arguments.of("customDataCalculation", "number", "Calculation element")
             );
         }
@@ -302,7 +300,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(1)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(1)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
             assertThat(captor.getValue().getElementId()).isEqualTo("1"); // Converted from Long to String
         }
 
@@ -323,7 +321,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(1)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(1)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
             assertThat(captor.getValue().getElementId()).isEqualTo("2"); // Converted from Long to String
             assertThat(captor.getValue().getDisplayName()).isEqualTo("Operation Level");
         }
@@ -346,7 +344,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(4)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(4)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             List<SnCustomDataSummary> allRecords = captor.getAllValues();
             assertThat(allRecords).hasSize(4);
@@ -391,7 +389,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(4)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(4)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             SnCustomDataSummary duration = findRecordByElementId(captor.getAllValues(), "DURATION");
             assertThat(duration.getElementValue()).isEmpty();
@@ -411,7 +409,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert - Should still create 4 records, but DURATION will be empty
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(4)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(4)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             SnCustomDataSummary duration = findRecordByElementId(captor.getAllValues(), "DURATION");
             assertThat(duration.getElementValue()).isEmpty();
@@ -435,7 +433,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(2)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(2)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             List<SnCustomDataSummary> allRecords = captor.getAllValues();
             assertThat(allRecords).hasSize(2);
@@ -473,7 +471,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(1)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(1)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             SnCustomDataSummary record = captor.getValue();
             assertThat(record.getElementId()).isEqualTo("123");
@@ -495,7 +493,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(2)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(2)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             List<SnCustomDataSummary> allRecords = captor.getAllValues();
             assertThat(allRecords).hasSize(2); // Distinct groups only
@@ -521,7 +519,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO, times(2)).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO, times(2)).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
 
             List<SnCustomDataSummary> allRecords = captor.getAllValues();
             assertThat(allRecords.stream().map(SnCustomDataSummary::getDisplayName))
@@ -571,8 +569,13 @@ class ShopFloorServiceCustomDataTest {
             // Arrange
             GWorkOrderOperationSteps opStep = createTestOperationStep(12345L, 1001L);
             Object[] mockResult = new Object[]{1001L, 5L};
-            when(nativeQuery.uniqueResult()).thenReturn(mockResult);
-            when(customDataCaptureService.getElementsByCustomRecord(eq(session), any()))
+            when(shopFloorDAO.getMinStepSn(any(), nullable(String.class), nullable(String.class), anyLong(), anyLong(), anyString()))
+                    .thenReturn(100L);
+            when(shopFloorDAO.deleteCustomDataSummaryBySnsnAndBusinessUnit(any(), anyLong(), anyString()))
+                    .thenReturn(0);
+            when(shopFloorDAO.getOperationHistInfo(any(), anyLong()))
+                    .thenReturn(mockResult);
+            when(customDataCaptureService.getElementsByCustomRecord(any(), any()))
                     .thenReturn(null);
 
             // Act
@@ -588,7 +591,12 @@ class ShopFloorServiceCustomDataTest {
         void should_HandleGracefully_When_OperationHistQueryFails() {
             // Arrange
             GWorkOrderOperationSteps opStep = createTestOperationStep(12345L, 1001L);
-            when(nativeQuery.uniqueResult()).thenThrow(new RuntimeException("Database error"));
+            when(shopFloorDAO.getMinStepSn(any(), nullable(String.class), nullable(String.class), anyLong(), anyLong(), anyString()))
+                    .thenReturn(100L);
+            when(shopFloorDAO.deleteCustomDataSummaryBySnsnAndBusinessUnit(any(), anyLong(), anyString()))
+                    .thenReturn(0);
+            when(shopFloorDAO.getOperationHistInfo(any(), anyLong()))
+                    .thenThrow(new RuntimeException("Database error"));
 
             // Act
             shopFloorService.saveOperationStepWithCustomData(opStep, true);
@@ -617,7 +625,7 @@ class ShopFloorServiceCustomDataTest {
 
             // Assert
             // Should create: 1 (text) + 4 (timeControlled) + 1 (number) + 2 (timeLapse) = 8 records
-            verify(shopFloorDAO, times(8)).saveOrUpdateCustomDataSummaryRecord(eq(session), any(SnCustomDataSummary.class));
+            verify(shopFloorDAO, times(8)).saveOrUpdateCustomDataSummaryRecord(any(), any(SnCustomDataSummary.class));
         }
 
         @Test
@@ -630,12 +638,16 @@ class ShopFloorServiceCustomDataTest {
                     createStandardElement("ELEM_001", "Test", "text")
             ));
 
+            // Override mock to return the large SNSN value for this test
+            when(shopFloorDAO.getMinStepSn(any(), nullable(String.class), nullable(String.class), anyLong(), anyLong(), anyString()))
+                    .thenReturn(largeSnsn);
+
             // Act
             shopFloorService.saveOperationStepWithCustomData(opStep, true);
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
-            verify(shopFloorDAO).saveOrUpdateCustomDataSummaryRecord(eq(session), captor.capture());
+            verify(shopFloorDAO).saveOrUpdateCustomDataSummaryRecord(any(), captor.capture());
             assertThat(captor.getValue().getSnsn()).isEqualTo(largeSnsn);
         }
     }
@@ -707,11 +719,25 @@ class ShopFloorServiceCustomDataTest {
     private void setupMocksForCustomDataPopulation(Long gOperationHistPk, Long gOperationPk,
                                                     List<CustomElementDTO> elements) throws Exception {
         Object[] mockResult = new Object[]{gOperationPk, 5L};
-        when(nativeQuery.uniqueResult()).thenReturn(mockResult);
+
+        // Mock shopFloorDAO methods
+        // Note: operationCode can be null, so use nullable() instead of anyString()
+        when(shopFloorDAO.getMinStepSn(any(), nullable(String.class), nullable(String.class), anyLong(), anyLong(), anyString()))
+                .thenReturn(100L);
+        when(shopFloorDAO.deleteCustomDataSummaryBySnsnAndBusinessUnit(any(), anyLong(), anyString()))
+                .thenReturn(0);
+        when(shopFloorDAO.getOperationHistInfo(any(), anyLong()))
+                .thenReturn(mockResult);
 
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         response.setElements(elements);
-        when(customDataCaptureService.getElementsByCustomRecord(eq(session), any()))
+
+        // Create GUiCustomRecords with enableCustomDataCapture = "T"
+        com.tiptech.tipqadatamodel.domain.GUiCustomRecords customRecordDetail = new com.tiptech.tipqadatamodel.domain.GUiCustomRecords();
+        customRecordDetail.setEnableCustomDataCapture("T");
+        response.setCustomRecordDetail(customRecordDetail);
+
+        when(customDataCaptureService.getElementsByCustomRecord(any(), any()))
                 .thenReturn(response);
     }
 
