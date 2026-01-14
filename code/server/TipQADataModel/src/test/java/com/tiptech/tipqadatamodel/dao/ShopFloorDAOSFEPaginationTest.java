@@ -588,7 +588,7 @@ class ShopFloorDAOSFEPaginationTest extends BaseDAOTest {
                     qOptions, businessUnitList, "admin", null);
 
             // Assert
-            assertThat(result).isNull();
+            assertThat(result).isNotNull().isEmpty();
             verify(paginationUtilDAO).executePaginationQuery(any(PaginationQueryParams.class));
         }
     }
@@ -791,8 +791,8 @@ class ShopFloorDAOSFEPaginationTest extends BaseDAOTest {
         row[87] = BigDecimal.ZERO;                   // partStdCost (BigDecimal)
         row[88] = BigDecimal.ZERO;                   // actualCost (BigDecimal)
         row[89] = BigDecimal.ZERO;                   // totalIncurredCost (BigDecimal)
-        row[117] = BigDecimal.valueOf(0);            // attachmentGrp
-        row[138] = BigDecimal.valueOf(1);            // routeNumber
+        row[118] = BigDecimal.valueOf(0);            // attachmentGrp
+        row[139] = BigDecimal.valueOf(1);            // routeNumber
 
         // totalCount at last position
         row[148] = Long.valueOf(1);                  // totalCount
