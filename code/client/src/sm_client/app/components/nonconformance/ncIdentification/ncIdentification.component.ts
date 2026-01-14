@@ -4891,6 +4891,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 selectedPartCriticality.name = this.ncData?.allPartCriticalities?.find(x =>
                     x.partCriticalityCode == this.ncRecord.ncPartCriticality)?.partCriticalityDesc;
             }
+            // Trigger OnPush change detection after populating dropdown data
+            this.refreshDataSource.update(v => v + 1);
         });
 
         if (!super.objectIsEmpty(this.ncData)) {
@@ -4908,10 +4910,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.prepareBasicDropdownList(data.fracasIdentifierStringList, 'fracasIdentifierList', 'fracasIdentifier');
+                    // Trigger OnPush change detection after populating dropdown data
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
         }
         this.updateSiteCode(lookUpArrayIsReady);
+        // Trigger OnPush change detection after populating synchronous dropdown data
+        this.refreshDataSource.update(v => v + 1);
     }
 
     prepareBasicDropdownList(propertyList: string[], dropdownListName: string, propertyName: string): void {
