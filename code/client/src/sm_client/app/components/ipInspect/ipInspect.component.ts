@@ -1938,10 +1938,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 if (visibleIndex >= 0) {
                     this.domain.currentIpGridResults.splice(visibleIndex, 1);
                 }
-                this.domain.dispatchEvent("RECORD_REFRESHED");
                 if (this.domain.currentIpGridResults.length) {
                     this.domain.currentIpRecordIndex--;
                     this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
                 } else {
                     this.domain.currentIpRecordIndex = 0;
                     this.domain.ipSelectRow = null;
