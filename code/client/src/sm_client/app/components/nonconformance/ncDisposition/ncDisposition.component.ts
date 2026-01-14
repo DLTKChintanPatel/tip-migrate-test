@@ -2109,7 +2109,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     }
                                
                             } else {
-                                if (!this.domain.saveDispositionCalled) {
+                                if (!this.domain.saveDispositionCalled()) {
                                     return this.saveDispositionData(autoDisplayPopup).then(() => {
                                         if (shouldCheckAutoDisplay) {
                                             this.checkAutoDisplayPopup();
@@ -2564,11 +2564,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.domain.setSelectedListRow(null);
             let ncResults = this.domain.getNcList();
             let currentGridResults = this.domain.getCurrentGridResults();
-            let isNcCreateInit = this.domain.isNcCreateInit;
+            let isNcCreateInit = this.domain.isNcCreateInit();
             this.domain.clear();
             this.domain.setNcList(ncResults);
             this.domain.setCurrentGridResults(currentGridResults);
-            this.domain.isNcCreateInit = isNcCreateInit;
+            this.domain.isNcCreateInit.set(isNcCreateInit);
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc()) {
@@ -4561,7 +4561,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let originalActionTakenMemo = this.usePreviousDispositionRecord() ? this.previousOriginalActionTakenMemo : this.originalActionTakenMemo;
             let actionNeededAttachmentGrp = this.usePreviousDispositionRecord() ? this.previousActionNeededAttachmentGrp : this.actionNeededAttachSettings.attachmentGrp;
             let actionTakenAttachmentGrp = this.usePreviousDispositionRecord() ? this.previousActionTakenAttachmentGrp : this.actionTakenAttachSettings.attachmentGrp;
-            let dispositionChanged = this.domain.dispositionManagerDispositionChanged;
+            let dispositionChanged = this.domain.dispositionManagerDispositionChanged();
             let dispositionSaveRequest: DispositionManagerRequestDTO = {};
             dispositionSaveRequest.loginId = this.userData.loginId;
             dispositionSaveRequest.ncsn = data.ncsn;
@@ -5058,7 +5058,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate) {
+                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             // Return Promise to wait for user confirmation
@@ -6566,7 +6566,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         return !(this.ncType?.typeDisPopup ||
             (!this.ncType?.typeDisPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'C'))
             || this.isFromNcUIConfig()
-            || !this.domain.relatedNcTypeAllowsEdit
+            || !this.domain.relatedNcTypeAllowsEdit()
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter;
     }
