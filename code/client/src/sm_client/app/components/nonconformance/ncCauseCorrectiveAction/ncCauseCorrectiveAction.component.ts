@@ -75,6 +75,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     canEditThisStatus = signal<boolean>(false);
     continueWithoutSaving = signal<boolean>(false);
     reassignFindFormRef = viewChild(ReassigneeFindFormComponent);
+    thisContext = this;  // Required for child components that need parent scope reference
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
 	causeAttachSettings: TipAttachmentSettings;

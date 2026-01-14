@@ -1195,6 +1195,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (row[0] && row[0].canumber && this.ncLineItem) {
             this.ncLineItem.canumber = row[0].canumber;
             this.caChanged.add(this.currentLetterScope.currentNumber);
+            // Trigger OnPush change detection for tip-qa-ui-signal components
+            this.refreshDataSource.update(v => v + 1);
             this.dataModified();
             this.disableCaGenerate();
         }
@@ -3805,7 +3807,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate) {
+                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
                             // Return Promise to wait for user confirmation
@@ -3870,6 +3872,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
         }
+        // Trigger OnPush change detection for tip-qa-ui-signal components
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
@@ -5198,7 +5202,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     toggleFilterByDisp(): void {
         let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
-        if (this.ncTraceableHistoryFilterDisp) {
+        if (this.ncTraceableHistoryFilterDisp()) {
             dataGrid.columnOption("wdDisposition", {
                 "sortOrder": "desc"
             });
@@ -5633,7 +5637,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateNcLineItem();
                     this.updateWithNcRecord(this.ncData.ncRecord);
-                    if (this.forceProcessChildNc) {
+                    if (this.forceProcessChildNc()) {
                         this.processChildNc();
                     } else {
                         this.moveToTaskPlan();
@@ -5691,7 +5695,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     cancelTasksUsingTemplate(): void {
         this.taskTemplateModalOpened.set(false);
-        if (this.forceProcessChildNc) {
+        if (this.forceProcessChildNc()) {
             this.processChildNc();
         }
     }
@@ -5751,6 +5755,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         this.ncLineItem.responsibleUser = rows[0].loginId;
+        // Trigger OnPush change detection for tip-qa-ui-signal components
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 

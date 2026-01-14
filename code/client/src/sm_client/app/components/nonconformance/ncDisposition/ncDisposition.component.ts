@@ -3240,7 +3240,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.tipSharedService.messageDialogBoxService.show("LETTER_DELETE_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (!this.canDelete) {
+        if (!this.canDelete()) {
             this.warningMessage = this.lang().CAN_NOT_DELETE_NC_LETTER;
             this.displayErrorMessage();
         } else {
@@ -4929,9 +4929,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     appendStandardDispo(): void {
         let currentText = lodash.cloneDeep(this.ncLineItem.dispDescription || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
-        if (currentText && this.standardDispoModalValue) {
+        if (currentText && this.standardDispoModalValue()) {
             showModal("#appendReplaceModal");
-        } else if (!this.standardDispoModalValue) {
+        } else if (!this.standardDispoModalValue()) {
             this.actuallyAppendStandardDispo('C');
         } else {
             this.actuallyAppendStandardDispo('R');
@@ -5129,6 +5129,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     partNumberFindFormGridClickOK(selectedRow : PartNumberFindFormEvent) {
         this.ncLineItem.dispPn = selectedRow[0].partNumber;
+        // Trigger OnPush change detection for tip-qa-ui-signal components
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
@@ -6052,7 +6054,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     toggleFilterPartNum(): void {
         let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
-        if (this.ncTraceableHistoryFilterPart) {
+        if (this.ncTraceableHistoryFilterPart()) {
             dataGrid.columnOption("ncPn", {
                 "sortOrder": "desc"
             });
@@ -6063,7 +6065,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     toggleFilterByDisp(): void {
         let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
-        if (this.ncTraceableHistoryFilterDisp) {
+        if (this.ncTraceableHistoryFilterDisp()) {
             dataGrid.columnOption("wdDisposition", {
                 "sortOrder": "desc"
             });
@@ -6308,7 +6310,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     canEditPopup(): boolean {
-        return !this.isStatusViewOnly
+        return !this.isStatusViewOnly()
             && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
     }
 
@@ -6379,7 +6381,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             updatedNcLine.isLetterUpdating = "T";
             updatedNcLine.popupComplete = 'T';
             this.saveData();
-        } else if(this.processChildNcPending) {            
+        } else if(this.processChildNcPending()) {
             this.forceProcessingPendingChildNc();
         }
     }
