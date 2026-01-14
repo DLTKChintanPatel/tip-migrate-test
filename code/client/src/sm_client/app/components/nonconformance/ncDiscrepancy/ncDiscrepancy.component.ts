@@ -1418,6 +1418,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id']);
 
+            // Trigger OnPush change detection after populating dropdown data
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -3178,7 +3180,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                 }
                 this.enableDisableFields();
-                this.refreshDataSource.update(v => v + 1); // Trigger OnPush change detection
                 this.disableCaGenerate();
 
                 //Auto add letter if not letter exist and user has permission to create a letter

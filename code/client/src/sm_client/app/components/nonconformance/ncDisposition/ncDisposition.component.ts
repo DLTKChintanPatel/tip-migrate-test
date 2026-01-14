@@ -1460,6 +1460,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
 
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
+
+            // Trigger OnPush change detection after populating dropdown data
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
