@@ -515,8 +515,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[elementIdList[i]] = '';
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[elementIdList[i]] = this.lookUpUIElementById.get(key).defaultSelectedOption || '';
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
