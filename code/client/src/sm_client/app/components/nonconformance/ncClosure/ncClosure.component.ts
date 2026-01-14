@@ -1868,7 +1868,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -1883,13 +1883,15 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            // Return Promise to wait for user confirmation
+                            return this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
+                                        return true; // Allow navigation after cleanup
                                     }
+                                    return false; // Block navigation if user cancels
                                 });
-                            return false;
                         }
                     }
                     super.cleanup();

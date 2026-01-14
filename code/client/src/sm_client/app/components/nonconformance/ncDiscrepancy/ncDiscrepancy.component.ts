@@ -2236,7 +2236,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                             setTimeout(() => {
                                                 this.dataLoading.set(false);
                                             }, 250);
-                                            if (!this.processClick) {
+                                            if (!this.processClick()) {
                                                 this.checkFromState();
                                             }
                                             let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
@@ -2944,7 +2944,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             });
                     }
                 } else {
-                    if (!this.creatingNC) {
+                    if (!this.creatingNC()) {
                         if (this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' && !this.ncData.nclines[lineIndex].ncDesc) {
                             this.ncData.nclines[lineIndex].ncDesc = this.ncRecord.ncSummary;
                             this.ncData.nclines[lineIndex].isTextRevised = 'T';
@@ -3793,7 +3793,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -3808,13 +3808,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            // Return Promise to wait for user confirmation
+                            return this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
+                                        return true; // Allow navigation after cleanup
                                     }
+                                    return false; // Block navigation if user cancels
                                 });
-                            return false;
                         }
                     }
                     super.cleanup();
@@ -3863,7 +3865,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
-        if (this.isFromPopup75) {
+        if (this.isFromPopup75()) {
             this.fillPartNumberInPopup75(selectedRow[0]);
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
@@ -4073,7 +4075,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.isPopup75ModalReadOnly) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.isPopup75ModalReadOnly()) {
                 this.disableDeleteButton.set(true);
                 e.component.columnOption("partNumber", "allowEditing", false);
                 e.component.columnOption("serialNumber", "allowEditing", false);
@@ -5185,7 +5187,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     toggleFilterPartNum(): void {
         let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
-        if (this.ncTraceableHistoryFilterPart) {
+        if (this.ncTraceableHistoryFilterPart()) {
             dataGrid.columnOption("ncPn", {
                 "sortOrder": "desc"
             });

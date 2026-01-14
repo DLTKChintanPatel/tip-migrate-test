@@ -1725,7 +1725,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                     if (foundSerial) {
                         self.isTraceBySerial.set(true);
-                        if (self.isTraceByLotDateHeatDisabled) {
+                        if (self.isTraceByLotDateHeatDisabled()) {
                             self.isTraceByLotDateHeat.set(true);
                         } else {
                             self.isTraceByLotDateHeat.set(false);
@@ -1737,11 +1737,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         self.isTraceBySerial.set(false);
                         self.isTraceByLotDateHeat.set(false);
                         this.isTraceByNone.set(!this.isTraceByMandatory());
-                        if (self.isTraceByLotDateHeatDisabled) {
+                        if (self.isTraceByLotDateHeatDisabled()) {
                             self.isTraceByLotDateHeat.set(true);
                             self.isTraceByNone.set(false);
                         }
-                        if (self.isTraceBySerialDisabled) {
+                        if (self.isTraceBySerialDisabled()) {
                             self.isTraceBySerial.set(true);
                             self.isTraceByNone.set(false);
                         }
@@ -5646,7 +5646,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -5661,10 +5661,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (!this.isFromNcUIConfig() && (this.domain.isNcUpdating() || (this.domain.isNcCreating() && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             if (transitionInfo.goingToState != transitionInfo.leavingState) {
-                                this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                // Return Promise to wait for user confirmation
+                                return this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.changeState();
+                                        return true; // Allow navigation after cleanup
                                     }
+                                    return false; // Block navigation if user cancels
                                 });
                             }
                             return false;

@@ -962,7 +962,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.ncTaskPlanGridData()[i].dateActionDue = this.ncTaskPlanGridData()[i].dateActionDue ? dateToFrmtDate(new Date(this.ncTaskPlanGridData()[i].dateActionDue)) : null;
         }
 
-		if (!isNullOrEmptyString(dateActionDueRequiredButEmptyForTasks) && this.validFail) {
+		if (!isNullOrEmptyString(dateActionDueRequiredButEmptyForTasks) && this.validFail()) {
 			this.warningMessage = this.getVariMessage('TASKS_REQ_DATE_ACTION_DUE') + dateActionDueRequiredButEmptyForTasks;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
@@ -1022,7 +1022,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         if (!isFromDateExtension) {
             this.validateTaskPlans(continueWithoutResultComment, continueWithoutAssignTo, skipDateActionDueValidation);
         }
-        if (this.validFail) {
+        if (this.validFail()) {
             return Promise.resolve();
         } else if (this.ncType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
             return Promise.resolve();
@@ -1459,7 +1459,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 let ncTaskCodeRowData = e.component.getSelectedRowsData()[0];
-                this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+                if (ncTaskCodeRowData) {
+                    this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+                }
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -1599,15 +1601,16 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         });
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         if (this.ncRecord) {
             this.sendNcTaskPlanAssigneeEmail();
-        
+
             switch (eventType) {
                 case "stateChange": {
                     if (this.isRowUpdated()) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return false;
+                        // Return Promise to wait for user acknowledgement
+                        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => false); // Block navigation after user acknowledges
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -1814,7 +1817,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     canEditAssignTo(data: NcTaskPlanExtended) {
-        return data && data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit && !this.isTaskInspectionComplete(data);
+        return data && data.isEditable == true && this.ncPwAdmin.allowEditAssignedTo == 'T' && this.gridCanEdit() && !this.isTaskInspectionComplete(data);
     }
 
     assignToChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
