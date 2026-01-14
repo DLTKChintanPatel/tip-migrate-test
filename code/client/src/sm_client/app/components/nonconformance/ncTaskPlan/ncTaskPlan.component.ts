@@ -1786,6 +1786,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             } else if (selectedRow[0].loginId) {
                 this.gridKey.assignTo = selectedRow[0].loginId;
             }
+            // Trigger OnPush change detection for tip-qa-ui-signal components
+            this.refreshDataSource.update(v => v + 1);
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }

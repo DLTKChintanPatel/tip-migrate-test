@@ -1507,6 +1507,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.ncTypeSetupDomain.saveDataDisable = false;
                 }
             }
+            // Trigger OnPush change detection for tip-qa-ui-signal components
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 

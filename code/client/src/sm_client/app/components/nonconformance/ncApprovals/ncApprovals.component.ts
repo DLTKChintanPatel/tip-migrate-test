@@ -93,7 +93,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	readonly loginIdContainer: string = 'loginIdContainer';  // Public for template
 	nextOrder = signal<number>(0);
 	ApprPassword = signal<string>('');  // Public for template access
-	// ✨ thisContext removed - not needed with signals
+	thisContext = this;  // ✨ Required for child components that need parent scope reference
     splittedWarningMsgs = signal<string[]>([]);
 	private isProcessing = signal<boolean>(false);
 
@@ -1423,7 +1423,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
     showNextSplittedWarningMessage(): void {
-        if (this.splittedWarningMsgs?.length) {
+        if (this.splittedWarningMsgs()?.length) {
             this.warningMessage = this.splittedWarningMsgs()[0];
             this.showSplittedWarningYesNo();
         } else {
