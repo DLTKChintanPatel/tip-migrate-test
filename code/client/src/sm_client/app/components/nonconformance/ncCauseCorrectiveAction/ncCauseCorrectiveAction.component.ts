@@ -593,6 +593,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
 
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
+
+        // Trigger OnPush change detection after populating dropdown data
+        this.refreshDataSource.update(v => v + 1);
     }
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
