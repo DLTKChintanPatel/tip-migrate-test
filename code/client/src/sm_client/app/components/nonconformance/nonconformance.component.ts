@@ -404,7 +404,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
         this.incompleteOpCodeGridId = "incompleteOpModal";
 
-        if (this.domain.isShopFloorNc && this.domain.externalDomain
+        if (this.domain.isShopFloorNc() && this.domain.externalDomain
             && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
             && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
@@ -676,7 +676,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        if (this.domain.ncProcessTypeList == null || this.domain.ncProcessTypeList.length < 1) {
+        if (this.domain.ncProcessTypeList() == null || this.domain.ncProcessTypeList().length < 1) {
             this.nonconformanceService.getNcProcessReportTypeList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
@@ -687,7 +687,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         tempNcProcessTypeList = data.processReportList.sort((a, b) => a.ncRptTypeOrder - b.ncRptTypeOrder);
                     }
                     this.domain.ncProcessTypeList.set(tempNcProcessTypeList);
-                    if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
+                    if (this.domain.ncTypeToNcProcessReportList() == null || this.domain.ncTypeToNcProcessReportList().length < 1) {
                         this.nonconformanceService.getNcTypeToNcProcessReportType(params).subscribe(data => {
                             if (data.message) {
                                 let warningMessage = data.message;
@@ -797,7 +797,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (!row || this.domain.isNCOnHold()) {
             return false;
         }
-        if (this.domain.ncData && this.domain.lockedByOther()) {
+        if (this.domain.ncData() && this.domain.lockedByOther()) {
             return false;
         }
 
@@ -855,7 +855,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     isStatusActivatedForReverse(targetStatus: string): boolean {
-        if (!this.domain.ncType) {
+        if (!this.domain.ncType()) {
             return true; // If no NC type, allow reverse (fallback behavior)
         }
 
@@ -927,7 +927,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             allowNcCreation = true;
         }
         return (this.domain.userHasEditAccess() && this.domain.getPwAdmin().allowDocumentCreation == 'T' && !this.isEditingRecord()
-                    && this.domain.externalCreateFlag && allowNcCreation);
+                    && this.domain.externalCreateFlag() && allowNcCreation);
     }
 
     saveOrCancelData(): boolean {
@@ -966,7 +966,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.clearSelectedLetterAndLine();
 
             if(isNewRecord) {
-                if(this.domain.childNcNotSaved) {
+                if(this.domain.childNcNotSaved()) {
                     this.processNcToNxtState();
                 } else {
                     // Check if NC was created from another module (like IP Inspection) and navigate back appropriately
@@ -1101,7 +1101,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.isWorkflowManaged = !listNullOrEmpty(ncData.serialMaster) &&
                     (!isNullOrEmpty(ncData.holdOperationCode) || !isNullOrEmpty(ncData.reworkOperationCode));
 
-        if (this.domain.isShopFloorNc && !confirmWorkflowUpdate && this.isWorkflowManaged && this.documentReversalNcStatus == 'NEW') {
+        if (this.domain.isShopFloorNc() && !confirmWorkflowUpdate && this.isWorkflowManaged && this.documentReversalNcStatus == 'NEW') {
             let message = this.getVariMessage("NC_WORKFLOW_WILL_BE_CLEARED");
             message = message.replace('%1%', ncData.ncnumber);
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -1170,7 +1170,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 "isCreateApprovalGroup": approvalGroup || newWhoResp ? true : false,
             };
 
-            if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
+            if (this.isWorkflowManaged && this.domain.isShopFloorNc() && documentReversalNcStatus == 'NEW') {
                 params = {
                     ...params,
                     "clearNcWorkflow": true,
@@ -1222,7 +1222,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 const currentRoute = this.tipSharedService.stateInfoService.getCurrentState();
                                 this.navigate([currentRoute], {});
                                 this.domain.setProcessEnabled(true);
-                                if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
+                                if (this.isWorkflowManaged && this.domain.isShopFloorNc() && documentReversalNcStatus == 'NEW') {
                                     this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
                                 }
                             }
@@ -2044,12 +2044,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
             // Dispatch UPDATE_OP_STATUS event to refresh operation grid in SFE
             // This ensures the ncFlagCount values are updated after NC operations
-            if (this.domain.isShopFloorNc && this.domain.externalDomain.dispatchEvent) {
+            if (this.domain.isShopFloorNc() && this.domain.externalDomain.dispatchEvent) {
                 this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
             }
         }
         let ncRec = this.domain.getNcData();
-        if (this.domain.fromPartSerialModal) {
+        if (this.domain.fromPartSerialModal()) {
             let stateToGo = '/app/nonconformance/ncidentification';
             if (this.domain.isShopFloorNc()) {
                 stateToGo = '/app/shopfloorexecution/sfenonconformance/sfencidentification';
@@ -2089,7 +2089,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let stateToGo = this.domain.stateToReturn;
 
             // Trigger grid refresh when returning to SFE from NC completion
-            if (this.domain.isShopFloorNc && this.domain.externalDomain && this.domain.externalDomain.dispatchEvent) {
+            if (this.domain.isShopFloorNc() && this.domain.externalDomain && this.domain.externalDomain.dispatchEvent) {
                 this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
             }
 
@@ -3180,7 +3180,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     isShopFloorNcViewOnly(): boolean {
-        return this.domain.isShopFloorNc && lodash.get(this, 'userData.menuAccessMap.SFEfrmSfeProcess822.accessType', 'V') !== 'E';
+        return this.domain.isShopFloorNc() && lodash.get(this, 'userData.menuAccessMap.SFEfrmSfeProcess822.accessType', 'V') !== 'E';
     }
 
     openPartNumberFindFromUpdateTC() {
@@ -3389,7 +3389,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.manufactuerList = data.gManufacturerList;
+                    this.domain.manufactuerList.set(data.gManufacturerList);
                 }
             });
     }
@@ -3435,7 +3435,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             if (downloadReport) {
-                                this.domain.ncListForDownload = response.ncList;
+                                this.domain.ncListForDownload.set(response.ncList);
                             }
                             return Promise.resolve({
                                 "data": this.domain.getNcList(),

@@ -441,7 +441,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     canShowPopupDetails = computed(() => {
         return this.ncType?.typeIdnPopup &&
                !this.isFromNcUIConfig() &&
-               this.domain.relatedNcTypeAllowsEdit &&
+               this.domain.relatedNcTypeAllowsEdit() &&
                this.ncRecord &&
                this.ncRecord.ncsn > 0;
     });
@@ -688,7 +688,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.paUpdatedComments = null;
         this.defaultUiFields();
 
-        if (this.domain.isNcCreateInit || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
+        if (this.domain.isNcCreateInit() || (this.domain.getNcType().typeCode && !this.domain.getNcData())) {
             this.isTraceByNone.set(!this.isTraceByMandatory());
             this.domain.isNcCreating.set(true);
             this.isTraceByLotDateHeat.set(false);
@@ -1172,13 +1172,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         }
                         ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
                         if (this.domain.isNcCreating() || this.domain.isNcUpdating()) {
-                            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.getNcData().ncStatus != "NEW") {
+                            if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData() && this.domain.getNcData().ncStatus != "NEW") {
                                 ncRecordParams.isLotControlled = true;
                             } else {
                                 ncRecordParams.isLotControlled = false;
                             }
 
-                            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.getNcData().ncStatus != "NEW") {
+                            if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData() && this.domain.getNcData().ncStatus != "NEW") {
                                 ncRecordParams.isSerialized = true;
                             } else {
                                 ncRecordParams.isSerialized = false;
@@ -1678,7 +1678,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.partInfo) {
             this.setTraceabilityDisabled(this.partInfo);
         }
-        if (!this.domain.isNcCreateInit) {
+        if (!this.domain.isNcCreateInit()) {
             if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T" && this.domain.getNcData().ncRecord.ncSerials == "T") {
                 this.isTraceBySerial.set(true);
                 this.isTraceByLotDateHeat.set(true);
@@ -1953,7 +1953,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     clickOkOnTraceModal(): void {
         hideModal('#tracebility');
         this.workOrderLotInteg = false;
-        if (this.domain.isNcCreateInit) {
+        if (this.domain.isNcCreateInit()) {
             if ((this.domain.isShopFloorNc() || !this.stateParams.isCreateFromOtherMod)
                 && this.partInfo && this.partInfo.traceByLotCode === 'T'
                 && !isNullOrEmpty(this.ncRecord.workOrder)
@@ -4806,7 +4806,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     serialTracebilityBtn(): void {
-        if (this.domain && this.domain.ncData && this.domain.getNcData().ncStatus == "NEW") {
+        if (this.domain && this.domain.ncData() && this.domain.getNcData().ncStatus == "NEW") {
             if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncLotControlled == "T" && this.domain.getNcData().ncRecord.ncSerials == "T" ) {
                 this.disTraceability.set(false);
                 this.disSerial.set(false);
@@ -8678,7 +8678,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     isPopupDetailsDisabled(): boolean {
         return !this.ncType?.typeIdnPopup
             || this.isFromNcUIConfig()
-            || !this.domain.relatedNcTypeAllowsEdit
+            || !this.domain.relatedNcTypeAllowsEdit()
             || !this.ncRecord || !this.ncRecord.ncsn;
     }
 

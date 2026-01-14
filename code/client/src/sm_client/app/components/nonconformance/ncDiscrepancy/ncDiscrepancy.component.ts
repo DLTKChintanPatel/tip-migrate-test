@@ -554,7 +554,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.domain.currentSelectedLetter = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter;
         this.domain.currentSelectedLine = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber;
-        if (this.domain.childNcNotSaved) {
+        if (this.domain.childNcNotSaved()) {
             let message = this.lang()["FAILURE_CHAIN_REQUIRED"];
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.domain.isNcUpdating.set(true);
@@ -3178,6 +3178,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                 }
                 this.enableDisableFields();
+                this.refreshDataSource.update(v => v + 1); // Trigger OnPush change detection
                 this.disableCaGenerate();
 
                 //Auto add letter if not letter exist and user has permission to create a letter
