@@ -919,7 +919,7 @@ export  class IpInspectInspectService {
                 "allowEditing": true,
                 "lookup": {
                     "dataSource": (options) => {
-                        let causeCodeList = lodash.cloneDeep(self.inspectionData.causeCodeList);
+                        let causeCodeList = lodash.cloneDeep(self.inspectionData().causeCodeList);
                         causeCodeList.push({ "causeCode": '' });
                         let dataSourceConfiguration = {
                             "store": causeCodeList

@@ -131,9 +131,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             }
             if ( this.domain.externalDomain.selectedWorkOrderData ) {
                 this.domain.woInfo.set(this.domain.externalDomain.selectedWorkOrderData);
-            } else if ( this.domain.externalDomain.current?.gridResults ) {
-                this.domain.woInfo.set(this.domain.externalDomain.current.gridResults[this.domain.externalDomain.current.recordIndex]);
-                this.domain.woInfo = this.domain.externalDomain.selectedWorkOrderData;
             }
         } else {
             this.autoLoad = !(this.domain.ipInspectListGridData.length > 0 || this.passedQuery );
