@@ -857,7 +857,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         // Validation: Check if Task Plan is completed when processing from WP status
         let fmeRecord = this.domain.getFmeRecord();
         if (fmeRecord.fmeStatus === 'WP' && fmeRecord.taskPlanComplete !== 'T') {
-            this.showMessageBox(this.vari[0].CANNOT_PROCESS_RECORD, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox(this.lang().CANNOT_PROCESS_RECORD, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
