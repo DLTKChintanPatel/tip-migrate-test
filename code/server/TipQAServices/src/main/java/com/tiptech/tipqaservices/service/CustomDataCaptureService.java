@@ -309,6 +309,9 @@ public class CustomDataCaptureService {
     @Autowired
     private ToolDAO toolDAO;
 
+    @Autowired
+    private ShopFloorService shopFloorService;
+
     public class AttributeClass {
 
         private int duration;
@@ -1371,9 +1374,17 @@ public class CustomDataCaptureService {
                 && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty();
         List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
 
-        success = initiateCustomDataSave(needToSaveCustomElementData, customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(),
-                req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName(),
-                batchRecord != null ? batchRecord.getBatchNumber(): null);
+        // Use batchNumber from request if provided, otherwise use batchNumber from batchRecord
+        String batchNumberToUse = req.getBatchNumber() != null
+                ? req.getBatchNumber()
+                : batchRecord != null
+                ? batchRecord.getBatchNumber()
+                : null;
+
+        success = initiateCustomDataSave(needToSaveCustomElementData, customElementData, req.getLoginId(), req.getModuleSn(),
+                req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(),
+                req.getPartNumber(), req.getModuleType(), req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(),
+                req.getScreenName(), batchNumberToUse);
 
         response.setSuccess(success);
         return response;
@@ -1865,7 +1876,10 @@ public class CustomDataCaptureService {
 
     }
 
-    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
+    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn,
+                                         String workOrder, String workCenter, String operationCode, long stepOrder,
+                                         String operationStatus, String partNumber, String moduleType, String businessUnit,
+                                         long operationPk, long operationRev, String screenName, String batchNumber) throws Exception {
         boolean success = true;
         //Check for locked revisions of element
         List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
@@ -1962,6 +1976,7 @@ public class CustomDataCaptureService {
             success = customElementDao.saveOrUpdateCustomData(snCustomData);
 
             GUiElements gUiElement = customElementDao.getUiElementByElementId(elementData.getElementId());
+
             if(gUiElement != null && gUiElement.getElementType().equals("timeControlled") &&
                     !formatConditions.isEmpty() ) {
 
@@ -2106,6 +2121,12 @@ public class CustomDataCaptureService {
                 updateGTAssetUsageRecordIfAssetChanged(oldSnAssetCustomDataPkNewAssetCustomDataList);
             }
         }
+
+        // Save all custom data summaries at the end in a single operation
+        if ("shopData".equals(screenName)) {
+            shopFloorService.saveCustomDataSummaries(elementDataList, businessUnit, moduleSn, batchNumber, workOrder, operationPk, operationRev);
+        }
+
         return success;
     }
 

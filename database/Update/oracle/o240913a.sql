@@ -93,7 +93,8 @@ BEGIN
 					ELSE ''
 				END || 
 				CASE
-					WHEN sourceTable = 'ACTION_ITEM' THEN '
+					WHEN sourceTable = 'ACTION_ITEM' THEN
+					'
 					LEFT JOIN G_WORK_ORDER_OPERATION_STEPS src3
 					ON src.WORK_ORDER = src3.WORK_ORDER
 						AND src.STEP_ORDER = src3.STEP_ORDER

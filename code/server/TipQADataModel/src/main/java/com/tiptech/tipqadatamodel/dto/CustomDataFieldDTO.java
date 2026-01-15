@@ -5,13 +5,14 @@
  * and open the template in the editor.
  */
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 
 public class CustomDataFieldDTO {
-    
+
     private String elementId;
     private String displayName;
+    private String dataType;
 
     public CustomDataFieldDTO() {
     }
@@ -19,6 +20,12 @@ public class CustomDataFieldDTO {
     public CustomDataFieldDTO(String elementId, String displayName) {
         this.elementId = elementId;
         this.displayName = displayName;
+    }
+
+    public CustomDataFieldDTO(String elementId, String displayName, String dataType) {
+        this.elementId = elementId;
+        this.displayName = displayName;
+        this.dataType = dataType;
     }
 
     public String getElementId() {
@@ -35,6 +42,14 @@ public class CustomDataFieldDTO {
 
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
+    }
+
+    public String getDataType() {
+        return dataType;
+    }
+
+    public void setDataType(String dataType) {
+        this.dataType = dataType;
     }
 
 }

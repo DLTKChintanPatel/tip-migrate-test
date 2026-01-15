@@ -190,23 +190,54 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
 
     defectCodeFindFormGridClickOK(selectedRowData) {
         if (selectedRowData && selectedRowData.length > 0) {
+            let duplicateFound = false;
+            let rowsToAdd = [];
+
             for (let i = 0;i < selectedRowData.length;i++) {
-                let row = {
-                    "ncTypDefCdRelPk":  0,
-                    "ncType":           this.domain.ncType.typeCode,
-                    "defectCode":       selectedRowData[i].defectCode,
-                    "origBusinessUnit": selectedRowData[i].businessUnit,
-                    "businessUnit":     this.domain.ncType.businessUnit,
-                    "isNew":            "T",
-                    "isEdited":         "F",
-                    "isDelete":         "F"
-                };
-                this.gridData.push(row);
+                let defectCode = selectedRowData[i].defectCode;
+                let isDuplicate = false;
+
+                // Check if this defect code already exists in the grid
+                for (let j = 0; j < this.gridData.length; j++) {
+                    if (this.gridData[j].defectCode == defectCode && this.gridData[j].isDelete != "T") {
+                        isDuplicate = true;
+                        duplicateFound = true;
+                        break;
+                    }
+                }
+
+                // Only add if not a duplicate
+                if (!isDuplicate) {
+                    let row = {
+                        "ncTypDefCdRelPk":  0,
+                        "ncType":           this.domain.ncType.typeCode,
+                        "defectCode":       defectCode,
+                        "origBusinessUnit": selectedRowData[i].businessUnit,
+                        "businessUnit":     this.domain.ncType.businessUnit,
+                        "isNew":            "T",
+                        "isEdited":         "F",
+                        "isDelete":         "F"
+                    };
+                    rowsToAdd.push(row);
+                }
             }
-            this.selectedRelationIndex = this.gridData.length - 1;
-            this.dataGrid.getGridInstance().selectRowsByIndexes([this.selectedRelationIndex]);
-            this.domain.relationDataEdited = true;
-            this.saveRelationChanges();
+
+            // Show duplicate warning if any duplicates were found
+            if (duplicateFound) {
+                let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+
+            // Add non-duplicate rows to grid
+            if (rowsToAdd.length > 0) {
+                for (let i = 0; i < rowsToAdd.length; i++) {
+                    this.gridData.push(rowsToAdd[i]);
+                }
+                this.selectedRelationIndex = this.gridData.length - 1;
+                this.dataGrid.getGridInstance().selectRowsByIndexes([this.selectedRelationIndex]);
+                this.domain.relationDataEdited = true;
+                this.saveRelationChanges();
+            }
         }
     }
 
@@ -277,7 +308,7 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
         }
         if (!error) {
             for (let i = 0;i < this.gridData.length && !error;i++) {
-                for (let j = 0; i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
+                for (let j = 0; i != j && j < this.gridData.length && !error;j++) {
                     if ( this.gridData[j].defectCode == this.gridData[i].defectCode) {
                         let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

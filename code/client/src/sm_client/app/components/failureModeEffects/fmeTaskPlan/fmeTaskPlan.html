@@ -1,25 +1,53 @@
 <!-- --ignore-html-conversion -->
-<div role="tabpanel" class="tab-pane active" id="tab_fme_task_plan" style="margin-bottom: 100px">
+<div role="tabpanel" class="tab-pane active" id="tab_fme_task_plan">
     <div id="FMETaskPlan" class="white-bk">
+        <!-- Grid Action Buttons -->
+        <div class="tipitem" style="margin-bottom: 10px;">
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly || completeAllCheckbox"
+                (click)="insertTask()">{{lang().ADD_NEW_ROW}}</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly || completeAllCheckbox"
+                (click)="insertRowAbove()" style="margin-left: 5px;">{{lang().INSERT_ABOVE}}</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly || completeAllCheckbox"
+                (click)="insertRowBelow()" style="margin-left: 5px;">{{lang().INSERT_BELOW}}</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="deleteDisable() || completeAllCheckbox"
+                (click)="clickDelete()" style="margin-left: 5px;">{{lang().DELETE_SELECTED_ROWS}}</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="!canCreateCa() || completeAllCheckbox"
+                (click)="openFmeTaskPlanRecordsForCaModal()" style="margin-left: 5px;">{{lang().CREATE_CA}}</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly || isTaskPlanRestrictToClose"
+                (click)="clickComplete()" style="margin-left: 5px;">{{lang().COMPLETE_REOPEN}}</button>
+            <label style="margin-left: 15px; display: inline-block; vertical-align: middle;">
+                <input type="checkbox"
+                    [(ngModel)]="completeAllCheckbox"
+                    (click)="$event.preventDefault()"
+                    style="margin-right: 5px; vertical-align: middle; pointer-events: none;">
+                <span style="vertical-align: middle;">Complete</span>
+            </label>
+            <label style="margin-left: 15px; display: inline-block; vertical-align: middle;">
+                <div style="margin-bottom: 5px; vertical-align: middle;">Completed By</div>
+                <input type="text"
+                    [(ngModel)]="headerCompletedBy"
+                    readonly
+                    class="form-control input-sm"
+                    style="display: inline-block; width: 120px; height: 30px; padding: 5px; vertical-align: middle; text-transform: lowercase;">
+            </label>
+            <label style="margin-left: 15px; display: inline-block; vertical-align: middle;">
+                <div style="margin-bottom: 5px; vertical-align: middle;">Date Completed</div>
+                <input type="text"
+                    [(ngModel)]="headerDateCompleted"
+                    readonly
+                    class="form-control input-sm"
+                    style="display: inline-block; width: 150px; height: 30px; padding: 5px; vertical-align: middle;">
+            </label>
+        </div>
         <div class="tipitem margin-betn-divs">
-            <tip-grid #fmeTaskPlanGrid
+            <tip-ag-grid #fmeTaskPlanGrid
                 [gridContainer]="fmeTaskPlanGridContainer"
                 [gridConfig]="fmeTaskPlanGridConfig"
-                [results]="fmeTaskPlanGridData"
+                [rowData]="fmeTaskPlanGridData"
                 [stateGenericName]="fmeTaskPlanGridGenericName"
                 [gridHelper]="fmeTaskPlanGridHelper"
-                [templates]="[
-                    {templateName: 'failureModeViewTemplate', template: failureModeViewTemplate},
-                    {templateName: 'failureModeEditTemplate', template: failureModeEditTemplate},
-                    {templateName: 'preventionControlViewTemplate', template: preventionControlViewTemplate},
-                    {templateName: 'preventionControlEditTemplate', template: preventionControlEditTemplate},
-                    {templateName: 'detectionControlViewTemplate', template: detectionControlViewTemplate},
-                    {templateName: 'detectionControlEditTemplate', template: detectionControlEditTemplate},
-                    {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
-                    {templateName: 'assignToEditTemplate', template: assignToEditTemplate}
-                ]"
                 [lang]="lang()">
-            </tip-grid>
+            </tip-ag-grid>
         </div>
         <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
             <div class="div-display-inline">
