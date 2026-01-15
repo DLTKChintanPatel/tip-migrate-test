@@ -41,7 +41,6 @@ import { SFETraceableItemListResponseDTO } from "src/sm_client/app/common/datase
 import { SFEWorkOrderListResponseDTO } from "src/sm_client/app/common/dataservice/dto/sFEWorkOrderListResponseDTO.model";
 import { SfeWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model";
 import { SfeClock } from "src/sm_client/app/common/dataservice/domain/sfeClock.model";
-import { sfeInstructionsState } from "../sfeInstructions/sfeInstructions.state";
 
 @Component({
     selector: "sfe-list",
@@ -60,7 +59,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     fromState: string;
     formattingConditions: ConditionalFormatItem[];
-    stateParams: StateParams;
+    stateParams: any;
     currentDate: Date;
     sfeRowData: ShopFloorWorkOrderItem;
     sfeListGridCustomStore: CustomStore | null = null;
@@ -320,7 +319,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         };
         let hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData) > 0;
         if (hasOriginalOperationSteps) {
-            this.tipSharedService.uiRouter.stateService.go(sfeInstructionsState.name, params);
+            this.tipSharedService.navigationService.navigate(['/app/shopfloorexecution/sfeinstructions'], params);
         } else if (!this.domain.operationListModifiedNotApproved?.length) {
             super.noRoutingModal();
         }
