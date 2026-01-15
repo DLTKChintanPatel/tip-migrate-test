@@ -19,7 +19,7 @@ DECLARE
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-    filename := 'o251124a';
+    filename := 'o260115a';
     res := update_begin_step(filename, '10.20');
 
     IF res = 1 THEN
@@ -137,22 +137,7 @@ BEGIN
             dbms_output.put_line('Updated Q_OP_GROUP to use static predefined list');
         END IF;
 
-        -- Step 2: Create Q_OPERATION - WHICH_IS_BLANK
-        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
-        IF cnt > 0 THEN
-            SELECT NVL(MAX(TO_NUMBER(ID)), 0) + 1 INTO opId FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
-        ELSE
-            opId := 1;
-        END IF;
-
-        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'WHICH_IS_BLANK';
-        IF cnt < 1 THEN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-            VALUES (TO_CHAR(opId), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
-            dbms_output.put_line('Created WHICH_IS_BLANK operation for fmeStyle');
-        END IF;
-
-        -- Step 3: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST with Q_CHOICE entries
+        -- Step 2: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST with Q_CHOICE entries
         SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
         IF cnt > 0 THEN
             SELECT NVL(MAX(TO_NUMBER(ID)), 0) + 1 INTO opId2 FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
@@ -210,6 +195,21 @@ BEGIN
         IF cnt < 1 THEN
             INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 7, 'LFMEA', 'LFMEA');
             dbms_output.put_line('Added Q_CHOICE for LFMEA');
+        END IF;
+
+        -- Step 3: Create Q_OPERATION - WHICH_IS_BLANK
+        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
+        IF cnt > 0 THEN
+            SELECT NVL(MAX(TO_NUMBER(ID)), 0) + 1 INTO opId FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
+        ELSE
+            opId := 1;
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'WHICH_IS_BLANK';
+        IF cnt < 1 THEN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+            VALUES (TO_CHAR(opId), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
+            dbms_output.put_line('Created WHICH_IS_BLANK operation for fmeStyle');
         END IF;
 
         -- Step 4: Delete existing Q_FIELD entry if it has wrong ID (>= 100000)

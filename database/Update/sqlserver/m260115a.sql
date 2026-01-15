@@ -120,17 +120,7 @@
           PRINT 'Updated Q_OP_GROUP to use static predefined list';
       END;
 
-      -- Step 2: Create Q_OPERATION - WHICH_IS_BLANK
-      SELECT @opId = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
-      SELECT @cnt = COUNT(*) FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'WHICH_IS_BLANK';
-      IF @cnt < 1
-      BEGIN
-          INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-          VALUES (CAST(@opId AS VARCHAR), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
-          PRINT 'Created WHICH_IS_BLANK operation for fmeStyle';
-      END;
-
-      -- Step 3: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST with Q_CHOICE entries
+      -- Step 2: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST with Q_CHOICE entries
       SELECT @opId2 = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
       SELECT @cnt = COUNT(*) FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'TEXT_CONTAINED_IN_LIST';
       IF @cnt < 1
@@ -192,6 +182,16 @@
       BEGIN
           INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 7, 'LFMEA', 'LFMEA');
           PRINT 'Added Q_CHOICE for LFMEA';
+      END;
+
+      -- Step 3: Create Q_OPERATION - WHICH_IS_BLANK
+      SELECT @opId = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
+      SELECT @cnt = COUNT(*) FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'WHICH_IS_BLANK';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+          VALUES (CAST(@opId AS VARCHAR), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
+          PRINT 'Created WHICH_IS_BLANK operation for fmeStyle';
       END;
 
       -- Step 4: Delete existing Q_FIELD entry if it has wrong ID (>= 100000)
