@@ -344,8 +344,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.requirePassFailValidation(rows).then(() => {
                     this.lotQtyValidation(rows).then(() => {
                         this.saveMultiRow( rows, true)
-                        .then(() => {
-                            this.loadInspectionData();
+                        .then((isSaved) => {
+                            if (isSaved) {
+                                this.loadInspectionData();
+                            }
                         }, reason => {
                             if (reason) {
                                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);

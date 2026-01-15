@@ -39,8 +39,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     queryArg: QueryBuilderConfig;
     qfQuery: QueryBuilderQueryType;
     fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
-    clickTimer: any;
-    lastRowCLickedId: number;
+    lastClickTime: number = 0;
+    lastClickedRowKey: any = null;
+    shouldTriggerSelectionChange: boolean = true;
     fmeListGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
 
@@ -73,7 +74,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {};
-        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_TASK_PLANNING_DETAIL" };
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_FMEA_DETAIL" };
         this.queryArg = {
             "queryType":    'FME',
             "accessName":   '',
@@ -134,6 +135,14 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         }
     }
 
+    isCurrentRowSelected(selectedKey: any): boolean {
+        if (!this.domain.selectedFmeListRow) {
+            return false;
+        }
+        const currentRow = this.domain.selectedFmeListRow;
+        return selectedKey.fmesn === currentRow.fmesn && selectedKey.businessUnit === currentRow.businessUnit;
+    }
+
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeListGridContainer, true);
         gridConfig.columns = this.fmeListService.getListGridColumns(this.lang(), this);
@@ -191,38 +200,69 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             }
           
            e.component.endUpdate();
-           storeState(e.component, this.domain.setGridSettings.bind(this.domain));           
+           storeState(e.component, this.domain.setGridSettings.bind(this.domain));
+
+           // Clear any stale selections from restored state and select only the current record
+           if (!this.firstLoad && this.domain.selectedFmeListRow) {
+               setTimeout(() => {
+                   let keys = dataGrid.getSelectedRowKeys();
+                   // If multiple rows are selected or wrong row is selected, fix it
+                   if (keys.length > 1 || (keys.length === 1 && !this.isCurrentRowSelected(keys[0]))) {
+                       dataGrid.deselectAll();
+                       dataGrid.selectRows([this.domain.selectedFmeListRow], false);
+                   }
+               }, 0);
+           }
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
+            if (!this.shouldTriggerSelectionChange) {
+                this.shouldTriggerSelectionChange = true;
+                return;
+            }
             this.domain.allSelectedFmeListRows = e.selectedRowsData;
         };
 
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                // Double Click
-                if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    this.getDataAndGo(e.data);
-                } else {
-                    this.lastRowCLickedId = e.rowIndex;
-                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
-                    this.clickTimer = setTimeout(() => {
-                        //single click
-                        // TODO: Fix hlog usage - $log.info("single");
-                        if (e.data) {
-                            this.setCurrentRecord(e.data);
-                            if (this.userData.restrictSupplier) {
-                                this.getDefaultContacts(e.data);
-                            }
-                        }
-                    }, 400);
+                // Clear previous selection and select only the clicked row
+                let dataGrid = this.fmeListGridComponent.getGridInstance();
+                if (dataGrid) {
+                    this.shouldTriggerSelectionChange = false;
+
+                    dataGrid.beginUpdate();
+                    try {
+                        dataGrid.deselectAll();
+                        dataGrid.selectRows([e.data], false);
+                    } finally {
+                        dataGrid.endUpdate();
+                    }
                 }
-                this.lastRowCLickedId = e.rowIndex;
+                // Update domain to match the single selection
+                this.domain.allSelectedFmeListRows = [e.data];
+
+                // Time-based double-click detection
+                const currentTime = Date.now();
+                const rowKey = e.data.fmesn + '_' + e.data.businessUnit;
+                const timeDiff = currentTime - this.lastClickTime;
+                const isSameRow = this.lastClickedRowKey === rowKey;
+                const isDoubleClick = isSameRow && timeDiff < 300;
+
+                if (isDoubleClick) {
+                    // Double-click detected - navigate to identification tab
+                    this.getDataAndGo(e.data);
+                    // Reset to prevent triple-click from being detected as another double-click
+                    this.lastClickTime = 0;
+                    this.lastClickedRowKey = null;
+                } else {
+                    // Single click - immediately update current record (no delay)
+                    this.setCurrentRecord(e.data);
+                    if (this.userData.restrictSupplier) {
+                        this.getDefaultContacts(e.data);
+                    }
+                    this.lastClickTime = currentTime;
+                    this.lastClickedRowKey = rowKey;
+                }
             }
         };
 

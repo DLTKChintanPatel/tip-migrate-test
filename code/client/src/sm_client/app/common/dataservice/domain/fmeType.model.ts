@@ -5,6 +5,7 @@ export interface FmeType extends BaseInterface {
      type?: string;
      typeRev?: number;
      typeDesc?: string;
+     fmeStyle?: string;
      alwVdFromNew?: string;
      alwVdFromWp?: string;
      alwVdFromWa?: string;

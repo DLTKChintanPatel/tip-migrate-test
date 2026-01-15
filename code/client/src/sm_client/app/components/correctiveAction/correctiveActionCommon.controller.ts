@@ -1662,12 +1662,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let destination = this.domain.getCaReturnState();
         if (destination) {
             this.angularDataService.setCaReturning(true);
-            if (destination == "/app/correctiveaction/caidentification") {
-                this.navigateWithReload(destination, { "casn": this.domain.caReturnStateCasn });
+            const route = this.convertStateToRoute(destination);
+            if (route == "/app/correctiveaction/caidentification") {
+                this.navigateWithReload(route, { "casn": this.domain.caReturnStateCasn });
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.navigate([destination], {"stateToReturn": this.domain.getStateToReturnFromParent()});
+                this.navigate([route], {"stateToReturn": this.domain.getStateToReturnFromParent()});
             } else {
-                this.navigate([destination], {});
+                this.navigate([route], {});
             }
             this.domain.setCaReturnState(null);
         }

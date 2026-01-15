@@ -309,7 +309,8 @@ export class WOListService {
             map(response => response.body)
         );
     }
-    private static calcCellValue(data, lang) {
+
+    static calcCellValue(data, lang) {
         switch (data.workOrderStatus) {
             case "REL":
                 return lang.RELEASED;
@@ -337,7 +338,8 @@ export class WOListService {
                 return displayValue.toLowerCase();
         }
     }
-    private static calculateFilterExp(filterValue, selectedFilterOperation, dataField, lang) {
+
+    static calculateFilterExp(filterValue, selectedFilterOperation, dataField, lang) {
                     const statusMappings = [
                         { display: lang.RELEASED, db: "REL" },
                         { display: lang.STARTED, db: "WIP" },

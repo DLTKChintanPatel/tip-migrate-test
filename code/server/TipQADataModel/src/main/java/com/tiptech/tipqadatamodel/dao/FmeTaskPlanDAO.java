@@ -42,6 +42,8 @@ public class FmeTaskPlanDAO extends BaseDAO {
         for(FmeTaskPlan taskPlan : taskPlanList) {
             FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
             copyProperties(taskPlan, dto);
+            // Mark as existing in DB so subsequent saves don't try to INSERT again
+            dto.setExistInDb("T");
             dtoMap.put(new ImmutableTriple<String, Long, Long>(taskPlan.getBusinessUnit(), taskPlan.getFmesn(), taskPlan.getTpsn()), dto);
             if (!businessUnitMap.containsKey(taskPlan.getBusinessUnit())) {
                 businessUnitMap.put(taskPlan.getBusinessUnit(), new HashSet<>());
@@ -116,8 +118,10 @@ public class FmeTaskPlanDAO extends BaseDAO {
             fmeTaskPlan.setTpsn(zNextIdFme.getNextId());
         }
         FmeTaskPlanHist fmeTaskPlanHist = new FmeTaskPlanHist();
-        session.saveOrUpdate(fmeTaskPlan);
-        copyProperties(fmeTaskPlan, fmeTaskPlanHist);
+        // Use merge() instead of saveOrUpdate() to handle detached entities and avoid stale state exceptions
+        FmeTaskPlan mergedEntity = (FmeTaskPlan) session.merge(fmeTaskPlan);
+        fmeTaskPlan.setFmeTaskPlanPk(mergedEntity.getFmeTaskPlanPk());
+        copyProperties(mergedEntity, fmeTaskPlanHist);
         session.save(fmeTaskPlanHist);
     }
 

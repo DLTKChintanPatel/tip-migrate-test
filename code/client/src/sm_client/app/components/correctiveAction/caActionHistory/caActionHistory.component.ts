@@ -73,9 +73,11 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.caRecordRec = this.caData ? this.caData().caResults : {};
 		this.applyMenuItemAccess();
 
-		if (!listNullOrEmpty(this.userData.suppliers)) {
-			this.navigate([this.tipSharedService.stateInfoService.getPreviousState()], {});
-		}
+		// Bug Fix: Commented out to allow users with supplier restrictions (view-only access) to access Action History tab
+		// The tab will still be read-only as screenIsViewOnly defaults to true
+		// if (!listNullOrEmpty(this.userData.suppliers)) {
+		// 	this.navigate([this.tipSharedService.stateInfoService.getPreviousState()], {});
+		// }
 
 		if (this.caRecordRec) {
 			this.checkRecordLockStatus(this.caRecordRec.casn).then(data => {
