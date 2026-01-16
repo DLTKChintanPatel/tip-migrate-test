@@ -1,6 +1,6 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,6 +25,7 @@ import { isNullOrUndefined } from '../../../../utils/objectUtils';
     selector: 'ri-audit-trail-modal',
     templateUrl: './RiAuditTrail.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,        GridComponent,
@@ -35,19 +36,21 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     modalParams: RiAuditTrailModalParams;
     riIdentAuditGridContainer: string;
     riIdentAuditGenericName: string;
-    riIdentAuditGridData: RiRecordAudit[];
+    riIdentAuditGridData = signal<RiRecordAudit[]>([]);
     riIdentAuditGridConfig: TipGridConfig<RiRecordAudit>;
     riTransactAuditGridContainer: string;
     riTransactAuditGenericName: string;
     riTransactAuditGridConfig: TipGridConfig<RiTransactHist>;
-    riTransactAuditGridData: RiTransactHist[];
+    riTransactAuditGridData = signal<RiTransactHist[]>([]);
     riIdentAuditGridHelper: GridHelper;
     riTransactAuditGridHelper: GridHelper;
     editReversalCommentMemoText: string;
-    @ViewChild("riTransactAuditGrid") riTransactAuditGrid: GridComponent;
-    @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
-    @ViewChild('riAuditTrailModal', { static: false }) riAuditTrailModal: ElementRef;
-    @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
+
+    riTransactAuditGrid = viewChild.required<GridComponent>("riTransactAuditGrid");
+    riIdentAuditGrid = viewChild.required<GridComponent>("riIdentAuditGrid");
+    riAuditTrailModal = viewChild.required<ElementRef>('riAuditTrailModal');
+    editReversalCommentMemoComponent = viewChild.required<DxHtmlEditorComponent>("editReversalCommentMemoContainer");
+
     constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RiAuditTrail", tipSharedService.angularDataService, navigationService, receivingInspectionDomain, tipSharedService, router);
        
@@ -57,18 +60,16 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         this.modalParams = null;
         this.riIdentAuditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_AUDIT_GRID_CONTAINER;
         this.riIdentAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_AUDIT_GENERIC_NAME;
-        this.riIdentAuditGridData = [];
-      
+
         this.riTransactAuditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_TRANSACT_AUDIT_GRID_CONTAINER;
         this.riTransactAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_TRANSACT_AUDIT_GENERIC_NAME;
-        this.riTransactAuditGridData = [];
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.riIdentAuditGridHelper = new GridHelper(this.angularDataService, this.riIdentAuditGridContainer, this.riIdentAuditGenericName, this.riIdentAuditGrid.getGridInstance());
-        this.riTransactAuditGridHelper = new GridHelper(this.angularDataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid.getGridInstance());
+        this.riIdentAuditGridHelper = new GridHelper(this.angularDataService, this.riIdentAuditGridContainer, this.riIdentAuditGenericName, this.riIdentAuditGrid().getGridInstance());
+        this.riTransactAuditGridHelper = new GridHelper(this.angularDataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid().getGridInstance());
         this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
         this.riIdentAuditGridConfig = this.getRiIdentAuditGridConfig(this);
         this.setEditReversalCommentEditorConfig();
@@ -76,7 +77,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
 
     viewAuditTrail() {
         if (this.modalParams.isTraceControlled) {
-            let dataGrid = this.riTransactAuditGrid.getGridInstance();
+            let dataGrid = this.riTransactAuditGrid().getGridInstance();
             let state = dataGrid.state();
             let gridColumns = this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.lang(), this.modalParams.riSetup);
 
@@ -92,16 +93,20 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.riIdentAuditGridData = data.auditList;
-               ($(this.riAuditTrailModal.nativeElement) as any).modal('show');
-                let riAuditGridInstance = this.riIdentAuditGrid.getGridInstance();
+                // Format dates before setting signal
+                const formattedData = (data.auditList || []).map(item => ({
+                    ...item,
+                    dateModified: item.dateModified ? dateToFrmtDateDetailedWithoutAmPm(item.dateModified) : null
+                }));
+                this.riIdentAuditGridData.set(formattedData);
+
+               ($(this.riAuditTrailModal().nativeElement) as any).modal('show');
+                let riAuditGridInstance = this.riIdentAuditGrid().getGridInstance();
                 setTimeout( () => {
                     riAuditGridInstance.refresh();
                     riAuditGridInstance.repaint();
                 }, 100);
-                for (let item of this.riIdentAuditGridData) {
-                    item.dateModified = item.dateModified ? dateToFrmtDateDetailedWithoutAmPm(item.dateModified) : null;
-                }
+
                 let params1 = {
                     "receiverNum":  this.modalParams.receiverNum,
                     "businessUnit": this.modalParams.businessUnit
@@ -110,7 +115,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                     if (data1.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.riTransactAuditGridData = data1.histList;
+                        this.riTransactAuditGridData.set(data1.histList || []);
                     }
                 });
             }
@@ -143,7 +148,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = this.riIdentAuditGrid.getGridInstance();
+            let dataGrid = this.riIdentAuditGrid().getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows([this.riIdentAuditGridData[0]], false);
@@ -189,7 +194,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid =this.riTransactAuditGrid.getGridInstance();
+            let dataGrid =this.riTransactAuditGrid().getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows([this.riTransactAuditGridData[0]], false);
@@ -214,7 +219,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.editReversalCommentMemoComponent, editorConfig);
+        setHtmlConfigToComponent(this.editReversalCommentMemoComponent(), editorConfig);
     }
 
     loadEditReversalCommentMemo(editReversalMtsn: number) {

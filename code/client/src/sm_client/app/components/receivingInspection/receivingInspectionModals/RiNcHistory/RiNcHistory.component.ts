@@ -1,7 +1,7 @@
 'use strict';
 import Query from "devextreme/data/query"
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
-import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, ElementRef, Component, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiNcHistoryService } from './RiNcHistory.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -20,6 +21,7 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     selector: 'ri-nc-history-modal',
     templateUrl: './RiNcHistory.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -27,17 +29,20 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     ]
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
+    override domain: ReceivingInspectionProcessDomain;
     riHistoryListGridContainer: string;
     riNcHistoryListGridContainer: string;
     showLimitedRecord: boolean;
-    riHistoryListGridData: any[];
-    riNcHistoryListGridData: any[];
+    riHistoryListGridData = signal<any[]>([]);
+    riNcHistoryListGridData = signal<any[]>([]);
     riHistoryListGridConfig: TipGridConfig<any>;
     riNcHistoryListGridConfig: TipGridConfig<any>;
-    @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
-    @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;
-    @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
-    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+
+    riNcHistoryModal = viewChild.required<ElementRef>('riNcHistoryModal');
+    riHistoryListGrid = viewChild.required<GridComponent>('riHistoryListGrid');
+    ncHistoryListGrid = viewChild.required<GridComponent>('ncHistoryListGrid');
+
+    constructor(public riNcHistoryService: RiNcHistoryService, domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
         super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
     }
@@ -67,15 +72,16 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     loadRiNcHistory(isShowLimitedRecords) {
         let params = {
             "businessUnit":      this.userData.businessUnit,
-            "partNumber":        this.domain.currentSelectedRI.partNumber,
+            "partNumber":        this.domain.modifiedRiIdentRec?.riRecord?.partNumber,
             "showLimitedRecord": isShowLimitedRecords
         };
         this.riNcHistoryService.riGetRiNcHistory(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                this.riHistoryListGridData = data.riRecords;
-                this.riNcHistoryListGridData = data.nonconform;
+                // Update signals - automatically triggers change detection
+                this.riHistoryListGridData.set(data.riRecords || []);
+                this.riNcHistoryListGridData.set(data.nonconform || []);
             }
         });
         if (this.domain.riSetup.dispRiNcBthHst == 'R' || this.domain.riSetup.dispRiNcBthHst == 'B') {
@@ -139,7 +145,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     openRiNcHistoryModal(isInitiatingRI: boolean = false) {
         this.isInitiatingRI = isInitiatingRI;
-       ($(this.riNcHistoryModal.nativeElement) as any).modal('show');
+       ($(this.riNcHistoryModal().nativeElement) as any).modal('show');
         if (this.domain.riSetup.dispRiNcBthHst != 'N') {
             this.loadRiNcHistory(true);
         }
@@ -148,7 +154,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     navigateToLinkedDocument(row: Nonconform) {
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
+            ($(this.riNcHistoryModal().nativeElement) as any).modal('hide');
             setTimeout(() => {
                 this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);

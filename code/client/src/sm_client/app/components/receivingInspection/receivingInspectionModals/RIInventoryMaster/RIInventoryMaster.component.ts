@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -18,6 +18,7 @@ import { map } from 'rxjs/operators';
     selector: 'ri-inventory-master',
     templateUrl: './RIInventoryMaster.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -30,8 +31,11 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     riInventoryListGridContainer: string;
     riInventoryListGridConfig: TipGridConfig<any>;
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
+    refreshDataSource = signal<number>(0);
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riinventorymastermodal = viewChild.required<ElementRef>('riinventorymastermodal');
+
     constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
         super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
 
@@ -88,7 +92,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     }
 
     clickOK() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         this.okfunction.emit(dataGrid.getSelectedRowsData());
     }
 
@@ -97,12 +101,12 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     }
 
     openRIInventoryMasterModal() {
-        ($(this.riinventorymastermodal.nativeElement) as any).modal('show');
+        ($(this.riinventorymastermodal().nativeElement) as any).modal('show');
         setTimeout(() => {this.getAssociatedInventory()});
     }
 
     closeRIInventoryMasterModal() {
-        ($(this.riinventorymastermodal.nativeElement) as any).modal('hide');
+        ($(this.riinventorymastermodal().nativeElement) as any).modal('hide');
     }
 }
 

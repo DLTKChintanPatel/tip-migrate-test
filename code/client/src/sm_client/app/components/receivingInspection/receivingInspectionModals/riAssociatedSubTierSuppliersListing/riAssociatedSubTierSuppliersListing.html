@@ -21,15 +21,16 @@
                 </div>
             </div>
             <div class="modal-body">
+                <div [hidden]="true">{{refreshDataSource()}}</div>
                 <tip-grid
                         [gridContainer]="associatedSubTierSuppliersGridContainer"
                         [gridConfig]="assocaitedSubTierSuppliersGridConfig"
-                        [results]="domain.riAssociatedSubTierSuppliersGridData"
+                        [results]="domain.riAssociatedSubTierSuppliersGridData()"
                         [stateGenericName]= "associatedSubTierSuppliersGridGenericName"
                         [lang]= "lang()"
                         [templates]="[
                         {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
-                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]" 
+                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]"
                         >
                 </tip-grid>
             </div>

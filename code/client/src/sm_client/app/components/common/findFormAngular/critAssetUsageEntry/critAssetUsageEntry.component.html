@@ -31,11 +31,11 @@
                         <label>{{ lang().INSPECTION_CRITERIA }}</label>
                         <div style="height: 300px">
                             <tip-grid #inspectionCriteriaDataGrid
-                                [gridContainer]="inspectionCriteriaGridContainer" 
-                                [gridConfig]="assetsRecordedGridConfiguration" 
-                                [results]="inspectionCriteriaListData"
-                                [stateGenericName]="inspectionCriteriaGenericName" 
-                                [lang]="lang()" 
+                                [gridContainer]="inspectionCriteriaGridContainer"
+                                [gridConfig]="assetsRecordedGridConfiguration"
+                                [results]="inspectionCriteriaListData()"
+                                [stateGenericName]="inspectionCriteriaGenericName"
+                                [lang]="lang()"
                             >
                             </tip-grid>
                         </div>
@@ -47,9 +47,9 @@
                                 [gridContainer]="assetsListingGridContainer"
                                 [stateGenericName]="assetsListingGenericName"
                                 [gridConfig]="assetListingGridConfiguration"
-                                [results]="requiredAssetListingData" 
+                                [results]="requiredAssetListingData()"
                                 [lang]="lang()"
-                                [templates]="[{templateName: 'reqSatisfiedViewTemplate', template: reqSatisfiedViewTemplate}]" 
+                                [templates]="[{templateName: 'reqSatisfiedViewTemplate', template: reqSatisfiedViewTemplate}]"
                             >
                             </tip-grid>
                         </div>
@@ -70,10 +70,10 @@
                 <div class="row">
                     <div class="col-sm-10" style="height: 300px">
                         <tip-grid #assetsRecordedDataGrid
-                            [gridContainer]="assetsRecordedGridContainer" 
+                            [gridContainer]="assetsRecordedGridContainer"
                             [stateGenericName]="assetsRecordedGenericName"
                             [gridConfig]="assetRecordedGridConfiguration"
-                            [results]="assetRecordedGridData" 
+                            [results]="assetRecordedGridData()"
                             [lang]="lang()"
                         >
                         </tip-grid>

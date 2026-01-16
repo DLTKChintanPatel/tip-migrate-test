@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -14,7 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../receivingInspection.service';
-import { ReceivingInspectionDomain } from '../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../receivingInspectionProcess.domain';
 import { ReceivingInspectionIdentificationService } from './receivingInspectionIdentification.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -53,6 +53,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
     selector: 'receiving-inspection-identification',
     templateUrl: './receivingInspectionIdentification.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -80,6 +81,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
     ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    refreshDataSource = signal<number>(0);
     isFieldsReadOnly: boolean;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -89,91 +91,166 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     editAccessBasedOnModuleSetup: boolean;
     RIIdentDeliveryDateDetailGridContainer: string;
     RIIdentDeliveryDateDetailGridConfig: TipGridConfig<any>;
-    @ViewChild(GridComponent) deliveryDateDetailGrid: GridComponent;
+    deliveryDateDetailGrid = viewChild.required<GridComponent>(GridComponent);
     sortableOptionsRIDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsRevisionView: TipUiSortableOptions;
     receiving: boolean;
     updating: boolean;
     parentScope: ReceivingInspectionIdentification;
-    // @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('RIIdentificationParentId', false);
-        }
-    }
-
+    adminUiDrawerSignal = viewChild(TipAdminUiDrawerComponent);
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
+    loginIdFindFormSignal = viewChild(LoginIdFindFormComponent);
     partCriticalityCodeFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
-    @ViewChild(PartCriticalityFindFormComponent) set PartCriticalityFindFormInit(e:PartCriticalityFindFormComponent) {
-        this.partCriticalityCodeFindForm.componentSetter(e);
-    }
+    partCriticalityCodeFindFormSignal = viewChild(PartCriticalityFindFormComponent);
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set ProjectFindFormInit(e:ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(e);
-    }
+    projectFindFormSignal = viewChild(ProjectFindFormComponent);
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set ContractFindFormInit(e:ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(e);
-    }
+    contractFindFormSignal = viewChild(ContractFindFormComponent);
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set FactoryFindFormInit(e: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(e);
-    }
+    factoryFindFormSignal = viewChild(FactoryFindFormComponent);
     programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
-        this.programCodeFindForm.componentSetter(e);
-    }
+    programCodeFindFormSignal = viewChild(ProgramFindFormComponent);
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
-    @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
-        this.warehouseFindForm.componentSetter(e);
-    }
+    warehouseFindFormSignal = viewChild(WarehouseFindFormComponent);
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set LocationFindFormInit(e:LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(e);
-    }
+    locationFindFormSignal = viewChild(LocationFindFormComponent);
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-    @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e:PartGroupFindFormComponent) {
-        this.partGroupFindForm.componentSetter(e);
-    }
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoFormIdent: TipZoomMemoFormComponent;
+    partGroupFindFormSignal = viewChild(PartGroupFindFormComponent);
+    zoomMemoFormIdent = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
     modelNumberInfoForm = new LazyLoadedChildHelper<TipModelNumberInfoFormComponent>();
-    @ViewChild(TipModelNumberInfoFormComponent) set modelNumberInfoFormInit(element: TipModelNumberInfoFormComponent) {
-        this.modelNumberInfoForm.componentSetter(element);
-    }
+    modelNumberInfoFormSignal = viewChild(TipModelNumberInfoFormComponent);
     riAuditTrail = new LazyLoadedChildHelper<RiAuditTrail>();
-    @ViewChild(RiAuditTrail) set riAuditTrailInit(element: RiAuditTrail) {
-        this.riAuditTrail.componentSetter(element);
-    }
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
-
+    riAuditTrailSignal = viewChild(RiAuditTrail);
+    dataSegmentFindFormSignal = viewChild(DataSegmentFindFormComponent);
     riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
-    @ViewChild(RISerialNumber) set riSerialNumberModalInit(element: RISerialNumber) {
-        this.riSerialNumberModal.componentSetter(element);
-    }
-
+    riSerialNumberModalSignal = viewChild(RISerialNumber);
     riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
-    @ViewChild(RITraceability) set riTraceabilityModalInit(element: RITraceability) {
-        this.riTraceabilityModal.componentSetter(element);
-    }
+    riTraceabilityModalSignal = viewChild(RITraceability);
 
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 
-    constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService,
+    constructor(public domain: ReceivingInspectionProcessDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
         public riParametersDomain: RiParametersDomain, router: Router) {
 		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService,
         tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'), router);
+
+        // Setup effect() blocks for LazyLoadedChildHelper components
+        effect(() => {
+            const element = this.adminUiDrawerSignal();
+            if (element) {
+                element.handleAdminUIPaneOpenClose('RIIdentificationParentId', false);
+            }
+        });
+
+        effect(() => {
+            const element = this.loginIdFindFormSignal();
+            if (element) {
+                this.loginIdFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.partCriticalityCodeFindFormSignal();
+            if (element) {
+                this.partCriticalityCodeFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.projectFindFormSignal();
+            if (element) {
+                this.projectFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.contractFindFormSignal();
+            if (element) {
+                this.contractFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.factoryFindFormSignal();
+            if (element) {
+                this.factoryFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.programCodeFindFormSignal();
+            if (element) {
+                this.programCodeFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.warehouseFindFormSignal();
+            if (element) {
+                this.warehouseFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.locationFindFormSignal();
+            if (element) {
+                this.locationFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.partGroupFindFormSignal();
+            if (element) {
+                this.partGroupFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.modelNumberInfoFormSignal();
+            if (element) {
+                this.modelNumberInfoForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riAuditTrailSignal();
+            if (element) {
+                this.riAuditTrail.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.dataSegmentFindFormSignal();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riSerialNumberModalSignal();
+            if (element) {
+                this.riSerialNumberModal.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riTraceabilityModalSignal();
+            if (element) {
+                this.riTraceabilityModal.componentSetter(element);
+            }
+        });
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -286,7 +363,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
 
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
-        this.zoomMemoForm = this.zoomMemoFormIdent;
+        this.zoomMemoForm = this.zoomMemoFormIdent();
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
         } else {
@@ -301,7 +378,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         if (lang) {
             this.lang.set(lang);
         }
-        GridHelper.updateGridColumns(this.deliveryDateDetailGrid,
+        GridHelper.updateGridColumns(this.deliveryDateDetailGrid(),
             this.receivingInspectionIdentificationService.getListGridColumns(this.lang()));
     }
 
@@ -322,8 +399,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                     this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate).toDateString();
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
-                this.deliveryDateDetailGrid.getGridInstance().refresh();
-                this.deliveryDateDetailGrid.getGridInstance().repaint();
+                this.deliveryDateDetailGrid().getGridInstance().refresh();
+                this.deliveryDateDetailGrid().getGridInstance().repaint();
                 this.setIsFieldReadOnly();
                 this.initializeUILayout();
             }

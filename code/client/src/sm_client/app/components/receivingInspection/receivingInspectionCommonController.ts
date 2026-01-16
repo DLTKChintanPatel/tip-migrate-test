@@ -1,6 +1,7 @@
 import { Router } from '@angular/router';
 'use strict';
 import $log from 'hlog';
+import { signal } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain, SkipLotModalResultType } from './receivingInspection.domain';
@@ -31,15 +32,16 @@ import { listNullOrEmpty } from '../../utils/listUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
+    refreshDataSource = signal<number>(0);
     loading: boolean;
-    partNumberMRUValues:any;
+    partNumberMRUValues = signal<any>([]);
     validMatchingSiWithReceiver: boolean;
     selectSIDeferResolve: any;
     autoFillWithSelectedSI: boolean;
     selectedSIRecord: any;
     riSelectSIModalHasClosed: boolean;
-    canCreateSiModule: boolean;
-    canCreateSiSetup: boolean;
+    canCreateSiModule = signal<boolean>(false);
+    canCreateSiSetup = signal<boolean>(false);
     isCustomElementUpdated: boolean;
     saveFunction: Function;
     transactList: RiTransactDTO[];
@@ -50,7 +52,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     confirmMessage: string;
     messageKey: string;
     processReport: any = {};
-    detailedMeasurementDisable: boolean;
+    detailedMeasurementDisable = signal<boolean>(false);
     srPartStatusData: PartStatusResponseDTO;
     hasCustomElement: boolean;
     customDataDivArray: any;
@@ -64,7 +66,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     previewCriteriaFields: any = {};
     fromKeyData: boolean;
     purchasingDetailsConfig: TipGridConfig<any>;
-    clauseList: RiClauseDTO[];
+    clauseList = signal<RiClauseDTO[]>([]);
     riPoLineItem: RiPoLineItem;
     disableAttachSettings: any;
     poLineAttachSettings: any;
@@ -79,7 +81,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
-    printOnlyCriteriaDisable: boolean = false;
+    printOnlyCriteriaDisable = signal<boolean>(false);
     isInitiatingRI: boolean;
     perFormNextStepOnSkipLotCancel: (isFromSkipLot: boolean) => void;
 
@@ -91,7 +93,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
 
         this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
 
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
@@ -115,13 +117,13 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         if (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
                this.riSetupData();
         } else {
-            this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
+            this.canCreateSiSetup.set(this.domain.riSetup.activateSrcInsp == 'T');
         }
 
         if (objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
-            this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
+            this.canCreateSiModule.set(this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
 
         super.activate();
@@ -636,7 +638,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     this.navigate(['error'], { "data": result.message });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
-                    this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
+                    this.canCreateSiSetup.set(result.riSetup.activateSrcInsp == 'T');
                 }
             });
     }
@@ -653,7 +655,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     this.navigate(['error'], { "data": this.getVariMessage(data.message) });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
-                    this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
+                    this.canCreateSiModule.set(data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
+                    this.refreshDataSource.set(this.refreshDataSource() + 1);
                 }
             });
     }
@@ -1123,9 +1126,9 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
             this.processReport.includeDetailedMeasurement = false;
-            this.detailedMeasurementDisable = true;
+            this.detailedMeasurementDisable.set(true);
         } else {
-            this.detailedMeasurementDisable = false;
+            this.detailedMeasurementDisable.set(false);
         }
         this.setPrintOnlyCriteriaState();
     }
@@ -1139,22 +1142,22 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             if (inspStatus == 'W') {
                 if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
                     this.processReport.printOnlyCriteria = true;
-                    this.printOnlyCriteriaDisable = false;
+                    this.printOnlyCriteriaDisable.set(false);
                 } else {
                     this.processReport.printOnlyCriteria = false;
-                    this.printOnlyCriteriaDisable = true;
+                    this.printOnlyCriteriaDisable.set(true);
                 }
             } else if (inspStatus == 'C' || inspStatus == 'S') {
                 this.processReport.printOnlyCriteria = false;
-                this.printOnlyCriteriaDisable = false;
+                this.printOnlyCriteriaDisable.set(false);
             }
             else {
                 this.processReport.printOnlyCriteria = false;
-                this.printOnlyCriteriaDisable = true;
+                this.printOnlyCriteriaDisable.set(true);
             }
         } else {
             this.processReport.printOnlyCriteria = false;
-            this.printOnlyCriteriaDisable = true;
+            this.printOnlyCriteriaDisable.set(true);
         }
         this.printOnlyCriteriaChanged();
     }
@@ -1888,7 +1891,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     });
                 }
 
-                this.domain.riAssociatedSubTierSuppliersGridData = [];
+                this.domain.riAssociatedSubTierSuppliersGridData.set([]);
                 this.riSelectSIModalHasClosed = false;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
