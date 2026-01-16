@@ -40,26 +40,25 @@
     </h4>
 </div>
 <div class="pull-right" style="display: inline-block;">
-            <button id='failureModeEffectsButton1' class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='failureModeEffectsButton1' class="btn btn-primary" [disabled]="isEditingRecord()" [hidden]="!isCurrentRecordLocked()" attr.title="{{getRecordLockStatusMessage()}}"><i class="fa fa-lock fa-lg"></i></button>
             <button id='failureModeEffectsButton2' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="isCurrentRecordLocked()"><i class="fa fa-unlock fa-lg"></i></button>
-            <button id='failureModeEffectsButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='failureModeEffectsButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='failureModeEffectsButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='failureModeEffectsButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id='failureModeEffectsButton7' class="btn" title="New" [disabled]="!canCreateFmeRecord()" (click)="createFmeRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <!--<button id='failureModeEffectsButton8' class="btn" title="Delete" [disabled]="!canDeleteFmeRecord()" (click)="deleteFmeRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
-            <button id='failureModeEffectsButton9' class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='failureModeEffectsButton10' class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button id='failureModeEffectsButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='failureModeEffectsButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='failureModeEffectsButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='failureModeEffectsButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button id='failureModeEffectsButton7' class="btn" title="New" [disabled]="!canCreateFmeRecord()" (click)="createFmeRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <!--<button id='failureModeEffectsButton8' class="btn" title="Delete" [disabled]="!canDeleteFmeRecord()" (click)="deleteFmeRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>-->
+        <button id='failureModeEffectsButton9' class="btn" title="Save" [disabled]="!saveOrCancelEnabled()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button id='failureModeEffectsButton10' class="btn" title="Cancel" [disabled]="!saveOrCancelEnabled()" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button id='failureModeEffectsButton11' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
-            <button id='failureModeEffectsButton12' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-</div>
-
-<div>
+        <button id='failureModeEffectsButton12' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+    </div>
+    <div class="row" style="clear:both;">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button id='failureModeEffectsButton13' class="btn btn-primary" type="button" name="button" (click)="reassignFmePrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{lang().REASSIGN}}</button>
-            <button id='failureModeEffectsButton14' class="btn btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{lang().REVERSE}}</button>
-            <button id='failureModeEffectsButton15' class="btn btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedFmeListRow || domain.getFmeRecord().fmeStatus == 'VD'" (click)="openSubscriptionPromp()">{{lang().SUBSCRIPTION}}</button>
-            <button id='failureModeEffectsButton16' class="btn btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessFmeRecord()" *ngIf="domain.userHasEditAccess">{{lang().PROCESS}}</button>
+            <button id='failureModeEffectsButton13' class="btn btn-sm btn-primary" type="button" name="button" (click)="reassignFmePrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{lang().REASSIGN}}</button>
+            <button id='failureModeEffectsButton14' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{lang().REVERSE}}</button>
+            <button id='failureModeEffectsButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedFmeListRow || domain.getFmeRecord().fmeStatus == 'VD'" (click)="openSubscriptionPromp()">{{lang().SUBSCRIPTION}}</button>
+            <button id='failureModeEffectsButton16' class="btn btn-sm btn-primary" type="button" name="button" (click)="processToNextStatus()" [disabled]="!canProcessFmeRecord()" *ngIf="domain.userHasEditAccess">{{lang().PROCESS}}</button>
         </div>
     </div>
 
