@@ -198,24 +198,32 @@
                 <div class="col-sm-12">
                     <span>{{dataObject.operationCustomPopup.popupDescription}}</span>
                 </div>
-                <div *ngFor="let nums of dataObject.operationCustomPopup.numericFields" >
-                    <div class="col-sm-12" *ngIf="nums.enableStatus !== 'F'">
-                        <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
-                        <div class="col-sm-6">
-                            <input id="sfeTestInspectCreate18" type="text" validate-number class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
-                                [disabled]="recordIsViewOnly">
+                @for (nums of dataObject.operationCustomPopup.numericFields; track nums) {
+                    @if (nums.enableStatus !== 'F') {
+                        <div>
+                            <div class="col-sm-12">
+                                <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
+                                <div class="col-sm-6">
+                                    <input id="sfeTestInspectCreate18" type="text" validate-number class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
+                                        [disabled]="recordIsViewOnly">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div *ngFor="let str of dataObject.operationCustomPopup.textFields">
-                    <div class="col-sm-12" *ngIf="str.enableStatus !== 'F'">
-                        <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
-                        <div class="col-sm-6">
-                            <input id="sfeTestInspectCreate19" class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
-                                [disabled]="recordIsViewOnly">
+                    }
+                }
+                @for (str of dataObject.operationCustomPopup.textFields; track str) {
+                    @if (str.enableStatus !== 'F') {
+                        <div>
+                            <div class="col-sm-12">
+                                <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
+                                <div class="col-sm-6">
+                                    <input id="sfeTestInspectCreate19" class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
+                                        [disabled]="recordIsViewOnly">
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    }
+                }
             </div>
             <!-- Defect Header -->
             <div class="row margin-btn-rows" style="height: 100%;">
@@ -229,8 +237,9 @@
                             <label for="defCode" class="control-label col-sm-2 text-right" style="width: 50%; padding-left: 8px; padding-top: 7px;">{{lang().DEFECT_CODE}}</label>
                             <select class="form-control input-sm" id="defCode" style="width: 49%;" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
                                 [disabled]="(recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail)) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
-                                <option *ngFor="let option of dataObject.defectCodeList"
-                                [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
+                                @for (option of dataObject.defectCodeList; track option) {
+                                    <option [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
+                                }
                             </select>
       
                         </div>
@@ -256,11 +265,13 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" [hidden]="dataObject.snSetup.componentValidate === 'D'">{{lang().PART_NUMBER}}</label><span [hidden]="!validations.comPartNumber.required" class="required">*</span>
-                                <input class="form-control   input-sm" id="partNumber" list="partNumberMRUList" [(ngModel)]="componentDetails.partNumber" 
-                                    (enter)="handleBarcode(componentDetails.partNumber, updatePartNumber, updateSerialNumber)" [hidden]="dataObject.snSetup.componentValidate === 'D'" (blur)="partNumberExit()" 
+                                <input class="form-control   input-sm" id="partNumber" list="partNumberMRUList" [(ngModel)]="componentDetails.partNumber"
+                                    (enter)="handleBarcode(componentDetails.partNumber, updatePartNumber, updateSerialNumber)" [hidden]="dataObject.snSetup.componentValidate === 'D'" (blur)="partNumberExit()"
                                     [disabled]="inspectionViewOnly" capitalize="true">
                                 <datalist id="partNumberMRUList">
-                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                        <option value="{{partNumberMRUData}}"></option>
+                                    }
                                 </datalist>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -313,7 +324,9 @@
                             <div class="col-sm-12 col-md-4 col-lg-4 dropup">
                                 <label for="siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{lang().SITE_CODE}}</label><span [hidden]="!validations.comSiteCode.required" class="required">*</span>
                                 <select class="form-control  input-sm " id="siteCode" [(ngModel)]="componentDetails.siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' " [disabled]="inspectionViewOnly" capitalize="true">
-                                    <option *ngFor="let option of siteCodesList" value="{{option}}">{{option}}</option>
+                                    @for (option of siteCodesList; track option) {
+                                        <option value="{{option}}">{{option}}</option>
+                                    }
                                 </select>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -462,7 +475,9 @@
                     <div class="col-sm-5">
                         <label>{{lang().UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerialForSfeTestInspect" size="15" multiple >
-                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial.get(options) }" [disabled]="isSerialNumberScrapped(options)">{{options}}</option>
+                            @for (options of domain.serialNumbers; track options) {
+                                <option value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial.get(options) }" [disabled]="isSerialNumberScrapped(options)">{{options}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -482,7 +497,9 @@
                     <div class="col-sm-5">
                         <label >{{lang().ASSIGNED}}</label>
                         <select style="width:100%" id="assignedSerialForSfeTestInspect" size="15" multiple>
-                            <option *ngFor="let options of domain.assignedSerialNumbers" value="{{options}}">{{options}}</option>
+                            @for (options of domain.assignedSerialNumbers; track options) {
+                                <option value="{{options}}">{{options}}</option>
+                            }
                         </select>
 
                     </div>
@@ -492,9 +509,11 @@
                         <label>Serial Number</label><input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="red-color" *ngIf="hasDestroyedSerial">
-                    <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
-                </div>
+                @if (hasDestroyedSerial) {
+                    <div class="red-color">
+                        <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                    </div>
+                }
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="clickCancelSerialCompletionModal()">{{lang().CANCEL}}</button>
@@ -649,7 +668,9 @@
                     <div class="col-xs-12 col-sm-8">
                         <input type="text" list="partNumberMRUList" class="col-xs-12 col-sm-8 form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.partNumber" id="datePartNumber" capitalize="true" name="datePartNumber" autocomplete="off">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                <option value="{{partNumberMRUData}}"></option>
+                            }
                         </datalist>
                     </div>
                     <label class="col-xs-12 col-sm-4 form-group">{{lang().DATE_CODE}}</label>
@@ -684,5 +705,7 @@
 
 
 
-<nc-work-flow-hold-status-prompt *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
+@if (ncWorkFlowStatus.componentLoaded) {
+    <nc-work-flow-hold-status-prompt></nc-work-flow-hold-status-prompt>
+}
 <tip-download-file [lang]="lang()"></tip-download-file>

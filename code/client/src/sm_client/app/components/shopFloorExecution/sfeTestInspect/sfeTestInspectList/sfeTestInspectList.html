@@ -24,8 +24,12 @@
 <ng-template #operatorViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.operator}}
-        <i *ngIf="options.data.operator" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, lang().COMPLETED_BY, 'ASSIGNTO')"></i>
+        @if (options.data.operator) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, lang().COMPLETED_BY, 'ASSIGNTO')"></i>
+        }
     </div>
 </ng-template>
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
